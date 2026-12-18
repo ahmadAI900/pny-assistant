@@ -18,8 +18,9 @@ from .models import (
 ENGLISH = "english"
 
 # CPU threads for Whisper. The LLM usually runs on the same machine, so the
-# recognizer must not grab every core.
-STT_THREADS = max(1, min(4, (os.cpu_count() or 2) // 2))
+# recognizer must not grab every core; 8 of 20 on the dev laptop cut the
+# transcript wait roughly in half over the old cap of 4.
+STT_THREADS = max(1, min(8, (os.cpu_count() or 2) // 2))
 
 
 @dataclass
@@ -162,7 +163,7 @@ def load_engines(models_dir: Path, manifest: dict[str, ModelEntry]) -> Engines:
     # here and not in the user's first turn.
     import numpy as np
 
-    segments, _ = whisper.transcribe(np.zeros(16000, dtype=np.float32), language="en", beam_size=1)
+    segments, _ = whisper.transcribe(np.zeros(16000, dtype=np.float32), beam_size=1)
     list(segments)
     if states:
         for _ in tts.generate_audio_stream(next(iter(states.values())), "Ready.", copy_state=True):

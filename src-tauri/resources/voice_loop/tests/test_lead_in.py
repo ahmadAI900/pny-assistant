@@ -121,5 +121,5 @@ def test_pipecat_still_has_the_fields_the_lead_in_works_on():
 
 def test_a_voice_turned_down_by_the_echo_cancellation_still_counts_as_speech():
     # Pipecat's scale: 0 is -110 LUFS, 1 is -10 LUFS. Its default is 0.6.
-    assert pipeline.VAD_MIN_VOLUME == 0.5
+    assert pipeline.VAD_MIN_VOLUME == 0.3
     assert pipeline.VAD_MIN_VOLUME < VADParams().min_volume

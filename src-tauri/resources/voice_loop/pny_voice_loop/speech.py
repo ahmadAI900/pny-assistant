@@ -175,7 +175,10 @@ class SharedWhisperSTTService(SegmentedSTTService):
             # Upper bound the turn logic waits for a transcript after speech
             # ends. Generous for slow CPUs; a faster transcript ends the wait.
             ttfs_p99_latency=1.5,
-            settings=self.Settings(model="base.en", language=Language.EN),
+            # The owner speaks English, Urdu and Hindi: no language is named,
+            # so Whisper detects it from the utterance (multilingual model,
+            # models.json). Naming one was wrong for two of the three.
+            settings=self.Settings(model="base", language=None),
             **kwargs,
         )
         self._shared_model = whisper_model
@@ -207,7 +210,8 @@ class SharedWhisperSTTService(SegmentedSTTService):
         return True
 
     def language_to_service_language(self, language: Language) -> str | None:
-        return "en"
+        # None = let the model detect it. There is no fixed language to map.
+        return None
 
     async def run_stt(self, audio: bytes) -> AsyncGenerator[Frame, None]:
         await self.start_processing_metrics()
@@ -216,8 +220,10 @@ class SharedWhisperSTTService(SegmentedSTTService):
         def transcribe() -> str:
             # Greedy decoding without timestamps: one short utterance per call,
             # and the answer should start as early as possible.
+            # No `language`: faster-whisper detects it. Forcing "en" was
+            # what made Urdu and Hindi come back as English gibberish.
             segments, _ = self._shared_model.transcribe(
-                audio_float, language="en", beam_size=1, without_timestamps=True,
+                audio_float, beam_size=1, without_timestamps=True,
                 condition_on_previous_text=False,
             )
             return " ".join(s.text.strip() for s in segments if s.no_speech_prob < 0.4).strip()

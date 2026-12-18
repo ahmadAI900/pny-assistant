@@ -18,7 +18,9 @@ from .errors import EXIT_MODEL_MISSING, EXIT_USAGE, FatalStartupError
 
 MANIFEST_PATH = Path(__file__).resolve().parent.parent / "models.json"
 
-STT_ID = "stt-faster-whisper-base-en"
+# Multilingual base, not base.en: the owner speaks English, Urdu and Hindi,
+# and an English-only model cannot hear the other two at all.
+STT_ID = "stt-faster-whisper-base"
 TTS_ID = "tts-pocket-tts-english"
 VOICE_PREFIX = "tts-voice-"
 VOICE_ROLE = "tts-voice"

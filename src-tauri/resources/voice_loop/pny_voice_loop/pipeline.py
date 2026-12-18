@@ -73,7 +73,10 @@ from .tools import OwedAnswer, RelayRTVIProcessor, ToolRelay, register_tools, to
 # who speaks into the answer arrives much quieter than in a silent room. With
 # the default a sentence at a thirtieth of its level was detected 1.5 s late
 # and one at a hundredth not at all (measured 06.10.2026, real pipeline).
-VAD_MIN_VOLUME = 0.5
+# Silero's own default is 0.6; 0.5 still dropped quiet speech, so a soft-spoken
+# turn never started. Smart Turn decides the end of the turn, so a lower floor
+# here only costs a little more silence being listened to, not accuracy.
+VAD_MIN_VOLUME = 0.3
 
 # What the JS client records and plays (WebSocketTransport defaults).
 AUDIO_IN_RATE = 16000
