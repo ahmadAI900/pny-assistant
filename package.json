@@ -27,6 +27,7 @@
   "scripts": {
     "dev": "node scripts/copy-face-assets.mjs && vite",
     "build": "node scripts/copy-face-assets.mjs && vite build",
+    "build:pnydive": "node scripts/build-pny-drive.mjs",
     "dev:mobile": "VITE_PNY_BUILD_TARGET=mobile vite",
     "build:mobile": "VITE_PNY_BUILD_TARGET=mobile vite build",
     "lint": "eslint .",

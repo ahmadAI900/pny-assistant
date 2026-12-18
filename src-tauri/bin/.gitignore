@@ -1,4 +1,4 @@
-# Bundled llama.cpp sidecar binaries are build artifacts, never committed.
+﻿# Bundled llama.cpp sidecar binaries are build artifacts, never committed.
 # Produced by scripts/build-llama.sh into pny-llama-server-<target-triple>[.exe]
 # plus the ggml/llama/mtmd/omp runtime DLLs it links against on Windows.
 # The old unprefixed name stays listed so a checkout from before GitHub #120
@@ -9,3 +9,4 @@ pny-llama-cvector-generator-*
 llama-server-*
 *.dll
 !.gitignore
+pny-drive-*
