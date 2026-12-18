@@ -156,4 +156,8 @@ export interface RouteRequest {
   now?: number
   /** Minimum time on a model before the same task may move it again. */
   dwellMs?: number
+  /** Models a provider just rate-limited, and until when (epoch ms). They are
+   *  ranked last so Auto falls back to another free or local model instead of
+   *  walking into the same 429 again. */
+  rateLimitedUntil?: Record<string, number>
 }

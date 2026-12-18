@@ -56,6 +56,7 @@ import { laneOf, currentLaneFacts } from "../lib/run-lane-of-model"
 import { yieldSilentRunsTo } from "../lib/silent-runs-yield"
 import { yieldSilentLocalRuns } from "../lib/silent-runs"
 import { autoRouteForSend } from "../lib/router/auto-route"
+import { useRouterStore } from "../stores/routerStore"
 import { resolveChatToolRoute, CHAT_TOOLS, noToolRanNote, type ChatToolRouteMsg } from "../lib/chat-tool-intent"
 import { localMediaToolsExist } from "../lib/mobile-tools"
 import { asksForLocalFiles, LOCAL_FILES_NOTICE } from "../lib/local-file-intent"
@@ -2167,6 +2168,16 @@ export function useChat() {
         // Helper-extracted so additional catch sites (useABCompare etc.)
         // can call the same translation without re-implementing it.
         syncOllamaHealthFromError(err)
+
+        // A 429 is the provider saying "not now". Remember the window so the
+        // next Auto decision passes this model over for another free or local
+        // one instead of walking into the same refusal. An empty wallet also
+        // answers 429, and no wait refills it, so it is left out.
+        const rateLimitStatus = (err as { status?: number } | null)?.status
+        const providerCode = err instanceof ProviderError ? err.code : undefined
+        if ((providerCode === 'rate_limit' || rateLimitStatus === 429) && providerCode !== 'credits_exhausted') {
+          useRouterStore.getState().noteRateLimit(activeModel, (err as { retryAfterMs?: number }).retryAfterMs)
+        }
 
         // The codes that already carry a finished sentence for the user. They
         // live on ProviderError, so this is a real `instanceof` narrowing

@@ -25,6 +25,8 @@ import type {
 
 export const DEFAULT_DWELL_MS = 10_000
 const KEEP_TOLERANCE = 1
+/** Enough to sink a rate-limited row below every real score (tiers are 1–5). */
+const RATE_LIMITED_PENALTY = 1000
 
 const MEDIA_TASKS: readonly TaskClass[] = ['image', 'video', 'voice']
 
@@ -50,6 +52,16 @@ function hasAll(meta: ModelMeta, caps: readonly Capability[]): boolean {
   return caps.every((c) => meta.capabilities.includes(c))
 }
 
+/**
+ * A model whose provider answered 429 is not a candidate until the wait the
+ * server named is over. Asking it again inside the window only burns a second
+ * refusal (and, on a per-account limit, delays the model that could answer).
+ */
+function isRateLimited(meta: ModelMeta, req: RouteRequest): boolean {
+  const until = req.rateLimitedUntil?.[meta.name]
+  return typeof until === 'number' && Number.isFinite(until) && until > (req.now ?? Date.now())
+}
+
 function scoreOf(meta: ModelMeta, req: RouteRequest): number {
   const { task } = req.guess
   let qWeight = 2
@@ -68,6 +80,7 @@ function scoreOf(meta: ModelMeta, req: RouteRequest): number {
   if (task === 'chat-complex' && (meta.contextTokens ?? 0) >= 32_000) score += 1
   if (task === 'chat-simple' && meta.paramsB != null && meta.paramsB <= 4) score += 1
   if (meta.cloud && meta.free) score += 1
+  if (isRateLimited(meta, req)) score -= RATE_LIMITED_PENALTY
   return score
 }
 
@@ -321,7 +334,8 @@ export function decideRoute(req: RouteRequest): RouteDecision {
     activeMeta &&
     activeFits &&
     best.name !== activeMeta.name &&
-    switchedRecently
+    switchedRecently &&
+    !isRateLimited(activeMeta, req)
   ) {
     return makeDecision(
       activeMeta,
@@ -336,6 +350,12 @@ export function decideRoute(req: RouteRequest): RouteDecision {
   const why: string[] = []
   if (relaxed) why.push(`No model has ${capText(required)} — requirements relaxed.`)
   const ranked = rank(fitting, req)
+  // Say it when the list had a rate-limited row and something else was taken:
+  // a silent skip looks like the model vanished.
+  const passedOver = fitting.filter((m) => m.name !== best.name && isRateLimited(m, req))
+  if (passedOver.length > 0 && !isRateLimited(best, req)) {
+    why.push(`Passed over ${passedOver.map((m) => m.label).join(', ')}: rate-limited a moment ago.`)
+  }
   if (best.name === activeMeta?.name) {
     return makeDecision(
       best,

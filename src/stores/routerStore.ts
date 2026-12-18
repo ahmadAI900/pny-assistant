@@ -28,6 +28,9 @@ interface RouterState extends RouterSettings {
   log: RouteLogEntry[]
   lastDecision: RouteDecision | null
   lastSwitch: LastSwitch | null
+  /** Models a provider just refused with 429, and until when (epoch ms).
+   *  Session-only: a rate limit outlives no restart worth keeping. */
+  rateLimitedUntil: Record<string, number>
 
   setAutoMode: (on: boolean) => void
   setPin: (task: TaskClass, model: string | null) => void
@@ -35,6 +38,9 @@ interface RouterState extends RouterSettings {
   setAlwaysOnModel: (model: string | null) => void
   setCloudFallback: (on: boolean) => void
   setMetaOverride: (name: string, patch: ModelMetaOverride | null) => void
+  /** Remember that `model` answered 429. `waitMs` comes from the server's
+   *  Retry-After when it sent one; otherwise a short default window. */
+  noteRateLimit: (model: string, waitMs?: number, now?: number) => void
   recordDecision: (
     decision: RouteDecision,
     opts?: { switched?: boolean; from?: string | null; at?: number },
@@ -45,6 +51,8 @@ interface RouterState extends RouterSettings {
 
 export const DEFAULT_VRAM_MARGIN_MIB = 1024
 const LOG_LIMIT = 20
+/** The wait when a 429 carried no Retry-After: one minute, the usual burst window. */
+export const DEFAULT_RATE_LIMIT_WAIT_MS = 60_000
 
 export const ROUTER_DEFAULTS: RouterSettings = {
   autoMode: true,
@@ -62,6 +70,7 @@ export const useRouterStore = create<RouterState>()(
       log: [],
       lastDecision: null,
       lastSwitch: null,
+      rateLimitedUntil: {},
 
       setAutoMode: (on) => set({ autoMode: on }),
 
@@ -90,6 +99,19 @@ export const useRouterStore = create<RouterState>()(
           return { metaOverrides: next }
         }),
 
+      noteRateLimit: (model, waitMs, now = Date.now()) =>
+        set((state) => {
+          const wait = typeof waitMs === 'number' && Number.isFinite(waitMs) && waitMs > 0
+            ? Math.min(waitMs, 60 * 60_000)
+            : DEFAULT_RATE_LIMIT_WAIT_MS
+          // Drop windows that already ran out, so the map cannot grow forever.
+          const kept = Object.fromEntries(
+            Object.entries(state.rateLimitedUntil).filter(([, until]) => until > now),
+          )
+          kept[model] = now + wait
+          return { rateLimitedUntil: kept }
+        }),
+
       recordDecision: (decision, opts = {}) =>
         set((state) => {
           const at = opts.at ?? Date.now()
@@ -114,6 +136,7 @@ export const useRouterStore = create<RouterState>()(
           lastDecision: null,
           lastSwitch: null,
           log: [],
+          rateLimitedUntil: {},
         }),
     }),
     {

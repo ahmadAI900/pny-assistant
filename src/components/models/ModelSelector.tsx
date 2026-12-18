@@ -3,10 +3,11 @@ import { yieldSilentLocalRuns } from '../../lib/silent-runs'
 import { usePopoverPlatz } from '../../hooks/usePopoverPlatz'
 import { useDismissOnEscape } from '../../hooks/useDismissOnEscape'
 import { motion, AnimatePresence } from 'framer-motion'
-import { AlertTriangle, Ban, ChevronDown, Loader2, Power, Settings as SettingsIcon, Wrench, X, Cloud } from 'lucide-react'
+import { AlertTriangle, Ban, ChevronDown, Loader2, Power, Settings as SettingsIcon, Star, Wrench, X, Cloud } from 'lucide-react'
 import { useModels } from '../../hooks/useModels'
 import { useModelStore } from '../../stores/modelStore'
 import { useProviderStore } from '../../stores/providerStore'
+import { useFavoriteModelsStore } from '../../stores/favoriteModelsStore'
 import { useSettingsStore } from '../../stores/settingsStore'
 import { useUIStore } from '../../stores/uiStore'
 import {
@@ -816,6 +817,8 @@ export const NO_MODEL_LISTED = `Your message needs a chat model, and none is lis
 // instead of the header. Header usage keeps the default downward/centered menu.
 export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy = null }: ModelSelectorProps = {}) {
   const { models, activeModel, setActiveModel, fetchModels } = useModels()
+  const favorites = useFavoriteModelsStore((s) => s.favorites)
+  const toggleFavorite = useFavoriteModelsStore((s) => s.toggle)
   const isModelLoading = useModelStore((s) => s.isModelLoading)
   // Welle 3, Listen-Ladezustand 3 von 4, und der einzige, den es vorher gar
   // nicht gab. `inventoryLoaded` ist die Frage „ist ueberhaupt schon einmal
@@ -2092,7 +2095,9 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
                     </div>
                   )}
 
-                  {freeFirst(groupModels, (m) => isFreeRow(m as { free?: boolean })).map((model: AIModel) => {
+                  {/* Starred rows lead their group, then free ones: the
+                      user's own choice first, the no-cost ones next. */}
+                  {freeFirst(freeFirst(groupModels, (m) => isFreeRow(m as { free?: boolean })), (m) => favorites.includes(m.name)).map((model: AIModel) => {
                     const modelDisplayName =
                       ('displayName' in model && model.displayName) || displayModelName(model.name)
                     // Fremde Kennungen tragen Pfadteile und Dateiendungen mit
@@ -2102,6 +2107,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
                     const modelProvider = ('provider' in model && model.provider) || 'ollama'
                     const providerBadge = getProviderBadge(model)
                     const isActive = model.name === activeModel
+                    const isFavorite = favorites.includes(model.name)
 
                     const isLmsRow = isLmStudioProvider(('providerName' in model && model.providerName) as string | undefined)
                     // Local Ollama row (provider 'ollama' or legacy no-provider) →
@@ -2178,6 +2184,21 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
                             <span className="truncate">{nameKopf}</span>
                             {nameEnde && <span className="shrink-0">{nameEnde}</span>}
                           </span>
+
+                          {/* B3: the star is the user's own short list. It
+                              must not select the model, so it stops the click
+                              and the key from reaching the row. */}
+                          <button
+                            type="button"
+                            onClick={(e) => { e.stopPropagation(); toggleFavorite(model.name) }}
+                            onKeyDown={(e) => e.stopPropagation()}
+                            aria-pressed={isFavorite}
+                            aria-label={isFavorite ? `Remove ${modelDisplayName} from favorites` : `Add ${modelDisplayName} to favorites`}
+                            title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                            className={`shrink-0 p-0.5 rounded transition-colors ${isFavorite ? 'text-pny-accent' : 'text-gray-600 hover:text-gray-400'}`}
+                          >
+                            <Star size={10} className={isFavorite ? 'fill-current' : ''} />
+                          </button>
 
                           {/* Marken aus dem Katalog: unzensiert gemessen, ohne
                               Credits. Dasselbe Bauteil wie in der

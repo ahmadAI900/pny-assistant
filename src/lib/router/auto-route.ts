@@ -150,6 +150,7 @@ export async function autoRouteForSend(input: AutoRouteInput): Promise<AutoRoute
       card: snapshotFromReading(reading),
       appMode,
       lastSwitch: router.lastSwitch,
+      rateLimitedUntil: router.rateLimitedUntil,
       now: at,
     })
 
