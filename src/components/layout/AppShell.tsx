@@ -8,6 +8,7 @@ import { RemoteCreateBar } from './RemoteCreateBar'
 import { StorageQuotaToast } from './StorageQuotaToast'
 import { Sidebar } from './Sidebar'
 import { ChatView } from '../chat/ChatView'
+import { PNYdiveView } from '../pny-dive/PNYdiveView'
 import { BackendSelector } from '../onboarding/BackendSelector'
 import { ErrorBoundary } from '../ui/ErrorBoundary'
 import { LazyView } from './LazyView'
@@ -1218,6 +1219,7 @@ export function AppShell() {
             {currentView === 'settings' && <LazyView load={loadSettingsPage} fallback={<SettingsSkeleton />} />}
             {currentView === 'create' && <LazyView load={loadCreateExperimental} fallback={<CreateSkeleton />} />}
             {currentView === 'voice' && <LazyView load={loadVoiceView} fallback={<VoiceSkeleton />} />}
+          {currentView === 'pny-dive' && <ErrorBoundary><PNYdiveView /></ErrorBoundary>}
           </main>
         </div>
       </div>

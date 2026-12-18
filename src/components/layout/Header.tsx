@@ -53,6 +53,7 @@ const NAV_TARGETS: readonly NavTarget[] = [
   // Voice has no cloud service yet, so with the Cloud switch on it goes the
   // way Benchmark and Models go.
   { id: 'voice', label: 'Voice', view: 'voice', localOnly: true },
+  { id: 'pny-dive', label: 'PNYdive', view: 'pny-dive', localOnly: true },
   { id: 'compare', label: 'Compare', view: null },
   { id: 'benchmark', label: 'Benchmark', view: 'benchmark', localOnly: true },
   // Neurons (P11, 3.0.9) left the header in 3.1.0: it is a plugin now, with

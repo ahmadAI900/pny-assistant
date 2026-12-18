@@ -1286,6 +1286,13 @@ pub fn run() {
             commands::voice_loop::voice_loop_requirements,
             #[cfg(desktop)]
             commands::voice_loop::voice_loop_install,
+            // PNYdive (Phase 6): our DeskDive fork as a child process.
+            #[cfg(desktop)]
+            commands::pny_drive::pny_dive_status,
+            #[cfg(desktop)]
+            commands::pny_drive::pny_dive_start,
+            #[cfg(desktop)]
+            commands::pny_drive::pny_dive_stop,
             #[cfg(desktop)]
             commands::voice_loop::voice_loop_voice_status,
             #[cfg(desktop)]

@@ -55,9 +55,10 @@
       "resources/abliterate/requirements.txt",
       "resources/abliterate/constraints.txt"
     ],
-    "externalBin": [
-      "bin/pny-llama-server"
-    ],
+  "externalBin": [
+    "bin/pny-llama-server",
+    "bin/pny-drive"
+  ],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

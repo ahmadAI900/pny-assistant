@@ -20,7 +20,8 @@
   "bundle": {
     "externalBin": [
       "bin/pny-llama-server",
-      "bin/pny-llama-cvector-generator"
+      "bin/pny-llama-cvector-generator",
+      "bin/pny-drive"
     ],
     "resources": {
       "resources/whisper_server.py": "resources/whisper_server.py",

@@ -297,6 +297,9 @@ mod ollama_default_base_tests {
 
 pub struct AppState {
     pub comfy_process: Mutex<Option<Child>>,
+    /// PNYdive, our DeskDive fork (`commands::pny_drive`). `None` until the
+    /// PNYdive screen starts it; reaped in `shutdown_subprocesses`.
+    pub pny_dive: Mutex<Option<crate::commands::pny_drive::PnyDiveChild>>,
     /// Child handle for an Ollama daemon PNY spawned itself (a user bug, Discord
     /// 2026-05-23 #help-chat). The Drop impl below kills the tree on shutdown
     /// so `ollama.exe` doesn't linger eating ~200 MB after the tray quit.
@@ -551,6 +554,7 @@ impl AppState {
 
         Self {
             comfy_process: Mutex::new(None),
+            pny_dive: Mutex::new(None),
             ollama_process: Arc::new(Mutex::new(None)),
             bundled_engine: Mutex::new(None),
             engine_stop_requested: AtomicBool::new(false),
@@ -723,6 +727,15 @@ impl AppState {
         // The kill itself takes the slot and walks the tree; see
         // `remote::shutdown_tunnel`.
         crate::commands::remote::shutdown_tunnel(&self.remote);
+
+        // PNYdive: the HUD session is ours, so it ends with us (the Windows
+        // job object also takes it on a hard kill; this is the orderly path).
+        if let Ok(mut pny_dive) = self.pny_dive.lock() {
+            if let Some(mut running) = pny_dive.take() {
+                let _ = running.child.kill();
+                let _ = running.child.wait();
+            }
+        }
 
         // Windows: every sandboxed process ends, then PNY's saved keys open,
         // so an older PNY reads them after a downgrade (commands/secret.rs,

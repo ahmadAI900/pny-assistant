@@ -20,6 +20,8 @@ pub mod comfy_ws;
 // Cargo.toml, and a phone has nothing for it to act on.
 #[cfg(desktop)]
 pub mod computer;
+// PNYdive, our DeskDive fork as a child process (Phase 6).
+pub mod pny_drive;
 pub mod custom_models;
 pub mod download;
 // The same download commands on a phone, where the transfer belongs to the
