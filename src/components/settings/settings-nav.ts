@@ -79,7 +79,7 @@ export function sectionsFor(tab: SettingsTab, flags: SettingsSectionFlags): stri
   switch (tab) {
     case 'general':
       return [
-        'LU Cloud Account',
+        'PNY Cloud Account',
         'Content policy',
         'Cloud API Keys',
         'Appearance',

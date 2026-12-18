@@ -25,6 +25,7 @@ export function cloudModelRow(pm: ProviderModel): CloudModel {
     type: 'text',
     provider: pm.provider,
     providerName: pm.providerName,
+    free: pm.free,
     ...(pm.entryId ? { providerEntry: pm.entryId } : {}),
     contextLength: pm.contextLength,
     supportsTools: pm.supportsTools,
@@ -38,7 +39,7 @@ export function cloudModelRow(pm: ProviderModel): CloudModel {
     effortLocal: pm.effortLocal,
     declaredContext: pm.declaredContext,
     creditRates: pm.creditRates,
-    // Friendly server label (LU Cloud). Pickers prefer it over the raw id.
+    // Friendly server label (PNY Cloud). Pickers prefer it over the raw id.
     displayName: pm.name !== pm.id ? pm.name : undefined,
   }
 }

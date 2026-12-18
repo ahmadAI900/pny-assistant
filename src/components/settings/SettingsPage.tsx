@@ -1628,7 +1628,7 @@ function CodexAgentSettings() {
           Bypass really bypasses. Always shown, because it governs Agent mode
           too, which ignores the Codex-only toggle above. */}
       <InlineToggle
-        label="Also confirm shell & code when Agent or Coding runs on an LU Cloud model (off by default, and it asks in Bypass too)"
+        label="Also confirm shell & code when Agent or Coding runs on an PNY Cloud model (off by default, and it asks in Bypass too)"
         enabled={settings.codexCloudConfirmOptIn}
         onChange={() => updateSettings({ codexCloudConfirmOptIn: !settings.codexCloudConfirmOptIn })}
       />
@@ -1993,7 +1993,7 @@ export function SettingsPage() {
 
         {/* ── General tab ──────────────────────────────── */}
         {tab === 'general' && (<>
-          <Section title="LU Cloud Account" defaultOpen>
+          <Section title="PNY Cloud Account" defaultOpen>
             <AccountPanel />
             {/* Local-mode discovery layer (2.5.8): the locked Create tabs +
                 hosted-model rows. The teaser sheet's "Don't show Cloud
@@ -2132,7 +2132,7 @@ export function SettingsPage() {
             <div className="flex items-center justify-between">
               <span
                 className="t-micro text-gray-700 dark:text-gray-400"
-                title="Most tokens a model may spend thinking while Think is on. 0 = auto. Used by the PNY Engine and Anthropic; Ollama, LM Studio, other OpenAI-compatible servers and LU Cloud have no token budget and ignore it."
+                title="Most tokens a model may spend thinking while Think is on. 0 = auto. Used by the PNY Engine and Anthropic; Ollama, LM Studio, other OpenAI-compatible servers and PNY Cloud have no token budget and ignore it."
               >Think budget</span>
               <input
                 aria-label="Think budget"
@@ -2334,8 +2334,8 @@ export function SettingsPage() {
                   <div>
                     <p className="text-gray-700 dark:text-gray-300 font-medium mb-0.5">Local by default.</p>
                     <p>Chat, agent runs, image &amp; video generation all execute on your machine. PNY has no analytics kit and sends no crash reports.</p>
-                    <p className="mt-1">On its own PNY uses the network for two things. It asks GitHub Releases for a new version a few seconds after start and at most every six hours after that; a new version is downloaded in the background unless you switch that off under Updates, and installing always needs your click. And it counts each press of the Cloud switch with LU Labs: which way it was pressed, platform and app version, no identifier. A click on a way into LU Cloud counts the same way (a model, a plan, a pack, the sign in, or hiding the Cloud features), never which model.</p>
-                    <p className="mt-1">While you are signed in to LU Cloud, the app also checks your account at lu-labs.ai every five minutes, and a press of the Cloud switch is counted for your account as well.</p>
+                    <p className="mt-1">On its own PNY uses the network for two things. It asks GitHub Releases for a new version a few seconds after start and at most every six hours after that; a new version is downloaded in the background unless you switch that off under Updates, and installing always needs your click. And it counts each press of the Cloud switch with LU Labs: which way it was pressed, platform and app version, no identifier. A click on a way into PNY Cloud counts the same way (a model, a plan, a pack, the sign in, or hiding the Cloud features), never which model.</p>
+                    <p className="mt-1">While you are signed in to PNY Cloud, the app also checks your account at lu-labs.ai every five minutes, and a press of the Cloud switch is counted for your account as well.</p>
                     <p className="mt-1">Everything else that goes online you start yourself: model and engine downloads, cloud providers you set up with your own API keys, web search in agent runs, and Remote Access.</p>
                   </div>
                 </div>
@@ -2649,7 +2649,7 @@ export function SettingsPage() {
                   </div>
                   <span className="t-micro text-gray-500 mt-1 block" data-testid="search-provider-hint">
                     {SEARCH_PROVIDERS.find(p => p.id === normalizeSearchProvider(settings.searchProvider))?.hint}
-                    {' '}Searches run on this computer, also for LU Cloud chats. Keys stay on this computer.
+                    {' '}Searches run on this computer, also for PNY Cloud chats. Keys stay on this computer.
                   </span>
                 </div>
                 <div data-testid="web-strict-urls">

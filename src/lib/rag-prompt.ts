@@ -17,7 +17,7 @@
  * front of the whole conversation, so a suffix there still cost the cache every
  * message of the chat. The block now rides in the turn note behind the newest
  * user message (lib/turn-context.ts). A user turn is, like the system message,
- * something Ollama, the built-in engine, LM Studio and LU Cloud all take, so
+ * something Ollama, the built-in engine, LM Studio and PNY Cloud all take, so
  * Document Chat still works in Cloud mode.
  */
 

@@ -1,5 +1,5 @@
 /**
- * Bug hunt 01.10.2026 (H5). With no Max Tokens set, the desktop sent LU Cloud
+ * Bug hunt 01.10.2026 (H5). With no Max Tokens set, the desktop sent PNY Cloud
  * its own fallback budget, up to 32768. The server reads any max_tokens as the
  * user's wish, so a free Flash request reserved prompt + 32768 where the web
  * reserves prompt + 8192 for the same message, and fell over to credits while
@@ -41,7 +41,7 @@ async function sentBody(id: 'pny-cloud' | 'openai', maxTokens?: number): Promise
   return JSON.parse(bodies[0])
 }
 
-describe('the output budget sent to LU Cloud', () => {
+describe('the output budget sent to PNY Cloud', () => {
   it('is left to the server when the user set none', async () => {
     expect(await sentBody('pny-cloud')).not.toHaveProperty('max_tokens')
   })

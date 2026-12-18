@@ -10,7 +10,7 @@
  * false: resolveToolSupport returns 'hermes' in exactly that case, not 'none',
  * and the prompt transport drives the model perfectly well. That path is how
  * small Ollama models have run Agent and Code since 2.5.3, and it is the same
- * trick LU Cloud does server-side for the unrestricted fine-tunes.
+ * trick PNY Cloud does server-side for the unrestricted fine-tunes.
  *
  * So the badge was contradicting the code that actually runs the turn: the
  * model stayed selectable (the list filter uses canUseTools, which is
@@ -80,7 +80,7 @@ describe('a local model that declares no native tools is still tool capable', ()
 
   it('only a CLOUD model that declares no tools is genuinely none', () => {
     // There the prompt translation already happens server-side, so a `false`
-    // from LU Cloud means the model cannot be driven at all and retrying
+    // from PNY Cloud means the model cannot be driven at all and retrying
     // client-side would only burn the user's tokens.
     expect(resolveToolSupport({ name: 'pny-cloud::some-model', supportsTools: false })).toBe('none')
     expect(canUseTools({ name: 'pny-cloud::some-model', supportsTools: false })).toBe(false)

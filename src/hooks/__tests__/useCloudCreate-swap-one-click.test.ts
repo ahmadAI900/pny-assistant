@@ -174,7 +174,7 @@ describe('the video job of the chain', () => {
   it('without the account switch: Coming soon, nothing goes up', async () => {
     useCharacterHubReleaseStore.setState({ fromMe: false, fromCatalog: null })
     ready()
-    await expect(buildSwapVideoSubmit('scail-2')).rejects.toThrow('Swap Character is coming soon to your LU Cloud.')
+    await expect(buildSwapVideoSubmit('scail-2')).rejects.toThrow('Swap Character is coming soon to your PNY Cloud.')
     expect(steps).toEqual([])
   })
 

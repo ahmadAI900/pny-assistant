@@ -4,7 +4,7 @@
  * The case of 15.11.2026 (PNY-Admin Wecker, web-1 metadata only, no chat
  * content): a desktop agent on direct/deepseek-v4.1-flash ran 70 minutes,
  * 535 requests, 524 of them ending in tool calls, 8 finished answers, about
- * 125k input per request (peak 298k), ~729k credits. LU Cloud cut two steps
+ * 125k input per request (peak 298k), ~729k credits. PNY Cloud cut two steps
  * for repeating (chat.loop_stopped), and the work went on after both.
  *
  * Driven through the real `useAgentChat().sendAgentMessage`, only the network
@@ -70,7 +70,7 @@ const RATES = { inputPerMillion: 20_000, outputPerMillion: 60_000 }
 let requests = 0
 /** Characters of `messages` in each request the app sent. */
 let sentChars: number[] = []
-/** Requests LU Cloud cuts for repeating, by number. */
+/** Requests PNY Cloud cuts for repeating, by number. */
 let cutAt = new Set<number>()
 /** Input the server reports for request i: ~125k, once 298k. */
 const reported = (i: number) => (i === 6 ? 298_000 : 118_000 + ((i * 7919) % 14_000))
@@ -164,7 +164,7 @@ describe('15.11.2026: an agent run of that shape stops', () => {
     expect(Math.max(...sentChars)).toBeLessThan(capChars)
   })
 
-  it('LU Cloud cuts a step for repeating: one more attempt, and the second cut ends the run with its sentence', { timeout: 60_000 }, async () => {
+  it('PNY Cloud cuts a step for repeating: one more attempt, and the second cut ends the run with its sentence', { timeout: 60_000 }, async () => {
     cutAt = new Set([3, 6])
     const { runAnswer } = await run()
     // 1, 2, cut 3, retry 4, 5, cut 6: and nothing after.

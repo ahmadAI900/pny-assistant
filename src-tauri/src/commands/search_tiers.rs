@@ -10,7 +10,7 @@
 //!    failure, never an empty result.
 //! 6. Wikipedia, always with a User-Agent (Wikimedia answers 403 without one).
 //!
-//! Everything runs in the app on the user's computer. A chat on LU Cloud asks
+//! Everything runs in the app on the user's computer. A chat on PNY Cloud asks
 //! for the tool like any other model would, and the app runs it here
 //! (`builtin-tools.ts`, `executeWebSearch`), so no server pays for a search.
 //!

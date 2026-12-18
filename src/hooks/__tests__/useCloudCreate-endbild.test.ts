@@ -1,5 +1,5 @@
 /**
- * B38 (Discord 30.10.2026): Animate in LU Cloud mit Start- UND
+ * B38 (Discord 30.10.2026): Animate in PNY Cloud mit Start- UND
  * Endbild. Die Studio-Modelle mit last_image im Anbieter-Schema (Wan 3.0,
  * Seedance 2.5, LTX 2.5, MiniMax H3) bekommen das Endbild als
  * last_image_path, eigener Upload. Ein Modell ohne dieses Feld bekommt es nie.

@@ -39,7 +39,7 @@ export const STORE_KEYS = [
   'pny-assistant-voice', 'pny-benchmark-store', 'pny-update-checker-v2',
   'rag-store', 'workflow-store', 'pny-cloud-catalog', 'pny-cloud-gate',
   'pny_cloud_notice', 'pny_comfy_notice', 'pny-assistant-model-health',
-  // 3.0.8: which LU Cloud outage sentence was closed (stores/cloudOutageStore).
+  // 3.0.8: which PNY Cloud outage sentence was closed (stores/cloudOutageStore).
   'pny-cloud-outage',
   // Neuron tweaker slider values per model and persona (3.0.9, P11).
   'pny-neuron-tweaker',

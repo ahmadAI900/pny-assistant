@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * A49 in the Code tab (Coding Agent): LU Cloud ends the run itself with HTTP
+ * A49 in the Code tab (Coding Agent): PNY Cloud ends the run itself with HTTP
  * 409 and `agent_loop_detected` or `agent_run_limit`. Until now that read
  * "Error: [agent_loop_detected] HTTP 409 agent stopped: ..." with an error
  * field. Now, as in the Agent tab (cloud-agent-stop-a49.test.ts): what was
@@ -146,12 +146,12 @@ for (const code of Object.keys(STOPS) as Code[]) {
   })
 }
 
-it('Code tab: a /loop pass LU Cloud ended does not start the next pass', { timeout: 60_000 }, async () => {
+it('Code tab: a /loop pass PNY Cloud ended does not start the next pass', { timeout: 60_000 }, async () => {
   stopCode = 'agent_loop_detected'
   stopAt = 2
   const { convId, visible } = await send('/loop 1s go through the build logs and fix the nightly build')
   const before = requests
-  expect(visible.some((m) => /The loop stopped because the run was ended by LU Cloud/.test(m.content))).toBe(true)
+  expect(visible.some((m) => /The loop stopped because the run was ended by PNY Cloud/.test(m.content))).toBe(true)
   expect(useAgentLoopStore.getState().loops[convId]).toBeUndefined()
   await new Promise((r) => setTimeout(r, 1_500))
   expect(requests).toBe(before)

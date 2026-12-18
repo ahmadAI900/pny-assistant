@@ -55,7 +55,7 @@ export function pickForMode(
   appMode: AppMode,
   /**
    * The model the user asked for by name on the way into this mode, e.g. the
-   * LU Cloud row they clicked in the local-mode picker. Nebenbefund 1 of the
+   * PNY Cloud row they clicked in the local-mode picker. Nebenbefund 1 of the
    * R10 re-measure (2026-08-30): clicking "DeepSeek V3.2" landed on Kimi K3,
    * clicking "DeepSeek R1" landed on DeepSeek V4 Flash 0731. The rows carried
    * no identity at all, so every one of them merely opened the cloud gate and

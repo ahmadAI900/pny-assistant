@@ -65,7 +65,7 @@ export interface SlotView {
 export function providerSlotView(id: ProviderId, config: ProviderConfig): SlotView {
   if (id === 'pny-cloud') {
     return {
-      label: config.name || 'LU Cloud',
+      label: config.name || 'PNY Cloud',
       presetId: null,
       endpointEditable: false,
       needsKey: false,
@@ -120,6 +120,9 @@ export function ProviderSettings() {
     openaiEntries, addOpenAIEntry, updateOpenAIEntry, setOpenAIEntryApiKey,
   } = useProviderStore()
   const [dropdownOpen, setDropdownOpen] = useState(false)
+  // The Add Provider list grows with every vendor; a short filter keeps it
+  // usable without scrolling. Cleared whenever the list closes.
+  const [providerQuery, setProviderQuery] = useState('')
   const dropdownRef = useRef<HTMLDivElement>(null)
   const dropdown = usePopoverPlatz(dropdownRef, dropdownOpen, { deckel: 224 })
   const [testing, setTesting] = useState<ProviderId | null>(null)
@@ -585,9 +588,12 @@ export function ProviderSettings() {
     setStartingLmStudioServer(false)
   }
 
-  // Group presets for the "Add provider" dropdown
-  const localPresets = PROVIDER_PRESETS.filter(p => p.isLocal)
-  const cloudPresets = PROVIDER_PRESETS.filter(p => !p.isLocal)
+  // Group presets for the "Add provider" dropdown, filtered by the search box
+  const query = providerQuery.trim().toLowerCase()
+  const matchesQuery = (p: typeof PROVIDER_PRESETS[0]) =>
+    !query || p.name.toLowerCase().includes(query) || p.baseUrl.toLowerCase().includes(query)
+  const localPresets = PROVIDER_PRESETS.filter(p => p.isLocal && matchesQuery(p))
+  const cloudPresets = PROVIDER_PRESETS.filter(p => !p.isLocal && matchesQuery(p))
 
   const noBackend = enabledProviderIds.length === 0 && !openaiEntries.some((e) => e.enabled)
 
@@ -716,7 +722,7 @@ export function ProviderSettings() {
             {isExpanded && (
               <div className="px-2 pb-2 space-y-1.5 border-t border-white/[0.04]">
                 {/* Endpoint, an edit box only where editing it does something.
-                    The built-in engine and LU Cloud both run on an address the
+                    The built-in engine and PNY Cloud both run on an address the
                     app pins, so they show it instead of pretending. */}
                 {!view.endpointEditable ? (
                   <div className="pt-1.5 space-y-0.5">
@@ -957,7 +963,10 @@ export function ProviderSettings() {
       {/* Add Provider Dropdown */}
       <div className="relative">
         <button
-          onClick={() => setDropdownOpen(!dropdownOpen)}
+          onClick={() => {
+            if (dropdownOpen) setProviderQuery('')
+            setDropdownOpen(!dropdownOpen)
+          }}
           className="w-full flex items-center justify-center gap-1.5 px-2 py-1 rounded bg-white/5 border border-white/8 text-[0.65rem] text-gray-500 hover:text-gray-300 hover:border-white/15 transition-colors"
         >
           <Plus size={10} />
@@ -974,6 +983,16 @@ export function ProviderSettings() {
             mit 5,02:1. */}
         {dropdownOpen && (
           <div ref={dropdownRef} style={dropdown.style} className={`absolute z-50 w-full pny-elevated rounded-lg overflow-y-auto scrollbar-thin ${dropdown.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
+            <div className="p-1.5 border-b border-white/[0.06]">
+              <input
+                autoFocus
+                value={providerQuery}
+                onChange={(e) => setProviderQuery(e.target.value)}
+                placeholder="Search providers"
+                aria-label="Search providers"
+                className="w-full px-2 py-1 rounded bg-white/5 border border-white/8 text-[0.65rem] text-gray-300 placeholder:text-gray-600 focus:outline-none focus:border-pny-accent/50"
+              />
+            </div>
             {/* Local group */}
             <div className="px-2.5 py-1 text-[0.5rem] uppercase tracking-wider text-gray-600 font-semibold">Local</div>
             {localPresets.map(preset => {
@@ -988,9 +1007,12 @@ export function ProviderSettings() {
                     isActive ? 'bg-white/10 text-white' : 'text-gray-300 hover:bg-white/5'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="font-medium">{preset.name}</span>
-                    {isActive && <span className="text-[0.5rem] text-green-700 dark:text-green-400">Active</span>}
+                    <span className="flex items-center gap-1.5 shrink-0">
+                      {preset.freeTier && <span className="text-[0.5rem] text-emerald-600 dark:text-emerald-300">Free models</span>}
+                      {isActive && <span className="text-[0.5rem] text-green-700 dark:text-green-400">Active</span>}
+                    </span>
                   </div>
                   {presetAddress(preset) && <span className="block text-[0.55rem] text-gray-500 font-mono">{presetAddress(preset)}</span>}
                 </button>
@@ -1011,9 +1033,12 @@ export function ProviderSettings() {
                     isActive ? 'bg-white/10 text-white' : 'text-gray-300 hover:bg-white/5'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="font-medium">{preset.name}</span>
-                    {isActive && <span className="text-[0.5rem] text-green-700 dark:text-green-400">Active</span>}
+                    <span className="flex items-center gap-1.5 shrink-0">
+                      {preset.freeTier && <span className="text-[0.5rem] text-emerald-600 dark:text-emerald-300">Free models</span>}
+                      {isActive && <span className="text-[0.5rem] text-green-700 dark:text-green-400">Active</span>}
+                    </span>
                   </div>
                   {presetAddress(preset) && <span className="block text-[0.55rem] text-gray-500 font-mono">{presetAddress(preset)}</span>}
                 </button>

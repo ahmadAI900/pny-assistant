@@ -4,7 +4,7 @@
 //! Service (GNOME Keyring, KWallet 6, KeePassXC), and `secret_linux` uses it
 //! whenever one answers. A tiling-WM setup, a minimal install or a fresh
 //! Omarchy box may have none, and before this the HF token, the provider keys
-//! and the LU Cloud session could then not be stored by Rust at all.
+//! and the PNY Cloud session could then not be stored by Rust at all.
 //!
 //! This is the same posture `huggingface-cli` takes with
 //! `~/.cache/huggingface/token`, and ssh with `~/.ssh/id_*`: one JSON object

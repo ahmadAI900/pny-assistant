@@ -95,14 +95,14 @@ describe('deleteAccount', () => {
   })
 
   it('session expired: the token could not be renewed and the device holds no session any more', async () => {
-    h.getAccessToken.mockRejectedValue(new Error('LU Cloud unreachable. Check your connection.'))
+    h.getAccessToken.mockRejectedValue(new Error('PNY Cloud unreachable. Check your connection.'))
     h.savedSessionUser.mockResolvedValue(null)
     expect((await reasonOf(deleteAccount(online))).reason).toBe('not-signed-in')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
   it('offline: the token could not be renewed but the session is still on the device', async () => {
-    h.getAccessToken.mockRejectedValue(new Error('LU Cloud unreachable. Check your connection.'))
+    h.getAccessToken.mockRejectedValue(new Error('PNY Cloud unreachable. Check your connection.'))
     expect((await reasonOf(deleteAccount(online))).reason).toBe('offline')
   })
 

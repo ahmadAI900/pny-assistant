@@ -156,14 +156,14 @@ export function checkPeople(model: string, rows: readonly PersonRow[], available
 }
 
 /** The line at Create when no model the user can pick here fits: where it
- *  can run instead (local mode: LU Cloud). */
+ *  can run instead (local mode: PNY Cloud). */
 export function peopleElsewhere(rows: readonly PersonRow[], local: boolean, available: readonly string[]): string | null {
   const n = Math.max(1, rows.length)
   const later = rows.some((r) => r.later)
   if (later && !available.some((id) => swapCan(id).later)) {
     return 'No model in this app takes a person who walks in later. Start the clip once they are in, then tap them.'
   }
-  if (local && n > swapCan(SWAP_LOCAL_MODEL).people) return `${n} people at once run on LU Cloud (SCAIL-2 takes up to 3).`
+  if (local && n > swapCan(SWAP_LOCAL_MODEL).people) return `${n} people at once run on PNY Cloud (SCAIL-2 takes up to 3).`
   return null
 }
 

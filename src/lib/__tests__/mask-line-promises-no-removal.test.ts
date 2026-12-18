@@ -10,8 +10,8 @@ describe('the line under a painted mask', () => {
     expect(`${MASK_READY_LINE} ${MASK_PROMPT_PLACEHOLDER}`).not.toMatch(/\bremove\b/i)
   })
 
-  it('names Erase on LU Cloud where cloud tools are shown', () => {
-    expect(maskReadyLine(true)).toContain('Erase on LU Cloud')
+  it('names Erase on PNY Cloud where cloud tools are shown', () => {
+    expect(maskReadyLine(true)).toContain('Erase on PNY Cloud')
   })
 
   it('names no cloud tool when cloud features are off', () => {

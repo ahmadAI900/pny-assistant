@@ -1,4 +1,4 @@
-// The LU Cloud line in Create, for the run on screen whose local model does
+// The PNY Cloud line in Create, for the run on screen whose local model does
 // not fit (lib/cloud-offer.ts: createOfferReason). It stands with the other
 // quiet lines above the stage and can be closed for the session.
 //

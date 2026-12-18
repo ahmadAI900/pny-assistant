@@ -68,7 +68,7 @@ import {
  *
  * It used to be, and it moved nothing on the paid default path: the
  * OpenAI-compatible body has no field for it, and `openai-provider.ts` never
- * reads `options.topK` at all, so on LU Cloud and on this app's own engine the
+ * reads `options.topK` at all, so on PNY Cloud and on this app's own engine the
  * slider was a dead control with no feedback. The same value also had two
  * scales, `0..200` here against `1..100` on the settings page, so this popup
  * could write a 150 that the other control cannot even display.

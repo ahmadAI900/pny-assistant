@@ -35,7 +35,7 @@ import type { ProviderConfig } from '../providers/types'
 function makeConfig(overrides: Partial<ProviderConfig> = {}): ProviderConfig {
   return {
     id: 'pny-cloud',
-    name: 'LU Cloud',
+    name: 'PNY Cloud',
     enabled: true,
     baseUrl: 'https://lu-labs.ai/api/inference/v1',
     apiKey: 'test-key',

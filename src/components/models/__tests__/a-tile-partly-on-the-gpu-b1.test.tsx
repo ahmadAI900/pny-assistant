@@ -2,7 +2,7 @@
 /**
  * B1 (07.12.2026, fresh install on purple: 16 GB card, 31 GB RAM). The Qwen 4
  * entry under "Start here" read "Runs on CPU, slower" and, under it, "Too big
- * for this graphics card ... Try LU Cloud", while the model answered in 15 s.
+ * for this graphics card ... Try PNY Cloud", while the model answered in 15 s.
  * The tile compared the card alone with 21.1 GB. A chat tile now says one
  * thing: what really happens. Half or more on the card and the rest in RAM is
  * "Partly on the GPU", with no cloud line. Past that, the old verdict and the

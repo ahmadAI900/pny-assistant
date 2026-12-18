@@ -4,7 +4,7 @@
 //
 // Both states have the same build, as David asked for after the mocks:
 //
-//   LU Cloud · Signed in            Local · PNY Engine
+//   PNY Cloud · Signed in            Local · PNY Engine
 //   ● Hosted Pro plan · active      ● Qwen3 8B · ready
 //   1,240 credits left              Memory 9.2 of 24 GB
 //   Plan & Credits…                 Models…
@@ -45,15 +45,15 @@ export function planName(tier: string): string {
 
 export function cloudTrayStatus(c: TrayCloudInput): TrayStatus {
   if (c.probing) {
-    return { lines: [{ text: 'LU Cloud · Connecting…' }, { text: 'Plan …', dot: 'grey' }, { text: 'Credits …' }], action: 'plan' }
+    return { lines: [{ text: 'PNY Cloud · Connecting…' }, { text: 'Plan …', dot: 'grey' }, { text: 'Credits …' }], action: 'plan' }
   }
   if (!c.signedIn) {
     return {
-      lines: [{ text: 'LU Cloud · Signed out' }, { text: 'No plan', dot: 'grey' }, { text: 'Sign in under Plan & Credits' }],
+      lines: [{ text: 'PNY Cloud · Signed out' }, { text: 'No plan', dot: 'grey' }, { text: 'Sign in under Plan & Credits' }],
       action: 'plan',
     }
   }
-  const lines: TrayLine[] = [{ text: 'LU Cloud · Signed in' }]
+  const lines: TrayLine[] = [{ text: 'PNY Cloud · Signed in' }]
   if (c.pastDue) {
     lines.push({ text: `${c.tier ? `${planName(c.tier)} plan` : 'Plan'} · payment failed`, dot: 'amber' })
   } else if (c.licenseActive && c.tier) {

@@ -115,7 +115,7 @@ describe('tray sync (T2)', () => {
     )
     const s = currentTrayStatus()
     expect(s.action).toBe('plan')
-    expect(s.lines.map((l) => l.text)).toEqual(['LU Cloud · Signed in', 'Hosted Pro plan · active', '1,240 credits left'])
+    expect(s.lines.map((l) => l.text)).toEqual(['PNY Cloud · Signed in', 'Hosted Pro plan · active', '1,240 credits left'])
     expect(JSON.stringify(s)).not.toContain('@')
   })
 

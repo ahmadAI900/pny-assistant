@@ -21,7 +21,7 @@ export interface StudioQuoteParams {
 }
 
 const OLDER_SERVER_MESSAGE =
-  'This feature needs a newer LU Cloud server. Try again later.'
+  'This feature needs a newer PNY Cloud server. Try again later.'
 
 /** Thrown on a 409 from `/api/jobs/studio-quote` (`code: 'quote_changed'`):
  *  the price this call asked about is stale, and `credits` carries the

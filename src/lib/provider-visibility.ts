@@ -6,7 +6,7 @@
  * the red "Disable" button on the LM Studio card removed the card from the
  * list. The list only ever rendered ENABLED providers, so the control that
  * turned a provider off also deleted the only place that could turn it back
- * on. What was left was LU Cloud, `activeModel` on null, and a chat picker
+ * on. What was left was PNY Cloud, `activeModel` on null, and a chat picker
  * saying "No models available" with nothing to press.
  *
  * The rule here is small on purpose: a provider the USER switched off keeps

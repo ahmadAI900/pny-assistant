@@ -15,7 +15,7 @@ import { isMobile } from './device-kind'
  * Tools of the catalog that have nothing to run on a phone: the shell and the
  * pull request helper built on it, the screen capture, and the two media
  * tools whose executors drive local ComfyUI or MLX. Media on a phone is made
- * in Create through LU Cloud; the agent tools have no cloud branch.
+ * in Create through PNY Cloud; the agent tools have no cloud branch.
  */
 export const MOBILE_REMOVED_TOOLS: ReadonlySet<string> = new Set([
   'shell_execute',

@@ -3,7 +3,7 @@
  * word for word, the app's own only as a fallback, and that one claims nothing
  * it cannot know.
  *
- * 09.10.2026: LU Cloud began to answer the limit one model has for all
+ * 09.10.2026: PNY Cloud began to answer the limit one model has for all
  * customers together with a finished sentence. The agent replaced it with
  * "The server is limiting how many requests this account may send", which
  * blamed the customer's account for a limit that was not theirs.

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * 3.1.7: the LU Cloud credits left on the phone, in Chat and Agent (one composer, ChatPage). The figure sits at
+ * 3.1.7: the PNY Cloud credits left on the phone, in Chat and Agent (one composer, ChatPage). The figure sits at
  * the end of the settings button under the field, where the state of the chat is (prompt v2), and is never cut
  * off by a long model name. Red when short. Empty: a warning chip above the field, the one place prompt v2 keeps
  * for a warning that wants a tap, leading to the account page.

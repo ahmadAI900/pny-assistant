@@ -1,4 +1,4 @@
-// A character trained in LU Cloud, brought onto the local shelf. The local
+// A character trained in PNY Cloud, brought onto the local shelf. The local
 // shelf knows a character by the trainer's file name, char_<trigger>_zimage,
 // so the backend (commands/character_files.rs) saves the weights under that
 // name in this host's LoRA folder and reads their header first.
@@ -29,7 +29,7 @@ export function canUseLocally(lora: Pick<CloudLora, 'base_family'>): boolean {
 }
 
 export const ONLY_ZIMAGE_LOCALLY =
-  'Only Z-Image characters run locally. This one was trained for another model, so it stays in LU Cloud.'
+  'Only Z-Image characters run locally. This one was trained for another model, so it stays in PNY Cloud.'
 
 /** The fixed label on a cloud character of another family (3.0.8). */
 export const CLOUD_ONLY_LABEL = 'Cloud only'
@@ -37,7 +37,7 @@ export const CLOUD_ONLY_LABEL = 'Cloud only'
 /** Under the model pick of cloud training (3.0.8): which characters can come
  *  to this computer is said before the training, not after it. */
 export const CLOUD_TRAINING_FAMILY_NOTE =
-  'Characters trained on Flux or Qwen run in LU Cloud only. Pick Z-Image to use the character on your machine too.'
+  'Characters trained on Flux or Qwen run in PNY Cloud only. Pick Z-Image to use the character on your machine too.'
 
 /** Under the local trainer (GH #210, 31.10.2026): a tester on Qwen-Image
  *  2.1 read the finished Z-Image character as the wrong model trained. Since
@@ -51,7 +51,7 @@ export function localTrainingFamilyNote(kind: 'character' | 'style', base: Train
 /** The line under a saved import, or null when nothing needs saying. */
 export function keyFormatNote(format: KeyFormat): string | null {
   if (format === 'unknown') {
-    return 'The file is laid out differently from the characters PNY trains on this computer. The image model may ignore it. If the character does not show, use it in LU Cloud.'
+    return 'The file is laid out differently from the characters PNY trains on this computer. The image model may ignore it. If the character does not show, use it in PNY Cloud.'
   }
   return null
 }

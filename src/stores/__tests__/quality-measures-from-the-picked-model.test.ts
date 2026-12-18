@@ -98,7 +98,7 @@ describe('the other ends', () => {
     expect(imageQualityLadder({ backend: 'local', imageModel: 'hidream_i1_full_fp16.safetensors', imageModelType: 'hidream' }).steps.Standard).toBe(50)
   })
 
-  it('LU Cloud does not render the local file, so the family stays the measure there', () => {
+  it('PNY Cloud does not render the local file, so the family stays the measure there', () => {
     useCreateStore.getState().setImageModel('sd_turbo.safetensors', 'sd15')
     useCreateStore.setState({ backend: 'cloud', cfgScale: 5 })
     expect(ladder()).toEqual({ steps: { Draft: 15, Standard: 25, High: 38 } })

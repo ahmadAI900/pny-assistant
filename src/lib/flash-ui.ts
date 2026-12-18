@@ -29,7 +29,7 @@ export function clearFlashNotices(): void {
   useFlashBillingStore.setState({ entries: {} })
 }
 
-/** How LU Cloud billed one response, from its own header, or nothing. */
+/** How PNY Cloud billed one response, from its own header, or nothing. */
 export function chatBilling(response: Response): 'flash' | 'credits' | undefined {
   const billing = response.headers.get('x-lu-chat-billing')
   return billing === 'flash' || billing === 'credits' ? billing : undefined

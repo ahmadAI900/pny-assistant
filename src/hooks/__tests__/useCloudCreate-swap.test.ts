@@ -202,7 +202,7 @@ describe('Swap Character from the Create tab', () => {
     useCloudCatalogStore.setState({ models: neuerServer().filter((m) => !['openjutsu-character-swap', 'wan-2.2-animate-replace', 'scail-2', 'kling-v3-pro-motion-control'].includes(m.id)) })
     useCreateStore.setState({ videoInput: CLIP, swapConsent: true, swapFigures: [{ image: FOTO, role: '' }] })
     await useCloudCreate().generate()
-    expect(useCreateStore.getState().error).toBe('Swap Character needs a newer LU Cloud. Try again later.')
+    expect(useCreateStore.getState().error).toBe('Swap Character needs a newer PNY Cloud. Try again later.')
     expect(submitted).toHaveLength(0)
   })
 

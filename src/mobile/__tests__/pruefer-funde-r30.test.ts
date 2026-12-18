@@ -14,7 +14,7 @@ afterEach(() => {
 
 /**
  * Words that can make a sentence read as unfinished work or name the inside
- * of LU Cloud. Round 28 looked only for "not available ... yet" and
+ * of PNY Cloud. Round 28 looked only for "not available ... yet" and
  * "cannot ... yet", so "PNY has no graphics acceleration on Android yet" went
  * through. Here every "yet" counts, and every hit needs a reason below.
  */
@@ -30,8 +30,8 @@ const ALLOWED: readonly Allowed[] = [
   {
     reason: 'The Swap action of the desktop Character area while the server has not released it for the account (CHARACTER_HUB, 14.11.2026). David chose the words. The phone has no Swap tool; the files only come along with the shared store and submit.',
     at: {
-      'lib/create/character-hub.ts': ['Coming soon to your LU Cloud'],
-      'hooks/useCloudCreate.ts': ['Swap Character is coming soon to your LU Cloud.'],
+      'lib/create/character-hub.ts': ['Coming soon to your PNY Cloud'],
+      'hooks/useCloudCreate.ts': ['Swap Character is coming soon to your PNY Cloud.'],
     },
   },
   {
@@ -70,10 +70,10 @@ const ALLOWED: readonly Allowed[] = [
       'mobile/strings/common.ts': ['This chat is not saved yet. Free up space'],
       'mobile/strings/remote.ts': ['This chat is not saved yet. Free up space', 'This setting is not saved yet. Free up space', 'PNY could not save this chat yet.', 'PNY could not save this setting yet.'],
       'mobile/strings/settings.ts': [
-        'LU Cloud is not switched on for this account yet.', 'No active plan found on this account yet.', 'This account has no active plan yet.', 'This account has no credits for LU Cloud yet.',
+        'PNY Cloud is not switched on for this account yet.', 'No active plan found on this account yet.', 'This account has no active plan yet.', 'This account has no credits for PNY Cloud yet.',
         'this account has no credits for it yet.',
       ],
-      'mobile/strings/chat.ts': ['Your account has no plan with LU Cloud yet.'],
+      'mobile/strings/chat.ts': ['Your account has no plan with PNY Cloud yet.'],
       'mobile/strings/models.ts': ['PNY does not know the size of this file yet. It checks the size', 'Loaded, not answering yet'],
       'mobile/strings/agent.ts': ['PNY does not know the window of this model yet.'],
       // The Beta mark of the cloud models (mobile/ui/List.tsx, BetaTag "direct-models"): a screen reader reads the
@@ -141,7 +141,7 @@ const ALLOWED: readonly Allowed[] = [
   {
     reason: 'Create in chat and computer control: the phone has no order card (lib/create-order-surface.ts, hasCreateOrderSurface is false on the phone, so no create tool and no claim note runs there) and no computer control. The rest is text for a model: tool answers and instructions.',
     at: {
-      'lib/create/order.ts': ['There is no trained character yet.', 'This character has no compatible generation model yet.', 'Still with LU Cloud: its answer did not arrive yet.'],
+      'lib/create/order.ts': ['There is no trained character yet.', 'This character has no compatible generation model yet.', 'Still with PNY Cloud: its answer did not arrive yet.'],
       'lib/create/engine.ts': ['This character has no compatible generation model yet.'],
       'lib/create/handles.ts': ['There is no ${kind} to use yet.', 'There are no results, gallery entries or attachments to use yet.'],
       'lib/create/chat-control.ts': ['Note: no order was created, so there is nothing to approve yet.', 'Note: nothing has been started yet.'],
@@ -151,7 +151,7 @@ const ALLOWED: readonly Allowed[] = [
     },
   },
   {
-    reason: 'Replaced on the phone: mobile/screens/create/parts/errors.ts recognises the desktop sentence and the phone says "LU Cloud cannot make this right now" (round 28, S2).',
+    reason: 'Replaced on the phone: mobile/screens/create/parts/errors.ts recognises the desktop sentence and the phone says "PNY Cloud cannot make this right now" (round 28, S2).',
     at: { 'hooks/useCloudCreate.ts': ['Cloud rendering is coming soon, the GPU fleet is not live yet.'] },
   },
 ]

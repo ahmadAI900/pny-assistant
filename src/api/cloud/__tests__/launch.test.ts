@@ -26,7 +26,7 @@ describe('launchCopy', () => {
       { cap: 50, taken: 2, remaining: 48, soldOut: false, nextWaveAt: '2026-07-20T19:00:00Z' },
       NOW,
     )
-    expect(c.title).toBe('LU Cloud is here')
+    expect(c.title).toBe('PNY Cloud is here')
     expect(c.detail).toBe('48 of 50 founding spots left this week. Opens to everyone in 7 days.')
   })
 
@@ -44,7 +44,7 @@ describe('launchCopy', () => {
       { cap: null, taken: null, remaining: null, soldOut: false, nextWaveAt: '2026-07-20T19:00:00Z' },
       NOW,
     )
-    expect(c.title).toBe('LU Cloud is here')
+    expect(c.title).toBe('PNY Cloud is here')
     expect(c.detail).toBe('Opens to everyone in 7 days.')
   })
 
@@ -66,7 +66,7 @@ describe('launchCopy', () => {
 
   it('fetch failed (null) → numberless fallback, never a guess', () => {
     const c = launchCopy(null, NOW)
-    expect(c.title).toBe('LU Cloud is here')
+    expect(c.title).toBe('PNY Cloud is here')
     expect(c.detail).toBe('Limited founding spots available.')
   })
 })

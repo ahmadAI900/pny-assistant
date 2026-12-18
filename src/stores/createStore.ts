@@ -1273,7 +1273,7 @@ export type ImageQuality = 'Draft' | 'Standard' | 'High'
  * out overcooked (Windows box, 05.10.2026). For a distilled checkpoint the
  * buttons therefore also hold CFG at the model's value.
  *
- * LU Cloud renders with its own model, not the local file, so there the
+ * PNY Cloud renders with its own model, not the local file, so there the
  * family's number stays the measure.
  */
 export function imageQualityLadder(
@@ -1499,7 +1499,7 @@ export const useCreateStore = create<CreateState>()(
       batchOriginal: null as ImageRef | null,
       sourceSetAt: 0,
       mask: null as ImageRef | null,
-      // A phone has no local render engine: LU Cloud is the only track there,
+      // A phone has no local render engine: PNY Cloud is the only track there,
       // from the first frame on, with no switch to flip (see setBackend).
       backend: (isMobile() ? 'cloud' : 'local') as CreateBackend,
       cloudImageModel: '',
@@ -2186,7 +2186,7 @@ export const useCreateStore = create<CreateState>()(
           : MODEL_TYPE_DEFAULTS[s.imageModelType]
         // The picked model's own values where it has some: a distilled
         // checkpoint reset to its family's 25 or 30 steps renders to mush.
-        // LU Cloud renders with its own model, there the family stays.
+        // PNY Cloud renders with its own model, there the family stays.
         const own = s.backend === 'cloud' ? {} : s.mode === 'video' ? videoModelParams(s.videoModel, s.videoModelList, videoIntentOf(s), s.videoSpeed) : imageModelParams(s)
         set({
           sampler: d.sampler,

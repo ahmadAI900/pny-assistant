@@ -25,7 +25,7 @@ export interface ComposerProps extends Testable {
   sendLabel?: string
   /** What sending costs, written as data-m-risk on the send button ("paid" while a cloud model is chosen). */
   risk?: Risk
-  /** The mark of the microphone. The chat sets "paid" always: it records, and with LU Cloud the recording costs credits. */
+  /** The mark of the microphone. The chat sets "paid" always: it records, and with PNY Cloud the recording costs credits. */
   micRisk?: Risk
   /**
    * Warnings above the field, nothing else (prompt v2, 14.11.2026): the state of the chat is in the summary of
@@ -75,7 +75,7 @@ export interface ComposerTune {
   changed?: boolean
   /** Where the chat runs, as data-m-place (the acceptance flows read it, a cloud chat costs credits). */
   place?: 'local' | 'cloud'
-  /** A short figure at the end of the button that is never cut off (the LU Cloud credits left, 3.1.7). */
+  /** A short figure at the end of the button that is never cut off (the PNY Cloud credits left, 3.1.7). */
   trail?: ReactNode
   /** 'warn' draws the trail in the warning colour. */
   trailTone?: 'default' | 'warn'

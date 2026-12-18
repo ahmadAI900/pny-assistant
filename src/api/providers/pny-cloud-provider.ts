@@ -1,5 +1,5 @@
 /**
- * LU Cloud Provider — OpenAI-compatible chat through the lu-labs.ai
+ * PNY Cloud Provider — OpenAI-compatible chat through the lu-labs.ai
  * confidential-inference proxy (`/api/inference/v1`).
  *
  * Thin composition over OpenAIProvider: the only difference is auth — the
@@ -19,7 +19,7 @@ import { outageAfterFailure } from '../../lib/cloud-outage-watch'
 import { APP_VERSION } from '../../lib/app-version'
 
 /**
- * The header that tells LU Cloud which desktop version sent a request (A103),
+ * The header that tells PNY Cloud which desktop version sent a request (A103),
  * the name the phone channel already passes on (remote_seal.rs,
  * INNER_HEADER_ALLOWLIST).
  */
@@ -42,12 +42,12 @@ export const APP_VERSION_HEADER = 'x-lu-app-version'
  */
 export const SEND_APP_VERSION_HEADER = false
 
-/** The headers this client adds to every LU Cloud request. */
+/** The headers this client adds to every PNY Cloud request. */
 export function cloudClientHeaders(send = SEND_APP_VERSION_HEADER): Record<string, string> | undefined {
   return send ? { [APP_VERSION_HEADER]: APP_VERSION } : undefined
 }
 
-/** `err` as it reaches the chat: while LU Cloud has an outage the server
+/** `err` as it reaches the chat: while PNY Cloud has an outage the server
  *  announced, a failure that may be part of it carries the server's sentence
  *  under the code `outage` (lib/cloud-outage.ts). Anything else unchanged. */
 async function asOutage(err: unknown): Promise<unknown> {
@@ -71,7 +71,7 @@ export class PnyCloudProvider implements ProviderClient {
       token = await getAccessToken()
     } catch (e) {
       throw new ProviderError(
-        e instanceof Error ? e.message : 'LU Cloud unreachable, check your connection.',
+        e instanceof Error ? e.message : 'PNY Cloud unreachable, check your connection.',
         'pny-cloud',
         'network',
       )
@@ -81,7 +81,7 @@ export class PnyCloudProvider implements ProviderClient {
       // is the one 401 on this provider that a retry cannot fix. The retry
       // guard (lib/http-status) keeps every OTHER pny-cloud 401 retryable
       // precisely because the call below re-mints the token.
-      throw new ProviderError('Sign in to your LU Cloud account to chat in the cloud.', 'pny-cloud', 'signed_out', 401)
+      throw new ProviderError('Sign in to your PNY Cloud account to chat in the cloud.', 'pny-cloud', 'signed_out', 401)
     }
     // Hard-pin the endpoint at call time. The Supabase access token is a live
     // bearer; if we trusted `this.config.baseUrl` a tampered provider store could
@@ -128,8 +128,8 @@ export class PnyCloudProvider implements ProviderClient {
   async listModels(): Promise<ProviderModel[]> {
     const inner = await this.delegate()
     const models = await inner.listModels()
-    // Rebrand: the delegate reports provider 'openai' — these are LU Cloud.
-    return models.map((m) => ({ ...m, provider: this.id, providerName: 'LU Cloud' }))
+    // Rebrand: the delegate reports provider 'openai' — these are PNY Cloud.
+    return models.map((m) => ({ ...m, provider: this.id, providerName: 'PNY Cloud' }))
   }
 
   async checkConnection(): Promise<boolean> {

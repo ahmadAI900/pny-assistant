@@ -53,7 +53,7 @@ export interface MacMediaTileProps {
   onCancel: () => void
   onRemove: () => void
   onOpenUrl: (url: string) => void
-  /** The Create tab this model serves, for the LU Cloud line on a model
+  /** The Create tab this model serves, for the PNY Cloud line on a model
    *  this Mac has no room for (lib/cloud-offer.ts). Absent: no line. */
   cloudTask?: CloudOfferTask
 }
@@ -106,7 +106,7 @@ export function MacMediaTile({ model, memoryGb, state, onGet, onCancel, onRemove
             </p>
           )}
           {/* No room for it on this Mac, and not here or on its way: the
-              one place this tile names LU Cloud. */}
+              one place this tile names PNY Cloud. */}
           {fit === 'big' && cloudTask && (state.kind === 'idle' || state.kind === 'blocked') && (
             <CloudOfferLine task={cloudTask} sharedMemory />
           )}

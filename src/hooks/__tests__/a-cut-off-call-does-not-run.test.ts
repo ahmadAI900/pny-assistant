@@ -41,7 +41,7 @@ async function cutTurn(editArgs = MIDWAY) {
     'data: [DONE]\n\n'
   vi.doMock('../../api/backend', () => backendMock(() => new Response(body, { headers: { 'Content-Type': 'text/event-stream' } })))
   const { OpenAIProvider } = await import('../../api/providers/openai-provider')
-  const config: ProviderConfig = { id: 'openai', name: 'LU Cloud', enabled: true, apiKey: 'x', baseUrl: 'https://lu-labs.test/api/inference/v1', isLocal: false }
+  const config: ProviderConfig = { id: 'openai', name: 'PNY Cloud', enabled: true, apiKey: 'x', baseUrl: 'https://lu-labs.test/api/inference/v1', isLocal: false }
   let last: { toolCalls?: { function: { name: string; arguments: Record<string, unknown> } }[]; finishReason?: string } = {}
   for await (const chunk of new OpenAIProvider(config).chatStream('m', [{ role: 'user', content: 'go' }])) {
     if (chunk.done) last = chunk

@@ -1,7 +1,7 @@
-// LU Cloud, offered where a local model does not fit (lib/cloud-offer.ts has
+// PNY Cloud, offered where a local model does not fit (lib/cloud-offer.ts has
 // the rules and the words). Two faces: one line on a Model Manager tile, one
 // quiet notice in Create. Both lead into the cloud the way the app already
-// goes there: the model picker's LU Cloud rows open the cloud gate, which
+// goes there: the model picker's PNY Cloud rows open the cloud gate, which
 // switches an account that can use the cloud straight over and shows the
 // plans to everyone else. Nothing here takes a payment or opens a new page.
 //

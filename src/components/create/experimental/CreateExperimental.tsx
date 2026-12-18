@@ -452,12 +452,12 @@ function CreateExperimentalInner() {
 
       {/* Local 3D on a PC whose card is under TRELLIS.2's 12 GB, or with
           ComfyUI on the processor: one line before setup and run, with the
-          way to LU Cloud 3D. A hint, the setup and the run stay possible. */}
+          way to PNY Cloud 3D. A hint, the setup and the run stay possible. */}
       <ThreeDHardwareNotice />
 
       {/* The run on screen does not fit this machine (too big for the card,
           only partly on it for a video, or a long Mac run): one quiet line
-          that LU Cloud runs it, closable for the session. */}
+          that PNY Cloud runs it, closable for the session. */}
       <CreateCloudOffer />
 
       {/* Idle outage (R18 Befund 2): ComfyUI died while nobody was rendering

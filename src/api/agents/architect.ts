@@ -79,7 +79,7 @@ export async function planWithArchitect(
     signal: input.signal,
   })
   const { content } = raw
-  // The plan step is paid like any other step on LU Cloud and counts toward
+  // The plan step is paid like any other step on PNY Cloud and counts toward
   // the hourly credit limit (CA, 14.11.2026). Accounting never breaks the plan.
   try {
     const { stepCredits, wireCloudSpent } = await import('../../lib/agent-cost-brake')

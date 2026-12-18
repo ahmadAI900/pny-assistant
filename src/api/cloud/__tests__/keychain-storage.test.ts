@@ -1,7 +1,7 @@
 /**
  * The keychain-backed session storage adapter (src/api/cloud/supabase.ts).
  *
- * This adapter holds the LU Cloud refresh token. It was completely untested,
+ * This adapter holds the PNY Cloud refresh token. It was completely untested,
  * and the invariants it relies on are all written as prose in the comments —
  * so this file asserts them instead.
  */

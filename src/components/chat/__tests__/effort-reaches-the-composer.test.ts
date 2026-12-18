@@ -14,7 +14,7 @@
  * or the LAN, written when "LAN" meant LM Studio and llama.cpp, and it rebuilt
  * every row from the id alone: no name, no think mode, no vision flag, no
  * effort ladder, plus a per-model context probe that the cloud does not answer.
- * A cloud base on localhost IS a LAN host, so LU Cloud fell into it and the
+ * A cloud base on localhost IS a LAN host, so PNY Cloud fell into it and the
  * whole server catalogue was thrown away on the way in.
  *
  * This test drives the real chain, without a bundle: an HTTP response, the real
@@ -69,7 +69,7 @@ function serveCatalogue() {
     if (u.endsWith('/v1/models')) {
       return new Response(JSON.stringify({ object: 'list', tier: 'pro', data: CATALOGUE }), { status: 200 })
     }
-    // Everything else is what LU Cloud really answers: there is no per-model
+    // Everything else is what PNY Cloud really answers: there is no per-model
     // endpoint and no llama.cpp props endpoint on it.
     return new Response('Not Found', { status: 404 })
   }) as typeof fetch)
@@ -80,11 +80,11 @@ function serveCatalogue() {
  *  them away in the test would hide exactly the loss this file exists for. */
 async function loadCatalogueFrom(baseUrl: string): Promise<CloudModel[]> {
   const provider = new OpenAIProvider({
-    id: 'pny-cloud', name: 'LU Cloud', enabled: true, baseUrl, apiKey: 'test-token', isLocal: false,
+    id: 'pny-cloud', name: 'PNY Cloud', enabled: true, baseUrl, apiKey: 'test-token', isLocal: false,
   })
   const listed = await provider.listModels()
   // The rebrand PnyCloudProvider.listModels does on the way out.
-  const rows = listed.map((pm) => cloudModelRow({ ...pm, provider: 'pny-cloud', providerName: 'LU Cloud' }))
+  const rows = listed.map((pm) => cloudModelRow({ ...pm, provider: 'pny-cloud', providerName: 'PNY Cloud' }))
   useModelStore.setState({ models: rows, activeModel: rows[0].name })
   return rows
 }

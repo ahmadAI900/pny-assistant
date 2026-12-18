@@ -86,7 +86,7 @@ export const RUN_MESSAGES_SINCE_COMPACT = 6
 export const MAX_RUN_FAILURES = 2
 
 /**
- * Summary calls the request limit of LU Cloud may refuse in one run before
+ * Summary calls the request limit of PNY Cloud may refuse in one run before
  * such a refusal counts as a failure. A refused call costs nothing, and the
  * next step of the run gives the limit time to pass. Measured on 07.12.2026
  * (A103): an Agent run on Abliterated Large V2 had used its share of the

@@ -141,12 +141,12 @@ const DEFAULT_PROVIDERS: Record<FixedProviderId, ProviderConfig> = {
     apiKey: '',
     isLocal: false,
   },
-  // LU Cloud chat (lu-labs.ai inference proxy). apiKey stays empty forever,
+  // PNY Cloud chat (lu-labs.ai inference proxy). apiKey stays empty forever,
   // auth is the user's Supabase session token, injected per request by
   // PnyCloudProvider. useCloudAuth flips `enabled` with the account state.
   'pny-cloud': {
     id: 'pny-cloud',
-    name: 'LU Cloud',
+    name: 'PNY Cloud',
     enabled: false,
     baseUrl: `${CLOUD_BASE}/api/inference/v1`,
     apiKey: '',
@@ -350,7 +350,7 @@ interface ProviderState {
   /** G20: restore EVERY slot to the shipped defaults (Built-in Engine back on
    * the openai slot). "Reset AI Backends" never touched this store, so a user
    * whose slot was adopted by LM Studio had no way back to the bundled engine.
-   * Keeps stored API keys and the LU Cloud enabled flag: keys are data, and
+   * Keeps stored API keys and the PNY Cloud enabled flag: keys are data, and
    * cloud-enabled is account state owned by useCloudAuth, not backend config. */
   resetProvidersToDefaults: () => void
   /**

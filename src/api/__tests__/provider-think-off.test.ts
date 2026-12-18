@@ -8,7 +8,7 @@
  * `think_mode: high`. Our switch did the opposite of what it says. Only 'none'
  * really disables it there.
  *
- * LU Cloud was never affected, the proxy already translates minimal to none.
+ * PNY Cloud was never affected, the proxy already translates minimal to none.
  * This is exactly the endpoints a user configures themselves.
  *
  * Swapping the literal is not enough, and useChat.ts:524 says why: 'none' is

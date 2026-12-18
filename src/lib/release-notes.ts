@@ -162,7 +162,7 @@ const NOTE_309: ReleaseNote = {
       items: [
         {
           title: 'A status menu in the menu bar and tray.',
-          detail: 'With LU Cloud it shows your plan and credits left, locally the engine, the loaded model and the memory in use, with Open PNY and Quit PNY. On Linux it needs the tray library.',
+          detail: 'With PNY Cloud it shows your plan and credits left, locally the engine, the loaded model and the memory in use, with Open PNY and Quit PNY. On Linux it needs the tray library.',
         },
       ],
     },
@@ -195,7 +195,7 @@ const NOTE_310: ReleaseNote = {
     },
     {
       title: '3D in Create.',
-      detail: 'Make a 3D model from a prompt, a picture or a video, turn it in the viewer and download it as GLB, OBJ, STL or USDZ. On your Mac, on Windows and Linux through ComfyUI, or on LU Cloud.',
+      detail: 'Make a 3D model from a prompt, a picture or a video, turn it in the viewer and download it as GLB, OBJ, STL or USDZ. On your Mac, on Windows and Linux through ComfyUI, or on PNY Cloud.',
     },
     {
       title: 'One place for your characters.',
@@ -251,7 +251,7 @@ const NOTE_310: ReleaseNote = {
           detail: 'Add a Streamable HTTP server by its address and see a status per server.',
         },
         {
-          title: 'A credit brake for LU Cloud runs.',
+          title: 'A credit brake for PNY Cloud runs.',
           detail: 'A task tells you at half its limit and pauses at it, and all agent runs together pause after a set amount per hour. Both limits are in Settings, Agent, and the agent cannot change them.',
         },
         {
@@ -285,11 +285,11 @@ const NOTE_310: ReleaseNote = {
           detail: 'One tab per character, its own photos beside it, and Image, Swap, Motion and Talk in one bar. New character is one page; a dropped LoRA becomes a character, and you can rename one.',
         },
         {
-          title: 'Swap Character comes to LU Cloud step by step.',
+          title: 'Swap Character comes to PNY Cloud step by step.',
           detail: 'Until it is switched on for your account, the Swap action says so.',
         },
         {
-          title: 'LU Cloud follows the web catalogue.',
+          title: 'PNY Cloud follows the web catalogue.',
           detail: 'Among the models: FLUX 3 Klein, GPT Image 2, Nano Banana Pro, Midjourney and Wan 3.0.',
         },
         {
@@ -299,14 +299,14 @@ const NOTE_310: ReleaseNote = {
       ],
     },
     {
-      title: 'LU Cloud',
+      title: 'PNY Cloud',
       items: [
         {
           title: 'A credit pack next to the subscription.',
           detail: 'The sign-up window shows both side by side, "Already bought? Sign in" sits at the top, and PNY opens again after the checkout.',
         },
         {
-          title: 'Ways into LU Cloud are counted anonymously.',
+          title: 'Ways into PNY Cloud are counted anonymously.',
           detail: 'A click on a model, a plan, a pack or the sign in counts like the Cloud switch already did, never which model. Settings, Privacy says so.',
         },
       ],
@@ -586,7 +586,7 @@ const NOTE_310: ReleaseNote = {
         },
         {
           title: 'Linux keeps keys in the system keyring.',
-          detail: 'The Hugging Face token, provider keys and the LU Cloud session go to GNOME Keyring, KWallet or KeePassXC, or a file only your user can read (#226, thanks @cylon58).',
+          detail: 'The Hugging Face token, provider keys and the PNY Cloud session go to GNOME Keyring, KWallet or KeePassXC, or a file only your user can read (#226, thanks @cylon58).',
         },
         {
           title: 'Smaller fixes.',
@@ -607,7 +607,7 @@ const NOTE_310: ReleaseNote = {
         },
         {
           title: 'A calmer prompt and 3D on the phone.',
-          detail: 'One row under the field with the settings button, Attach and Send, the price on the Create button, and 3D from LU Cloud.',
+          detail: 'One row under the field with the settings button, Attach and Send, the price on the Create button, and 3D from PNY Cloud.',
         },
         {
           title: 'The Android app gets the chat rescue the desktop has.',
@@ -639,8 +639,8 @@ const NOTE_310: ReleaseNote = {
           detail: 'The Mac image engine (mflux) still takes Edit strength its old way.',
         },
         {
-          title: 'Enhance on the Mac and on LU Cloud keeps its sizes.',
-          detail: 'Enhance on the Mac stays at 2x and 4x, LU Cloud at 2K, 4K and 8K.',
+          title: 'Enhance on the Mac and on PNY Cloud keeps its sizes.',
+          detail: 'Enhance on the Mac stays at 2x and 4x, PNY Cloud at 2K, 4K and 8K.',
         },
         {
           title: 'Watchers run while PNY runs.',
@@ -648,7 +648,7 @@ const NOTE_310: ReleaseNote = {
         },
         {
           title: '3D depends on your card and your account.',
-          detail: 'TRELLIS.2 asks for a graphics card with 12 GB or more. LU Cloud 3D models and Swap Character depend on what LU Cloud has switched on for your account.',
+          detail: 'TRELLIS.2 asks for a graphics card with 12 GB or more. PNY Cloud 3D models and Swap Character depend on what PNY Cloud has switched on for your account.',
         },
         {
           title: 'No hide or tag buttons in the phone gallery.',
@@ -687,15 +687,15 @@ const NOTE_313: ReleaseNote = {
   lines: [
     {
       title: 'Scene to Video in Create.',
-      detail: 'Drop in a short video of a scene and a prompt, and PNY turns it into a finished clip that keeps the camera and the layout. On LU Cloud, and on Windows and Linux also locally through ComfyUI with Wan 2.1 VACE.',
+      detail: 'Drop in a short video of a scene and a prompt, and PNY turns it into a finished clip that keeps the camera and the layout. On PNY Cloud, and on Windows and Linux also locally through ComfyUI with Wan 2.1 VACE.',
     },
     {
       title: 'One rule for the people in a video.',
-      detail: 'In Swap on LU Cloud each person in the video is a row with its place and its character. What a model cannot do is said at that row, and PNY never changes the model by itself.',
+      detail: 'In Swap on PNY Cloud each person in the video is a row with its place and its character. What a model cannot do is said at that row, and PNY never changes the model by itself.',
     },
     {
-      title: 'Erase is now only on LU Cloud.',
-      detail: 'In Local mode, a mask in Edit with an empty prompt repaints the area from its surroundings. The result can vary, so use Erase on LU Cloud when an object has to go reliably.',
+      title: 'Erase is now only on PNY Cloud.',
+      detail: 'In Local mode, a mask in Edit with an empty prompt repaints the area from its surroundings. The result can vary, so use Erase on PNY Cloud when an object has to go reliably.',
     },
     {
       title: 'Agent mode turns on right away.',
@@ -735,12 +735,12 @@ const NOTE_313: ReleaseNote = {
           detail: 'Fields an endpoint names as unknown, as Google\'s Gemini endpoint does, are left out and the request goes again.',
         },
         {
-          title: 'Clear LU Cloud errors end the turn.',
+          title: 'Clear PNY Cloud errors end the turn.',
           detail: 'Images too large, request too large and unsupported response format stop after one request with the server\'s sentence.',
         },
         {
-          title: 'An agent run LU Cloud ends is a quiet stop.',
-          detail: 'When LU Cloud stops a run that repeats the same steps or reaches the step limit, what was written stays with a short line under it, in Agent and in Code. Nothing is sent again, and a /loop ends.',
+          title: 'An agent run PNY Cloud ends is a quiet stop.',
+          detail: 'When PNY Cloud stops a run that repeats the same steps or reaches the step limit, what was written stays with a short line under it, in Agent and in Code. Nothing is sent again, and a /loop ends.',
         },
       ],
     },
@@ -1032,12 +1032,12 @@ const NOTE_316: ReleaseNote = {
       detail: 'Qwen 4 35B-A3B with image input, tools and thinking, in 22 sizes each from about 20 to 50 GB. The uncensored build is OpenUncensored\'s. Every file is checked against its checksum. Both stand under "Start here", after the other picks, on a Mac with 32 GB or more, or a PC whose graphics card holds at least half of it (about 11 GB) and whose card and RAM come to about 36 GB.',
     },
     {
-      title: 'Auto compact in LU Cloud goes through.',
+      title: 'Auto compact in PNY Cloud goes through.',
       detail: 'With a cloud model the summary of a long chat or agent run was cut off every time and still billed: models that always think spent the whole budget on thinking, the others wrote past it. The summary call now gives such models room to think at their lowest level, asks for a length the answer fits into, and keeps a summary that only lost the end of its last section. For a model that thinks without a limit (Abliterated Large V2), DeepSeek V4.1 Flash, uncensored like it, writes the summary. A summary refused by the request limit is tried again later instead of counting as a failure. On local models only the length in the request is new.',
     },
     {
       title: 'A chat model that runs partly on the graphics card says so.',
-      detail: 'A model bigger than the card read "Runs on CPU, slower", with an offer of LU Cloud under it, even when half or more of it sat on the card and it ran well. It now reads "Partly on the GPU" and offers no cloud. A model the card holds less than half of keeps the old words and the offer. Nothing changes on a Mac.',
+      detail: 'A model bigger than the card read "Runs on CPU, slower", with an offer of PNY Cloud under it, even when half or more of it sat on the card and it ran well. It now reads "Partly on the GPU" and offers no cloud. A model the card holds less than half of keeps the old words and the offer. Nothing changes on a Mac.',
     },
     {
       title: 'Qwen 4 models load.',
@@ -1084,7 +1084,7 @@ const NOTE_317: ReleaseNote = {
     },
     {
       title: 'Credits left in the prompt window.',
-      detail: 'With an LU Cloud model, Chat, Agent and Code show the credits you have left after the Cloud mark under the text field, in red when they run low, and a click opens your account.',
+      detail: 'With an PNY Cloud model, Chat, Agent and Code show the credits you have left after the Cloud mark under the text field, in red when they run low, and a click opens your account.',
     },
     {
       title: 'Live memory meters in the Model Manager.',
@@ -1188,15 +1188,15 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     lines: [
       {
         title: 'Web search asks five services in turn, no key needed.',
-        detail: 'The chat\'s web search asks Exa first, then You.com, a SearXNG instance, DuckDuckGo and Wikipedia, and moves on when one does not answer. A key for Brave, Tavily or Exa goes first. web_fetch reads a page on your machine the way a reader view does and falls back to Exa when it cannot, which then sees the address of that page. LU Cloud chats use the same search, running in the app.',
+        detail: 'The chat\'s web search asks Exa first, then You.com, a SearXNG instance, DuckDuckGo and Wikipedia, and moves on when one does not answer. A key for Brave, Tavily or Exa goes first. web_fetch reads a page on your machine the way a reader view does and falls back to Exa when it cannot, which then sees the address of that page. PNY Cloud chats use the same search, running in the app.',
       },
       {
         title: 'A video made in the chat plays in the chat, and a long one renders in the background.',
         detail: 'A clip made in Chat, Agent or Code plays with controls instead of showing as a broken picture, also after a restart. When a render takes longer than a short wait, the turn ends and the clip appears in the message that asked for it while you write on. Wan 2.1 clips are mp4 now.',
       },
       {
-        title: 'A Z-Image character trained on LU Cloud can run on your machine.',
-        detail: 'Only a Z-Image character can be saved for local use. Characters of other model families now show a fixed Cloud only label on the cloud character shelf instead of the Use locally button, and cloud training says under the model pick that characters trained on Flux or Qwen run in LU Cloud only. The 3.0.7 notes said every cloud character could run on your machine; that was wrong.',
+        title: 'A Z-Image character trained on PNY Cloud can run on your machine.',
+        detail: 'Only a Z-Image character can be saved for local use. Characters of other model families now show a fixed Cloud only label on the cloud character shelf instead of the Use locally button, and cloud training says under the model pick that characters trained on Flux or Qwen run in PNY Cloud only. The 3.0.7 notes said every cloud character could run on your machine; that was wrong.',
       },
       {
         title: 'Ask the chat to read or change a setting.',
@@ -1315,8 +1315,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
             detail: 'Pair a phone by QR code; the channel is sealed, over the wi-fi and, with "Reach this computer from anywhere", over the internet. The phone app that pairs with this ships in its own release.',
           },
           {
-            title: 'LU Cloud says when it has an outage.',
-            detail: 'When LU Cloud announces an outage, the app shows a short line you can close, and a failed cloud run says what is going on instead of a raw error.',
+            title: 'PNY Cloud says when it has an outage.',
+            detail: 'When PNY Cloud announces an outage, the app shows a short line you can close, and a failed cloud run says what is going on instead of a raw error.',
           },
           {
             title: 'The onboarding no longer runs twice, and icons show in light mode.',
@@ -1396,7 +1396,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           },
           // Baustein C8
           {
-            title: 'A Z-Image character trained on LU Cloud can run on your machine.',
+            title: 'A Z-Image character trained on PNY Cloud can run on your machine.',
             detail: 'Use locally on the cloud character shelf saves a Z Image character into the LoRA folder of this machine, so the local Use character shelf lists it. If a file of that name is already there, PNY stops and says so instead of replacing it. Characters of other model families are refused with the reason. This has run in automated tests only, not yet against the real service.',
           },
           // Baustein C9
@@ -1452,7 +1452,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein D13
           {
             title: 'Create shows how many images a run makes next to the Create button.',
-            detail: 'One click picks 1 to 8 locally or 1 to 4 in LU Cloud; before, the number was only in Advanced settings.',
+            detail: 'One click picks 1 to 8 locally or 1 to 4 in PNY Cloud; before, the number was only in Advanced settings.',
           },
           // Baustein D1
           {
@@ -1481,8 +1481,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           },
           // Baustein D6
           {
-            title: 'A model too big for this machine points to LU Cloud.',
-            detail: 'In the Model Manager, a model that does not fit the graphics card, or the memory of a Mac, says so on its tile with one Try LU Cloud button, for example: Too big for this graphics card. Videos run on LU Cloud. A chat model leads to the cloud chat models, an image or video model to Create in Cloud mode on the same tab. Create shows a line of the same kind when the picked local model is too big, when a video model only partly fits the card, or when a video run on a Mac would take long, and that line can be closed. A number of credits stands there only where the app knows the price. Nothing of this shows in Cloud mode or with Show Cloud features in Local mode off. This has run in automated tests only.',
+            title: 'A model too big for this machine points to PNY Cloud.',
+            detail: 'In the Model Manager, a model that does not fit the graphics card, or the memory of a Mac, says so on its tile with one Try PNY Cloud button, for example: Too big for this graphics card. Videos run on PNY Cloud. A chat model leads to the cloud chat models, an image or video model to Create in Cloud mode on the same tab. Create shows a line of the same kind when the picked local model is too big, when a video model only partly fits the card, or when a video run on a Mac would take long, and that line can be closed. A number of credits stands there only where the app knows the price. Nothing of this shows in Cloud mode or with Show Cloud features in Local mode off. This has run in automated tests only.',
           },
           // Baustein D7 (D27)
           {
@@ -1512,7 +1512,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Nachzug mac/307-funde (Discord)
           {
             title: 'Motion Control has a prompt field only where the run reads one.',
-            detail: 'The prompt field could not be typed into with only a picture or a clip in place, and it disappeared once both were in. On ComfyUI and on a Mac the field now takes typing at any time and the prompt is optional. LU Cloud\'s Motion Control takes no prompt, and its note says so.',
+            detail: 'The prompt field could not be typed into with only a picture or a clip in place, and it disappeared once both were in. On ComfyUI and on a Mac the field now takes typing at any time and the prompt is optional. PNY Cloud\'s Motion Control takes no prompt, and its note says so.',
           },
           // Nachzug mac/307-funde (Discord)
           {
@@ -1577,7 +1577,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein E2
           {
             title: 'A think budget for the backends that take one.',
-            detail: 'Think budget sits next to Think in the sampling popup and in Settings, Generation. It sets how many tokens a model may spend on thinking. 0 keeps the automatic choice, which on the PNY Engine now follows the effort setting below. It works with the PNY Engine and with Anthropic. For Ollama, LM Studio, other OpenAI-compatible servers and LU Cloud the field is off and says it is not supported there. We checked it with the PNY Engine on Windows; with Anthropic it has run in automated tests only.',
+            detail: 'Think budget sits next to Think in the sampling popup and in Settings, Generation. It sets how many tokens a model may spend on thinking. 0 keeps the automatic choice, which on the PNY Engine now follows the effort setting below. It works with the PNY Engine and with Anthropic. For Ollama, LM Studio, other OpenAI-compatible servers and PNY Cloud the field is off and says it is not supported there. We checked it with the PNY Engine on Windows; with Anthropic it has run in automated tests only.',
           },
           // Baustein E7 (issue 176)
           {
@@ -1775,7 +1775,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         ],
       },
       {
-        title: 'LU Cloud',
+        title: 'PNY Cloud',
         items: [
           // Nachzug mac/307-gate
           {
@@ -1945,7 +1945,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
   // 3.0.5 darunter bleibt unveraendert.
   {
     version: '3.0.6',
-    headline: 'You can talk to PNY and hear it answer, and a model can use the mouse and keyboard in apps you approve. Both are in beta, and the app marks them with the word Beta. Local models with image input download with their image part, a running task says what it is doing, and LU Cloud lists ten more chat models, also in beta.',
+    headline: 'You can talk to PNY and hear it answer, and a model can use the mouse and keyboard in apps you approve. Both are in beta, and the app marks them with the word Beta. Local models with image input download with their image part, a running task says what it is doing, and PNY Cloud lists ten more chat models, also in beta.',
     lines: [
       // Baustein B1
       {
@@ -1974,7 +1974,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       },
       // Baustein B8
       {
-        title: 'Ten more chat models on LU Cloud, marked Uncensored (Beta).',
+        title: 'Ten more chat models on PNY Cloud, marked Uncensored (Beta).',
         detail: 'The Cloud model picker opens with a new group of ten models whose makers release them to answer without refusing, among them Gemma 4 Uncensored, GLM 4.7 Flash Heretic, Aion 3.5 and Abliterated Large V2. The group is in beta, and a model shows up once the cloud catalogue lists it.',
       },
     ],
@@ -2243,7 +2243,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein B15
           {
             title: 'Settings, Privacy and the README say what the app sends.',
-            detail: 'The Privacy section said "No telemetry" next to a counter and called that counter daily. What the app sends has not changed. The texts now describe it. PNY has no analytics kit and sends no crash reports. On its own it asks GitHub Releases for a new version a few seconds after start and at most every six hours after that, and it counts each press of the Cloud switch: which way it was pressed, the platform and the app version, without an identifier. While you are signed in to LU Cloud, the app also checks your account every five minutes, and a press of the Cloud switch is counted for your account as well. Remote Access over the internet runs through a Cloudflare tunnel, encrypted between each device and Cloudflare and not end to end. Onboarding and the importer no longer promise more than that.',
+            detail: 'The Privacy section said "No telemetry" next to a counter and called that counter daily. What the app sends has not changed. The texts now describe it. PNY has no analytics kit and sends no crash reports. On its own it asks GitHub Releases for a new version a few seconds after start and at most every six hours after that, and it counts each press of the Cloud switch: which way it was pressed, the platform and the app version, without an identifier. While you are signed in to PNY Cloud, the app also checks your account every five minutes, and a press of the Cloud switch is counted for your account as well. Remote Access over the internet runs through a Cloudflare tunnel, encrypted between each device and Cloudflare and not end to end. Onboarding and the importer no longer promise more than that.',
           },
         ],
       },
@@ -2252,7 +2252,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         items: [
           {
             title: 'Every result in Create shows the prompt it was made from.',
-            detail: 'Under a picture or a clip on the stage there is a Prompt box, and a click on the picture opens the large view with the prompt and a Copy button. It works for results made on your own machine and on LU Cloud, and for pictures ordered from a chat. A tool that takes no prompt, such as background removal, shows none.',
+            detail: 'Under a picture or a clip on the stage there is a Prompt box, and a click on the picture opens the large view with the prompt and a Copy button. It works for results made on your own machine and on PNY Cloud, and for pictures ordered from a chat. A tool that takes no prompt, such as background removal, shows none.',
           },
           {
             title: 'Download a trained cloud character.',
@@ -2273,7 +2273,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         ],
       },
       {
-        title: 'LU Cloud',
+        title: 'PNY Cloud',
         items: [
           // Baustein B16
           {
@@ -2311,7 +2311,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
   // selben Zug auf 3.0.5. 3.0.4 darunter bleibt unveraendert.
   {
     version: '3.0.5',
-    headline: 'Create gets LTX 2.5, FastH3 and YuE2 on your own machine, edits several images in one go and has five new models on LU Cloud. Chat takes any file. Dropdowns stay inside the window, and the speech install on Linux works again.',
+    headline: 'Create gets LTX 2.5, FastH3 and YuE2 on your own machine, edits several images in one go and has five new models on PNY Cloud. Chat takes any file. Dropdowns stay inside the window, and the speech install on Linux works again.',
     lines: [
       {
         title: 'LTX 2.5, FastH3 and YuE2 run on your own machine.',
@@ -2319,7 +2319,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       },
       {
         title: 'Edit, Remove Background and Enhance Image take several images at once.',
-        detail: 'Pick or drop up to 50 source images, or a whole folder with "Add a folder". Each image runs on its own, one after the other, and the queue shows which one is running. Cancel stops the rest, and an image that fails does not stop the others and is named at the end. On LU Cloud the price per image and for the whole list is shown before you start. A model that needs a painted mask keeps one image.',
+        detail: 'Pick or drop up to 50 source images, or a whole folder with "Add a folder". Each image runs on its own, one after the other, and the queue shows which one is running. Cancel stops the rest, and an image that fails does not stop the others and is named at the end. On PNY Cloud the price per image and for the whole list is shown before you start. A model that needs a painted mask keeps one image.',
       },
       {
         title: 'Chat takes any file, not only images.',
@@ -2377,7 +2377,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         ],
       },
       {
-        title: 'Create on LU Cloud',
+        title: 'Create on PNY Cloud',
         items: [
           {
             title: 'Qwen Image 2.1, LTX 2.5, MiniMax H3 and Wan 3.0 Reference.',
@@ -2409,7 +2409,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
             detail: 'In the Plugins menu under Group chat, every model row has a persona picker. Each model then speaks as its persona, knows the names of the others, and a line it writes in another one\'s name is cut. A group without a pick works as before.',
           },
           {
-            title: 'LU Cloud picks no chat model for you.',
+            title: 'PNY Cloud picks no chat model for you.',
             detail: 'In Cloud mode a new account chatted on the first model of the list without ever having picked it. The picker button now reads "Choose a model" until you pick one. Sending without a model keeps your message and its attachments and opens the picker. A model you picked yourself stays picked. If your Cloud chat stood on that first model, Llama 3.1 8B Turbo, the pick is cleared once. Local mode still picks a model on its own.',
           },
           {
@@ -2418,7 +2418,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           },
           {
             title: 'The model picker in Cloud mode has a search and tags.',
-            detail: 'In Chat, Agent and Code, the Cloud model list is grouped by model family and has a search field. Four tags narrow it: No refusals, Vision, Thinking and No credits. A row shows the name, the No refusals mark, image input, thinking and the context size where the server states it. The "?" on a row opens the credit rates per 1M input and output tokens. Arrow keys move, Enter picks and Escape closes. On LU Cloud, the model select in Create has the same family heads. The local model list is unchanged.',
+            detail: 'In Chat, Agent and Code, the Cloud model list is grouped by model family and has a search field. Four tags narrow it: No refusals, Vision, Thinking and No credits. A row shows the name, the No refusals mark, image input, thinking and the context size where the server states it. The "?" on a row opens the credit rates per 1M input and output tokens. Arrow keys move, Enter picks and Escape closes. On PNY Cloud, the model select in Create has the same family heads. The local model list is unchanged.',
           },
           {
             title: 'LM Studio is one line in the local model list.',
@@ -2457,12 +2457,12 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       },
     ],
   },
-  // 3.0.4: der Code-Agent auf LU Cloud. package.json, Cargo.toml/.lock und
+  // 3.0.4: der Code-Agent auf PNY Cloud. package.json, Cargo.toml/.lock und
   // tauri.conf.json stehen im selben Zug auf 3.0.4. 3.0.3 darunter bleibt
   // unveraendert. Released 02.10.2026.
   {
     version: '3.0.4',
-    headline: 'A fix for the Code agent on LU Cloud: long file writes no longer end the run, "continue" picks up where the run stopped, and the agent no longer spends requests on steps you did not ask for. Plus the bugs reported on GitHub and Discord since 3.0.3.',
+    headline: 'A fix for the Code agent on PNY Cloud: long file writes no longer end the run, "continue" picks up where the run stopped, and the agent no longer spends requests on steps you did not ask for. Plus the bugs reported on GitHub and Discord since 3.0.3.',
     lines: [
       {
         title: 'Edit takes more than one image.',
@@ -2824,7 +2824,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Katalog).
           {
             title: 'Create-Studio: a new guided path on the cloud track.',
-            detail: 'A preset shelf next to the usual Create tab walks a render from image to motion to sound, in steps, each backed by any model that can do that step\'s job. Each step\'s controls come straight from the picked model\'s own provider schema, and the price shown is the one the provider actually confirms before Start, never a formula guessed on this side. This needs a server change that has not shipped on lu-labs.ai yet; until it does, the shelf stays hidden and every Create tab behaves exactly as before. If a future server ever advertises Studio without also fixing the two price-check routes, Create shows "This feature needs a newer LU Cloud server. Try again later." instead of guessing a price or booking one.',
+            detail: 'A preset shelf next to the usual Create tab walks a render from image to motion to sound, in steps, each backed by any model that can do that step\'s job. Each step\'s controls come straight from the picked model\'s own provider schema, and the price shown is the one the provider actually confirms before Start, never a formula guessed on this side. This needs a server change that has not shipped on lu-labs.ai yet; until it does, the shelf stays hidden and every Create tab behaves exactly as before. If a future server ever advertises Studio without also fixing the two price-check routes, Create shows "This feature needs a newer PNY Cloud server. Try again later." instead of guessing a price or booking one.',
           },
           {
             title: 'Cloud video renders now offer exactly the lengths a model actually supports.',
@@ -2954,7 +2954,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       {
         title: 'Content policy',
         items: [
-          'The setting lives in your LU Cloud account and reads the same in the desktop app and in the browser, because it is one setting behind one route, not two copies.',
+          'The setting lives in your PNY Cloud account and reads the same in the desktop app and in the browser, because it is one setting behind one route, not two copies.',
           'Whether Off asks you to confirm your age is decided by the server, and in this release it does not ask. The app shows that step only when the server asks for it.',
           'Two lines no setting moves: material involving minors is refused on every request, and you may not upload a photograph of a real, identifiable person without their consent.',
           'The refusal message used to say cloud rendering cannot do this at all, which sent people to a local backend for something that was a setting. It now names the setting and where it is.',
@@ -3218,7 +3218,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         title: 'Cloud',
         items: [
           'Anthropic models sent with your own key carry prompt caching markers on the system block, the last tool and the last stable message, so a repeated request reads from the cache instead of paying for the whole prompt again.',
-          'The automatic memory step on LU Cloud only runs if you turn it on, and then on the cheapest capable model rather than the one you are chatting with, and at most every third turn. It used to run on the model you were chatting with, on every single round, whether you wanted it or not.',
+          'The automatic memory step on PNY Cloud only runs if you turn it on, and then on the cheapest capable model rather than the one you are chatting with, and at most every third turn. It used to run on the model you were chatting with, on every single round, whether you wanted it or not.',
           'Group chat and A/B compare cap the history they send per model, the same as a normal chat, instead of sending the full shared thread to every model on every round.',
           'A hosted chat that has grown past the server\'s message limit shrinks the request it sends and retries, instead of refusing every further turn. Before this, one long conversation was a permanent dead end and every new message only made the payload the server had just refused longer.',
         ],

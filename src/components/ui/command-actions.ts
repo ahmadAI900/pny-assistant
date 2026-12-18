@@ -85,7 +85,7 @@ export interface CommandContext {
 /**
  * The models the palette may offer a "Use ..." entry for.
  *
- * The store holds local and LU Cloud models side by side; the chat model
+ * The store holds local and PNY Cloud models side by side; the chat model
  * picker shows one kind per mode (`hooks/useModels.ts`). The palette read
  * the store whole, so in Cloud mode it offered "Use
  * qwen2.5-7b-instruct-q4_k_m", a local model, while the Models tab was gone

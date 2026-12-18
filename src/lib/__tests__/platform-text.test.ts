@@ -36,7 +36,7 @@ const DESKTOP_PINNED: Record<PlatformTextKey, string> = {
   agentBackendLost: "Lost the connection to the local model backend mid-response, it may have crashed, been closed, or was busy swapping models. PNY already retried automatically.\n\nCheck that Ollama / LM Studio is running (and the model still loads), then send the message again.\n\nDetails: {details}",
   agentToolTransportSwitched: "This model refused native tool calling, so this run could not use tools. PNY has switched it to the prompt-based tool transport, the same one the Coding surface uses. Send your message again and the agent will run with tools.",
   agentNoToolSupport: "This model does not support tool calling, so it can't run in Agent mode. Pick a model shown with the tools badge, or turn tools off for plain chat.",
-  cloudSessionEndedMidRun: "Your LU Cloud session ended and could not be renewed, so the run stopped here. Sign in again in Settings, then carry on.",
+  cloudSessionEndedMidRun: "Your PNY Cloud session ended and could not be renewed, so the run stopped here. Sign in again in Settings, then carry on.",
   localFilesNotice: "Plain chat cannot open files on this computer. Turn on Agent above the message box, choose \"Pick a folder\u2026\" and select the folder that holds them, then ask again. Agent needs a model that can use tools.",
   outsideWorkspaceNotice: "The agent can only work with files in this chat's folder. To let it use another place, click the Sandbox or folder button next to Agent, choose \"Pick a folder\u2026\" and select that folder, then ask again.",
   outsideWorkspaceHint: "Outside this chat's working folder. Ask the user to choose the folder that holds it as the working folder, then try again.",

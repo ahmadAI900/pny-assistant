@@ -358,7 +358,7 @@ function runsOnMlx(id: CreateIntent, mlxAnimate: boolean, mlxEdit: boolean, mlxU
  * `cloudFeatures` is the setting "Show Cloud features in Local mode". Off, the
  * local bar carries no cloud teaser at all: a tool that cannot run on this
  * machine is left out, the same way the Mac leaves out what MLX cannot do.
- * Until 3.0.5 the switch only took the LU Cloud rows out of the model
+ * Until 3.0.5 the switch only took the PNY Cloud rows out of the model
  * pickers, and the hosted tools kept their cloud tag and kept opening the
  * Cloud sheet (the box, 04.10.2026).
  */

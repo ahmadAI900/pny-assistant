@@ -52,7 +52,7 @@ async function lookup(query: string, deps: CharacterChatDeps): Promise<{ ref: Ch
   try {
     const ref = resolveCharacter(query, await deps.characters())
     const file = characterLoraFile(ref)
-    if (!file) return `Error: "${ref.name}" is an LU Cloud character. Local generation needs a character trained on this machine.`
+    if (!file) return `Error: "${ref.name}" is an PNY Cloud character. Local generation needs a character trained on this machine.`
     return { ref, file }
   } catch (e) {
     if (e instanceof CharacterLookupError) return `Error: ${e.message}`

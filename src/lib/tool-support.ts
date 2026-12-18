@@ -7,7 +7,7 @@
  *
  *   1. the reactive cache (api/tool-capability) — a run PROVED the model
  *      rejects a `tools` payload (cloud 405, ollama "does not support tools")
- *   2. the server's own answer — LU Cloud `/models` returns `supports_tools`.
+ *   2. the server's own answer — PNY Cloud `/models` returns `supports_tools`.
  *      Since 2026-07-29 that is true for the whole catalogue: the proxy serves
  *      the models the upstream refuses a `tools` payload for (Hermes 3, Euryale,
  *      MythoMax, Llama 4 Maverick) through a prompt translation instead, so
@@ -53,9 +53,9 @@ export function resolveToolSupport({ name, supportsTools }: ToolSupportInput): T
   // do not put `tools` in the request. For a LOCAL model that is not the end of
   // it — the XML path is pure prompting and often still works, which is how
   // small Ollama models have driven the agent since 2.5.3. For a HOSTED model
-  // it still is: LU Cloud now does its own prompt translation server-side and
+  // it still is: PNY Cloud now does its own prompt translation server-side and
   // reports `supports_tools: true` for everything it can serve that way, so a
-  // `false` from LU Cloud means the model genuinely cannot be driven, and
+  // `false` from PNY Cloud means the model genuinely cannot be driven, and
   // retrying it client-side would only burn the user's tokens.
   if (proven === 'unsupported' || supportsTools === false) {
     return provider === 'pny-cloud' ? 'none' : 'hermes'

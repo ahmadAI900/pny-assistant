@@ -120,7 +120,7 @@ export function effectiveSendWindow(input: SendWindowInput): number {
   // that bills (CA, 14.11.2026). Turning decay off means "do not shorten old
   // results", and it had silently also meant "send the whole history on every
   // step, however long": the support logs of that week show runs sending
-  // 120-278k tokens per step on LU Cloud, every one of them paid in full. A
+  // 120-278k tokens per step on PNY Cloud, every one of them paid in full. A
   // run that wants more than the cap per step picks it per model in the
   // context menu, where the price per step is shown.
   void input.capEnabled

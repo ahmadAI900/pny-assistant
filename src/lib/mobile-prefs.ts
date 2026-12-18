@@ -21,7 +21,7 @@ export const MOBILE_PREFS_KEY = 'pny-mobile-settings-prefs'
 export interface MobilePrefsSnapshot {
   /** Settings, Privacy: count presses of the Cloud switch anonymously. Default true. */
   switchCounter: boolean
-  /** Settings, Voice: the voice of the phone may read aloud while LU Cloud is off or fails. Default true. */
+  /** Settings, Voice: the voice of the phone may read aloud while PNY Cloud is off or fails. Default true. */
   systemVoiceFallback: boolean
 }
 
@@ -61,7 +61,7 @@ export function cloudSwitchCounterAllowed(): boolean {
 }
 
 /**
- * May the voice of the phone read aloud when LU Cloud does not (Cloud off, no
+ * May the voice of the phone read aloud when PNY Cloud does not (Cloud off, no
  * plan, or a Cloud request that failed). False once the user switched "Use
  * the system voice when Cloud is off" off under Settings, Voice. Whoever
  * reads aloud on a phone asks this before it falls back.

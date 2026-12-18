@@ -99,7 +99,7 @@ export function isThinkingUnsupportedError(err: unknown): boolean {
   // shrink the request; the agent loops cut the history for it instead
   // (GH #140, codex/context-overflow.ts).
   if (contextOverflowOf(err)) return false
-  // LU Cloud's own "this cannot work as sent" (lib/cloud-final-codes): the
+  // PNY Cloud's own "this cannot work as sent" (lib/cloud-final-codes): the
   // thinking flag has nothing to do with it.
   if (isCloudFinalCode((err as { code?: unknown } | null)?.code)) return false
   const status = httpStatusOf(err)

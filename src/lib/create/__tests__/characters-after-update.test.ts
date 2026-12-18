@@ -6,7 +6,7 @@
  * This file pins that, with rows and names as 3.0.10 left them:
  *   (a) LoRA files of this machine: `char_<name>_zimage.safetensors`, the
  *       name the trainer has written since 3.0.0, also in a subfolder;
- *   (b) characters trained in LU Cloud: the rows of /api/loras;
+ *   (b) characters trained in PNY Cloud: the rows of /api/loras;
  *   (c) characters saved from photos: the IndexedDB `pny-saved-characters`,
  *       version 1, store `characters`, rows { id, name, createdAt, photos }.
  * Nothing is migrated, because nothing changed place or shape.
@@ -42,7 +42,7 @@ describe('characters from 3.0.x after the update', () => {
     expect(TRAIN_BASE_SUFFIX_PATTERN.split('|')).toContain('zimage')
   })
 
-  it('(b) a character trained in LU Cloud stands on the stage with its name, family and look', () => {
+  it('(b) a character trained in PNY Cloud stands on the stage with its name, family and look', () => {
     const row = {
       id: '11111111-1111-4111-8111-111111111111', name: 'Bean', trigger_word: 'beanchar', base_family: 'flux',
       created_at: '2026-10-01T10:00:00Z', source: 'trained', preview_url: null, base_url: 'https://lu-labs.ai/x.png',

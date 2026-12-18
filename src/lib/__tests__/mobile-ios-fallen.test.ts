@@ -360,8 +360,8 @@ describe('Beiwerk: Berechtigungstexte, Datenschutz-Manifest, Startbild', () => {
     expect(active).not.toContain('<key>NSPhotoLibraryUsageDescription</key>')
   })
 
-  it('der Mikrofontext nennt LU Cloud, auf dem Handy laeuft Sprache nur dort', () => {
-    expect(text('NSMicrophoneUsageDescription')).toContain('LU Cloud')
+  it('der Mikrofontext nennt PNY Cloud, auf dem Handy laeuft Sprache nur dort', () => {
+    expect(text('NSMicrophoneUsageDescription')).toContain('PNY Cloud')
   })
 
   it('Klartext nur lokal, keine pauschale ATS-Ausnahme', () => {

@@ -10,7 +10,7 @@
 //   - the chat model itself, when it can see images (the default)
 //   - a local model in Ollama or the PNY Engine, for example one trained for
 //     screens
-//   - a model of the LU Cloud catalog that the server lists with image input
+//   - a model of the PNY Cloud catalog that the server lists with image input
 //
 // Nothing here knows a model by name. What can see is what the app's own
 // model list says can see.

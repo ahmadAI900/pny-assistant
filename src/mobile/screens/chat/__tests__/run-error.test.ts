@@ -16,7 +16,7 @@ describe('viewAnswer', () => {
   })
   it('reads an ended session from a cloud answer', () => {
     expect(viewAnswer({ content: 'Error: Session expired. Sign in again.' }, { cloud: true }).error?.kind).toBe('session')
-    expect(viewAnswer({ content: 'Sign in to your LU Cloud account to use this model.' }, { cloud: true }).error?.kind).toBe('session')
+    expect(viewAnswer({ content: 'Sign in to your PNY Cloud account to use this model.' }, { cloud: true }).error?.kind).toBe('session')
     expect(viewAnswer({ content: 'Part\n\nError: 401 Unauthorized' }, { cloud: true })).toEqual({ body: 'Part', error: { kind: 'session', detail: '' } })
   })
   it('tells a broken connection from an engine that did not answer', () => {

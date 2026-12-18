@@ -60,9 +60,9 @@ export const CHAT_STRINGS = {
     options: 'Chat options',
     /** Prompt v2: the settings button under the field, with the summary of what is set. */
     settingsName: (summary: string) => `Chat settings: ${summary}`,
-    /** The part of the summary while the chat runs on LU Cloud. */
+    /** The part of the summary while the chat runs on PNY Cloud. */
     cloudPart: 'Cloud',
-    /** LU Cloud credits left, at the end of the settings button (3.1.7). */
+    /** PNY Cloud credits left, at the end of the settings button (3.1.7). */
     creditsTrail: (short: string) => `${short} left`,
     creditsName: (count: string) => `${count} credits left`,
     creditsNone: 'No credits',
@@ -75,9 +75,9 @@ export const CHAT_STRINGS = {
     emptyType: 'Type below to start.',
     emptyChoose: 'Choose a model below.',
     noModelTitle: 'No model yet.',
-    noModelText: 'Install a model on this phone, or let LU Cloud answer.',
+    noModelText: 'Install a model on this phone, or let PNY Cloud answer.',
     installModel: 'Install a model',
-    useCloud: 'Use LU Cloud',
+    useCloud: 'Use PNY Cloud',
     // Not "Loading": that word is the engine taking a model into memory (loadingModel below). Here the file is still
     // on its way to the phone (round 9, N13 on Android).
     incomingTitle: (name: string) => `${name} is downloading`,
@@ -238,7 +238,7 @@ export const CHAT_STRINGS = {
   errors: {
     tryAgain: 'Try again',
     useLocal: 'Use an on device model',
-    useCloud: 'Use LU Cloud',
+    useCloud: 'Use PNY Cloud',
     networkTitle: 'The connection dropped',
     networkText: 'The part that arrived is kept. Check the connection and try again.',
     deviceStoppedTitle: 'The model on this phone was interrupted',
@@ -256,12 +256,12 @@ export const CHAT_STRINGS = {
     engineText: 'The model may still be loading or ran out of memory. Your message is kept.',
     engineAction: 'Choose a model',
     creditsTitle: "You're out of credits",
-    creditsText: 'LU Cloud cannot answer until there are credits again. On device models keep working.',
+    creditsText: 'PNY Cloud cannot answer until there are credits again. On device models keep working.',
     get creditsAction() {
-      return priced('See plans', 'About LU Cloud')
+      return priced('See plans', 'About PNY Cloud')
     },
     sessionTitle: 'Please sign in again',
-    sessionText: 'Your LU Cloud session ended. Your message is kept.',
+    sessionText: 'Your PNY Cloud session ended. Your message is kept.',
     sessionAction: 'Sign in',
     interruptedTitle: 'PNY was closed while answering.',
     interruptedText: 'The part that arrived is kept. Continue goes on from there.',
@@ -291,11 +291,11 @@ export const CHAT_STRINGS = {
     title: 'Model',
     segmentLabel: 'Where the model runs',
     onDevice: 'On device',
-    cloud: 'LU Cloud',
+    cloud: 'PNY Cloud',
     localGroup: 'On this phone',
     providersGroup: 'Your providers',
     downloadsGroup: 'Downloading',
-    cloudGroup: 'LU Cloud models',
+    cloudGroup: 'PNY Cloud models',
     getMore: 'Get more models',
     noLocal: 'No model on this phone yet.',
     search: 'Search models',
@@ -335,13 +335,13 @@ export const CHAT_STRINGS = {
     get priceNote() {
       return priced('About 750 words are 1,000 tokens. The price follows the length of the chat.', 'About 750 words are 1,000 tokens. The credits follow the length of the chat.')
     },
-    signIn: 'Sign in to LU Cloud',
-    signInText: 'LU Cloud models answer on hosted GPUs. Sign in to use them.',
+    signIn: 'Sign in to PNY Cloud',
+    signInText: 'PNY Cloud models answer on hosted GPUs. Sign in to use them.',
     get seePlans() {
-      return priced('See plans', 'About LU Cloud')
+      return priced('See plans', 'About PNY Cloud')
     },
     get plansText() {
-      return priced('Your account has no plan with LU Cloud yet.', 'LU Cloud is not available for this account.')
+      return priced('Your account has no plan with PNY Cloud yet.', 'PNY Cloud is not available for this account.')
     },
     catalogLoading: 'The hosted catalogue is still loading.',
     catalogError: 'Could not load cloud models. Check your connection.',
@@ -366,10 +366,10 @@ export const CHAT_STRINGS = {
     visionTitleNoModel: 'No model is chosen',
     visionTitleGone: 'The chosen model is not available right now',
     visionInstalled: 'Choose a model that reads images below, then attach the photo again.',
-    visionCatalog: 'No model on this phone reads images yet. Get one from the catalogue, or choose an LU Cloud model.',
-    visionCloud: 'On device models read text only. LU Cloud models can read images.',
+    visionCatalog: 'No model on this phone reads images yet. Get one from the catalogue, or choose an PNY Cloud model.',
+    visionCloud: 'On device models read text only. PNY Cloud models can read images.',
     visionShowCatalog: 'Show models that read images',
-    visionShowCloud: 'Show LU Cloud models',
+    visionShowCloud: 'Show PNY Cloud models',
     visionNoneLocal: 'No model on this phone reads images.',
     loaded: 'Loaded',
     loadsOnSend: 'Loads with your first message',
@@ -511,13 +511,13 @@ export const CHAT_STRINGS = {
     discard: 'Discard',
     dismiss: 'OK',
     micDenied: 'PNY has no access to the microphone. Allow it in the system settings.',
-    consentNeeded: 'Nothing was recorded. Dictation sends your recording to LU Cloud, and PNY needs your consent for that.',
-    dictateGateTitle: 'Dictation uses LU Cloud',
-    dictateGateText: 'What you say is written down by LU Cloud. This phone has no on device dictation.',
-    speakGateTitle: 'Read aloud uses LU Cloud',
-    speakGateText: 'This phone has no voice installed. LU Cloud can read answers aloud.',
-    speakGateTextPlain: 'LU Cloud can read answers aloud. The voice of this phone is not ready right now.',
-    speakGateTextSystemOff: 'The voice of this phone is switched off in Settings, Voice. LU Cloud can read answers aloud, or switch the system voice back on.',
+    consentNeeded: 'Nothing was recorded. Dictation sends your recording to PNY Cloud, and PNY needs your consent for that.',
+    dictateGateTitle: 'Dictation uses PNY Cloud',
+    dictateGateText: 'What you say is written down by PNY Cloud. This phone has no on device dictation.',
+    speakGateTitle: 'Read aloud uses PNY Cloud',
+    speakGateText: 'This phone has no voice installed. PNY Cloud can read answers aloud.',
+    speakGateTextPlain: 'PNY Cloud can read answers aloud. The voice of this phone is not ready right now.',
+    speakGateTextSystemOff: 'The voice of this phone is switched off in Settings, Voice. PNY Cloud can read answers aloud, or switch the system voice back on.',
     speakOffTitle: 'Read aloud is switched off',
     speakOffText: 'Switch on Read aloud in Settings, Voice. A speaker button then stands under the last answer.',
     voiceSettings: 'Open Voice settings',
@@ -530,9 +530,9 @@ export const CHAT_STRINGS = {
     notSent: 'Nothing was sent. Your text is still in the field.',
     /** purchase 'text-only': the neutral text, followed by the ONE sentence a store allows without a link (strings/policy.ts). */
     creditsTextOnly: POLICY.plansOnWebsite,
-    cloudOffTitle: 'LU Cloud cannot answer right now',
-    cloudOffText: 'LU Cloud is not available for this account at the moment. On device models keep working.',
+    cloudOffTitle: 'PNY Cloud cannot answer right now',
+    cloudOffText: 'PNY Cloud is not available for this account at the moment. On device models keep working.',
     plansTextOnly: POLICY.plansOnWebsite,
-    plansOff: 'LU Cloud is not available for this account.',
+    plansOff: 'PNY Cloud is not available for this account.',
   },
 } as const

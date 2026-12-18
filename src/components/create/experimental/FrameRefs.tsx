@@ -26,7 +26,7 @@ const TILE = 'w-16 h-16 rounded-lg shrink-0'
 /** The cloud line where the Studio model on Animate starts from one image. */
 // A server from before W6 (30.10.2026) has no `end_image` in its catalogue
 // and dropped an end image without a word, so then no cloud model offers one.
-export const CLOUD_END_FRAME_MODELS = 'The LU Cloud video models here start from one image. An end image works on your own ComfyUI with Wan 2.2 14B i2v and Wan 2.1 FLF2V.'
+export const CLOUD_END_FRAME_MODELS = 'The PNY Cloud video models here start from one image. An end image works on your own ComfyUI with Wan 2.2 14B i2v and Wan 2.1 FLF2V.'
 
 /** The cloud line for a model without an end image: the Animate models that
  *  take one, by name, where the catalogue marks them. */
@@ -145,7 +145,7 @@ export function useImageReferenceSupport(): { slots: number; kind?: CreateRefere
   const model = useCreateStore((s) => laneImageModel(s.imageModelList, s.imageModel, 'image'))
   const listedType = useCreateStore((s) => s.imageModelList.find((m) => m.name === laneImageModel(s.imageModelList, s.imageModel, 'image'))?.type)
   if (backend === 'cloud') {
-    return { slots: 0, hint: 'The LU Cloud image models make the picture from the prompt alone. To work from your own image, use Edit. Reference images work on your own ComfyUI with Krea 2, Qwen-Image 2.1 and FLUX.2.' }
+    return { slots: 0, hint: 'The PNY Cloud image models make the picture from the prompt alone. To work from your own image, use Edit. Reference images work on your own ComfyUI with Krea 2, Qwen-Image 2.1 and FLUX.2.' }
   }
   // The Mac's own image engine runs prompt to picture only.
   if (isMlxImageHost()) return { slots: 0, hint: 'The image engine of this Mac makes the picture from the prompt alone. Reference images work through ComfyUI with Krea 2, Qwen-Image 2.1 and FLUX.2.' }

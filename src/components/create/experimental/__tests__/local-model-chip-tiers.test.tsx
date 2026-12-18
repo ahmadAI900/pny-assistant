@@ -136,7 +136,7 @@ describe('the hosted models at the end of the local picker', () => {
       useCreateStore.getState().setIntent('image')
       const headings = cloudRows()
       expect(headings.length).toBeGreaterThan(0)
-      expect(CLOUD_GROUP).toBe('LU Cloud')
+      expect(CLOUD_GROUP).toBe('PNY Cloud')
       for (const h of headings) expect(h).toBe(CLOUD_GROUP)
       expect(screen.getAllByText(OLDER_GROUP)).toHaveLength(1)
     },

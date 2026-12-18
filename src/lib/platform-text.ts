@@ -29,19 +29,19 @@ const TEXTS = {
   },
   sttSignedOut: {
     desktop: 'Signed out, sign in again to use cloud dictation',
-    mobile: 'Signed out. Sign in to your LU Cloud account again, then tap retry. Your recording is kept.',
+    mobile: 'Signed out. Sign in to your PNY Cloud account again, then tap retry. Your recording is kept.',
   },
   sttCloudDown: {
     desktop: 'Cloud transcription is unavailable right now, try again',
-    mobile: 'LU Cloud transcription is unavailable right now. Your recording is kept, tap retry in a moment.',
+    mobile: 'PNY Cloud transcription is unavailable right now. Your recording is kept, tap retry in a moment.',
   },
   micHintCloud: {
     desktop: 'Cloud dictation needs a signed-in account with credits. Sign in under Settings → Account.',
-    mobile: 'Dictation runs on LU Cloud on this device and needs a signed-in account with credits. Sign in to your LU Cloud account.',
+    mobile: 'Dictation runs on PNY Cloud on this device and needs a signed-in account with credits. Sign in to your PNY Cloud account.',
   },
   micHintLocal: {
     desktop: 'Speech-to-text is not installed. Install faster-whisper in Settings → Voice & Remote.',
-    mobile: 'Dictation runs on LU Cloud on this device. Sign in to your LU Cloud account to use it.',
+    mobile: 'Dictation runs on PNY Cloud on this device. Sign in to your PNY Cloud account to use it.',
   },
 
   // ── Chat and Agent (hooks/useAgentChat.ts, hooks/useChat.ts) ───────────
@@ -58,8 +58,8 @@ const TEXTS = {
     mobile: 'This model does not support tool calling, so it cannot run in Agent mode. Pick a model that supports tools, or turn Agent off for plain chat.',
   },
   cloudSessionEndedMidRun: {
-    desktop: 'Your LU Cloud session ended and could not be renewed, so the run stopped here. Sign in again in Settings, then carry on.',
-    mobile: 'Your LU Cloud session ended and could not be renewed, so the run stopped here. Sign in to your LU Cloud account again, then carry on.',
+    desktop: 'Your PNY Cloud session ended and could not be renewed, so the run stopped here. Sign in again in Settings, then carry on.',
+    mobile: 'Your PNY Cloud session ended and could not be renewed, so the run stopped here. Sign in to your PNY Cloud account again, then carry on.',
   },
   localFilesNotice: {
     desktop: 'Plain chat cannot open files on this computer. Turn on Agent above the message box, choose "Pick a folder…" and select the folder that holds them, then ask again. Agent needs a model that can use tools.',
@@ -89,7 +89,7 @@ const TEXTS = {
   },
   engineSwitchedOff: {
     desktop: 'The PNY Engine is switched off in Settings, AI Backends. Turn it back on there, or pick a model from another provider.',
-    mobile: 'The engine on this device is switched off. Turn it back on in Settings, or pick an LU Cloud model.',
+    mobile: 'The engine on this device is switched off. Turn it back on in Settings, or pick an PNY Cloud model.',
   },
   engineModelFileMissing: {
     desktop: 'The PNY Engine has no model file named "{name}". It may have been deleted, moved, or the download did not finish. Open Models, Get new and download it again, then pick it in the chat.',
@@ -142,7 +142,7 @@ const TEXTS = {
     mobile: 'The embedding model on this device is not running. Open Document Chat, install or load it, then try again.',
   },
 
-  // ── Account and LU Cloud ──────────────────────────────────────────────
+  // ── Account and PNY Cloud ──────────────────────────────────────────────
   signOutFailed: {
     desktop: 'Sign-out failed \u2014 the saved session is still on this computer, so the account stays signed in here. {failure}',
     mobile: 'Sign-out failed. The saved session is still on this device, so the account stays signed in here. {failure}',
@@ -195,14 +195,14 @@ export const PLATFORM_TEXTS: Readonly<Record<PlatformTextKey, Wording>> = TEXTS
 export const MOBILE_TEXT = {
   /** The loop stop of the engine on a phone (lib/repetition-stop.ts, LoopStop). The desktop engine has no such stop. */
   repeatedOutput: 'Generation stopped because the model on this device kept repeating the same text. Ask again, or pick a larger model. Very small models get stuck this way.',
-  dictationNeedsCloud: 'Dictation runs on LU Cloud on this device. Sign in to your LU Cloud account to use it.',
+  dictationNeedsCloud: 'Dictation runs on PNY Cloud on this device. Sign in to your PNY Cloud account to use it.',
   dictationStoppedInBackground: 'Recording stopped because PNY left the screen. Your recording is kept, tap retry to transcribe it.',
-  readAloudNeedsCloud: 'Read aloud runs on LU Cloud on this device. Sign in to your LU Cloud account to use it.',
-  dictationNeedsConsent: 'Dictation sends your recording to LU Cloud. Nothing was recorded, because you have not agreed to that.',
-  readAloudNeedsConsent: 'Read aloud sends the text to LU Cloud. Nothing was sent, because you have not agreed to that.',
-  readAloudCloudFailed: 'LU Cloud could not read this aloud. Check the connection and try again.',
-  readAloudCloudFailedSystemVoice: 'LU Cloud could not read this aloud, so the system voice was used. Try again in a moment.',
-  readAloudOutOfCredits: 'You are out of credits, so LU Cloud could not read this aloud. Add credits to your LU Cloud account, then try again.',
+  readAloudNeedsCloud: 'Read aloud runs on PNY Cloud on this device. Sign in to your PNY Cloud account to use it.',
+  dictationNeedsConsent: 'Dictation sends your recording to PNY Cloud. Nothing was recorded, because you have not agreed to that.',
+  readAloudNeedsConsent: 'Read aloud sends the text to PNY Cloud. Nothing was sent, because you have not agreed to that.',
+  readAloudCloudFailed: 'PNY Cloud could not read this aloud. Check the connection and try again.',
+  readAloudCloudFailedSystemVoice: 'PNY Cloud could not read this aloud, so the system voice was used. Try again in a moment.',
+  readAloudOutOfCredits: 'You are out of credits, so PNY Cloud could not read this aloud. Add credits to your PNY Cloud account, then try again.',
   /** A document whose passages neither IndexedDB nor the native backup took (D-VW, check of package 17). `{name}`: the file. */
   documentNotKept: 'PNY could not save "{name}" on this phone, so it cannot be searched. PNY needs a restart before it can save documents again.',
 } as const

@@ -364,7 +364,7 @@ function MemorySettingsPanel() {
         {owner && <button className="underline" disabled={activeOwner === owner} onClick={() => setCollectionError(!useMemoryStore.getState().selectMemoryCollection(owner))}>Use account memories</button>}
         {collectionError && <p role="alert">Could not open this memory collection. Existing data has not been replaced.</p>}
         {activeOwner !== null && <div className="space-y-2 border-t border-gray-200 pt-2 dark:border-white/10">
-          <p>Sync uploads this account collection to LU Cloud and downloads changes. Deletions are shared across devices. Conflicting edits are not overwritten automatically.</p>
+          <p>Sync uploads this account collection to PNY Cloud and downloads changes. Deletions are shared across devices. Conflicting edits are not overwritten automatically.</p>
           <p>Marking a memory sensitive does not erase existing cloud copies. Delete the memory and sync to request its removal from cloud sync.</p>
           <label className="block"><input type="checkbox" checked={syncConsent} disabled={syncBusy} onChange={event => setSyncConsent(event.target.checked)} /> Allow cloud storage for this account collection</label>
           <label className="block"><input type="checkbox" checked={sensitiveSyncConsent} disabled={syncBusy} onChange={event => setSensitiveSyncConsent(event.target.checked)} /> Also allow cloud storage of sensitive memories</label>
@@ -537,7 +537,7 @@ function MemorySettingsPanel() {
             *
             * Drei Faelle, weil der Desktop drei hat und das Web zwei: der
             * Aufruf laeuft auf dem Anbieter des aktiven Modells
-            * (`useMemory.resolveSilentCall`). Bei LU Cloud kostet er Guthaben,
+            * (`useMemory.resolveSilentCall`). Bei PNY Cloud kostet er Guthaben,
             * bei einem eigenen Schluessel Geld beim Anbieter, und auf einem
             * Server auf der eigenen Maschine kostet er kein Geld. Die ersten
             * beiden Saetze sind die des Web, der dritte behauptet keine

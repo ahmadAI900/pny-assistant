@@ -45,7 +45,7 @@ describe('isTerminalModelError', () => {
   })
 
   it('NEGATIVE CONTROL: a throttle is NOT terminal, so a burst still retries', () => {
-    // LU Cloud answers 429 for three things. Two of them (the per-user burst
+    // PNY Cloud answers 429 for three things. Two of them (the per-user burst
     // guard and an upstream provider throttle) pass retry-after and clear on
     // their own; only the empty wallet is final. Treating every 429 as
     // terminal would turn a two-second wait into a failed run.
@@ -62,7 +62,7 @@ describe('isTerminalModelError', () => {
 
 // ── a lapsed cloud session is not a dead end (review 2026-08-14) ────────────
 //
-// LU Cloud's bearer is a Supabase access token that lives about an hour, and
+// PNY Cloud's bearer is a Supabase access token that lives about an hour, and
 // PnyCloudProvider.delegate() re-mints it on EVERY call. So a 401 an hour into
 // an agent run usually means the token aged out between two steps, and the
 // next attempt already carries a fresh one. Ending the run there threw away
@@ -71,7 +71,7 @@ describe('isTerminalModelError', () => {
 // provider with no API key field. api/cloud/jobs.ts exempts 401 and 408 on the
 // same cloud for the same reason.
 describe('401 depends on whose credential it is', () => {
-  it('a lapsed LU Cloud token is retried, which is what re-mints it', () => {
+  it('a lapsed PNY Cloud token is retried, which is what re-mints it', () => {
     expect(isTerminalModelError(new ProviderError('unauthenticated', 'pny-cloud', 'auth', 401))).toBe(false)
   })
 
@@ -85,7 +85,7 @@ describe('401 depends on whose credential it is', () => {
     // What delegate() throws when getAccessToken() comes back empty: there is
     // no session left to refresh, so retrying only delays the true message.
     expect(isTerminalModelError(
-      new ProviderError('Sign in to your LU Cloud account to chat in the cloud.', 'pny-cloud', 'signed_out', 401),
+      new ProviderError('Sign in to your PNY Cloud account to chat in the cloud.', 'pny-cloud', 'signed_out', 401),
     )).toBe(true)
   })
 

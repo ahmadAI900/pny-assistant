@@ -119,7 +119,7 @@ export function renderApprovalPreview(
 export function codexConfirmEnabled(opts: {
   /** settings.codexConfirmShell: confirm for EVERY provider. */
   confirmShell: boolean
-  /** settings.codexCloudConfirmOptIn: also confirm on LU Cloud. Default false. */
+  /** settings.codexCloudConfirmOptIn: also confirm on PNY Cloud. Default false. */
   cloudOptIn: boolean
   /** Provider driving this run ('pny-cloud' | 'ollama' | 'openai' | ...). */
   providerId: string

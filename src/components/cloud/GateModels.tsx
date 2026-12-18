@@ -33,7 +33,7 @@ const DOT: Record<GateCategory, string> = { chat: 'bg-blue-400', code: 'bg-emera
  *  nothing outside this pop-up can pick it. */
 function asPickerModel(m: GateModel, quietNote?: string): AIModel {
   return {
-    name: m.id, model: m.id, size: 0, type: 'text', provider: 'pny-cloud', providerName: 'LU Cloud',
+    name: m.id, model: m.id, size: 0, type: 'text', provider: 'pny-cloud', providerName: 'PNY Cloud',
     displayName: m.label, ...(quietNote ? { quietNote } : {}),
     // The measured mark, the one Create shows on these models.
     ...(m.adult ? { unfiltered: 'full' as const } : {}),
@@ -192,7 +192,7 @@ function GateBuyWindow({ model, category, offers, onBack }: {
       <div className="text-center space-y-0.5">
         <p className="t-control font-semibold text-gray-900 dark:text-white truncate" title={model.id}>{model.label}</p>
         <p className="t-micro text-gray-500 dark:text-gray-400">
-          {big ? tooBigLine(isMacOS()) : 'Runs in LU Cloud'}. Pick a way in:
+          {big ? tooBigLine(isMacOS()) : 'Runs in PNY Cloud'}. Pick a way in:
         </p>
       </div>
       {ways.map(({ way, title, button }) => {

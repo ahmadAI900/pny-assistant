@@ -75,7 +75,7 @@ describe('the runtime refusal is a downgrade, not a dead end', () => {
     expect(agent).not.toContain("can't run in Agent or Code mode")
   })
 
-  it('NEGATIVE CONTROL: an LU Cloud model with no transport at all stays blocked', () => {
+  it('NEGATIVE CONTROL: an PNY Cloud model with no transport at all stays blocked', () => {
     // The server already translates prompts itself; its refusal is final and
     // a client-side hermes retry would only burn paid tokens.
     expect(agent).toContain(": platformText('agentNoToolSupport')")

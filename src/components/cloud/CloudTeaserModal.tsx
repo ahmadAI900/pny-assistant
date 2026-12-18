@@ -1,7 +1,7 @@
 // Cloud discovery sheet (2.5.8): Local mode surfaces the hosted-only Create
 // tools + hosted models as tappable teasers, and THIS is what a tap opens — a
 // small sheet with an animated "show me" demo of the tool, one line of copy,
-// and the path into LU Cloud. Never blocks a local flow (it only opens from
+// and the path into PNY Cloud. Never blocks a local flow (it only opens from
 // explicitly cloud-tagged surfaces), never shows in cloud mode. Closing it is
 // only closing; the footer link is the one thing here that turns the whole
 // discovery layer off (Settings can re-enable).
@@ -79,10 +79,10 @@ const INTENT_COPY: Record<Extract<CloudTeaserTarget, { surface: 'intent' }>['int
 export function teaserWhereLine(hasLocalLane: boolean, sharedMemory: boolean): string {
   if (hasLocalLane) {
     return sharedMemory
-      ? 'Runs on this Mac with downloaded models, or on LU Cloud where datacenter GPUs do the heavy lifting.'
-      : 'Runs on your PC with downloaded models, or on LU Cloud where datacenter GPUs do the heavy lifting.'
+      ? 'Runs on this Mac with downloaded models, or on PNY Cloud where datacenter GPUs do the heavy lifting.'
+      : 'Runs on your PC with downloaded models, or on PNY Cloud where datacenter GPUs do the heavy lifting.'
   }
-  return sharedMemoryWording('Runs on LU Cloud, where datacenter GPUs do the heavy lifting and VRAM is not the limit.', sharedMemory)
+  return sharedMemoryWording('Runs on PNY Cloud, where datacenter GPUs do the heavy lifting and VRAM is not the limit.', sharedMemory)
 }
 
 export function CloudTeaserModal() {
@@ -129,7 +129,7 @@ export function CloudTeaserModal() {
   // Closing the sheet changes nothing (the box, 03.10.2026). From 2026-07-19
   // until 3.0.5 every way out of it (Escape, a click beside it, X, "Not now",
   // both buttons) also switched "Show Cloud features in Local mode" off, so
-  // one Escape silently took the LU Cloud group out of the model pickers. The
+  // one Escape silently took the PNY Cloud group out of the model pickers. The
   // setting now has exactly one control on this sheet, the link at the bottom
   // that says what it does, and the switch in Settings, General.
   const close = () => setCloudTeaser(null)
@@ -207,7 +207,7 @@ export function CloudTeaserModal() {
                 {!hubSheet && <Cloud size={14} className="text-violet-600 dark:text-violet-300" />}
                 <h3 className="text-[0.85rem] font-semibold text-white">{copy.title}</h3>
                 <span className="ml-auto text-[0.55rem] font-medium uppercase tracking-widest text-violet-300/80">
-                  LU Cloud
+                  PNY Cloud
                 </span>
               </div>
               <p className="text-[0.7rem] leading-relaxed text-gray-400">{sharedMemoryWording(copy.line, sharedMemory)}</p>

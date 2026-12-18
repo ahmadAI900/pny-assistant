@@ -27,7 +27,7 @@ describe('the New character page after a failed run', () => {
   it('a poll that failed after the booking is a running training, not a stopped upload', () => {
     for (const sentence of [
       'the cloud did not answer in time',
-      'Could not reach the LU Cloud server. This can happen right after an app update while the server catches up, try again in a moment, or check for a newer version.',
+      'Could not reach the PNY Cloud server. This can happen right after an app update while the server catches up, try again in a moment, or check for a newer version.',
       'Failed to fetch',
       'Load failed',
     ]) {

@@ -2,7 +2,7 @@
 /**
  * 3.0.7, the owner's wish of 15.10.2026: where the local model picked in
  * Create does not fit this machine, or a local video run would take very
- * long, Create says that LU Cloud runs it, in one quiet line that can be
+ * long, Create says that PNY Cloud runs it, in one quiet line that can be
  * closed. The app has no runtime estimate for a PC video run, so there the
  * line rides on the card verdict (too big, or only partly on the card for a
  * video); on a Mac on its memory verdict and its measured run time.
@@ -61,19 +61,19 @@ afterEach(cleanup)
 describe('a PC', () => {
   it('a video model too big for the card', () => {
     show('video', 'big')
-    expect(line()?.textContent).toBe('Too big for this graphics card. Videos run on LU Cloud.')
+    expect(line()?.textContent).toBe('Too big for this graphics card. Videos run on PNY Cloud.')
     expect(line()?.getAttribute('data-reason')).toBe('too-big')
-    expect(screen.getByTestId('cloud-offer-button').textContent).toBe('Try LU Cloud')
+    expect(screen.getByTestId('cloud-offer-button').textContent).toBe('Try PNY Cloud')
   })
 
   it('a video model only partly on the card: a run can take long', () => {
     show('animate', 'tight')
-    expect(line()?.textContent).toBe('This model only partly fits this graphics card, so a run can take long. Videos also run on LU Cloud.')
+    expect(line()?.textContent).toBe('This model only partly fits this graphics card, so a run can take long. Videos also run on PNY Cloud.')
   })
 
   it('an image model too big for the card, but not one that is merely tight', () => {
     show('image', 'big')
-    expect(line()?.textContent).toBe('Too big for this graphics card. Images run on LU Cloud.')
+    expect(line()?.textContent).toBe('Too big for this graphics card. Images run on PNY Cloud.')
     cleanup()
     show('image', 'tight')
     expect(line()).toBeNull()
@@ -93,11 +93,11 @@ describe('a Mac', () => {
     env.mac = true
     env.macFacts = { line: 'Wan is recommended for Macs with 32 GB', duration: null }
     show('video', 'big')
-    expect(line()?.textContent).toBe("Too big for this Mac's memory. Videos run on LU Cloud.")
+    expect(line()?.textContent).toBe("Too big for this Mac's memory. Videos run on PNY Cloud.")
     cleanup()
     env.macFacts = { line: null, duration: 'A clip of 10 seconds takes about 40 minutes' }
     show('video', 'unknown')
-    expect(line()?.textContent).toBe('This run takes long on this Mac. Videos also run on LU Cloud.')
+    expect(line()?.textContent).toBe('This run takes long on this Mac. Videos also run on PNY Cloud.')
     cleanup()
     env.macFacts = { line: null, duration: null }
     show('video', 'unknown')

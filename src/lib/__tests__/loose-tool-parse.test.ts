@@ -115,7 +115,7 @@ describe('canonicalToolName — map near-miss tool names', () => {
     expect(canonicalToolName('teleport', KN)).toBe('teleport')
   })
 
-  // Live on the ship exe, 2026-07-24: gpt-oss through LU Cloud sent the
+  // Live on the ship exe, 2026-07-24: gpt-oss through PNY Cloud sent the
   // recipient as `file_edit<|channel|>commentary`. Every write tool call came
   // back "Unknown tool" and the model spent a minute retrying the same name.
   describe('harmony control tokens welded onto the name', () => {
@@ -314,7 +314,7 @@ describe('stripToolCallText — leftover Hermes tags', () => {
     expect(stripToolCallText(prose, KN)).toBe(prose)
   })
 
-  // Captured from the wire, ship exe 2026-07-25. Qwen3-32B on LU Cloud put
+  // Captured from the wire, ship exe 2026-07-25. Qwen3-32B on PNY Cloud put
   // `</think>\n\nool_call>` in its content next to a valid native tool_calls
   // array: the provider's harmony parser had already eaten the `<t`, so every
   // pattern anchored on `<` missed the remainder and the user saw `ool_call>`.

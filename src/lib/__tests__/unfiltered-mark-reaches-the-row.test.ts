@@ -13,7 +13,7 @@ const base: ProviderModel = {
   id: 'zai-org/GLM-5.3-Flash',
   name: 'GLM 5.3 Flash',
   provider: 'openai',
-  providerName: 'LU Cloud',
+  providerName: 'PNY Cloud',
 }
 
 describe('unfiltered auf dem Weg in die Zeile', () => {

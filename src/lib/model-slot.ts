@@ -57,13 +57,13 @@ export class SingleSlotConflictError extends Error {
 
 export const SINGLE_SLOT_CONFLICT_MESSAGE =
   'This device cannot hold the chat model and the document reader at the same time. '
-  + 'Switch this chat to LU Cloud or pick a smaller chat model, then add the file or send the message again.'
+  + 'Switch this chat to PNY Cloud or pick a smaller chat model, then add the file or send the message again.'
 
 /** The embedder did not start even with the chat model unloaded. Memory is
  *  the true reason, so the sentence says memory and names what helps. */
 export const EMBEDDER_NO_ROOM_ALONE_MESSAGE =
   'This device does not have enough free memory to read documents right now, even with the chat model unloaded. '
-  + 'Close other apps and add the file or send the message again, or switch this chat to LU Cloud.'
+  + 'Close other apps and add the file or send the message again, or switch this chat to PNY Cloud.'
 
 /** The document reader did not start because its local port is held by
  *  something else. Unloading the chat model frees no port, and closing apps

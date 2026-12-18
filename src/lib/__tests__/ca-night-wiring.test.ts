@@ -47,7 +47,7 @@ describe('creditRatesOf / billingOf', () => {
     expect(creditRatesOf(null)).toBeNull()
   })
 
-  it('billing only as LU Cloud spells it', () => {
+  it('billing only as PNY Cloud spells it', () => {
     expect(billingOf({ billing: 'flash' })).toBe('flash')
     expect(billingOf({ billing: 'credits' })).toBe('credits')
     expect(billingOf({ billing: 'free' })).toBeUndefined()

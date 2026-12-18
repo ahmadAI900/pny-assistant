@@ -2,7 +2,7 @@
 //!
 //! Two jobs live here:
 //!
-//! 1. A character trained in LU Cloud on the Z-Image base is brought onto the
+//! 1. A character trained in PNY Cloud on the Z-Image base is brought onto the
 //!    local shelf (`import_cloud_character`). The local shelf recognizes a
 //!    character by the trainer's own file name, `char_<trigger>_zimage
 //!    .safetensors` in the LoRA folder of this host (ComfyUI's `models/loras`,

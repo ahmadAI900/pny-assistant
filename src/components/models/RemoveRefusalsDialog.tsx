@@ -313,7 +313,7 @@ function PlanView({ path, onClose }: { path: string; onClose: () => void }) {
           {est.whyNot}
           {est.whyNot?.startsWith('Too large') && plan.cloud && (
             <span className={`block t-micro ${HINWEIS_TEXT.ruhig}`}>
-              {plan.cloud.allowed ? plan.cloud.note : 'A run in LU Cloud is only planned for models with an open license.'}
+              {plan.cloud.allowed ? plan.cloud.note : 'A run in PNY Cloud is only planned for models with an open license.'}
             </span>
           )}
         </p>

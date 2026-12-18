@@ -13,7 +13,7 @@ const SENTENCE: Record<MessageError['kind'], string> = {
   engine: 'The engine could not run this model, so it did not answer.',
   network: 'This model could not be reached, so it did not answer.',
   credits: "You're out of credits, so this model did not answer.",
-  session: 'Sign in to LU Cloud again, then send the comparison once more.',
+  session: 'Sign in to PNY Cloud again, then send the comparison once more.',
   limit: 'This model hit a request limit and did not answer.',
   interrupted: 'This answer was interrupted.',
   generic: 'This model did not answer.',

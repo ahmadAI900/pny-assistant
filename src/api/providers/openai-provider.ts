@@ -66,6 +66,7 @@ import { endpointKey, withExtraModels } from '../../lib/extra-model-ids'
 import { log } from '../../lib/logger'
 import { estimateTokens } from '../../lib/token-estimate'
 import { MOBILE_TEXT, platformText } from '../../lib/platform-text'
+import { isFreeModel } from '../../lib/free-models'
 
 // Transport routing lives in the `useLocalProxy` getter (below) plus the shared
 // host helpers in backend.ts. A direct webview fetch only works for hosts the
@@ -145,7 +146,7 @@ export interface OpenAIChatRequest {
    *  per request, tools/server/server-common.cpp). Never sent anywhere else. */
   thinking_budget_tokens?: number
   stream_options?: { include_usage: boolean }
-  /** Constrained output (ChatOptions.jsonSchema). Never sent to LU Cloud. */
+  /** Constrained output (ChatOptions.jsonSchema). Never sent to PNY Cloud. */
   response_format?: { type: 'json_schema'; json_schema: { name: string; schema: Record<string, unknown> } }
   /** Round 10, phone only: go on inside the last message, an answer that
    *  was cut (src-tauri/src/commands/engine_continue.rs). Never set unless
@@ -189,7 +190,7 @@ interface OpenAIModelEntry {
   object: string
   created?: number
   owned_by?: string
-  // Catalogue metadata some OpenAI-compat servers attach (LU Cloud does):
+  // Catalogue metadata some OpenAI-compat servers attach (PNY Cloud does):
   // display name, real context window, vision modality, think capability.
   // Absent everywhere else, the mapping below falls back to heuristics.
   name?: string
@@ -202,31 +203,35 @@ interface OpenAIModelEntry {
    */
   trained_context_length?: number
   input_modalities?: string[]
-  // LU Cloud /models declares per-model tool-calling support. Some cloud chat
+  // PNY Cloud /models declares per-model tool-calling support. Some cloud chat
   // models (Hermes 3, Euryale, MythoMax, Llama-4-Maverick, …) can't do function
   // calling; the server marks them false so Agent/Code mode can gate them up
   // front instead of eating a mid-run 400. Absent on backends that don't send
   // it → the mapping falls back to `true` (optimistic, corrected at runtime).
   supports_tools?: boolean
-  // LU Cloud /models: may the two Create tools of the chat go to this model?
+  // PNY Cloud /models: may the two Create tools of the chat go to this model?
   // The server's own rule; absent on every other endpoint and on an older
-  // LU Cloud, and absent reads as no.
+  // PNY Cloud, and absent reads as no.
   create_in_chat?: boolean
-  // LU Cloud /models: all customers together share a small number of requests
+  // PNY Cloud /models: all customers together share a small number of requests
   // a minute on this model, so it asks for a short wait at busy times. The
   // picker says so in a quiet note. Absent reads as no.
   limited_capacity?: boolean
   think?: 'toggle' | 'always' | 'never'
   // The reasoning rungs this model accepts, ascending, and the one it defaults
-  // to. LU Cloud sends both for every model that reasons and neither for a
-  // `think: 'never'` one. Absent everywhere else, and absent on an LU Cloud
+  // to. PNY Cloud sends both for every model that reasons and neither for a
+  // `think: 'never'` one. Absent everywhere else, and absent on an PNY Cloud
   // deployment that predates 2.6.8, which is why every reader below treats a
   // missing ladder as "keep doing exactly what you did before".
   reasoning_effort_levels?: string[]
   reasoning_effort_default?: string
-  // What the model draws per one million tokens, in credits. LU Cloud sends it
+  // What the model draws per one million tokens, in credits. PNY Cloud sends it
   // since 3.0.5; absent everywhere else and on an older deployment.
   credit_rates?: CreditRates
+  /** OpenRouter sends each model's prices here (strings, US dollars per
+   *  token). Kept raw: lib/free-models is the one place that decides what
+   *  counts as free. */
+  pricing?: Record<string, unknown>
 }
 
 /** The models route's `credit_rates`, or nothing. Both sides must be real
@@ -306,6 +311,7 @@ function toModelEntry(m: Record<string, unknown>): OpenAIModelEntry {
     // a second place to keep right.
     reasoning_effort_default: asString(m.reasoning_effort_default),
     credit_rates: parseCreditRates(m.credit_rates),
+    pricing: isRecord(m.pricing) ? m.pricing : undefined,
   }
 }
 
@@ -394,7 +400,7 @@ function guessContextFromName(model: string): number {
   return 8192
 }
 
-// Real context windows from the provider's /models catalogue (LU Cloud sends
+// Real context windows from the provider's /models catalogue (PNY Cloud sends
 // context_length per model). The name heuristic underestimates new cloud
 // models badly (Qwen3.6-35B-A3B → 32k guess vs 262k real), which shrinks the
 // applyMaxTokens headroom toward the 256 floor on long chats and truncates
@@ -689,7 +695,7 @@ export class OpenAIProvider implements ProviderClient {
    * reads 'minimal' as think_mode high, so our OFF switch turned thinking ON
    * and his tool workflows paid the latency he had just disabled. Only 'none'
    * really disables it. Our own cloud proxy already translates minimal to
-   * none, so this never showed up on LU Cloud, only on servers users point us
+   * none, so this never showed up on PNY Cloud, only on servers users point us
    * at themselves.
    *
    * 'none' is younger than 'minimal' though, and an endpoint that predates it
@@ -801,7 +807,7 @@ export class OpenAIProvider implements ProviderClient {
   /**
    * GH #198: the custom sampling rows of the persona and the chat, as top
    * level fields, under the names typed. A field PNY sets itself is never
-   * taken from a row (lib/custom-params.ts). Not for LU Cloud, whose proxy
+   * taken from a row (lib/custom-params.ts). Not for PNY Cloud, whose proxy
    * refuses a field it does not know. A strict remote server may refuse one
    * too; the person added the row for that server and sees its answer.
    */
@@ -834,7 +840,7 @@ export class OpenAIProvider implements ProviderClient {
 
   /**
    * The effort ladder a LAN model gets when its listing declared none, or the
-   * note that says why the control is greyed. LU Cloud on a local port
+   * note that says why the control is greyed. PNY Cloud on a local port
    * declares its own and never comes here.
    */
   private async localEffortFor(model: string): Promise<{ levels?: string[]; note?: string }> {
@@ -860,7 +866,7 @@ export class OpenAIProvider implements ProviderClient {
    * GH #235: the idle time from Settings, as LM Studio's own TTL, so a model
    * LM Studio loaded for this request (JIT) is unloaded after it too. Asked
    * only with a time set, and only of a local server that is not the PNY
-   * Engine (which has its own watch) or LU Cloud.
+   * Engine (which has its own watch) or PNY Cloud.
    */
   private async applyIdleTtl(body: OpenAIChatRequest, model: string, signal?: AbortSignal): Promise<void> {
     // The always-on model pinned in Settings gets no ttl at all.
@@ -967,7 +973,7 @@ export class OpenAIProvider implements ProviderClient {
 
   private static templateLevelsCache = new Map<string, { at: number; levels: Promise<string[] | undefined> }>()
 
-  /** The PNY Engine or a server on this machine or the LAN, LU Cloud aside. */
+  /** The PNY Engine or a server on this machine or the LAN, PNY Cloud aside. */
   private get isLocalEffortSlot(): boolean {
     return this.config.managed === true || (this.isLanBackend && this.config.id !== 'pny-cloud')
   }
@@ -1002,7 +1008,7 @@ export class OpenAIProvider implements ProviderClient {
    * POST a chat body, stepping the thinking knob down rather than dropping it
    * at the first complaint: 'none', then 'minimal', then gone. The last step
    * also drops stream_options, the other field an endpoint that predates both
-   * rejects. The LU Cloud proxy deliberately passes upstream 400 AND 422
+   * rejects. The PNY Cloud proxy deliberately passes upstream 400 AND 422
    * (the upstream's bad-parameter status) through so this path can engage.
    *
    * Only a request that then SUCCEEDS teaches us anything. A 400 for an
@@ -1059,7 +1065,7 @@ export class OpenAIProvider implements ProviderClient {
 
     let res = await this.sendOrExplain(post, model, signal)
 
-    // LU Cloud said the request cannot work however it is sent (images or
+    // PNY Cloud said the request cannot work however it is sent (images or
     // request too large, a JSON schema the model will not follow). Nothing
     // below would change that: no ladder, the answer goes to the user.
     if (!res.ok && await finalCodeOf(res)) {
@@ -1171,7 +1177,7 @@ export class OpenAIProvider implements ProviderClient {
     options?: ChatOptions,
   ): Promise<void> {
     const requested = options?.maxTokens && options.maxTokens > 0 ? options.maxTokens : 0
-    // LU Cloud sizes an absent budget itself: it clamps to the room the model
+    // PNY Cloud sizes an absent budget itself: it clamps to the room the model
     // has, and a free Flash request gets its 8192 default. Our own fallback of
     // up to 32768 read there as an explicit wish, so Flash reserved four times
     // what the web reserves for the same message and fell over to credits
@@ -1260,7 +1266,7 @@ export class OpenAIProvider implements ProviderClient {
     if (heldTopP !== undefined) body.top_p = heldTopP
     // F3: temperature and top_p reached the request, top_k never did,
     // the sampling popup's slider promised an effect that never happened.
-    // LU Cloud is excluded on purpose: its proxy protocol genuinely has no
+    // PNY Cloud is excluded on purpose: its proxy protocol genuinely has no
     // such field (sampling-reaches-the-cloud-body.test.ts), unlike a real
     // self-hosted llama.cpp/vLLM/KoboldCpp/LM-Studio/built-in-engine server.
     if (options?.topK !== undefined && this.config.id !== 'pny-cloud') body.top_k = options.topK
@@ -1294,7 +1300,7 @@ export class OpenAIProvider implements ProviderClient {
     // and the engine of the phone goes on inside it. Absent on every other send.
     if (options?.continueFinalMessage) body.continue_final_message = true
     // Ask the server for REAL token usage in a final stream chunk
-    // (choices:[] + usage:{...}). OpenAI, LU Cloud, Groq, vLLM and
+    // (choices:[] + usage:{...}). OpenAI, PNY Cloud, Groq, vLLM and
     // LM Studio all honor stream_options; an endpoint that rejects unknown
     // params 400/422s and the retry below drops it. Real usage is what keeps
     // the TokenCounter honest, a char/4 estimate can't see the system prompt.
@@ -1386,7 +1392,7 @@ export class OpenAIProvider implements ProviderClient {
         const streamErr = chunk.error
         if (streamErr) {
           // The server's code travels with the error, so the retry ladder can
-          // tell a step it must not repeat (LU Cloud `stalled_runaway`: ten
+          // tell a step it must not repeat (PNY Cloud `stalled_runaway`: ten
           // minutes of output nobody saw) from a dropped line.
           const serverCode = typeof streamErr === 'string' ? undefined : asString(prop(streamErr, 'code')) || undefined
           throw new ProviderError(
@@ -1524,7 +1530,7 @@ export class OpenAIProvider implements ProviderClient {
     if (heldTopP !== undefined) body.top_p = heldTopP
     // F3: temperature and top_p reached the request, top_k never did,
     // the sampling popup's slider promised an effect that never happened.
-    // LU Cloud is excluded on purpose: its proxy protocol genuinely has no
+    // PNY Cloud is excluded on purpose: its proxy protocol genuinely has no
     // such field (sampling-reaches-the-cloud-body.test.ts), unlike a real
     // self-hosted llama.cpp/vLLM/KoboldCpp/LM-Studio/built-in-engine server.
     if (options?.topK !== undefined && this.config.id !== 'pny-cloud') body.top_k = options.topK
@@ -1588,6 +1594,16 @@ export class OpenAIProvider implements ProviderClient {
     }
   }
 
+  /** The picker's Free mark for one catalogue row (lib/free-models). */
+  private isFreeRow(m: OpenAIModelEntry): boolean {
+    return isFreeModel({
+      id: m.id,
+      name: m.native_name ?? m.name,
+      providerName: this.config.name,
+      pricing: m.pricing,
+    })
+  }
+
   async listModels(): Promise<ProviderModel[]> {
     const listed = await this.listedModels()
     // GitHub #112: ids this endpoint serves without listing them.
@@ -1641,7 +1657,7 @@ export class OpenAIProvider implements ProviderClient {
         // A catalogue answer is a catalogue answer wherever the server sits.
         // This branch used to keep ONLY the id and the tool flag, which was
         // fine while "LAN" meant LM Studio and llama.cpp, and wrong the moment
-        // LU Cloud ran on localhost:3000: every model arrived with the raw id
+        // PNY Cloud ran on localhost:3000: every model arrived with the raw id
         // for a name, no think mode (so the Think button rendered grey on a
         // model that always reasons), no vision flag and no effort ladder (so
         // the composer drew no effort control at all). Measured on the 2.6.8
@@ -1658,9 +1674,10 @@ export class OpenAIProvider implements ProviderClient {
           catalogName: catalogNameOf(m),
           provider: 'openai' as const,
           providerName: this.config.name,
+          free: this.isFreeRow(m) || undefined,
           // The declared window comes BEFORE the probe: a server that already
           // answered the question in its listing must not be asked again per
-          // model. That probe is what fired a GET /models/<id> at LU Cloud for
+          // model. That probe is what fired a GET /models/<id> at PNY Cloud for
           // every entry, collected a 404 each time, and stretched one listing
           // to between eight and twenty-one seconds.
           contextLength:
@@ -1699,6 +1716,7 @@ export class OpenAIProvider implements ProviderClient {
         catalogName: catalogNameOf(m),
         provider: 'openai' as const,
         providerName: this.config.name,
+        free: this.isFreeRow(m) || undefined,
         contextLength: m.context_length ?? KNOWN_CONTEXT[m.id] ?? guessContextFromName(m.id),
         // Server-authoritative tool capability. `false` for the cloud chat
         // models that can't do function calling → the whole chain (Agent
@@ -1878,7 +1896,7 @@ export class OpenAIProvider implements ProviderClient {
    * `/props`, die Modellliste und KoboldCpps Endpunkt beschreiben die
    * Maschine, nicht ein Modell. Ohne diese Ablage haette eine Modellliste mit
    * zwanzig Eintraegen zwanzig Mal dasselbe `/props` geholt, und genau diese
-   * N-plus-1-Rechnung hat die Auflistung an LU Cloud schon einmal auf
+   * N-plus-1-Rechnung hat die Auflistung an PNY Cloud schon einmal auf
    * einundzwanzig Sekunden gedehnt. Das `/props` teilt sich die Ablage mit der
    * Werkzeugfrage aus G37: dieselbe Antwort, zwei Leser, eine Anfrage.
    */
@@ -2271,7 +2289,7 @@ export class OpenAIProvider implements ProviderClient {
     let message = `${this.config.name}: Request failed`
     let code: string = 'network'
     let hasServerMessage = false
-    // LU Cloud proxy tags impossible requests with a structured top-level code
+    // PNY Cloud proxy tags impossible requests with a structured top-level code
     // (sibling of `error`): "model_no_tools" (tools sent to a model without
     // function calling) / "model_no_vision" (image sent to a text-only model).
     // Mapped to our kinds after the status switch so the honest `error` line
@@ -2311,8 +2329,8 @@ export class OpenAIProvider implements ProviderClient {
     } catch { /* non-JSON body → keep default */ }
 
     // Map HTTP status to error code. The canned texts are FALLBACKS for
-    // opaque bodies only, a server that sends an honest message (LU Cloud:
-    // "monthly credit budget exhausted", "LU Cloud is in closed beta (Max
+    // opaque bodies only, a server that sends an honest message (PNY Cloud:
+    // "monthly credit budget exhausted", "PNY Cloud is in closed beta (Max
     // plan only)", …) must surface it verbatim, not a wrong API-key /
     // wait-a-moment hint the user can't act on.
     if (res.status === 401 || res.status === 403) {
@@ -2331,8 +2349,8 @@ export class OpenAIProvider implements ProviderClient {
       code = 'not_found'
     }
 
-    // A tool-augmented request rejected for the tools themselves. LU Cloud
-    // LU Cloud answer 405 for a model without function calling; some servers
+    // A tool-augmented request rejected for the tools themselves. PNY Cloud
+    // PNY Cloud answer 405 for a model without function calling; some servers
     // 400/404/422 with a tool/function message. Tag it 'tools_unsupported' so
     // the chat layer shows a clean "this model can't do tool calling" note (and
     // remembers the model) instead of a raw status error. Guarded on toolsSent
@@ -2342,18 +2360,18 @@ export class OpenAIProvider implements ProviderClient {
       if (!hasServerMessage) message = `${this.config.name}: this model does not support tools (function calling).`
     }
 
-    // Server-authoritative capability rejection (LU Cloud proxy, HTTP 400).
+    // Server-authoritative capability rejection (PNY Cloud proxy, HTTP 400).
     // Wins over the heuristic above: it names the exact reason and ships an
     // honest, user-facing `error` line (already captured as `message`).
     if (serverCode === 'model_no_tools') code = 'tools_unsupported'
     else if (serverCode === 'model_no_vision') code = 'vision_unsupported'
-    // A request without streaming that LU Cloud ended after ten minutes with
+    // A request without streaming that PNY Cloud ended after ten minutes with
     // nothing to show; lib/http-status treats it as terminal.
     else if (serverCode === 'stalled_runaway') code = 'stalled_runaway'
-    // LU Cloud ended the agent run itself (HTTP 409, agent-core/cloud-agent-stop.ts):
+    // PNY Cloud ended the agent run itself (HTTP 409, agent-core/cloud-agent-stop.ts):
     // the code travels, so the agent shows a quiet stop and sends nothing again.
     else if (isCloudAgentStopCode(serverCode)) code = serverCode
-    // A request LU Cloud says cannot work as it is (lib/cloud-final-codes):
+    // A request PNY Cloud says cannot work as it is (lib/cloud-final-codes):
     // the code travels, so no retry anywhere sends it again.
     else if (isCloudFinalCode(serverCode)) code = serverCode as string
     // Issue 177: a local server sent nothing within Chat Reply Timeout

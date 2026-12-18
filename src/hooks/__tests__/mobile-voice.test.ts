@@ -86,7 +86,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-describe('where voice goes through LU Cloud', () => {
+describe('where voice goes through PNY Cloud', () => {
   for (const device of HANDHELDS) {
     it(`${device}: whenever the account can use it, whatever the app mode says`, () => {
       stand(device)
@@ -117,7 +117,7 @@ describe('a take that could not be transcribed', () => {
     expect(await transcribeTake(blob, true)).toBe('')
     expect(useVoiceStore.getState().retryTakeReady).toBe(true)
     expect(failedTake()).toBe(blob)
-    expect(useVoiceStore.getState().sttError).toBe('LU Cloud transcription is unavailable right now. Your recording is kept, tap retry in a moment.')
+    expect(useVoiceStore.getState().sttError).toBe('PNY Cloud transcription is unavailable right now. Your recording is kept, tap retry in a moment.')
     expect(useVoiceStore.getState().isTranscribing).toBe(false)
 
     voice.transcribeAudioCloud.mockResolvedValueOnce('buy oat milk')
@@ -129,10 +129,10 @@ describe('a take that could not be transcribed', () => {
 
   it('phone: a dead line keeps it too', async () => {
     stand('android')
-    voice.transcribeAudioCloud.mockRejectedValueOnce(new CloudJobError('Could not reach the LU Cloud server.', 0))
+    voice.transcribeAudioCloud.mockRejectedValueOnce(new CloudJobError('Could not reach the PNY Cloud server.', 0))
     await transcribeTake(take(), true)
     expect(useVoiceStore.getState().retryTakeReady).toBe(true)
-    expect(useVoiceStore.getState().sttError).toBe('Could not reach the LU Cloud server.')
+    expect(useVoiceStore.getState().sttError).toBe('Could not reach the PNY Cloud server.')
   })
 
   it('phone: a take the server calls too long is not kept, no retry changes that', async () => {
@@ -236,7 +236,7 @@ describe('read-aloud on a phone', () => {
     expect(voice.synthesizeExternal).not.toHaveBeenCalled()
   }
 
-  it('LU Cloud speaks, chunk after chunk, and no local engine is asked', async () => {
+  it('PNY Cloud speaks, chunk after chunk, and no local engine is asked', async () => {
     stand('iphone')
     voice.synthesizeCloud.mockResolvedValue('blob:clip')
     await speakOnPhone('Hello there.', true, true)
@@ -400,7 +400,7 @@ describe('the sentences', () => {
       sttErrorMessage(new Error('boom')),
       ...Object.values(MOBILE_TEXT),
     ]
-    expect(said[0]).toBe('Signed out. Sign in to your LU Cloud account again, then tap retry. Your recording is kept.')
+    expect(said[0]).toBe('Signed out. Sign in to your PNY Cloud account again, then tap retry. Your recording is kept.')
     expect(said[2]).toBe('Transcription failed. Your recording is kept, check the connection and tap retry.')
     for (const s of said) {
       expect(s).not.toMatch(/System Settings|Piper|faster-whisper|Settings →|click|this computer|[\u2013\u2014]/i)

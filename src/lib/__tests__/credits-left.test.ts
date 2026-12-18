@@ -1,5 +1,5 @@
 /**
- * One sum of the credits left, for the tray line and for Settings → LU Cloud
+ * One sum of the credits left, for the tray line and for Settings → PNY Cloud
  * Account (FEHLER-T2 #1, 3.0.9): the tray said "1,240 credits left" while the
  * panel the click lands on showed only "1,060 / 2,000" used.
  *

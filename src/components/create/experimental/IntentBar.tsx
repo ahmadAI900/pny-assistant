@@ -106,8 +106,8 @@ export function IntentBar() {
             key={meta.id}
             role="radio"
             aria-checked={selected}
-            aria-label={locked ? `${meta.label}, runs on LU Cloud` : meta.label}
-            title={locked ? `${meta.label}, runs on LU Cloud` : meta.label}
+            aria-label={locked ? `${meta.label}, runs on PNY Cloud` : meta.label}
+            title={locked ? `${meta.label}, runs on PNY Cloud` : meta.label}
             onClick={() =>
               locked
                 ? setCloudTeaser({ surface: 'intent', intent: meta.id as TeaserIntent })

@@ -760,7 +760,7 @@ pub fn run() {
             watchers::watchers_dismiss_hint,
             #[cfg(desktop)]
             watchers::watchers_notify,
-            // LU Cloud OAuth loopback (Google/GitHub via system browser)
+            // PNY Cloud OAuth loopback (Google/GitHub via system browser)
             commands::oauth::oauth_start,
             commands::oauth::oauth_wait,
             // Process management

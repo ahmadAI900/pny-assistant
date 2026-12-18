@@ -381,7 +381,7 @@ export function ollamaSpeechUrls(base: string): { stt: string; tts: string } {
 /** The Ollama model PNY fills in for speech in and out: Liquid AI LFM3 Audio (N1). */
 export const OLLAMA_SPEECH_MODEL = "lfm3-audio:2b";
 
-// --- LU Cloud voice (appMode 'cloud') ---
+// --- PNY Cloud voice (appMode 'cloud') ---
 
 /** Cloud STT: POST the recorded clip to /api/voice/transcribe (Whisper
  *  large-v3-turbo, flat-metered per request — so useVoice disables the

@@ -44,7 +44,7 @@ describe('Use locally', () => {
   })
 
   it('cloud training says before the run which characters stay in the cloud', () => {
-    expect(CLOUD_TRAINING_FAMILY_NOTE).toBe('Characters trained on Flux or Qwen run in LU Cloud only. Pick Z-Image to use the character on your machine too.')
+    expect(CLOUD_TRAINING_FAMILY_NOTE).toBe('Characters trained on Flux or Qwen run in PNY Cloud only. Pick Z-Image to use the character on your machine too.')
   })
 
   it('a Z-Image character gets the button and no label', () => {

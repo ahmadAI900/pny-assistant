@@ -51,7 +51,7 @@ export function addHourCredits(credits: number, now: number = Date.now()): numbe
 
 // ── Reconciling with the server (CA, 14.11.2026) ─────────────────────────
 //
-// The step price above is an upper bound: LU Cloud bills cached input for
+// The step price above is an upper bound: PNY Cloud bills cached input for
 // less and strips the cache fields from its answer (cache-oracle.ts, a side
 // channel guard), so the app cannot see the discount. Measured on Kimi K2.6:
 // the ledger counted 1.6–2.7× what the server billed, so the brake paused at
@@ -84,7 +84,7 @@ interface Recon {
 }
 const recon: Recon = { factor: 1, reader: null, baseline: null, estimatedSince: 0, pricedSince: 0, sinceAt: null, inFlight: false }
 
-/** The account spend counter, e.g. from LU Cloud's quota answer. */
+/** The account spend counter, e.g. from PNY Cloud's quota answer. */
 export function setSpentReader(reader: SpentReader | null): void {
   recon.reader = reader
   recon.baseline = null

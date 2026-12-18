@@ -52,7 +52,7 @@ function baseline(openai: ProviderConfig, engineOptedOut = false) {
       ollama: aus('ollama', 'Ollama', 'http://localhost:11434'),
       openai,
       anthropic: aus('anthropic', 'Anthropic', 'https://api.anthropic.com'),
-      'pny-cloud': aus('pny-cloud', 'LU Cloud', 'https://lu-labs.ai/api/inference/v1'),
+      'pny-cloud': aus('pny-cloud', 'PNY Cloud', 'https://lu-labs.ai/api/inference/v1'),
     },
     // Opus review: a stale opt-out from an earlier test in this file (or a
     // stale value the persisted singleton store carried in from elsewhere)

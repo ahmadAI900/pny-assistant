@@ -123,7 +123,7 @@ fn image_engine_unsupported(os: &str, arch: &str) -> Option<&'static str> {
     if os != "macos" {
         Some("The MLX image engine runs on macOS only.")
     } else if arch != "aarch64" {
-        Some("Local image generation needs Apple Silicon. On this Mac, image generation is available in LU Cloud.")
+        Some("Local image generation needs Apple Silicon. On this Mac, image generation is available in PNY Cloud.")
     } else {
         None
     }

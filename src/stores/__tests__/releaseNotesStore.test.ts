@@ -465,7 +465,7 @@ describe('the notes table', () => {
     // Signatur oder einen Mac-Bau, solange beides nicht am Release haengt.
     expect(prose).not.toMatch(/[\u2013\u2014]/)
     expect(prose).not.toMatch(/wavespeed|deepinfra|venice|astra/)
-    // "signed in to LU Cloud" ist die Anmeldung und bleibt erlaubt.
+    // "signed in to PNY Cloud" ist die Anmeldung und bleibt erlaubt.
     expect(prose).not.toMatch(/\bsigned\b(?! in\b)|notarized|macos build|\bmac\b/)
     // Der Knopf fuer den Bildteil steht an der Modellzeile und im Chat, nicht
     // mehr in den Einstellungen von Computer control.

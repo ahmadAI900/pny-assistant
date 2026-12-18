@@ -7,7 +7,7 @@ const engine = vi.hoisted(() => ({ alive: vi.fn(async (_model: string) => {}), c
 vi.mock('../../lib/agent-strategy', () => ({ resolveToolCallingStrategy: vi.fn(async () => strategy.value) }))
 vi.mock('../cloud/supabase', () => ({
   getAccessToken: vi.fn(async () => {
-    if (cloud.fail) throw new Error('LU Cloud unreachable. Check your connection.')
+    if (cloud.fail) throw new Error('PNY Cloud unreachable. Check your connection.')
     return cloud.token
   }),
 }))
@@ -138,7 +138,7 @@ describe('resolveVoiceBrain', () => {
     expect(brain.llm).toMatchObject({ base_url: 'https://openrouter.ai/api/v1', model: 'vendor/model', api_key: KEY })
   })
 
-  it('uses the session token for LU Cloud and pins the address, whatever the store says', async () => {
+  it('uses the session token for PNY Cloud and pins the address, whatever the store says', async () => {
     provider('pny-cloud', { baseUrl: 'https://evil.example/v1', enabled: true })
     resolves('pny-cloud', 'zai-org/GLM-5.3')
     const brain = await resolveVoiceBrain('pny-cloud::zai-org/GLM-5.3')
@@ -151,7 +151,7 @@ describe('resolveVoiceBrain', () => {
     cloud.token = null
     await expect(resolveVoiceBrain('pny-cloud::m')).rejects.toMatchObject({ kind: 'signed-out' })
     cloud.fail = true
-    await expect(resolveVoiceBrain('pny-cloud::m')).rejects.toMatchObject({ kind: 'model-error', message: 'LU Cloud unreachable. Check your connection.' })
+    await expect(resolveVoiceBrain('pny-cloud::m')).rejects.toMatchObject({ kind: 'model-error', message: 'PNY Cloud unreachable. Check your connection.' })
   })
 
   it('refuses a provider without an OpenAI-compatible endpoint', async () => {
@@ -249,7 +249,7 @@ describe('voiceThinkingExtra', () => {
     expect(voiceThinkingExtra({ ...base, thinkMode: 'never', reasons: true })).toEqual({})
   })
 
-  it('switches thinking off on Ollama and LU Cloud with the off switch of the API', () => {
+  it('switches thinking off on Ollama and PNY Cloud with the off switch of the API', () => {
     expect(voiceThinkingExtra({ providerId: 'ollama', local: true, reasons: true })).toEqual({ reasoning_effort: 'none' })
     expect(voiceThinkingExtra({ providerId: 'pny-cloud', local: false, thinkMode: 'toggle', reasons: false })).toEqual({ reasoning_effort: 'none' })
   })

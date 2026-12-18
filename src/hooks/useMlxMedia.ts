@@ -231,7 +231,7 @@ export function useMlxMedia(enabled: boolean): MlxMedia {
       // LTX pack, and a Mac that has only that is not waiting for a setup.
       engineReady: anyVideoEngineReady(video),
       unsupported: video && !video.appleSilicon
-        ? 'Local video needs Apple Silicon. On this Mac, video generation is available in LU Cloud.'
+        ? 'Local video needs Apple Silicon. On this Mac, video generation is available in PNY Cloud.'
         : null,
       engineInstall: running(entries['video-engine']),
       modelInstall: running(entries['video-model']),

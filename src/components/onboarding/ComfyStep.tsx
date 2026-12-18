@@ -513,7 +513,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
           {comfyPathInput !== undefined && comfyPathInput.trim() !== '' && (
             <Hinweis className="text-left">{COMFY_PATH_CONNECT_HINT}</Hinweis>
           )}
-          {/* Funnel 3.1.0 (Nr. 14): a small card hears about LU Cloud here,
+          {/* Funnel 3.1.0 (Nr. 14): a small card hears about PNY Cloud here,
               before the download, not after a slow first clip. */}
           <OnboardingCloudHint />
         </div>

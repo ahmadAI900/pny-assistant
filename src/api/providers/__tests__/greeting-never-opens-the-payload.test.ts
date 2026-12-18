@@ -168,7 +168,7 @@ describe('the body every backend receives for a role play chat', () => {
     bodies.forEach(expectLegal)
   })
 
-  it('LU Cloud', async () => {
+  it('PNY Cloud', async () => {
     vi.resetModules()
     const bodies = captureOpenAI(false)
     vi.doMock('../../cloud/supabase', () => ({ getAccessToken: async () => 'token' }))

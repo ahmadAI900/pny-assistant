@@ -1,9 +1,9 @@
 /**
- * LU Cloud, offered at the one place where a local model does not fit.
+ * PNY Cloud, offered at the one place where a local model does not fit.
  *
  * The owner's wish of 15.10.2026: a model in the Model Manager that is too big
  * for the card, or a local video run that would take very long, says there
- * that LU Cloud runs it. A quiet line with one button, never a banner.
+ * that PNY Cloud runs it. A quiet line with one button, never a banner.
  *
  * Three decisions, each reversible:
  *
@@ -91,7 +91,7 @@ export function tooBigWords(sharedMemory: boolean): string {
 
 /** The line on a Model Manager tile whose model does not fit. */
 export function tileOfferLine(task: CloudOfferTask, sharedMemory: boolean): string {
-  return `${tooBigWords(sharedMemory)} ${NOUN[task]} run on LU Cloud.`
+  return `${tooBigWords(sharedMemory)} ${NOUN[task]} run on PNY Cloud.`
 }
 
 /** Why Create offers the cloud for the run on screen, or null for no line. */
@@ -127,13 +127,13 @@ export function createOfferLine(reason: CreateOfferReason, task: CloudOfferInten
   const noun = NOUN[task]
   switch (reason) {
     case 'too-big':
-      return `${tooBigWords(false)} ${noun} run on LU Cloud.`
+      return `${tooBigWords(false)} ${noun} run on PNY Cloud.`
     case 'partly':
-      return `This model only partly fits this graphics card, so a run can take long. ${noun} also run on LU Cloud.`
+      return `This model only partly fits this graphics card, so a run can take long. ${noun} also run on PNY Cloud.`
     case 'mac-memory':
-      return `${tooBigWords(true)} ${noun} run on LU Cloud.`
+      return `${tooBigWords(true)} ${noun} run on PNY Cloud.`
     case 'mac-long':
-      return `This run takes long on this Mac. ${noun} also run on LU Cloud.`
+      return `This run takes long on this Mac. ${noun} also run on PNY Cloud.`
   }
 }
 
@@ -143,7 +143,7 @@ export function offerCreditsLine(credits: number | undefined | null): string {
   return `About ${Math.ceil(credits).toLocaleString('en-US')} credits per run.`
 }
 
-/** The button and its title, the same path the model picker's LU Cloud rows
+/** The button and its title, the same path the model picker's PNY Cloud rows
  *  take (ModelSelector). */
-export const CLOUD_OFFER_BUTTON = 'Try LU Cloud'
-export const CLOUD_OFFER_TITLE = 'Runs on LU Cloud, tap to see plans'
+export const CLOUD_OFFER_BUTTON = 'Try PNY Cloud'
+export const CLOUD_OFFER_TITLE = 'Runs on PNY Cloud, tap to see plans'

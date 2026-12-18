@@ -344,7 +344,7 @@ export function HubNewCharacter({ onBack, onSaved, onOpenGallery }: Props) {
                 />
                 <WayRow
                   on={way === 'train'} onPick={() => setWay('train')} id="train" title="Train a model"
-                  line={`Best likeness in new pictures. Needs at least ${MIN_TRAIN_IMAGES} photos, 10 or more work better. It takes a while, on this computer or for credits on LU Cloud. The next page sets it up.`}
+                  line={`Best likeness in new pictures. Needs at least ${MIN_TRAIN_IMAGES} photos, 10 or more work better. It takes a while, on this computer or for credits on PNY Cloud. The next page sets it up.`}
                 />
               </div>
               <div className="hub-after" data-hub-after>

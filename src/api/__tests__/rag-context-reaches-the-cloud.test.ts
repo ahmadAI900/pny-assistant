@@ -5,7 +5,7 @@
  * It does, and this file proves it on the wire rather than by reading source.
  * Retrieval never talks to the chat provider. It builds a block of passages
  * (lib/rag-prompt.ts), the block is appended to the SYSTEM prompt, and a system
- * message is the one thing Ollama, the built-in engine, LM Studio and LU Cloud
+ * message is the one thing Ollama, the built-in engine, LM Studio and PNY Cloud
  * all accept. Nothing in that path is local-only, which is why hiding the Docs
  * button on `appMode === 'cloud'` was a guess and not a limit.
  *
@@ -33,7 +33,7 @@ vi.mock('../cloud/supabase', () => ({
 
 const config: ProviderConfig = {
   id: 'pny-cloud',
-  name: 'LU Cloud',
+  name: 'PNY Cloud',
   enabled: true,
   baseUrl: 'https://lu-labs.ai/api/inference/v1',
   apiKey: '',
@@ -95,7 +95,7 @@ describe('the retrieval block is built the same way for every provider', () => {
 })
 
 describe('a cloud request carries the document context', () => {
-  it('the passages arrive in the system message of the LU Cloud request', async () => {
+  it('the passages arrive in the system message of the PNY Cloud request', async () => {
     const systemPrompt = 'You are a terse assistant.' + buildRagSuffix([{ content: SECRET }])
     const { url, init, body } = await sendCloudTurn(systemPrompt)
 

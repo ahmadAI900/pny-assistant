@@ -1,5 +1,5 @@
 /**
- * A103, decision of 07.12.2026: a chat model of LU Cloud that always reasons
+ * A103, decision of 07.12.2026: a chat model of PNY Cloud that always reasons
  * and has neither a switch nor rungs (Abliterated Large V2) does not write its
  * own record. DeepSeek V4.1 Flash of the same group writes it with reasoning
  * off. Only when that fails (error, cut off, refused, not in the list) does the
@@ -80,7 +80,7 @@ beforeEach(() => {
 })
 
 describe('A103: who writes the record', () => {
-  it('Abliterated Large V2 on LU Cloud: the stand-in of its group', () => {
+  it('Abliterated Large V2 on PNY Cloud: the stand-in of its group', () => {
     expect(standInSummariser(ABL, ROWS)?.name).toBe(FLASH)
   })
 

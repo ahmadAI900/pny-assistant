@@ -8,7 +8,7 @@
  * open turn of the assistant and writes its next token
  * (`continue_final_message`, src-tauri/src/commands/engine_continue.rs).
  *
- * Only that engine is known to do it. LU Cloud and a provider with an own
+ * Only that engine is known to do it. PNY Cloud and a provider with an own
  * key get no such request: what they do with a last message of the assistant
  * is theirs to decide (some refuse it, some answer it as a finished turn),
  * and nothing here has measured it. There the app offers "Regenerate" and

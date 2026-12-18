@@ -94,7 +94,7 @@ const positive = (n: number | undefined): number | null =>
  * Einzelabruf `/v1/models/<id>`: beide tragen dieselbe Karte.
  *
  * Fenster: vLLM schreibt `max_model_len` (die harte Grenze dieser
- * Bereitstellung), LU Cloud `context_length`, llama-server legt in seinen
+ * Bereitstellung), PNY Cloud `context_length`, llama-server legt in seinen
  * `meta`-Block `n_ctx`, und das ist dieselbe Zahl, die `/props` nennt.
  *
  * Decke: `meta.n_ctx_train` beim llama-server, `n_ctx_train` obenauf bei den

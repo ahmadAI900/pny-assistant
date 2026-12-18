@@ -2,10 +2,10 @@
  * Discord 22.10.2026: the tokens under an answer come from the backend's own
  * numbers, and they reach the done chunk on every transport. This pins the
  * shapes the line under the answer reads (lib/request-usage.ts):
- *   - OpenAI compatible (PNY Engine, LU Cloud, LM Studio): the include_usage
+ *   - OpenAI compatible (PNY Engine, PNY Cloud, LM Studio): the include_usage
  *     chunk arrives AFTER finish_reason with an empty choices[], and also on
  *     a stream that ends without [DONE].
- *   - LU Cloud's billing header travels with the done chunk and with a
+ *   - PNY Cloud's billing header travels with the done chunk and with a
  *     non streaming tool turn.
  *   - Ollama: prompt_eval_count/eval_count on the final NDJSON line.
  *   - A backend that reports nothing yields no numbers, not zeros.
@@ -37,7 +37,7 @@ const sse = (events: unknown[], done = true): string =>
   events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join('') + (done ? 'data: [DONE]\n\n' : '')
 
 const cloud = () => new OpenAIProvider({
-  id: 'openai', name: 'LU Cloud', enabled: true, isLocal: false, apiKey: 'x', baseUrl: 'https://lu-labs.test/api/inference/v1',
+  id: 'openai', name: 'PNY Cloud', enabled: true, isLocal: false, apiKey: 'x', baseUrl: 'https://lu-labs.test/api/inference/v1',
 })
 
 async function doneOf(provider: OpenAIProvider, body: string, headers: Record<string, string> = {}): Promise<ChatStreamChunk> {

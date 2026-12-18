@@ -97,7 +97,7 @@ const TAIL_RULES: readonly TailRule[] = [
   { heads: [DISCONNECT_WITHOUT_ANSWER], read: () => ({ kind: 'network', detail: '' }) },
   { heads: [HIT_TOKEN_LIMIT], read: (tail) => ({ kind: 'empty', detail: tail.trim() }) },
   { heads: [SWITCHED_MODEL_HEAD], read: (tail) => ({ kind: 'empty', detail: tail.trim() }) },
-  // LU Cloud ended the agent run before any text (agent-core/cloud-agent-stop.ts, A49): a stop, not an error.
+  // PNY Cloud ended the agent run before any text (agent-core/cloud-agent-stop.ts, A49): a stop, not an error.
   { heads: [headOf(AGENT_LOOP_STOP_SENTENCE), headOf(AGENT_RUN_LIMIT_SENTENCE)], read: (tail) => ({ kind: 'empty', detail: tail.trim() }) },
   { heads: [NO_VISIBLE_ANSWER], read: () => ({ kind: 'empty', detail: '' }) },
   { heads: [headOf(CREDITS_EXHAUSTED_MESSAGE)], read: () => ({ kind: 'credits', detail: '' }) },
@@ -108,7 +108,7 @@ const TAIL_RULES: readonly TailRule[] = [
   { heads: [headOf(TEMPLATE_REFUSAL_SENTENCE), headOf(BAD_REQUEST_SENTENCE)], read: whole },
   { heads: [THINKING_UNSUPPORTED_HEAD], read: () => ({ kind: 'generic', detail: THINKING_UNSUPPORTED_DETAIL }) },
   { heads: [RATE_LIMIT_HEAD], read: whole },
-  // LU Cloud cut a step for repeating (agent-core/server-loop-cut.ts, 15.11.2026).
+  // PNY Cloud cut a step for repeating (agent-core/server-loop-cut.ts, 15.11.2026).
   { heads: [headOf(SERVER_LOOP_MESSAGE)], read: whole },
   { heads: [REQUEST_LIMIT_FALLBACK_HEAD], read: (tail) => ({ kind: 'limit', detail: tail.trim() }) },
 ]

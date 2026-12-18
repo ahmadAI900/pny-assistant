@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  *
  * 3.0.8, A28: the outage line under the header. Only for somebody signed in
- * to LU Cloud, closable, and back when the server posts a new sentence.
+ * to PNY Cloud, closable, and back when the server posts a new sentence.
  *
  * Run: npx vitest run src/components/layout/__tests__/cloud-outage-banner.test.tsx
  */
@@ -25,14 +25,14 @@ describe('CloudOutageBanner', () => {
   })
 
   it('shows the server sentence during an outage', () => {
-    useCloudOutageStore.setState({ active: true, message: 'LU Cloud is down for a bit.' })
+    useCloudOutageStore.setState({ active: true, message: 'PNY Cloud is down for a bit.' })
     render(<CloudOutageBanner />)
     const line = screen.getByTestId('cloud-outage-banner')
-    expect(line.textContent).toBe('LU Cloud is down for a bit.')
+    expect(line.textContent).toBe('PNY Cloud is down for a bit.')
     expect(line.getAttribute('role')).toBe('status')
   })
 
-  it('shows nothing to somebody who is not signed in to LU Cloud', () => {
+  it('shows nothing to somebody who is not signed in to PNY Cloud', () => {
     useCloudOutageStore.setState({ active: true, message: 'Down.' })
     for (const status of ['signed-out', 'probing'] as const) {
       useCloudAuthStore.setState({ status, user: null })

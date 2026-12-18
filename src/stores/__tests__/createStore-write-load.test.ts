@@ -8,7 +8,7 @@
  *    prevent that (the first test below counts it). The store's storage now
  *    skips a write whose blob is already the stored one.
  *
- * 2. On a phone the backend axis has one end, LU Cloud, and the video tab
+ * 2. On a phone the backend axis has one end, PNY Cloud, and the video tab
  *    takes the clip size of the cloud's default model instead of the square
  *    image size of an 'unknown' local model.
  *
@@ -118,7 +118,7 @@ describe('the progress bar does not write the gallery to disk', () => {
 
 describe('the backend axis on a phone', () => {
   for (const device of HANDHELDS) {
-    it(`${device}: LU Cloud from the first frame, and it stays`, async () => {
+    it(`${device}: PNY Cloud from the first frame, and it stays`, async () => {
       const store = await freshStore(device)
       expect(store.getState().backend).toBe('cloud')
       store.getState().setBackend('local')

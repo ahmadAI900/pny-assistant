@@ -18,7 +18,7 @@ vi.mock('../../api/backend', () => ({
 afterEach(() => vi.unstubAllGlobals())
 
 const provider = () => new OpenAIProvider({
-  id: 'openai', name: 'LU Cloud', enabled: true, isLocal: false, apiKey: '', baseUrl: 'https://lu-labs.ai/api/inference/v1',
+  id: 'openai', name: 'PNY Cloud', enabled: true, isLocal: false, apiKey: '', baseUrl: 'https://lu-labs.ai/api/inference/v1',
 })
 const rowsOf = async (data: Array<Record<string, unknown>>) => {
   vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ object: 'list', data }))))

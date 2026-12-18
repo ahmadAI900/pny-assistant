@@ -202,7 +202,7 @@ interface UIState {
    *  flip lands, then cleared. Never persisted: it describes one click, not a
    *  preference. */
   pendingCloudModel: string | null
-  /** The LU Cloud line in Create was closed. Never persisted: it holds for
+  /** The PNY Cloud line in Create was closed. Never persisted: it holds for
    *  this session, the next start may offer it again where a model does not
    *  fit. The switch in Settings ("Show Cloud features in Local mode") is
    *  the lasting way out. */

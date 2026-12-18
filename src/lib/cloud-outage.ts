@@ -1,6 +1,6 @@
-// The LU Cloud outage line (3.0.8, A28). The server says whether LU Cloud has
+// The PNY Cloud outage line (3.0.8, A28). The server says whether PNY Cloud has
 // an outage at GET /api/app/status, switched by hand while one lasts. The app
-// asks while somebody is signed in to LU Cloud: at start, every three minutes
+// asks while somebody is signed in to PNY Cloud: at start, every three minutes
 // and right after a cloud request failed. While the answer says active, a
 // line under the header carries the server's sentence, and a cloud request
 // that fails reads that sentence instead of the raw error.
@@ -26,7 +26,7 @@ export const OUTAGE_MESSAGE_MAX = 300
 
 /** Said when the server switched the line on but sent no sentence. */
 export const OUTAGE_FALLBACK =
-  'LU Cloud is having trouble right now. Local models keep working. Your credits are safe, failed cloud requests are not charged. Please try again later.'
+  'PNY Cloud is having trouble right now. Local models keep working. Your credits are safe, failed cloud requests are not charged. Please try again later.'
 
 export interface CloudOutage {
   active: boolean

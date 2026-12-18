@@ -277,7 +277,7 @@ function metaFromStore(activeModel: string): CompactModelMeta | undefined {
  */
 export async function runCompactSummary(input: CompactRunInput): Promise<CompactRunResult> {
   if (!input.activeModel) return fail('no-model')
-  // A103: a chat model of LU Cloud that always reasons and has no rungs does
+  // A103: a chat model of PNY Cloud that always reasons and has no rungs does
   // not write its own record; a fast model of its group does, with reasoning
   // off. Only when that one fails (error, cut off, refused) does the chat
   // model write it, with its reserve. Nothing of this is shown.

@@ -2,7 +2,7 @@
 /**
  * What Create says when the render queue answers 429 (src/hooks/useCloudCreate.ts).
  *
- * LU Cloud answers 429 for five different things: the per-user burst guard, an
+ * PNY Cloud answers 429 for five different things: the per-user burst guard, an
  * upstream provider throttle, an empty wallet, the monthly video budget and the
  * monthly character trainings. All of them once reached the user as "Monthly
  * credit budget exhausted, upgrade your plan", so a subscriber who had simply

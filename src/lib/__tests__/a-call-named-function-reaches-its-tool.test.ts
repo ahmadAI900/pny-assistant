@@ -1,5 +1,5 @@
 /**
- * GH #147 (LU Cloud, Windows Code agent, 2026-10-01). The screenshots show two
+ * GH #147 (PNY Cloud, Windows Code agent, 2026-10-01). The screenshots show two
  * call shapes the agent could not run, so the model kept "correcting" and the
  * task never moved:
  *   - text   !function_call:{"call": "file_list", "arguments": {...}}

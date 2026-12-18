@@ -3,7 +3,7 @@
 // character loads its photos: they join the strip, and the first becomes the
 // source only when none is loaded. A model reads only as many as it has
 // reference slots, so only that many are fetched. A character with no kept
-// photos (trained before 3.0.7, or brought in from LU Cloud) is not listed.
+// photos (trained before 3.0.7, or brought in from PNY Cloud) is not listed.
 import { useEffect, useState } from 'react'
 import { UserRound } from 'lucide-react'
 import { useCreateStore } from '../../../stores/createStore'

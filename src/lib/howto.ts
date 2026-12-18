@@ -88,7 +88,7 @@ export const HOWTO: Record<string, HowtoTopic> = {
         id: 'character-cloud-local', label: 'Use locally',
         steps: [
           { from: 0.3, text: "On the cloud character shelf, Use locally saves a Z-Image character into this computer's LoRA folder." },
-          { from: 3.48, text: 'A character of another model family stays in LU Cloud, and PNY says why.' },
+          { from: 3.48, text: 'A character of another model family stays in PNY Cloud, and PNY says why.' },
           { from: 6.46, text: 'Once the file is there, PNY stops and says so instead of replacing it.' },
           { from: 9.74, text: 'In Local mode, the Use character shelf lists it.' },
           { from: 13.5, text: 'Its delete button asks first, and the file goes to the Recycle Bin.' },

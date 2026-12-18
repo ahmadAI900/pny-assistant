@@ -134,7 +134,7 @@ export async function autoRouteForSend(input: AutoRouteInput): Promise<AutoRoute
     const usable = built.filter((m) => !m.cloud || cloudProviderEnabled(m))
     const appMode = input.appMode ?? useSettingsStore.getState().settings.appMode
     // In Local mode the optional cloud fallback may only use free cloud
-    // models: paid LU Cloud / paid entries must never be billed behind the
+    // models: paid PNY Cloud / paid entries must never be billed behind the
     // Local switch (the money gate in lib/modeGate.ts).
     const candidates = appMode === 'cloud' ? usable : usable.filter((m) => !m.cloud || m.free)
     if (candidates.length < 2) return null

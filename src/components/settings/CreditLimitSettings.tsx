@@ -39,7 +39,7 @@ export function CreditLimitSettings() {
       <Row id="credit-limit-task" title="Pause a task at" value={run} choices={RUN_CHOICES} onPick={(n) => update({ agentRunCreditLimit: n })} />
       <Row id="credit-limit-hour" title="Pause all agent runs per hour at" value={hour} choices={HOUR_CHOICES} onPick={(n) => update({ agentHourCreditLimit: n })} />
       <div className="t-micro text-gray-500 dark:text-gray-500 leading-relaxed pt-0.5">
-        LU Cloud only. The agent pauses, says how many credits it used, and goes on when you send &quot;continue&quot;. A Hosted plan has 900,000 credits a month.
+        PNY Cloud only. The agent pauses, says how many credits it used, and goes on when you send &quot;continue&quot;. A Hosted plan has 900,000 credits a month.
       </div>
     </div>
   )
@@ -47,8 +47,8 @@ export function CreditLimitSettings() {
 
 /**
  * 3.1.2 (A38, GitHub #256): how many tokens one agent run may send before it
- * stops. Any provider that bills per token, LU Cloud or an own key; a model on
- * this machine or in the LAN is never stopped. Visible without a LU Cloud
+ * stops. Any provider that bills per token, PNY Cloud or an own key; a model on
+ * this machine or in the LAN is never stopped. Visible without a PNY Cloud
  * account, because the limit applies without one.
  */
 export function RunTokenLimitSettings() {

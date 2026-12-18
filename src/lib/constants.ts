@@ -110,7 +110,7 @@ export const DEFAULT_SETTINGS: Settings = {
   // Additive like the key above, no version bump.
   attachmentTokenLimit: 0,
   // R5-27, Entscheid vom 12.09.2026: die automatische Erinnerungs-
-  // Extraktion steht ab Werk AN, auch auf LU Cloud. Bis dahin stand sie im
+  // Extraktion steht ab Werk AN, auch auf PNY Cloud. Bis dahin stand sie im
   // Desktop still auf aus und im Web still auf an, und im Desktop gab es
   // keinen Schalter, der sie je eingeschaltet haette: der Kunde bekam eine
   // Funktion, die er weder sah noch abstellen musste, weil sie nie lief.
@@ -173,7 +173,7 @@ export const DEFAULT_SETTINGS: Settings = {
   // Cloud arm of the same gate, now an opt-in. OFF = a cloud model follows the
   // same rule as a local one, so Bypass and permission level auto run
   // unattended (2026-08-22, replacing the ON default of 2.5.9/G15a).
-  // ON = shell/code confirms on LU Cloud in every mode, Bypass included.
+  // ON = shell/code confirms on PNY Cloud in every mode, Bypass included.
   codexCloudConfirmOptIn: false,
   defaultWorkspace: null,
   // v8: user-uploaded profile picture (base64 data URL, ≤256px). '' = default icon.

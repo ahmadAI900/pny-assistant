@@ -1,7 +1,7 @@
 /**
  * The voice of the phone, behind ONE door.
  *
- * A phone can read aloud in two ways without LU Cloud: the WebView speaks
+ * A phone can read aloud in two ways without PNY Cloud: the WebView speaks
  * itself (`speechSynthesis`, there on iOS, missing in the Android System
  * WebView), or the native layer speaks (plugin pny-native: `speak`,
  * `stopSpeaking`, `listVoices` in src/lib/pny-native.ts). Which one a phone

@@ -1,5 +1,5 @@
 /**
- * durchsicht-mobile M1: the consent to LU Cloud covers every way content
+ * durchsicht-mobile M1: the consent to PNY Cloud covers every way content
  * leaves the phone, not only the chat send. Dictation, read-aloud through the
  * cloud voice and the memory sync all ask the same gate
  * (lib/cloud-content-gate.ts), which the phone shell fills with
@@ -88,7 +88,7 @@ describe('the gate', () => {
   })
 })
 
-describe('read aloud through LU Cloud', () => {
+describe('read aloud through PNY Cloud', () => {
   it('a tap without consent asks; a no sends nothing and the system voice reads', async () => {
     installGate()
     await speakOnPhone('Hello there.', false, true)

@@ -20,7 +20,7 @@ import { useCloudCatalogStore } from '../../../stores/cloudCatalogStore'
  *  laeuft ausschliesslich ueber das Vorhandensein des Feldes). Ohne diese
  *  zweite Bedingung wuerde die Schiene bei so einem Server leer klicken:
  *  jedes Preset stuende da, aber `studioQuote()` liefe sofort in
- *  "This feature needs a newer LU Cloud server."`.
+ *  "This feature needs a newer PNY Cloud server."`.
  *
  *  Optik (21.09.2026, Beanstandung des Eigners "komisches grau, komische
  *  edges"): die Schiene stand auf der weichen Akzentflaeche mit einem

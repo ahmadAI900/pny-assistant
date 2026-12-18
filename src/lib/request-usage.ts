@@ -16,12 +16,12 @@ import { FLASH_MARK_LABEL } from './flash-entitlement'
  *
  * Only what a backend reported counts: Ollama's prompt_eval_count/eval_count,
  * usage.prompt_tokens/completion_tokens of an OpenAI compatible server (PNY
- * Engine, LU Cloud, LM Studio), Anthropic's input/output tokens. A call
+ * Engine, PNY Cloud, LM Studio), Anthropic's input/output tokens. A call
  * without numbers adds nothing, and an answer without any shows no line.
  * There is no estimate here on purpose: a char/4 guess under an answer reads
  * like a meter reading.
  *
- * Credits: the app does not learn what an answer cost. LU Cloud books it on
+ * Credits: the app does not learn what an answer cost. PNY Cloud books it on
  * the server (cache, upstream cost) and sends only how it billed the request
  * (`x-lu-chat-billing`). So a Flash answer on the free allowance says
  * "No credits", the same word as the model picker, and a credit answer says

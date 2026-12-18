@@ -1,6 +1,6 @@
 /**
  * A103: what the summary call of the auto-compaction puts on the wire to
- * LU Cloud, per kind of model, and the app version header.
+ * PNY Cloud, per kind of model, and the app version header.
  *
  * The proxy (lib/chat/effort.ts of the web repo) reads `reasoning_effort:
  * 'none'` on a model without an off switch as that model's default rung.
@@ -42,7 +42,7 @@ async function makeCloud() {
   vi.doMock('../../cloud/supabase', () => ({ getAccessToken: vi.fn(async () => 'token') }))
   vi.doMock('../../../lib/cloud-outage-watch', () => ({ outageAfterFailure: vi.fn(async () => null) }))
   const mod = await import('../pny-cloud-provider')
-  return { mod, cloud: new mod.PnyCloudProvider({ id: 'pny-cloud', name: 'LU Cloud', apiKey: '', enabled: true, baseUrl: '', isLocal: false }) }
+  return { mod, cloud: new mod.PnyCloudProvider({ id: 'pny-cloud', name: 'PNY Cloud', apiKey: '', enabled: true, baseUrl: '', isLocal: false }) }
 }
 
 async function drain(gen: AsyncGenerator<ChatStreamChunk>) {
@@ -75,7 +75,7 @@ afterEach(() => {
   vi.resetModules()
 })
 
-describe('A103: the summary call on the wire to LU Cloud', () => {
+describe('A103: the summary call on the wire to PNY Cloud', () => {
   it('GLM 5.3 (always reasons, rungs low to max): the lowest rung by name, budget with reserve', async () => {
     const { cloud } = await makeCloud()
     await drain(cloud.chatStream('zai-org/GLM-5.3', [{ role: 'user', content: 'summarise' }],
@@ -120,7 +120,7 @@ describe('A103: the app version header', () => {
     const { APP_VERSION } = await import('../../../lib/app-version')
     expect(mod.cloudClientHeaders(true)).toEqual({ 'x-lu-app-version': APP_VERSION })
     const { OpenAIProvider } = await import('../openai-provider')
-    const p = new OpenAIProvider({ id: 'pny-cloud', name: 'LU Cloud', apiKey: 't', enabled: true, baseUrl: 'https://lu-labs.ai/api/inference/v1', isLocal: false, clientHeaders: mod.cloudClientHeaders(true) })
+    const p = new OpenAIProvider({ id: 'pny-cloud', name: 'PNY Cloud', apiKey: 't', enabled: true, baseUrl: 'https://lu-labs.ai/api/inference/v1', isLocal: false, clientHeaders: mod.cloudClientHeaders(true) })
     await drain(p.chatStream('direct/deepseek-v4.1-flash', [{ role: 'user', content: 'hi' }], {}))
     expect(sent[0].headers['x-lu-app-version']).toBe(APP_VERSION)
   })

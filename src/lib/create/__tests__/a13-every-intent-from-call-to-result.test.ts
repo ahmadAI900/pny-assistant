@@ -159,7 +159,7 @@ describe('a sent job whose answer does not arrive is followed, not written off',
     const after = await store.run(id, deps as never)
     const run = after.items[0].runs[0]
     expect(run.error).toBe(LOST_TRACK_ERROR)
-    expect(after.note).toMatch(/is with LU Cloud/)
+    expect(after.note).toMatch(/is with PNY Cloud/)
     expect(after.note).not.toMatch(/could not start/)
     // The catch-up runs from run()'s finally.
     await vi.waitFor(() => expect(orders()[0].items[0].runs[0].status).toBe('done'))
@@ -176,7 +176,7 @@ describe('a sent job whose answer does not arrive is followed, not written off',
       ...(await import('../../../stores/createOrderStore')).cloudOrderDeps(() => (defaultCreateToolEnv(CONV) as never)),
       pollJob: async (jobId: string) => {
         polls += 1
-        if (polls === 1) throw new CloudJobError('Could not reach the LU Cloud server. Check your connection.', 0)
+        if (polls === 1) throw new CloudJobError('Could not reach the PNY Cloud server. Check your connection.', 0)
         const { getJob } = await import('../../../api/cloud/jobs')
         return getJob(jobId)
       },

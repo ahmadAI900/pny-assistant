@@ -8,7 +8,7 @@
  *
  *  - OpenAI compatible servers: a top level field of the request body.
  *  - Ollama: a key of `options`.
- *  - Anthropic and the hosted endpoint (LU Cloud): nothing, both refuse
+ *  - Anthropic and the hosted endpoint (PNY Cloud): nothing, both refuse
  *    fields they do not know.
  *
  * Order, highest first, by key: the chat's row, the speaker's persona row.

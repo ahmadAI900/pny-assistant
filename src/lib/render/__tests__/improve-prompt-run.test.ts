@@ -171,7 +171,7 @@ describe('Improve my prompt: Verfuegbarkeit (Desktop)', () => {
     expect(a.hint).toMatch(/chat model/i)
   })
 
-  it('LU Cloud: wie eine kurze Chatnachricht gebucht', () => {
+  it('PNY Cloud: wie eine kurze Chatnachricht gebucht', () => {
     const a = improveAvailabilityFor('pny-cloud::chat-model')
     expect(a.available).toBe(true)
     expect(a.hint).toMatch(/billed like a short chat message/i)
@@ -210,7 +210,7 @@ describe('Improve my prompt without a picked chat model', () => {
   it('Cloud: the switch is usable and says who writes and what it costs', () => {
     const a = improveAvailabilityFor(null, 'cloud')
     expect(a.available).toBe(true)
-    expect(a.hint).toBe('A small LU Cloud model rewrites your prompt for the model you picked. Billed like a short chat message.')
+    expect(a.hint).toBe('A small PNY Cloud model rewrites your prompt for the model you picked. Billed like a short chat message.')
   })
 
   it('NEGATIVE CONTROL, Local: still needs a chat model', () => {

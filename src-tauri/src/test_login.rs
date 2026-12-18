@@ -1,4 +1,4 @@
-//! TEST-LOGIN (3.1.3): sign a TEST BUILD in to LU Cloud with the fixed test
+//! TEST-LOGIN (3.1.3): sign a TEST BUILD in to PNY Cloud with the fixed test
 //! account, without anyone typing a password into it.
 //!
 //! This whole file only exists in a build made with the Cargo feature

@@ -48,7 +48,7 @@ export function isLanOpenAiBackend(entryId?: string | null): boolean {
  * sind ohnehin lokal und stehen gar nicht erst auf der Bezahlliste, `pny-cloud`
  * und `anthropic` sind immer fern. Die Antwort darf NICHT ohne den
  * Anbieternamen gegeben werden: ein eigener Server im `openai`-Steckplatz
- * macht eine Sendung an LU Cloud nicht kostenlos.
+ * macht eine Sendung an PNY Cloud nicht kostenlos.
  */
 export function sendsToALanBackend(providerId: string, model: string | null | undefined): boolean {
   // GitHub #173: the model is not optional. A model of an additional

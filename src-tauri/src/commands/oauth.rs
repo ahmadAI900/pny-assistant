@@ -1,4 +1,4 @@
-// OAuth loopback listener for the LU Cloud login (Google/GitHub via the
+// OAuth loopback listener for the PNY Cloud login (Google/GitHub via the
 // system browser). No deep links: the frontend binds a 127.0.0.1 port from a
 // fixed ladder (registered in the Supabase redirect allow-list), opens the
 // provider URL in the system browser, and Supabase redirects back to

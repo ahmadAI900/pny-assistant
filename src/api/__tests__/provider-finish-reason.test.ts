@@ -1,7 +1,7 @@
 /**
  * finishReason + empty-reply plumbing tests (2026-07-12)
  *
- * A cloud reasoner (Qwen3.6 via LU Cloud) can burn its whole token budget
+ * A cloud reasoner (Qwen3.6 via PNY Cloud) can burn its whole token budget
  * inside the reasoning channel and never emit an answer token — the stream
  * ends with finish_reason:"length" (or is cut by a proxy with no sentinel at
  * all). The provider must surface WHY generation ended so the chat layer can

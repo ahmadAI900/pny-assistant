@@ -3,7 +3,7 @@
 // checks, pure, so the panel, the button and the run say the same.
 //
 // Mac: no ComfyUI and no MLX way to replace a person in a video, so Swap stays
-// a cloud action there ("Runs on LU Cloud", intents.ts runsOnMlx).
+// a cloud action there ("Runs on PNY Cloud", intents.ts runsOnMlx).
 
 import type { ClassifiedModel } from '../../api/comfyui'
 import type { SwapFigure, SwapFrame } from '../../stores/createStore'

@@ -307,14 +307,14 @@ function ScreenModelPicker() {
             value: c.name, label: c.label, group: 'On this computer', title: note(c.name, separateScreenModelHint(cardGb)),
             tags: marks(c.name, true),
           })),
-      ...candidates.filter((c) => c.where === 'cloud').map((c) => ({ value: c.name, label: c.label, group: 'LU Cloud' })),
+      ...candidates.filter((c) => c.where === 'cloud').map((c) => ({ value: c.name, label: c.label, group: 'PNY Cloud' })),
     ]
   }, [candidates, cardGb, activeModel])
 
   const baseHint = picked && picked.name !== activeModel
     ? picked.where === 'local'
       ? separateScreenModelHint(cardGb)
-      : 'It gets the screenshots and picks each click. The pictures of your screen go to LU Cloud for that.'
+      : 'It gets the screenshots and picks each click. The pictures of your screen go to PNY Cloud for that.'
     : chatScreenModelHint({
         chatModel: activeModel ? displayModelName(activeModel) : null,
         sees: chatSees,

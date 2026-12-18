@@ -234,7 +234,7 @@ export async function installMlxStack(
 
     const vs = await getVideoStatus().catch(() => null)
     if (vs && !vs.appleSilicon) {
-      throw new Error('Local video generation needs Apple Silicon. Use LU Cloud for video on this Mac.')
+      throw new Error('Local video generation needs Apple Silicon. Use PNY Cloud for video on this Mac.')
     }
     // The model first, then the engine it runs on: a quantized LTX pack
     // brings its engine in its own install, and setting the other one up for
@@ -311,7 +311,7 @@ export async function installMlxModel(
     } else {
       const vs = await getVideoStatus().catch(() => null)
       if (vs && !vs.appleSilicon) {
-        throw new Error('Local video generation needs Apple Silicon. Use LU Cloud for video on this Mac.')
+        throw new Error('Local video generation needs Apple Silicon. Use PNY Cloud for video on this Mac.')
       }
       engineMissing = !vs?.mlxInstalled
     }

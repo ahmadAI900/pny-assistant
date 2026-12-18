@@ -1,4 +1,4 @@
-// The two ways into LU Cloud side by side, the same size and the same weight
+// The two ways into PNY Cloud side by side, the same size and the same weight
 // (funnel 3.1.0, Nr. 4): a subscription, and a credit pack that is no
 // subscription. Until 3.1.0 the gate's one big button said "19 EUR / month"
 // and the Create sheet sold only the subscription; the pack sat three clicks

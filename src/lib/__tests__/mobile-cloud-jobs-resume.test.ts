@@ -274,7 +274,7 @@ describe('what does not land', () => {
   it('a dead line keeps the job for the next look', async () => {
     standOn('iphone')
     afterAKill(entry('job-1'))
-    cloud.pollJob.mockRejectedValue(new cloud.FakeCloudJobError('Could not reach the LU Cloud server.', 0))
+    cloud.pollJob.mockRejectedValue(new cloud.FakeCloudJobError('Could not reach the PNY Cloud server.', 0))
     const heard = vi.fn()
     onCloudJobsResumed(heard)
     const summary = await resumePendingCloudJobs()
@@ -396,7 +396,7 @@ describe('nobody to ask', () => {
     afterAKill(entry('job-1'))
     cloud.pollJob.mockImplementationOnce(async () => {
       net.setOnline(false)
-      throw new cloud.FakeCloudJobError('Could not reach the LU Cloud server.', 0)
+      throw new cloud.FakeCloudJobError('Could not reach the PNY Cloud server.', 0)
     })
     cloud.pollJob.mockResolvedValueOnce(finished('job-1'))
     expect((await resumePendingCloudJobs()).waiting).toEqual(['job-1'])

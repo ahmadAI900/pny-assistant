@@ -115,10 +115,10 @@ type SaveAnswer =
 
 /** The sentence for an answer the server gave instead of the file. */
 export function loraDownloadRefusal(code: number): string {
-  if (code === 401 || code === 403) return 'You are signed out of LU Cloud. Sign in and try again.'
+  if (code === 401 || code === 403) return 'You are signed out of PNY Cloud. Sign in and try again.'
   if (code === 404) return 'This character is no longer on your account.'
   if (code === 429) return 'Too many downloads at once. Wait a minute and try again.'
-  if (code >= 500) return `LU Cloud could not prepare the file (${code}). Try again in a moment.`
+  if (code >= 500) return `PNY Cloud could not prepare the file (${code}). Try again in a moment.`
   return `The file could not be loaded (${code}). Try again.`
 }
 

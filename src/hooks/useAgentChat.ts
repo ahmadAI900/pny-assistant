@@ -1800,16 +1800,16 @@ export function useAgentChat() {
       paid: isPaidProvider(providerId, sendsToALanBackend(providerId, activeModel)),
       loopGuardEnabled: useSettingsStore.getState().settings.agentLoopGuard !== false,
       // CA (14.11.2026): credits per task and per hour, priced from the
-      // model's declared rates (LU Cloud catalogue).
+      // model's declared rates (PNY Cloud catalogue).
       rates: creditRatesOf(activeModel),
       runCreditLimit: useSettingsStore.getState().settings.agentRunCreditLimit,
       hourCreditLimit: useSettingsStore.getState().settings.agentHourCreditLimit,
       // 3.1.2 (A38, GitHub #256): the token limit per run from Settings, 0 = none;
-      // the halt names credits only where LU Cloud bills them.
+      // the halt names credits only where PNY Cloud bills them.
       runHaltTokens: useSettingsStore.getState().settings.agentRunHaltTokens,
       pnyCloud: providerId === 'pny-cloud',
     })
-    // Steps LU Cloud cut for repeating (lib/agent-core/server-loop-cut.ts).
+    // Steps PNY Cloud cut for repeating (lib/agent-core/server-loop-cut.ts).
     let serverLoopCuts = 0
     // The closing line a turn gets when the model itself said nothing usable.
     // Read from the live counters at call time, so both the normal end of the
@@ -2474,7 +2474,7 @@ export function useAgentChat() {
             // reicht ihn seit Fehler D durch.
             turnFinishReason = ollamaTurn.doneReason
           } else {
-            // ── Streaming path for openai-compat / Anthropic / LU Cloud ──
+            // ── Streaming path for openai-compat / Anthropic / PNY Cloud ──
             // Parity with the Ollama branch above: chatStream carries the
             // tool defs (ChatOptions.tools), tool-call deltas accumulate in
             // the provider and arrive on the done chunk. Until 2.6.0 this
@@ -2529,7 +2529,7 @@ export function useAgentChat() {
                 }
                 // Same one place as the Ollama branch above. This is also the
                 // transport where the 422 lives: `streamProviderTurn` calls
-                // provider.chatStream, and the upstream behind the LU Cloud proxy
+                // provider.chatStream, and the upstream behind the PNY Cloud proxy
                 // answers a bad parameter with 422 rather than 400. That
                 // number used to be in useChat.ts only, so this branch ended
                 // the whole run where plain chat just retried.
@@ -2537,7 +2537,7 @@ export function useAgentChat() {
                   providerTurn = await streamProviderTurn(provider, modelToUse, sendMessages, { ...streamOpts, thinking: undefined as unknown as boolean }, onLiveContent, () => {}, onToolProgress)
                   break
                 }
-                // LU Cloud cut this step for repeating itself. The server billed
+                // PNY Cloud cut this step for repeating itself. The server billed
                 // its input and sent no usage, so it is counted here at the
                 // step's estimate; one more attempt per run, then the run ends.
                 if (isServerLoopCut(thinkErr)) {
@@ -2585,7 +2585,7 @@ export function useAgentChat() {
           requestUsage.add(turn)
           calib.observe(stepEstimate, turn.promptEvalCount)
           costBrake.record(turn.promptEvalCount, { output: turn.evalCount, billing: billingOf(turn) })
-          // Native thinking field (Ollama; LU Cloud reasoning_content)
+          // Native thinking field (Ollama; PNY Cloud reasoning_content)
           if (turn.thinking) turnThinking = turn.thinking
 
         } else {
@@ -3786,7 +3786,7 @@ export function useAgentChat() {
         } else if (strategy === 'native') {
           // Ids kept on the native channel too (bug hunt 01.10.2026, A7). Ollama
           // ignores them, but this chain is saved as hidden history: a switch to
-          // LU Cloud in the same conversation sent id-less calls and results,
+          // PNY Cloud in the same conversation sent id-less calls and results,
           // which a strict upstream 422s, or at best a prompt prefix that changed
           // every step and missed the upstream cache.
           agentMessages.push({
@@ -3975,7 +3975,7 @@ export function useAgentChat() {
             )
           }
         } else if (cloudAgentStopOf(err)) {
-          // LU Cloud ended the run itself (409, lib/agent-core/cloud-agent-stop.ts):
+          // PNY Cloud ended the run itself (409, lib/agent-core/cloud-agent-stop.ts):
           // a quiet stop under what was written, not "Agent error: ...", and
           // nothing is sent again. The loop ends too, its next pass would stop
           // the same way.
@@ -3987,17 +3987,17 @@ export function useAgentChat() {
             runState.content.trim() ? runState.content : emptyAnswerExplanation({ finishReason: stop, captured: false, keepThinking: false }),
           )
         } else if (isServerLoopCut(err)) {
-          // LU Cloud cut a step twice for repeating (lib/agent-core/server-loop-cut.ts).
+          // PNY Cloud cut a step twice for repeating (lib/agent-core/server-loop-cut.ts).
           loopHalt = LOOP_HALT_SERVER_LOOP
           useChatStore.getState().updateMessageContent(
             convId!, assistantMessage.id,
             (runState.content ? runState.content + '\n\n' : '') + SERVER_LOOP_MESSAGE
           )
         } else if ((err as { code?: string })?.code === 'outage') {
-          // LU Cloud has an outage the server announced (lib/cloud-outage.ts).
+          // PNY Cloud has an outage the server announced (lib/cloud-outage.ts).
           // Its sentence instead of "Agent error: ...", and the loop stops:
           // the next round would fail the same way.
-          loopHalt = 'LU Cloud outage'
+          loopHalt = 'PNY Cloud outage'
           useChatStore.getState().updateMessageContent(
             convId!, assistantMessage.id,
             (runState.content ? runState.content + '\n\n' : '') + errorMsg
@@ -4020,7 +4020,7 @@ export function useAgentChat() {
         } else if ((err as { code?: string })?.code === 'tools_unsupported' || errorMsg.includes('does not support tools')) {
           // G26: record the refusal so the layered resolution (toolStrategyFor)
           // routes the NEXT run through the prompt transport on a local
-          // provider. Only LU Cloud is terminal here: the server already does
+          // provider. Only PNY Cloud is terminal here: the server already does
           // its own prompt translation, so its `false` means never.
           markToolsUnsupported(modelToUse)
           const hasPromptFallback = getProviderIdFromModel(activeModel) !== 'pny-cloud'
@@ -4056,9 +4056,9 @@ export function useAgentChat() {
           // The retries above already re-minted the token twice, so reaching
           // here means the session is really gone, not merely aged out. Before
           // this branch existed the run ended on "Agent error: unauthenticated"
-          // or, on an opaque body, "Invalid API key for LU Cloud. Check
+          // or, on an opaque body, "Invalid API key for PNY Cloud. Check
           // Settings > Providers." for a provider that has no API key field.
-          loopHalt = 'signed out of LU Cloud'
+          loopHalt = 'signed out of PNY Cloud'
           const todos = useTodoStore.getState().getTodos(convId!)
           const done = todos.filter((t) => t.status === 'completed').length
           const planLine = todos.length

@@ -5,7 +5,7 @@
  * third-party cloud (Anthropic / OpenAI / OpenRouter / …) as the
  * Architect quietly breaks that — every planning step leaves the
  * machine. The UI now defaults to LOCAL-only and shows a deliberate
- * opt-in if the user wants to override, with a planned "LU Cloud
+ * opt-in if the user wants to override, with a planned "PNY Cloud
  * Premium" tier as the privacy-preserving alternative (TEE-attested
  * open-weights hosted by us — coming with Cloud Studio).
  */

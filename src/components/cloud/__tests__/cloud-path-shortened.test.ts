@@ -4,7 +4,7 @@
  *
  * The reason this file exists rather than trusting the diff: the in-app login
  * used to hang off a SINGLE step. "Already got an account? Sign in" appeared
- * only on the plans step, so any change to where "Get LU Cloud" leads could
+ * only on the plans step, so any change to where "Get PNY Cloud" leads could
  * silently take the login away from every existing subscriber, and nothing
  * would have failed. The sign-in entry now sits on both signed-out steps, and
  * these tests are what keeps it there.

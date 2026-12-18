@@ -5,7 +5,7 @@
  * and its docstring justifies that with the retry-after the server sends. The
  * client never read that header: the only occurrence of the string in the
  * whole desktop tree was the claim itself. The retry site waited 1.5 s and
- * then 3 s, while LU Cloud's burst guard is a FIXED window (60 requests per
+ * then 3 s, while PNY Cloud's burst guard is a FIXED window (60 requests per
  * 60 s) whose retry-after can be anything up to a full minute. Both attempts
  * landed inside the same window that had just refused them, the loop threw
  * after 4.5 s, and the user read "Agent error: too many requests" with nothing
@@ -23,7 +23,7 @@ const headers = (value: string | null) => ({ headers: { get: () => value } })
 afterEach(() => vi.useRealTimers())
 
 describe('parseRetryAfter', () => {
-  it('reads whole seconds, which is what LU Cloud sends', () => {
+  it('reads whole seconds, which is what PNY Cloud sends', () => {
     expect(parseRetryAfter(headers('42'))).toBe(42_000)
     expect(parseRetryAfter(headers(' 7 '))).toBe(7_000)
     expect(parseRetryAfter(headers('0'))).toBe(0)

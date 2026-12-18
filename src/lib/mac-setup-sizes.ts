@@ -74,7 +74,7 @@ export function macGetBytes(model: { sizeBytes: number; textEncoderGB?: number; 
 /** Why the video setup downloads nothing on a Mac no starter fits on. */
 export function macVideoNoFitLine(needGb: number, memoryGb: number | null): string {
   const have = memoryGb ? `, and this one has ${Math.round(memoryGb)} GB` : ''
-  return `The smallest video model to start with needs a Mac with ${needGb} GB of memory${have}. Nothing is downloaded, because it would not run here. Use LU Cloud for video on this Mac.`
+  return `The smallest video model to start with needs a Mac with ${needGb} GB of memory${have}. Nothing is downloaded, because it would not run here. Use PNY Cloud for video on this Mac.`
 }
 
 /** The plan of the video setup, as far as its card reads it

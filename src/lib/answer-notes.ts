@@ -18,7 +18,7 @@ export function truncationNotice(finishReason?: string): string | null {
   if (finishReason === 'length') return 'Cut off at the length limit'
   if (finishReason === 'disconnect') return 'Connection dropped before the end'
   if (finishReason === MODEL_SWITCH_FINISH) return 'Stopped because you switched to another model'
-  // LU Cloud ended the agent run (agent-core/cloud-agent-stop.ts).
+  // PNY Cloud ended the agent run (agent-core/cloud-agent-stop.ts).
   if (finishReason === CLOUD_AGENT_LOOP) return 'Agent stopped because it kept repeating the same steps'
   if (finishReason === CLOUD_AGENT_RUN_LIMIT) return 'Agent stopped at the step limit of one run'
   return null

@@ -1,4 +1,4 @@
-// The rules and the words of the LU Cloud line (lib/cloud-offer.ts).
+// The rules and the words of the PNY Cloud line (lib/cloud-offer.ts).
 import { describe, it, expect } from 'vitest'
 import {
   bundleCloudTask, createOfferLine, createOfferReason, offerCreditsLine, tileOfferLine,
@@ -56,16 +56,16 @@ describe('when Create offers the cloud', () => {
 
 describe('the words', () => {
   it('a tile names the card or the Mac and the task', () => {
-    expect(tileOfferLine('video', false)).toBe('Too big for this graphics card. Videos run on LU Cloud.')
-    expect(tileOfferLine('chat', false)).toBe('Too big for this graphics card. Large chat models run on LU Cloud.')
-    expect(tileOfferLine('image', true)).toBe("Too big for this Mac's memory. Images run on LU Cloud.")
+    expect(tileOfferLine('video', false)).toBe('Too big for this graphics card. Videos run on PNY Cloud.')
+    expect(tileOfferLine('chat', false)).toBe('Too big for this graphics card. Large chat models run on PNY Cloud.')
+    expect(tileOfferLine('image', true)).toBe("Too big for this Mac's memory. Images run on PNY Cloud.")
   })
 
   it('Create says why, in plain words', () => {
-    expect(createOfferLine('too-big', 'animate')).toBe('Too big for this graphics card. Videos run on LU Cloud.')
-    expect(createOfferLine('partly', 'video')).toBe('This model only partly fits this graphics card, so a run can take long. Videos also run on LU Cloud.')
-    expect(createOfferLine('mac-memory', 'video')).toBe("Too big for this Mac's memory. Videos run on LU Cloud.")
-    expect(createOfferLine('mac-long', 'video')).toBe('This run takes long on this Mac. Videos also run on LU Cloud.')
+    expect(createOfferLine('too-big', 'animate')).toBe('Too big for this graphics card. Videos run on PNY Cloud.')
+    expect(createOfferLine('partly', 'video')).toBe('This model only partly fits this graphics card, so a run can take long. Videos also run on PNY Cloud.')
+    expect(createOfferLine('mac-memory', 'video')).toBe("Too big for this Mac's memory. Videos run on PNY Cloud.")
+    expect(createOfferLine('mac-long', 'video')).toBe('This run takes long on this Mac. Videos also run on PNY Cloud.')
   })
 
   it('a price only when it is known, and never a money amount', () => {

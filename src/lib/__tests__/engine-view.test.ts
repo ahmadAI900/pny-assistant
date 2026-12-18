@@ -363,7 +363,7 @@ describe('the thinking switch of the engine lands on its own row', () => {
   const rows = () => [
     { name: QWEN, provider: 'openai' as const, providerName: 'PNY Engine', type: 'text' as const },
     { name: GEMMA, provider: 'openai' as const, providerName: 'PNY Engine', type: 'text' as const },
-    { name: 'pny-cloud::x', provider: 'pny-cloud' as const, providerName: 'LU Cloud', type: 'text' as const },
+    { name: 'pny-cloud::x', provider: 'pny-cloud' as const, providerName: 'PNY Cloud', type: 'text' as const },
   ]
   it('reads pny.thinking, and nothing from a server without that block', () => {
     expect(thinkingFromProps({ pny: { thinking: true, chat_format: 'chatml' } })).toBe(true)

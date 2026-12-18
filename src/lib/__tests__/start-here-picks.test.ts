@@ -70,7 +70,7 @@ describe('a first pick', () => {
       expect(at(16, false, 31)).toBe(true)
       expect(at(12, false, 32)).toBe(true)
       // COUNTER-CHECK (B1): an 8 GB card holds less than half of it. Its tile
-      // would say "Runs on CPU, slower" and offer LU Cloud, so it is no pick.
+      // would say "Runs on CPU, slower" and offer PNY Cloud, so it is no pick.
       expect(at(8, false, 32)).toBe(false)
       expect(at(8, false, 64)).toBe(false)
       // COUNTER-CHECK: a 24 GB or 16 GB Mac, an 8 GB card with 16 GB RAM, an

@@ -2,7 +2,7 @@
 // offers, and the text the model reads after a search.
 //
 // The search runs in the app on the user's computer, also when the chat runs
-// on LU Cloud: the cloud model asks for `web_search`, and `executeWebSearch`
+// on PNY Cloud: the cloud model asks for `web_search`, and `executeWebSearch`
 // in api/mcp/builtin-tools.ts runs it through the Rust command
 // (src-tauri/src/commands/search_tiers.rs). No server is involved.
 

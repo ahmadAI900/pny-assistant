@@ -16,7 +16,7 @@ export const SANDBOX_NETWORK_LABEL = 'Block the internet for agent commands'
  * downgrade keeps the sign in. What is left is a quit PNY never saw: a crash
  * or a power cut. Only Windows seals, so only Windows says it.
  */
-export const DOWNGRADE_NOTE = "PNY opens them again when it quits, so an older PNY version can still read them. After a crash or a power cut they stay sealed: start this version once and quit it before you go back to an older one, or you will have to sign in to LU Cloud and enter your keys again."
+export const DOWNGRADE_NOTE = "PNY opens them again when it quits, so an older PNY version can still read them. After a crash or a power cut they stay sealed: start this version once and quit it before you go back to an older one, or you will have to sign in to PNY Cloud and enter your keys again."
 
 /**
  * What the sandbox does on Windows and what it cannot do there

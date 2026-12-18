@@ -1,7 +1,7 @@
 /**
  * Model Compatibility for Agent Mode — now provider-aware.
  *
- * Cloud providers (OpenAI, Anthropic, LU Cloud) always support native tool
+ * Cloud providers (OpenAI, Anthropic, PNY Cloud) always support native tool
  * calling. Ollama models need explicit compatibility checks.
  */
 

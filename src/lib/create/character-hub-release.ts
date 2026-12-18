@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 
 /**
- * Is the new Character area of LU Cloud released for THIS account?
+ * Is the new Character area of PNY Cloud released for THIS account?
  *
  * The server decides (CHARACTER_HUB and CHARACTER_HUB_ALLOWLIST, web
  * lib/character-hub.ts) and says so as `features.characterHub: true`, both in
@@ -11,7 +11,7 @@ import { create } from 'zustand'
  * What hangs on it here: Swap Character (two steps, Kling), every sound
  * choice except the original sound, and the lip sync step after a video.
  * The Character area itself is always there; without the switch the Swap
- * action says "Coming soon to your LU Cloud" and Motion sends no sound.
+ * action says "Coming soon to your PNY Cloud" and Motion sends no sound.
  *
  * Same shape as Create in chat (chat-release.ts): the app only holds the
  * answer, nothing in the build or the settings can switch it on. `null` means

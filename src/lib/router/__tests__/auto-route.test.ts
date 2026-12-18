@@ -213,7 +213,7 @@ describe('autoRouteForSend', () => {
   it('never picks a paid cloud model as fallback behind the Local switch', async () => {
     const paidName = 'pny-cloud::claude-sonnet-4'
     const setActiveModel = setupModels(
-      [localRow('qwen3:14b'), localRow('qwen3:30b-a3b'), cloudRow(paidName, 'pny-cloud', 'LU Cloud')],
+      [localRow('qwen3:14b'), localRow('qwen3:30b-a3b'), cloudRow(paidName, 'pny-cloud', 'PNY Cloud')],
       'qwen3:14b',
       vi.fn((name: string | null) => {
         useModelStore.setState({ activeModel: name })

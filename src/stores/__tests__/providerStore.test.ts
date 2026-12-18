@@ -41,7 +41,7 @@ const DEFAULT_PROVIDERS = {
   },
   'pny-cloud': {
     id: 'pny-cloud' as const,
-    name: 'LU Cloud',
+    name: 'PNY Cloud',
     enabled: false,
     baseUrl: 'https://lu-labs.ai/api/inference/v1',
     apiKey: '',

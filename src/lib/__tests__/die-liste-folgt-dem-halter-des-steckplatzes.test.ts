@@ -36,7 +36,7 @@ function alle(openai: ProviderConfig): Record<ProviderId, ProviderConfig> {
     ollama: slot({ id: 'ollama', name: 'Ollama', baseUrl: 'http://localhost:11434', managed: undefined }),
     openai,
     anthropic: slot({ id: 'anthropic', name: 'Anthropic', enabled: false, isLocal: false, managed: undefined }),
-    'pny-cloud': slot({ id: 'pny-cloud', name: 'LU Cloud', enabled: false, isLocal: false, managed: undefined }),
+    'pny-cloud': slot({ id: 'pny-cloud', name: 'PNY Cloud', enabled: false, isLocal: false, managed: undefined }),
   }
 }
 

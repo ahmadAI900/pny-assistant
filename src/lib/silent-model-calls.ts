@@ -51,7 +51,7 @@ export const CHEAP_CLOUD_TEXT_MODELS: readonly string[] = [
   'meta-llama/Llama-3.3-70B-Instruct-Turbo',     // pro
 ]
 
-/** Provider ids that bill against the user's LU Cloud credits. */
+/** Provider ids that bill against the user's PNY Cloud credits. */
 const METERED_PROVIDERS: ReadonlySet<string> = new Set(['pny-cloud'])
 
 /**

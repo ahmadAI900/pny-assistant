@@ -1487,7 +1487,7 @@ export function useChat() {
     // For non-Ollama providers, inject thinking via system prompt — but ONLY
     // for endpoints that declared nothing about think capability (generic
     // OpenAI-compat: LM Studio, vLLM, …). Models with a server-declared
-    // thinkMode (LU Cloud /models carries `think`) must NOT get the tag
+    // thinkMode (PNY Cloud /models carries `think`) must NOT get the tag
     // injection on top of reasoning_effort: the upstream already runs its
     // native reasoning template/parser (reasoning_content channel), and a
     // second, conflicting "write <think> tags, answer outside them"
@@ -1548,7 +1548,7 @@ export function useChat() {
 
     // Count cap (web parity, MAX_SEND_MESSAGES): plain chat sends the whole
     // history verbatim, and a long chat of many short turns stays under every
-    // token budget while the count climbs past the LU Cloud proxy's
+    // token budget while the count climbs past the PNY Cloud proxy's
     // 400-message gate — after which EVERY send 400s and the chat is a
     // permanent dead end (2026-08-21).
     // Token budget (plan A4), on top of the count cap. Plain chat rebuilt the
@@ -1921,7 +1921,7 @@ export function useChat() {
           // turn.
           //
           // The 422 this line used to carry alone is IN there now, not lost:
-          // it is the upstream's bad-parameter status coming through the LU Cloud
+          // it is the upstream's bad-parameter status coming through the PNY Cloud
           // proxy, and it arrives on `provider.chatStream` — the very call
           // below, and the one `streamProviderTurn` makes for the agent and
           // codex paths. So it was never a peculiarity of this transport, it
@@ -2203,7 +2203,7 @@ export function useChat() {
           }
         // Image attached to a non-vision model → friendly guidance instead of
         // the raw 400 JSON (gthvidsten, GH Discussion #67).
-        // LU Cloud has an outage the server announced (lib/cloud-outage.ts):
+        // PNY Cloud has an outage the server announced (lib/cloud-outage.ts):
         // its sentence, not the raw error, and no "Error:" in front of it.
         } else if (code === 'outage') {
           useChatStore.getState().updateMessageContent(

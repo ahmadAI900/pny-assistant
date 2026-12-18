@@ -5,7 +5,7 @@
  * This lived inside CodexView until 2.5.9, which meant it protected the Code
  * tab ONLY. Agent mode and plain chat render through MessageBubble and were
  * getting the raw string — so the exact leak the owner reported twice
- * (`ool_call>` from Qwen3-32B through LU Cloud) was still on screen after the
+ * (`ool_call>` from Qwen3-32B through PNY Cloud) was still on screen after the
  * "fix", because the fix was in the other view. Shared module now: one strip,
  * every surface.
  *
@@ -60,7 +60,7 @@ export function stripModelNoise(text: string, opts: StripOptions = {}): string {
   t = t.replace(/<tool_response>[\s\S]*?<\/tool_response>/gi, '').replace(/<\/?tool_response>/gi, '')
   t = t.replace(/<tool_result>[\s\S]*?<\/tool_result>/gi, '').replace(/<\/?tool_result>/gi, '')
   // The same tag with its opening bracket already eaten. Captured off the wire
-  // 2026-07-25: Qwen3-32B through LU Cloud sends `</think>\n\nool_call>` as
+  // 2026-07-25: Qwen3-32B through PNY Cloud sends `</think>\n\nool_call>` as
   // content next to a valid tool_calls array — the PROVIDER's parser drops the
   // `<t`, so a pattern anchored on `<` cannot see the remainder. Line-anchored
   // so prose is never touched.

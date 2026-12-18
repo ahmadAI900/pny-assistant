@@ -1,5 +1,5 @@
 /**
- * CA, 14.11.2026: a sub-agent (delegate_task) on LU Cloud spent outside both
+ * CA, 14.11.2026: a sub-agent (delegate_task) on PNY Cloud spent outside both
  * credit limits; only the main loops fed the hour ledger. Its steps now count
  * toward the hour, and past the hour limit it stops with what it found.
  */

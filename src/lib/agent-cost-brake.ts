@@ -4,7 +4,7 @@ import { addHourCredits, creditFactor, hourPauseDue, markHourPause } from './age
 /**
  * Cost brake for one agent run (C83).
  *
- * A support case, 10.11.2026, LU Cloud direct/deepseek-v4.1-flash: 233 tool calls
+ * A support case, 10.11.2026, PNY Cloud direct/deepseek-v4.1-flash: 233 tool calls
  * in one run, one every ~4 s, and every single request carried 420-447k
  * tokens of input. Around 214k credits were gone before the user looked.
  * The loop guard now catches near-copies of the same call (detector 8), but
@@ -18,7 +18,7 @@ import { addHourCredits, creditFactor, hourPauseDue, markHourPause } from './age
  *    plain sentence that says how much it sent and that a new message goes
  *    on from here. Since 3.1.2 (A38, GitHub #256) the limit is a setting
  *    (2M, 5M, 10M, No limit), and the sentence speaks of credits only on
- *    LU Cloud; with the user's own key it is their API budget.
+ *    PNY Cloud; with the user's own key it is their API budget.
  *
  * Only providers that bill (isPaidProvider) are braked; a model on this
  * machine or in the LAN costs nothing per token. The loop guard switch (C44,
@@ -44,7 +44,7 @@ export const RUN_HALT_CHOICES: readonly number[] = [RUN_HALT_TOKENS, 5_000_000, 
 
 /**
  * Credits (CA, 14.11.2026). Where the model's catalogue entry declares its
- * credit price (LU Cloud), every step is priced from the tokens the backend
+ * credit price (PNY Cloud), every step is priced from the tokens the backend
  * reported: an upper bound, because cached input is billed for less and the
  * app does not learn by how much. One task may use up to RUN_CREDIT_LIMIT
  * before it pauses and asks; all agent runs together up to HOUR_CREDIT_LIMIT
@@ -96,10 +96,10 @@ export class AgentCostBrake {
     largeRequestTokens?: number
     /** 0 switches the token limit off (3.1.2, A38). */
     runHaltTokens?: number
-    /** The run is billed by LU Cloud in credits. Off: the user's own key or
+    /** The run is billed by PNY Cloud in credits. Off: the user's own key or
      *  another provider, and the halt speaks of an API budget instead. */
     pnyCloud?: boolean
-    /** The model's declared credit price (LU Cloud catalogue). */
+    /** The model's declared credit price (PNY Cloud catalogue). */
     rates?: CreditRates | null
     /** 0 switches the credit limit off. */
     runCreditLimit?: number
@@ -114,7 +114,7 @@ export class AgentCostBrake {
     this.rates = opts.rates && opts.rates.inputPerMillion >= 0 && opts.rates.outputPerMillion >= 0 ? opts.rates : null
     this.runCreditLimit = opts.runCreditLimit ?? RUN_CREDIT_LIMIT
     this.hourCreditLimit = opts.hourCreditLimit ?? HOUR_CREDIT_LIMIT
-    // A declared credit price means LU Cloud: let the ledger ask the server
+    // A declared credit price means PNY Cloud: let the ledger ask the server
     // what the steps really cost. Unit tests wire their own reader.
     if (this.paid && this.rates && import.meta.env?.MODE !== 'test') wireCloudSpent()
   }

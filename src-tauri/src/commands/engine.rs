@@ -3438,7 +3438,7 @@ pub(crate) fn start_failure_message(
         format!(
             "The PNY Engine exited immediately with an illegal-instruction fault. {missing_sentence} \
              The app did not retry, since the same binary would fail the same way again.{repair_sentence} \
-             LU Cloud or a custom endpoint (Settings, AI Backends) stay available in the meantime. \
+             PNY Cloud or a custom endpoint (Settings, AI Backends) stay available in the meantime. \
              Check Settings, Troubleshoot for the CPU features line in the log."
         )
     } else if failure.port_taken {
@@ -11070,7 +11070,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         // support for this CPU any more.
         assert!(!msg.contains("build requires"), "the build-lacks-support claim is gone: {msg}");
         assert!(!msg.contains("broader CPU support"), "{msg}");
-        assert!(msg.contains("LU Cloud"), "the cloud stays available, but not as the only answer: {msg}");
+        assert!(msg.contains("PNY Cloud"), "the cloud stays available, but not as the only answer: {msg}");
         assert!(msg.contains("did not retry"), "{msg}");
         assert!(!msg.contains("tried twice"), "no second try ran: {msg}");
         assert!(

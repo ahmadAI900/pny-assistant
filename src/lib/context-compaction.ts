@@ -59,7 +59,7 @@ export async function getModelMaxTokens(modelName: string): Promise<number> {
     const providerId = getProviderIdFromModel(modelName)
 
     if (providerId === 'pny-cloud') {
-      // LU Cloud ships the real context_length via /models; the model store
+      // PNY Cloud ships the real context_length via /models; the model store
       // carries it as contextLength. Without this branch the prefixed name
       // fell into the Ollama path → /api/show 404 → 4096 for EVERY cloud
       // model (TokenCounter pinned red at 4.1k).
@@ -125,7 +125,7 @@ export async function getChatWindowTokens(modelName: string): Promise<number> {
 export const KEEP_RECENT = 4 // Always keep at least the last N messages untouched
 
 /** Hard ceiling on how many messages one request may carry, independent of
- * tokens. The LU Cloud proxy rejects anything above 400 messages, and a chat
+ * tokens. The PNY Cloud proxy rejects anything above 400 messages, and a chat
  * of many SHORT turns sits under every token budget while the count keeps
  * growing — the token-only compaction never fired and the chat hard-400ed on
  * every send, permanently (2026-08-21: "[network] HTTP 400 too

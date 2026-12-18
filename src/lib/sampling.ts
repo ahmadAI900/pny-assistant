@@ -121,7 +121,7 @@ export const HIGH_TEMPERATURE_TOP_P = 0.9
 /**
  * The top P an OpenAI compatible request carries (A33). Above temperature 1
  * the long tail of unlikely tokens gets enough weight to take over, and a
- * backend that applies no top K of its own (LU Cloud gets none from us, most
+ * backend that applies no top K of its own (PNY Cloud gets none from us, most
  * hosted APIs default to top P 1.0) then writes noise: measured on Qwen 3.5
  * 9B with nothing cut off, 1.2 still reads, 1.3 slips, 1.5 is gibberish; with
  * top P 0.9, 1.5 reads. So a top P that is missing or wider than 0.9 is

@@ -1,5 +1,5 @@
 /**
- * Mobile round 44: a dictation that LU Cloud did not write down says why.
+ * Mobile round 44: a dictation that PNY Cloud did not write down says why.
  *
  * Found on an Android phone: a short take ended in "transcription is
  * unavailable right now, tap retry in a moment" for every 5xx the route gives,
@@ -12,7 +12,7 @@
  * The real cloud fetch and the real transcribeTake run against it.
  *
  * After the server correction (r44b) the route gives a 503 for two different
- * things, "busy" after its own tries and "unavailable" on the LU Cloud side,
+ * things, "busy" after its own tries and "unavailable" on the PNY Cloud side,
  * and a 422 for a recording it could not read. Neither 503 means dictation
  * was switched off.
  *
@@ -100,17 +100,17 @@ describe('android: what the route answered is what the line says', () => {
   it('503 "transcription is busy": busy, kept, retry in a moment, not "switched off"', async () => {
     server(503, { error: 'transcription is busy, try again in a moment' })
     await transcribeTake(wav(2000), true)
-    expect(said()).toBe('LU Cloud transcription is busy. Your recording is kept, tap retry in a moment.')
+    expect(said()).toBe('PNY Cloud transcription is busy. Your recording is kept, tap retry in a moment.')
     expect(said()).not.toMatch(/switched off/i)
     expect(kept()).toBe(true)
     expect(failedTake()).not.toBeNull()
   })
 
-  it('503 "cloud transcription is unavailable right now": on the LU Cloud side, kept, retry', async () => {
+  it('503 "cloud transcription is unavailable right now": on the PNY Cloud side, kept, retry', async () => {
     server(503, { error: 'cloud transcription is unavailable right now' })
     await transcribeTake(wav(2000), true)
     expect(said()).toBe(DICTATION_TEXT.cloudUnavailable.replace('{status}', '503'))
-    expect(said()).toMatch(/LU Cloud side/)
+    expect(said()).toMatch(/PNY Cloud side/)
     expect(said()).toMatch(/recording is kept/)
     expect(said()).toMatch(/retry/)
     expect(said()).not.toMatch(/switched off/i)
@@ -153,11 +153,11 @@ describe('android: what the route answered is what the line says', () => {
 
     it('503 upstream_busy: busy, kept, retry in a moment', async () => {
       await answer(503, { error: 'transcription is busy, try again in a moment', code: 'upstream_busy' })
-      expect(said()).toBe('LU Cloud transcription is busy. Your recording is kept, tap retry in a moment.')
+      expect(said()).toBe('PNY Cloud transcription is busy. Your recording is kept, tap retry in a moment.')
       expect(kept()).toBe(true)
     })
 
-    it('503 upstream_unavailable: on the LU Cloud side, kept, retry', async () => {
+    it('503 upstream_unavailable: on the PNY Cloud side, kept, retry', async () => {
       await answer(503, { error: 'cloud transcription is unavailable right now', code: 'upstream_unavailable' })
       expect(said()).toBe(DICTATION_TEXT.cloudUnavailable.replace('{status}', '503'))
       expect(said()).not.toMatch(/switched off/i)
@@ -194,7 +194,7 @@ describe('android: what the route answered is what the line says', () => {
 
     it('502 upstream_unreadable: the answer could not be read, nothing charged, kept for a retry', async () => {
       await answer(502, { error: 'transcription failed, try again', code: 'upstream_unreadable' })
-      expect(said()).toBe('LU Cloud could not read the answer. Nothing was charged. Tap retry.')
+      expect(said()).toBe('PNY Cloud could not read the answer. Nothing was charged. Tap retry.')
       expect(kept()).toBe(true)
       expect(failedTake()).not.toBeNull()
     })
@@ -220,7 +220,7 @@ describe('android: what the route answered is what the line says', () => {
 
     it('401 without code: signed out, kept', async () => {
       await answer(401, { error: 'unauthorized' })
-      expect(said()).toBe('Signed out. Sign in to your LU Cloud account again, then tap retry. Your recording is kept.')
+      expect(said()).toBe('Signed out. Sign in to your PNY Cloud account again, then tap retry. Your recording is kept.')
       expect(kept()).toBe(true)
     })
 
@@ -274,13 +274,13 @@ describe('android: what the route answered is what the line says', () => {
 
     server(401, { error: 'unauthorized' })
     await transcribeTake(wav(2000), true)
-    expect(said()).toBe('Signed out. Sign in to your LU Cloud account again, then tap retry. Your recording is kept.')
+    expect(said()).toBe('Signed out. Sign in to your PNY Cloud account again, then tap retry. Your recording is kept.')
   })
 
   it('an unknown 5xx keeps the old sentence', async () => {
     server(500, { error: 'boom' })
     await transcribeTake(wav(2000), true)
-    expect(said()).toBe('LU Cloud transcription is unavailable right now. Your recording is kept, tap retry in a moment.')
+    expect(said()).toBe('PNY Cloud transcription is unavailable right now. Your recording is kept, tap retry in a moment.')
   })
 
   it('a take under 0.4 s is not sent at all, and says so', async () => {

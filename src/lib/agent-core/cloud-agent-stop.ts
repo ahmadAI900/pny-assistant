@@ -1,5 +1,5 @@
 /**
- * LU Cloud ends an agent run itself (3.1.3, server A49): HTTP 409 with
+ * PNY Cloud ends an agent run itself (3.1.3, server A49): HTTP 409 with
  *
  *  - `agent_loop_detected`: the run repeated the same steps several times
  *    ("agent stopped: it repeated the same steps 3 times ...").
@@ -33,4 +33,4 @@ export const AGENT_RUN_LIMIT_SENTENCE =
   'The agent stopped at the step limit of one run. Send a message naming what is still left to go on.'
 
 /** `/loop` reason, read as "The loop stopped because the run was …". */
-export const LOOP_HALT_CLOUD_AGENT_STOP = 'ended by LU Cloud'
+export const LOOP_HALT_CLOUD_AGENT_STOP = 'ended by PNY Cloud'

@@ -16,7 +16,7 @@
 // Desktop differences: the intent is a plain string (no import of the store,
 // which would close a module cycle), and the lip sync price comes from the
 // server's catalogue (lengthPrice); a catalogue without the model gives null,
-// and the panel then says the step is not available on this LU Cloud.
+// and the panel then says the step is not available on this PNY Cloud.
 
 import { cloudModelById, lengthCredits, lengthPrice } from '../../stores/cloudCatalogStore'
 import type { CloudJobSubmit } from '../../api/cloud/jobs'
@@ -38,7 +38,7 @@ export const LIPSYNC_STEP_DEFAULT = 'latentsync'
 
 export const LIPSYNC_ONE_PERSON = 'Lip sync works with one person'
 export const LIPSYNC_CLOUD_ONLY = 'Cloud only'
-export const LIPSYNC_NOT_AVAILABLE = 'Lip sync is not available on this LU Cloud'
+export const LIPSYNC_NOT_AVAILABLE = 'Lip sync is not available on this PNY Cloud'
 
 /** Where the sound choice stands: Swap and Motion, cloud only, and only for
  *  an account the server released the Character area for (features.characterHub,

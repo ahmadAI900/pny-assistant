@@ -26,7 +26,7 @@
  *
  * ── KIMI K3.1 PRO ──────────────────────────────────────────────────────────
  *
- * K3.1 Pro laeuft in der LU Cloud, offene Gewichte gibt es noch nicht
+ * K3.1 Pro laeuft in der PNY Cloud, offene Gewichte gibt es noch nicht
  * (Moonshot nennt "bis 4. November 2026"; am 23.10.2026 antwortet
  * moonshotai/Kimi-K3.1-Pro mit 401, die HF-Suche nach "Kimi-K3.1" findet nur
  * ein leeres, gesperrtes Fremd-Repo ohne eine einzige Datei). Der Eintrag
@@ -70,7 +70,7 @@ export const KIMI_K3_ARCH = 'kimi-k3'
 
 const HF = (repo: string, file: string) => `https://huggingface.co/${repo}/resolve/main/${file}`
 
-const CLOUD_LINE = 'LU Cloud runs it without any download.'
+const CLOUD_LINE = 'PNY Cloud runs it without any download.'
 
 /**
  * Kimi K3, gelesen aus der Tree-API von unsloth/Kimi-K3-GGUF am 23.10.2026.

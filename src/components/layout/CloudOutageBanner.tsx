@@ -4,8 +4,8 @@ import { useCloudAuthStore } from '../../stores/cloudAuthStore'
 import { HINWEIS_TEXT, HINWEIS_ZEILE } from '../../lib/hinweis'
 
 /**
- * 3.0.8, A28: the line for an LU Cloud outage the server announced
- * (lib/cloud-outage.ts). Only for somebody signed in to LU Cloud, a purely
+ * 3.0.8, A28: the line for an PNY Cloud outage the server announced
+ * (lib/cloud-outage.ts). Only for somebody signed in to PNY Cloud, a purely
  * local app has nothing that could fail.
  *
  * Same quiet-row form as StaleModelsBanner: the app works, local models too,
@@ -24,8 +24,8 @@ export function CloudOutageBanner() {
       <button
         onClick={dismiss}
         className="self-center shrink-0 rounded p-[1px] opacity-70 hover:opacity-100 transition-opacity"
-        aria-label="Dismiss. It comes back when LU Cloud posts a new update."
-        title="Dismiss. It comes back when LU Cloud posts a new update."
+        aria-label="Dismiss. It comes back when PNY Cloud posts a new update."
+        title="Dismiss. It comes back when PNY Cloud posts a new update."
       >
         <X size={11} />
       </button>

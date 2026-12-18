@@ -5,7 +5,7 @@
  *          taken out of the same inbox as the Hugging Face link and opens the
  *          gate. It proves nothing about a purchase: the gate checks the
  *          account as on every opening.
- *   Nr. 14 a small card hears about LU Cloud in the onboarding, quietly,
+ *   Nr. 14 a small card hears about PNY Cloud in the onboarding, quietly,
  *          with a tagged and counted link.
  *
  * Run: npx vitest run src/components/cloud/__tests__/back-from-checkout-and-onboarding-hint.test.tsx
@@ -82,7 +82,7 @@ describe('the onboarding hint for a small card', () => {
     await act(async () => { render(<OnboardingCloudHint />) })
     const hint = screen.getByTestId('onboarding-cloud-hint')
     expect(hint.textContent).toContain('Your GPU has 8 GB.')
-    fireEvent.click(screen.getByText('Run it in LU Cloud instead'))
+    fireEvent.click(screen.getByText('Run it in PNY Cloud instead'))
     expect(events()).toEqual(['cloud_onboarding_hint'])
     const u = new URL(String((openExternal.mock.calls[0] as unknown[])[0]))
     expect(u.pathname).toBe('/pricing')

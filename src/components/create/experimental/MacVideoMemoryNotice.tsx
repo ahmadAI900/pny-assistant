@@ -32,7 +32,7 @@ export function macVideoMemoryLine(name: string, recommendedRamGB: number | unde
 }
 
 /** The two Mac sentences for the run on screen, both null off a Mac video
- *  lane. One reader for this notice and for the LU Cloud line under it
+ *  lane. One reader for this notice and for the PNY Cloud line under it
  *  (components/cloud/CloudOffer.tsx), so the two cannot disagree. */
 export function useMacVideoFacts(): { line: string | null; duration: string | null } {
   const backend = useCreateStore((s) => s.backend)

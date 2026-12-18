@@ -2,7 +2,7 @@
 // user has picked, local or cloud, through the same provider a chat turn uses.
 // In Cloud mode without a picked chat model it runs on the fixed helper model
 // (lib/cloud-helper-model), so the switch is never a dead end there.
-// On LU Cloud it is metered and billed like chat; on a local model it costs
+// On PNY Cloud it is metered and billed like chat; on a local model it costs
 // nothing. It never throws: any failure answers `failed`, and the run goes on
 // with the user's own prompt.
 //
@@ -32,7 +32,7 @@ export interface ImproveAvailability {
 
 const HINT_LOCAL = platformText('improveHintLocal')
 const HINT_CLOUD = 'Your chat model rewrites your prompt for the model you picked. Billed like a short chat message.'
-const HINT_CLOUD_HELPER = 'A small LU Cloud model rewrites your prompt for the model you picked. Billed like a short chat message.'
+const HINT_CLOUD_HELPER = 'A small PNY Cloud model rewrites your prompt for the model you picked. Billed like a short chat message.'
 
 /** Can a rewrite run with this chat model? It needs one to write with: the
  *  picked one, or in Cloud mode the helper model. */

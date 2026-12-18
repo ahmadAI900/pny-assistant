@@ -4,7 +4,7 @@
  * Round 10: "Continue" really goes on, where the engine can do it.
  *
  * Who can: the engine of this phone, in a plain chat. Nobody else is asked
- * to (LU Cloud, a provider with an own key, an agent run, a group chat), and
+ * to (PNY Cloud, a provider with an own key, an agent run, a group chat), and
  * on the desktop nothing of it exists.
  *
  * Run: npx vitest run src/lib/__tests__/continue-answer.test.ts
@@ -39,7 +39,7 @@ describe('who can go on inside a cut answer', () => {
     expect(continuesInPlace({ model: DEVICE, ...plain })).toBe(true)
   })
 
-  it('not LU Cloud, not a provider with an own key', () => {
+  it('not PNY Cloud, not a provider with an own key', () => {
     for (const model of ['pny-cloud::zai-org/GLM-5.3', 'anthropic::claude-sonnet', 'openai-groq::llama-3.3-70b', 'ollama::llama3.1:8b', 'llama3.1:8b']) {
       expect(continuesInPlace({ model, ...plain }), model).toBe(false)
     }

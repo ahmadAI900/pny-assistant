@@ -33,7 +33,7 @@ import { generateMlxImageDataUrl, waitForMlxRunning } from '../mlx-image'
 import { installMlxModel, installMlxStack } from '../mlx-install'
 import { useMlxMedia, forgetMlxMediaForTest } from '../../hooks/useMlxMedia'
 
-const INTEL = 'Local image generation needs Apple Silicon. On this Mac, image generation is available in LU Cloud.'
+const INTEL = 'Local image generation needs Apple Silicon. On this Mac, image generation is available in PNY Cloud.'
 const status = (over: Record<string, unknown>) => ({
   installed: false,
   broken: false,

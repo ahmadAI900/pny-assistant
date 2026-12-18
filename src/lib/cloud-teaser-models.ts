@@ -1,5 +1,5 @@
 /**
- * Which hosted models the LU Cloud strip in the chat picker shows, and in what
+ * Which hosted models the PNY Cloud strip in the chat picker shows, and in what
  * order.
  *
  * Nebenbefund 3 of the R9 re-measure on the 2.6.7 Windows build (2026-08-30):

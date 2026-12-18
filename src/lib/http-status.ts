@@ -28,7 +28,7 @@ export function httpStatusOf(err: unknown): number {
  * "Deterministic" is about the request, not about the status number, and three
  * 4xx codes are not:
  *
- * 429 is the one that makes this worth a function. LU Cloud answers it for
+ * 429 is the one that makes this worth a function. PNY Cloud answers it for
  * three different things: the per-user burst guard, an upstream provider
  * throttle (both genuinely transient, both send retry-after), and an empty
  * wallet, which no amount of waiting fixes. Only the last one is terminal, and
@@ -37,7 +37,7 @@ export function httpStatusOf(err: unknown): number {
  * 408 is a request timeout, which is the definition of worth another try.
  *
  * 401 depends on WHOSE credential it is. For a provider the user configured
- * with an API key, a refusal is final until they fix the key. LU Cloud does
+ * with an API key, a refusal is final until they fix the key. PNY Cloud does
  * not work that way: its bearer is a Supabase access token that lives about an
  * hour and is re-minted per call by PnyCloudProvider.delegate(), so a 401 in
  * the middle of a long agent run usually means nothing worse than "that token
@@ -58,7 +58,7 @@ export const MAX_RETRY_AFTER_MS = 60_000
  * The wait a throttling server asked for, in milliseconds, or undefined.
  *
  * `retry-after` comes in two shapes (RFC 9110): whole seconds, which is what
- * LU Cloud sends, or an HTTP date. Both are read here so a provider that picks
+ * PNY Cloud sends, or an HTTP date. Both are read here so a provider that picks
  * the other one still gets honoured. Anything unparseable or negative is
  * treated as absent rather than as zero, so a broken header falls back to the
  * caller's own backoff instead of hammering the server immediately.
@@ -78,7 +78,7 @@ export function parseRetryAfter(res: { headers: { get(name: string): string | nu
  * How long to wait before attempt number `attempt` (1-based).
  *
  * The server's own number wins whenever it sent one, and this is the whole
- * point: LU Cloud's burst guard is a FIXED window (60 requests per 60 s), so
+ * point: PNY Cloud's burst guard is a FIXED window (60 requests per 60 s), so
  * `retry-after` can be anything up to a full minute, while the caller's ladder
  * waited 1.5 s and then 3 s. Both retries therefore landed inside the very
  * same window that had just refused them, and a throttled run died after 4.5 s
@@ -110,17 +110,17 @@ export function isTerminalModelError(err: unknown): boolean {
   // twelve silent minutes before the run gave up, same shape as the
   // `credits_exhausted` bug this line is modelled on.
   if (e?.code === 'credits_exhausted' || e?.code === 'signed_out' || e?.code === 'flash_timeout') return true
-  // LU Cloud ended a step that produced no visible output for ten minutes
+  // PNY Cloud ended a step that produced no visible output for ten minutes
   // (a model run away inside a tool call). Sending it again runs the same
   // ten minutes again, twice, on the customer's credits.
   if (e?.code === 'stalled_runaway') return true
   // Images or request too large, a schema the model will not follow: the
   // same request fails the same way (lib/cloud-final-codes).
   if (isCloudFinalCode(e?.code)) return true
-  // LU Cloud ended the agent run (409, agent-core/cloud-agent-stop.ts): a
+  // PNY Cloud ended the agent run (409, agent-core/cloud-agent-stop.ts): a
   // retry meets the same stop.
   if (isCloudAgentStopCode(e?.code)) return true
-  // LU Cloud has an outage the server announced (lib/cloud-outage.ts). A
+  // PNY Cloud has an outage the server announced (lib/cloud-outage.ts). A
   // retry lands in the same outage and only delays the sentence that says so.
   if (e?.code === 'outage') return true
   // Issue 177: the first reply window the user set ran out. Another attempt

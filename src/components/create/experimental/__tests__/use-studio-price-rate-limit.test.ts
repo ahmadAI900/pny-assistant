@@ -132,9 +132,9 @@ describe('useStudioPrice, Review B4: ein Preisabruf je Tastendruck sperrt den ei
 
   it('ein 404 (aelterer Server) sperrt weiterhin, mit dem festen Satz', async () => {
     vi.useFakeTimers()
-    hoisted.studioQuote.mockRejectedValue(new CloudJobError('This feature needs a newer LU Cloud server. Try again later.', 404))
+    hoisted.studioQuote.mockRejectedValue(new CloudJobError('This feature needs a newer PNY Cloud server. Try again later.', 404))
     const { result } = renderHook(() => useStudioPrice(MODEL, {}, 'a steady prompt', undefined))
     await act(async () => { await vi.advanceTimersByTimeAsync(2300) })
-    expect(result.current?.error).toBe('This feature needs a newer LU Cloud server. Try again later.')
+    expect(result.current?.error).toBe('This feature needs a newer PNY Cloud server. Try again later.')
   })
 })

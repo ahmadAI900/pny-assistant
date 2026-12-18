@@ -12,7 +12,7 @@ export class CloudJobError extends Error {
   readonly status: number
   /** The server's machine-readable reason (`code` next to `error` in the
    *  body), when it sent one. The status alone is ambiguous where it matters
-   *  most: LU Cloud answers 429 for the per-user burst guard, for an upstream
+   *  most: PNY Cloud answers 429 for the per-user burst guard, for an upstream
    *  provider throttle AND for an empty wallet, and only the last of those is
    *  something the user can act on by paying. */
   readonly code?: string
@@ -142,7 +142,7 @@ export interface CloudFetchInit extends RequestInit {
  * anything", connection refused, DNS failure, CORS block, TLS failure. Not
  * a generic `err instanceof TypeError` check: a broken response parser or a
  * bad property access inside this app's own code also throws a TypeError,
- * and relabelling THAT as "LU Cloud server unreachable" would hide a real
+ * and relabelling THAT as "PNY Cloud server unreachable" would hide a real
  * bug behind a server-side explanation forever.
  */
 const NETWORK_SHAPED_MESSAGE =
@@ -243,7 +243,7 @@ export async function cloudFetch(path: string, init: CloudFetchInit = {}): Promi
     // rejection, including a genuine programming error that happens to throw
     // inside this try block (a TypeError from a broken response parser, a bad
     // property access), a bug in this app's own code would come back
-    // relabelled as "LU Cloud server unreachable" forever, and the next
+    // relabelled as "PNY Cloud server unreachable" forever, and the next
     // report would chase the wrong half. `looksLikeRawNetworkFailure` only
     // matches the small, closed set of messages the fetch spec and its
     // engines actually use for "the request never reached anything": Chromium
@@ -256,7 +256,7 @@ export async function cloudFetch(path: string, init: CloudFetchInit = {}): Promi
     // customer only ever sees the actionable rewording.
     if (!callerAborted && !(err instanceof CloudJobError) && looksLikeRawNetworkFailure(err)) {
       throw new CloudJobError(
-        'Could not reach the LU Cloud server. This can happen right after an app update while the server catches up, try again in a moment, or check for a newer version.',
+        'Could not reach the PNY Cloud server. This can happen right after an app update while the server catches up, try again in a moment, or check for a newer version.',
         0,
         { cause: err },
       )

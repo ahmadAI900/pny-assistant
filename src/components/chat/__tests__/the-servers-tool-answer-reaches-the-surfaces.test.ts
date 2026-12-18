@@ -76,7 +76,7 @@ function serveCatalogue() {
     if (String(url).endsWith('/v1/models')) {
       return new Response(JSON.stringify({ object: 'list', tier: 'pro', data: CATALOGUE }), { status: 200 })
     }
-    // LU Cloud has no per-model endpoint and no llama.cpp props endpoint.
+    // PNY Cloud has no per-model endpoint and no llama.cpp props endpoint.
     return new Response('Not Found', { status: 404 })
   }) as typeof fetch)
 }
@@ -84,11 +84,11 @@ function serveCatalogue() {
 /** HTTP, provider, rebrand, row mapper, store. The whole road. */
 async function loadCatalogue(): Promise<CloudModel[]> {
   const provider = new OpenAIProvider({
-    id: 'pny-cloud', name: 'LU Cloud', enabled: true,
+    id: 'pny-cloud', name: 'PNY Cloud', enabled: true,
     baseUrl: CLOUD_BASE, apiKey: 'test-token', isLocal: false,
   })
   const listed = await provider.listModels()
-  const rows = listed.map((pm) => cloudModelRow({ ...pm, provider: 'pny-cloud', providerName: 'LU Cloud' }))
+  const rows = listed.map((pm) => cloudModelRow({ ...pm, provider: 'pny-cloud', providerName: 'PNY Cloud' }))
   useModelStore.setState({ models: rows, activeModel: rows[0].name })
   return rows
 }

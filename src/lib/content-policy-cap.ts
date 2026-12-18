@@ -2,7 +2,7 @@
  * The upper limit a BUILD puts on the content policy of an account
  * (durchsicht-mobile M6).
  *
- * The content policy (Strict, Standard, Off) belongs to the LU Cloud account
+ * The content policy (Strict, Standard, Off) belongs to the PNY Cloud account
  * and is set on the website. A store build of the phone app must not offer
  * "Off" (store presets `no-off` and `fixed-filter`, src/mobile/policy). Hiding
  * the choice is not enough: an account that was set to Off on the website

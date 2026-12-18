@@ -115,7 +115,7 @@ describe('which local models take an end image', () => {
     expect(isI2VModel(FLF2V)).toBe(true)
     expect(isT2VCapable(FLF2V)).toBe(false)
   })
-  it('LU Cloud: the Studio models with a last_image input', () => {
+  it('PNY Cloud: the Studio models with a last_image input', () => {
     for (const m of ['wan-3.0', 'seedance-2.5', 'ltx-2.5-i2v', 'minimax-h3']) expect(studioReadsEndImage(m), m).toBe(true)
     for (const m of ['wan-3.0-ref', 'minimax-h3-ref', 'open-video']) expect(studioReadsEndImage(m), m).toBe(false)
   })

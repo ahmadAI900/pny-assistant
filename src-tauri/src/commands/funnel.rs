@@ -17,7 +17,7 @@ const PNY_SUPABASE_ANON_KEY: &str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3
 
 /// The four things a press on the Cloud switch can do (lib/cloud-switch-guard
 /// on the frontend), the three clicks in the pop-up behind it (a model, a
-/// plan, a pack) and, since 3.1.0, the other buttons into LU Cloud
+/// plan, a pack) and, since 3.1.0, the other buttons into PNY Cloud
 /// (api/funnel.ts names each one). The SQL function carries the same list.
 pub(crate) const FUNNEL_EVENTS: &[&str] = &[
     "cloud_switch_gate",

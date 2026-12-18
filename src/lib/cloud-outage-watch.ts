@@ -1,4 +1,4 @@
-// Asks the server about an LU Cloud outage (lib/cloud-outage.ts) and keeps
+// Asks the server about an PNY Cloud outage (lib/cloud-outage.ts) and keeps
 // the answer in stores/cloudOutageStore. useCloudOutageWatch turns the asking
 // on while somebody is signed in; the cloud request paths call
 // `outageAfterFailure` when one of theirs failed.
@@ -10,7 +10,7 @@ let watching = false
 let inFlight: Promise<void> | null = null
 let lastAskedAt = 0
 
-/** On while somebody is signed in to LU Cloud. Off forgets the outage, so a
+/** On while somebody is signed in to PNY Cloud. Off forgets the outage, so a
  *  signed out app shows no line. */
 export function setOutageWatching(on: boolean): void {
   watching = on

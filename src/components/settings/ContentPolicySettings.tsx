@@ -107,7 +107,7 @@ export function ContentPolicySettings() {
   if (!signedIn) {
     return (
       <p className="text-[0.6rem] text-gray-500 leading-relaxed" data-testid="content-policy-signed-out">
-        Sign in to your LU Cloud account to change this setting.
+        Sign in to your PNY Cloud account to change this setting.
       </p>
     )
   }

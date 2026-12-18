@@ -4,7 +4,7 @@
 // come from outside.
 //
 // The step takes the first frame of the scene video (drawn in the app) and
-// has an image editor on LU Cloud give it the look of the prompt, with the
+// has an image editor on PNY Cloud give it the look of the prompt, with the
 // structure kept (SCENE_FRAME_SUFFIX, lib/render/scene.ts). The result is the
 // customer's own first frame at once (SceneStage); a frame in use is the start
 // image or reference of the video run. In Local mode the step is not offered

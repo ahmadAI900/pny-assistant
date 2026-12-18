@@ -4,9 +4,9 @@
  * without an import ring.
  */
 
-/** A trained character, local or on the LU Cloud shelf. */
+/** A trained character, local or on the PNY Cloud shelf. */
 export interface CharacterRef {
-  /** 'local:<file>', 'mlx:<file>' or the LU Cloud id. */
+  /** 'local:<file>', 'mlx:<file>' or the PNY Cloud id. */
   id: string
   /** What the user calls it. For a local character, its trigger word. */
   name: string

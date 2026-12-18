@@ -26,7 +26,7 @@ vi.mock('../../backend', () => ({
 
 const base = 'https://lu-labs.ai/api/inference/v1'
 const provider = () => new OpenAIProvider({
-  id: 'openai', name: 'LU Cloud', enabled: true, isLocal: false, apiKey: '', baseUrl: base,
+  id: 'openai', name: 'PNY Cloud', enabled: true, isLocal: false, apiKey: '', baseUrl: base,
 })
 
 afterEach(() => vi.unstubAllGlobals())

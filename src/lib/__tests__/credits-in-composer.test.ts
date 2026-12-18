@@ -27,7 +27,7 @@ const quota = (remaining: number, topup = 0, limit = 2_000_000): CloudQuota => (
 const base = { signedIn: true, quota: quota(1_200_000), appMode: 'cloud' }
 
 describe('when the figure shows', () => {
-  it('for an LU Cloud model, in Cloud mode and in Local mode alike', () => {
+  it('for an PNY Cloud model, in Cloud mode and in Local mode alike', () => {
     expect(composerCreditsShown({ ...base, activeModel: 'pny-cloud::kimi-k3' })).toBe(true)
     expect(composerCreditsShown({ ...base, appMode: 'local', activeModel: 'pny-cloud::kimi-k3' })).toBe(true)
   })

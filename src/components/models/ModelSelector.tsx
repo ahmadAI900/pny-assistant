@@ -72,9 +72,10 @@ import { MOTION_S } from '../ui/motion'
 import { ModelRowMarks } from './ModelRowMarks'
 import { CloudModelPicker, CLOUD_PICKER_MAX_HEIGHT, CLOUD_PICKER_WIDTH, type PickerNote } from './CloudModelPicker'
 import { modelFamily, OTHER_FAMILY } from '../../lib/model-family'
+import { freeFirst, isFreeRow } from '../../lib/free-models'
 import type { CloudModel as CloudModelMarks } from '../../types/models'
 
-// ── Local-mode cloud discovery (2.5.8): an "LU Cloud" section at the list's
+// ── Local-mode cloud discovery (2.5.8): an "PNY Cloud" section at the list's
 // tail. Signed-in accounts show their real hosted chat models (the appMode
 // filter hides them from the selectable list); logged-out shows one generic
 // row. Tapping any row opens the Cloud gate (login → plan → beta), chat rows
@@ -117,16 +118,16 @@ function CloudTeaserSection({ onOpen }: { onOpen: () => void }) {
           onClick={() => open()}
           data-testid="picker-pny-cloud"
           className="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-left hover:bg-white/[0.04] transition-colors"
-          title="Runs on LU Cloud, tap to see plans"
+          title="Runs on PNY Cloud, tap to see plans"
         >
           <Cloud size={10} className="text-violet-500 dark:text-violet-200 shrink-0" />
-          <span className="t-micro text-gray-500 dark:text-gray-400">LU Cloud</span>
+          <span className="t-micro text-gray-500 dark:text-gray-400">PNY Cloud</span>
         </button>
       ) : (
         <div className="px-2.5 pt-2 pb-0.5 flex items-center gap-1">
           <Cloud size={10} className="text-violet-500 dark:text-violet-200" />
           <span className="text-[0.55rem] font-medium uppercase tracking-widest text-gray-600">
-            LU Cloud
+            PNY Cloud
           </span>
         </div>
       )}
@@ -135,7 +136,7 @@ function CloudTeaserSection({ onOpen }: { onOpen: () => void }) {
             key={m.name}
             onClick={() => open(m.name)}
             className="w-full flex items-center gap-2 px-2.5 py-1.5 text-left hover:bg-white/[0.04] transition-colors"
-            title="Runs on LU Cloud, tap to see plans"
+            title="Runs on PNY Cloud, tap to see plans"
           >
             <Cloud size={10} className="text-violet-500 dark:text-violet-200 shrink-0" />
             <span className="t-micro text-gray-400 truncate">
@@ -631,7 +632,7 @@ export function toolBadgeTitle(model: AIModel, support: ToolSupport = 'native'):
   // tools. The prompt transport drives it instead: the tool contract goes into
   // the system prompt and the answer comes back as <tool_call> XML. That is how
   // small Ollama models have run Agent and Code since 2.5.3, and it is the same
-  // trick LU Cloud does server-side for the unrestricted fine-tunes.
+  // trick PNY Cloud does server-side for the unrestricted fine-tunes.
   const how = support === 'hermes'
     ? 'Drives tools through the prompt, because this model has no native function-calling channel. Agent and Code work'
     : 'Supports tool calling (Agent, Code, and tools in Chat)'
@@ -2091,7 +2092,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
                     </div>
                   )}
 
-                  {groupModels.map((model: AIModel) => {
+                  {freeFirst(groupModels, (m) => isFreeRow(m as { free?: boolean })).map((model: AIModel) => {
                     const modelDisplayName =
                       ('displayName' in model && model.displayName) || displayModelName(model.name)
                     // Fremde Kennungen tragen Pfadteile und Dateiendungen mit
@@ -2192,6 +2193,13 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
                           {modelProvider !== 'ollama' && (
                             <span className={`text-[0.5rem] ${providerBadge.color}`}>
                               {providerBadge.label}
+                            </span>
+                          )}
+                          {/* Free rows lead their group and say why: no price,
+                              not a guess from the model being small. */}
+                          {isFreeRow(model as { free?: boolean }) && (
+                            <span className="text-[0.5rem] uppercase font-semibold tracking-wide px-1 py-px rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 shrink-0">
+                              Free
                             </span>
                           )}
                           {/* 2.5.8, tool-calling capability at a glance. Text

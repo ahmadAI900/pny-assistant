@@ -1978,7 +1978,7 @@ export function SwapControls({ oneClick, local }: {
     // The server's catalogue does not list the swap models yet.
     return (
       <p className="hub-dim py-8 text-center hub-fs-14" data-swap-unavailable>
-        Swap Character is not available on this LU Cloud yet.
+        Swap Character is not available on this PNY Cloud yet.
       </p>
     )
   }

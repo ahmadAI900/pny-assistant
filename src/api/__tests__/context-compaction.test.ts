@@ -298,7 +298,7 @@ describe('compactMessages — oversized tool results', () => {
 
 // ── Message-count ceiling (2026-08-21) ────────────────
 // A chat of many SHORT turns sits under every token budget while the count
-// grows past the LU Cloud proxy's 400-message gate; from then on every send
+// grows past the PNY Cloud proxy's 400-message gate; from then on every send
 // 400s ("too many messages") and the chat is a permanent dead end. The cap
 // must fire on COUNT alone.
 

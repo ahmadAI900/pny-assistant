@@ -79,7 +79,7 @@ describe('the gate shows the models behind the switch', () => {
     fireEvent.click(screen.getByTestId('gate-dropdown-chat'))
     const menu = screen.getByTestId('gate-menu-chat')
     const notes = [...menu.querySelectorAll('[data-note="quiet"]')].map((n) => n.textContent)
-    expect(notes).toEqual(['Runs in LU Cloud, too big for your GPU'])
+    expect(notes).toEqual(['Runs in PNY Cloud, too big for your GPU'])
     const gemma = within(menu).getByText('Gemma 4 31B').closest('[role="option"]')!
     expect(gemma.textContent).toContain('too big for your GPU')
     const llama = within(menu).getByText('Llama 3.1 8B').closest('[role="option"]')!

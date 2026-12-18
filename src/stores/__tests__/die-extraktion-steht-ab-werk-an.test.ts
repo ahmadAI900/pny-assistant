@@ -5,7 +5,7 @@
  * Drei Tore standen davor, und im Desktop war das dritte still zu. Die zwei
  * Schalter in den Erinnerungseinstellungen standen auf an, das Kostentor
  * `memoryCloudOptIn` stand auf aus, und es gab keine Oberflaeche, die es
- * geoeffnet haette. Auf LU Cloud lief die Extraktion damit nie, und niemand
+ * geoeffnet haette. Auf PNY Cloud lief die Extraktion damit nie, und niemand
  * konnte das merken: eine Funktion, die nichts tut, meldet sich nicht.
  *
  * Der zweite Test ist die Grenze des Entscheids. Nur NEUE Profile bekommen die
@@ -22,11 +22,11 @@ import { useMemoryStore } from '../memoryStore'
 import { useSettingsStore } from '../settingsStore'
 
 describe('die automatische Erinnerungs-Extraktion', () => {
-  it('steht bei einem frischen Profil an, auch auf LU Cloud', () => {
+  it('steht bei einem frischen Profil an, auch auf PNY Cloud', () => {
     const settings = useMemoryStore.getState().settings
     expect(settings.autoExtractEnabled, 'der Hauptschalter').toBe(true)
     expect(settings.autoExtractInAllModes, 'ausserhalb des Agentenmodus').toBe(true)
-    expect(DEFAULT_SETTINGS.memoryCloudOptIn, 'das Kostentor auf LU Cloud').toBe(true)
+    expect(DEFAULT_SETTINGS.memoryCloudOptIn, 'das Kostentor auf PNY Cloud').toBe(true)
     // Das Tor ist die Stelle, an der es im Desktop still endete.
     expect(silentCallAllowed('pny-cloud', DEFAULT_SETTINGS.memoryCloudOptIn)).toBe(true)
     // Und die eigene Maschine war nie betroffen: dort gab es nie eine Rechnung.

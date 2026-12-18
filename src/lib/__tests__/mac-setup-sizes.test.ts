@@ -115,7 +115,7 @@ describe('the video card of Create', () => {
     const none = macVideoSetupCopy(plain, { choice: { pick: null, reason: 'memory', needGb: 16 }, memoryGb: 8, engineMissing: false })
     expect(none.canInstall).toBe(false)
     expect(none.title).toBe('Local video needs more memory than this Mac has')
-    expect(none.description).toBe('The smallest video model to start with needs a Mac with 16 GB of memory, and this one has 8 GB. Nothing is downloaded, because it would not run here. Use LU Cloud for video on this Mac.')
+    expect(none.description).toBe('The smallest video model to start with needs a Mac with 16 GB of memory, and this one has 8 GB. Nothing is downloaded, because it would not run here. Use PNY Cloud for video on this Mac.')
   })
 
   it('keeps its plain text until the plan is read', () => {

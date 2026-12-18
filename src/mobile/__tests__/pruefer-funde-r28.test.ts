@@ -28,12 +28,12 @@ describe('R1: the App Store build says "credits" without a hint at getting more'
   it('open and play keep the wording of the product', () => {
     for (const preset of ['open', 'play'] as const) {
       setStorePresetForTests(preset)
-      expect(read()).toEqual(['Cloud credits this period', 'No credits left this period', 'This account has no credits for LU Cloud yet.', 'Off. Dictation runs on LU Cloud, and this account has no credits for it yet.'])
+      expect(read()).toEqual(['Cloud credits this period', 'No credits left this period', 'This account has no credits for PNY Cloud yet.', 'Off. Dictation runs on PNY Cloud, and this account has no credits for it yet.'])
     }
   })
 })
 
-/** A sentence that reads as unfinished work or names the inside of LU Cloud. */
+/** A sentence that reads as unfinished work or names the inside of PNY Cloud. */
 const UNFINISHED = /not available[^.]*\byet\b|in this build|this version of PNY cannot|cannot[^.]*\byet\b|\bGPU fleet\b|\bfleet is not live\b/i
 
 describe('R1, second part: the price sheet and the sheet for a used up video share say the same without "this period"', () => {
@@ -60,7 +60,7 @@ describe('R1, second part: the price sheet and the sheet for a used up video sha
   })
 })
 
-describe('S2, S3: no store build shows a sentence that reads as unfinished or names the inside of LU Cloud', () => {
+describe('S2, S3: no store build shows a sentence that reads as unfinished or names the inside of PNY Cloud', () => {
   for (const preset of ['appstore', 'play'] as const) {
     it(`${preset}: every text of src/mobile/strings`, async () => {
       setStorePresetForTests(preset)
@@ -97,8 +97,8 @@ describe('R3: the App Store notes say what is filtered and what is not', () => {
   it('the review notes say that chat is not filtered, and no longer that "the content filter is fixed"', () => {
     const text = block('appstore.review')
     expect(text).not.toMatch(/The content filter is fixed/)
-    expect(text).toMatch(/Chat is not filtered by the app, neither with models on the iPhone nor with LU Cloud/)
-    expect(text).toMatch(/does not list the LU Cloud models that are tuned to decline less/)
+    expect(text).toMatch(/Chat is not filtered by the app, neither with models on the iPhone nor with PNY Cloud/)
+    expect(text).toMatch(/does not list the PNY Cloud models that are tuned to decline less/)
   })
 })
 

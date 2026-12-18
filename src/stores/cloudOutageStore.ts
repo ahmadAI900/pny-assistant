@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware'
 import { safeJSONStorage } from '../lib/storage-quota'
 
 /**
- * What the server last said about an LU Cloud outage (lib/cloud-outage.ts).
+ * What the server last said about an PNY Cloud outage (lib/cloud-outage.ts).
  *
  * Only `dismissedMessage` is written to disk: the line someone closed stays
  * closed for that sentence, across a restart too, and a NEW sentence brings

@@ -1,5 +1,5 @@
 /**
- * Is the run that just ended with an error still booked on LU Cloud?
+ * Is the run that just ended with an error still booked on PNY Cloud?
  *
  * Used by the New character page (a training). The preset page keeps the
  * booked job of its step in its own state (parts/guided-run.ts, `booked`),
@@ -7,7 +7,7 @@
  *
  * G47 (09.12.2026): a phone that froze the app while a training rendered came
  * back with a failed poll ("the cloud did not answer in time", "Could not reach
- * the LU Cloud server"). The page read every such sentence as a stopped upload
+ * the PNY Cloud server"). The page read every such sentence as a stopped upload
  * and said "The upload stopped. You were not charged." with "Try again". The
  * training was booked and paid long before that and finished on its own, so
  * "Try again" booked and charged a second one.
@@ -21,7 +21,7 @@
 import type { PendingCloudJob } from '../../../../lib/pending-cloud-jobs'
 
 export type TrainErrorView =
-  /** Booked and still running on LU Cloud: no "not charged", no "Try again". */
+  /** Booked and still running on PNY Cloud: no "not charged", no "Try again". */
   | 'still-training'
   /** The upload or the submit did not get through: nothing was booked. */
   | 'upload-failed'

@@ -1,5 +1,5 @@
 /**
- * 3.0.8, A28: a chat or agent turn on LU Cloud that fails while an outage is
+ * 3.0.8, A28: a chat or agent turn on PNY Cloud that fails while an outage is
  * announced reads the server's sentence (code `outage`), not the raw error.
  *
  * Run: npx vitest run src/api/providers/__tests__/pny-cloud-outage.test.ts
@@ -26,7 +26,7 @@ import { ProviderError } from '../types'
 import { resetOutageWatchForTests, setOutageWatching } from '../../../lib/cloud-outage-watch'
 import { useCloudOutageStore } from '../../../stores/cloudOutageStore'
 
-const provider = new PnyCloudProvider({ id: 'pny-cloud', name: 'LU Cloud', enabled: true, baseUrl: '', apiKey: '', isLocal: false } as never)
+const provider = new PnyCloudProvider({ id: 'pny-cloud', name: 'PNY Cloud', enabled: true, baseUrl: '', apiKey: '', isLocal: false } as never)
 
 async function streamError(): Promise<unknown> {
   try {
@@ -46,18 +46,18 @@ beforeEach(() => {
   setOutageWatching(true)
 })
 
-describe('LU Cloud during an outage', () => {
+describe('PNY Cloud during an outage', () => {
   it('turns a server failure into the sentence, in the stream and in a tool turn', async () => {
-    announce(true, 'LU Cloud is down for a bit.')
+    announce(true, 'PNY Cloud is down for a bit.')
     failure.current = new ProviderError('HTTP 502: bad gateway', 'pny-cloud', undefined, 502)
     const err = await streamError()
     expect(err).toBeInstanceOf(ProviderError)
     expect((err as ProviderError).code).toBe('outage')
-    expect((err as Error).message).toBe('LU Cloud is down for a bit.')
+    expect((err as Error).message).toBe('PNY Cloud is down for a bit.')
 
     resetOutageWatchForTests()
     setOutageWatching(true)
-    await expect(provider.chatWithTools('m', [], [])).rejects.toMatchObject({ code: 'outage', message: 'LU Cloud is down for a bit.' })
+    await expect(provider.chatWithTools('m', [], [])).rejects.toMatchObject({ code: 'outage', message: 'PNY Cloud is down for a bit.' })
   })
 
   it('keeps the raw error without an announced outage', async () => {

@@ -27,7 +27,7 @@ describe('resolveToolSupport — one precedence for every surface', () => {
   })
 
   it('a hosted model the server declares tool-less is out entirely', () => {
-    // LU Cloud sets supports_tools:false on its story/roleplay models. Offering
+    // PNY Cloud sets supports_tools:false on its story/roleplay models. Offering
     // them in Code meant a paid round-trip that always ended in a 405.
     expect(resolveToolSupport({ name: 'pny-cloud::mythomax-13b', supportsTools: false })).toBe('none')
     expect(canUseTools({ name: 'pny-cloud::mythomax-13b', supportsTools: false })).toBe(false)
@@ -88,7 +88,7 @@ describe('toolStrategyFor — the run gets the shape the UI promised', () => {
 
 // ── The unrestricted models, 2026-07-29 ───────────────────────────────
 //
-// LU Cloud used to declare supports_tools:false for the roleplay fine-tunes
+// PNY Cloud used to declare supports_tools:false for the roleplay fine-tunes
 // because the upstream 405s on a `tools` payload for them. The proxy translates
 // into the Hermes prompt convention now and declares true, and the point of
 // these cases is that NOTHING in the app had to change for that to land: the

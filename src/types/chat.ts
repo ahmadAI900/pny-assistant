@@ -351,7 +351,7 @@ export interface Conversation {
 }
 
 /** The sum of every model call one answer made. `calls` counts the calls
- *  that reported numbers. `billing` is LU Cloud's own word for the request:
+ *  that reported numbers. `billing` is PNY Cloud's own word for the request:
  *  'flash' drew no credits, 'credits' did (one call on credits is enough). */
 export interface RequestUsage {
   inputTokens: number

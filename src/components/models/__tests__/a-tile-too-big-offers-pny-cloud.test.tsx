@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 /**
  * 3.0.7, the owner's wish of 15.10.2026: a model in the Model Manager that does
- * not fit this machine says there that LU Cloud runs the task, with one
+ * not fit this machine says there that PNY Cloud runs the task, with one
  * button into the cloud. Only on such a tile, never in cloud mode, never with
  * "Show Cloud features in Local mode" off, a number of credits only where the
- * app knows the price, and the click goes the way the model picker's LU Cloud
+ * app knows the price, and the click goes the way the model picker's PNY Cloud
  * rows go: the cloud gate, with Create on the same tab for a media model.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
@@ -67,11 +67,11 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('where the line shows', () => {
-  it('a bundle too big for the card names the task and LU Cloud, on both faces', () => {
+  it('a bundle too big for the card names the task and PNY Cloud, on both faces', () => {
     for (const classic of [false, true]) {
       bundleTile('ERNIE-Image Turbo', 12, { classic })
-      expect(offer()?.textContent).toContain('Too big for this graphics card. Images run on LU Cloud.')
-      expect(screen.getByTestId('cloud-offer-button').textContent).toBe('Try LU Cloud')
+      expect(offer()?.textContent).toContain('Too big for this graphics card. Images run on PNY Cloud.')
+      expect(screen.getByTestId('cloud-offer-button').textContent).toBe('Try PNY Cloud')
       cleanup()
     }
   })
@@ -108,7 +108,7 @@ describe('where the line shows', () => {
   it('a chat model too big for the card leads to the cloud chat models, on both faces', () => {
     for (const classic of [false, true]) {
       chatTile(12, { classic })
-      expect(offer()?.textContent).toContain('Too big for this graphics card. Large chat models run on LU Cloud.')
+      expect(offer()?.textContent).toContain('Too big for this graphics card. Large chat models run on PNY Cloud.')
       expect(offer()?.getAttribute('data-cloud-task')).toBe('chat')
       cleanup()
     }
@@ -131,7 +131,7 @@ describe('where the line shows', () => {
   it('a Mac media model above this Mac\'s memory, and not one that fits', () => {
     const model = { id: 'big', name: 'Big Video', repo: 'a/b', sizeBytes: 20e9, minRamGB: 64, unfiltered: false, description: 'x' }
     render(<MacMediaTile model={model} memoryGb={16} state={{ kind: 'idle' }} onGet={noop} onCancel={noop} onRemove={noop} onOpenUrl={noop} cloudTask="video" />)
-    expect(offer()?.textContent).toContain("Too big for this Mac's memory. Videos run on LU Cloud.")
+    expect(offer()?.textContent).toContain("Too big for this Mac's memory. Videos run on PNY Cloud.")
     cleanup()
     render(<MacMediaTile model={model} memoryGb={128} state={{ kind: 'idle' }} onGet={noop} onCancel={noop} onRemove={noop} onOpenUrl={noop} cloudTask="video" />)
     expect(offer()).toBeNull()

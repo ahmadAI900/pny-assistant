@@ -1,5 +1,5 @@
 /**
- * The voices of LU Cloud for reading aloud, at ONE place.
+ * The voices of PNY Cloud for reading aloud, at ONE place.
  *
  * The server route (/api/voice/tts) takes the id as it is and only checks its
  * character set, so this list is what the app offers, not what the server

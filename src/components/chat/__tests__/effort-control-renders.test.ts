@@ -35,7 +35,7 @@ vi.mock('../VoiceButton', () => ({ VoiceButton: () => null }))
 const cloudModel = (over: Partial<AIModel> & { name: string }): AIModel =>
   ({
     model: over.name, size: 0, type: 'text', provider: 'pny-cloud',
-    providerName: 'LU Cloud', contextLength: 128000, supportsTools: true,
+    providerName: 'PNY Cloud', contextLength: 128000, supportsTools: true,
     ...over,
   }) as AIModel
 

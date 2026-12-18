@@ -30,7 +30,7 @@
 //! the check (only counts). The safety rules of PNY do not depend on the model
 //! refusing (see `src/lib/render/safety.ts` and the image and video tools).
 //!
-//! A run for larger models in LU Cloud is not built. `plan` only reports
+//! A run for larger models in PNY Cloud is not built. `plan` only reports
 //! whether a model's license would allow one (`cloudAllowed`, free licenses
 //! only), so the dialog can say so where a model is too large.
 
@@ -619,7 +619,7 @@ fn plan_blocking(path: &str, repo_override: Option<String>) -> Result<Value, Str
         "cloud": {
             "available": false,
             "allowed": license.cloud_allowed,
-            "note": "A run in LU Cloud for larger models is planned, not built yet.",
+            "note": "A run in PNY Cloud for larger models is planned, not built yet.",
         },
     }))
 }

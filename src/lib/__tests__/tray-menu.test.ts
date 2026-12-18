@@ -14,7 +14,7 @@ describe('tray menu lines (T2)', () => {
   it('cloud: signed in, plan, credits, then Plan & Credits — no e-mail', () => {
     expect(cloudTrayStatus(signedIn)).toEqual({
       lines: [
-        { text: 'LU Cloud · Signed in' },
+        { text: 'PNY Cloud · Signed in' },
         { text: 'Hosted Pro plan · active', dot: 'green' },
         { text: '1,240 credits left' },
       ],
@@ -29,11 +29,11 @@ describe('tray menu lines (T2)', () => {
 
   it('cloud: signed out and still asking keep the three lines', () => {
     expect(cloudTrayStatus({ ...signedIn, signedIn: false }).lines.map((l) => l.text)).toEqual([
-      'LU Cloud · Signed out',
+      'PNY Cloud · Signed out',
       'No plan',
       'Sign in under Plan & Credits',
     ])
-    expect(cloudTrayStatus({ ...signedIn, probing: true }).lines.map((l) => l.text)).toEqual(['LU Cloud · Connecting…', 'Plan …', 'Credits …'])
+    expect(cloudTrayStatus({ ...signedIn, probing: true }).lines.map((l) => l.text)).toEqual(['PNY Cloud · Connecting…', 'Plan …', 'Credits …'])
   })
 
   it('cloud: unknown credits say so, never a 0', () => {

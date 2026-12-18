@@ -1,12 +1,12 @@
 /**
  * An hour into an agent run, the cloud token ages out. The run must not.
  *
- * Review 2026-08-14. LU Cloud's bearer is a Supabase access token with a life
+ * Review 2026-08-14. PNY Cloud's bearer is a Supabase access token with a life
  * of about an hour, and PnyCloudProvider.delegate() calls getAccessToken()
  * afresh on every single call, so the retry IS the refresh. The 4xx guard
  * classified 401 as terminal, which threw that away: the run ended at the
  * first refusal, and the user, who is signed in and watching, read
- * "unauthenticated" or, on an opaque body, "Invalid API key for LU Cloud.
+ * "unauthenticated" or, on an opaque body, "Invalid API key for PNY Cloud.
  * Check Settings > Providers." for a provider that has no API key field.
  *
  * The same cloud already states the policy on its jobs path
@@ -53,9 +53,9 @@ describe('the dead end says the true thing', () => {
     // The sentence itself lives in lib/platform-text.ts since the phone work
     // (it has a phone wording there); the branch asks for it by key.
     expect(agent).toContain("platformText('cloudSessionEndedMidRun') + planLine")
-    expect(PLATFORM_TEXTS.cloudSessionEndedMidRun.desktop).toContain('Your LU Cloud session ended and could not be renewed')
+    expect(PLATFORM_TEXTS.cloudSessionEndedMidRun.desktop).toContain('Your PNY Cloud session ended and could not be renewed')
     // Same treatment as an empty wallet: a /loop must not run on into it.
-    expect(agent).toContain("loopHalt = 'signed out of LU Cloud'")
+    expect(agent).toContain("loopHalt = 'signed out of PNY Cloud'")
   })
 
   it('plain chat prints the sentence instead of wrapping it in "Error:"', () => {

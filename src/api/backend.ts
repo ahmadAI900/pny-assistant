@@ -1120,7 +1120,7 @@ export async function secretParkDelete(backendId: string): Promise<void> {
   await invoke('secret_park_delete', { backendId })
 }
 
-// OAuth loopback (LU Cloud Google/GitHub login): bind a 127.0.0.1 port from
+// OAuth loopback (PNY Cloud Google/GitHub login): bind a 127.0.0.1 port from
 // the fixed ladder, then await the browser round-trip. Rust side single-shots
 // the accept; the returned string is the raw callback query (code=… / error=…).
 export async function oauthStart(): Promise<number> {
@@ -1321,6 +1321,7 @@ const CSP_DIRECT_HOSTS = new Set([
   'lu-labs.ai',
   'lrrhheztdytyfpizvuup.supabase.co',
   'openrouter.ai',
+  'opencode.ai',
   'api.openai.com',
   'api.groq.com',
   'api.together.xyz',

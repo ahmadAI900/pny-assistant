@@ -296,7 +296,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   e('emojiAutoReplace', 'Emoji replacement', 'general', 'Turn :) into an emoji while typing.', bool()),
   e('enterKey', 'Enter key', 'general', 'Enter sends the message, or adds a new line (then Ctrl/Cmd+Enter sends).', oneOf(['send', 'newline']), { lockOverride: 'The Enter key of the keyboard, not an API key.' }),
   e('backgroundMediaTools', 'Keep chatting while it renders', 'general', 'A long picture or video from the chat goes on in the background.', bool()),
-  e('cloudTeasersEnabled', 'Cloud features in Local mode', 'general', 'Show LU Cloud hints in Local mode.', bool()),
+  e('cloudTeasersEnabled', 'Cloud features in Local mode', 'general', 'Show PNY Cloud hints in Local mode.', bool()),
   e('cavemanMode', 'Caveman mode', 'general', 'Shorter, terser answers.', oneOf(['off', 'lite', 'full', 'ultra'])),
   e('smallModelMode', 'Small model mode', 'general', 'Lean prompts and fewer tools for 3B–8B models.', bool()),
   e('personasEnabled', 'Personas', 'agent', 'Use the persona system prompt in new chats. Persona texts stay locked.', bool()),
@@ -340,10 +340,10 @@ export const CATALOG: readonly CatalogEntry[] = [
   e('codexAutoApply', 'Auto-apply edits', 'agent', 'Apply the coding agent\'s edits without review.', bool(), {
     allowed: 'off (on only by hand)', safe: (v) => v === false, safeWhy: 'Applying edits unseen is the user\'s choice',
   }),
-  e('appMode', 'App mode', 'general', 'Local runs on this machine, Cloud on LU Cloud.', oneOf(['local', 'cloud']), {
+  e('appMode', 'App mode', 'general', 'Local runs on this machine, Cloud on PNY Cloud.', oneOf(['local', 'cloud']), {
     allowed: 'local (cloud only by hand)', safe: (v) => v === 'local', safeWhy: 'Cloud sends chats off this machine',
   }),
-  e('memoryCloudOptIn', 'Memory on LU Cloud', 'agent', 'Extract memories with LU Cloud models.', bool(), {
+  e('memoryCloudOptIn', 'Memory on PNY Cloud', 'agent', 'Extract memories with PNY Cloud models.', bool(), {
     allowed: 'off (on only by hand)', safe: (v) => v === false, safeWhy: 'It sends chats to the cloud',
   }),
   e('codexArchitectAllowCloud', 'Architect may use cloud', 'agent', 'Let architect mode plan with a cloud model.', bool(), {

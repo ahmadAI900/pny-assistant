@@ -1,5 +1,5 @@
 /**
- * The LU Cloud slot showed three fields that do nothing.
+ * The PNY Cloud slot showed three fields that do nothing.
  *
  * Found while working E3 and logged as E15. `PnyCloudProvider` deliberately
  * pins the address to CLOUD_BASE and takes the account's session token as the
@@ -25,16 +25,16 @@ import type { ProviderConfig } from '../../../api/providers/types'
 
 const pnyCloud: ProviderConfig = {
   id: 'pny-cloud',
-  name: 'LU Cloud',
+  name: 'PNY Cloud',
   enabled: true,
   baseUrl: 'https://lu-labs.ai/api/inference/v1',
   apiKey: '',
   isLocal: false,
 }
 
-describe('the LU Cloud slot in settings', () => {
+describe('the PNY Cloud slot in settings', () => {
   it('keeps its own name instead of reading as a hand-rolled provider', () => {
-    expect(providerSlotView('pny-cloud', pnyCloud).label).toBe('LU Cloud')
+    expect(providerSlotView('pny-cloud', pnyCloud).label).toBe('PNY Cloud')
   })
 
   it('shows the address instead of an edit box that is ignored', () => {

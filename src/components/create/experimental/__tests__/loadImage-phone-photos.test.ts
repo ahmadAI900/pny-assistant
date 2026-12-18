@@ -68,7 +68,7 @@ afterEach(() => { vi.unstubAllGlobals() })
 
 describe('a photo the WebView can decode but the backends cannot take', () => {
   for (const type of ['image/heic', 'image/avif', 'image/gif']) {
-    it(`THE FIX: ${type} on LU Cloud becomes a PNG source without a single fetch`, async () => {
+    it(`THE FIX: ${type} on PNY Cloud becomes a PNG source without a single fetch`, async () => {
       useCreateStore.setState({ backend: 'cloud' })
       const ref = await loadImageRef(new File(['raw'], 'IMG_0042.heic', { type }))
       // `name` (3.0.8): the picture keeps a name the prompt can refer to, with the ending of what it became.

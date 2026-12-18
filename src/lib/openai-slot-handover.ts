@@ -8,7 +8,7 @@
  *
  *   Settings, AI Backends, Add Provider, entry "Jan"
  *   (http://localhost:1337/v1). Afterwards the providers list holds Jan
- *   (LOCAL) and LU Cloud. The Built-in Engine card is gone, together with the
+ *   (LOCAL) and PNY Cloud. The Built-in Engine card is gone, together with the
  *   BUILT-IN ENGINE (EXPERT) section. Nothing on the Jan card says where the
  *   built-in engine went.
  *

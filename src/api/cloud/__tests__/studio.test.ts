@@ -70,7 +70,7 @@ describe('studioQuote', () => {
     expect(err).toBeInstanceOf(CloudJobError)
     expect((err as CloudJobError).status).toBe(404)
     expect((err as CloudJobError).message).toBe(
-      'This feature needs a newer LU Cloud server. Try again later.',
+      'This feature needs a newer PNY Cloud server. Try again later.',
     )
   })
 
@@ -88,7 +88,7 @@ describe('studioQuote', () => {
     }).catch((e: unknown) => e)
     expect(err).toBeInstanceOf(CloudJobError)
     expect((err as CloudJobError).message).toBe(
-      'This feature needs a newer LU Cloud server. Try again later.',
+      'This feature needs a newer PNY Cloud server. Try again later.',
     )
     // Not cloudFetch's own generic wording: a version gap is not a blip.
     expect((err as CloudJobError).message).not.toMatch(/could not reach/i)
@@ -103,7 +103,7 @@ describe('studioQuote', () => {
     expect(err).toBeInstanceOf(CloudJobError)
     expect((err as CloudJobError).status).toBe(401)
     expect((err as CloudJobError).message).not.toBe(
-      'This feature needs a newer LU Cloud server. Try again later.',
+      'This feature needs a newer PNY Cloud server. Try again later.',
     )
   })
 

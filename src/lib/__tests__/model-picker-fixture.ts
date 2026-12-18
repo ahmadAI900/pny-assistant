@@ -2,7 +2,7 @@ import { cloudModelRow } from '../cloud-model-row'
 import type { AIModel } from '../../types/models'
 
 /**
- * A small hosted catalogue for the picker tests, in the shape the LU Cloud
+ * A small hosted catalogue for the picker tests, in the shape the PNY Cloud
  * models route sends it and the model store keeps it. Small on purpose: every
  * row is here for a reason the tests name.
  */
@@ -45,7 +45,7 @@ export function pickerFixtureModels(): AIModel[] {
     id: m.id,
     name: m.label,
     provider: 'pny-cloud',
-    providerName: 'LU Cloud',
+    providerName: 'PNY Cloud',
     // What the app budgets with. Always a number, stated or not.
     contextLength: m.context ?? 8192,
     declaredContext: m.context,
@@ -80,7 +80,7 @@ export function directFixtureModels(): AIModel[] {
     id: m.id,
     name: m.nativeName ?? m.label,
     provider: 'pny-cloud',
-    providerName: 'LU Cloud',
+    providerName: 'PNY Cloud',
     contextLength: m.context ?? 8192,
     declaredContext: m.context,
     supportsTools: true,

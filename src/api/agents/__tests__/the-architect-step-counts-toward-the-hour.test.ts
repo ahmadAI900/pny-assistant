@@ -4,7 +4,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 // CA audit (14.11.2026): the Architect pass in Code is one paid model call
-// per plan, and it was the last agent step on LU Cloud outside the hour.
+// per plan, and it was the last agent step on PNY Cloud outside the hour.
 const chatWithTools = vi.fn()
 vi.mock('../../providers', () => ({
   getProviderForModel: (name: string) => ({ provider: { chatWithTools }, modelId: name }),

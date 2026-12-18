@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * Funnel 3.1.0 on the gate and the Create sheet:
- *   Nr. 3  every button into LU Cloud is counted, by name only,
+ *   Nr. 3  every button into PNY Cloud is counted, by name only,
  *   Nr. 4  the pack stands next to the subscription, same size, same weight,
  *   Nr. 11 "Already bought? Sign in" at the top, and a checkout that came
  *          back through the app's link opens the gate on the sign in.

@@ -70,7 +70,7 @@ const TEASER_ROWS = 4
  *  draws a heading only where the group changes, so rows without one ran on
  *  under "Older models" (the box, 03.10.2026). A hosted model is not an older
  *  one, with or without a tier from the server. */
-export const CLOUD_GROUP = 'LU Cloud'
+export const CLOUD_GROUP = 'PNY Cloud'
 
 // Badge-aware model picker (replaces the raw <select>). Local backend lists
 // the installed checkpoints; the cloud backend lists the hosted catalog

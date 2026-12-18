@@ -218,7 +218,7 @@ describe('N2: a reading never unloads the chat model under an answer', () => {
     expect(getDocumentJobState()).toBe('none')
   })
 
-  it('an answer from LU Cloud does not use the slot, the reading starts at once', async () => {
+  it('an answer from PNY Cloud does not use the slot, the reading starts at once', async () => {
     standOn('iphone')
     smallPhone()
     embedServer()

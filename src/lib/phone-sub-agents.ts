@@ -5,7 +5,7 @@
  * "Sub agents" is not offered at all. The engine of a phone holds one model
  * in a window of 4096 tokens and has no tool field of its own, so a second
  * run next to the chat has neither the room nor the tools to be worth its
- * wait. With LU Cloud or an own provider on a phone nothing changes, and
+ * wait. With PNY Cloud or an own provider on a phone nothing changes, and
  * nothing changes on a desktop.
  *
  * One file, because the answer has to be the same in every place that asks:

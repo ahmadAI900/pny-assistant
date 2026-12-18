@@ -7,7 +7,7 @@
  * they were hit.
  *
  *   1. Only a SPOTLESS name reached the redirect. `functions.git_status` (the
- *      harmony recipient namespace, captured live on gpt-oss via LU Cloud) and
+ *      harmony recipient namespace, captured live on gpt-oss via PNY Cloud) and
  *      `run_code` (a spelling models bring from elsewhere) went through
  *      canonicalToolName, matched nothing in `known`, and arrived at the
  *      executor unchanged, where they failed as "Unknown tool". The repair

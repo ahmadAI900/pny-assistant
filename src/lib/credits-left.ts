@@ -1,5 +1,5 @@
 // The credits an account has left: the monthly allowance still open plus the
-// bought ones (top-up). One sum for the tray line and for Settings → LU Cloud
+// bought ones (top-up). One sum for the tray line and for Settings → PNY Cloud
 // Account, so the click on "Plan & Credits…" lands on the same number it
 // came from (FEHLER-T2 #1, 3.0.9).
 

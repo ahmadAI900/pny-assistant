@@ -1,6 +1,6 @@
 // The purple Cloud light-switch (header, right cluster, left of Downloads —
 // 2026-07-10, purple like the lu-labs.ai website). ON = the whole app
-// runs on LU Cloud: hosted models everywhere, local-hardware surfaces hidden.
+// runs on PNY Cloud: hosted models everywhere, local-hardware surfaces hidden.
 // Flipping ON only succeeds when the cloud axis is usable (signed in +
 // licensed + beta gate + credit budget) — otherwise the CloudGateModal walks
 // the account through login / the three plans. The very FIRST successful flip

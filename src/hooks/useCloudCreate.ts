@@ -66,7 +66,7 @@ import { improvePrompt } from '../lib/render/improve-prompt-run'
 import { currentChatModelList, currentHelperModel } from '../lib/cloud-helper-model'
 import { bookedVideoSeconds } from '../lib/render/video-duration'
 import { studioQuote, StudioQuoteChangedError } from '../api/cloud/studio'
-// LU Cloud outage (lib/cloud-outage.ts): a request that failed reads the
+// PNY Cloud outage (lib/cloud-outage.ts): a request that failed reads the
 // server's sentence instead of the raw error while one is announced.
 import { outageAfterFailure } from '../lib/cloud-outage-watch'
 import { MIN_TRAIN_IMAGES, maxTrainImages } from '../lib/train-image-cap'
@@ -257,7 +257,7 @@ export const RENDER_CANNOT_STOP =
   "This render already started and can't be stopped. It will finish, is charged, and lands in your gallery."
 
 /** Shown when the cloud answers 401 to a render, a voice or an enhance. */
-export const SIGN_IN_TO_RENDER = 'Sign in to your LU Cloud account to render in the cloud.'
+export const SIGN_IN_TO_RENDER = 'Sign in to your PNY Cloud account to render in the cloud.'
 
 let activeJobId: string | null = null
 // Alle Auftraege eines Laufs mit mehreren Bildern; der erste steht auch in
@@ -641,11 +641,11 @@ export function useCloudCreate(opts: { onQuotaChange?: () => void } = {}) {
       // Without the account switch the server refuses the swap (403
       // preview_feature_off); the panel says "Coming soon" and no run starts.
       if (!characterHubReleasedHere()) {
-        s.setError('Swap Character is coming soon to your LU Cloud.')
+        s.setError('Swap Character is coming soon to your PNY Cloud.')
         return
       }
       if (!studioModel) {
-        s.setError('Swap Character needs a newer LU Cloud. Try again later.')
+        s.setError('Swap Character needs a newer PNY Cloud. Try again later.')
         return
       }
       const invalid = swapInputError(studioModel, {
@@ -666,7 +666,7 @@ export function useCloudCreate(opts: { onQuotaChange?: () => void } = {}) {
     const sceneClip = scene && s.scene.clip && s.scene.clip.videoUrl === s.videoInput?.url ? s.scene.clip : null
     if (scene) {
       if (!studioModel) {
-        s.setError('Scene to Video needs a newer LU Cloud. Try again later.')
+        s.setError('Scene to Video needs a newer PNY Cloud. Try again later.')
         return
       }
       if (s.scene.frameBusy) {
@@ -1006,7 +1006,7 @@ export function useCloudCreate(opts: { onQuotaChange?: () => void } = {}) {
       }
 
       // "Improve my prompt": the chat model the user picked rewrites the prompt
-      // for this model before the run. On LU Cloud that is a small chat call,
+      // for this model before the run. On PNY Cloud that is a small chat call,
       // billed like chat. The run sends the rewrite and the gallery keeps both.
       // A rewrite that fails never stops the run.
       let runPrompt = prompt
@@ -1638,8 +1638,8 @@ export function useCloudCreate(opts: { onQuotaChange?: () => void } = {}) {
  *  Throws with the text for the customer. */
 export async function buildSwapVideoSubmit(model: string, onStep?: (text: string) => void): Promise<CloudJobSubmit> {
   const s = useCreateStore.getState()
-  if (!characterHubReleasedHere()) throw new Error('Swap Character is coming soon to your LU Cloud.')
-  if (!STUDIO_MODELS[model]) throw new Error('Swap Character needs a newer LU Cloud. Try again later.')
+  if (!characterHubReleasedHere()) throw new Error('Swap Character is coming soon to your PNY Cloud.')
+  if (!STUDIO_MODELS[model]) throw new Error('Swap Character needs a newer PNY Cloud. Try again later.')
   if (!s.videoInput) throw new Error('Add the original video first.')
   const sound = s.sound
   const invalid = soundInputError(sound, s.swapFigures.length, 'cloud', !!s.audioInput || !!s.voiceFromJob, s.lipsyncModel)

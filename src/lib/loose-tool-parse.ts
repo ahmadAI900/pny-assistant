@@ -113,7 +113,7 @@ function parseJsonObjectCalls(text: string, known: Set<string>): { call: LooseTo
     //   flat     {"name":"file_list","arguments":{…}}
     //   nested   {"function":{"name":"file_list","arguments":{…}}}  (OpenAI/Phi)
     //   wrapped  {"tool_call":{"name":…}} or {"tool_call":"file_list","arguments":{…}}
-    //   call     !function_call:{"call":"file_list","arguments":{…}}  (GH #147, LU Cloud)
+    //   call     !function_call:{"call":"file_list","arguments":{…}}  (GH #147, PNY Cloud)
     // Unwrap an object-valued name carrier so the nested forms resolve too.
     let nameField: unknown = parsed.name || prop(parsed, 'tool') || prop(parsed, 'tool_name')
       || prop(parsed, 'tool_call') || prop(parsed, 'function') || prop(parsed, 'call')
@@ -255,7 +255,7 @@ function matchKnown(name: string, known: readonly string[]): string | undefined 
 
 /**
  * Transport noise a model (or a proxy that half-parses its format) can wrap
- * around the bare tool name. Two shapes seen live on gpt-oss via LU Cloud,
+ * around the bare tool name. Two shapes seen live on gpt-oss via PNY Cloud,
  * 2026-07-24:
  *
  *   file_edit<|channel|>commentary   harmony control token leaked into the
@@ -315,7 +315,7 @@ interface ToolShape {
 }
 
 /**
- * GH #147 (LU Cloud, 2026-10-01): a model sent native calls named "function",
+ * GH #147 (PNY Cloud, 2026-10-01): a model sent native calls named "function",
  * once with {"todos": [...]}, once with {"path": "."}, and every one came back
  * "Unknown tool: function" while it retried. A generic name is resolved from
  * the call itself: a tool named inside the arguments, or else the one tool

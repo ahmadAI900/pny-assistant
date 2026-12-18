@@ -7,7 +7,7 @@
  * The summary call always sent `thinking: false`. On a model that can switch
  * its reasoning off that is right, and it was measured right (Qwen3.5-9B,
  * 03.09.2026, see compact-run.ts). On a model that ALWAYS reasons it is not
- * a switch at all, and in LU Cloud it became the dearest request there is:
+ * a switch at all, and in PNY Cloud it became the dearest request there is:
  *
  *  - GLM 5.3 (`think: 'always'`, rungs low to max, no off switch): the app
  *    sends `reasoning_effort: 'none'`, the proxy reads an off signal on a
@@ -101,7 +101,7 @@ export function compactCallShape(meta: CompactModelMeta | undefined): CompactCal
 // ── A stand-in for models that cannot be told to think less ──────────────
 
 /**
- * The summariser of LU Cloud for a chat model that always reasons and has
+ * The summariser of PNY Cloud for a chat model that always reasons and has
  * neither a switch nor rungs (today Abliterated Large V2). Such a model is
  * not asked to summarise itself: measured on 07.12.2026 it reasoned 6,000 to
  * more than 21,500 tokens per summary, one call in four ran into the ceiling
@@ -126,7 +126,7 @@ export interface SummariserRow extends CompactModelMeta {
 
 /**
  * The row that writes the record in place of `activeModel`, or null when the
- * chat model writes it itself. Only for LU Cloud, only for a chat model that
+ * chat model writes it itself. Only for PNY Cloud, only for a chat model that
  * always reasons without rungs, only when the stand-in is in the list, can
  * switch its reasoning off, and is unrestricted exactly when the chat model
  * is. Every local model gets null.

@@ -35,7 +35,7 @@ describe('rows', () => {
   })
 
   it('fall back to the id where the server gave no short name', () => {
-    const [row] = pickerRows([cloudModelRow({ id: 'a/model', name: 'a/model', provider: 'pny-cloud', providerName: 'LU Cloud' })], null)
+    const [row] = pickerRows([cloudModelRow({ id: 'a/model', name: 'a/model', provider: 'pny-cloud', providerName: 'PNY Cloud' })], null)
     expect(row.label).toBe('a/model')
   })
 
@@ -43,8 +43,8 @@ describe('rows', () => {
     // `contextLength` always holds a number to budget with (a table value or a
     // guess from the name). The picker must not print that as a fact.
     const [guessed, stated] = pickerRows([
-      cloudModelRow({ id: 'a/one', name: 'One', provider: 'pny-cloud', providerName: 'LU Cloud', contextLength: 8192 }),
-      cloudModelRow({ id: 'a/two', name: 'Two', provider: 'pny-cloud', providerName: 'LU Cloud', contextLength: 40960, declaredContext: 40960 }),
+      cloudModelRow({ id: 'a/one', name: 'One', provider: 'pny-cloud', providerName: 'PNY Cloud', contextLength: 8192 }),
+      cloudModelRow({ id: 'a/two', name: 'Two', provider: 'pny-cloud', providerName: 'PNY Cloud', contextLength: 40960, declaredContext: 40960 }),
     ], null)
     expect(guessed.context).toBeNull()
     expect(stated.context).toBe(40960)
@@ -62,7 +62,7 @@ describe('rows', () => {
     expect(byLabel('Llama 3.1 8B Turbo').vision).toBe(false)
     expect(byLabel('Llama 3.1 8B Turbo').thinking).toBeNull()
     // A name that sounds like a vision model and a server that said nothing.
-    const [row] = pickerRows([cloudModelRow({ id: 'x/llava-next', name: 'Llava', provider: 'pny-cloud', providerName: 'LU Cloud' })], null)
+    const [row] = pickerRows([cloudModelRow({ id: 'x/llava-next', name: 'Llava', provider: 'pny-cloud', providerName: 'PNY Cloud' })], null)
     expect(row.vision).toBe(false)
     expect(row.thinking).toBeNull()
   })
@@ -142,7 +142,7 @@ describe('the models the cloud marks as released without a refusal layer', () =>
 
   it('never carry both marks: the statement goes first', () => {
     const [row] = pickerRows([cloudModelRow({
-      id: 'direct/x', name: 'X', provider: 'pny-cloud', providerName: 'LU Cloud', unfiltered: 'full', unrestricted: true,
+      id: 'direct/x', name: 'X', provider: 'pny-cloud', providerName: 'PNY Cloud', unfiltered: 'full', unrestricted: true,
     })], true)
     expect(row.mark).toBe('statement')
   })
@@ -208,7 +208,7 @@ describe('families', () => {
     expect(modelFamily('pny-cloud::Gryphe/MythoMax-L2-13b')).toBe(OTHER_FAMILY)
   })
 
-  // LU Cloud since 14.12.2026: MiMo V2.6 Flash, Hy4 and Hy4 flash.
+  // PNY Cloud since 14.12.2026: MiMo V2.6 Flash, Hy4 and Hy4 flash.
   it('knows MiMo and Hy', () => {
     expect(modelFamily('pny-cloud::XiaomiMiMo/MiMo-V2.6-Flash')).toBe('MiMo')
     expect(modelFamily('pny-cloud::mimo-v2.6-pro')).toBe('MiMo')

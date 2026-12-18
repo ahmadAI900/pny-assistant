@@ -650,7 +650,7 @@ export async function defaultSubAgentRunner(
     } catch { /* an unknown window checks nothing */ }
     const raw = await provider.chatWithTools(modelId, sendThese, promptTransport ? [] : llmTools, { signal: gates.abortSignal })
     // Its credits count toward the hour like the main loop's (CA, 14.11.2026):
-    // a sub-agent on LU Cloud spent outside both limits. Past the hour limit
+    // a sub-agent on PNY Cloud spent outside both limits. Past the hour limit
     // it stops with what it found, as the main loop pauses.
     // Accounting never breaks the delegation: a store that cannot answer
     // (a test double, a phone without the catalogue) counts nothing.

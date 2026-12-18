@@ -10,7 +10,7 @@
  *
  * Neither the clicked model nor the same wrong model twice, so a fixed default
  * was ruled out on the spot. The cause was smaller than a wrong default and
- * worse: the rows carried no identity at all. Every row in the LU Cloud strip
+ * worse: the rows carried no identity at all. Every row in the PNY Cloud strip
  * called the same argument-less `open()`, which opened the cloud gate and
  * nothing else. The gate flipped appMode, and `pickForMode` then did what it
  * does when the active model is out of mode: it handed out `models.find(...)`,
@@ -61,7 +61,7 @@ const HOSTED_REORDERED = [...HOSTED].reverse()
 /** What the local machine has on it in the measured session. */
 const LOCAL = { name: 'Hermes-3-Llama-3.2-3B.Q4_K_M', provider: 'openai', type: 'text' }
 
-describe('THE FIX: the clicked LU Cloud row is the model that comes out', () => {
+describe('THE FIX: the clicked PNY Cloud row is the model that comes out', () => {
   it('the exact frame of the re-measure: DeepSeek V3.2 lands on DeepSeek V3.2', () => {
     const pick = pickForMode(LOCAL.name, [LOCAL, ...HOSTED], 'cloud', 'deepseek-v3.2')
     expect(pick.next).toBe('deepseek-v3.2')

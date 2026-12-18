@@ -1230,7 +1230,7 @@ export async function remoteNotifyPermission(ask = true): Promise<{ granted?: bo
 //
 // The voice of the system, asked directly. The Android WebView has no
 // `speechSynthesis` at all, so there this is the only way to read aloud
-// without LU Cloud. On iOS the webview can speak by itself and this is the
+// without PNY Cloud. On iOS the webview can speak by itself and this is the
 // way back when it stays silent. Signatures: mobile-docs/r3/rust.md.
 
 export interface SystemVoice {

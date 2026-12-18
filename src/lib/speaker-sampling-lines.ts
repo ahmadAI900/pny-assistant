@@ -72,7 +72,7 @@ export function speakerSamplingLines(input: {
       if (v !== undefined) values.push({ label: EXTRA_LABELS[key], text: num(v), sent: known.includes(key) })
     }
     // GH #198: the custom rows in force, the chat's over the persona's. Only
-    // the ones that go out at all are listed; Anthropic and LU Cloud get none.
+    // the ones that go out at all are listed; Anthropic and PNY Cloud get none.
     const customSent = providerId !== 'anthropic' && providerId !== 'pny-cloud'
     for (const row of mergeCustomParams(conv.customParams, persona?.customParams)) {
       if (customParamProblem(row)) continue

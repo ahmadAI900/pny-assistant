@@ -180,7 +180,7 @@ export function AppShell() {
     window.addEventListener('resize', fit)
     return () => window.removeEventListener('resize', fit)
   }, [])
-  // LU Cloud account boot: keychain session restore + /api/me probe; keeps
+  // PNY Cloud account boot: keychain session restore + /api/me probe; keeps
   // the cloud Create axis and the pny-cloud chat provider in sync.
   useCloudAuth()
   // T2: the tray menu's lines (account or engine, model, memory).
@@ -254,7 +254,7 @@ export function AppShell() {
     // switch said Local (Discord 2026-08-09).
     //
     // The fourth argument is the model the user NAMED on the way in, by
-    // clicking its row in the local-mode LU Cloud strip. Without it every one
+    // clicking its row in the local-mode PNY Cloud strip. Without it every one
     // of those rows merely opened the gate and the fallback below decided
     // which hosted model came out, which is why clicking DeepSeek V3.2 landed
     // on Kimi K3 (Nebenbefund 1, R10 re-measure 2026-08-30). The request is
@@ -1248,7 +1248,7 @@ export function AppShell() {
           Kuerzel-Uebersicht darueber auf `pny-show-shortcuts` hoert — kein
           zweiter Tastatur-Handler. */}
       <CommandPalette />
-      {/* Out-of-credits purchase prompt: opens when LU Cloud answers
+      {/* Out-of-credits purchase prompt: opens when PNY Cloud answers
           code:'credits_exhausted' (monthly budget + top-up wallet empty). */}
       <CreditsExhaustedModal />
       {/* "One more file is needed" / "ComfyUI needs an update": asked by every

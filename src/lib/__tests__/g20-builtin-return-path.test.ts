@@ -43,7 +43,7 @@ describe('resetProvidersToDefaults hands the slot back to the Built-in Engine', 
     expect(useProviderStore.getState().providers.anthropic.apiKey).toBe('obfuscated-key')
   })
 
-  it('NEGATIVE CONTROL: the LU Cloud account flag survives the reset', () => {
+  it('NEGATIVE CONTROL: the PNY Cloud account flag survives the reset', () => {
     useProviderStore.getState().resetProvidersToDefaults()
     expect(useProviderStore.getState().providers['pny-cloud'].enabled).toBe(true)
     // but its CONFIG is back to shipped values

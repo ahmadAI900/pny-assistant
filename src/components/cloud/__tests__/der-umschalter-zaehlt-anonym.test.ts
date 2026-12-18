@@ -54,7 +54,7 @@ describe('the Cloud switch counts its presses', () => {
     // Signed in, the same press is counted for the account too (api/funnel.ts).
     expect(settings).toContain('a press of the Cloud switch is counted for your account as well')
     // The clicks in the gate pop-up are counted too, without the model.
-    expect(settings).toContain('A click on a way into LU Cloud counts the same way (a model, a plan, a pack, the sign in, or hiding the Cloud features), never which model.')
+    expect(settings).toContain('A click on a way into PNY Cloud counts the same way (a model, a plan, a pack, the sign in, or hiding the Cloud features), never which model.')
     // A counter and "no telemetry" do not go on the same page.
     expect(settings).not.toMatch(/no telemetry/i)
   })

@@ -1,4 +1,4 @@
-// What a phone says when a dictation was not written down, by what LU Cloud
+// What a phone says when a dictation was not written down, by what PNY Cloud
 // answered (mobile round 44).
 //
 // Before this file every 5xx of the transcription route ended in one sentence,
@@ -17,7 +17,7 @@
 // After the server correction (r44b) every failure of the route carries a
 // fixed `code` next to its English `error` sentence, and the code decides:
 //   503 upstream_busy         busy, kept, retry in a moment
-//   503 upstream_unavailable  unavailable on the LU Cloud side, kept, retry
+//   503 upstream_unavailable  unavailable on the PNY Cloud side, kept, retry
 //   422 unsupported_audio     the recording could not be read, record it again
 //   415 unsupported_audio     the format is not supported, record it again
 //   422 audio_too_short       the same sentence as a take the app finds too short
@@ -31,20 +31,20 @@
 /** Phone sentences of a dictation that was not written down. `{status}`: the HTTP status. */
 export const DICTATION_TEXT = {
   tooShort: 'The recording was too short to write down. Tap the microphone, speak, then tap it again to stop.',
-  empty: 'LU Cloud received an empty recording, so there was nothing to write down. Tap the microphone, speak, then tap it again to stop.',
-  unsupported: 'LU Cloud cannot read the format of this recording (error {status}). Record it again. If this keeps happening, update PNY.',
+  empty: 'PNY Cloud received an empty recording, so there was nothing to write down. Tap the microphone, speak, then tap it again to stop.',
+  unsupported: 'PNY Cloud cannot read the format of this recording (error {status}). Record it again. If this keeps happening, update PNY.',
   unreadable: 'This recording could not be read. Record it again.',
-  tooLong: 'This recording is too long for LU Cloud. Record a shorter take of at most five minutes.',
-  noPlan: 'Your LU Cloud plan does not include dictation, so this recording was not written down.',
-  refused: 'LU Cloud refused this recording (error {status}). Your recording is kept, tap retry. If this keeps happening, sign in to your LU Cloud account again.',
-  outOfCredits: 'You are out of credits, so LU Cloud could not write this down. Add credits to your LU Cloud account, then tap retry. Your recording is kept.',
+  tooLong: 'This recording is too long for PNY Cloud. Record a shorter take of at most five minutes.',
+  noPlan: 'Your PNY Cloud plan does not include dictation, so this recording was not written down.',
+  refused: 'PNY Cloud refused this recording (error {status}). Your recording is kept, tap retry. If this keeps happening, sign in to your PNY Cloud account again.',
+  outOfCredits: 'You are out of credits, so PNY Cloud could not write this down. Add credits to your PNY Cloud account, then tap retry. Your recording is kept.',
   busy: 'Too many dictations in a short time. Wait a minute, then tap retry. Your recording is kept.',
-  timeout: 'LU Cloud did not answer in time. Your recording is kept, check the connection and tap retry.',
-  speechServiceFailed: 'The speech service of LU Cloud could not write this recording down (error {status}). Your recording is kept, tap retry. If it fails again, dictation is down on the LU Cloud side, not on your phone.',
-  speechServiceDown: 'The speech service of LU Cloud is not reachable right now (error {status}). Your recording is kept, tap retry in a moment.',
-  cloudBusy: 'LU Cloud transcription is busy. Your recording is kept, tap retry in a moment.',
-  unreadableAnswer: 'LU Cloud could not read the answer. Nothing was charged. Tap retry.',
-  cloudUnavailable: 'LU Cloud transcription is unavailable right now (error {status}). This is on the LU Cloud side, not on your phone. Your recording is kept, tap retry later.',
+  timeout: 'PNY Cloud did not answer in time. Your recording is kept, check the connection and tap retry.',
+  speechServiceFailed: 'The speech service of PNY Cloud could not write this recording down (error {status}). Your recording is kept, tap retry. If it fails again, dictation is down on the PNY Cloud side, not on your phone.',
+  speechServiceDown: 'The speech service of PNY Cloud is not reachable right now (error {status}). Your recording is kept, tap retry in a moment.',
+  cloudBusy: 'PNY Cloud transcription is busy. Your recording is kept, tap retry in a moment.',
+  unreadableAnswer: 'PNY Cloud could not read the answer. Nothing was charged. Tap retry.',
+  cloudUnavailable: 'PNY Cloud transcription is unavailable right now (error {status}). This is on the PNY Cloud side, not on your phone. Your recording is kept, tap retry later.',
 } as const
 
 /** A take shorter than this is not sent: nothing in it can be written down. */

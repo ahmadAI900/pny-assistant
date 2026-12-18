@@ -69,7 +69,7 @@ describe('the one classification', () => {
   })
 
   // The answer must never be given without the provider id: a llama.cpp in the
-  // openai slot does not make a send to LU Cloud free.
+  // openai slot does not make a send to PNY Cloud free.
   it('never lets a LAN openai slot speak for another provider', () => {
     slotPointsAt('http://127.0.0.1:8080/v1', true)
     expect(sendsToALanBackend('openai', null)).toBe(true)

@@ -61,7 +61,7 @@ describe('2. Benchmark view', () => {
   })
 })
 
-describe('3. LU Cloud account', () => {
+describe('3. PNY Cloud account', () => {
   it('names the Email and Password inputs, placeholders kept', () => {
     render(<AccountPanel />)
     expect((screen.getByLabelText('Email') as HTMLInputElement).placeholder).toBe('Email')

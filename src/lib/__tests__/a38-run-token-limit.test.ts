@@ -3,7 +3,7 @@
  * the user's own key stopped at 2M tokens "to protect your credits", and there
  * was no way to raise the limit. The limit is a setting now (2M by default,
  * 5M, 10M, No limit), both agent loops pass it, and the stop names credits only
- * where LU Cloud bills them.
+ * where PNY Cloud bills them.
  *
  * Run: npx vitest run src/lib/__tests__/a38-run-token-limit.test.ts
  */
@@ -73,8 +73,8 @@ describe('A38: the token limit per run', () => {
   })
 })
 
-describe('A38: the stop speaks of credits only on LU Cloud', () => {
-  it('LU Cloud: credits', () => {
+describe('A38: the stop speaks of credits only on PNY Cloud', () => {
+  it('PNY Cloud: credits', () => {
     const msg = haltMessage(new AgentCostBrake({ paid: true, pnyCloud: true }))
     expect(msg).toMatch(/^Stopped to protect your credits: this run has sent 2\.0M tokens/)
     expect(msg).toContain('Settings → Agent → Agent Permissions')
@@ -87,7 +87,7 @@ describe('A38: the stop speaks of credits only on LU Cloud', () => {
     expect(msg).toContain('The token limit per run is in Settings → Agent → Agent Permissions.')
   })
 
-  it('left out, the provider is not LU Cloud', () => {
+  it('left out, the provider is not PNY Cloud', () => {
     expect(haltMessage(new AgentCostBrake({ paid: true }))).toContain('your API budget')
   })
 })

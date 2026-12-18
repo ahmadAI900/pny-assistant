@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 /**
- * 3.1.7: the LU Cloud credits left in the prompt window, Chat, Agent and Code.
+ * 3.1.7: the PNY Cloud credits left in the prompt window, Chat, Agent and Code.
  * David, 12.12.2026: "wir haben mal gesagt das wir im prompt fenster bei chat
  * agent und code auch in cloud den nutzungskontingent anzeigen ... heute sehe
  * ich das nirgends".
  *
- * Rendered here: visible on LU Cloud, absent (no element at all) for a local
+ * Rendered here: visible on PNY Cloud, absent (no element at all) for a local
  * model, an own provider and signed out; red when short; "Out of credits"
  * with the way to plans when empty; a fresh figure after an answer and after
  * an agent step, without polling. The place in the bottom row of the prompt
@@ -70,7 +70,7 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-describe('visible on LU Cloud, in Chat, Agent and Code', () => {
+describe('visible on PNY Cloud, in Chat, Agent and Code', () => {
   it('a short figure with the full line as tooltip', () => {
     render(<CloudCreditsLeft />)
     const el = screen.getByTestId('composer-credits-left')
@@ -101,7 +101,7 @@ describe('visible on LU Cloud, in Chat, Agent and Code', () => {
   })
 })
 
-describe('nothing at all outside LU Cloud', () => {
+describe('nothing at all outside PNY Cloud', () => {
   it('local model', () => {
     useSettingsStore.getState().updateSettings({ appMode: 'local' })
     useModelStore.setState({ activeModel: 'llama3.2:3b' })

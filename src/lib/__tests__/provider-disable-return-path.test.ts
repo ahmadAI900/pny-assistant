@@ -4,7 +4,7 @@
  *
  * The measured frame: Settings, AI Backends, the LM Studio card, the red
  * "Disable" button. After the click the card was gone from the list, the only
- * row left was LU Cloud, `activeModel` was null, and the chat model picker
+ * row left was PNY Cloud, `activeModel` was null, and the chat model picker
  * said "No models available" with nothing on it to press. The list rendered
  * enabled providers only, so the control that switched a backend off also
  * removed the control that could switch it back on. Ollama sits in the same
@@ -36,7 +36,7 @@ const providerPane = read('src/components/settings/ProviderConfig.tsx')
 const modelSelector = read('src/components/models/ModelSelector.tsx')
 
 /** The exact shape the re-measure left behind: LM Studio on the openai slot,
- *  disabled by its own Disable button, LU Cloud the only thing still on. */
+ *  disabled by its own Disable button, PNY Cloud the only thing still on. */
 const AFTER_DISABLE = {
   ollama: { enabled: false },
   openai: { enabled: false, disabledByUser: true },
@@ -96,7 +96,7 @@ describe('the picker says WHY it is empty, per mode', () => {
     expect(noChatBackendEnabled(AFTER_DISABLE, 'local')).toBe(true)
   })
 
-  it('NEGATIVE CONTROL: the same state in cloud mode has one, LU Cloud', () => {
+  it('NEGATIVE CONTROL: the same state in cloud mode has one, PNY Cloud', () => {
     expect(noChatBackendEnabled(AFTER_DISABLE, 'cloud')).toBe(false)
   })
 

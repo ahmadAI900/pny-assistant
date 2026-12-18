@@ -236,7 +236,7 @@ describe('cloudFetch', () => {
   it('D2 Nachbesserung 7: a genuine bug in this file is NOT relabelled as a server outage', async () => {
     // The original condition caught ANY bare rejection, so a programming
     // error thrown from inside cloudFetch's own try block, a broken
-    // response parser, a bad property access, came back saying "LU Cloud
+    // response parser, a bad property access, came back saying "PNY Cloud
     // server unreachable" forever, hiding a real bug behind the wrong
     // explanation. A TypeError whose message is not one of the network-shaped
     // ones must pass through completely unchanged.

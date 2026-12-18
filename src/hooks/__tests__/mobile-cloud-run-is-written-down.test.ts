@@ -291,6 +291,6 @@ describe('401 names the next step', () => {
   }
 
   it('the sentence of generate() is word for word what it was', () => {
-    expect(SIGN_IN_TO_RENDER).toBe('Sign in to your LU Cloud account to render in the cloud.')
+    expect(SIGN_IN_TO_RENDER).toBe('Sign in to your PNY Cloud account to render in the cloud.')
   })
 })

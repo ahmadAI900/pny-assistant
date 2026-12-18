@@ -73,7 +73,7 @@ const OPENAI: ProviderConfig = {
   baseUrl: 'https://api.openai.com/v1', isLocal: false,
 }
 const HOSTED: ProviderConfig = {
-  id: 'pny-cloud', name: 'LU Cloud', apiKey: 'tok', enabled: true,
+  id: 'pny-cloud', name: 'PNY Cloud', apiKey: 'tok', enabled: true,
   baseUrl: 'https://lu-labs.ai/api/inference/v1', isLocal: false,
 }
 

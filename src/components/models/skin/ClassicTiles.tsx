@@ -229,7 +229,7 @@ export function ClassicModelTile(props: ModelTileProps) {
         </div>
       </div>
 
-      {/* Too big for this machine and not here yet: the one place LU Cloud
+      {/* Too big for this machine and not here yet: the one place PNY Cloud
           is named on a chat tile (lib/cloud-offer.ts). */}
       {fit === 'big' && !partly && action === 'get' && <CloudOfferLine task="chat" sharedMemory={sharedMemory} />}
 

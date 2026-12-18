@@ -11,7 +11,7 @@ import { requestLimitMessageOf } from './request-limit'
 const sentences = new Set<string>()
 
 /** What the user reads for this refused request. Nothing is booked for a
- *  request LU Cloud refused, and the next step in Create is to try again. */
+ *  request PNY Cloud refused, and the next step in Create is to try again. */
 export function limitSentence(err: unknown): string {
   const sentence = requestLimitMessageOf(err, { nothingCharged: true, again: 'try again' })
   sentences.add(sentence)

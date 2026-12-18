@@ -520,7 +520,7 @@ export function CreateExpProvider({ children }: { children: ReactNode }) {
       // never this ComfyUI bundle.
       if (kind === '3d') throw new Error('3D on this Mac sets up from its own card, not through ComfyUI.')
       if (kind !== 'image' && kind !== 'video' && kind !== 'motion') {
-        throw new Error('This one runs in LU Cloud on a Mac — local generation covers images and video.')
+        throw new Error('This one runs in PNY Cloud on a Mac — local generation covers images and video.')
       }
       await installMlxStack(kind, onProgress, signal)
       await fetchModels()

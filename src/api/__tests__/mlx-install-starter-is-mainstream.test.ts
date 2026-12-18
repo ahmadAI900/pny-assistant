@@ -167,7 +167,7 @@ describe('installMlxStack', () => {
     }
     const run = installMlxStack('video')
     const outcome = expect(run).rejects.toThrow(
-      'The smallest video model to start with needs a Mac with 16 GB of memory, and this one has 8 GB. Nothing is downloaded, because it would not run here. Use LU Cloud for video on this Mac.',
+      'The smallest video model to start with needs a Mac with 16 GB of memory, and this one has 8 GB. Nothing is downloaded, because it would not run here. Use PNY Cloud for video on this Mac.',
     )
     await vi.runAllTimersAsync()
     await outcome

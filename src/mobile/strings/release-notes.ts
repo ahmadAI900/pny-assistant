@@ -101,7 +101,7 @@ const ITEMS_315: readonly NoteItem[] = [
 // 3.1.7: what of CHANGELOG [3.1.7] exists on the phone.
 const ITEMS_317: readonly NoteItem[] = [
   'On Android 16 the keyboard stays open in the Create prompt.',
-  'When the connection drops while LU Cloud already works on a training or a preset step, the page says the run goes on and no longer offers to start it again.',
+  'When the connection drops while PNY Cloud already works on a training or a preset step, the page says the run goes on and no longer offers to start it again.',
   'The credits you have left stand at the end of the settings button under the field, and a note above the field says when there are none.',
   'In a chat the thoughts stand in the order they happened, and the steps after an interim answer stand under it.',
   {
@@ -126,24 +126,24 @@ export const MOBILE_RELEASE_NOTES: readonly MobileReleaseNote[] = [
   note('3.1.3', 'Long chats keep their memories whole.', [
     MEMORY_313,
     {
-      text: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so LU Cloud could not reuse what it had already read and every message was charged in full. Now the cut stays in place and the earlier part is reused.',
-      unpriced: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so LU Cloud could not reuse what it had already read. Now the cut stays in place and the earlier part is reused.',
+      text: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so PNY Cloud could not reuse what it had already read and every message was charged in full. Now the cut stays in place and the earlier part is reused.',
+      unpriced: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so PNY Cloud could not reuse what it had already read. Now the cut stays in place and the earlier part is reused.',
     },
     ...ITEMS_310,
   ]),
   // 3.1.2 (19.11.2026, hotfix A40 for the Mac engine): nothing changed on the phone, so it keeps the 3.1.1 page for whoever skipped it.
-  note('3.1.2', 'Long chats on LU Cloud cost what they should again.', [
+  note('3.1.2', 'Long chats on PNY Cloud cost what they should again.', [
     {
-      text: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so LU Cloud could not reuse what it had already read and every message was charged in full. Now the cut stays in place and the earlier part is reused.',
-      unpriced: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so LU Cloud could not reuse what it had already read. Now the cut stays in place and the earlier part is reused.',
+      text: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so PNY Cloud could not reuse what it had already read and every message was charged in full. Now the cut stays in place and the earlier part is reused.',
+      unpriced: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so PNY Cloud could not reuse what it had already read. Now the cut stays in place and the earlier part is reused.',
     },
     ...ITEMS_310,
   ]),
   // 3.1.1 (17.11.2026, hotfix): who comes from 3.0.10 never saw the 3.1.0 page, so it follows the fix.
-  note('3.1.1', 'Long chats on LU Cloud cost what they should again.', [
+  note('3.1.1', 'Long chats on PNY Cloud cost what they should again.', [
     {
-      text: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so LU Cloud could not reuse what it had already read and every message was charged in full. Now the cut stays in place and the earlier part is reused.',
-      unpriced: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so LU Cloud could not reuse what it had already read. Now the cut stays in place and the earlier part is reused.',
+      text: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so PNY Cloud could not reuse what it had already read and every message was charged in full. Now the cut stays in place and the earlier part is reused.',
+      unpriced: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so PNY Cloud could not reuse what it had already read. Now the cut stays in place and the earlier part is reused.',
     },
     ...ITEMS_310,
   ]),
@@ -164,13 +164,13 @@ export const MOBILE_RELEASE_NOTES: readonly MobileReleaseNote[] = [
     'Chat with models that run on this phone. No connection needed, and such a chat is not sent to any server.',
     'A model list made for phones. Every model says if it fits this phone before you download it.',
     {
-      text: 'LU Cloud for the models that are too large for a phone, with one switch and a price before anything runs.',
-      unpriced: 'LU Cloud for the models that are too large for a phone, with one switch.',
+      text: 'PNY Cloud for the models that are too large for a phone, with one switch and a price before anything runs.',
+      unpriced: 'PNY Cloud for the models that are too large for a phone, with one switch.',
     },
-    'Create images, video and audio on LU Cloud, with a gallery on this phone.',
+    'Create images, video and audio on PNY Cloud, with a gallery on this phone.',
     'Attach photos and files, and ask questions about your documents.',
     'Agent mode with web search, memory and workflows.',
-    'Dictation and reading aloud through LU Cloud.',
+    'Dictation and reading aloud through PNY Cloud.',
     { text: 'Remote desktop: use the models of your own computer from this phone.', needs: 'remoteDesktop' },
     'Back up all chats to a file, restore them, and import chats from ChatGPT, Claude or Gemini.',
     { text: 'Your own keys: add Anthropic, Groq, OpenRouter or any OpenAI compatible endpoint, and its models show up in the model list.', needs: 'externalProviders' },

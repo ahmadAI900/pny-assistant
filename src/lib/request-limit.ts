@@ -24,7 +24,7 @@ export interface RequestLimitFacts {
   said?: unknown
   /** The wait from `retry-after`, in milliseconds. */
   retryAfterMs?: unknown
-  /** True for LU Cloud, which books nothing for a refused request. Never set
+  /** True for PNY Cloud, which books nothing for a refused request. Never set
    *  for a server whose billing the app does not know. */
   nothingCharged?: boolean
   /** What the user does next, for example "say it again" in a voice session. */

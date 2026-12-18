@@ -29,7 +29,7 @@ export type GateFunnelEvent =
   | 'cloud_gate_pick_credits'
   | OfferFunnelEvent
 
-/** The rest of the ways into LU Cloud (funnel 3.1.0, Nr. 3). Until then only
+/** The rest of the ways into PNY Cloud (funnel 3.1.0, Nr. 3). Until then only
  *  the model dropdowns of the gate were counted; the main button, the sign in
  *  and the Create sheet were not, and 97 percent of the gate stayed blind.
  *  Each name is one click on one button, nothing about who or which model:
@@ -40,8 +40,8 @@ export type GateFunnelEvent =
  *    cloud_teaser_sub        Create sheet: Subscribe
  *    cloud_teaser_pack       Create sheet: Credit pack
  *    cloud_teaser_hide       Create sheet: Don't show Cloud features
- *    cloud_offer_click       a model tile or Create: Try LU Cloud
- *    cloud_onboarding_hint   onboarding, small card: Run it in LU Cloud
+ *    cloud_offer_click       a model tile or Create: Try PNY Cloud
+ *    cloud_onboarding_hint   onboarding, small card: Run it in PNY Cloud
  *  Opening the gate is not a name of its own: the switch already counts it
  *  (cloud_switch_gate), and a second count of the same visit would make the
  *  steps after it look rarer than they are. */

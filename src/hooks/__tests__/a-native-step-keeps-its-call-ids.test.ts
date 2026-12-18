@@ -1,7 +1,7 @@
 /**
  * Bug hunt 01.10.2026 (A7). On the native (Ollama) channel both loops wrote
  * the assistant tool_calls without ids and the tool results without
- * tool_call_id. That chain is kept as hidden history, so a switch to LU Cloud
+ * tool_call_id. That chain is kept as hidden history, so a switch to PNY Cloud
  * in the same conversation sent id-less calls next to results a strict
  * upstream cannot tie to them: a 422, or at best a prefix that changed every
  * step and missed the upstream cache. The ids now stay on every transport.

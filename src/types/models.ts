@@ -25,12 +25,12 @@ export interface OllamaModel {
 // Cloud text model (OpenAI-compat or Anthropic) — lighter than OllamaModel
 export interface CloudModel {
   flash?: import('../lib/flash-ui').FlashPolicy
-  /** Gemessenes Inhaltsverhalten aus dem Server-Katalog (LU Cloud /models
+  /** Gemessenes Inhaltsverhalten aus dem Server-Katalog (PNY Cloud /models
    *  `unfiltered`), nie aus dem Modellnamen geraten. 'full' = das Modell
    *  antwortet ohne Ablehnung. Fehlt das Feld, ist nichts gemessen und nichts
    *  versprochen. */
   unfiltered?: 'full' | 'partial'
-  /** Aus dem Server-Katalog (LU Cloud /models `unrestricted`): vom Hersteller
+  /** Aus dem Server-Katalog (PNY Cloud /models `unrestricted`): vom Hersteller
    *  ohne Ablehnungsschicht herausgegeben, nur von einer festen Gegenstelle
    *  ausgeliefert. Traegt die zweite Marke der Zeile (lib/unfiltered-mark). */
   unrestricted?: boolean
@@ -44,16 +44,19 @@ export interface CloudModel {
   type: 'text'
   provider: ProviderId
   providerName: string
+  /** Costs nothing to use (free tier or zero price, lib/free-models). The
+   *  picker marks it and leads each group with it. */
+  free?: boolean
   /** GitHub #173: the additional OpenAI-compatible entry serving this row,
    *  absent for the original slot. The `name` carries it too. */
   providerEntry?: string
   contextLength?: number
   supportsTools?: boolean
   supportsVision?: boolean
-  /** From the server catalogue (LU Cloud /models `create_in_chat`): may the
+  /** From the server catalogue (PNY Cloud /models `create_in_chat`): may the
    *  two Create tools of the chat go to this model? */
   createInChat?: boolean
-  /** From the server catalogue (LU Cloud /models `limited_capacity`): little
+  /** From the server catalogue (PNY Cloud /models `limited_capacity`): little
    *  room for all customers together, the picker notes it. */
   limitedCapacity?: boolean
   /** PNY Engine rows only: the model's image part lies next to its GGUF. With
@@ -67,7 +70,7 @@ export interface CloudModel {
   sourceRepo?: string
   thinkMode?: 'toggle' | 'always' | 'never'
   /** The reasoning rungs this model accepts, ascending, and the rung it
-   *  defaults to (LU Cloud /models). Absent = no effort control and the old
+   *  defaults to (PNY Cloud /models). Absent = no effort control and the old
    *  fixed behaviour. See lib/effort.ts. */
   effortLevels?: string[]
   effortDefault?: string
@@ -82,10 +85,10 @@ export interface CloudModel {
    *  stated none; `contextLength` may then hold a table value or a guess,
    *  which is fine for a budget and wrong for a printed figure. */
   declaredContext?: number
-  /** Credits per one million tokens, input and output apart, as LU Cloud
+  /** Credits per one million tokens, input and output apart, as PNY Cloud
    *  states them. Shown in the picker's rate popover and nowhere else. */
   creditRates?: import('../api/providers/types').CreditRates
-  /** Friendly picker label when the server provides one (LU Cloud /models
+  /** Friendly picker label when the server provides one (PNY Cloud /models
    *  `name`) — pickers fall back to the raw id otherwise. */
   displayName?: string
   /** A quiet line the picker prints after the name, no mark (the gate

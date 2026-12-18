@@ -196,7 +196,7 @@ export function tooBigForThisMachine(id: string, budgetGb: number | null): boole
 }
 
 export function tooBigLine(mac: boolean): string {
-  return mac ? 'Runs in LU Cloud, too big for your Mac' : 'Runs in LU Cloud, too big for your GPU'
+  return mac ? 'Runs in PNY Cloud, too big for your Mac' : 'Runs in PNY Cloud, too big for your GPU'
 }
 
 /** The model somebody clicked in the gate, kept until the account can use it. */

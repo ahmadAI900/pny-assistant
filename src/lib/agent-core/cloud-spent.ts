@@ -1,5 +1,5 @@
 /**
- * What the LU Cloud account has spent, read from the server's own counter
+ * What the PNY Cloud account has spent, read from the server's own counter
  * (CA, 14.11.2026). The credit ledger calibrates its full-price estimate
  * against it (credit-ledger.ts, "Reconciling with the server").
  *

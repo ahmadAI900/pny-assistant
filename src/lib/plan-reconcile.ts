@@ -3,7 +3,7 @@ import type { TodoItem } from '../stores/todoStore'
 /**
  * The loop's own answer to a false completion claim.
  *
- * Measured on R31 (gpt-oss-120b, Coding, LU Cloud, 2026-08-07): the model
+ * Measured on R31 (gpt-oss-120b, Coding, PNY Cloud, 2026-08-07): the model
  * wrote "All steps completed as requested" while the PlanBar, fed by the very
  * todo list the model maintains, read PLAN 13/30. The task text said "do not
  * stop early" in so many words. Nothing reconciled the two, so the run ended

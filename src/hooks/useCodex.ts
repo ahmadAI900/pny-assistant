@@ -327,7 +327,7 @@ function isSystemPromptEcho(content: string): boolean {
   )
 }
 
-// Server-declared think capability (LU Cloud models carry thinkMode from
+// Server-declared think capability (PNY Cloud models carry thinkMode from
 // /models) wins over the local name-heuristic, same precedence as
 // useChat/useAgentChat: 'always' reasoners keep their native channel,
 // 'never' models get no think prompting or knobs.
@@ -1003,10 +1003,10 @@ export function useCodex() {
     // instruction, and that is what loops a reasoner.
     //
     // And not for a model whose catalogue entry declares how it thinks
-    // (`thinkMode`, every LU Cloud model): the provider switches its native
+    // (`thinkMode`, every PNY Cloud model): the provider switches its native
     // reasoning through reasoning_effort, and the tag request on top is the
     // same double instruction. Plain chat had this gate (useChat.ts), the Code
-    // tab did not, and GLM on LU Cloud got both (CA, cloud loops, 13.11.2026).
+    // tab did not, and GLM on PNY Cloud got both (CA, cloud loops, 13.11.2026).
     if (settings.thinkingEnabled && providerId !== 'ollama' && codexCanThink(activeModel)
         && codexThinkMode(activeModel) === undefined
         && !isLocalModelByName(activeModel)) {
@@ -1392,12 +1392,12 @@ export function useCodex() {
         paid: isPaidProvider(providerId, sendsToALanBackend(providerId, activeModel)),
         loopGuardEnabled: useSettingsStore.getState().settings.agentLoopGuard !== false,
         // CA (14.11.2026): credits per task and per hour, priced from the
-        // model's declared rates (LU Cloud catalogue).
+        // model's declared rates (PNY Cloud catalogue).
         rates: creditRatesOf(activeModel),
         runCreditLimit: useSettingsStore.getState().settings.agentRunCreditLimit,
         hourCreditLimit: useSettingsStore.getState().settings.agentHourCreditLimit,
         // 3.1.2 (A38, GitHub #256): the token limit per run from Settings, 0 = none;
-        // the halt names credits only where LU Cloud bills them.
+        // the halt names credits only where PNY Cloud bills them.
         runHaltTokens: useSettingsStore.getState().settings.agentRunHaltTokens,
         pnyCloud: providerId === 'pny-cloud',
       })
@@ -1936,7 +1936,7 @@ export function useCodex() {
                 }
                 break
               } catch (limitErr) {
-                // LU Cloud cut this step for repeating itself (lib/agent-core/
+                // PNY Cloud cut this step for repeating itself (lib/agent-core/
                 // server-loop-cut.ts): billed, no usage sent. Count it, then the
                 // run ends below with its own sentence.
                 if (isServerLoopCut(limitErr)) costBrake.record(stepPromptEstimate + stepToolsEstimate)
@@ -1984,7 +1984,7 @@ export function useCodex() {
               if (recovered.source !== 'native' && recovered.source !== 'none') diagLog('calls-recovered', { from: recovered.source, count: toolCalls.length })
             }
           } else {
-            // ── Streaming path for OpenAI-compat / Anthropic / LU Cloud ──
+            // ── Streaming path for OpenAI-compat / Anthropic / PNY Cloud ──
             // chatStream carries the tool defs (ChatOptions.tools) and the
             // provider accumulates tool-call deltas into the done chunk.
             // Until 2.6.0 this branch waited on chatWithTools and painted the
@@ -2016,7 +2016,7 @@ export function useCodex() {
             requestUsage.add(turn)
             calib.observe(stepPromptEstimate + stepToolsEstimate, turn.promptEvalCount)
             costBrake.record(turn.promptEvalCount, { output: turn.evalCount, billing: billingOf(turn) })
-            // GH #147: a model on LU Cloud wrote its calls into the text
+            // GH #147: a model on PNY Cloud wrote its calls into the text
             // (!function_call:{"call": "file_read", ...}). This path never
             // looked, so the run stopped on prose. A call from the text counts
             // only when every name in it is a tool this agent has, so example
@@ -2282,7 +2282,7 @@ export function useCodex() {
         // The chat agent has done this since 2026-06-03 (gemma4 calling
         // `video_generation`); Code never did, so the same class of miss ended
         // as "Unknown tool" here. Live on the ship exe 2026-07-24, gpt-oss on
-        // LU Cloud sent `file_edit<|channel|>commentary` — a harmony control
+        // PNY Cloud sent `file_edit<|channel|>commentary` — a harmony control
         // token welded onto the recipient — and every write call died while the
         // model retried the identical name for a minute before falling back to
         // a full-file rewrite that failed the same way. canonicalToolName only
@@ -2960,7 +2960,7 @@ export function useCodex() {
           }
         } else if (strategy === 'native') {
           // Ids kept here too (bug hunt 01.10.2026, A7): Ollama ignores them,
-          // and a later switch to LU Cloud in the same conversation needs them.
+          // and a later switch to PNY Cloud in the same conversation needs them.
           messages.push({
             role: 'assistant',
             content: turnContent || '',
@@ -3138,7 +3138,7 @@ export function useCodex() {
           hint = `\n\nHint: ${networkHint({ providerId, name: cfg?.name, baseUrl: cfg?.baseUrl, local: isLocalModelByName(activeModel) })}`
         } else if (code === 'tools_unsupported' || /does not support tools|tool.*not.*support/i.test(msg)) {
           markToolsUnsupported(modelToUse)
-          hint = '\n\nHint: this model does not support tool calling, so Code mode cannot use it. Pick a model that supports tool calling (Qwen 3, Llama 3.1+, Gemma 4) or an LU Cloud model shown with the tools badge.'
+          hint = '\n\nHint: this model does not support tool calling, so Code mode cannot use it. Pick a model that supports tool calling (Qwen 3, Llama 3.1+, Gemma 4) or an PNY Cloud model shown with the tools badge.'
         } else if (/timed out/i.test(msg)) {
           hint = '\n\nHint: a tool call exceeded its time budget. For long builds, raise the command timeout, split the work, or start the command with background: true and poll it with task: "status".'
         } else if (contextOverflowOf(err)) {
@@ -3148,7 +3148,7 @@ export function useCodex() {
           loopHalt = "too large for the model's context window"
           hint = "\n\nHint: this step does not fit the model's context window, even with the history shortened. Give the model a larger context window (Settings, or where the server loads the model), or start a new chat for the next task."
         }
-        // LU Cloud ended the run itself (409, lib/agent-core/cloud-agent-stop.ts):
+        // PNY Cloud ended the run itself (409, lib/agent-core/cloud-agent-stop.ts):
         // a quiet app notice under what was written, as the Agent tab does,
         // not "Error: [agent_loop_detected] HTTP 409 ...". No error field, no
         // retry, and a /loop does not start its next pass.
@@ -3165,7 +3165,7 @@ export function useCodex() {
           }
           return
         }
-        // LU Cloud cut a step for repeating itself: its sentence, not a code.
+        // PNY Cloud cut a step for repeating itself: its sentence, not a code.
         if (isServerLoopCut(err)) {
           loopHalt = LOOP_HALT_SERVER_LOOP
           fullContent += `\n\n${SERVER_LOOP_MESSAGE}`

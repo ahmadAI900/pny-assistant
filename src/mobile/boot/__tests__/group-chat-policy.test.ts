@@ -20,9 +20,9 @@ type Models = ReturnType<typeof useModelStore.getState>['models']
 
 const CHAT = [
   { name: 'openai::local-3b', provider: 'openai', model: 'local-3b', providerName: 'PNY Engine', size: 0, type: 'text' },
-  { name: 'pny-cloud::plain', provider: 'pny-cloud', model: 'plain', providerName: 'LU Cloud', size: 0, type: 'text' },
-  { name: 'pny-cloud::other', provider: 'pny-cloud', model: 'other', providerName: 'LU Cloud', size: 0, type: 'text' },
-  { name: 'pny-cloud::marked', provider: 'pny-cloud', model: 'marked', providerName: 'LU Cloud', size: 0, type: 'text', unfiltered: 'full' },
+  { name: 'pny-cloud::plain', provider: 'pny-cloud', model: 'plain', providerName: 'PNY Cloud', size: 0, type: 'text' },
+  { name: 'pny-cloud::other', provider: 'pny-cloud', model: 'other', providerName: 'PNY Cloud', size: 0, type: 'text' },
+  { name: 'pny-cloud::marked', provider: 'pny-cloud', model: 'marked', providerName: 'PNY Cloud', size: 0, type: 'text', unfiltered: 'full' },
 ] as unknown as Models
 
 const HIDDEN = STORE_HIDDEN_PERSONAS[0]

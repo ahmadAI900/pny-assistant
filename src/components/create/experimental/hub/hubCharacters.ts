@@ -1,7 +1,7 @@
 // The characters of the Character area and what picking one does.
 //
 // Step 1 lists every source in one list (lib/create/character-hub.ts):
-// the trained and uploaded LoRAs of LU Cloud (/api/loras, with their base
+// the trained and uploaded LoRAs of PNY Cloud (/api/loras, with their base
 // look), this machine's `char_*.safetensors` (ComfyUI loras or the Mac's
 // LoRA folder) and the photo sets saved on this machine (IndexedDB).
 //

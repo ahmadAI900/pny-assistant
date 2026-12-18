@@ -929,7 +929,7 @@ function replaceRun(order: Order, n: number, index: number, patch: Partial<Order
 
 export const INTERRUPTED_ERROR = 'Interrupted by a reload.'
 export const STOPPED_LATE_ERROR = 'Stopped too late: it was already rendering.'
-export const LOST_TRACK_ERROR = 'Still with LU Cloud: its answer did not arrive yet.'
+export const LOST_TRACK_ERROR = 'Still with PNY Cloud: its answer did not arrive yet.'
 export const INTERRUPTED_NOTE =
   'Interrupted by a reload. Finished items stay; an item that was rendering may still finish in your gallery.'
 
@@ -1007,8 +1007,8 @@ export function settleInterrupted(order: Order, n: number, index: number, job: C
       ...next,
       state: 'stopped',
       note: finished
-        ? `Item ${n} has finished on LU Cloud after all and was charged.`
-        : `Item ${n} did not finish on LU Cloud and was refunded.`,
+        ? `Item ${n} has finished on PNY Cloud after all and was charged.`
+        : `Item ${n} did not finish on PNY Cloud and was refunded.`,
     }
   }
   return {
@@ -1109,7 +1109,7 @@ export async function executeOrder(start: Order, deps: ExecuteDeps): Promise<Ord
           emit({
             ...replaceRun(order, item.n, index, { status: 'failed', refunded: false, error: LOST_TRACK_ERROR, interrupted: true, lostTrack: true }),
             state: 'stopped',
-            note: `Item ${item.n} is with LU Cloud, but its answer did not arrive (${failure.text ?? 'no reply'}). PNY keeps checking; it is charged only if it finishes.`,
+            note: `Item ${item.n} is with PNY Cloud, but its answer did not arrive (${failure.text ?? 'no reply'}). PNY keeps checking; it is charged only if it finishes.`,
           })
           return order
         }

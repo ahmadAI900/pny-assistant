@@ -6,7 +6,7 @@
 // more only when something was spent here: an answer ended, or an agent or
 // Code step reported its usage. Throttled, so a run of fast tool steps makes
 // a request every few seconds at most, and the last change is never lost.
-// LU Cloud's chat answers carry no credit balance, so there is no figure in
+// PNY Cloud's chat answers carry no credit balance, so there is no figure in
 // the answer to take instead (route.ts of the inference API sends only the
 // Flash headers).
 

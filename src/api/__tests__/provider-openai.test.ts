@@ -619,14 +619,14 @@ describe('OpenAIProvider', () => {
   })
 
   // Audit finding 17/36: the canned auth/rate-limit texts must be FALLBACKS —
-  // LU Cloud sends honest 403/429 bodies ("closed beta", "monthly credit
+  // PNY Cloud sends honest 403/429 bodies ("closed beta", "monthly credit
   // budget exhausted") that were being overwritten with dead-end guidance
   // ("Check Settings > Providers" — pny-cloud has no key field).
   describe('parseError server-message precedence', () => {
-    it('surfaces a 403 bare-string body verbatim (LU Cloud plan gate)', async () => {
-      const provider = new OpenAIProvider(makeConfig({ name: 'LU Cloud' }))
+    it('surfaces a 403 bare-string body verbatim (PNY Cloud plan gate)', async () => {
+      const provider = new OpenAIProvider(makeConfig({ name: 'PNY Cloud' }))
       vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
-        new Response(JSON.stringify({ error: 'LU Cloud is in closed beta (Max plan only)' }), { status: 403 })
+        new Response(JSON.stringify({ error: 'PNY Cloud is in closed beta (Max plan only)' }), { status: 403 })
       )
       try {
         await provider.listModels()
@@ -634,13 +634,13 @@ describe('OpenAIProvider', () => {
       } catch (thrown) {
         const e = asProviderError(thrown)
         expect(e.code).toBe('auth')
-        expect(e.message).toBe('LU Cloud is in closed beta (Max plan only)')
+        expect(e.message).toBe('PNY Cloud is in closed beta (Max plan only)')
       }
       vi.restoreAllMocks()
     })
 
     it('surfaces a 429 body verbatim (monthly credit budget)', async () => {
-      const provider = new OpenAIProvider(makeConfig({ name: 'LU Cloud' }))
+      const provider = new OpenAIProvider(makeConfig({ name: 'PNY Cloud' }))
       vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
         new Response(JSON.stringify({ error: 'monthly credit budget exhausted' }), { status: 429 })
       )
@@ -662,7 +662,7 @@ describe('OpenAIProvider', () => {
      * haengt es seit jeher an.
      */
     it('haengt das detail des Servers an den Satz', async () => {
-      const provider = new OpenAIProvider(makeConfig({ name: 'LU Cloud' }))
+      const provider = new OpenAIProvider(makeConfig({ name: 'PNY Cloud' }))
       vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
         new Response(
           JSON.stringify({ error: 'inference upstream error', detail: 'model qwen3-32b is warming up' }),
@@ -682,7 +682,7 @@ describe('OpenAIProvider', () => {
     })
 
     it('NEGATIVKONTROLLE: ohne detail bleibt der blanke Satz unveraendert', async () => {
-      const provider = new OpenAIProvider(makeConfig({ name: 'LU Cloud' }))
+      const provider = new OpenAIProvider(makeConfig({ name: 'PNY Cloud' }))
       vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
         new Response(JSON.stringify({ error: 'inference upstream error' }), { status: 422 }),
       )
@@ -719,7 +719,7 @@ describe('OpenAIProvider', () => {
     })
   })
 
-  // Audit finding 10: LU Cloud reasoning models stream thinking as
+  // Audit finding 10: PNY Cloud reasoning models stream thinking as
   // delta.reasoning_content / delta.reasoning — dropping it left the chat in
   // dead air for the whole reasoning phase.
   describe('native reasoning channel', () => {
@@ -765,7 +765,7 @@ describe('OpenAIProvider', () => {
     })
   })
 
-  // Audit finding P0: the LU Cloud proxy passes upstream 400 AND 422 through
+  // Audit finding P0: the PNY Cloud proxy passes upstream 400 AND 422 through
   // so the retry-without-the-knob path can engage; the retry only checked 400.
   describe('retry without reasoning knob', () => {
     it('retries a 422 without reasoning_effort', async () => {
@@ -815,7 +815,7 @@ describe('OpenAIProvider', () => {
   })
 
   // 2.5.8 — a model without function calling that gets a tool-augmented request
-  // makes LU Cloud answer 405 (some servers 400/422 with a
+  // makes PNY Cloud answer 405 (some servers 400/422 with a
   // tool/function message). parseError must tag that 'tools_unsupported' so the
   // chat layer shows a clean note instead of a raw status error / AbortError.
   describe('tools_unsupported (model without function calling)', () => {
@@ -829,7 +829,7 @@ describe('OpenAIProvider', () => {
     }]
 
     it('tags a 405 on a tool request as tools_unsupported', async () => {
-      const provider = new OpenAIProvider(makeConfig({ name: 'LU Cloud' }))
+      const provider = new OpenAIProvider(makeConfig({ name: 'PNY Cloud' }))
       vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response('', { status: 405 }))
       try {
         await provider.chatWithTools('some-model', [{ role: 'user', content: 'hi' }], toolDef)
@@ -844,7 +844,7 @@ describe('OpenAIProvider', () => {
     })
 
     it('keeps an honest server message but still tags tools_unsupported', async () => {
-      const provider = new OpenAIProvider(makeConfig({ name: 'LU Cloud' }))
+      const provider = new OpenAIProvider(makeConfig({ name: 'PNY Cloud' }))
       vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
         new Response(JSON.stringify({ error: { message: 'Function calling is not supported for this model' } }), { status: 400 })
       )
@@ -887,12 +887,12 @@ describe('OpenAIProvider', () => {
       vi.restoreAllMocks()
     })
 
-    // LU Cloud proxy (2.5.8 server): 400 with a structured top-level `code` and
+    // PNY Cloud proxy (2.5.8 server): 400 with a structured top-level `code` and
     // an honest `error` line. The proxy answers 400 now (was 502). The message
     // ("... can't run tools ...") has no standalone "tool" word for the regex,
     // so the structured code is what must tag it.
     it('tags the structured model_no_tools 400 body as tools_unsupported', async () => {
-      const provider = new OpenAIProvider(makeConfig({ name: 'LU Cloud' }))
+      const provider = new OpenAIProvider(makeConfig({ name: 'PNY Cloud' }))
       vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
         new Response(JSON.stringify({
           error: "Hermes 3 70B can't run tools or Agent/Code mode. Switch to a tool-capable model like Qwen3 30B.",
@@ -912,7 +912,7 @@ describe('OpenAIProvider', () => {
     })
 
     it('tags the structured model_no_vision 400 body as vision_unsupported', async () => {
-      const provider = new OpenAIProvider(makeConfig({ name: 'LU Cloud' }))
+      const provider = new OpenAIProvider(makeConfig({ name: 'PNY Cloud' }))
       vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
         new Response(JSON.stringify({
           error: "MythoMax L2 13B can't read images. Switch to a vision model.",
@@ -936,7 +936,7 @@ describe('OpenAIProvider', () => {
   // is what lets Agent/Code gate the 6 tool-less cloud models up front.
   describe('listModels supports_tools', () => {
     it('parses supports_tools:false and defaults missing to true', async () => {
-      const provider = new OpenAIProvider(makeConfig({ name: 'LU Cloud' }))
+      const provider = new OpenAIProvider(makeConfig({ name: 'PNY Cloud' }))
       vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
         new Response(JSON.stringify({
           data: [

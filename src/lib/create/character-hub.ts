@@ -102,7 +102,7 @@ export function familyLabel(family: string): string {
   return FAMILY_LABEL[family] ?? family
 }
 
-/** A trained or uploaded LoRA of LU Cloud. */
+/** A trained or uploaded LoRA of PNY Cloud. */
 export function hubFromCloud(lora: CloudLora): HubCharacter {
   const word = lora.source === 'uploaded' ? 'Uploaded' : 'Trained'
   return {
@@ -216,7 +216,7 @@ export function whatHeading(c: HubCharacter | null): string {
   return c ? `What should ${c.name} do?` : 'What should your character do?'
 }
 
-export const HUB_SWAP_SOON = 'Coming soon to your LU Cloud'
+export const HUB_SWAP_SOON = 'Coming soon to your PNY Cloud'
 export const HUB_JUST_PHOTO = 'Just use a photo'
 export const HUB_JUST_PHOTO_LINE = 'Enough for Swap and Motion. Nothing is saved.'
 export const HUB_LOCAL_LINE = 'Local runs on your own machine and costs nothing. Cloud prices in credits.'

@@ -1,10 +1,10 @@
 /**
  * 2.5.8 — per-model tool-calling (function-calling) capability cache.
  *
- * The LU Cloud inference catalog does not expose which hosted models support
+ * The PNY Cloud inference catalog does not expose which hosted models support
  * function calling, and local backends vary by model, so PNY optimistically
  * sends `tools` and lets the provider decide. When a tool-augmented request is
- * rejected for the tools themselves (LU Cloud returns HTTP 405,
+ * rejected for the tools themselves (PNY Cloud returns HTTP 405,
  * Ollama returns a "does not support tools" error), the UI catch site records
  * that model here as tools-unsupported so:
  *   - the chat model dropdown can flag it with a small marker, and
@@ -16,7 +16,7 @@
  * outcomes, never a synthetic call.
  */
 
-// v2 (2026-07-29): LU Cloud used to 405 on a `tools` payload for the
+// v2 (2026-07-29): PNY Cloud used to 405 on a `tools` payload for the
 // unrestricted models, so installs in the wild carry cached negatives for
 // Hermes, Euryale, MythoMax and friends. The server now serves those models
 // through its prompt transport, making every one of those entries a lie that

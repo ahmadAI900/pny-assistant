@@ -50,7 +50,7 @@ async function startWith(stored: Stored) {
 const onDisk = (): Stored => JSON.parse(localStorage.getItem(KEY)!).state
 
 const cloud = (name: string) => ({
-  name, model: name, size: 0, type: 'text' as const, provider: 'pny-cloud' as const, providerName: 'LU Cloud',
+  name, model: name, size: 0, type: 'text' as const, provider: 'pny-cloud' as const, providerName: 'PNY Cloud',
 }) as AIModel
 
 beforeEach(() => {

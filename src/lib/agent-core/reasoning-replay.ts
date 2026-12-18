@@ -5,7 +5,7 @@
  * Users report cloud models that call the same tool again and again. One root
  * cause sat in the wire format: all three agent loops kept the reasoning of a
  * step only for the screen and sent the assistant turn back with content and
- * tool_calls alone. The reasoners on LU Cloud (GLM 5.x, DeepSeek V3.2/V4,
+ * tool_calls alone. The reasoners on PNY Cloud (GLM 5.x, DeepSeek V3.2/V4,
  * Kimi K3, Qwen 3.x) are built for interleaved thinking: their chat templates
  * render `reasoning_content` of the assistant turns after the last user
  * message, so the model continues from its own plan after a tool result.
@@ -24,7 +24,7 @@
  * decision is.
  *
  * Only providers that ask for it send the field (ProviderConfig
- * `replayReasoning`, set by LU Cloud). An unknown message field is not
+ * `replayReasoning`, set by PNY Cloud). An unknown message field is not
  * something every OpenAI-compatible server forgives.
  */
 

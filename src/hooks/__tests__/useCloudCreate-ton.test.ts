@@ -178,7 +178,7 @@ describe('without the account switch (features.characterHub)', () => {
     useCharacterHubReleaseStore.setState({ fromMe: false, fromCatalog: false })
     swapReady([{ image: FOTO, role: '' }])
     await useCloudCreate().generate()
-    expect(useCreateStore.getState().error).toBe('Swap Character is coming soon to your LU Cloud.')
+    expect(useCreateStore.getState().error).toBe('Swap Character is coming soon to your PNY Cloud.')
     expect(steps).toEqual([])
     expect(submitted).toHaveLength(0)
   })

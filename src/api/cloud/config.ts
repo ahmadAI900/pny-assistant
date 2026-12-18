@@ -1,4 +1,4 @@
-// LU Cloud endpoints. The anon key is public by design (it only unlocks
+// PNY Cloud endpoints. The anon key is public by design (it only unlocks
 // RLS-guarded, user-scoped access); real authorization is the user's session
 // token. VITE_* overrides exist for developing against a local the web app server
 // (`VITE_PNY_CLOUD_URL=http://localhost:3000 npm run dev`).

@@ -112,7 +112,7 @@ describe('intent gating on a local MLX Mac (no ComfyUI)', () => {
   })
 
   it('the hosted-only tools AND the 2.5.8 lanes become cloud teasers', () => {
-    // Same locked pill + ", runs on LU Cloud" label the 2.6.0 bar already
+    // Same locked pill + ", runs on PNY Cloud" label the 2.6.0 bar already
     // uses — visible, honest, and it opens the teaser sheet on tap.
     // Swap Character (07.11.2026) is hosted-only like Erase, so it is a teaser
     // here too.

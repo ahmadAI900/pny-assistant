@@ -30,10 +30,10 @@ describe('the streamed-text frame', () => {
     frames.schedule(() => { bubble = partial })
     // The stream fails while the tab is hidden: no frame has run yet.
     frames.close()
-    bubble = 'LU Cloud ended this step: no data from the model for 90 seconds.'
+    bubble = 'PNY Cloud ended this step: no data from the model for 90 seconds.'
     // The tab is shown again, the frame queue drains.
     runFrames()
-    expect(bubble).toBe('LU Cloud ended this step: no data from the model for 90 seconds.')
+    expect(bubble).toBe('PNY Cloud ended this step: no data from the model for 90 seconds.')
   })
 
   it('writes at most once per frame while streaming, with the latest text', () => {

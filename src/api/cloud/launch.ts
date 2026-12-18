@@ -1,5 +1,5 @@
 // GET /api/launch/seats — the public, unauthenticated founding-wave seat count
-// behind the one-time "LU Cloud is here" popup. The server sends `no-store`, so
+// behind the one-time "PNY Cloud is here" popup. The server sends `no-store`, so
 // we read it LIVE on every popup open and deliberately never cache it: a
 // dismissed-then-reshown popup (or a later build) always reflects the real
 // remaining seats, never a stale or guessed number. Same origin as the rest of
@@ -47,7 +47,7 @@ export interface LaunchCopy {
  *  number. Pure and exported so the state matrix is unit-tested. */
 export function launchCopy(seats: LaunchSeats | null, now: number): LaunchCopy {
   if (!seats) {
-    return { title: 'LU Cloud is here', detail: 'Limited founding spots available.' }
+    return { title: 'PNY Cloud is here', detail: 'Limited founding spots available.' }
   }
   const days = waveDays(seats.nextWaveAt, now)
   const opens = days !== null ? `Opens to everyone in ${days} ${days === 1 ? 'day' : 'days'}.` : ''
@@ -59,8 +59,8 @@ export function launchCopy(seats: LaunchSeats | null, now: number): LaunchCopy {
   }
   if (seats.cap != null && seats.remaining != null) {
     const spots = `${seats.remaining} of ${seats.cap} founding spots left this week.`
-    return { title: 'LU Cloud is here', detail: opens ? `${spots} ${opens}` : spots }
+    return { title: 'PNY Cloud is here', detail: opens ? `${spots} ${opens}` : spots }
   }
   // Uncapped → omit the spots copy entirely (never "null spots").
-  return { title: 'LU Cloud is here', detail: opens }
+  return { title: 'PNY Cloud is here', detail: opens }
 }

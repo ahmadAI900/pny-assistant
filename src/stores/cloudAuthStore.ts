@@ -1,4 +1,4 @@
-// LU Cloud account state. Deliberately NOT persisted: the session itself
+// PNY Cloud account state. Deliberately NOT persisted: the session itself
 // lives in the OS keychain (api/cloud/supabase.ts storage adapter) and
 // user/tier/quota are re-derived from /api/me + /api/jobs/quota on boot —
 // a persisted copy could only ever be stale.

@@ -61,7 +61,7 @@ describe('Animate: end image', () => {
   })
   // W6-API (30.10.2026): the server's catalogue marks the models that take an
   // end image. Without the field (a server from before W6) none is offered.
-  it('LU Cloud: a model the catalogue marks takes one, the others name those', () => {
+  it('PNY Cloud: a model the catalogue marks takes one, the others name those', () => {
     useCloudCatalogStore.setState({ models: neuerServer().map((m) => (m.id === 'seedance-2.5-spicy' || m.id === 'wan-3.0' ? { ...m, end_image: true } : m)) })
     animateWith(A14B, 'wan')
     useCreateStore.setState({ backend: 'cloud', cloudVideoModel: 'seedance-2.5-spicy' })
@@ -79,13 +79,13 @@ describe('Animate: end image', () => {
     expect(cloudEndFrameHint([m('A'), m('B')])).toBe('This model starts from one image. These also end on your image: A, B.')
     expect(cloudEndFrameHint([m('A'), m('B'), m('C'), m('D'), m('E'), { label: 'F' }])).toBe('This model starts from one image. These also end on your image: A, B, C and 2 more.')
   })
-  it('LU Cloud before W6: no model offers one, the line says where it works', () => {
+  it('PNY Cloud before W6: no model offers one, the line says where it works', () => {
     useCloudCatalogStore.setState({ models: neuerServer() })
     animateWith(A14B, 'wan')
     useCreateStore.setState({ backend: 'cloud', cloudVideoModel: 'seedance-2.5-spicy' })
     render(<EndImageSlot />)
     expect(screen.queryByTestId('end-image-add')).toBeNull()
-    expect(screen.getByTestId('end-image-unsupported').textContent).toContain('The LU Cloud video models here start from one image.')
+    expect(screen.getByTestId('end-image-unsupported').textContent).toContain('The PNY Cloud video models here start from one image.')
   })
   it('a removed start image takes the end image with it', () => {
     animateWith(A14B, 'wan')
@@ -130,7 +130,7 @@ describe('Image tab: reference images', () => {
     expect(screen.getByTestId('image-references').querySelector('[data-not-sent="true"]')).toBeTruthy()
     expect(screen.getByTestId('image-references-line').textContent).toContain('Krea 2 (style), Qwen-Image 2.1 and FLUX.2')
   })
-  it('LU Cloud points to Edit', () => {
+  it('PNY Cloud points to Edit', () => {
     imageWith('krea2_turbo_int8_convrot.safetensors', 'krea2')
     useCreateStore.setState({ backend: 'cloud', imageReferences: [PIC] })
     render(<ImageReferenceStrip />)

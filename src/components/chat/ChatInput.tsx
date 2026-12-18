@@ -353,7 +353,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
   const cloudMode = useSettingsStore((s) => s.settings.appMode) === 'cloud'
   const activeModel = useModelStore((s) => s.activeModel)
   const activeModelMeta = useModelStore((s) => s.models.find((m) => m.name === s.activeModel))
-  // Server-declared capability (LU Cloud carries thinkMode from /models) wins
+  // Server-declared capability (PNY Cloud carries thinkMode from /models) wins
   // over the local name-heuristic; 'always' renders the toggle locked on.
   const thinkMode = activeModelMeta && 'thinkMode' in activeModelMeta ? activeModelMeta.thinkMode : undefined
   const thinkLockedOn = thinkMode === 'always'
@@ -1378,7 +1378,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
             </span>
           )}
 
-          {/* What is left of the LU Cloud credits (3.1.7), right after the
+          {/* What is left of the PNY Cloud credits (3.1.7), right after the
               money state it belongs to. On this row and not in the session
               strip above: a new chat has no strip yet, and that is exactly
               where a user starts. Plain figure, no frame; null for a local

@@ -1178,7 +1178,7 @@ export function useCreate() {
     })
     // "Improve my prompt": the chat model the user picked rewrites the prompt
     // for this model before the run. Local chat models run on this machine,
-    // LU Cloud ones are billed like chat. The field itself is never touched:
+    // PNY Cloud ones are billed like chat. The field itself is never touched:
     // the run uses `prompt`, the gallery keeps both. A rewrite that fails never
     // stops the run, it goes on with the user's own prompt.
     let prompt = scenePrompt

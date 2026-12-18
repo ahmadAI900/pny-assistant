@@ -8,7 +8,7 @@
  *
  * It did not. `pullEmbeddingModel` sent everyone who is not on the managed
  * built-in engine to `ollama pull`. On a box with LM Studio, a plain
- * openai-compat backend, or nothing but LU Cloud, there is no Ollama to pull
+ * openai-compat backend, or nothing but PNY Cloud, there is no Ollama to pull
  * from, so the card spun and changed nothing. The bundled GGUF is the lane
  * api/rag.ts would take there anyway, so that is where the install goes.
  *

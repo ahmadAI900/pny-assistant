@@ -6,7 +6,7 @@
  *
  * The measured frame (r10n-q1-11-jan-hinzu.png): Settings, AI Backends, Add
  * Provider, entry "Jan" (http://localhost:1337/v1). Afterwards the list holds
- * Jan (LOCAL) and LU Cloud. The Built-in Engine card is gone, together with
+ * Jan (LOCAL) and PNY Cloud. The Built-in Engine card is gone, together with
  * the BUILT-IN ENGINE (EXPERT) section, and nothing on the Jan card says where
  * the built-in engine went.
  *

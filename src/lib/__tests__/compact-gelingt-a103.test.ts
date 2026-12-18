@@ -1,6 +1,6 @@
 /**
  * A103 (web log 07.12.2026): the auto-compaction of the desktop app never
- * went through in LU Cloud and was billed every time. 37 of 37 summary calls
+ * went through in PNY Cloud and was billed every time. 37 of 37 summary calls
  * ended on `length`:
  *
  *  a) models that always reason (GLM 5.3, Abliterated Large V2): `content`

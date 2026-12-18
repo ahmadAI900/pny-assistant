@@ -32,11 +32,11 @@ export interface ProviderConfig {
   apiKey: string        // Encrypted in store. Empty string for local providers.
   isLocal: boolean      // true for Ollama, LM Studio, vLLM, no API key needed
   // CA (13.11.2026): send an assistant step's own reasoning back as
-  // `reasoning_content` (lib/agent-core/reasoning-replay.ts). Set by LU Cloud,
+  // `reasoning_content` (lib/agent-core/reasoning-replay.ts). Set by PNY Cloud,
   // whose reasoners need it between tool calls. Undefined = not sent.
   replayReasoning?: boolean
   // Headers this client adds to every request of the slot, set in memory by
-  // LU Cloud only (pny-cloud-provider.ts), never stored. Undefined = none.
+  // PNY Cloud only (pny-cloud-provider.ts), never stored. Undefined = none.
   clientHeaders?: Record<string, string>
   // Built-in engine (2.5.7): the app manages this OpenAI-compatible backend's
   // lifecycle itself (bundled llama-server on 127.0.0.1:8127). When true the UI
@@ -99,6 +99,9 @@ export interface ProviderPreset {
   isLocal: boolean
   placeholder?: string  // API key placeholder hint
   managed?: boolean     // App-managed lifecycle (built-in engine). See ProviderConfig.managed.
+  // The provider (or its free tier) offers models that cost nothing. The
+  // Add Provider list says so; the model picker then marks the rows.
+  freeTier?: boolean
 }
 
 export const PROVIDER_PRESETS: ProviderPreset[] = [
@@ -131,8 +134,12 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
   { id: 'magnitude', name: 'Magnitude', providerId: 'openai', baseUrl: 'http://127.0.0.1:10100/inference/v1', isLocal: true },
 
   // ── Cloud providers (API key required) ───────────────────
-  { id: 'openrouter', name: 'OpenRouter', providerId: 'openai', baseUrl: 'https://openrouter.ai/api/v1', isLocal: false, placeholder: 'sk-or-...' },
-  { id: 'groq', name: 'Groq', providerId: 'openai', baseUrl: 'https://api.groq.com/openai/v1', isLocal: false, placeholder: 'gsk_...' },
+  { id: 'openrouter', name: 'OpenRouter', providerId: 'openai', baseUrl: 'https://openrouter.ai/api/v1', isLocal: false, placeholder: 'sk-or-...', freeTier: true },
+  { id: 'groq', name: 'Groq', providerId: 'openai', baseUrl: 'https://api.groq.com/openai/v1', isLocal: false, placeholder: 'gsk_...', freeTier: true },
+  // OpenCode Zen (opencode.ai): one OpenAI-compatible gateway in front of many
+  // vendors. Some models are zero-cost (`-free` in the id) and the gateway
+  // serves those without a key, so it belongs in the free-tier group.
+  { id: 'opencode', name: 'OpenCode Zen', providerId: 'openai', baseUrl: 'https://opencode.ai/zen/v1', isLocal: false, placeholder: 'API key', freeTier: true },
   { id: 'together', name: 'Together', providerId: 'openai', baseUrl: 'https://api.together.xyz/v1', isLocal: false, placeholder: 'tok_...' },
   { id: 'deepseek', name: 'DeepSeek', providerId: 'openai', baseUrl: 'https://api.deepseek.com/v1', isLocal: false, placeholder: 'sk-...' },
   { id: 'mistral', name: 'Mistral', providerId: 'openai', baseUrl: 'https://api.mistral.ai/v1', isLocal: false, placeholder: 'sk-...' },
@@ -148,12 +155,12 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
 
 export interface ProviderModel {
   flash?: import('../../lib/flash-ui').FlashPolicy
-  /** Gemessenes Inhaltsverhalten aus dem Server-Katalog (LU Cloud /models
+  /** Gemessenes Inhaltsverhalten aus dem Server-Katalog (PNY Cloud /models
    *  `unfiltered`), nie aus dem Modellnamen geraten. 'full' = das Modell
    *  antwortet ohne Ablehnung. Fehlt das Feld, ist nichts gemessen und nichts
    *  versprochen. */
   unfiltered?: 'full' | 'partial'
-  /** Die zweite Marke des Katalogs (LU Cloud /models `unrestricted`): vom
+  /** Die zweite Marke des Katalogs (PNY Cloud /models `unrestricted`): vom
    *  Hersteller ohne Ablehnungsschicht herausgegeben. Nur Anzeige. */
   unrestricted?: boolean
   /** The name the catalogue route itself gives the model (`name`), kept only
@@ -165,6 +172,9 @@ export interface ProviderModel {
   name: string          // Display name
   provider: ProviderId
   providerName: string  // "OpenRouter", "Ollama", "Anthropic" etc.
+  /** Costs nothing to use: a free-tier row (OpenRouter `:free`, OpenCode
+   *  `-free`, Groq) or a catalogue pricing of zero (lib/free-models). */
+  free?: boolean
   /** GitHub #173: the additional OpenAI-compatible entry this row came from.
    *  Absent for the original slot and every other provider. */
   entryId?: string
@@ -177,11 +187,11 @@ export interface ProviderModel {
   /** The server's `limited_capacity`: the model has little room for all
    *  customers together. The picker notes it. Absent = no. */
   limitedCapacity?: boolean
-  /** Think-button capability (LU Cloud /models `think` field): 'toggle' shows
+  /** Think-button capability (PNY Cloud /models `think` field): 'toggle' shows
    *  the switch, 'always' reasons regardless, 'never' hides it. Absent =
    *  fall back to the local name-heuristic. */
   thinkMode?: 'toggle' | 'always' | 'never'
-  /** The reasoning rungs this model really accepts, ascending (LU Cloud
+  /** The reasoning rungs this model really accepts, ascending (PNY Cloud
    *  /models `reasoning_effort_levels`). Absent on every other backend and on
    *  a server that predates the field, and absent means no effort control and
    *  the old fixed behaviour. See lib/effort.ts. */
@@ -201,7 +211,7 @@ export interface ProviderModel {
    *  one, so the model picker can leave the figure empty. */
   declaredContext?: number
   /** What the model draws per one million tokens, in credits, input and output
-   *  apart (LU Cloud /models `credit_rates`, from the meter's own price
+   *  apart (PNY Cloud /models `credit_rates`, from the meter's own price
    *  source). Credits per token count only, never a money amount. Absent on a
    *  server that does not send the field. */
   creditRates?: CreditRates
@@ -318,7 +328,7 @@ export interface ChatOptions {
    * A JSON schema the answer must match, for a caller that parses the answer
    * as one JSON object (the computer control executor). Sent as the server's
    * own constrained output where one exists: `response_format` on an
-   * OpenAI-compatible server, `format` on Ollama. LU Cloud and Anthropic
+   * OpenAI-compatible server, `format` on Ollama. PNY Cloud and Anthropic
    * ignore it, and the caller's parser has to cope with free text anyway.
    * Read by chatWithTools only.
    */
@@ -376,7 +386,7 @@ export interface ChatStreamChunk {
    *  prompt_cache_hit_tokens). CA, 14.11.2026. */
   cachedPromptCount?: number
   evalDurationMs?: number // generation time in ms (excludes prompt eval + load)
-  /** How LU Cloud billed this request (`x-lu-chat-billing`): 'flash' drew no
+  /** How PNY Cloud billed this request (`x-lu-chat-billing`): 'flash' drew no
    *  credits. Absent on every other backend and when the header was missing. */
   billing?: ChatBilling
 }
@@ -416,7 +426,7 @@ export interface ProviderClient {
   /** Non-streaming chat with tool calling support. The optional
    *  promptEvalCount/evalCount carry real token usage (consumed context) so
    *  the agent/code TokenCounter can show the true fill, not a char/4 estimate.
-   *  `thinking` carries native model reasoning (Ollama thinking field, LU Cloud
+   *  `thinking` carries native model reasoning (Ollama thinking field, PNY Cloud
    *  reasoning_content). */
   chatWithTools(
     model: string,

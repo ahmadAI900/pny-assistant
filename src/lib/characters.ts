@@ -9,7 +9,7 @@
 //
 //   CharacterRef      { id, name, triggerWord, family }
 //                     id: 'local:<file>' (ComfyUI loras), 'mlx:<file>' (Mac
-//                     LoRA folder) or the LU Cloud id. family: the ModelType
+//                     LoRA folder) or the PNY Cloud id. family: the ModelType
 //                     'zimage' for a local character. The cloud shelf keeps
 //                     the server's own word ('z-image', 'flux', ...), because
 //                     the cloud run picks its endpoint by it.
@@ -200,7 +200,7 @@ export async function characterStartImage(
   deps: CharacterStartImageDeps,
 ): Promise<ImageRef> {
   const file = characterLoraFile(ref)
-  if (!file) throw new Error(`"${ref.name}" is an LU Cloud character. Local video runs need a character trained on this machine.`)
+  if (!file) throw new Error(`"${ref.name}" is an PNY Cloud character. Local video runs need a character trained on this machine.`)
   const base = characterBaseModel(file, deps.models, deps.currentModel ?? '')
   if (!base) {
     throw new Error(`"${ref.name}" was trained for Z Image, and no Z Image model is installed. Get one in the Model Manager to use it.`)

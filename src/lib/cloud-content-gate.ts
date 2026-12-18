@@ -1,5 +1,5 @@
 /**
- * One gate in front of every way content goes to LU Cloud outside the chat
+ * One gate in front of every way content goes to PNY Cloud outside the chat
  * send: dictation, read-aloud through the cloud voice, the memory sync
  * (durchsicht-mobile M1).
  *
@@ -26,7 +26,7 @@ export function installCloudContentGate(next: CloudContentGate): () => void {
   }
 }
 
-/** May content go to LU Cloud, without asking anybody. */
+/** May content go to PNY Cloud, without asking anybody. */
 export function cloudContentConsented(): boolean {
   try {
     return gate ? gate.has() : true
@@ -35,7 +35,7 @@ export function cloudContentConsented(): boolean {
   }
 }
 
-/** May content go to LU Cloud. Asks the user when the answer is still open. */
+/** May content go to PNY Cloud. Asks the user when the answer is still open. */
 export async function cloudContentAllowed(): Promise<boolean> {
   if (!gate) return true
   try {
@@ -48,7 +48,7 @@ export async function cloudContentAllowed(): Promise<boolean> {
 
 /** Thrown by a cloud call that was stopped because the user has not agreed. */
 export class CloudConsentError extends Error {
-  constructor(message = 'Nothing was sent. LU Cloud needs your consent first.') {
+  constructor(message = 'Nothing was sent. PNY Cloud needs your consent first.') {
     super(message)
     this.name = 'CloudConsentError'
   }

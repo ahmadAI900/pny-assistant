@@ -108,7 +108,7 @@ export interface VoiceThinkingInput {
  *     for a model without the capability too, and the name of a model says
  *     too little about whether it reasons (a build that reasons inside its
  *     answer reports no capability at all).
- *   - LU Cloud: the same off switch, for a model that can switch.
+ *   - PNY Cloud: the same off switch, for a model that can switch.
  *   - A local OpenAI-compatible server (PNY Engine, LM Studio, llama.cpp):
  *     the off switch plus `enable_thinking: false` for the model's own chat
  *     template, which is the knob such a server really reads.
@@ -218,9 +218,9 @@ export async function resolveVoiceBrain(activeModel: string | null | undefined, 
     try {
       token = await getAccessToken()
     } catch (error) {
-      throw new VoiceBrainError('model-error', error instanceof Error ? error.message : 'LU Cloud is unreachable. Check your connection.')
+      throw new VoiceBrainError('model-error', error instanceof Error ? error.message : 'PNY Cloud is unreachable. Check your connection.')
     }
-    if (!token) throw new VoiceBrainError('signed-out', 'Sign in to your LU Cloud account to use a cloud model for voice.')
+    if (!token) throw new VoiceBrainError('signed-out', 'Sign in to your PNY Cloud account to use a cloud model for voice.')
     // Pinned, never read from the provider store: the token is a live bearer
     // and must not follow a tampered base URL (same rule as PnyCloudProvider).
     baseUrl = `${CLOUD_BASE}/api/inference/v1`
@@ -279,7 +279,7 @@ export async function resolveVoiceBrain(activeModel: string | null | undefined, 
   } else {
     throw new VoiceBrainError(
       'unsupported-model',
-      'Voice needs a model with an OpenAI-compatible endpoint. Pick a local model, an OpenAI-compatible provider or an LU Cloud model in Chat.',
+      'Voice needs a model with an OpenAI-compatible endpoint. Pick a local model, an OpenAI-compatible provider or an PNY Cloud model in Chat.',
     )
   }
 

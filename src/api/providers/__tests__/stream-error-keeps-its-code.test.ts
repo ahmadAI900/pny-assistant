@@ -1,5 +1,5 @@
 /**
- * LU Cloud ends a step it will not let run on with an SSE error chunk
+ * PNY Cloud ends a step it will not let run on with an SSE error chunk
  * (lu-labs.ai inference route, 30.09.2026): `stalled_dead` after 90 s without
  * a byte, `stalled_runaway` after 10 minutes without visible output. The
  * provider used to throw a bare Error, the code was lost, and the agent's
@@ -39,7 +39,7 @@ async function streamError(code: string): Promise<unknown> {
   )
   const { OpenAIProvider } = await import('../openai-provider')
   const config: ProviderConfig = {
-    id: 'openai', name: 'LU Cloud', enabled: true, apiKey: 'x', baseUrl: 'https://lu-labs.test/api/inference/v1', isLocal: false,
+    id: 'openai', name: 'PNY Cloud', enabled: true, apiKey: 'x', baseUrl: 'https://lu-labs.test/api/inference/v1', isLocal: false,
   }
   const p = new OpenAIProvider(config)
   try {
@@ -65,7 +65,7 @@ describe('a stream error chunk keeps its code', () => {
   })
 })
 
-describe('a request without streaming that LU Cloud ended as a runaway', () => {
+describe('a request without streaming that PNY Cloud ended as a runaway', () => {
   it('is sent once, thrown with its code, and terminal', async () => {
     vi.resetModules()
     const calls: string[] = []
@@ -82,7 +82,7 @@ describe('a request without streaming that LU Cloud ended as a runaway', () => {
     )
     const { OpenAIProvider } = await import('../openai-provider')
     const p = new OpenAIProvider({
-      id: 'openai', name: 'LU Cloud', enabled: true, apiKey: 'x', baseUrl: 'https://lu-labs.test/api/inference/v1', isLocal: false,
+      id: 'openai', name: 'PNY Cloud', enabled: true, apiKey: 'x', baseUrl: 'https://lu-labs.test/api/inference/v1', isLocal: false,
     })
     const err = await p.chatWithTools('google/gemma-4-26B-A4B-it', [{ role: 'user', content: 'go' }], []).then(
       () => { throw new Error('did not throw') },

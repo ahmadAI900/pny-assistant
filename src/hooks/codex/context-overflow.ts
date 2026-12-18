@@ -24,7 +24,7 @@ export interface ContextOverflow {
 }
 
 // llama.cpp / the built-in engine, LM Studio, vLLM and OpenAI-style servers,
-// Anthropic via LU Cloud, and Ollama's own wording, in that order.
+// Anthropic via PNY Cloud, and Ollama's own wording, in that order.
 const OVERFLOW = /exceed(?:s|ed)? the available context|exceed_context_size|context length of only|context the overflows|maximum context length|context[_ ]length[_ ]exceeded|prompt is too long|input length exceeds the (?:maximum )?context/i
 
 const num = (text: string, re: RegExp): number | undefined => {

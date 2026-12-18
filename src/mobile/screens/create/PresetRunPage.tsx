@@ -355,7 +355,7 @@ export default function PresetRunPage() {
   const wanted = guidedPresetById(id, { adult: adultPresetsAllowed() })
   const s = useGuided()
   // G47: the last step was booked and its poll gave up with the job left in the ledger, so it
-  // runs on at LU Cloud: no "Try again". Held until the next run or a dismiss, also after the job
+  // runs on at PNY Cloud: no "Try again". Held until the next run or a dismiss, also after the job
   // lands, so the same error never turns into a second paid run.
   const booked = !runBusy(s) && s.booked !== null
   const createBusy = useCreateStore((c) => c.isGenerating)

@@ -33,7 +33,7 @@ it('a timed-out submit goes out again with the same request id, and the replay i
 
 it('a lost connection and a gateway error are retried too, a real refusal is not', async () => {
   cloudFetch
-    .mockRejectedValueOnce(new CloudJobError('Could not reach the LU Cloud server.', 0))
+    .mockRejectedValueOnce(new CloudJobError('Could not reach the PNY Cloud server.', 0))
     .mockResolvedValueOnce(new Response('bad gateway', { status: 502 }))
     .mockResolvedValueOnce(ok({ id: 'job-2', quota: { cost: 300 } }))
   const done = submitCloudJob({ ...submit, params: { op: 'generate', client_request_id: '11111111-2222-4333-8444-555555555555' } })

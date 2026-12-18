@@ -1,4 +1,4 @@
-// LU Cloud account panel (Settings → General). Signed out: inline
+// PNY Cloud account panel (Settings → General). Signed out: inline
 // email+password sign-in/sign-up. Signed in: email, tier, credits/token
 // meters, manage-subscription (system browser), sign out. Enabling the cloud
 // axis everywhere else (Create backend toggle, pny-cloud chat provider) hangs

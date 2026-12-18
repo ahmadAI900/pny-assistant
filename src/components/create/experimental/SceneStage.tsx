@@ -2,7 +2,7 @@
 // stage of the tab until a result is on it. Without a clip the drop field;
 // with one the scene and its first frame side by side, centred on the axis of
 // the prompt window, and right below them the open field for the customer's
-// own first frame: an image dropped or picked, or (on LU Cloud) one generated
+// own first frame: an image dropped or picked, or (on PNY Cloud) one generated
 // from the prompt on the frame taken from the clip, so the layout stays. An
 // own frame takes the place of the taken one; its X brings the taken one back.
 //
@@ -45,7 +45,7 @@ function Media({ caption, children, ratio }: { caption: ReactNode; children: Rea
 }
 
 /** The open field under the previews: the customer's own first frame,
- *  dropped, picked or (on LU Cloud) generated from the prompt. */
+ *  dropped, picked or (on PNY Cloud) generated from the prompt. */
 function OwnFrame({ videoUrl, first, model }: {
   videoUrl: string
   first: { videoUrl: string; url: string; width: number; height: number } | null
@@ -155,7 +155,7 @@ function OwnFrame({ videoUrl, first, model }: {
           </p>
         : <p className="t-body text-gray-500" data-scene-own-hint>{cloud ? 'Add your scene to generate one.' : 'Optional. Your PC starts the clip from it.'}</p>)}
       {!busy && videoUrl && cloud && noPrompt && <p className="t-body text-gray-500" data-scene-own-hint>Write a prompt to generate.</p>}
-      {!cloud && videoUrl && !own && <p className="t-body text-gray-500" data-scene-own-hint>Generating a first frame runs on LU Cloud. Switch to Cloud for it.</p>}
+      {!cloud && videoUrl && !own && <p className="t-body text-gray-500" data-scene-own-hint>Generating a first frame runs on PNY Cloud. Switch to Cloud for it.</p>}
       {own && model && cloud && !sceneReadsFrame(model) && <p className="t-body text-gray-500">{modelLabel(model)} reads no first frame.</p>}
       {error && <p className="t-body text-red-300" role="alert">{error}</p>}
     </div>

@@ -32,8 +32,8 @@ export const REMOTE_CREATE_EVENT = 'remote-create-job'
 
 export type RemoteCreateKind = LaneKind
 
-/** 3D (3.1.0) is made in LU Cloud only in v1, never on the user's computer. */
-export const THREE_D_NOT_ON_COMPUTER = '3D models are made in LU Cloud, not on your computer.'
+/** 3D (3.1.0) is made in PNY Cloud only in v1, never on the user's computer. */
+export const THREE_D_NOT_ON_COMPUTER = '3D models are made in PNY Cloud, not on your computer.'
 export type RemoteCreateTool = 'mlx' | 'comfyui'
 
 export interface RemoteCreateJob {

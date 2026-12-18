@@ -26,7 +26,7 @@ export const BETA_FEATURES: Partial<Record<BetaFeature, string>> = {
   'create-in-chat':
     'Beta: Create in chat is new. A small chat model often gets an order wrong, so read the order before you press Start.',
   'direct-models':
-    'Beta: these models are new in LU Cloud. How they hold up when many people use them at once is not measured yet.',
+    'Beta: these models are new in PNY Cloud. How they hold up when many people use them at once is not measured yet.',
   // 3.0.9 P8 (David, 29.10.2026): the style mode runs, but a short run did
   // not learn a clear style in our test. More steps are not measured yet.
   'style-training':

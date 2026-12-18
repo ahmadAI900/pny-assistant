@@ -46,7 +46,7 @@ import type { PocketMiss } from "../lib/read-aloud";
 import { offerDeclined, startReadAloudSetup } from "../stores/readAloudSetupStore";
 
 /**
- * Whether dictation and read-aloud go through LU Cloud.
+ * Whether dictation and read-aloud go through PNY Cloud.
  *
  * On the desktop that follows the app mode: a user in local mode has Whisper
  * and Piper and must not be billed for a sentence. A phone has neither, so
@@ -527,7 +527,7 @@ export function externalTtsFallbackReason(err: unknown, systemVoice: boolean): s
 /**
  * Read-aloud on a phone.
  *
- * LU Cloud first, when the account can use it. If that fails, the system voice
+ * PNY Cloud first, when the account can use it. If that fails, the system voice
  * (Web Speech) where the WebView has one, and a sentence that says so. No
  * Piper, no external engine, no probe of either: the commands behind them are
  * stubs on a phone, and their messages ("Piper is installed but not
@@ -549,7 +549,7 @@ export async function speakOnPhone(text: string, streaming: boolean, cloudVoice:
     store.setTtsFallbackReason(MOBILE_TEXT.readAloudNeedsCloud);
     return;
   }
-  // The text goes to LU Cloud only with the consent of the user (M1). A tap
+  // The text goes to PNY Cloud only with the consent of the user (M1). A tap
   // on Read aloud asks; an answer that is read by itself (streaming) never
   // opens a sheet on its own, it stays with the system voice or says why.
   if (cloudVoice && !(streaming ? cloudContentConsented() : await cloudContentAllowed())) {
@@ -746,7 +746,7 @@ export function useVoice() {
         store.setSttError(MOBILE_TEXT.dictationNeedsCloud);
         return false;
       }
-      // Asked before the microphone opens: a recording goes to LU Cloud only
+      // Asked before the microphone opens: a recording goes to PNY Cloud only
       // with the consent of the user (M1). Always yes on a desktop.
       if (cloudVoice && !(await cloudContentAllowed())) {
         store.setSttError(MOBILE_TEXT.dictationNeedsConsent);
@@ -900,7 +900,7 @@ export function useVoice() {
   const speakInternal = useCallback(
     async (text: string, streaming: boolean) => {
       // A phone has no Piper and no external engine process: its own, shorter
-      // road (LU Cloud, then the system voice, never a local probe).
+      // road (PNY Cloud, then the system voice, never a local probe).
       if (!hasLocalVoice()) return speakOnPhone(text, streaming, cloudVoice);
       if (!store.ttsEnabled) return;
       // An external HTTP engine (#58) needs a configured URL; Piper needs to be

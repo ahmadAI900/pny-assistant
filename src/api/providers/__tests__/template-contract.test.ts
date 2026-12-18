@@ -306,7 +306,7 @@ describe('the body that leaves for each kind of endpoint', () => {
   })
 
   it('NEGATIVE CONTROL: a cloud endpoint is never rewritten', async () => {
-    // LU Cloud validates the OpenAI tool shape strictly: the
+    // PNY Cloud validates the OpenAI tool shape strictly: the
     // assistant tool_calls and the matching tool_call_id must both survive.
     const sent = await sendVia(
       { baseUrl: 'https://api.example-cloud.com/v1', isLocal: false }, [], false,

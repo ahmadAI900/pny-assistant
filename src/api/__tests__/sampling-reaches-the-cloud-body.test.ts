@@ -1,5 +1,5 @@
 /**
- * Which of the sampling values really reach an LU Cloud request.
+ * Which of the sampling values really reach an PNY Cloud request.
  *
  * A project note said "the temperature slider writes to settings.n and has no
  * effect in the cloud". Both halves are wrong, and the note is what sent this
@@ -21,7 +21,7 @@
  * compatible body has no field for it: it is read by ollama-provider.ts:150
  * and anthropic-provider.ts:320 and dropped by openai-provider, which never
  * looks at `options.topK` at all, so it works on Ollama and Anthropic and is
- * inert on every OpenAI-protocol backend, LU Cloud and this app's own engine
+ * inert on every OpenAI-protocol backend, PNY Cloud and this app's own engine
  * included. Since R5-13 it is not in the per-chat popup at all, only a
  * Settings-page control that useChat.ts still forwards unconditionally.
  *
@@ -46,7 +46,7 @@ import { DEFAULT_SETTINGS } from '../../lib/constants'
 vi.mock('../cloud/supabase', () => ({ getAccessToken: async () => 'session-token-abc' }))
 
 const config: ProviderConfig = {
-  id: 'pny-cloud', name: 'LU Cloud', enabled: true,
+  id: 'pny-cloud', name: 'PNY Cloud', enabled: true,
   baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false,
 }
 
@@ -173,7 +173,7 @@ describe('what an UNTOUCHED value does NOT put on the wire', () => {
     expect(body.top_p).toBeUndefined() // still untouched
   })
 
-  // A33 (3.0.8): the customer's 1.9 went to LU Cloud with no top_p and no
+  // A33 (3.0.8): the customer's 1.9 went to PNY Cloud with no top_p and no
   // top_k, the upstream read top_p 1.0, and every answer was noise.
   it('above temperature 1 the body carries top_p 0.9, even with top P untouched', async () => {
     const body = await cloudBody({ temperature: 1.4 })

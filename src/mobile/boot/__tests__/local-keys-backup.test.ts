@@ -74,7 +74,7 @@ const NOT_IN_BACKUP: Record<string, string> = {
   'pny-remote-notices': 'the switch for notices of the computer, on by default and set again with one tap',
   'pny-remote-notices-offered': 'the question for notices was put once; on a restored phone the system has its own answer, and the switch asks again',
   'pny-create-computer-tool': 'the last picked tool of Create on My computer, picked again with one tap',
-  'pny-create-source': 'the last picked source in Create (LU Cloud or My computer), picked again with one tap',
+  'pny-create-source': 'the last picked source in Create (PNY Cloud or My computer), picked again with one tap',
   // Not localStorage at all.
   'pny-mobile-settings-mirror': 'name of the IndexedDB copy of the settings',
   'pny-computer-media': 'name of the IndexedDB of results from the computer; they stay on the computer',

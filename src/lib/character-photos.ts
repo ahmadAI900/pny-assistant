@@ -7,7 +7,7 @@
 // (src-tauri/src/commands/character_files.rs). The backend hands out the best
 // photos (the largest first) as copies of at most 1024 pixels, and none when
 // the set is gone or belongs to another file of the same name, for example a
-// character brought in from LU Cloud.
+// character brought in from PNY Cloud.
 import { backendCall, isTauri } from '../api/backend'
 import { MAX_CHARACTER_PHOTOS } from './edit-references'
 import { dataUrlToBlob } from './render/data-url'

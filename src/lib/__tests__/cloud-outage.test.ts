@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * 3.0.8, A28: the LU Cloud outage line. The server's answer at
+ * 3.0.8, A28: the PNY Cloud outage line. The server's answer at
  * GET /api/app/status, read only while somebody is signed in, and the
  * sentence a failed cloud request reads while an outage is announced.
  *
@@ -42,7 +42,7 @@ afterEach(() => {
 
 describe('the answer', () => {
   it('reads the desktop half of the contract', () => {
-    expect(parseAppStatus(answer(true, 'LU Cloud is down.'))).toEqual({ active: true, message: 'LU Cloud is down.' })
+    expect(parseAppStatus(answer(true, 'PNY Cloud is down.'))).toEqual({ active: true, message: 'PNY Cloud is down.' })
     expect(parseAppStatus(answer(false))).toEqual({ active: false, message: null })
   })
 
@@ -76,11 +76,11 @@ describe('asking', () => {
   })
 
   it('asks the status route and keeps what it says', async () => {
-    fetchMock.mockResolvedValue(json(answer(true, 'LU Cloud is down.')))
+    fetchMock.mockResolvedValue(json(answer(true, 'PNY Cloud is down.')))
     setOutageWatching(true)
     await refreshOutage()
     expect(String(fetchMock.mock.calls[0][0])).toMatch(/\/api\/app\/status$/)
-    expect(activeOutageMessage()).toBe('LU Cloud is down.')
+    expect(activeOutageMessage()).toBe('PNY Cloud is down.')
   })
 
   it('stays quiet on a 404, a 500 and without a network, and keeps what it knew', async () => {
@@ -128,8 +128,8 @@ describe('asking', () => {
 describe('a failed cloud request', () => {
   it('reads the sentence when the outage is announced', async () => {
     setOutageWatching(true)
-    fetchMock.mockResolvedValue(json(answer(true, 'LU Cloud is down.')))
-    expect(await outageAfterFailure(new CloudJobError('Bad gateway', 502))).toBe('LU Cloud is down.')
+    fetchMock.mockResolvedValue(json(answer(true, 'PNY Cloud is down.')))
+    expect(await outageAfterFailure(new CloudJobError('Bad gateway', 502))).toBe('PNY Cloud is down.')
   })
 
   it('keeps its own error when no outage is announced', async () => {
@@ -158,7 +158,7 @@ describe('a failed cloud request', () => {
 
   it('reads the server and the way to it as possibly the outage', () => {
     expect(failureMayBeOutage(new CloudJobError('Bad gateway', 502))).toBe(true)
-    expect(failureMayBeOutage(new CloudJobError('Could not reach the LU Cloud server.', 0))).toBe(true)
+    expect(failureMayBeOutage(new CloudJobError('Could not reach the PNY Cloud server.', 0))).toBe(true)
     expect(failureMayBeOutage(new ProviderError('upstream', 'pny-cloud', 'upstream_unavailable', 502))).toBe(true)
     expect(failureMayBeOutage(new TypeError('Failed to fetch'))).toBe(true)
   })

@@ -59,7 +59,7 @@ describe('R5-41: die Kostenzeile steht am Schalter', () => {
     expect(provider).not.toContain('autoExtractEnabled')
   })
 
-  it('nennt bei LU Cloud das Guthaben und das billigste Modell', () => {
+  it('nennt bei PNY Cloud das Guthaben und das billigste Modell', () => {
     zeige('pny-cloud::deepseek-v4.1-flash')
     expect(text()).toContain(EXTRAKTIONSKOSTEN.cloud)
   })

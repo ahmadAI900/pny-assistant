@@ -13,7 +13,7 @@
  * green and ships a Docs button that silently does nothing.
  *
  * So this file mounts useChat for real, puts documents in the RAG store, stubs
- * only retrieval itself, and reads the JSON body of the outgoing LU Cloud
+ * only retrieval itself, and reads the JSON body of the outgoing PNY Cloud
  * request.
  *
  * Review S3 lives here too: a document is not sent, a SELECTION is. The 200-chunk

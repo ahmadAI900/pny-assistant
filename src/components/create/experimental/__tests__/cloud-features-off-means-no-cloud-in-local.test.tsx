@@ -2,7 +2,7 @@
 /**
  * The box, 04.10.2026: with "Show Cloud features in Local mode" off, the
  * Create bar kept "Enhance" and "Erase" with their cloud tag, and a click
- * still opened the Cloud sheet. The switch only took the LU Cloud rows out of
+ * still opened the Cloud sheet. The switch only took the PNY Cloud rows out of
  * the model pickers. Off now means: no cloud tag and no Cloud sheet in Local
  * mode. A tool that cannot run on this machine is left out of the bar, the
  * way the Mac already leaves out what MLX cannot do.
@@ -30,7 +30,7 @@ import { useUIStore } from '../../../../stores/uiStore'
 
 const setFeatures = (on: boolean) => useSettingsStore.getState().updateSettings({ cloudTeasersEnabled: on })
 const pills = () => screen.getAllByRole('radio').map((b) => b.textContent)
-const cloudTagged = () => screen.getAllByRole('radio').filter((b) => /runs on LU Cloud/.test(b.getAttribute('aria-label') ?? ''))
+const cloudTagged = () => screen.getAllByRole('radio').filter((b) => /runs on PNY Cloud/.test(b.getAttribute('aria-label') ?? ''))
 
 beforeEach(() => {
   mlx.host = false

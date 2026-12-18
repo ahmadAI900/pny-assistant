@@ -1,4 +1,4 @@
-// Account lifecycle for the LU Cloud tier: keychain session restore on boot,
+// Account lifecycle for the PNY Cloud tier: keychain session restore on boot,
 // email+password login/logout, and a 5-minute /api/me + quota probe. Also
 // auto-enables the 'pny-cloud' chat provider whenever the account has token
 // budget, so cloud models appear in the chat picker without any manual

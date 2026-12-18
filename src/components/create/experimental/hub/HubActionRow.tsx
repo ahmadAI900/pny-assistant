@@ -101,7 +101,7 @@ export function HubActionRow() {
     // Locally Swap runs on this computer (3.1.3) and needs no release.
     const soon = a === 'swap' && backend === 'cloud' && !locked && !released
     const price = actionCloudPrice(a, a === 'image' ? family : undefined)
-    const line = soon ? '' : locked ? 'Runs on LU Cloud' : actionMeta({ local, cloudPrice: price, showCloud: backend === 'cloud' || (showCloud && !local) })
+    const line = soon ? '' : locked ? 'Runs on PNY Cloud' : actionMeta({ local, cloudPrice: price, showCloud: backend === 'cloud' || (showCloud && !local) })
     return [{ action: a, label: meta.label, locked, meta: line }]
   })
   const on = actions.find((a) => a.action === active) ?? null
@@ -119,8 +119,8 @@ export function HubActionRow() {
               type="button"
               role="radio"
               aria-checked={a.action === active}
-              aria-label={a.locked ? `${a.label}, runs on LU Cloud` : a.label}
-              title={a.locked ? `${a.label}, runs on LU Cloud` : ACTION_LINE[a.action]}
+              aria-label={a.locked ? `${a.label}, runs on PNY Cloud` : a.label}
+              title={a.locked ? `${a.label}, runs on PNY Cloud` : ACTION_LINE[a.action]}
               onClick={() => onPick(a.action)}
               className={cn('hub-act-item hub-fs-13', a.action === active && 'hub-act-item--on', a.locked && 'opacity-60')}
               data-hub-action={a.action}

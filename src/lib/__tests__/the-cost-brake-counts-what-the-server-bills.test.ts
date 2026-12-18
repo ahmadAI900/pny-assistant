@@ -7,7 +7,7 @@ import {
 } from '../agent-core/credit-ledger'
 import { AgentCostBrake } from '../agent-cost-brake'
 
-// CA bench, Kimi K2.6 on LU Cloud, 14.11.2026: the hour counted 1.6–2.7× what
+// CA bench, Kimi K2.6 on PNY Cloud, 14.11.2026: the hour counted 1.6–2.7× what
 // the server billed (cached input is cheaper, and the server hides the cache
 // fields), so the brake paused at about half its limit.
 

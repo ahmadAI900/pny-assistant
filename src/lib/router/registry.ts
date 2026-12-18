@@ -31,7 +31,7 @@ export interface RegistryModelInput {
     quantization_level?: string
     family?: string
   } | null
-  /** LU Cloud catalogue says 'full' when the model never refuses. */
+  /** PNY Cloud catalogue says 'full' when the model never refuses. */
   unfiltered?: string | null
 }
 

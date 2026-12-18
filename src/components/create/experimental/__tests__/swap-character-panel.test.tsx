@@ -421,7 +421,7 @@ describe('Sound in the Swap and Motion panel (14.11.2026)', () => {
     useCloudCatalogStore.setState({ models: neuerServer().filter((m) => m.id !== 'latentsync') })
     open()
     expect(option('New voice, lips in sync').disabled).toBe(true)
-    expect(document.querySelector('[data-sound-note=lipsync-blocked]')?.textContent).toBe('Lip sync is not available on this LU Cloud')
+    expect(document.querySelector('[data-sound-note=lipsync-blocked]')?.textContent).toBe('Lip sync is not available on this PNY Cloud')
   })
 
   it('lip sync: the voice chip, swap and lip sync together on the slider and on Create; a longer voice is cut', async () => {

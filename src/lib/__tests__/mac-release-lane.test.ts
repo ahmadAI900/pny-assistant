@@ -723,7 +723,7 @@ describe('release.yml, a dry run signs its updater archive with a key of its own
 describe('release.yml, the release text names the Mac only behind the switch', () => {
   /** The text with the switch off: no Mac file named. Since 3.1.0 (funnel
    *  Nr. 7) it opens with which file is for whom, the SmartScreen box and one
-   *  line on LU Cloud; .github/RELEASE-NOTES-HEAD.md carries the same text. */
+   *  line on PNY Cloud; .github/RELEASE-NOTES-HEAD.md carries the same text. */
   const BEFORE = [
     '## Which file do I need?',
     '',
@@ -737,7 +737,7 @@ describe('release.yml, the release text names the Mac only behind the switch', (
     '',
     '**Windows shows "Windows protected your PC"?** The installer has no code signing certificate yet, so SmartScreen does not know it. Click **More info**, then **Run anyway**. It is built by GitHub Actions from the public source: [how to check it](https://github.com/PurpleDoubleD/locally-uncensored/blob/master/SECURITY.md#antivirus--browser-false-positives).',
     '',
-    '**No GPU, or a model too big for yours?** Run it in LU Cloud from the same app: a credit pack for €15 with no subscription, or Hosted for €19 a month. [Plans and packs](https://lu-labs.ai/pricing?src=github&utm_source=github&utm_medium=release)',
+    '**No GPU, or a model too big for yours?** Run it in PNY Cloud from the same app: a credit pack for €15 with no subscription, or Hosted for €19 a month. [Plans and packs](https://lu-labs.ai/pricing?src=github&utm_source=github&utm_medium=release)',
     '',
     '> All versions are portable-friendly, no admin rights required. LU by LU Labs.',
   ].join('\n')

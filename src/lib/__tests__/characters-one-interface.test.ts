@@ -110,7 +110,7 @@ describe('characterStartImage', () => {
   })
 
   it('a cloud character cannot start a local video', async () => {
-    await expect(characterStartImage(CLOUD, 'x', { renderImage: vi.fn(), models: [BASE] })).rejects.toThrow(/LU Cloud character/)
+    await expect(characterStartImage(CLOUD, 'x', { renderImage: vi.fn(), models: [BASE] })).rejects.toThrow(/PNY Cloud character/)
   })
 
   it('a stop during the image ends the chain', async () => {

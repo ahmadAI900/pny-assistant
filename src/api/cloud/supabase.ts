@@ -1,4 +1,4 @@
-// Supabase auth client for the LU Cloud tier. Desktop authenticates directly
+// Supabase auth client for the PNY Cloud tier. Desktop authenticates directly
 // against Supabase — email+password in-app, Google/GitHub via the system
 // browser (PKCE + 127.0.0.1 loopback, see loginWithProvider) — and the
 // resulting access token is sent as `Authorization: Bearer` to lu-labs.ai.
@@ -284,7 +284,7 @@ export function supabaseCloud(): SupabaseClient {
 export async function getAccessToken(): Promise<string | null> {
   const { data, error } = await supabaseCloud().auth.getSession()
   if (!data.session && error) {
-    throw new Error('LU Cloud unreachable. Check your connection.')
+    throw new Error('PNY Cloud unreachable. Check your connection.')
   }
   return data.session?.access_token ?? null
 }

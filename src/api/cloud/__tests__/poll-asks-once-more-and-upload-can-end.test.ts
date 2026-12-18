@@ -32,7 +32,7 @@ vi.mock('../client', () => client)
 import { pollJob, uploadInput } from '../jobs'
 
 const job = (status: string) => ({ id: 'job-1', status, result_url: status === 'succeeded' ? 'https://storage.example/out.png' : null })
-const dead = () => { throw new client.CloudJobError('Could not reach the LU Cloud server.', 0) }
+const dead = () => { throw new client.CloudJobError('Could not reach the PNY Cloud server.', 0) }
 
 beforeEach(() => {
   client.cloudFetch.mockReset()

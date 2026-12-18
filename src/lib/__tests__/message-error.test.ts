@@ -30,12 +30,12 @@ describe('classifyRunError: what a send threw becomes a kind', () => {
   it('an empty wallet is credits, whatever the sentence says', () => {
     expect(classifyRunError(coded('anything at all', 'credits_exhausted'), { cloud: true })).toEqual({ kind: 'credits', detail: '' })
   })
-  it('a missing or refused session of LU Cloud is session', () => {
-    expect(classifyRunError(coded('Sign in to your LU Cloud account to chat in the cloud.', 'signed_out'), { cloud: true })).toEqual({ kind: 'session', detail: '' })
+  it('a missing or refused session of PNY Cloud is session', () => {
+    expect(classifyRunError(coded('Sign in to your PNY Cloud account to chat in the cloud.', 'signed_out'), { cloud: true })).toEqual({ kind: 'session', detail: '' })
     expect(classifyRunError(coded('whatever', 'auth'), { cloud: true }).kind).toBe('session')
     expect(classifyRunError(new Error('401 Unauthorized'), { cloud: true }).kind).toBe('session')
   })
-  it('a refused key of the user\'s own provider is NOT the LU Cloud session', () => {
+  it('a refused key of the user\'s own provider is NOT the PNY Cloud session', () => {
     const own = classifyRunError(coded('Incorrect API key provided', 'auth'), { cloud: false })
     expect(own.kind).toBe('generic')
     expect(own.detail).toBe('Incorrect API key provided')
@@ -121,7 +121,7 @@ describe('viewAnswer: a message without the field (older chats, the agent loop)'
   it('still knows the sentences the logic layer leaves in the text', () => {
     expect(viewAnswer({ content: CREDITS_EXHAUSTED_MESSAGE }, { cloud: true })).toEqual({ body: '', error: { kind: 'credits', detail: '' } })
     expect(viewAnswer({ content: `Half an answer\n\n${CREDITS_EXHAUSTED_MESSAGE}` }, { cloud: true }).body).toBe('Half an answer')
-    expect(viewAnswer({ content: 'Sign in to your LU Cloud account to chat in the cloud.' }, { cloud: true }).error?.kind).toBe('session')
+    expect(viewAnswer({ content: 'Sign in to your PNY Cloud account to chat in the cloud.' }, { cloud: true }).error?.kind).toBe('session')
     expect(viewAnswer({ content: 'Part\n\nError: 401 Unauthorized' }, { cloud: true })).toEqual({ body: 'Part', error: { kind: 'session', detail: '' } })
     expect(viewAnswer({ content: 'Error from PNY Engine: out of memory' }).error).toEqual({ kind: 'engine', detail: 'out of memory' })
     expect(viewAnswer({ content: 'Error: Something odd' }, { cloud: true }).error).toEqual({ kind: 'generic', detail: 'Something odd' })
@@ -162,7 +162,7 @@ describe('guard: the chat hook writes the field where it writes the sentence', (
     const sentences = hook.match(/`Error(?: from \$\{model\})?: \$\{/g) ?? []
     const writes = hook.match(/updateMessageError\(/g) ?? []
     expect(sentences).toHaveLength(2)
-    // Two error sentences, the credits sentence and the LU Cloud outage
+    // Two error sentences, the credits sentence and the PNY Cloud outage
     // (3.0.8, A28: the server's sentence, which no reader knows by its wording).
     expect(writes).toHaveLength(4)
   })

@@ -482,10 +482,10 @@ it('haelt ein optionales Endbild unter den erweiterten Einstellungen', () => {
 // gesperrt, weil `quote` nie gesetzt wird: kein Rueckfall auf die eigene
 // Formel, kein Buchen einer geratenen Zahl.
 it('Start bleibt gesperrt und zeigt den festen Text, wenn der Server das Studio nicht kennt', async () => {
-  mocks.quote.mockRejectedValue(new CloudJobError('This feature needs a newer LU Cloud server. Try again later.', 404))
+  mocks.quote.mockRejectedValue(new CloudJobError('This feature needs a newer PNY Cloud server. Try again later.', 404))
   render(<PresetWorkshop preset={CREATE_PRESETS[1]} onClose={() => {}} onGenerate={() => {}} />)
   fireEvent.change(screen.getByLabelText('Preset prompt'), { target: { value: 'a misty forest creature' } })
-  await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('This feature needs a newer LU Cloud server. Try again later.'), { timeout: 3000 })
+  await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('This feature needs a newer PNY Cloud server. Try again later.'), { timeout: 3000 })
   expect((screen.getByRole('button', { name: 'Generate' }) as HTMLButtonElement).disabled).toBe(true)
   expect(mocks.submit).not.toHaveBeenCalled()
 })

@@ -5,7 +5,7 @@ import { useUIStore } from '../../stores/uiStore'
 import { TOOLBAR_LABEL_TEXT } from './AgentModeToggle'
 
 /**
- * The LU Cloud credits left, in the bottom row of the prompt window, right
+ * The PNY Cloud credits left, in the bottom row of the prompt window, right
  * after the "Cloud" mark (3.1.7). Chat, Agent and Code share that row
  * (ChatInput), so all three show the same element, a new empty chat too.
  *

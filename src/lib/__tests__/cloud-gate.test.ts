@@ -129,8 +129,8 @@ describe('too big for this machine', () => {
   })
 
   it('names the GPU on a PC and the Mac on a Mac', () => {
-    expect(tooBigLine(false)).toBe('Runs in LU Cloud, too big for your GPU')
-    expect(tooBigLine(true)).toBe('Runs in LU Cloud, too big for your Mac')
+    expect(tooBigLine(false)).toBe('Runs in PNY Cloud, too big for your GPU')
+    expect(tooBigLine(true)).toBe('Runs in PNY Cloud, too big for your Mac')
   })
 })
 

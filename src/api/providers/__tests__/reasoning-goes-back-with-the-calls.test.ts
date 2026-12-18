@@ -78,7 +78,7 @@ describe('replayableReasoning', () => {
   })
 })
 
-describe('LU Cloud asks for it', () => {
+describe('PNY Cloud asks for it', () => {
   it('its provider sets replayReasoning', async () => {
     const { readFileSync } = await import('node:fs')
     const src = readFileSync(new URL('../pny-cloud-provider.ts', import.meta.url), 'utf8')

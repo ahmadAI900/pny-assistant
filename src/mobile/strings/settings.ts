@@ -41,12 +41,12 @@ export const SETTINGS_STRINGS = {
     groupModels: 'Models and connections',
     groupData: 'Data',
     groupHelp: 'Help',
-    accountSignedOutTitle: 'Sign in to LU Cloud',
+    accountSignedOutTitle: 'Sign in to PNY Cloud',
     accountSignedOutText: 'Chat, Create and voice on PNY hosted models. Everything on this phone works without an account.',
     accountChecking: 'Checking your account',
     accountOffline: 'Offline, your session is kept',
     get accountNoPlan() {
-      return priced('No active plan', 'LU Cloud is not active')
+      return priced('No active plan', 'PNY Cloud is not active')
     },
     accountOpen: 'Open account',
     appearance: 'Appearance',
@@ -80,7 +80,7 @@ export const SETTINGS_STRINGS = {
     modeSignIn: 'Sign in',
     modeSignUp: 'Create account',
     get intro() {
-      return linked('One account for LU Cloud here and on lu-labs.ai. On device chat never needs it.', 'One account for LU Cloud. On device chat never needs it.')
+      return linked('One account for PNY Cloud here and on lu-labs.ai. On device chat never needs it.', 'One account for PNY Cloud. On device chat never needs it.')
     },
     email: 'Email',
     emailPlaceholder: 'you@example.com',
@@ -115,7 +115,7 @@ export const SETTINGS_STRINGS = {
     oauthCancelled: 'Sign in was cancelled.',
     forgot: 'Forgot password?',
     forgotSub: 'Get a link by email and choose a new one',
-    whatIsCloud: 'What is LU Cloud?',
+    whatIsCloud: 'What is PNY Cloud?',
     checking: 'Checking your account',
     // Errors, one sentence each: what happened and what to do.
     errWrongPassword: 'Email or password is not correct.',
@@ -125,13 +125,13 @@ export const SETTINGS_STRINGS = {
     errPasswordShort: 'The password needs at least 8 characters.',
     errExists: 'An account with this email already exists. Sign in instead.',
     errTooMany: 'Too many attempts. Wait a moment, then try again.',
-    errServer: 'LU Cloud did not answer. Try again in a moment.',
+    errServer: 'PNY Cloud did not answer. Try again in a moment.',
     errUnknown: 'Sign in did not work. Try again.',
     confirmSent: 'Check your inbox to confirm your email. Then sign in here.',
     signedInToast: 'Signed in',
     // Signed in
     get cardPlan() {
-      return priced('Plan', 'LU Cloud')
+      return priced('Plan', 'PNY Cloud')
     },
     get planNone() {
       return priced('No active plan', 'Not active')
@@ -156,9 +156,9 @@ export const SETTINGS_STRINGS = {
     },
     offlineTitle: 'Offline, your session is kept',
     get offlineText() {
-      return priced('PNY could not reach LU Cloud. You stay signed in. Plan and credits show again when you are back online.', 'PNY could not reach LU Cloud. You stay signed in. Your credits show again when you are back online.')
+      return priced('PNY could not reach PNY Cloud. You stay signed in. Plan and credits show again when you are back online.', 'PNY could not reach PNY Cloud. You stay signed in. Your credits show again when you are back online.')
     },
-    noPlanText: 'Pick a plan to use LU Cloud for chat, Create and voice.',
+    noPlanText: 'Pick a plan to use PNY Cloud for chat, Create and voice.',
     manage: 'Manage subscription',
     viewPlans: 'View plans',
     addCredits: 'Add credits',
@@ -172,11 +172,11 @@ export const SETTINGS_STRINGS = {
     chatsStayHereSubRemote: 'Your account keeps credits and memories, not chats. A chat on your computer comes here with Continue on phone, under Remote desktop.',
     contentPolicy: 'Content policy',
     apiKeysTitle: 'API keys',
-    apiKeysText: 'Use your LU Cloud credits from other apps with an API key. Keys are made and removed on your account page.',
+    apiKeysText: 'Use your PNY Cloud credits from other apps with an API key. Keys are made and removed on your account page.',
     openAccount: 'Open account on lu-labs.ai',
     refresh: 'Refresh account',
     signOut: 'Sign out',
-    signOutQuestion: 'Sign out of LU Cloud?',
+    signOutQuestion: 'Sign out of PNY Cloud?',
     signOutText: 'Chats and models on this phone stay. Cloud models, Create and voice need you to sign in again.',
     signOutConfirm: 'Sign out',
     signOutKeep: 'Stay signed in',
@@ -187,12 +187,12 @@ export const SETTINGS_STRINGS = {
     signOutFailed: 'Sign out did not finish. The saved session is still on this phone, so you stay signed in. Try again.',
     // Delete account
     deleteRow: 'Delete account',
-    deleteRowSub: 'Removes your LU Cloud account for good',
+    deleteRowSub: 'Removes your PNY Cloud account for good',
     deleteTitle: 'Delete account',
-    deleteLead: 'This deletes your LU Cloud account for good. It cannot be undone.',
+    deleteLead: 'This deletes your PNY Cloud account for good. It cannot be undone.',
     deleteGoneTitle: 'What is deleted',
     get deleteGone() {
-      return priced(['Your account and sign in', 'Your plan and any credits that are left', 'Images, video and audio you made on LU Cloud', 'Characters you trained', 'Memories synced to your account'], ['Your account and sign in', 'Your access to LU Cloud and any credits that are left', 'Images, video and audio you made on LU Cloud', 'Characters you trained', 'Memories synced to your account'])
+      return priced(['Your account and sign in', 'Your plan and any credits that are left', 'Images, video and audio you made on PNY Cloud', 'Characters you trained', 'Memories synced to your account'], ['Your account and sign in', 'Your access to PNY Cloud and any credits that are left', 'Images, video and audio you made on PNY Cloud', 'Characters you trained', 'Memories synced to your account'])
     },
     deleteStaysTitle: 'What stays',
     deleteStays: 'Chats, models and settings on this phone stay. They never were on the account.',
@@ -212,12 +212,12 @@ export const SETTINGS_STRINGS = {
     deleteFailed: (contact: string) => `The account could not be deleted. Nothing was removed. Try again, or write to ${contact}.`,
     deleteSignedOutTitle: 'Delete an account',
     get deleteSignedOut() {
-      return linked('To delete your LU Cloud account, sign in here first. You can also delete it on the website.', 'To delete your LU Cloud account, sign in here first. You can also delete it in your browser.')
+      return linked('To delete your PNY Cloud account, sign in here first. You can also delete it on the website.', 'To delete your PNY Cloud account, sign in here first. You can also delete it in your browser.')
     },
     get deleteOnWebsite() {
       return linked('Delete account on lu-labs.ai', 'Delete account in your browser')
     },
-    pausedPlain: 'LU Cloud is paused for this account.',
+    pausedPlain: 'PNY Cloud is paused for this account.',
     deleteSignInAgain: 'Sign in again',
     // Sign in with Apple before a deletion (iPhone only, Apple 5.1.1(v))
     deleteAppleCancelled: 'Nothing was deleted. This account uses Sign in with Apple, and Apple asks once more so that PNY can end that link too.',
@@ -229,7 +229,7 @@ export const SETTINGS_STRINGS = {
 
   reset: {
     title: 'Reset password',
-    intro: 'Enter the email of your LU Cloud account. PNY sends a link to choose a new password.',
+    intro: 'Enter the email of your PNY Cloud account. PNY sends a link to choose a new password.',
     send: 'Send reset link',
     sending: 'Sending',
     sentTitle: 'Check your inbox',
@@ -267,7 +267,7 @@ export const SETTINGS_STRINGS = {
   },
 
   cloud: {
-    title: 'LU Cloud',
+    title: 'PNY Cloud',
     perMonth: 'per month',
     planHosted: 'Hosted',
     planPro: 'Pro',
@@ -281,19 +281,19 @@ export const SETTINGS_STRINGS = {
     recheckPaid: 'I paid, check again',
     rechecking: 'Checking your account',
     get recheckNothing() {
-      return priced('No active plan found on this account yet.', 'LU Cloud is not available for this account.')
+      return priced('No active plan found on this account yet.', 'PNY Cloud is not available for this account.')
     },
     payInvoice: 'Pay open invoice',
     notNow: 'Not now',
     signedInAs: (who: string) => `Signed in as ${who}.`,
-    noPlan: 'This account has no active plan yet. LU Cloud is part of the paid plans.',
+    noPlan: 'This account has no active plan yet. PNY Cloud is part of the paid plans.',
     get gated() {
-      return priced('Your plan is active, but LU Cloud is not switched on for this account yet. Check again in a moment.', 'LU Cloud is not switched on for this account yet. Check again in a moment.')
+      return priced('Your plan is active, but PNY Cloud is not switched on for this account yet. Check again in a moment.', 'PNY Cloud is not switched on for this account yet. Check again in a moment.')
     },
     get noQuota() {
       return priced('Your plan is active, but your credits could not be loaded just now. Check your connection, then check again.', 'Your credits could not be loaded just now. Check your connection, then check again.')
     },
-    noBudget: 'Your plan is active, but it has no credits for LU Cloud. Plans with credits are on lu-labs.ai.',
+    noBudget: 'Your plan is active, but it has no credits for PNY Cloud. Plans with credits are on lu-labs.ai.',
     openAccount: 'Open your account',
     readyTitle: "You're in. Cloud is ready.",
     get readyText() {
@@ -303,8 +303,8 @@ export const SETTINGS_STRINGS = {
     alreadyOn: 'Cloud is on',
     turnOff: 'Go back on device',
     footer: 'Cancel anytime on lu-labs.ai. On device mode stays free and works offline.',
-    offline: 'No internet. LU Cloud needs a connection.',
-    noPlanPlain: 'This account cannot use LU Cloud.',
+    offline: 'No internet. PNY Cloud needs a connection.',
+    noPlanPlain: 'This account cannot use PNY Cloud.',
     footerPlain: 'On device mode stays free and works offline.',
     // Where the store allows no advertising for answers without limits: the catalogue, counted.
     benefitChat: (n: number) => `${n} chat models`,
@@ -313,11 +313,11 @@ export const SETTINGS_STRINGS = {
     // A build that lists only part of the catalogue: no count, because the counts are of the whole catalogue.
     benefitUncounted: 'Chat, image and video models on PNY hardware',
     // The number band (round 51): one large total, the parts small below it. Numbers from parts/cloud-counts.ts.
-    countLabel: 'AI models on LU Cloud',
+    countLabel: 'AI models on PNY Cloud',
     countChat: 'chat',
     countImage: 'image',
     countVideo: 'video',
-    countSentence: (total: number, chat: number, image: number, video: number) => `${total} AI models on LU Cloud: ${chat} chat, ${image} image, ${video} video.`,
+    countSentence: (total: number, chat: number, image: number, video: number) => `${total} AI models on PNY Cloud: ${chat} chat, ${image} image, ${video} video.`,
     // Open build only (switch unfilteredMarketing): a measurement, said as one, with its day (lib/no-refusals-measurement.md).
     measuredTag: (n: number) => `${n} answer without refusing, measured 10 Sep 2026`,
     say: 'Run models too large for this phone. Same app, one tap to switch.',
@@ -325,7 +325,7 @@ export const SETTINGS_STRINGS = {
     benefitFree: 'On device models stay free and work offline.',
     footerOpen: 'Cancel anytime on lu-labs.ai.',
     // The main button of the footer, signed out.
-    getCloud: 'Get LU Cloud',
+    getCloud: 'Get PNY Cloud',
     fromPrice: (eur: number) => `From ${eur} EUR a month. Cancel anytime.`,
     createAccount: 'Create account',
     seePlans: 'See plans',
@@ -334,9 +334,9 @@ export const SETTINGS_STRINGS = {
     planRow: (name: string, price: number, text: string) => `${name}, ${price} EUR per month. ${text}`,
   },
 
-  // The moving preview of the page LU Cloud (round 51, cloud/CloudShowcase.tsx). Harmless and the same in every build.
+  // The moving preview of the page PNY Cloud (round 51, cloud/CloudShowcase.tsx). Harmless and the same in every build.
   cloudShowcase: {
-    label: 'Preview of LU Cloud',
+    label: 'Preview of PNY Cloud',
     pick: 'Preview',
     chat: 'Chat',
     image: 'Image',
@@ -386,7 +386,7 @@ export const SETTINGS_STRINGS = {
       return buyHinted((left: string) => `${left} credits left this period.`, (left: string) => `${left} credits left.`)
     },
     get other() {
-      return priced('This model is billed by its own provider, with your own key.', 'This model runs at its own provider, with your own key. It uses no LU Cloud credits.')
+      return priced('This model is billed by its own provider, with your own key.', 'This model runs at its own provider, with your own key. It uses no PNY Cloud credits.')
     },
     // Where the store allows no word about buying: the same facts without "plan".
     flashFreePlain: (tokens: string) => `This model uses no credits for this account, up to ${tokens} tokens a day.`,
@@ -444,38 +444,38 @@ export const SETTINGS_STRINGS = {
 
   voice: {
     title: 'Voice',
-    intro: 'Dictation and Cloud voices run on LU Cloud.',
-    introPhoneVoice: 'Reading aloud works with the voice of this phone, free and offline. Dictation and Cloud voices run on LU Cloud.',
-    introCloudOnly: 'Dictation and reading aloud run on LU Cloud. No voice was found on this phone.',
+    intro: 'Dictation and Cloud voices run on PNY Cloud.',
+    introPhoneVoice: 'Reading aloud works with the voice of this phone, free and offline. Dictation and Cloud voices run on PNY Cloud.',
+    introCloudOnly: 'Dictation and reading aloud run on PNY Cloud. No voice was found on this phone.',
     cost: 'Dictation and Cloud voice use credits. A fixed amount per request.',
     signedOutTitle: 'Sign in for dictation and Cloud voices',
     get signedOutText() {
-      return priced('They run on LU Cloud and need an account with credits. The voice of this phone reads answers without an account.', 'They run on LU Cloud and need you to be signed in. The voice of this phone reads answers without an account.')
+      return priced('They run on PNY Cloud and need an account with credits. The voice of this phone reads answers without an account.', 'They run on PNY Cloud and need you to be signed in. The voice of this phone reads answers without an account.')
     },
     signedOutTitleNoVoice: 'Sign in to use voice',
     get signedOutTextNoVoice() {
-      return priced('Dictation and reading aloud run on LU Cloud and need an account with credits.', 'Dictation and reading aloud run on LU Cloud and need you to be signed in.')
+      return priced('Dictation and reading aloud run on PNY Cloud and need an account with credits.', 'Dictation and reading aloud run on PNY Cloud and need you to be signed in.')
     },
-    noPlanTitle: 'Voice needs LU Cloud',
+    noPlanTitle: 'Voice needs PNY Cloud',
     get noPlanText() {
-      return buyHinted('This account has no credits for LU Cloud yet.', 'This account has no credits for LU Cloud.')
+      return buyHinted('This account has no credits for PNY Cloud yet.', 'This account has no credits for PNY Cloud.')
     },
     get seePlans() {
-      return priced('See plans', 'About LU Cloud')
+      return priced('See plans', 'About PNY Cloud')
     },
     dictation: 'Dictation',
     dictationReady: 'Ready. Tap the microphone in the message box.',
-    dictationNeedsCloud: 'Needs LU Cloud',
+    dictationNeedsCloud: 'Needs PNY Cloud',
     dictationOn: 'On',
     dictationOff: 'Off',
-    dictationSignedOut: 'Off. Dictation runs on LU Cloud. Sign in to use it.',
+    dictationSignedOut: 'Off. Dictation runs on PNY Cloud. Sign in to use it.',
     get dictationNoPlan() {
-      return buyHinted('Off. Dictation runs on LU Cloud, and this account has no credits for it yet.', 'Off. Dictation runs on LU Cloud, and this account has no credits for it.')
+      return buyHinted('Off. Dictation runs on PNY Cloud, and this account has no credits for it yet.', 'Off. Dictation runs on PNY Cloud, and this account has no credits for it.')
     },
     dictationBlocked: 'Off. The microphone is blocked for PNY. Allow it in the system settings of this phone.',
     dictationOffline: 'Off right now. Dictation needs internet.',
     dictationChecking: 'Checking your account',
-    dictationWhy: 'There is no switch for dictation. The microphone in the message box starts it when LU Cloud is usable, and says what is missing when it is not.',
+    dictationWhy: 'There is no switch for dictation. The microphone in the message box starts it when PNY Cloud is usable, and says what is missing when it is not.',
     stateGroup: 'Voice',
     readAloud: 'Read aloud',
     readAloudSub: 'Show the speaker button on answers',
@@ -491,11 +491,11 @@ export const SETTINGS_STRINGS = {
     previewFailed: 'The preview could not be played. Check the connection and try again.',
     previewNoCredits: 'You are out of credits, so the preview could not be played.',
     previewOffline: 'No internet. The preview needs a connection.',
-    previewNeedsConsent: 'Nothing was sent. The preview runs on LU Cloud, and PNY needs your consent for that.',
+    previewNeedsConsent: 'Nothing was sent. The preview runs on PNY Cloud, and PNY needs your consent for that.',
     test: 'Test voice',
     testSystem: 'Test system voice',
     readAloudOff: 'Turn on Read aloud first',
-    readAloudNoVoice: 'Needs a voice. Sign in to LU Cloud, or install a voice on this phone.',
+    readAloudNoVoice: 'Needs a voice. Sign in to PNY Cloud, or install a voice on this phone.',
     phoneGroup: 'Voice of this phone',
     phoneLooking: 'Looking for the voices of this phone',
     phoneDefault: 'Default voice of this phone',
@@ -505,12 +505,12 @@ export const SETTINGS_STRINGS = {
     phoneNoneText: 'This phone has no voice installed. Install one in the system settings of this phone under text to speech, or use a Cloud voice.',
     phoneLookAgain: 'Look again',
     phoneFailed: 'The voice of this phone could not be played. Check the volume and the text to speech settings of this phone.',
-    voiceNeedsCloud: 'Cloud voices need LU Cloud',
+    voiceNeedsCloud: 'Cloud voices need PNY Cloud',
     systemGroup: 'System voice',
     remoteGroup: 'Voice with your computer',
     remoteReadAloud: 'Read the answer aloud',
     remoteReadAloudSub: 'When you speak to PNY on your computer, its answer is read aloud. With the voice of this phone, or the voice of the computer when this phone has none.',
-    remoteHow: 'In a chat with your computer, hold the microphone to talk and let go to send. Tap it to talk hands free: PNY listens, answers and listens again until you tap End. Your computer writes down what you say, nothing goes to LU Cloud.',
+    remoteHow: 'In a chat with your computer, hold the microphone to talk and let go to send. Tap it to talk hands free: PNY listens, answers and listens again until you tap End. Your computer writes down what you say, nothing goes to PNY Cloud.',
     speed: 'Speed',
     pitch: 'Pitch',
     systemVoiceNote: 'Speed and pitch apply to the system voice.',
@@ -519,7 +519,7 @@ export const SETTINGS_STRINGS = {
     systemVoice: 'Use the system voice when Cloud is off',
     systemVoiceSub: 'The voice built into this phone, free and offline',
     systemVoiceOn: 'While Cloud is off or does not answer, answers are read by the voice of this phone.',
-    systemVoiceOff: 'Reading aloud then only works with LU Cloud. Without it nothing is read.',
+    systemVoiceOff: 'Reading aloud then only works with PNY Cloud. Without it nothing is read.',
     micDeniedTitle: 'Microphone is blocked',
     micDeniedText: 'PNY may not use the microphone. Allow it in the system settings of this phone to dictate.',
     openSystemSettings: 'Open system settings',
@@ -528,12 +528,12 @@ export const SETTINGS_STRINGS = {
 
   providers: {
     title: 'Providers',
-    intro: 'PNY runs models on this phone and on LU Cloud. You can also add your own key for another provider.',
+    intro: 'PNY runs models on this phone and on PNY Cloud. You can also add your own key for another provider.',
     groupBuiltIn: 'Built in',
     groupOwn: 'Your own keys',
     engine: 'On device engine',
     engineSub: 'Models that run on this phone',
-    cloud: 'LU Cloud',
+    cloud: 'PNY Cloud',
     cloudOn: 'Signed in',
     cloudOff: 'Not signed in',
     custom: 'Custom endpoint',
@@ -743,7 +743,7 @@ export const SETTINGS_STRINGS = {
       'Chats, documents, memories, settings and the models you download are stored on this phone. With an on device model, what you write is processed here and is not sent anywhere.',
     cloudTitle: 'What is sent when Cloud is on',
     cloud:
-      'With Cloud on, your message, the chat so far and any files you attach go to LU Cloud to be answered. Create sends your prompt and source images. Voice sends the recording or the text to read. Your account email and your credit use are known to LU Cloud.',
+      'With Cloud on, your message, the chat so far and any files you attach go to PNY Cloud to be answered. Create sends your prompt and source images. Voice sends the recording or the text to read. Your account email and your credit use are known to PNY Cloud.',
     ownKeysTitle: 'Your own providers',
     ownKeys: 'With your own key for another provider, your messages go to that provider under its terms. PNY does not see them.',
     counterTitle: 'The anonymous counter',
@@ -760,7 +760,7 @@ export const SETTINGS_STRINGS = {
     nothingElseOff: 'With the counter off PNY has no analytics at all. No ad tracking, and your chats are not read for training.',
     policy: 'Open privacy policy',
     aiTitle: 'AI data sharing',
-    aiText: 'Before content goes to LU Cloud for the first time, PNY asks you. You can take your answer back here at any time.',
+    aiText: 'Before content goes to PNY Cloud for the first time, PNY asks you. You can take your answer back here at any time.',
     aiRow: 'AI data sharing',
     aiAllowedSince: (when: string) => `Allowed since ${when}`,
     aiAllowed: 'Allowed',
@@ -768,7 +768,7 @@ export const SETTINGS_STRINGS = {
     aiNotNeeded: 'This version does not ask',
     aiWithdraw: 'Withdraw',
     aiWithdrawQuestion: 'Withdraw your consent?',
-    aiWithdrawText: 'PNY then asks again before it sends anything to LU Cloud. On device chat is not affected.',
+    aiWithdrawText: 'PNY then asks again before it sends anything to PNY Cloud. On device chat is not affected.',
     aiWithdrawConfirm: 'Withdraw',
     aiWithdrawn: 'Consent withdrawn',
     aiAllow: 'Allow now',
@@ -777,7 +777,7 @@ export const SETTINGS_STRINGS = {
 
   contentPolicy: {
     title: 'Content policy',
-    intro: 'Sets how LU Cloud treats sensitive requests for this account. On device models are not affected.',
+    intro: 'Sets how PNY Cloud treats sensitive requests for this account. On device models are not affected.',
     group: 'Content policy',
     strict: 'Strict',
     strictText: 'Blocks more than the default',
@@ -786,7 +786,7 @@ export const SETTINGS_STRINGS = {
     off: 'Off',
     offText: 'No filter on what the models write',
     signedOutTitle: 'Sign in to change this',
-    signedOutText: 'The content policy belongs to your LU Cloud account.',
+    signedOutText: 'The content policy belongs to your PNY Cloud account.',
     loading: 'Loading your setting',
     loadFailed: 'Your setting could not be loaded. Check the connection and try again.',
     saving: 'Saving',
@@ -799,7 +799,7 @@ export const SETTINGS_STRINGS = {
     fixedOpen: 'Open account on lu-labs.ai',
     offElsewhere: 'This account is set to Off on the website. In this app Create uses the Standard filter anyway. Here you can pick Strict or Standard.',
     ageQuestion: 'Are you 18 or older?',
-    ageText: 'Off removes the filter on what the models write. LU Cloud asks you to confirm your age for this.',
+    ageText: 'Off removes the filter on what the models write. PNY Cloud asks you to confirm your age for this.',
     ageConfirm: 'I am 18 or older',
     ageCancel: 'Keep the filter',
   },
@@ -809,7 +809,7 @@ export const SETTINGS_STRINGS = {
     groupChecks: 'Checks',
     checkEngine: 'On device engine',
     checkInternet: 'Internet',
-    checkCloud: 'LU Cloud',
+    checkCloud: 'PNY Cloud',
     running: 'Checking',
     engineReady: (model: string) => `Running with ${model}`,
     engineIdle: 'Ready. No model is loaded.',
@@ -819,7 +819,7 @@ export const SETTINGS_STRINGS = {
     internetOff: 'No internet. On device models still work.',
     cloudOk: 'Reachable',
     cloudSignedIn: 'Reachable, and you are signed in',
-    cloudDown: 'LU Cloud did not answer. Try again in a moment.',
+    cloudDown: 'PNY Cloud did not answer. Try again in a moment.',
     cloudOffline: 'Not checked without internet',
     stateOk: 'OK',
     stateWarn: 'Check',
@@ -976,11 +976,11 @@ export const SETTINGS_STRINGS = {
     titleCredits: "You're out of credits",
     titleVideo: "This month's video budget is used up",
     titleTrain: 'Top up to keep training',
-    textCredits: 'LU Cloud refused this request because your credits are used up. Plan credits refill on your renewal date. Bought credits never expire.',
+    textCredits: 'PNY Cloud refused this request because your credits are used up. Plan credits refill on your renewal date. Bought credits never expire.',
     textVideo: 'The monthly video share of your plan is used up. Bought credits are not tied to it and keep video going.',
     textTrain: 'No included training run is left, and your bought credits do not cover this one.',
     titleTrainPlain: 'No training run is left',
-    textCreditsPlain: 'LU Cloud refused this request because the credits of this account are used up.',
+    textCreditsPlain: 'PNY Cloud refused this request because the credits of this account are used up.',
     get textVideoPlain() {
       return buyHinted('The video share of this account is used up for this period.', 'The video share of this account is used up.')
     },
@@ -995,7 +995,7 @@ export const SETTINGS_STRINGS = {
 
   session: {
     title: 'Please sign in again',
-    text: 'Your LU Cloud session has expired. Sign in again to keep using Cloud models, Create and voice.',
+    text: 'Your PNY Cloud session has expired. Sign in again to keep using Cloud models, Create and voice.',
     kept: 'Chats and models on this phone are untouched. Your message is kept in the box.',
     signIn: 'Sign in',
     onDevice: 'Continue on device',

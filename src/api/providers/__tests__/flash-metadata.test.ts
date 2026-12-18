@@ -11,7 +11,7 @@ vi.mock('../../backend', () => ({
 const base = 'https://lu-labs.ai/api/inference/v1'
 const model = 'meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo'
 const provider = (apiKey = '') => new OpenAIProvider({
-  id: 'openai', name: 'LU Cloud', enabled: true, isLocal: false, apiKey, baseUrl: base,
+  id: 'openai', name: 'PNY Cloud', enabled: true, isLocal: false, apiKey, baseUrl: base,
 })
 const entry = {
   id: model, name: 'Llama 3.1 8B Turbo', context_length: 131072, usage_class: 'flash',

@@ -31,7 +31,7 @@ describe('what the pages ask', () => {
     expect(renderHook(() => useSubAgentsOffered()).result.current).toBe(false)
   })
 
-  it('phone and LU Cloud: yes, and it follows the model', () => {
+  it('phone and PNY Cloud: yes, and it follows the model', () => {
     standOn('iphone')
     choose('pny-cloud::glm-5.3')
     const hook = renderHook(() => useSubAgentsOffered())

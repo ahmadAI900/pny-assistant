@@ -29,5 +29,5 @@ export function threeDHardwareLine({ cardGb, comfyOnCpu }: ThreeDHardwareFacts):
   return null
 }
 
-/** The way out after the line, a button when LU Cloud can be used. */
-export const THREE_D_USE_CLOUD = 'Use a LU Cloud 3D model instead.'
+/** The way out after the line, a button when PNY Cloud can be used. */
+export const THREE_D_USE_CLOUD = 'Use a PNY Cloud 3D model instead.'

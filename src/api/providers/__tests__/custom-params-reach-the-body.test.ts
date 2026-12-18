@@ -5,7 +5,7 @@
  *  - OpenAI compatible (bundled engine, own server, remote endpoint): top
  *    level of the body, under the name typed.
  *  - Ollama: inside `options`.
- *  - LU Cloud and Anthropic: none.
+ *  - PNY Cloud and Anthropic: none.
  *  - A key PNY sets from its own field (temperature, top_p, num_ctx ...) never
  *    comes from a row, so the body holds it once, with the field's value.
  *
@@ -137,7 +137,7 @@ describe('OpenAI compatible', () => {
     expect(chatBody().xtc_threshold).toBe(0.1)
   })
 
-  it('LU Cloud gets none', async () => {
+  it('PNY Cloud gets none', async () => {
     const p = await makeOpenAI(HOSTED)
     await drain(p.chatStream('m', [{ role: 'user', content: 'hi' }], WITH_ROWS))
     const body = chatBody()

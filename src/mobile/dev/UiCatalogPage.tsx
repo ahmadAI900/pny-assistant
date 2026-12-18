@@ -194,7 +194,7 @@ function ScaffoldSection() {
           }}
           testid="m-dev-ui-consent"
         >
-          Ask before sending to LU Cloud
+          Ask before sending to PNY Cloud
         </Button>
         <Button block onPress={() => revokeAiConsent()} testid="m-dev-ui-consent-revoke">
           Take the Cloud consent back
@@ -626,7 +626,7 @@ export default function UiCatalogPage() {
         <Block lead testid="m-dev-ui-block">
           <Heading>What stays on this phone</Heading>
           <Hint strong>Chats, documents and memories are stored on this phone.</Hint>
-          <Hint>Only what you send to LU Cloud leaves it, and PNY asks before the first time.</Hint>
+          <Hint>Only what you send to PNY Cloud leaves it, and PNY asks before the first time.</Hint>
         </Block>
         <Strip label="Recent results" testid="m-dev-ui-strip">
           {['Harbour at dawn', 'Tile pattern', 'Tram 28', 'Viewpoint', 'River at night', 'Old town', 'Bridge', 'Market hall'].map((name) => (
@@ -697,7 +697,7 @@ export default function UiCatalogPage() {
           }}
           running={running}
           onStop={() => setRunning(false)}
-          onDictate={() => toast('Dictation uses LU Cloud')}
+          onDictate={() => toast('Dictation uses PNY Cloud')}
           idPrefix="m-dev-ui-composer"
           tune={{
             summary: (

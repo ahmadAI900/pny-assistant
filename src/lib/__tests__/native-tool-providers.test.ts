@@ -48,7 +48,7 @@ describe('isNativeToolProvider', () => {
   })
 })
 
-describe('getToolCallingStrategy — LU Cloud', () => {
+describe('getToolCallingStrategy — PNY Cloud', () => {
   it('is native for EVERY cloud model, including families the Ollama list never heard of', () => {
     for (const [name, id] of Object.entries(CLOUD)) {
       expect(getToolCallingStrategy(id), `${name} must not fall back to hermes_xml`).toBe('native')
@@ -70,7 +70,7 @@ describe('getToolCallingStrategy — LU Cloud', () => {
   })
 })
 
-describe('capability checks stay lenient for LU Cloud', () => {
+describe('capability checks stay lenient for PNY Cloud', () => {
   it('treats cloud models as agent/think/vision capable — the server catalogue is the authority', () => {
     expect(isAgentCompatible(CLOUD.kimi)).toBe(true)
     expect(isThinkingCompatible(CLOUD.kimi)).toBe(true)

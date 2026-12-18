@@ -1,7 +1,7 @@
 /**
  * A completion claim that contradicts the plan must not end the run.
  *
- * Measured on R31 (gpt-oss-120b, Coding, LU Cloud, 2026-08-07): the model
+ * Measured on R31 (gpt-oss-120b, Coding, PNY Cloud, 2026-08-07): the model
  * wrote "All steps completed as requested" while its own todo list, rendered
  * live in the PlanBar, read PLAN 13/30. The loop agreed and ended the run 17
  * steps early. The plan length and the current step are client-side state, so

@@ -1,6 +1,6 @@
 /**
  * Scene to Video (3.1.3, the web's tab of 16.11.2026) through the Create
- * tab's start on LU Cloud: what goes to the server, what stops before any
+ * tab's start on PNY Cloud: what goes to the server, what stops before any
  * upload. Nothing is rendered or booked: upload, quote and submit are mocked
  * (the mock block is the one of useCloudCreate-swap.test.ts).
  */
@@ -132,7 +132,7 @@ function withClip(frame: typeof EMPTY_SCENE.frame = null) {
   useCreateStore.setState((s) => ({ scene: { ...s.scene, clip: MEASURED, frame } }))
 }
 
-describe('Scene to Video from the Create tab (LU Cloud)', () => {
+describe('Scene to Video from the Create tab (PNY Cloud)', () => {
   it('sends Wan 3.0 Scene a studio run with the video, the keep-the-camera sentence and the scene label', async () => {
     withClip()
     await useCloudCreate().generate()
@@ -223,7 +223,7 @@ describe('Scene to Video from the Create tab (LU Cloud)', () => {
     useCloudCatalogStore.setState({ models: neuerServer().filter((m) => !['wan-3.0-video-edit', 'seedance-2.5-flash-video-edit', 'wan-2.1-vace', 'aleph-2', 'flux-3-video-edit'].includes(m.id)) })
     withClip()
     await useCloudCreate().generate()
-    expect(useCreateStore.getState().error).toBe('Scene to Video needs a newer LU Cloud. Try again later.')
+    expect(useCreateStore.getState().error).toBe('Scene to Video needs a newer PNY Cloud. Try again later.')
     expect(submitted).toHaveLength(0)
   })
 

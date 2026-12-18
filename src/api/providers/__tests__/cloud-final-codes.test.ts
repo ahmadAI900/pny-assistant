@@ -1,5 +1,5 @@
 /**
- * LU Cloud (lu-labs.ai chat proxy) answers three requests that cannot work as
+ * PNY Cloud (lu-labs.ai chat proxy) answers three requests that cannot work as
  * they are with a code of their own since 19.11.2026: images_too_large (413),
  * request_too_large (413), unsupported_response_format (422), each with an
  * English sentence. In the desktop app, Chat and Agent: the sentence is what
@@ -54,7 +54,7 @@ async function makeCloud() {
   vi.doMock('../../cloud/supabase', () => ({ getAccessToken: vi.fn(async () => 'token') }))
   vi.doMock('../../../lib/cloud-outage-watch', () => ({ outageAfterFailure: vi.fn(async () => null) }))
   const mod = await import('../pny-cloud-provider')
-  return new mod.PnyCloudProvider({ id: 'pny-cloud', name: 'LU Cloud', apiKey: '', enabled: true, baseUrl: '', isLocal: false })
+  return new mod.PnyCloudProvider({ id: 'pny-cloud', name: 'PNY Cloud', apiKey: '', enabled: true, baseUrl: '', isLocal: false })
 }
 
 async function drain(gen: AsyncGenerator<ChatStreamChunk>) {

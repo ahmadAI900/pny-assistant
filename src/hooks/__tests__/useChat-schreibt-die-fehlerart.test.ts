@@ -73,7 +73,7 @@ describe('useChat writes the kind of a failed run onto the message', () => {
     const last = await sendAndRead(seed())
     expect(fetched.mock.calls.some((c) => String(c[0]).includes('/chat/completions'))).toBe(false)
     expect(last.error).toEqual({ kind: 'session', detail: '', at: 0 })
-    expect(last.content).toContain('Sign in to your LU Cloud account')
+    expect(last.content).toContain('Sign in to your PNY Cloud account')
     expect(viewAnswer(last, { cloud: true })).toEqual({ body: '', error: { kind: 'session', detail: '' } })
   })
 

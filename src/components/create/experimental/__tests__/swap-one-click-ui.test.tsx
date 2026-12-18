@@ -299,7 +299,7 @@ describe('the gates', () => {
     useCharacterHubReleaseStore.setState({ fromMe: false, fromCatalog: null })
     render(<Panel />)
     await flush()
-    expect(screen.getByText(/Coming soon to your LU Cloud/)).toBeTruthy()
+    expect(screen.getByText(/Coming soon to your PNY Cloud/)).toBeTruthy()
     expect(createButton().disabled).toBe(true)
   })
 })

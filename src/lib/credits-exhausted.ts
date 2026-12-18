@@ -1,4 +1,4 @@
-// Client-side signal for LU Cloud's `code: 'credits_exhausted'` (out of
+// Client-side signal for PNY Cloud's `code: 'credits_exhausted'` (out of
 // credits, top-up wallet empty). Any request layer that spots the code fires
 // ONE window event; the globally mounted CreditsExhaustedModal turns it into
 // the "Load up your credits" dialog instead of a dead-end chat error. An

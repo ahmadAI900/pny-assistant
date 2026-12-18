@@ -58,7 +58,7 @@ describe('isPnyEngineName answers for both names', () => {
   // test above pass and would stop the LM Studio slot from ever being told
   // apart from ours, which is the switch modelStore hangs the VRAM eviction on.
   it('and to nothing else', () => {
-    for (const other of ['Ollama', 'LM Studio', 'LU Cloud', 'Anthropic', 'Jan', 'llama.cpp', 'vLLM', '', null, undefined]) {
+    for (const other of ['Ollama', 'LM Studio', 'PNY Cloud', 'Anthropic', 'Jan', 'llama.cpp', 'vLLM', '', null, undefined]) {
       expect(isPnyEngineName(other), `${other}`).toBe(false)
     }
   })

@@ -1,7 +1,7 @@
 // The tray menu (T2, 3.0.9): a short Claude-Desktop-style menu instead of
 // "Show" / "Quit".
 //
-//   LU Cloud · Signed in              Local · PNY Engine
+//   PNY Cloud · Signed in              Local · PNY Engine
 //   ● Pro plan · active               ● Qwen3 8B · ready
 //   1,240 credits left · …            GPU memory 9.2 of 24 GB
 //   ─────────                         ─────────
@@ -365,7 +365,7 @@ mod tests {
     fn cloud_menu_matches_the_mock() {
         let s = TrayStatus {
             lines: vec![
-                line("LU Cloud · Signed in"),
+                line("PNY Cloud · Signed in"),
                 TrayLine { text: "Pro plan · active".into(), dot: Some(TrayDot::Green) },
                 line("1,240 credits left · renews Nov 14"),
             ],

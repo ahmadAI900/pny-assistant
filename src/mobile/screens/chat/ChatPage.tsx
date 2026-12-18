@@ -179,12 +179,12 @@ function ChatScreen({ chatId, conversation }: { chatId: string | null; conversat
   const queuePosition = useLocalLaneQueuePosition(chatId)
 
   const inCloud = appMode === 'cloud'
-  // A model of a provider with the user's own key needs the network like LU Cloud does.
+  // A model of a provider with the user's own key needs the network like PNY Cloud does.
   const needsNet = inCloud || modelPlace(activeModel) === 'own'
   const modelName = activeModel ? chatModelLabel(models, activeModel) : null
   // Prompt v2: the grey summary next to the settings button (model, then what is on in this chat).
   const status = useComposerStatusParts(chatId ?? null, agentChatKey(chatId))
-  // LU Cloud credits left (3.1.7): at the end of the settings button, red when short; null outside LU Cloud.
+  // PNY Cloud credits left (3.1.7): at the end of the settings button, red when short; null outside PNY Cloud.
   const credits = useComposerCredits()
   const tuneRest = tuneSummary([...status.parts, inCloud ? S.chat.cloudPart : null, chatModelDirect(models, activeModel) ? DIRECT_MARK : null])
   const hasLocalModel = useMemo(() => models.some((m) => m.type === 'text' && m.provider !== 'pny-cloud'), [models])
@@ -521,7 +521,7 @@ function ChatScreen({ chatId, conversation }: { chatId: string | null; conversat
   usePhoneSpeech((s) => s.source)
   const speakWay = readAloudWay({ hookVoice: voice.ttsAvailable || voice.ttsExternalReady, systemVoice: systemVoiceUsable() })
   const canSpeak = showsSpeakButton(readAloudOn, speakWay)
-  // LU Cloud does the voice work when its voice is on: the hook then caps a recording, which is the one thing it tells.
+  // PNY Cloud does the voice work when its voice is on: the hook then caps a recording, which is the one thing it tells.
   const cloudVoice = voice.maxRecordingMs !== null
   // The marks of what a tap costs (TESTIDS.md, duty 6). One object while nothing changes, so a finished message is not painted again.
   const paidMarks = useMemo(() => ({ regenerate: paidSend, speak: cloudVoice }), [paidSend, cloudVoice])
@@ -564,7 +564,7 @@ function ChatScreen({ chatId, conversation }: { chatId: string | null; conversat
         const partial = continuableError(view.error?.kind, isCloudModel(message.modelId)) && view.body.trim() !== ''
         const from = writtenPart(message)
         // Nothing of the answer is there: asking again is all there is to do. And where the model cannot go on inside
-        // its answer (LU Cloud, a provider with an own key, an agent run, a group chat) the box says "Regenerate"
+        // its answer (PNY Cloud, a provider with an own key, an agent run, a group chat) the box says "Regenerate"
         // and this is what it does (round 10). A request to continue made a small model start over, and what a
         // provider does with a cut answer as the last message is not known.
         if (!partial || from.trim() === '' || !live.current.continues) {
@@ -742,7 +742,7 @@ function ChatScreen({ chatId, conversation }: { chatId: string | null; conversat
       nav.openSheet('chat-voice-gate', { kind: 'dictate' })
       return
     }
-    // The recording goes to LU Cloud: asked before the microphone opens (M1).
+    // The recording goes to PNY Cloud: asked before the microphone opens (M1).
     if (!(await ensureAiConsent())) {
       toast(S.voice.consentNeeded, { testid: 'consent-declined' })
       return
@@ -942,7 +942,7 @@ function ChatScreen({ chatId, conversation }: { chatId: string | null; conversat
         sendBlocked={needsNet && !online ? S.chat.offlineSend : undefined}
         cloud={inCloud}
         risk={paidSend ? 'paid' : undefined}
-        // Always marked: with LU Cloud the recording costs credits, without it the tap opens the microphone of the
+        // Always marked: with PNY Cloud the recording costs credits, without it the tap opens the microphone of the
         // phone or the way to an account. None of that is for a sweep (acceptance Android, re-run, N9).
         micRisk="paid"
         status={

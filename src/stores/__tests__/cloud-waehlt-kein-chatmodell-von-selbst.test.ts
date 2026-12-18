@@ -36,7 +36,7 @@ const QWEN_LOCAL = 'openai::Qwen3-14B-Q4_K_M'
 
 const cloud = (name: string) => ({
   name, model: name, size: 0, type: 'text' as const,
-  provider: 'pny-cloud' as const, providerName: 'LU Cloud',
+  provider: 'pny-cloud' as const, providerName: 'PNY Cloud',
 }) as AIModel
 const local = (name: string) => ({
   name, model: name, size: 0, type: 'text' as const,

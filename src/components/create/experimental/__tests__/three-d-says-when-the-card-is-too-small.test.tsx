@@ -3,7 +3,7 @@
  * 3.1.1, the owner's wish W40 (17.11.2026): local 3D says before the setup and
  * before a run when the PC does not fit TRELLIS.2. Anlass: an RX 6600 with 8 GB
  * waited long and then got "DefaultCPUAllocator: not enough memory" from a
- * loader. One quiet line, the way to LU Cloud 3D after it, setup and run stay
+ * loader. One quiet line, the way to PNY Cloud 3D after it, setup and run stay
  * possible. Not on a Mac.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
@@ -57,11 +57,11 @@ describe('the sentence', () => {
 })
 
 describe('the line in the 3D tab', () => {
-  it('an 8 GB card: the line and the way to LU Cloud 3D', () => {
+  it('an 8 GB card: the line and the way to PNY Cloud 3D', () => {
     env.cardGb = 8
     show()
     expect(line()?.textContent).toBe('Local 3D needs a graphics card with 12 GB or more. Yours has 8 GB.')
-    expect(cloud()?.textContent).toBe('Use a LU Cloud 3D model instead.')
+    expect(cloud()?.textContent).toBe('Use a PNY Cloud 3D model instead.')
   })
 
   it('signed in: the button turns the tab to the cloud', () => {

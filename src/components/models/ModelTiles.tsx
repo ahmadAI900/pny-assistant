@@ -549,7 +549,7 @@ export function ModelTile(props: ModelTileProps) {
           <FitHint fit={fit} sharedMemory={sharedMemory} partly={partly} />
         </p>
       )}
-      {/* Too big for this machine and not here yet: the one place LU Cloud
+      {/* Too big for this machine and not here yet: the one place PNY Cloud
           is named on a chat tile (lib/cloud-offer.ts). */}
       {fit === 'big' && !partly && action === 'get' && <CloudOfferLine task="chat" sharedMemory={sharedMemory} />}
 
@@ -710,7 +710,7 @@ export interface BundleTileProps {
   /** Check files (GH #113): compare the bundle's files with the catalog and
    *  repair the broken ones. Absent: no button. */
   onCheck?: () => void
-  /** The Create tab this bundle serves, for the LU Cloud line on a bundle
+  /** The Create tab this bundle serves, for the PNY Cloud line on a bundle
    *  that does not fit (lib/cloud-offer.ts). Absent: no line. */
   cloudTask?: CloudOfferTask
   /** C17: take the bundle off the disk, all its files, after a dialog that
@@ -733,7 +733,7 @@ export function UninstallButton({ onClick, name, className = TILE_CONTROL }: { o
   )
 }
 
-/** Whether a bundle tile names LU Cloud: its model does not fit and it is
+/** Whether a bundle tile names PNY Cloud: its model does not fit and it is
  *  neither here, nor on its way, nor broken. An add-on never does: it has no
  *  verdict of its own, its model's tile speaks for it. Both faces ask this. */
 export function bundleOffersCloud(fit: Fit, p: Pick<BundleTileProps, 'bundle' | 'cloudTask' | 'complete' | 'downloading' | 'hasErrors'>): boolean {

@@ -55,7 +55,7 @@ function plan(over: Partial<Plan> = {}): Plan {
     }],
     quantizeTool: true,
     heretic: '1.4.0',
-    cloud: { available: false, allowed: true, note: 'A run in LU Cloud for larger models is planned, not built yet.' },
+    cloud: { available: false, allowed: true, note: 'A run in PNY Cloud for larger models is planned, not built yet.' },
     ...over,
   }
 }
@@ -160,7 +160,7 @@ describe('before the run', () => {
     openFor()
     const msg = await screen.findByTestId('remove-refusals-too-large')
     expect(msg.textContent).toContain('Too large for this machine')
-    expect(msg.textContent).toContain('LU Cloud')
+    expect(msg.textContent).toContain('PNY Cloud')
     fireEvent.click(screen.getByTestId('remove-refusals-adult'))
     expect((screen.getByTestId('remove-refusals-start') as HTMLButtonElement).disabled).toBe(true)
   })

@@ -108,7 +108,7 @@ describe('per speaker (chat > persona > nothing)', () => {
     expect(speakerSamplingOptions(SETTINGS, conv, 'ollama::b', [baron, walt], undefined, true).customParams).toEqual({ logit_bias: { '128': -100 } })
   })
 
-  it('the popup lines list the rows each member runs on, and mark them not sent on LU Cloud', () => {
+  it('the popup lines list the rows each member runs on, and mark them not sent on PNY Cloud', () => {
     const conv = { groupModels: ['ollama::a', 'pny-cloud::c'], groupPersonas: { 'ollama::a': 'baron', 'pny-cloud::c': 'walt' } }
     const lines = speakerSamplingLines({ settings: SETTINGS, conv, activeModel: null, personas: [baron, walt], activePersonaId: undefined, providers: {} })
     const a = lines.find((l) => l.model === 'ollama::a')!

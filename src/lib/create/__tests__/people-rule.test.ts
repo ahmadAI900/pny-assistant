@@ -55,12 +55,12 @@ describe('what a model cannot do is said, with a model that can', () => {
     expect(peopleElsewhere(rows, false, SWAP_MODELS)).toMatch(/No model in this app takes a person who walks in later/)
   })
 
-  it('the local way takes one person; more say LU Cloud', () => {
+  it('the local way takes one person; more say PNY Cloud', () => {
     expect(swapCan(SWAP_LOCAL_MODEL)).toMatchObject({ people: 1, form: 'mask', local: true })
     const c = checkPeople(SWAP_LOCAL_MODEL, [L, R], [SWAP_LOCAL_MODEL])
     expect(c.blocker).toMatch(/^Local \(Wan 2\.2 Animate\) replaces one person\./)
     expect(c.recommend).toBeNull()
-    expect(peopleElsewhere([L, R], true, [SWAP_LOCAL_MODEL])).toBe('2 people at once run on LU Cloud (SCAIL-2 takes up to 3).')
+    expect(peopleElsewhere([L, R], true, [SWAP_LOCAL_MODEL])).toBe('2 people at once run on PNY Cloud (SCAIL-2 takes up to 3).')
   })
 })
 
@@ -77,7 +77,7 @@ describe('the local swap', () => {
     const ok = { videoInput: {}, swapFigures: [{ image: img, role: '' }], swapConsent: true }
     expect(swapLocalProblem({ ...ok, videoInput: null })).toBe('Add the original video first.')
     expect(swapLocalProblem({ ...ok, swapFigures: [{ image: null, role: '' }] })).toMatch(/Pick a character/)
-    expect(swapLocalProblem({ ...ok, swapFigures: [{ image: img, role: '' }, { image: img, role: '' }] })).toMatch(/LU Cloud/)
+    expect(swapLocalProblem({ ...ok, swapFigures: [{ image: img, role: '' }, { image: img, role: '' }] })).toMatch(/PNY Cloud/)
     expect(swapLocalProblem({ ...ok, swapConsent: false })).toMatch(/Confirm/)
     expect(swapLocalProblem(ok)).toBeNull()
   })

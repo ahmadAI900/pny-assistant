@@ -3,7 +3,7 @@
  *
  * The case of 15.11.2026 in the Code tab (see the-15-11-agent-run-stops.test.ts
  * for the case itself): a `/loop` pass that ended on the cost brake or on
- * LU Cloud's loop stop must not start the next pass, which would begin with a
+ * PNY Cloud's loop stop must not start the next pass, which would begin with a
  * fresh brake and the same wall in front of it.
  *
  * Run: npx vitest run src/hooks/__tests__/the-15-11-code-loop-stops.test.ts
@@ -90,11 +90,11 @@ async function noFurtherPass(convId: string) {
 }
 
 describe('15.11.2026, Code tab: /loop ends where the pass hit a wall', () => {
-  it('LU Cloud cut the step for repeating: its sentence, and no next pass', { timeout: 30_000 }, async () => {
+  it('PNY Cloud cut the step for repeating: its sentence, and no next pass', { timeout: 30_000 }, async () => {
     answerWith = () => sse([{ error: { message: 'The model started repeating the same text.', type: 'stalled', code: 'stalled_loop' } }])
     const { convId, assistants } = await loopPass()
     expect(assistants.some((m) => m.content.includes(SERVER_LOOP_MESSAGE))).toBe(true)
-    expect(assistants.some((m) => m.content === 'The loop stopped because the run was cut off by LU Cloud because the model kept repeating itself. Start it again once that is sorted.')).toBe(true)
+    expect(assistants.some((m) => m.content === 'The loop stopped because the run was cut off by PNY Cloud because the model kept repeating itself. Start it again once that is sorted.')).toBe(true)
     await noFurtherPass(convId)
   })
 

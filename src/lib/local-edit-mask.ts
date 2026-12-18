@@ -23,7 +23,7 @@ export const MASK_READY_LINE = 'Hit Create to repaint the area, or describe belo
  *  runs and painted something new in the others, so the line promises no
  *  removal. It names the cloud tool only where the app may show cloud tools. */
 export function maskReadyLine(cloudFeatures: boolean): string {
-  return cloudFeatures ? `${MASK_READY_LINE} For reliable removal, use Erase on LU Cloud.` : MASK_READY_LINE
+  return cloudFeatures ? `${MASK_READY_LINE} For reliable removal, use Erase on PNY Cloud.` : MASK_READY_LINE
 }
 
 /** Checkpoint models read tags and scenes, not instructions. */

@@ -59,7 +59,7 @@ export const CONTEXT_OVERFLOW_REFUSAL_SENTENCE =
   'message or start a new chat, attach long text with Docs instead of pasting it, or raise the Context ' +
   'window above the message box if this model offers one.'
 
-/** A backend that names the temperature in its refusal (A33): one LU Cloud
+/** A backend that names the temperature in its refusal (A33): one PNY Cloud
  *  model takes 0 to 1 and answered 1.9 with a bare 400. */
 const TEMPERATURE_MARKERS = /\btemperature\b/i
 

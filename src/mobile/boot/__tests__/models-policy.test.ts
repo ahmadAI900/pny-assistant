@@ -15,8 +15,8 @@ type Catalogue = ReturnType<typeof useCloudCatalogStore.getState>['models']
 
 const CHAT = [
   { name: 'openai::local-3b', provider: 'openai', model: 'local-3b', providerName: 'PNY Engine', size: 0, type: 'text' },
-  { name: 'pny-cloud::plain', provider: 'pny-cloud', model: 'plain', providerName: 'LU Cloud', size: 0, type: 'text' },
-  { name: 'pny-cloud::marked', provider: 'pny-cloud', model: 'marked', providerName: 'LU Cloud', size: 0, type: 'text', unfiltered: 'full' },
+  { name: 'pny-cloud::plain', provider: 'pny-cloud', model: 'plain', providerName: 'PNY Cloud', size: 0, type: 'text' },
+  { name: 'pny-cloud::marked', provider: 'pny-cloud', model: 'marked', providerName: 'PNY Cloud', size: 0, type: 'text', unfiltered: 'full' },
 ] as unknown as Models
 
 const before = {
@@ -37,7 +37,7 @@ afterEach(() => {
 })
 
 describe('the rules', () => {
-  it('only a marked LU Cloud model is unlisted, and an unknown name is left alone', () => {
+  it('only a marked PNY Cloud model is unlisted, and an unknown name is left alone', () => {
     expect(unlistedChatModel('pny-cloud::marked', CHAT)).toBe(true)
     expect(unlistedChatModel('pny-cloud::plain', CHAT)).toBe(false)
     // The second mark of the catalogue (the makers' statement) counts like the measured one.

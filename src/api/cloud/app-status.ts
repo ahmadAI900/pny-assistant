@@ -1,4 +1,4 @@
-// GET /api/app/status: whether LU Cloud has an outage right now
+// GET /api/app/status: whether PNY Cloud has an outage right now
 // (lib/cloud-outage.ts). No session, no header beyond the app's own: the route
 // answers every origin. Anything but a well formed answer is null, and null
 // changes nothing.

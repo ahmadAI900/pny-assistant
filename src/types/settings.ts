@@ -69,7 +69,7 @@ export interface Settings {
   onboardingDone: boolean
   /**
    * Global Local/Cloud switch (2.5.7). 'local' = today's app (own hardware,
-   * every local provider). 'cloud' = the LU Cloud tier: chat/create/voice run
+   * every local provider). 'cloud' = the PNY Cloud tier: chat/create/voice run
    * on lu-labs.ai with the signed-in account, local-hardware surfaces hide.
    * The header switch flips it; the CloudGateModal guards the cloud side
    * (login → subscription → closed-beta gate). Persisted: reopen in the mode
@@ -81,7 +81,7 @@ export interface Settings {
    *  flips silently. Persisted so it never re-triggers. */
   /** Cloud discovery inside Local mode (2.5.8): locked hosted tabs in
    *  Create, hosted-model rows in the chat + Create pickers, each opening a
-   *  small "runs on LU Cloud" sheet. Teasers never block a local flow and
+   *  small "runs on PNY Cloud" sheet. Teasers never block a local flow and
    *  never show in cloud mode. Off = Local mode shows zero Cloud surfaces;
    *  the sheet's "Hide Cloud features" link and Settings both flip this. */
   cloudTeasersEnabled: boolean
@@ -195,7 +195,7 @@ export interface Settings {
    *  that repeats itself. On unless switched off (C44, Discord 05.11.2026). */
   agentLoopGuard?: boolean
   /** CA (14.11.2026): credits one agent task may use before it pauses and
-   *  asks (LU Cloud, lib/agent-cost-brake.ts). 0 = no limit. */
+   *  asks (PNY Cloud, lib/agent-cost-brake.ts). 0 = no limit. */
   agentRunCreditLimit?: number
   /** Credits all agent runs together may use in a rolling hour. 0 = no limit. */
   agentHourCreditLimit?: number
@@ -498,7 +498,7 @@ export interface Settings {
    */
   webStrictUrls: boolean
   /**
-   * Opt in to confirming shell/code on LU Cloud models even when
+   * Opt in to confirming shell/code on PNY Cloud models even when
    * `codexConfirmShell` is off. Governs BOTH surfaces (Code tab and Agent
    * mode), and rides on top of Agent's per-tool permission levels.
    *

@@ -85,7 +85,7 @@ describe('Kimi K3 (offene Gewichte seit 27.07.2026)', () => {
     for (const m of kimiK3EntriesUngated()) {
       expect(m.description).toMatch(/Size warning/)
       expect(m.description).toMatch(/not a single PC or Mac/)
-      expect(m.description).toMatch(/LU Cloud runs it/)
+      expect(m.description).toMatch(/PNY Cloud runs it/)
       expect(m.description).not.toMatch(GERMAN)
       expect(m.description).not.toMatch(/\u2014|\u2013/)
     }

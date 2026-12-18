@@ -43,7 +43,7 @@ export function compactCredits(n: number): string {
 }
 
 /**
- * Does the prompt window show the credits at all? Only for LU Cloud: a cloud
+ * Does the prompt window show the credits at all? Only for PNY Cloud: a cloud
  * model picked, or the Cloud switch on with no other provider picked. Never
  * for a local model, never for an own provider with its own key, never
  * signed out, and never before the quota is known (no empty place either).

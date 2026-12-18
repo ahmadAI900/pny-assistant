@@ -52,7 +52,7 @@ export function kindFromReason(reason: string, cloud: boolean): MessageErrorKind
 }
 
 export interface RunErrorContext {
-  /** The answer was to come from LU Cloud. */
+  /** The answer was to come from PNY Cloud. */
   cloud: boolean
 }
 
@@ -103,7 +103,7 @@ export function messageErrorFor(err: unknown, ctx: RunErrorContext, answerSoFar:
 const CREDITS_HEAD = "You're out of credits"
 /** Start of the texts of src/lib/interrupted-runs.ts. */
 const INTERRUPTED_HEAD = 'This reply was interrupted because the app was closed'
-const SIGNED_OUT = 'Sign in to your LU Cloud account'
+const SIGNED_OUT = 'Sign in to your PNY Cloud account'
 
 function splitTail(content: string): { body: string; tail: string } | null {
   if (content.startsWith('Error: ') || content.startsWith('Error from ')) return { body: '', tail: content }
@@ -150,7 +150,7 @@ function legacyTail(content: string, cloud: boolean): AnswerView | null {
 
 /**
  * Split an answer into its text and its error.
- * `cloud` says whether the answer came from LU Cloud, `streaming` whether it is still being written.
+ * `cloud` says whether the answer came from PNY Cloud, `streaming` whether it is still being written.
  */
 export function viewAnswer(message: Readable, opts: { cloud?: boolean; streaming?: boolean } = {}): AnswerView {
   const content = message.content ?? ''

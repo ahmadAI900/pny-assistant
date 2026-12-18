@@ -130,7 +130,7 @@ describe('downloadLora', () => {
 
   it('an answer of the server instead of the file becomes an English sentence', async () => {
     for (const [code, text] of [
-      [401, /signed out of LU Cloud/],
+      [401, /signed out of PNY Cloud/],
       [404, /no longer on your account/],
       [429, /Too many downloads/],
       [500, /could not prepare the file \(500\)/],
@@ -144,7 +144,7 @@ describe('downloadLora', () => {
 
   it('without a session nothing is asked of the backend', async () => {
     h.getAccessToken.mockResolvedValue(null)
-    await expect(downloadLora(LORA)).rejects.toThrow(/signed out of LU Cloud/)
+    await expect(downloadLora(LORA)).rejects.toThrow(/signed out of PNY Cloud/)
     expect(h.invoke).not.toHaveBeenCalled()
   })
 
