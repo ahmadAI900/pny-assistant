@@ -143,6 +143,16 @@ export function PNYdiveView() {
           <p className="text-[0.55rem] text-gray-600 leading-snug">{PNYDIVE_MODEL_HINT}</p>
         </div>
 
+        <div className="rounded-lg border border-white/8 bg-white/[0.02] p-4 space-y-1.5">
+          <div className="text-xs font-medium text-gray-700 dark:text-gray-200">If it stops answering or does nothing</div>
+          <ul className="list-disc pl-4 text-[0.65rem] text-gray-500 space-y-1 leading-snug">
+            <li>Ollama must be running (<span className="t-mono">ollama serve</span>) with the model you named.</li>
+            <li>A full screenshot needs a model with more than 4096 tokens of context, or the HUD reports HTTP 400.</li>
+            <li>Small vision models sometimes write a tool call the server cannot parse; the HUD then says "Invalid model response". Try another vision model.</li>
+            <li>Log: <span className="t-mono">%APPDATA%\com.pny.assistant\pnydive\pnydive.log</span></li>
+          </ul>
+        </div>
+
         {error && (
           <p role="alert" className="text-[0.65rem] text-red-500 dark:text-red-400 leading-snug">{error}</p>
         )}
