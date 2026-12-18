@@ -314,6 +314,14 @@ impl Chat {
         {
             payload["reasoning_effort"] = json!(effort);
         }
+        // Ollama's native API is the only door that can switch a thinking
+        // model's reasoning off. Left on, the reasoning eats the budget the
+        // tool call needs, and Qwen3-VL then writes a call its parser rejects
+        // ("qwen tool call parsing failed", measured 2026-12-19). Nothing here
+        // displays the reasoning, so off costs nothing.
+        if matches!(self.protocol, Protocol::Ollama) {
+            payload["think"] = json!(false);
+        }
         let declarations = tools::chat_declarations(self.motor);
         let request = match self.protocol {
             Protocol::Anthropic => anthropic::request(&self.transport, payload, declarations),

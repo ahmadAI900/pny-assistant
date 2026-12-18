@@ -10,7 +10,8 @@ import { Loader2, Monitor, Play, ShieldCheck, Square } from 'lucide-react'
 import { Modal } from '../ui/Modal'
 import { ModalActions, ModalButton } from '../ui/ModalActions'
 import {
-  PNYDIVE_MODEL_HINT, pnyDiveStart, pnyDiveStatus, pnyDiveStop,
+  PNYDIVE_DEFAULT_MODEL, PNYDIVE_MODEL_HINT, PNYDIVE_OPENROUTER_ENDPOINT, PNYDIVE_OPENROUTER_HINT,
+  pnyDiveStart, pnyDiveStatus, pnyDiveStop, type PnyDiveProvider,
 } from '../../api/pny-dive'
 import { usePnyDiveStore } from '../../stores/pnyDiveStore'
 import { detailOf } from '../../lib/error-text'
@@ -21,10 +22,12 @@ const STATUS_POLL_MS = 5_000
 
 export function PNYdiveView() {
   const enabled = usePnyDiveStore((s) => s.enabled)
+  const provider = usePnyDiveStore((s) => s.provider)
   const model = usePnyDiveStore((s) => s.model)
   const endpoint = usePnyDiveStore((s) => s.endpoint)
   const consentAt = usePnyDiveStore((s) => s.consentAt)
   const setEnabled = usePnyDiveStore((s) => s.setEnabled)
+  const setProvider = usePnyDiveStore((s) => s.setProvider)
   const setModel = usePnyDiveStore((s) => s.setModel)
   const setEndpoint = usePnyDiveStore((s) => s.setEndpoint)
   const giveConsent = usePnyDiveStore((s) => s.giveConsent)
@@ -49,7 +52,7 @@ export function PNYdiveView() {
     setBusy(true)
     setError(null)
     try {
-      const status = await pnyDiveStart(model, endpoint)
+      const status = await pnyDiveStart(provider, model, provider === 'openrouter' ? PNYDIVE_OPENROUTER_ENDPOINT : endpoint)
       setRunning(status.running)
       setEnabled(true)
     } catch (e) {
@@ -58,7 +61,16 @@ export function PNYdiveView() {
     } finally {
       setBusy(false)
     }
-  }, [model, endpoint, setEnabled])
+  }, [provider, model, endpoint, setEnabled])
+
+  /** Switching the brain: the model names of the two providers do not overlap,
+   *  so the field is cleared (or set back to the local default) honestly. */
+  const switchProvider = (next: PnyDiveProvider) => {
+    if (running || next === provider) return
+    setProvider(next)
+    if (next === 'openrouter' && model === PNYDIVE_DEFAULT_MODEL) setModel('')
+    if (next === 'local' && !model.trim()) setModel(PNYDIVE_DEFAULT_MODEL)
+  }
 
   const stop = useCallback(async () => {
     setBusy(true)
@@ -120,6 +132,25 @@ export function PNYdiveView() {
         </p>
 
         <div className="rounded-lg border border-white/8 bg-white/[0.02] p-4 space-y-3">
+          <div className="space-y-1">
+            <span className="t-micro uppercase tracking-wide text-gray-500">Brain</span>
+            <div className="flex items-center gap-1 p-0.5 rounded bg-white/5 border border-white/8 w-fit" role="group" aria-label="Brain provider">
+              {(['local', 'openrouter'] as const).map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => switchProvider(p)}
+                  disabled={running}
+                  aria-pressed={provider === p}
+                  className={`px-2 py-0.5 rounded text-[0.6rem] transition-colors disabled:opacity-50 ${provider === p
+                    ? 'bg-white/10 text-gray-900 dark:text-white'
+                    : 'text-gray-500 hover:text-gray-300'}`}
+                >
+                  {p === 'local' ? 'Local (Ollama)' : 'OpenRouter'}
+                </button>
+              ))}
+            </div>
+          </div>
           <label className="block space-y-1">
             <span className="t-micro uppercase tracking-wide text-gray-500">Model</span>
             <input
@@ -127,20 +158,30 @@ export function PNYdiveView() {
               onChange={(e) => setModel(e.target.value)}
               disabled={running}
               spellCheck={false}
+              placeholder={provider === 'openrouter' ? 'vendor/name' : 'qwen3-vl:8b'}
               className="w-full px-2 py-1 rounded bg-white/5 border border-white/8 text-[0.7rem] text-gray-300 font-mono focus:outline-none focus:border-pny-accent/50"
             />
           </label>
-          <label className="block space-y-1">
-            <span className="t-micro uppercase tracking-wide text-gray-500">Model address (OpenAI-compatible)</span>
-            <input
-              value={endpoint}
-              onChange={(e) => setEndpoint(e.target.value)}
-              disabled={running}
-              spellCheck={false}
-              className="w-full px-2 py-1 rounded bg-white/5 border border-white/8 text-[0.7rem] text-gray-300 font-mono focus:outline-none focus:border-pny-accent/50"
-            />
-          </label>
-          <p className="text-[0.55rem] text-gray-600 leading-snug">{PNYDIVE_MODEL_HINT}</p>
+          {provider === 'local' ? (
+            <label className="block space-y-1">
+              <span className="t-micro uppercase tracking-wide text-gray-500">Model address (OpenAI-compatible)</span>
+              <input
+                value={endpoint}
+                onChange={(e) => setEndpoint(e.target.value)}
+                disabled={running}
+                spellCheck={false}
+                className="w-full px-2 py-1 rounded bg-white/5 border border-white/8 text-[0.7rem] text-gray-300 font-mono focus:outline-none focus:border-pny-accent/50"
+              />
+            </label>
+          ) : (
+            <div className="space-y-1">
+              <span className="t-micro uppercase tracking-wide text-gray-500">Model address</span>
+              <p className="t-mono text-[0.7rem] text-gray-400">{PNYDIVE_OPENROUTER_ENDPOINT}</p>
+            </div>
+          )}
+          <p className="text-[0.55rem] text-gray-600 leading-snug">
+            {provider === 'local' ? PNYDIVE_MODEL_HINT : PNYDIVE_OPENROUTER_HINT}
+          </p>
         </div>
 
         <div className="rounded-lg border border-white/8 bg-white/[0.02] p-4 space-y-1.5">

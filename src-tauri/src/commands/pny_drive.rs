@@ -53,22 +53,43 @@ pub(crate) fn binary_path() -> Result<PathBuf, String> {
     )
 }
 
+/// Which brain the session talks to. `local` is Ollama on this machine;
+/// `openrouter` is the hosted gateway, whose key stays in the OS vault.
+pub(crate) fn provider_of(raw: &str) -> &'static str {
+    match raw.trim().to_lowercase().as_str() {
+        "openrouter" => "openrouter",
+        _ => "local",
+    }
+}
+
 /// The routing the child starts with, as the TOML file it is given.
 ///
 /// `openai-compat` is the adapter that sends screenshots as images; the
-/// Ollama-native adapter does not, which would make PNYdive blind.
-pub(crate) fn config_toml(model: &str, endpoint: &str) -> Result<String, String> {
+/// Ollama-native adapter does not (and Ollama answered a second image turn
+/// with HTTP 500 on 2026-12-19). The key of a hosted provider comes from the
+/// environment, never from this file.
+pub(crate) fn config_toml(provider: &str, model: &str, endpoint: &str) -> Result<String, String> {
     fn clean(s: &str) -> bool {
         !s.contains('"') && !s.contains('\n') && !s.contains('\r')
     }
     let model = model.trim();
-    let endpoint = endpoint.trim().trim_end_matches('/');
+    let hosted = provider_of(provider) == "openrouter";
+    let endpoint = if hosted {
+        "https://openrouter.ai/api/v1"
+    } else {
+        endpoint.trim().trim_end_matches('/')
+    };
     if model.is_empty() || !clean(model) {
         return Err("The model name is empty or has an unsupported character.".into());
     }
     if !(endpoint.starts_with("http://") || endpoint.starts_with("https://")) || !clean(endpoint) {
         return Err("The model address must be an http or https URL.".into());
     }
+    let key = if hosted {
+        "api_key_env = \"PNYDIVE_API_KEY\"\n"
+    } else {
+        ""
+    };
     Ok(format!(
         r#"[routing]
 speech = "disabled"
@@ -80,12 +101,12 @@ verify = "os"
 adapter = "openai-compat"
 model = "{model}"
 endpoint = "{endpoint}"
-
+{key}
 [profiles.grounder]
 adapter = "openai-grounding"
 model = "{model}"
 endpoint = "{endpoint}"
-"#
+{key}"#
     ))
 }
 
@@ -133,13 +154,25 @@ pub fn pny_dive_status(state: State<'_, AppState>) -> PnyDiveStatus {
 }
 
 #[tauri::command]
-pub fn pny_dive_start(
+pub async fn pny_dive_start(
     app: AppHandle,
     state: State<'_, AppState>,
+    provider: String,
     model: String,
     endpoint: String,
 ) -> Result<PnyDiveStatus, String> {
-    let config = config_toml(&model, &endpoint)?;
+    let provider = provider_of(&provider);
+    let config = config_toml(provider, &model, &endpoint)?;
+    // A hosted key comes from the same OS vault the provider store uses, and
+    // goes to the child as an environment variable - never into the file.
+    let key = if provider == "openrouter" {
+        crate::commands::secret::secret_park_get("slot-openai-openrouter".into())
+            .await?
+            .filter(|k| !k.trim().is_empty())
+            .ok_or_else(|| "No OpenRouter key is saved. Add one in Settings > Providers.".to_string())?
+    } else {
+        String::new()
+    };
     let binary = binary_path()?;
     let dir = app
         .path()
@@ -173,6 +206,9 @@ pub fn pny_dive_start(
         .stdin(Stdio::piped())
         .stdout(Stdio::from(log))
         .stderr(Stdio::from(log_err));
+    if provider == "openrouter" {
+        cmd.env("PNYDIVE_API_KEY", key);
+    }
     #[cfg(target_os = "windows")]
     {
         use std::os::windows::process::CommandExt;
@@ -222,18 +258,27 @@ mod tests {
 
     #[test]
     fn the_config_names_the_model_and_the_address() {
-        let text = config_toml("qwen3-vl:8b", "http://127.0.0.1:11434/v1/").unwrap();
+        let text = config_toml("local", "qwen3-vl:8b", "http://127.0.0.1:11434/v1/").unwrap();
         assert!(text.contains("adapter = \"openai-compat\""));
         assert!(text.contains("model = \"qwen3-vl:8b\""));
         assert!(text.contains("endpoint = \"http://127.0.0.1:11434/v1\""));
         assert!(text.contains("speech = \"disabled\""));
+        assert!(!text.contains("api_key_env"));
+    }
+
+    #[test]
+    fn openrouter_gets_its_fixed_address_and_an_environment_key() {
+        let text = config_toml("openrouter", "qwen/qwen3-vl-8b-instruct", "http://ignored").unwrap();
+        assert!(text.contains("endpoint = \"https://openrouter.ai/api/v1\""));
+        assert!(text.contains("api_key_env = \"PNYDIVE_API_KEY\""));
+        assert!(!text.contains("ignored"));
     }
 
     #[test]
     fn a_quote_or_a_bad_address_is_refused() {
-        assert!(config_toml("m\"odel", "http://127.0.0.1:11434/v1").is_err());
-        assert!(config_toml("", "http://127.0.0.1:11434/v1").is_err());
-        assert!(config_toml("model", "ftp://127.0.0.1/v1").is_err());
-        assert!(config_toml("model", "http://127.0.0.1:11434/v1\nx").is_err());
+        assert!(config_toml("local", "m\"odel", "http://127.0.0.1:11434/v1").is_err());
+        assert!(config_toml("local", "", "http://127.0.0.1:11434/v1").is_err());
+        assert!(config_toml("local", "model", "ftp://127.0.0.1/v1").is_err());
+        assert!(config_toml("local", "model", "http://127.0.0.1:11434/v1\nx").is_err());
     }
 }
