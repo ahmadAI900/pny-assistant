@@ -6,8 +6,8 @@ use std::sync::{Arc, Mutex};
 use tokio_util::sync::CancellationToken;
 
 use crate::commands::gpu::GpuSelection;
-use crate::commands::whisper::WhisperServer;
 use crate::commands::remote::RemoteServer;
+use crate::commands::whisper::WhisperServer;
 use crate::python::get_python_bin;
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
@@ -28,17 +28,29 @@ pub struct DownloadProgress {
     pub dest: String,
     /// W69: another computer (or another PNY) is writing this file into a
     /// shared folder, and this one waits for it. Its name, for the row.
-    #[serde(default, rename = "waitingFor", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        default,
+        rename = "waitingFor",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub waiting_for: Option<String>,
     /// W69: the one it waits for is another PNY on this computer (a second
     /// window of the same install), so the row does not call this computer
     /// "another computer".
-    #[serde(default, rename = "waitingHere", skip_serializing_if = "std::ops::Not::not")]
+    #[serde(
+        default,
+        rename = "waitingHere",
+        skip_serializing_if = "std::ops::Not::not"
+    )]
     pub waiting_here: bool,
     /// W69: the other computer has not refreshed its lock for a while. In this
     /// many seconds the lock counts as stale and this computer continues the
     /// part, unless the other one writes again. None while it writes.
-    #[serde(default, rename = "takeoverIn", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        default,
+        rename = "takeoverIn",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub takeover_in: Option<u64>,
     /// The bytes an earlier, stopped transfer of this file left and this one
     /// continues from (an app restart, a pause, a cut line). The row says it:
@@ -263,14 +275,23 @@ mod ollama_default_base_tests {
 
     #[test]
     fn reset_follows_ollama_host_and_never_a_fixed_port_when_it_is_set() {
-        assert_eq!(env_or_default_ollama_base(Some("127.0.0.1:18902")), "http://127.0.0.1:18902");
-        assert_eq!(env_or_default_ollama_base(Some("https://box.lan:9000/")), "https://box.lan:9000");
+        assert_eq!(
+            env_or_default_ollama_base(Some("127.0.0.1:18902")),
+            "http://127.0.0.1:18902"
+        );
+        assert_eq!(
+            env_or_default_ollama_base(Some("https://box.lan:9000/")),
+            "https://box.lan:9000"
+        );
     }
 
     #[test]
     fn reset_without_ollama_host_is_the_default() {
         assert_eq!(env_or_default_ollama_base(None), "http://localhost:11434");
-        assert_eq!(env_or_default_ollama_base(Some("  ")), "http://localhost:11434");
+        assert_eq!(
+            env_or_default_ollama_base(Some("  ")),
+            "http://localhost:11434"
+        );
     }
 }
 
@@ -301,6 +322,10 @@ pub struct AppState {
     /// attempt. Set by `commands::engine::stop_engine_on_request` and by the
     /// shutdown below, cleared by the next start once it holds the start gate.
     pub engine_stop_requested: AtomicBool,
+    /// The model the user pinned as always-on (Settings > Models & Routing).
+    /// `commands::always_on::set_always_on_model` writes it; idle unload and
+    /// `vram_room::make_room` leave its holder alone while it is set.
+    pub always_on: Mutex<Option<crate::commands::always_on::AlwaysOnPin>>,
     /// Built-in EMBEDDINGS server (P5) — a second bundled `llama-server` run in
     /// `--embeddings` mode on its own port, serving OpenAI `/v1/embeddings` for
     /// Document-Chat / RAG so embeddings no longer require Ollama. `None` until
@@ -493,7 +518,9 @@ impl AppState {
     pub fn new() -> Self {
         let python_bin = get_python_bin();
         if python_bin.is_empty() {
-            println!("[Python] Resolved: <none — install_python required for ComfyUI / agent code-exec>");
+            println!(
+                "[Python] Resolved: <none — install_python required for ComfyUI / agent code-exec>"
+            );
         } else {
             println!("[Python] Resolved: {}", python_bin);
         }
@@ -504,7 +531,8 @@ impl AppState {
         let (initial_port, initial_host) = load_comfy_config_values();
         // 3.1.0: the GPU picks of the last session, so the boot starts of
         // ComfyUI and Ollama apply them (commands/gpu_roles.rs).
-        let (initial_gpu_selection, initial_gpu_roles) = crate::commands::gpu_roles::load_persisted_picks();
+        let (initial_gpu_selection, initial_gpu_roles) =
+            crate::commands::gpu_roles::load_persisted_picks();
         if initial_port != 8188 {
             println!("[ComfyUI] Loaded persisted port: {}", initial_port);
         }
@@ -526,6 +554,7 @@ impl AppState {
             ollama_process: Arc::new(Mutex::new(None)),
             bundled_engine: Mutex::new(None),
             engine_stop_requested: AtomicBool::new(false),
+            always_on: Mutex::new(None),
             bundled_embed: Mutex::new(None),
             comfy_path: Arc::new(Mutex::new(None)),
             comfy_port: Mutex::new(initial_port),
@@ -623,7 +652,11 @@ impl AppState {
     /// doc comment above).
     pub fn python_bin(&self) -> Option<String> {
         let bin = self.python_bin.lock().unwrap().clone();
-        if bin.is_empty() { None } else { Some(bin) }
+        if bin.is_empty() {
+            None
+        } else {
+            Some(bin)
+        }
     }
 }
 
@@ -728,7 +761,8 @@ impl AppState {
         // Said before the kill: a start that is still loading this model must
         // read the empty slot as a stop and not start the model again while
         // the app is on its way out.
-        self.engine_stop_requested.store(true, std::sync::atomic::Ordering::SeqCst);
+        self.engine_stop_requested
+            .store(true, std::sync::atomic::Ordering::SeqCst);
         if let Ok(mut engine) = self.bundled_engine.lock() {
             if let Some(ref mut e) = *engine {
                 let _ = e.child.kill();
@@ -944,7 +978,10 @@ mod shutdown_tests {
 
         assert!(!alive(ollama_pid), "ollama child survived the shutdown");
         assert!(!alive(comfy_pid), "comfyui child survived the shutdown");
-        assert!(!alive(trainer_pid), "TRAINER survived the shutdown (d038209)");
+        assert!(
+            !alive(trainer_pid),
+            "TRAINER survived the shutdown (d038209)"
+        );
 
         // Slots emptied, so the Drop pass has nothing left to fire at — a pid
         // Windows may have recycled by then (3f3427c).
@@ -972,7 +1009,10 @@ mod shutdown_tests {
         let child = sleeper();
         let pid = child.id();
         state.remote.lock().unwrap().tunnel_child = Some(child);
-        assert!(alive(pid), "the stand-in tunnel was not running to begin with");
+        assert!(
+            alive(pid),
+            "the stand-in tunnel was not running to begin with"
+        );
         pid
     }
 
@@ -1033,7 +1073,10 @@ mod shutdown_tests {
         let mut sys = sysinfo::System::new();
         sys.refresh_processes(sysinfo::ProcessesToUpdate::All, true);
         let kids = crate::commands::shell::descendants(pid, &sys);
-        assert!(!kids.is_empty(), "the stand-in spawned nothing — test setup is wrong");
+        assert!(
+            !kids.is_empty(),
+            "the stand-in spawned nothing — test setup is wrong"
+        );
 
         state.remote.lock().unwrap().tunnel_child = Some(child);
         state.shutdown_subprocesses();

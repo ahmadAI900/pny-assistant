@@ -41,7 +41,9 @@ export interface UnloadDeps {
 
 const defaultDeps: UnloadDeps = {
   unloadOllama: () => unloadAllModels(),
-  offload: () => backendCall<OffloadReply>('offload_local_models', { includeComfyui: true }),
+  // "Unload all" is the one call that is allowed to drop the always-on model
+  // pinned in Settings too (`includePinned`, commands/always_on.rs).
+  offload: () => backendCall<OffloadReply>('offload_local_models', { includeComfyui: true, includePinned: true }),
   lmsLoaded: () => readLoadedLmStudioModels(),
   lmsUnloadAll: () => backendCall('lmstudio_unload_model', { model: '--all' }),
   desktop: () => isTauri(),

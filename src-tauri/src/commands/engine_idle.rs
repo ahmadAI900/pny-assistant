@@ -47,8 +47,16 @@ pub(crate) struct SlotActivity {
 /// watch knows nothing and unloads nothing.
 pub(crate) fn slot_activity(slots: &serde_json::Value) -> Option<SlotActivity> {
     let list = slots.as_array()?;
-    let last_task = list.iter().filter_map(|s| s.get("id_task").and_then(|t| t.as_u64())).max().unwrap_or(0);
-    let busy = list.iter().any(|s| s.get("is_processing").and_then(|b| b.as_bool()).unwrap_or(false));
+    let last_task = list
+        .iter()
+        .filter_map(|s| s.get("id_task").and_then(|t| t.as_u64()))
+        .max()
+        .unwrap_or(0);
+    let busy = list.iter().any(|s| {
+        s.get("is_processing")
+            .and_then(|b| b.as_bool())
+            .unwrap_or(false)
+    });
     Some(SlotActivity { last_task, busy })
 }
 
@@ -63,7 +71,11 @@ pub(crate) struct IdleClock {
 
 impl IdleClock {
     pub(crate) fn new(now: Instant) -> Self {
-        Self { engine: None, seen: None, last_use: now }
+        Self {
+            engine: None,
+            seen: None,
+            last_use: now,
+        }
     }
 
     /// One look at the engine. True when it has been idle for `minutes` and is
@@ -72,7 +84,13 @@ impl IdleClock {
     /// A new engine, an engine at work, a new task number, an unreadable
     /// answer and a setting of 0 all count as use: each of them restarts the
     /// clock, so only a long, clearly quiet stretch unloads.
-    pub(crate) fn look(&mut self, now: Instant, engine: (u16, String), activity: Option<SlotActivity>, minutes: u32) -> bool {
+    pub(crate) fn look(
+        &mut self,
+        now: Instant,
+        engine: (u16, String),
+        activity: Option<SlotActivity>,
+        minutes: u32,
+    ) -> bool {
         let same_engine = self.engine.as_ref() == Some(&engine);
         if !same_engine {
             self.engine = Some(engine);
@@ -84,7 +102,10 @@ impl IdleClock {
             self.last_use = now;
             return false;
         };
-        if minutes == 0 || activity.busy || self.seen.is_none_or(|s| s.last_task != activity.last_task) {
+        if minutes == 0
+            || activity.busy
+            || self.seen.is_none_or(|s| s.last_task != activity.last_task)
+        {
             self.seen = Some(activity);
             self.last_use = now;
             return false;
@@ -99,8 +120,14 @@ impl IdleClock {
 }
 
 fn read_slots(port: u16) -> Option<SlotActivity> {
-    let client = reqwest::blocking::Client::builder().timeout(Duration::from_secs(3)).build().ok()?;
-    let res = super::engine_key::authorize_blocking(client.get(format!("http://127.0.0.1:{port}/slots"))).send().ok()?;
+    let client = reqwest::blocking::Client::builder()
+        .timeout(Duration::from_secs(3))
+        .build()
+        .ok()?;
+    let res =
+        super::engine_key::authorize_blocking(client.get(format!("http://127.0.0.1:{port}/slots")))
+            .send()
+            .ok()?;
     if !res.status().is_success() {
         return None;
     }
@@ -114,21 +141,37 @@ fn watch(app: AppHandle) {
         let minutes = IDLE_MINUTES.load(Ordering::SeqCst);
         let state = app.state::<AppState>();
         let live = {
-            let mut guard = state.bundled_engine.lock().unwrap_or_else(|e| e.into_inner());
+            let mut guard = state
+                .bundled_engine
+                .lock()
+                .unwrap_or_else(|e| e.into_inner());
             super::engine::live_sidecar(&mut guard)
         };
         let Some(live) = live else {
             clock.forget(Instant::now());
             continue;
         };
+        // The always-on engine model is pinned in VRAM: being idle is the
+        // whole point of a model kept ready for simple chat.
+        if crate::commands::always_on::engine_model_is_pinned(&state, &live.model_path) {
+            clock.forget(Instant::now());
+            continue;
+        }
         // Nothing is asked of the engine while the setting is off.
-        let activity = if minutes == 0 { None } else { read_slots(live.port) };
+        let activity = if minutes == 0 {
+            None
+        } else {
+            read_slots(live.port)
+        };
         let engine = (live.port, live.model_path.clone());
         if clock.look(Instant::now(), engine, activity, minutes) {
             tracing::info!(target: "engine", model = %live.model_path, minutes, "the LU Engine was idle for the set time and is unloaded; the next message loads it again");
             super::engine::stop_engine_on_request(&state);
             clock.forget(Instant::now());
-            let _ = app.emit(ENGINE_IDLE_UNLOADED_EVENT, serde_json::json!({ "minutes": minutes, "model": live.model_path }));
+            let _ = app.emit(
+                ENGINE_IDLE_UNLOADED_EVENT,
+                serde_json::json!({ "minutes": minutes, "model": live.model_path }),
+            );
         }
     }
 }

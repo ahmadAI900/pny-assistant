@@ -862,8 +862,9 @@ export class OpenAIProvider implements ProviderClient {
    * only with a time set, and only of a local server that is not the PNY
    * Engine (which has its own watch) or LU Cloud.
    */
-  private async applyIdleTtl(body: OpenAIChatRequest, signal?: AbortSignal): Promise<void> {
-    const ttl = lmStudioTtlSeconds()
+  private async applyIdleTtl(body: OpenAIChatRequest, model: string, signal?: AbortSignal): Promise<void> {
+    // The always-on model pinned in Settings gets no ttl at all.
+    const ttl = lmStudioTtlSeconds(model)
     if (!ttl || this.config.managed === true || !this.isLanBackend || this.config.id === 'pny-cloud') return
     // With the request's signal: since A136 a time is set by default, so this
     // asks on every send, and Stop has to be able to cut it short.
@@ -1288,7 +1289,7 @@ export class OpenAIProvider implements ProviderClient {
     if (tmplKwargs) body.chat_template_kwargs = tmplKwargs
     this.applyThinkBudget(body, options)
     await this.applyLocalEffortForm(body, model, options)
-    await this.applyIdleTtl(body, options?.signal)
+    await this.applyIdleTtl(body, model, options?.signal)
     this.keepEffortOffEngineTopLevel(body)
     // Round 10, phone only: the caller ends the messages with a cut answer
     // and the engine of the phone goes on inside it. Absent on every other send.
@@ -1540,7 +1541,7 @@ export class OpenAIProvider implements ProviderClient {
     if (tmplKwargs) body.chat_template_kwargs = tmplKwargs
     this.applyThinkBudget(body, options)
     await this.applyLocalEffortForm(body, model, options)
-    await this.applyIdleTtl(body, options?.signal)
+    await this.applyIdleTtl(body, model, options?.signal)
     this.keepEffortOffEngineTopLevel(body)
     if (options?.jsonSchema && this.config.id !== 'pny-cloud') {
       body.response_format = { type: 'json_schema', json_schema: { name: 'answer', schema: options.jsonSchema } }

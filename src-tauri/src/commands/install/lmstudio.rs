@@ -844,19 +844,56 @@ fn lmstudio_unload_model_blocking(model: String, deadline: Instant) -> Result<se
 /// what it holds: it is told to unload all the same, and counted as holding
 /// nothing, so nobody is told PNY freed something it cannot know about.
 pub(crate) fn lmstudio_release_all() -> crate::commands::process::VramRelease {
+    lmstudio_release_except_impl(None)
+}
+
+/// Unload every loaded LM Studio model except `pin`, the always-on model a
+/// `make_room` protects. Each other loaded model is unloaded by id; `--all`
+/// would take the pinned model too. An LM Studio that cannot be asked what it
+/// holds is left alone while a pin is set.
+pub(crate) fn lmstudio_release_except(pin: &str) -> crate::commands::process::VramRelease {
+    lmstudio_release_except_impl(Some(pin))
+}
+
+fn lmstudio_release_except_impl(pin: Option<&str>) -> crate::commands::process::VramRelease {
+    use crate::commands::always_on::same_model;
     use crate::commands::process::VramRelease;
     if !should_run_lms_unload(lmstudio_daemon_answers(), lmstudio_process_running) {
         return VramRelease::NothingLoaded;
     }
     let loaded = lmstudio_loaded_now();
-    if loaded.as_ref().is_some_and(|l| l.is_empty()) {
+    let Some(pin) = pin else {
+        if loaded.as_ref().is_some_and(|l| l.is_empty()) {
+            return VramRelease::NothingLoaded;
+        }
+        let deadline = Instant::now() + LMS_UNLOAD_LIMIT;
+        return match lmstudio_unload_model_blocking("--all".to_string(), deadline) {
+            Ok(_) if loaded.is_some() => VramRelease::Released,
+            Ok(_) => VramRelease::NothingLoaded,
+            Err(why) => VramRelease::NotResponsible { target: "LM Studio".into(), why },
+        };
+    };
+    let Some(loaded) = loaded else {
         return VramRelease::NothingLoaded;
+    };
+    let mut any = false;
+    let mut last_err: Option<String> = None;
+    for id in loaded {
+        if same_model(&id, pin) {
+            continue;
+        }
+        let deadline = Instant::now() + LMS_UNLOAD_LIMIT;
+        match lmstudio_unload_model_blocking(id, deadline) {
+            Ok(_) => any = true,
+            Err(why) => last_err = Some(why),
+        }
     }
-    let deadline = Instant::now() + LMS_UNLOAD_LIMIT;
-    match lmstudio_unload_model_blocking("--all".to_string(), deadline) {
-        Ok(_) if loaded.is_some() => VramRelease::Released,
-        Ok(_) => VramRelease::NothingLoaded,
-        Err(why) => VramRelease::NotResponsible { target: "LM Studio".into(), why },
+    if any {
+        VramRelease::Released
+    } else if let Some(why) = last_err {
+        VramRelease::NotResponsible { target: "LM Studio".into(), why }
+    } else {
+        VramRelease::NothingLoaded
     }
 }
 

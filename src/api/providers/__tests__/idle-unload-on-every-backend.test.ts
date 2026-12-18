@@ -127,6 +127,37 @@ describe('the values each backend gets', () => {
   })
 })
 
+describe('the always-on model is never idle-unloaded', () => {
+  it('Ollama gets keep_alive -1 (forever) for the pinned model only', async () => {
+    vi.resetModules()
+    const { useSettingsStore } = await import('../../../stores/settingsStore')
+    const { useRouterStore } = await import('../../../stores/routerStore')
+    const { ollamaKeepAlive } = await import('../../../lib/idle-unload')
+    useSettingsStore.getState().updateSettings({ engineIdleUnloadMinutes: 10 })
+    useRouterStore.setState({ alwaysOnModel: 'qwen2.5:1.5b' })
+    expect(ollamaKeepAlive('30m', 'qwen2.5:1.5b')).toBe(-1)
+    expect(ollamaKeepAlive('30m', 'qwen2.5:1.5b:latest')).toBe(-1)
+    expect(ollamaKeepAlive('30m', 'llama3.2:3b')).toBe('10m')
+    // Without the model the setting is all the call knows (old call sites).
+    expect(ollamaKeepAlive('30m')).toBe('10m')
+  })
+
+  it('LM Studio gets no ttl for the pinned model only', async () => {
+    vi.resetModules()
+    const { useSettingsStore } = await import('../../../stores/settingsStore')
+    const { useProviderStore } = await import('../../../stores/providerStore')
+    const { useRouterStore } = await import('../../../stores/routerStore')
+    const { lmStudioTtlSeconds, lmsTtlArg } = await import('../../../lib/idle-unload')
+    useSettingsStore.getState().updateSettings({ engineIdleUnloadMinutes: 10 })
+    useProviderStore.setState({ openaiEntries: [{ entryId: 'lm-1', name: 'LM Studio' }] as never })
+    useRouterStore.setState({ alwaysOnModel: 'openai:lm-1::qwen3-8b' })
+    expect(lmStudioTtlSeconds('qwen3-8b')).toBeUndefined()
+    expect(lmsTtlArg('qwen3-8b')).toEqual({})
+    expect(lmStudioTtlSeconds('other-model')).toBe(600)
+    expect(lmsTtlArg('other-model')).toEqual({ ttlSeconds: 600 })
+  })
+})
+
 describe('every place that keeps a model loaded asks the setting', () => {
   const src = (p: string) => readFileSync(resolve(__dirname, '../../..', p), 'utf8')
 
@@ -140,11 +171,11 @@ describe('every place that keeps a model loaded asks the setting', () => {
     expect(src('api/ollama.ts')).toMatch(/keep_alive: 0 \}/)
   })
 
-  it('every LM Studio load carries the TTL', () => {
+  it('every LM Studio load carries the TTL, for the model being loaded', () => {
     for (const f of ['api/lmstudio.ts', 'api/vram-handoff.ts']) {
       const calls = src(f).split("backendCall('lmstudio_load_model', {").slice(1).map((rest) => rest.slice(0, rest.indexOf('\n        })')))
       expect(calls.length, f).toBeGreaterThan(0)
-      for (const c of calls) expect(c, f).toMatch(/\.\.\.lmsTtlArg\(\)/)
+      for (const c of calls) expect(c, f).toMatch(/\.\.\.lmsTtlArg\(/)
     }
   })
 

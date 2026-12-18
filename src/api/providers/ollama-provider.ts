@@ -64,7 +64,7 @@ export interface OllamaChatRequest {
   model: string
   messages: OllamaRequestMessage[]
   stream: boolean
-  keep_alive: string
+  keep_alive: string | number
   tools?: ToolDefinition[]
   options?: OllamaRequestOptions
   /** Tri-state; deleted again on the 400-retry, hence optional. */
@@ -160,7 +160,7 @@ export class OllamaProvider implements ProviderClient {
       stream: true,
       // Audit A6: match the agent transport so a long turn never pays a
       // cold multi-GB reload after Ollama's 5-minute default idle unload.
-      keep_alive: ollamaKeepAlive('30m'),
+      keep_alive: ollamaKeepAlive('30m', model),
     }
 
     // v2.4.6 Bug L: dropped hardcoded `num_gpu: 99`. Old code forced ALL
@@ -335,7 +335,7 @@ export class OllamaProvider implements ProviderClient {
       tools,
       stream: false,
       // Audit A6: see chatStream above.
-      keep_alive: ollamaKeepAlive('30m'),
+      keep_alive: ollamaKeepAlive('30m', model),
     }
 
     // v2.4.6 Bug L: see chatStream() above, same num_gpu:99 removal.

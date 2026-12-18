@@ -93,14 +93,32 @@ function fitOf(meta: ModelMeta, req: RouteRequest): Fit {
   if (!card) return { availableMib: null, fits: true, known: false }
 
   const active = req.candidates.find((m) => m.name === req.activeModel)
-  const oldLocal = active && !active.cloud ? active.vramMib : 0
+  const alwaysOnName = req.settings.alwaysOnModel
+  const alwaysOn = alwaysOnName
+    ? req.candidates.find((m) => m.name === alwaysOnName && !m.cloud)
+    : undefined
+  // The always-on model stays in VRAM (commands/always_on.rs): its memory is
+  // not headroom for another model, and when it is the active model it is
+  // already loaded.
+  const activeIsAlwaysOn = !!active && !!alwaysOn && active.name === alwaysOn.name
+  const oldLocal = active && !active.cloud && !activeIsAlwaysOn ? active.vramMib : 0
 
   if (card.freeMib != null) {
-    const available = card.freeMib + oldLocal
+    const free = card.freeMib
+    if (alwaysOn && meta.name === alwaysOn.name) {
+      if (activeIsAlwaysOn) return { availableMib: free + alwaysOn.vramMib, fits: true, known: true }
+      const available = free + oldLocal
+      return { availableMib: available, fits: meta.vramMib + margin <= available, known: true }
+    }
+    // Loading something else must leave the pinned model its room; only when
+    // the pinned model is the active one is its VRAM already outside `free`.
+    const reserve = alwaysOn && !activeIsAlwaysOn ? alwaysOn.vramMib : 0
+    const available = Math.max(0, free + oldLocal - reserve)
     return { availableMib: available, fits: meta.vramMib + margin <= available, known: true }
   }
   if (card.totalMib != null) {
-    const available = Math.max(0, card.totalMib - margin)
+    const reserve = alwaysOn && meta.name !== alwaysOn.name ? alwaysOn.vramMib : 0
+    const available = Math.max(0, card.totalMib - margin - reserve)
     return { availableMib: available, fits: meta.vramMib + margin <= available, known: true }
   }
   return { availableMib: null, fits: true, known: false }

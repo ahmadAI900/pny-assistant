@@ -177,6 +177,7 @@ pub const ALLOWED: &[&str] = &[
     "set_ollama_host",
     "get_ollama_host",
     "offload_local_models",
+    "set_always_on_model",
     "vram_reading",
     "show_window",
     "whisper_status",
@@ -382,7 +383,10 @@ mod tests {
     fn registered_on_a_phone() -> Vec<String> {
         let open = "tauri::generate_handler![";
         let from = LIB_RS.find(open).expect("the handler list is in lib.rs") + open.len();
-        let to = from + LIB_RS[from..].find("\n        ])").expect("the handler list ends");
+        let to = from
+            + LIB_RS[from..]
+                .find("\n        ])")
+                .expect("the handler list ends");
         let mut names = Vec::new();
         let mut desktop_only = false;
         for line in LIB_RS[from..to].lines() {
@@ -408,7 +412,8 @@ mod tests {
             }
             let path = line.trim_end_matches(',');
             assert!(
-                path.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == ':'),
+                path.chars()
+                    .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == ':'),
                 "unexpected line in the handler list: {line}"
             );
             if !desktop_only {
@@ -421,18 +426,28 @@ mod tests {
 
     #[test]
     fn the_handler_list_is_wrapped() {
-        let at = LIB_RS.find(".invoke_handler(tauri::generate_handler![").expect("the handler list is in lib.rs");
+        let at = LIB_RS
+            .find(".invoke_handler(tauri::generate_handler![")
+            .expect("the handler list is in lib.rs");
         assert!(
             LIB_RS[..at].trim_end().ends_with(".mobile_guard()"),
             "lib.rs has to call .mobile_guard() directly before .invoke_handler"
         );
-        assert_eq!(LIB_RS.matches(".invoke_handler(").count(), 1, "one handler, and it is the wrapped one");
+        assert_eq!(
+            LIB_RS.matches(".invoke_handler(").count(),
+            1,
+            "one handler, and it is the wrapped one"
+        );
     }
 
     #[test]
     fn the_parser_sees_the_list() {
         let names = registered_on_a_phone();
-        assert!(names.len() > 100, "only {} commands found, the parser lost the list", names.len());
+        assert!(
+            names.len() > 100,
+            "only {} commands found, the parser lost the list",
+            names.len()
+        );
         assert!(names.contains(&"secret_get".to_string()));
         // Desktop-only entries are not in it.
         assert!(!names.contains(&"install_ollama".to_string()));
@@ -463,7 +478,10 @@ mod tests {
     fn the_lists_name_nothing_that_is_gone() {
         let names = registered_on_a_phone();
         for name in BLOCKED.iter().chain(ALLOWED.iter()) {
-            assert!(names.iter().any(|n| n == name), "{name} is in a list of mobile_guard.rs and not registered on a phone");
+            assert!(
+                names.iter().any(|n| n == name),
+                "{name} is in a list of mobile_guard.rs and not registered on a phone"
+            );
         }
     }
 
@@ -500,7 +518,11 @@ mod tests {
     /// blocked unless it is one of the engine's own, which run inside the app.
     #[test]
     fn nothing_that_sounds_like_a_launcher_is_allowed_by_accident() {
-        let own = ["start_bundled_engine", "start_bundled_embed", "install_method"];
+        let own = [
+            "start_bundled_engine",
+            "start_bundled_embed",
+            "install_method",
+        ];
         for name in ALLOWED {
             if own.contains(name) {
                 continue;

@@ -5209,10 +5209,17 @@ pub async fn offload_local_models(
     include_comfyui: Option<bool>,
     lmstudio: Option<bool>,
     keep: Option<Vec<String>>,
+    include_pinned: Option<bool>,
 ) -> Result<serde_json::Value, String> {
     tokio::task::spawn_blocking(move || {
         let state = app.state::<AppState>();
-        offload_local_models_blocking(&state, include_comfyui, lmstudio, keep.as_deref().unwrap_or(&[]))
+        offload_local_models_blocking(
+            &state,
+            include_comfyui,
+            lmstudio,
+            keep.as_deref().unwrap_or(&[]),
+            include_pinned,
+        )
     })
     .await
     .map_err(|e| format!("offload_local_models task: {e}"))?
@@ -5227,14 +5234,21 @@ pub async fn offload_local_models(
 /// with an Ollama model). The answer comes once the freed memory has landed
 /// and says how much is free (`freeBeforeMib`, `freeAfterMib`,
 /// `heldByOthersMib`).
+///
+/// The always-on model pinned in Settings is left alone like `keep`: its
+/// holder skips it (`commands::always_on`). Only "Unload all models" passes
+/// `include_pinned: Some(true)`, which drops the pin's protection for that
+/// call; an absent or false switch keeps it.
 pub(crate) fn offload_local_models_blocking(
     state: &AppState,
     include_comfyui: Option<bool>,
     lmstudio: Option<bool>,
     keep: &[String],
+    include_pinned: Option<bool>,
 ) -> Result<serde_json::Value, String> {
-    use crate::commands::vram_room::make_room;
-    Ok(make_room(state, &holders_to_leave(include_comfyui, lmstudio, keep)).to_json())
+    use crate::commands::vram_room::make_room_with;
+    let protect_pin = !include_pinned.unwrap_or(false);
+    Ok(make_room_with(state, &holders_to_leave(include_comfyui, lmstudio, keep), protect_pin).to_json())
 }
 
 /// Who is left alone by one call of `offload_local_models`.
@@ -5374,7 +5388,15 @@ pub(crate) fn ollama_vram_target(state: &AppState) -> Result<String, (String, St
 ///
 /// `base` comes from `AppState::ollama_base` via [`ollama_vram_target`] — see
 /// the T-65 note above for why it is not a constant here.
+#[cfg(test)]
 pub(crate) fn offload_ollama_loaded_models_at(base: &str) -> VramRelease {
+    offload_ollama_loaded_models_at_keeping(base, None)
+}
+
+/// The same, with one model left loaded (`keep`): the always-on pin when a
+/// `make_room` protects it. Ollama already holds that model; asking it to
+/// unload would defeat the pin.
+pub(crate) fn offload_ollama_loaded_models_at_keeping(base: &str, keep: Option<&str>) -> VramRelease {
     let unreachable = |why: &str| VramRelease::NotResponsible {
         target: base.to_string(),
         why: why.to_string(),
@@ -5408,6 +5430,9 @@ pub(crate) fn offload_ollama_loaded_models_at(base: &str) -> VramRelease {
             .or_else(|| m.get("model"))
             .and_then(|n| n.as_str())
         {
+            if keep.is_some_and(|k| crate::commands::always_on::same_model(name, k)) {
+                continue;
+            }
             let _ = client
                 .post(format!("{base}/api/generate"))
                 .json(&serde_json::json!({ "model": name, "keep_alive": 0 }))
@@ -5472,9 +5497,11 @@ pub(crate) fn free_comfyui_memory(state: &AppState) -> VramRelease {
     }
 }
 
-pub(crate) fn offload_ollama_loaded_models(state: &AppState) -> VramRelease {
+/// The state-aware form with an optional model to leave loaded (the always-on
+/// pin, resolved by the caller from `AppState::always_on`).
+pub(crate) fn offload_ollama_loaded_models_keeping(state: &AppState, keep: Option<&str>) -> VramRelease {
     match ollama_vram_target(state) {
-        Ok(base) => offload_ollama_loaded_models_at(&base),
+        Ok(base) => offload_ollama_loaded_models_at_keeping(&base, keep),
         Err((target, why)) => VramRelease::NotResponsible { target, why },
     }
 }
@@ -5827,6 +5854,36 @@ mod vram_release_tests {
         assert!(evict.starts_with("POST /api/generate "), "{evict}");
         assert!(evict.contains("\"keep_alive\":0"), "{evict}");
         assert!(evict.contains("qwen3:8b"), "{evict}");
+    }
+
+    #[test]
+    fn ollama_offload_leaves_the_always_on_pin_loaded() {
+        let (base, rx) =
+            one_shot("200 OK", r#"{"models":[{"name":"qwen3:8b"},{"name":"qwen2.5:1.5b:latest"}]}"#);
+        assert_eq!(
+            offload_ollama_loaded_models_at_keeping(&base, Some("qwen2.5:1.5b")),
+            VramRelease::Released
+        );
+        let ps = rx.recv_timeout(std::time::Duration::from_secs(5)).expect("no /api/ps");
+        assert!(ps.starts_with("GET /api/ps "), "{ps}");
+        let evict = rx.recv_timeout(std::time::Duration::from_secs(5)).expect("no eviction");
+        assert!(evict.starts_with("POST /api/generate "), "{evict}");
+        assert!(evict.contains("qwen3:8b"), "{evict}");
+        assert!(!evict.contains("qwen2.5:1.5b"), "{evict}");
+        // The pinned model must not be asked to unload either.
+        assert!(rx.recv_timeout(std::time::Duration::from_millis(300)).is_err());
+    }
+
+    #[test]
+    fn ollama_offload_of_only_the_pinned_model_keeps_it_and_reports_nothing_loaded() {
+        let (base, rx) = one_shot("200 OK", r#"{"models":[{"name":"qwen2.5:1.5b"}]}"#);
+        assert_eq!(
+            offload_ollama_loaded_models_at_keeping(&base, Some("qwen2.5:1.5b:latest")),
+            VramRelease::NothingLoaded
+        );
+        let ps = rx.recv_timeout(std::time::Duration::from_secs(5)).expect("no /api/ps");
+        assert!(ps.starts_with("GET /api/ps "), "{ps}");
+        assert!(rx.recv_timeout(std::time::Duration::from_millis(300)).is_err());
     }
 
     /// The half of the finding the address fix alone does not close: a backend

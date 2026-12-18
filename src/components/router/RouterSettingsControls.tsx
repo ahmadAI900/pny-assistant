@@ -117,7 +117,8 @@ export function RouterSettingsControls() {
           ))}
         </select>
         <p className="text-[0.6rem] text-gray-500 dark:text-gray-400">
-          A small model reserved for short messages; the router uses it for simple chat only.
+          A small model reserved for simple chat and kept loaded in VRAM: idle unloads and memory
+          hand-overs leave it alone, and other models only get the rest of the memory.
         </p>
       </div>
 

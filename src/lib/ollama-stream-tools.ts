@@ -24,7 +24,8 @@ interface OllamaChatRequest {
   messages: OllamaRequestMessage[]
   tools: ToolDefinition[]
   stream: boolean
-  keep_alive: string
+  /// `-1` when the model is the always-on pin (kept loaded indefinitely).
+  keep_alive: string | number
   options: { temperature?: number; num_predict?: number; num_ctx?: number }
   think?: boolean
 }
@@ -92,7 +93,7 @@ export async function streamOllamaChatWithTools(
     // default idle. An agent step that runs a 10-minute build came back to a
     // cold model and paid a multi-GB reload before the next thought — several
     // times per long session. 30m matches the warm-up call in api/ollama.ts.
-    keep_alive: ollamaKeepAlive('30m'),
+    keep_alive: ollamaKeepAlive('30m', modelId),
     options: {},
   }
   if (options.temperature !== undefined) body.options.temperature = options.temperature

@@ -281,10 +281,14 @@ pub(crate) fn make_room_on(machine: &mut impl Machine, leave: &[Holder]) -> Room
 
 struct ThisMachine<'a> {
     state: &'a AppState,
+    /// Whether the always-on pin is left alone (see `commands::always_on`).
+    /// Only the explicit "Unload all models" turns this off.
+    protect_pin: bool,
 }
 
 impl Machine for ThisMachine<'_> {
     fn release(&mut self, holder: Holder) -> VramRelease {
+        use crate::commands::always_on;
         let gone = |stopped: bool| if stopped { VramRelease::Released } else { VramRelease::NothingLoaded };
         match holder {
             Holder::Voice => match self.state.whisper.lock() {
@@ -294,10 +298,28 @@ impl Machine for ThisMachine<'_> {
                 }
                 _ => VramRelease::NothingLoaded,
             },
-            Holder::Engine => gone(crate::commands::engine::stop_engine_on_request(self.state)),
+            Holder::Engine => {
+                let pinned = self.protect_pin && {
+                    let mut guard = self.state.bundled_engine.lock().unwrap_or_else(|e| e.into_inner());
+                    crate::commands::engine::live_sidecar(&mut guard)
+                        .is_some_and(|live| always_on::engine_model_is_pinned(self.state, &live.model_path))
+                };
+                if pinned {
+                    tracing::info!(target: "engine", "always-on model is pinned; the engine stays loaded");
+                    VramRelease::NothingLoaded
+                } else {
+                    gone(crate::commands::engine::stop_engine_on_request(self.state))
+                }
+            }
             Holder::Embed => gone(crate::commands::engine::stop_embed_locked(self.state)),
-            Holder::Ollama => crate::commands::process::offload_ollama_loaded_models(self.state),
-            Holder::LmStudio => crate::commands::install::lmstudio_release_all(),
+            Holder::Ollama => {
+                let keep = self.protect_pin.then(|| always_on::pinned_ollama_model(self.state)).flatten();
+                crate::commands::process::offload_ollama_loaded_models_keeping(self.state, keep.as_deref())
+            }
+            Holder::LmStudio => match self.protect_pin.then(|| always_on::pinned_lmstudio_model(self.state)).flatten() {
+                Some(pin) => crate::commands::install::lmstudio_release_except(&pin),
+                None => crate::commands::install::lmstudio_release_all(),
+            },
             Holder::Comfyui => crate::commands::process::free_comfyui_memory(self.state),
         }
     }
@@ -312,8 +334,15 @@ impl Machine for ThisMachine<'_> {
 }
 
 /// `make_room_on` this machine. Blocking: call it from a blocking task.
+/// Leaves the always-on pin alone (the default for every run).
 pub(crate) fn make_room(state: &AppState, leave: &[Holder]) -> Room {
-    let room = make_room_on(&mut ThisMachine { state }, leave);
+    make_room_with(state, leave, true)
+}
+
+/// `make_room` with the always-on pin either protected (every ordinary run)
+/// or bypassed (`protect_pin = false`, the explicit "Unload all models").
+pub(crate) fn make_room_with(state: &AppState, leave: &[Holder], protect_pin: bool) -> Room {
+    let room = make_room_on(&mut ThisMachine { state, protect_pin }, leave);
     tracing::info!(
         target: "engine",
         left = ?leave.iter().map(|h| h.key()).collect::<Vec<_>>(),

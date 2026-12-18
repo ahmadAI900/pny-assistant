@@ -1439,7 +1439,7 @@ async function runHandoff(
         await backendCall('lmstudio_load_model', {
           model: evictedLms.id,
           ...(evictedLms.contextLength ? { contextLength: evictedLms.contextLength } : {}),
-          ...lmsTtlArg(),
+          ...lmsTtlArg(evictedLms.id),
         })
       } catch (e) {
         log.warn('vram_handoff.lms_reload_failed', { lmsModel: evictedLms.id, err: String(e) })
@@ -2943,7 +2943,7 @@ async function restoreParked(): Promise<void> {
         await backendCall('lmstudio_load_model', {
           model: todo.lms.id,
           ...(todo.lms.contextLength ? { contextLength: todo.lms.contextLength } : {}),
-          ...lmsTtlArg(),
+          ...lmsTtlArg(todo.lms.id),
         })
       } catch (e) {
         log.warn('render_juggle.lms_reload_failed', { model: todo.lms.id, err: String(e instanceof Error ? e.message : e) })

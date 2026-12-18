@@ -181,7 +181,10 @@ describe('routing policy (A3/A4)', () => {
     expect(chosen.source).toBe('always-on')
     expect(chosen.changed).toBe(true)
 
-    const codePick = decideRoute(req(code, { settings: { alwaysOnModel: 'qwen2.5:1.5b' } }))
+    // With headroom for both the pinned model and the code model (the pin
+    // reserves its VRAM on the default 8 GB-free card).
+    const roomy: CardSnapshot = { freeMib: 12000, totalMib: 12288, usedMib: 288 }
+    const codePick = decideRoute(req(code, { card: roomy, settings: { alwaysOnModel: 'qwen2.5:1.5b' } }))
     expect(codePick.model).toBe('qwen2.5-coder:7b')
     expect(codePick.source).toBe('auto')
   })
@@ -260,5 +263,66 @@ describe('routing policy (A3/A4)', () => {
     expect(d.source).toBe('none')
     expect(d.changed).toBe(false)
     expect(d.reason).toMatch(/No chat model/)
+  })
+})
+
+describe('always-on model reservation (VRAM pin)', () => {
+  const tight: CardSnapshot = { freeMib: 5000, totalMib: 12288, usedMib: 7288 }
+
+  it('reserves the pinned model its VRAM when another model loads', () => {
+    const active = meta('llama3.2:3b')
+    const always = meta('qwen2.5:14b')
+    const candidates = [meta('qwen2.5-coder:7b'), active, always]
+    const base = decideRoute(req(code, {
+      candidates, card: tight, activeModel: active.name, settings: { cloudFallback: false },
+    }))
+    expect(base.model).toBe('qwen2.5-coder:7b')
+    expect(base.source).toBe('auto')
+    expect(base.fits).toBe(true)
+    expect(base.availableMib).toBe(5000 + active.vramMib)
+
+    const withPin = decideRoute(req(code, {
+      candidates, card: tight, activeModel: active.name,
+      settings: { cloudFallback: false, alwaysOnModel: always.name },
+    }))
+    expect(withPin.source).toBe('smallest')
+    expect(withPin.fits).toBe(false)
+    expect(withPin.availableMib).toBe(0)
+  })
+
+  it('does not reserve twice when the pinned model is already the active one', () => {
+    const always = meta('qwen2.5:1.5b')
+    const card: CardSnapshot = { freeMib: 7000, totalMib: 12288, usedMib: 5288 }
+    const d = decideRoute(req(code, {
+      card, activeModel: always.name, settings: { alwaysOnModel: always.name },
+    }))
+    expect(d.model).toBe('qwen2.5-coder:7b')
+    expect(d.fits).toBe(true)
+    expect(d.availableMib).toBe(7000)
+  })
+
+  it('keeps the pinned model chosen for simple chat while it is already loaded, even with no free VRAM', () => {
+    const always = meta('qwen2.5:1.5b')
+    const card: CardSnapshot = { freeMib: 200, totalMib: 12288, usedMib: 12088 }
+    const d = decideRoute(req(simple, {
+      card, activeModel: always.name, settings: { alwaysOnModel: always.name },
+    }))
+    expect(d.model).toBe(always.name)
+    expect(d.source).toBe('always-on')
+    expect(d.fits).toBe(true)
+  })
+
+  it('reserves the pinned model on a total-only reading too', () => {
+    const always = meta('qwen2.5:7b')
+    const candidates = [meta('qwen2.5-coder:7b'), always]
+    const card: CardSnapshot = { freeMib: null, totalMib: 12288, usedMib: null }
+    const base = decideRoute(req(code, { candidates, card, settings: { cloudFallback: false } }))
+    expect(base.model).toBe('qwen2.5-coder:7b')
+
+    const withPin = decideRoute(req(code, {
+      candidates, card, settings: { cloudFallback: false, alwaysOnModel: always.name },
+    }))
+    expect(withPin.model).toBe(always.name)
+    expect(withPin.availableMib).toBe(12288 - 1024)
   })
 })

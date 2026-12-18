@@ -1,6 +1,8 @@
 pub mod abliterate;
 pub mod amd_compute_card;
 pub mod agent;
+// The always-on model pinned in Settings > Models & Routing, kept in VRAM.
+pub mod always_on;
 pub mod bg_tasks;
 pub mod chat_attachments;
 pub mod character_files;

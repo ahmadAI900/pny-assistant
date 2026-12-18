@@ -169,7 +169,7 @@ export async function loadLmStudioModel(model: string, contextLength?: number, o
       timeoutMs: limitMs + BRIDGE_SLACK_MS,
       callId,
       // GH #235: the idle time from Settings, as LM Studio's own TTL.
-      ...lmsTtlArg(),
+      ...lmsTtlArg(model),
     })
     await limit.race(bridge)
   } catch (e) {

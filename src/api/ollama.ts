@@ -282,7 +282,7 @@ export async function reloadOllamaWithWindow(model: string, use: WindowUse): Pro
     const window = await limit.race(ollamaWindowOption(model, use))
     await localFetch(ollamaUrl("/generate"), {
       method: "POST",
-      body: JSON.stringify({ model, prompt: "", stream: false, keep_alive: ollamaKeepAlive("30m"), options: window }),
+      body: JSON.stringify({ model, prompt: "", stream: false, keep_alive: ollamaKeepAlive("30m", model), options: window }),
       signal: limit.signal,
       timeoutMs: OLLAMA_LOAD_LIMIT_MS + PROXY_SLACK_MS,
     })
@@ -578,7 +578,7 @@ export async function loadModel(name: string, options?: OllamaCallOptions): Prom
     const window = await limit.race(ollamaWindowOption(name))
     const res = await localFetch(ollamaUrl("/generate"), {
       method: "POST",
-      body: JSON.stringify({ model: name, prompt: "", stream: false, keep_alive: ollamaKeepAlive("30m"), options: window }),
+      body: JSON.stringify({ model: name, prompt: "", stream: false, keep_alive: ollamaKeepAlive("30m", name), options: window }),
       signal: limit.signal,
       timeoutMs: limitMs + PROXY_SLACK_MS,
     })
