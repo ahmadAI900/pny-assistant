@@ -41,6 +41,7 @@ import {
 import type { BundledModel } from '../api/engine'
 import type { PullProgress, AIModel, ModelCategory, ImageModel, VideoModel, CloudModel, ComfyModelSource } from '../types/models'
 import { fileFormat } from '../lib/model-file-format'
+import { isChatModelName } from '../lib/non-chat-models'
 import { OLLAMA_OFF_PULL, ollamaMayPull } from '../lib/text-download-target'
 
 
@@ -255,8 +256,9 @@ export function useModels() {
       )
       for (const result of providerResults) {
         if (result.status === 'fulfilled') {
-          // Filter out embedding models (e.g. nomic-embed-text) — not usable for chat
-          allModels.push(...result.value.filter(m => !isEmbeddingModel(m.name)))
+          // Embedding models and non-chat inventory rows (whisper, TTS, guard
+          // models) are not usable for chat (lib/non-chat-models).
+          allModels.push(...result.value.filter(m => isChatModelName(m.name, isEmbeddingModel)))
         }
       }
       // A16 (A14-3a): the backend our engine displaced keeps its models on
@@ -293,7 +295,7 @@ export function useModels() {
           const waiting = await listStandbyBackendModels(standby)
           standbyRows = waiting
             .map((pm) => cloudModelRow(pm) satisfies CloudModel)
-            .filter((m) => !isEmbeddingModel(m.name))
+            .filter((m) => isChatModelName(m.name, isEmbeddingModel))
         } catch {
           // Its server went away in the meantime. No rows, exactly as before.
         }
@@ -424,7 +426,7 @@ export function useModels() {
         try {
           const ollamaModels = await listModels()
           allModels.push(...ollamaModels
-            .filter(m => !isEmbeddingModel(m.name))
+            .filter(m => isChatModelName(m.name, isEmbeddingModel))
             .map(m => ({ ...m, provider: 'ollama' as const, providerName: 'Ollama' })))
         } catch { /* Ollama might not be running */ }
       }
