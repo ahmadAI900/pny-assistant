@@ -1,8 +1,8 @@
 /**
- * The buttons under the LU Engine's fit sentence (3.0.8, A25): "Context 16K",
+ * The buttons under the PNY Engine's fit sentence (3.0.8, A25): "Context 16K",
  * "KV q8_0". One click saves the setting and restarts the engine with it
  * (api/engine-fit-apply.ts). Drawn wherever the sentence is: the model menu in the
- * chat, the standing line on the Models page, and Settings, LU Engine.
+ * chat, the standing line on the Models page, and Settings, PNY Engine.
  *
  * Quiet text buttons in the accent, the house style for an action inside a
  * hint (lib/hinweis.ts): the sentence is information, not an alarm.
@@ -45,7 +45,7 @@ export function FitActionButtons({ actions, modelPath, onApplied, className }: P
           type="button"
           disabled={busy !== null}
           onClick={() => void press(a)}
-          title={a.ctx !== undefined ? `Set the context to ${a.ctx} tokens and restart the LU Engine` : `Store the KV cache as ${a.kv} and restart the LU Engine`}
+          title={a.ctx !== undefined ? `Set the context to ${a.ctx} tokens and restart the PNY Engine` : `Store the KV cache as ${a.kv} and restart the PNY Engine`}
           className="inline-flex items-center gap-1 text-pny-accent hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {busy === a.label ? <Loader2 size={9} className="animate-spin" /> : null}

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * A136 (6): the context list of the LU Engine reaches the model's own ceiling
+ * A136 (6): the context list of the PNY Engine reaches the model's own ceiling
  * (1M for Qwen 4 35B A3B, read from the file) and warns, without blocking,
  * when the engine says the chosen window does not fit the card or the memory.
  * The sentence is the engine's own (`memoryNote`, vram_plan.rs), the same one
@@ -36,7 +36,7 @@ beforeEach(() => {
   useModelStore.setState({ activeModel: 'openai::qwen4-35b' })
 })
 
-describe('the context list of the LU Engine', () => {
+describe('the context list of the PNY Engine', () => {
   it('reaches 1M and says what the engine said about the memory, under the list', async () => {
     render(<ContextDropdown />)
     fireEvent.click(screen.getByRole('button', { name: /^Context window/ }))

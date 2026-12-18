@@ -530,7 +530,8 @@ async fn wikipedia_is_always_asked_with_a_user_agent() {
     assert_eq!(v["provider"], "wikipedia");
     let wiki = &s.hits("/wiki/")[0];
     assert_eq!(wiki.header("user-agent"), Some(APP_USER_AGENT.as_str()));
-    assert!(APP_USER_AGENT.starts_with("PnyAssistant/") && APP_USER_AGENT.ends_with("(+https://lu-labs.ai)"));
+    assert_eq!(APP_USER_AGENT.as_str(), crate::app_identity::outgoing_agent_for(crate::app_identity::APP_VERSION));
+    assert!(APP_USER_AGENT.starts_with("PnyAssistant/"));
     assert!(wiki.path.starts_with("/wiki/en/w/api.php?action=query&list=search&srsearch=rust+language"));
     assert_eq!(v["results"][0]["url"], "https://en.wikipedia.org/wiki/Treffer_en");
     assert_eq!(v["results"][0]["snippet"], "Ein Treffer & mehr");

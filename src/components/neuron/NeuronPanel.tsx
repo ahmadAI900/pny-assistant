@@ -43,7 +43,7 @@ import { useOriginalOffer } from '../../hooks/useOriginalOffer'
 
 const APPLY_DELAY_MS = 700
 
-const NO_CHAT_MODEL = 'Neurons works on chat models the LU Engine runs. Download one, or use a GGUF file you already have. An embedding model (the one Document Chat uses) cannot be tweaked.'
+const NO_CHAT_MODEL = 'Neurons works on chat models the PNY Engine runs. Download one, or use a GGUF file you already have. An embedding model (the one Document Chat uses) cannot be tweaked.'
 const GGUF_STEPS = HOWTO['gguf-file'].films[0].steps
 /** Why a model the user already has in Ollama or LM Studio is not offered. */
 const OTHER_APPS = 'Models in Ollama or LM Studio do not show up here: those programs take no control vectors, so the sliders cannot reach them.'
@@ -558,7 +558,7 @@ export function NeuronPanel({ chrome = {} }: { chrome?: WindowChrome }) {
           {popup === 'limits' && (
             <Popup title="What this can and cannot do" onClose={() => setPopup(null)} testId="neuron-limits">
               <ul className={`t-body ${HINWEIS_TEXT.ruhig} list-disc pl-4 space-y-1.5`}>
-                <li>Works with models in the LU Engine (llama.cpp control vectors), in {WHERE_IT_ACTS}. Tools keep working: the sliders act inside the model, not on the tools.</li>
+                <li>Works with models in the PNY Engine (llama.cpp control vectors), in {WHERE_IT_ACTS}. Tools keep working: the sliders act inside the model, not on the tools.</li>
                 <li>Ollama, LM Studio and cloud models take no control vectors, so the sliders cannot reach them.</li>
                 <li>Each slider is computed for this model the first time: PNY reads short example pairs through the model and measures how far it can push before answers break. Seconds for small models, a few minutes for large ones. The chat pauses meanwhile.</li>
                 <li>±1 is just under where the measured answer started to break. Strong settings or many sliders at once can still make text repeat or wander.</li>
@@ -706,9 +706,9 @@ function Popup({ title, onClose, testId, children }: { title: string; onClose: (
   )
 }
 
-/** No LU Engine chat model yet: one centred state with the two ways to get
+/** No PNY Engine chat model yet: one centred state with the two ways to get
  *  one (David, 2026-10-30: the line used to sit at the top, "hingeklatscht").
- *  Download opens Discover with the LU Engine as the target whatever the chat
+ *  Download opens Discover with the PNY Engine as the target whatever the chat
  *  model is, so the file lands where the tweaker can read it. */
 function NoModel({ onDownload, onAddFile, onIntro, error, onDismissError }: {
   onDownload: () => void
@@ -721,12 +721,12 @@ function NoModel({ onDownload, onAddFile, onIntro, error, onDismissError }: {
     <div className="flex-1 min-h-0 overflow-y-auto scrollbar-thin px-5 py-6">
       <div className="flex flex-col items-center text-center gap-3" data-testid="neuron-empty">
         <Sliders size={26} className="text-gray-400 dark:text-gray-500" aria-hidden />
-        <h3 className="t-title text-gray-900 dark:text-white">No chat model for the LU Engine yet</h3>
+        <h3 className="t-title text-gray-900 dark:text-white">No chat model for the PNY Engine yet</h3>
         <p className="t-body text-gray-300" data-testid="neuron-no-chat-model">{NO_CHAT_MODEL}</p>
         <p className={`t-body ${HINWEIS_TEXT.ruhig}`} data-testid="neuron-other-apps">{OTHER_APPS}</p>
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
           <button className="pny-tonal" onClick={onDownload} data-testid="neuron-get-model">
-            <Download size={ICON_SM} /> Get a model for the LU Engine
+            <Download size={ICON_SM} /> Get a model for the PNY Engine
           </button>
           <button className="pny-control" onClick={onIntro} data-testid="neuron-intro-open">
             <CircleHelp size={ICON_SM} /> How Neurons works
@@ -739,7 +739,7 @@ function NoModel({ onDownload, onAddFile, onIntro, error, onDismissError }: {
           <ol className="t-body text-gray-300 space-y-1 list-decimal pl-5">
             {GGUF_STEPS.map((s) => <li key={s.from}>{s.text}</li>)}
           </ol>
-          <button className="pny-control mt-2.5" onClick={onAddFile} data-testid="neuron-add-gguf" title="Use a GGUF file from your drive as a chat model on the LU Engine">
+          <button className="pny-control mt-2.5" onClick={onAddFile} data-testid="neuron-add-gguf" title="Use a GGUF file from your drive as a chat model on the PNY Engine">
             <FilePlus size={ICON_SM} /> GGUF file
           </button>
         </div>

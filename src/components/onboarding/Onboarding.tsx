@@ -182,7 +182,7 @@ export function Onboarding() {
       if (detectedOllama) setProviderConfig('ollama', { baseUrl: detectedOllama.baseUrl })
       setProviderConfig('openai', { enabled: false, managed: false })
       // Opus review, R13D follow-up: a deliberate pick here, not an eviction
-      // bug, so the missing-engine notice must not read this as LU Engine
+      // bug, so the missing-engine notice must not read this as PNY Engine
       // having fallen out from under the customer. See
       // lib/builtin-engine-presence.ts.
       setEngineOptedOut(true)
@@ -395,7 +395,7 @@ export function Onboarding() {
               {pulledModels.length > 0
                 ? `${pulledModels.length} model${pulledModels.length > 1 ? 's' : ''} installed. You're ready to go.`
                 : selectedBackend === BUILTIN_BACKEND_ID
-                ? 'The LU Engine is ready. Install a model anytime from the Models tab.'
+                ? 'The PNY Engine is ready. Install a model anytime from the Models tab.'
                 : detectedBackends.length > 0
                 ? `Connected to ${detectedBackends.find(b => b.id === selectedBackend)?.name || detectedBackends[0].name}. You're ready to go.`
                 : 'You can configure backends and install models anytime from Settings and the Models tab.'}

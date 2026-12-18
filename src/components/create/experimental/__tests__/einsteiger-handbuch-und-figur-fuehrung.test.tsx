@@ -46,7 +46,6 @@ import { useChatStore } from '../../../../stores/chatStore'
 import { useCompareStore } from '../../../../stores/compareStore'
 import { useModelStore } from '../../../../stores/modelStore'
 import { useUIStore } from '../../../../stores/uiStore'
-import { HANDBOOK_START, handbookUrl } from '../../../../lib/howto'
 
 const photo = (name: string): MediaRef => ({ name, url: `blob:${name}`, blob: new Blob([name], { type: 'image/png' }) } as MediaRef)
 
@@ -70,8 +69,8 @@ describe('W50: from one picture to a trained character', () => {
     expect(items).toHaveLength(4)
     TOUR_STEPS.forEach((step, i) => expect(items[i].textContent).toContain(`${i + 1}${step.title}`))
     expect(tour.textContent).toContain('Use frames for a character')
-    fireEvent.click(within(tour).getByRole('button', { name: /Read the full guide/ }))
-    expect(h.opened).toEqual(['https://locallyuncensored.com/guide/character-studio/#photos'])
+    expect(within(tour).queryByRole('button', { name: /guide/i })).toBeNull()
+    expect(h.opened).toEqual([])
   })
 
   it('step 1 opens Animate with the prompt for a slow turn, nothing runs', () => {
@@ -116,7 +115,7 @@ describe('W50: from one picture to a trained character', () => {
   })
 })
 
-describe('W70: the handbook', () => {
+describe('W70: no upstream handbook links remain', () => {
   const chat = (messages: number) => ({
     id: 'c', title: 'New Chat', messages: Array.from({ length: messages }, (_, i) => ({ id: `m${i}`, role: 'user', content: 'hi', timestamp: 1 })),
     model: 'test-model', systemPrompt: '', mode: 'pny', createdAt: 1, updatedAt: 1,
@@ -127,22 +126,19 @@ describe('W70: the handbook', () => {
     useUIStore.setState({ sidebarOpen: true })
   })
 
-  it('the empty chat points at the handbook until the first message', () => {
+  it('the empty chat has no handbook button pointing at an upstream site', () => {
     useChatStore.setState({ conversations: [chat(0)] as never, activeConversationId: 'c' })
     render(createElement(ChatView))
-    fireEvent.click(screen.getByTestId('chat-handbook'))
-    expect(h.opened).toEqual([handbookUrl(HANDBOOK_START)])
-    expect(h.opened[0]).toBe('https://locallyuncensored.com/guide/beginners/')
-    cleanup()
-    useChatStore.setState({ conversations: [chat(0), { ...chat(2), id: 'd' }] as never, activeConversationId: 'c' })
-    render(createElement(ChatView))
     expect(screen.queryByTestId('chat-handbook')).toBeNull()
+    expect(h.opened).toEqual([])
+    cleanup()
   })
 
-  it('Settings, Onboarding has Open handbook next to Re-run onboarding', () => {
+  it('Settings, Onboarding has no Open handbook row', () => {
     const src = readFileSync(resolve(__dirname, '../../../settings/SettingsPage.tsx'), 'utf8')
     const section = src.slice(src.indexOf('<Section title="Onboarding">'), src.indexOf('<UpdateSection />'))
     expect(section).toContain('Re-run onboarding')
-    expect(section).toMatch(/onClick=\{\(\) => \{ void openExternal\(handbookUrl\(HANDBOOK_START\)\) \}\}[\s\S]*Open handbook/)
+    expect(section).not.toContain('Open handbook')
+    expect(src).not.toContain('handbookUrl')
   })
 })

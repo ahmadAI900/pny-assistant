@@ -202,7 +202,7 @@ export async function startBundledEngine(modelPath: string, tuning?: BuiltinEngi
 }
 
 /** Stop the managed engine child if one is running. */
-/** Delete an LU Engine row's file(s): the GGUF, or every part of a split.
+/** Delete an PNY Engine row's file(s): the GGUF, or every part of a split.
  *  The backend refuses the loaded model, so the caller stops the engine first
  *  when the row is the active one. */
 export async function deleteBundledModel(path: string, opts: { trash?: boolean } = {}): Promise<{ deleted: number; bytes: number }> {
@@ -214,7 +214,7 @@ export async function deleteBundledModel(path: string, opts: { trash?: boolean }
   return { deleted: res?.deleted ?? 0, bytes: res?.bytes ?? 0 }
 }
 
-/** C17: the files Delete takes for an LU Engine row (all parts, the image
+/** C17: the files Delete takes for an PNY Engine row (all parts, the image
  *  part), with their sizes, before anything is deleted. */
 export async function bundledModelDeletePlan(path: string): Promise<{ files: { path: string; bytes: number }[]; bytes: number }> {
   const res = await backendCall<{ files?: { path: string; bytes: number }[]; bytes?: number }>('bundled_model_delete_plan', {
@@ -463,7 +463,7 @@ export async function listImportableModels(): Promise<ImportCandidate[]> {
 }
 
 /**
- * The LU Engine folder set under Storage, or null for the app's own
+ * The PNY Engine folder set under Storage, or null for the app's own
  * models dir. The import links there, so the cross drive error's advice (set
  * that folder on the drive of the file) is a way out that works.
  */
@@ -471,7 +471,7 @@ function importDestDir(): string | null {
   return customModelDirs()[0] ?? null
 }
 
-/** Link one candidate into the LU Engine folder. Errors come back user-readable. */
+/** Link one candidate into the PNY Engine folder. Errors come back user-readable. */
 export async function importLocalModel(path: string, name: string): Promise<void> {
   await backendCall('import_local_model', { path, name, destDir: importDestDir() })
 }
@@ -496,7 +496,7 @@ export function ggufPickProblem(path: string): string | null {
     return 'This is the image part of a vision model, not the model. Pick the model file next to it; PNY brings the image part along.'
   }
   if (SPLIT_GGUF.test(leaf)) {
-    return 'This model is split into several files. Put all parts into the LU Engine folder (Settings, AI Backends, Storage) and PNY lists it from there.'
+    return 'This model is split into several files. Put all parts into the PNY Engine folder (Settings, AI Backends, Storage) and PNY lists it from there.'
   }
   return null
 }
@@ -504,7 +504,7 @@ export function ggufPickProblem(path: string): string | null {
 /**
  * D17 (Discord): use a GGUF that sits anywhere on the drive. The system file
  * dialog picks it, then the same link as the Ollama and LM Studio import puts
- * it into the LU Engine folder, image part included when it sits next to it.
+ * it into the PNY Engine folder, image part included when it sits next to it.
  * Null when the dialog was cancelled; the model name otherwise. Throws a
  * readable message when the file cannot be used.
  */

@@ -117,7 +117,7 @@ export function TokenCounter() {
     : ctx.provider === 'ollama'
       ? 'Ollama num_ctx'
       : ctx.provider === 'builtin'
-        ? 'LU Engine loaded context'
+        ? 'PNY Engine loaded context'
         : ctx.provider === 'custom'
           ? `server context, ${SOURCE_LABEL[ctx.source]}`
           : `model context, ${SOURCE_LABEL[ctx.source]}`

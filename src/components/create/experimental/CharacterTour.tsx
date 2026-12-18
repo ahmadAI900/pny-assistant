@@ -1,14 +1,11 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ExternalLink } from 'lucide-react'
 import { useCreateStore } from '../../../stores/createStore'
 import { isMlxImageHost } from '../../../api/mlx-image'
 import { mlxTakesStartImage } from '../../../api/mlx-video'
 import { isIntentAvailable } from './intents'
 import { Modal } from '../../ui/Modal'
 import { ModalActions, ModalButton } from '../../ui/ModalActions'
-import { openExternal } from '../../../api/backend'
-import { HANDBOOK_CHARACTER_PHOTOS, handbookUrl } from '../../../lib/howto'
 import { MIN_TRAIN_IMAGES } from '../../../lib/train-image-cap'
 
 /** The prompt step 1 puts into Animate: a slow turn shows the face from
@@ -41,7 +38,7 @@ export const TOUR_STEPS: readonly { title: string; text: string }[] = [
  * The Character Studio needs several photos; with one picture the way is
  * Animate, then frames of the clip, then training. The tour names the steps
  * and starts the first one; it builds on what the app already has
- * ("Use frames for a character", the handbook chapter on photos).
+ * ("Use frames for a character").
  */
 export function CharacterTour({ open, onClose, onStartAnimate }: {
   open: boolean
@@ -64,13 +61,6 @@ export function CharacterTour({ open, onClose, onStartAnimate }: {
             </li>
           ))}
         </ol>
-        <button
-          type="button"
-          onClick={() => { void openExternal(handbookUrl(HANDBOOK_CHARACTER_PHOTOS)) }}
-          className="t-control self-start inline-flex items-center gap-1 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-        >
-          Read the full guide <ExternalLink size={10} />
-        </button>
         <ModalActions>
           <ModalButton variant="quiet" onClick={onClose}>Close</ModalButton>
           {onStartAnimate && (

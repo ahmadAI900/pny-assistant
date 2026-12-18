@@ -118,7 +118,7 @@ describe('roomSentence', () => {
   })
 
   it('names three holders with commas and one without', () => {
-    expect(roomSentence(room({ offloaded: ['bundled-engine', 'lmstudio', 'comfyui'] }))).toBe('PNY already unloaded the LU Engine, LM Studio and ComfyUI.')
+    expect(roomSentence(room({ offloaded: ['bundled-engine', 'lmstudio', 'comfyui'] }))).toBe('PNY already unloaded the PNY Engine, LM Studio and ComfyUI.')
     expect(roomSentence(room({ offloaded: ['whisper'] }))).toBe('PNY already unloaded dictation.')
   })
 

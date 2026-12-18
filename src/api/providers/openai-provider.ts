@@ -496,7 +496,7 @@ export function __clearContextCatalogForTests(): void {
  * Kontextabfrage.
  */
 /**
- * The window the LU Engine runs with right now, 0 when it does not run, `null`
+ * The window the PNY Engine runs with right now, 0 when it does not run, `null`
  * when the status does not say (no Tauri, or no window in it). A136 (5).
  */
 async function builtinEngineWindow(): Promise<number | null> {
@@ -511,7 +511,7 @@ async function builtinEngineWindow(): Promise<number | null> {
   }
 }
 
-/** The LU Engine window the user picked, 0 when the house default stands. */
+/** The PNY Engine window the user picked, 0 when the house default stands. */
 function chosenEngineCtx(): number {
   const t = useSettingsStore.getState().settings.builtinEngine as { ctx?: number; ctxChosen?: boolean } | undefined
   return t && typeof t.ctx === 'number' && t.ctx > 0 && t.ctxChosen === true ? t.ctx : 0
@@ -818,7 +818,7 @@ export class OpenAIProvider implements ProviderClient {
 
   /**
    * Which local server sits behind this slot, for the effort form (issue
-   * 176). The managed slot is the LU Engine; anything else is asked once per
+   * 176). The managed slot is the PNY Engine; anything else is asked once per
    * endpoint and five minutes through the same cache as the context probe.
    * Order matters: KoboldCpp answers a llama.cpp style /props too.
    */
@@ -880,7 +880,7 @@ export class OpenAIProvider implements ProviderClient {
   }
 
   /**
-   * E1 (3.0.9): no top-level `reasoning_effort` to the LU Engine. b9949
+   * E1 (3.0.9): no top-level `reasoning_effort` to the PNY Engine. b9949
    * ignored the field; b11960 reads it and writes it over the template
    * variable (tools/server/server-common.cpp: "Parse the OAI
    * reasoning_effort field"), after `chat_template_kwargs`. So the 'high'
@@ -911,7 +911,7 @@ export class OpenAIProvider implements ProviderClient {
    * `reasoning_effort`, and a template that raises on a rung kills the whole
    * request before a token is made: "Unexpected reasoning effort high.
    * Supported types are xhigh (default), medium, and low." (bug report on
-   * 3.0.10, LU Engine). The fixed ladder low, medium, high cannot know such
+   * 3.0.10, PNY Engine). The fixed ladder low, medium, high cannot know such
    * a template; the server does. Runs here, after the engine is up, so
    * /props describes the model this request goes to. The held top-level rung
    * of the retry without kwargs is fitted too. 'none' and 'minimal' are the
@@ -949,7 +949,7 @@ export class OpenAIProvider implements ProviderClient {
 
   /** The template rungs per endpoint and model, five minutes like the other
    *  server facts. Keyed by model as well: /props describes the model that
-   *  is loaded, and the LU Engine swaps models behind one port. */
+   *  is loaded, and the PNY Engine swaps models behind one port. */
   private templateLevels(model: string): Promise<string[] | undefined> {
     const key = `${this.baseUrl}|${model}`
     const now = Date.now()
@@ -967,7 +967,7 @@ export class OpenAIProvider implements ProviderClient {
 
   private static templateLevelsCache = new Map<string, { at: number; levels: Promise<string[] | undefined> }>()
 
-  /** The LU Engine or a server on this machine or the LAN, LU Cloud aside. */
+  /** The PNY Engine or a server on this machine or the LAN, LU Cloud aside. */
   private get isLocalEffortSlot(): boolean {
     return this.config.managed === true || (this.isLanBackend && this.config.id !== 'pny-cloud')
   }
@@ -975,7 +975,7 @@ export class OpenAIProvider implements ProviderClient {
   /**
    * Does this model's ladder wait for the user's own pick (3.0.7, after
    * issue 176)? The global rung defaults to 'high', and before 3.0.7 no local
-   * server ever got it in a form it reads: the LU Engine and llama.cpp
+   * server ever got it in a form it reads: the PNY Engine and llama.cpp
    * ignored the top-level field, so gpt-oss ran on its template's own Medium.
    * Sending the default as a real rung would change speed and behaviour for
    * everyone who never touched the button. So a ladder this client read from
@@ -1129,10 +1129,9 @@ export class OpenAIProvider implements ProviderClient {
     // Only ever set by PnyCloudProvider. A header here goes through the CORS
     // preflight of the endpoint, so it may only name what that server allows.
     if (this.config.clientHeaders) Object.assign(h, this.config.clientHeaders)
-    // OpenRouter requires these headers
+    // OpenRouter attributes the app with this title
     if (this.config.baseUrl.includes('openrouter.ai')) {
-      h['HTTP-Referer'] = 'https://lu-labs.ai'
-      h['X-Title'] = 'PNY'
+      h['X-Title'] = 'PNY Assistant'
     }
     return h
   }
@@ -2141,7 +2140,7 @@ export class OpenAIProvider implements ProviderClient {
     const key = this.catalogKey(model)
     const declared = catalogContext.get(key) ?? 0
     const declaredMax = catalogTrained.get(key) ?? 0
-    // A136 (5): the LU Engine's window is not a fact of the listing. The list
+    // A136 (5): the PNY Engine's window is not a fact of the listing. The list
     // holds the -c the engine had when it was read, and the engine starts
     // again with another one (the agent raise to 32K, a pick in the header).
     // After an app restart on a PC that preloads at 8K, the trigger counted

@@ -1,19 +1,14 @@
 /**
  * @vitest-environment jsdom
  *
- * C26 (3.1.0): the How-it-works films were only ever 340 px wide, "so small
- * they are unwatchable" (Discord, 1 Nov). The card now opens them over the
- * whole window: by its enlarge button or a double click on the film, back by
- * Escape, the shrink button or a click beside it, and Escape a second time
- * closes the card as before.
+ * "How it works" opens a card with the steps of the workflow. It shows the
+ * steps in the app and loads nothing from an upstream site.
  *
  * Run: npx vitest run src/components/ui/__tests__/howto-video-large.test.tsx
  */
-import { describe, it, expect, afterEach, vi } from 'vitest'
+import { describe, it, expect, afterEach } from 'vitest'
 import { createElement } from 'react'
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
-
-vi.mock('../../../api/backend', () => ({ openExternal: vi.fn() }))
 
 import { HowItWorks } from '../HowItWorks'
 import { HOWTO } from '../../../lib/howto'
@@ -25,68 +20,38 @@ afterEach(cleanup)
 
 const TOPIC = Object.keys(HOWTO)[0]
 
-function openCard() {
-  render(createElement(HowItWorks, { topic: TOPIC, variant: 'line' }))
-  fireEvent.click(screen.getByText(HOWTO[TOPIC].title))
-  return screen.getByTestId(`howto-card-${TOPIC}`)
+function openCard(topic = TOPIC) {
+  render(createElement(HowItWorks, { topic, variant: 'line' }))
+  fireEvent.click(screen.getByText(HOWTO[topic].title))
+  return screen.getByTestId(`howto-card-${topic}`)
 }
 
-describe('How it works, enlarged', () => {
-  it('the card has an enlarge button and starts small', () => {
-    openCard()
-    expect(screen.getByTestId('howto-enlarge')).toBeTruthy()
-    expect(screen.getByTestId('howto-video')).toBeTruthy()
-    expect(screen.queryByTestId(`howto-large-${TOPIC}`)).toBeNull()
+describe('How it works', () => {
+  it('shows the steps of the first film, with no video and no enlarge button', () => {
+    const card = openCard()
+    expect(card.querySelector('video')).toBeNull()
+    expect(screen.queryByTestId('howto-enlarge')).toBeNull()
+    expect(screen.queryByTestId('howto-guide')).toBeNull()
+    expect(screen.getByTestId('howto-lines').textContent).toContain(HOWTO[TOPIC].films[0].steps[0].text)
   })
 
-  it('the button opens the film over the window, one film at a time', () => {
-    openCard()
-    fireEvent.click(screen.getByTestId('howto-enlarge'))
-    const large = screen.getByTestId(`howto-large-${TOPIC}`)
-    expect(large.className).toContain('fixed')
-    expect(large.className).toContain('inset-0')
-    expect(screen.getByTestId('howto-video-large')).toBeTruthy()
-    expect(screen.queryByTestId('howto-video')).toBeNull()
-    expect(screen.getByRole('dialog', { name: `${HOWTO[TOPIC].title}, enlarged` })).toBeTruthy()
+  it('switches films through the tabs when a topic has several', () => {
+    const multi = Object.keys(HOWTO).find((k) => HOWTO[k].films.length > 1)!
+    openCard(multi)
+    const second = HOWTO[multi].films[1]
+    fireEvent.click(screen.getByRole('button', { name: second.label }))
+    expect(screen.getByTestId('howto-lines').textContent).toContain(second.steps[0].text)
   })
 
-  it('a double click on the film enlarges it too', () => {
+  it('Escape closes the card', () => {
     openCard()
-    fireEvent.doubleClick(screen.getByTestId('howto-video'))
-    expect(screen.getByTestId('howto-video-large')).toBeTruthy()
-  })
-
-  it('Escape shrinks first, then closes the card', () => {
-    openCard()
-    fireEvent.click(screen.getByTestId('howto-enlarge'))
-    fireEvent.keyDown(document, { key: 'Escape' })
-    expect(screen.queryByTestId(`howto-large-${TOPIC}`)).toBeNull()
-    expect(screen.getByTestId(`howto-card-${TOPIC}`)).toBeTruthy()
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(screen.queryByTestId(`howto-card-${TOPIC}`)).toBeNull()
   })
 
-  it('a click beside the film shrinks it and keeps the card', () => {
+  it('a click beside the card closes it', () => {
     openCard()
-    fireEvent.click(screen.getByTestId('howto-enlarge'))
-    const backdrop = screen.getByTestId(`howto-large-${TOPIC}`)
-    fireEvent.mouseDown(backdrop)
-    fireEvent.click(backdrop)
-    expect(screen.queryByTestId(`howto-large-${TOPIC}`)).toBeNull()
-    expect(screen.getByTestId(`howto-card-${TOPIC}`)).toBeTruthy()
-  })
-
-  it('the shrink button goes back to the card', () => {
-    openCard()
-    fireEvent.click(screen.getByTestId('howto-enlarge'))
-    fireEvent.click(screen.getByLabelText('Shrink video'))
-    expect(screen.getByTestId('howto-video')).toBeTruthy()
-  })
-
-  it('without a connection there is nothing to enlarge', () => {
-    openCard()
-    fireEvent.error(screen.getByTestId('howto-video'))
-    expect(screen.getByTestId('howto-lines')).toBeTruthy()
-    expect(screen.queryByTestId('howto-enlarge')).toBeNull()
+    fireEvent.mouseDown(document.body)
+    expect(screen.queryByTestId(`howto-card-${TOPIC}`)).toBeNull()
   })
 })

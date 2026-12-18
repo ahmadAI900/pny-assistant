@@ -1,9 +1,9 @@
 /**
- * A16 (A14-1a), Windows counter-check 02.09.: the rename to "LU Engine" held
+ * A16 (A14-1a), Windows counter-check 02.09.: the rename to "PNY Engine" held
  * everywhere the counter-check looked in 2.6.8, with one leftover it could
  * name: "Cannot reach the built-in embeddings server." That sentence is about
  * the embeddings sidecar rather than the chat engine, so it slipped past the
- * checklist, and standing next to "LU Engine" everywhere else it simply reads
+ * checklist, and standing next to "PNY Engine" everywhere else it simply reads
  * as a second product.
  *
  * This is the sweep that keeps the next one from slipping through. It reads
@@ -76,7 +76,7 @@ const EXEMPT = [
 const RUST_EXEMPT_LINES = [
   // The legacy provider-id matcher. These strings arrive from configs and
   // callers written before 2.6.8, so the old spelling is input, not output.
-  '"builtin" | "pny engine" | "built-in engine" | "built in engine" =>',
+  '"builtin" | "pny engine" | "lu engine" | "built-in engine" | "built in engine" =>',
 ]
 
 function sourceFiles(dir: string, ext: RegExp): string[] {

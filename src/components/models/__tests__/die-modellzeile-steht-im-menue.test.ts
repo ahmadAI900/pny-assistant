@@ -91,9 +91,9 @@ beforeEach(() => {
   useModelStore.setState({ models: MODELS })
   useUIStore.setState({ currentView: 'chat', settingsFocus: null })
   resetEngineNoticeDismissal()
-  // Die LU Engine haelt den Steckplatz: dann steht der ANDERE Hinweis nicht
+  // Die PNY Engine haelt den Steckplatz: dann steht der ANDERE Hinweis nicht
   // im Weg und dieser Test misst wirklich seine eigene Zeile.
-  setSlot(slot({ managed: true, name: 'LU Engine' }))
+  setSlot(slot({ managed: true, name: 'PNY Engine' }))
   usePnyEngineSwitchStore.setState({ note: null, tone: 'info', gesehen: false })
 })
 afterEach(() => { cleanup(); usePnyEngineSwitchStore.setState({ note: null, tone: 'info', gesehen: false }) })
@@ -133,7 +133,7 @@ describe('der Satz aus Bild B3 steht jetzt im Modellmenue', () => {
   })
 
   it('ein gescheiterter Start faerbt Zeile und Punkt rot', () => {
-    usePnyEngineSwitchStore.getState().announce('The LU Engine could not start.', 'error')
+    usePnyEngineSwitchStore.getState().announce('The PNY Engine could not start.', 'error')
     openPicker()
     expect(screen.getByTestId('picker-engine-note').getAttribute('data-tone')).toBe('error')
     expect(screen.getByTestId('picker-engine-note-dot').className).toContain('bg-red-500')
@@ -172,7 +172,7 @@ describe('NEGATIVKONTROLLEN', () => {
   })
 
   it('zwei Punkte gleichzeitig gibt es nicht', () => {
-    // Faellt LU Engine aus der Anbieterliste UND steht ein Satz an, traegt
+    // Faellt PNY Engine aus der Anbieterliste UND steht ein Satz an, traegt
     // der Knopf genau einen Punkt: zwei uebereinander waeren ein Fleck.
     setSlot(slot({ managed: false }))
     usePnyEngineSwitchStore.getState().announce(SATZ)

@@ -1,21 +1,21 @@
 /**
- * The GGUFs in the LU Engine folder as rows in the model list.
+ * The GGUFs in the PNY Engine folder as rows in the model list.
  *
  * A14 (2.6.8), the owner, seen on a Mac with Ollama as the chat backend and
  * ~/pny-e2e-models holding Qwen2.5-0.5B-Instruct-Q8_0.gguf: Storage
  * promises "PNY downloads GGUFs here and reads every .gguf in it", and the file
  * never appeared anywhere. `useModels` asked `list_bundled_models` only while
- * the LU Engine was the active provider, so on that machine the promise was
+ * the PNY Engine was the active provider, so on that machine the promise was
  * true about the disk and false about the screen.
  *
  * The listing is unconditional now, which raises two questions this module
  * answers, both without a browser:
  *
- *  1. the same file can be known twice. Set the LU Engine folder to
+ *  1. the same file can be known twice. Set the PNY Engine folder to
  *     ~/.lmstudio/models and LM Studio lists the model over its own API while
  *     the folder walk finds the file. One model, two rows, two different ways
  *     to run it, and no way for the user to tell which is which.
- *  2. picking an LU Engine row while another backend holds the chat has a
+ *  2. picking an PNY Engine row while another backend holds the chat has a
  *     consequence, so those rows are set apart under their own heading instead
  *     of blending into the list.
  */
@@ -25,15 +25,15 @@ import {
   extractQuant, type InstalledModelLike,
 } from './lmstudio-match'
 
-/** The heading LU Engine rows sit under, in Installed and in the picker. */
-export const PNY_ENGINE_GROUP = 'LU Engine'
+/** The heading PNY Engine rows sit under, in Installed and in the picker. */
+export const PNY_ENGINE_GROUP = 'PNY Engine'
 
 /**
- * LU Engine rows the active provider already lists, removed.
+ * PNY Engine rows the active provider already lists, removed.
  *
  * Precedence goes to the provider that is actually serving the chat, for the
  * plain reason that its row is the one that works right now: picking it starts
- * nothing and switches nothing. The LU Engine row for the same file would take
+ * nothing and switches nothing. The PNY Engine row for the same file would take
  * the chat away from the active backend to reach a model the user can already
  * have, which is a trade nobody asked for.
  *
@@ -44,7 +44,7 @@ export const PNY_ENGINE_GROUP = 'LU Engine'
  *
  * A14 review: this does NOT ask the Discover badge's matcher. That one answers
  * a catalogue question and treats a name without a quant as "any quant will
- * do", so a quant-less GGUF in the LU Engine folder would have been swallowed
+ * do", so a quant-less GGUF in the PNY Engine folder would have been swallowed
  * by whatever quant LM Studio happened to hold. Two files, one of them hidden.
  *
  * A14 second review: the strict rule alone was too strict for the commonest
@@ -75,7 +75,7 @@ export const PNY_ENGINE_GROUP = 'LU Engine'
  * A14 fourth review, how far route 2 reaches: it recognises LM Studio's store
  * by the two folders LM Studio itself ships with, ~/.lmstudio/models and
  * ~/.cache/lm-studio/models (see livesInLmStudioStore below). A user who moved
- * his LM Studio library somewhere else and then pointed the LU Engine folder
+ * his LM Studio library somewhere else and then pointed the PNY Engine folder
  * at that same place gets neither route 1 (LM Studio's API reports its own key
  * and no path) nor route 2, so the file stands twice in the list. That is the
  * accepted outcome and not an oversight: a visible duplicate costs the user
@@ -101,7 +101,7 @@ export function dropDuplicatePnyEngineRows<T extends InstalledModelLike>(
 }
 
 /**
- * The other direction: standby rows the LU Engine is already serving, removed.
+ * The other direction: standby rows the PNY Engine is already serving, removed.
  *
  * A16 counter-check 02.09.: the standby listing (`listStandbyBackendModels`)
  * pushed LM Studio's rows into the same array that is then handed to
@@ -114,19 +114,19 @@ export function dropDuplicatePnyEngineRows<T extends InstalledModelLike>(
  *
  * The rule at the top of this file is unchanged and this is it, applied the
  * right way round: precedence goes to the provider that holds the slot. While
- * the LU Engine holds it, its row is the one that works right now, so the
+ * the PNY Engine holds it, its row is the one that works right now, so the
  * standby twin is the one that goes. Same identity logic, same three routes,
  * only the roles swapped, which is why it reads the same `sameFile` and not a
  * second copy of it.
  *
- * `alreadyListed` is the whole list; the LU Engine rows are picked out of it
+ * `alreadyListed` is the whole list; the PNY Engine rows are picked out of it
  * here, exactly as `dropDuplicatePnyEngineRows` picks out the LM Studio ones.
  *
  * A17 counter-check 03.09., the asymmetry route 3 has and did not use: the
  * three routes were the same in both directions, and route 3 asked that
  * NEITHER side name a quant. On the Windows box that left
  *
- *     mlabonne_gemma-3-4b-it-abliterated-Q4_K_M   LU Engine
+ *     mlabonne_gemma-3-4b-it-abliterated-Q4_K_M   PNY Engine
  *     mlabonne_gemma-3-4b-it-abliterated          LM Studio, standby, OFF
  *
  * standing side by side, one file of 2 489 894 304 bytes under two names. The
@@ -158,7 +158,7 @@ export function dropStandbyRowsServedByPnyEngine<T extends InstalledModelLike>(
   if (standby.length === 0) return standby
   const pnyEngine = alreadyListed.filter(isBuiltinEngineEntry)
   if (pnyEngine.length === 0) return standby
-  // How many of OUR files share each identity, counted over the LU Engine rows
+  // How many of OUR files share each identity, counted over the PNY Engine rows
   // because those are "ours" in this direction. Route 3 only applies at one.
   const ownByIdentity = new Map<string, number>()
   for (const row of pnyEngine) {
@@ -242,7 +242,7 @@ function sameFile(
   // that identity.
   //
   // Whether OUR quant has to be missing too is the asymmetry. Where dropping
-  // the row would hide a file (the LU Engine direction), our own quant is
+  // the row would hide a file (the PNY Engine direction), our own quant is
   // evidence and not noise: a collapsed LM Studio row could be any quant at
   // any path, so it cannot be shown to be our Q8_0, and route 2 is the honest
   // way that case is settled. Where dropping the row hides nothing (the
@@ -269,8 +269,8 @@ function sameFile(
  * gerade haelt:
  *
  *  - Ein fremdes Backend bedient den Chat: dann sind es unsere eigenen
- *    GGUF-Zeilen. Ein Klick darauf holt den Chat zur LU Engine.
- *  - Die LU Engine bedient den Chat: dann sind es die Zeilen des Backends, das
+ *    GGUF-Zeilen. Ein Klick darauf holt den Chat zur PNY Engine.
+ *  - Die PNY Engine bedient den Chat: dann sind es die Zeilen des Backends, das
  *    daneben wartet. Ein Klick darauf gibt ihm den Steckplatz zurueck.
  *
  * Bis 2.6.8 stand hier nur die erste Haelfte, und die zweite fehlte still: die
@@ -342,7 +342,7 @@ export interface ProviderGroup<T> {
  * for a plain Ollama box and wrong for the exact machine this whole change is
  * about. Takes bare labels rather than groups so the Installed list and the
  * composer's picker, which group by different things, can ask the one rule
- * instead of each keeping a copy of it (second review). A user whose only local models are GGUFs in the LU Engine folder,
+ * instead of each keeping a copy of it (second review). A user whose only local models are GGUFs in the PNY Engine folder,
  * with Ollama or LM Studio in front and nothing of their own installed, saw
  * one unlabelled list and a click that moved his chat backend without a word
  * of warning. The heading is the warning, so it is drawn whenever a foreign
@@ -354,7 +354,7 @@ export function needsBackendSwitchHeading(labels: string[], switchLabel: string 
 }
 
 /**
- * Installed rows grouped by the backend that serves them, LU Engine first.
+ * Installed rows grouped by the backend that serves them, PNY Engine first.
  *
  * First because it is the group whose rows carry a consequence: on a machine
  * where another backend holds the chat, using one of them moves the chat. A

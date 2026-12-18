@@ -344,7 +344,7 @@ pub fn comfy_startup_failure(
 pub fn comfy_broken_venv_message(venv_dir: &Path, interpreter: &Path) -> String {
     format!(
         "ComfyUI has its own Python environment at {venv}, but the interpreter inside it is \
-         missing: {py}\n\nLU did not start ComfyUI with a different Python. This install's \
+         missing: {py}\n\nPNY did not start ComfyUI with a different Python. This install's \
          packages live in that environment, so any other interpreter would fail on the first \
          import and report a problem that is not the real one.\n\nRepair environment, in \
          Settings, AI Backends, rebuilds it. Models, outputs and custom nodes are left alone.",
@@ -5226,7 +5226,7 @@ pub async fn offload_local_models(
 }
 
 /// 3.1.4: this is `vram_room::make_room` with the switches the callers pass.
-/// Dictation, the LU Engine, its embedding helper and Ollama's models go;
+/// Dictation, the PNY Engine, its embedding helper and Ollama's models go;
 /// ComfyUI's cache unless a local render is the caller; LM Studio's models
 /// when `lmstudio` is set (a render and "Unload all" set it, the switch into
 /// the cloud unloads LM Studio itself). `keep` names holders the run needs

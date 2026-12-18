@@ -151,7 +151,7 @@ function ScaffoldSection() {
         <Button
           block
           onPress={() => {
-            void openExternal('https://lu-labs.ai/').then((r) => setResult(r.opened ? 'Opened in the browser' : `Not opened (${r.reason})`))
+            void openExternal('https://example.com/').then((r) => setResult(r.opened ? 'Opened in the browser' : `Not opened (${r.reason})`))
           }}
           testid="m-dev-ui-open-link"
         >

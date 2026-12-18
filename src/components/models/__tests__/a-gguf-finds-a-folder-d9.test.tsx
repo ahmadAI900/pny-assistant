@@ -10,7 +10,7 @@
  * reason was swallowed on the way.
  *
  * Now a server elsewhere counts like a cloud model, a local server without a
- * known folder hands its GGUF to the LU Engine and keeps the chat, and a real
+ * known folder hands its GGUF to the PNY Engine and keeps the chat, and a real
  * failure says the backend's reason.
  *
  * Run: npx vitest run src/components/models/__tests__/a-gguf-finds-a-folder-d9.test.tsx
@@ -23,7 +23,7 @@ const setActiveModel = vi.hoisted(() => vi.fn(async () => {}))
 const folders = vi.hoisted(() => ({
   engine: '/pny/models' as string | null,
   server: null as string | null,
-  engineReason: 'Create LU Engine models folder: Access is denied.',
+  engineReason: 'Create PNY Engine models folder: Access is denied.',
 }))
 
 vi.mock('../../../api/backend', async (importOriginal) => ({
@@ -109,23 +109,23 @@ describe('where a GGUF goes when the openai slot holds a server of the user', ()
     expect(slotIsOnThisMachine('https://api.groq.com/openai/v1')).toBe(false)
   })
 
-  it('THE REPORT: OpenRouter in the slot, Get downloads into the LU Engine, no error', async () => {
+  it('THE REPORT: OpenRouter in the slot, Get downloads into the PNY Engine, no error', async () => {
     slot(OPENROUTER, 'openai::deepseek/deepseek-v4')
     render(<DiscoverModels category="text" />)
-    await waitFor(() => expect(targetName()).toBe('LU Engine'))
+    await waitFor(() => expect(targetName()).toBe('PNY Engine'))
     fireEvent.click(firstGet())
     await waitFor(() => expect(started).toEqual([{ dir: '/pny/models' }]))
     expect(screen.queryByText(/Could not determine model directory/)).toBeNull()
     expect(screen.queryByText(/PNY found no folder/)).toBeNull()
   })
 
-  it('a local server without a known folder: the GGUF goes to the LU Engine and the chat stays', async () => {
+  it('a local server without a known folder: the GGUF goes to the PNY Engine and the chat stays', async () => {
     slot(VLLM, 'openai::qwen')
     render(<DiscoverModels category="text" />)
     await waitFor(() => expect(targetName()).toBe('vLLM'))
     fireEvent.click(firstGet())
     await waitFor(() => expect(started).toEqual([{ dir: '/pny/models' }]))
-    await screen.findByText(/vLLM reads no model folder PNY knows, so .+ is downloading to the LU Engine\. Your chat stays on vLLM/)
+    await screen.findByText(/vLLM reads no model folder PNY knows, so .+ is downloading to the PNY Engine\. Your chat stays on vLLM/)
     expect(setActiveModel).not.toHaveBeenCalled()
     expect(useModelStore.getState().activeModel).toBe('openai::qwen')
   })
@@ -140,13 +140,13 @@ describe('where a GGUF goes when the openai slot holds a server of the user', ()
     expect(started[0].dir.startsWith('/home/u/.jan/models')).toBe(true)
   })
 
-  it('when even the LU Engine folder cannot be had, the error says the real reason', async () => {
+  it('when even the PNY Engine folder cannot be had, the error says the real reason', async () => {
     folders.engine = null
     slot(OPENROUTER, 'openai::x')
     render(<DiscoverModels category="text" />)
-    await waitFor(() => expect(targetName()).toBe('LU Engine'))
+    await waitFor(() => expect(targetName()).toBe('PNY Engine'))
     fireEvent.click(firstGet())
-    await screen.findByText(/PNY found no folder to download .+ into: Create LU Engine models folder: Access is denied\./)
+    await screen.findByText(/PNY found no folder to download .+ into: Create PNY Engine models folder: Access is denied\./)
     expect(screen.queryByText(/app permissions/)).toBeNull()
     expect(started).toEqual([])
   })

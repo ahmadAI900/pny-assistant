@@ -1,11 +1,11 @@
 /**
  * @vitest-environment jsdom
  *
- * A16 (A14-6), Windows counter-check 02.09.: two LU Engine tiles clicked
+ * A16 (A14-6), Windows counter-check 02.09.: two PNY Engine tiles clicked
  * 150 ms apart. Exactly one engine started, which is the point of the bolt and
  * was right. The second click, though, "verpufft ohne jede Rueckmeldung": no
  * queue, no line, nothing. Round 5 had written a sentence for exactly this
- * ("The LU Engine is still switching, one moment.") and the counter-check
+ * ("The PNY Engine is still switching, one moment.") and the counter-check
  * never saw it.
  *
  * Two reasons, and both are fixed here.
@@ -69,7 +69,7 @@ const { PNY_ENGINE_SWAP_BUSY_NOTE } = await import('../../api/pny-engine-switch'
 const { __resetPnyEngineSwapLockForTests } = await import('../../api/pny-engine-swap-lock')
 
 // The two tiles the counter-check clicked, in the state it clicked them in:
-// the LU Engine already holds the chat, so the first click has nothing to
+// the PNY Engine already holds the chat, so the first click has nothing to
 // announce and the only line that can appear is the one for the second.
 const FIRST = 'openai::Phi-4-mini-instruct-Q4_K_M'
 const SECOND = 'openai::mlabonne_gemma-3-4b-it-abliterated-Q4_K_M'
@@ -85,19 +85,19 @@ beforeEach(() => {
   __resetPnyEngineSwapLockForTests()
   useProviderStore.getState().resetProvidersToDefaults()
   useProviderStore.getState().setProviderConfig('openai', {
-    enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
+    enabled: true, managed: true, name: 'PNY Engine', baseUrl: 'http://127.0.0.1:8127/v1',
   })
   useModelStore.setState({
     models: [
-      { name: FIRST, model: 'Phi-4-mini-instruct-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' },
-      { name: SECOND, model: 'mlabonne_gemma-3-4b-it-abliterated-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' },
+      { name: FIRST, model: 'Phi-4-mini-instruct-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'PNY Engine' },
+      { name: SECOND, model: 'mlabonne_gemma-3-4b-it-abliterated-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'PNY Engine' },
     ] as never,
     activeModel: FIRST,
   })
 })
 afterEach(() => { vi.useRealTimers(); __resetPnyEngineSwapLockForTests() })
 
-describe('two LU Engine tiles clicked 150 ms apart', () => {
+describe('two PNY Engine tiles clicked 150 ms apart', () => {
   it('tells the user the second one is waiting, not broken', async () => {
     // A swap that does not finish on its own: exactly the window the second
     // click lands in.
@@ -174,7 +174,7 @@ describe('two LU Engine tiles clicked 150 ms apart', () => {
       resolve(dirname(fileURLToPath(import.meta.url)), '../../components/models/ModelSelector.tsx'),
       'utf8',
     )
-    // The LU Engine branch: one condition, one answer, and the bolt asked last
+    // The PNY Engine branch: one condition, one answer, and the bolt asked last
     // so a blocked pick does not take it.
     expect(src).toContain('if (selectingLms || togglingLms || !tryAcquirePnyEngineSwap()) {')
     expect(src, 'and it says so on the standing row, not only in the dropdown')

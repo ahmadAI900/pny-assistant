@@ -118,7 +118,7 @@ describe('the notes table', () => {
     // green while the branch moves on, so the shipping note is pinned to the
     // headline features of the release it ships with. For 2.6.8 those are the
     // effort control on reasoning models, GLM 5.3 in the cloud catalogue, the
-    // built-in engine renamed to LU Engine, the engine that steps off a taken 8127, the model that stays Installed, the
+    // built-in engine renamed to PNY Engine, the engine that steps off a taken 8127, the model that stays Installed, the
     // ComfyUI installer that repairs its own environment, the model folder
     // that is finally read, the CivitAI key field, the HIP SDK on Windows with
     // its vram_total mix-up, the Linux packages that name libvulkan1, the
@@ -439,7 +439,7 @@ describe('the notes table', () => {
       'does not ask how it should run', 'from that list alone',
       'after six the turn ends',
       'packed pages are now readable', '100.64.0.0/10', 'a page over 8 mb is refused',
-      // Nachzug 10.10.2026 abends: Ollama, LM Studio, LU Engine, das Senden vor
+      // Nachzug 10.10.2026 abends: Ollama, LM Studio, PNY Engine, das Senden vor
       // dem stillen Gedaechtnislauf, der Grund beim Modellwechsel, die Funde auf
       // allen Plattformen, die Karte in Voice und die zwei neuen Fragen.
       'part of the model moves to the processor', 'keeps a model loaded for one context window',
@@ -597,7 +597,7 @@ describe('the notes table', () => {
   })
 
   it('says nothing in the shipping note twice, word for word', () => {
-    // A14 third review: "The built-in engine is called LU Engine from now on."
+    // A14 third review: "The built-in engine is called PNY Engine from now on."
     // stood in `lines` and again in `details.Local`, identical to the letter.
     // Two copies of one sentence drift apart at the next edit, and until they
     // do, the reader meets the same statement twice in one popup. The summary

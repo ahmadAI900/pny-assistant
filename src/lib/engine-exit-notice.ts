@@ -1,11 +1,11 @@
 /**
- * C81 (3.1.0): the LU Engine died on its own, and now the app says how.
+ * C81 (3.1.0): the PNY Engine died on its own, and now the app says how.
  *
  * c1rrus (Linux, ROCm) had the engine vanish in the middle of an answer, and
  * neither the log nor the window said why. Rust now reads the exit code or
  * signal and the last stderr lines when it reaps the process, and sends one
  * sentence with the `pny-sidecar-gone` event (`message`, chat engine only).
- * That sentence goes on the LU Engine line (stores/pnyEngineSwitchStore.ts),
+ * That sentence goes on the PNY Engine line (stores/pnyEngineSwitchStore.ts),
  * the place every other engine event already uses, as an error: it stays
  * until it was seen and dismissed, not on a clock.
  */

@@ -103,13 +103,13 @@ describe('Richtung 2: LM Studio haelt den Steckplatz, unsere Zeilen fallen', () 
 
 describe('der Satz', () => {
   it('nennt Anzahl, wessen Zeilen, und wer sie stattdessen bedient', () => {
-    expect(foldedRowsSentence({ backend: 'LM Studio', count: 3, servedBy: 'LU Engine' }))
-      .toBe('3 LM Studio models are listed once, under LU Engine, because they are the same file.')
+    expect(foldedRowsSentence({ backend: 'LM Studio', count: 3, servedBy: 'PNY Engine' }))
+      .toBe('3 LM Studio models are listed once, under PNY Engine, because they are the same file.')
   })
 
   it('spricht Einzahl, sonst stuende da "1 models are"', () => {
-    expect(foldedRowsSentence({ backend: 'LU Engine', count: 1, servedBy: 'LM Studio' }))
-      .toBe('1 LU Engine model is listed once, under LM Studio, because they are the same file.')
+    expect(foldedRowsSentence({ backend: 'PNY Engine', count: 1, servedBy: 'LM Studio' }))
+      .toBe('1 PNY Engine model is listed once, under LM Studio, because they are the same file.')
   })
 
   it('ohne einen der beiden Namen wird gar nichts gesagt, ein halber Satz waere schlimmer', () => {
@@ -126,9 +126,9 @@ describe('der Speicher merkt sich, was gesagt werden muss', () => {
   })
 
   it('nimmt beide Namen und die Anzahl auf', () => {
-    useModelStore.getState().setFoldedRows({ backend: 'LU Engine', count: 1, servedBy: 'LM Studio' })
+    useModelStore.getState().setFoldedRows({ backend: 'PNY Engine', count: 1, servedBy: 'LM Studio' })
     expect(useModelStore.getState().foldedRows)
-      .toEqual({ backend: 'LU Engine', count: 1, servedBy: 'LM Studio' })
+      .toEqual({ backend: 'PNY Engine', count: 1, servedBy: 'LM Studio' })
   })
 })
 

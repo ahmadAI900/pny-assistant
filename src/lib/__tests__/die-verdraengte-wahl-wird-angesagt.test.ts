@@ -51,16 +51,16 @@ const OLLAMA_ROW = 'llama3:8b'
 const LMS_URL = 'http://localhost:1234/v1'
 
 const ROWS = [
-  { name: PNY_ROW, model: 'Qwen3-4B-Q4_K_M', size: 2_300_000_000, type: 'text', provider: 'openai', providerName: 'LU Engine' },
+  { name: PNY_ROW, model: 'Qwen3-4B-Q4_K_M', size: 2_300_000_000, type: 'text', provider: 'openai', providerName: 'PNY Engine' },
   { name: LMS_ROW, model: 'qwen2.5-0.5b-instruct@q4_k_m', size: 0, type: 'text', provider: 'openai', providerName: 'LM Studio' },
   { name: OLLAMA_ROW, model: OLLAMA_ROW, size: 0, type: 'text', provider: 'ollama', providerName: 'Ollama' },
 ]
 
-/** Der Steckplatz nach einem Wechsel zur LU Engine: unsere Engine drin, LM
+/** Der Steckplatz nach einem Wechsel zur PNY Engine: unsere Engine drin, LM
  *  Studio auf der Standby-Karte. */
 function pnyEngineImSteckplatz(): void {
   useProviderStore.getState().setProviderConfig('openai', {
-    enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
+    enabled: true, managed: true, name: 'PNY Engine', baseUrl: 'http://127.0.0.1:8127/v1',
     isLocal: true, displaced: { name: 'LM Studio', baseUrl: LMS_URL, isLocal: true },
   })
 }

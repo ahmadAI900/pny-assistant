@@ -76,9 +76,6 @@ export interface ReaGhidra {
   buildDir?: string
 }
 
-/** The section of the guide that walks through Ghidra on a Mac. */
-export const REA_GHIDRA_GUIDE = 'https://locallyuncensored.com/guide/agent/#rea-ghidra'
-
 /**
  * The sentence about Ghidra under the REA row, or null when there is nothing
  * to say (Ghidra ready, or the status came from an older Rust side).
@@ -88,7 +85,7 @@ export function reaGhidraLine(g: ReaGhidra | null | undefined): string | null {
   if (!g.found) {
     return g.installDir
       ? `GHIDRA_INSTALL_DIR points at ${g.installDir}, which is not a Ghidra install. Native programs need Ghidra ${g.wantVersion}.`
-      : `Ghidra not found. For native programs install Ghidra ${g.wantVersion} from its official GitHub release (guide: ${REA_GHIDRA_GUIDE}).`
+      : `Ghidra not found. For native programs install Ghidra ${g.wantVersion} from its official GitHub release.`
   }
   const which = `Ghidra ${g.version ?? '(unknown version)'} at ${g.installDir}`
   const versionNote = g.version && g.version !== g.wantVersion ? ` REA is made for Ghidra ${g.wantVersion}.` : ''
@@ -96,7 +93,7 @@ export function reaGhidraLine(g: ReaGhidra | null | undefined): string | null {
     return `${which} has no decompiler for this computer (${g.nativeDir}). `
       + 'The official download ships it only for Windows and Linux; build it once in Terminal: '
       + `xcode-select --install, then cd "${g.buildDir}" && gradle buildNatives (needs Gradle 8.5+ and a JDK 21). `
-      + `Then switch REA off and on. Guide: ${REA_GHIDRA_GUIDE}${versionNote}`
+      + `Then switch REA off and on.${versionNote}`
   }
   return `${which}, decompiler ready.${versionNote}`
 }
@@ -135,8 +132,8 @@ export function reaArgStrings(args: unknown, out: string[] = []): string[] {
 }
 
 /**
- * REA does not analyze PNY itself (David, 27.10.2026): its app, its helper
- * programs, lu-labs.ai or LU Cloud. The Rust process decides by name, folder,
+ * REA does not analyze PNY itself (David, 27.10.2026): its app and its helper
+ * programs. The Rust process decides by name, folder,
  * bundle id and the hash of PNY's own programs (commands/plugin_rea.rs) and
  * answers with the one sentence the model gets instead of a result, or null.
  * A hurdle and no more: the desktop app is open source.

@@ -6,7 +6,7 @@ import { withDetail } from '../../lib/error-text'
 // `X` steht hier weiterhin, obwohl der Sprachabschnitt mit seinen Symbolen
 // nach ./SpeechSettings.tsx gezogen ist: der Dismiss-Knopf der ComfyUI-Notiz
 // traegt ihn neben dem Wort.
-import { ArrowLeft, RotateCcw, Sun, Moon, Check, X, Loader2, Shield, ChevronRight, GraduationCap, BookOpen, Lock, Sliders, Plug, Bot, Phone, User, Download, AlertTriangle } from 'lucide-react'
+import { ArrowLeft, RotateCcw, Sun, Moon, Check, X, Loader2, Shield, ChevronRight, GraduationCap, Lock, Sliders, Plug, Bot, Phone, User, Download, AlertTriangle } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { type SettingsTab } from '../../lib/settings-reset'
 import { runSettingsReset } from '../../lib/run-settings-reset'
@@ -17,7 +17,7 @@ import { WatcherSettings } from './WatcherSettings'
 import { ChatReplyTimeoutSettings } from './ChatReplyTimeoutSettings'
 import { CompactThresholdInput } from './CompactThresholdInput'
 import { HowItWorks } from '../ui/HowItWorks'
-import { HOWTO, HANDBOOK_START, handbookUrl } from '../../lib/howto'
+import { HOWTO } from '../../lib/howto'
 import { useSettingsStore } from '../../stores/settingsStore'
 import { rerunOnboarding } from '../../lib/onboarding-rerun'
 import { useUIStore } from '../../stores/uiStore'
@@ -325,7 +325,7 @@ export function HfDownloadPathSetting() {
   const [comfy, setComfy] = useState<CustomModelDirResult | null>(null)
   const [scan, setScan] = useState<ScannedDir | null>(null)
   // The folder PNY reads while the field is empty. Row 0 of the listing is the
-  // app's own models dir, which is exactly the folder the LU Engine loads
+  // app's own models dir, which is exactly the folder the PNY Engine loads
   // from, so the empty field can name it instead of saying "(auto-detect)"
   // and leaving the user to guess.
   const [autoDir, setAutoDir] = useState('')
@@ -463,9 +463,9 @@ export function HfDownloadPathSetting() {
 
   return (
     <div className="space-y-2 py-1">
-      <p className="t-micro font-semibold text-gray-700 dark:text-gray-300">LU Engine folder</p>
+      <p className="t-micro font-semibold text-gray-700 dark:text-gray-300">PNY Engine folder</p>
       <div className="text-[0.6rem] text-gray-500 leading-relaxed">
-        PNY downloads GGUFs here and reads every <code className="font-mono">.gguf</code> in a folder you set, up to four levels down. Models here run on the LU Engine. Leave it empty and PNY uses its own folder, which it reads two levels down.
+        PNY downloads GGUFs here and reads every <code className="font-mono">.gguf</code> in a folder you set, up to four levels down. Models here run on the PNY Engine. Leave it empty and PNY uses its own folder, which it reads two levels down.
       </div>
       <div className="flex items-center gap-2">
         <input
@@ -475,7 +475,7 @@ export function HfDownloadPathSetting() {
           onBlur={() => apply(draft.trim())}
           onKeyDown={(e) => { if (e.key === 'Enter') apply(draft.trim()) }}
           placeholder={pnyEngineFolderPlaceholder(autoDir)}
-          aria-label="LU Engine folder"
+          aria-label="PNY Engine folder"
           className="flex-1 px-2 py-1 rounded bg-transparent border border-white/8 text-[0.65rem] text-gray-700 dark:text-gray-300 font-mono focus:outline-none focus:border-white/20"
         />
         <button
@@ -2132,7 +2132,7 @@ export function SettingsPage() {
             <div className="flex items-center justify-between">
               <span
                 className="t-micro text-gray-700 dark:text-gray-400"
-                title="Most tokens a model may spend thinking while Think is on. 0 = auto. Used by the LU Engine and Anthropic; Ollama, LM Studio, other OpenAI-compatible servers and LU Cloud have no token budget and ignore it."
+                title="Most tokens a model may spend thinking while Think is on. 0 = auto. Used by the PNY Engine and Anthropic; Ollama, LM Studio, other OpenAI-compatible servers and LU Cloud have no token budget and ignore it."
               >Think budget</span>
               <input
                 aria-label="Think budget"
@@ -2146,7 +2146,7 @@ export function SettingsPage() {
               />
             </div>
             <div className="t-micro text-gray-500 dark:text-gray-500 leading-relaxed pt-0.5">
-              0 = auto. Only the LU Engine and Anthropic take a thinking budget; other backends do not support one.
+              0 = auto. Only the PNY Engine and Anthropic take a thinking budget; other backends do not support one.
             </div>
             {/* Bug AA v2.5.0, Ollama num_ctx override. 0 = use the provider
                 default (Ollama default = 2048 on most builds, which silently
@@ -2366,21 +2366,6 @@ export function SettingsPage() {
                 Re-run onboarding
               </button>
             </div>
-            {/* W70 (3.1.4): the handbook, for everyone who wants the whole picture. */}
-            <div className="flex items-center justify-between py-1">
-              <div className="flex items-start gap-2">
-                <BookOpen size={12} className="mt-0.5 shrink-0 text-gray-500" />
-                <div className="text-[0.65rem] text-gray-600 dark:text-gray-400 leading-relaxed">
-                  The handbook on locallyuncensored.com: short chapters from installing to chat, agent and create.
-                </div>
-              </div>
-              <button
-                onClick={() => { void openExternal(handbookUrl(HANDBOOK_START)) }}
-                className="ml-3 shrink-0 px-2.5 py-1 rounded-md text-[0.6rem] font-medium bg-white dark:bg-white/10 text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-white/15 border border-gray-200 dark:border-white/15 transition-colors"
-              >
-                Open handbook
-              </button>
-            </div>
           </Section>
 
           <UpdateSection />
@@ -2402,7 +2387,7 @@ export function SettingsPage() {
             </div>
           </Section>
 
-          {/* GH #235: for every local backend, so not in the LU Engine section. */}
+          {/* GH #235: for every local backend, so not in the PNY Engine section. */}
           <Section title="Unused models">
             <IdleUnloadSetting />
           </Section>
@@ -2442,7 +2427,7 @@ export function SettingsPage() {
           </Section>
 
           {builtinManaged && (
-            <Section title="LU Engine (expert)">
+            <Section title="PNY Engine (expert)">
               <BuiltinEngineSettings />
             </Section>
           )}

@@ -152,8 +152,8 @@ const NOTE_309: ReleaseNote = {
       detail: 'The chat starts at the newest compaction, and marks on the left open each earlier stretch, read only. A new setting, off by default, brings back up to four older messages close in meaning to the new one after a compaction, in the plain chat.',
     },
     {
-      title: 'Liquid LFM3 and a newer llama.cpp in the LU Engine.',
-      detail: 'Liquid\'s LFM3 text, vision, omni and audio models run in the LU Engine, which now uses llama.cpp b11960, and through Ollama 0.40.13 or newer. The onboarding lists the LU Engine models you already have.',
+      title: 'Liquid LFM3 and a newer llama.cpp in the PNY Engine.',
+      detail: 'Liquid\'s LFM3 text, vision, omni and audio models run in the PNY Engine, which now uses llama.cpp b11960, and through Ollama 0.40.13 or newer. The onboarding lists the PNY Engine models you already have.',
     },
   ],
   details: [
@@ -393,7 +393,7 @@ const NOTE_310: ReleaseNote = {
         },
         {
           title: 'Vision models get their image part back.',
-          detail: 'When the LU Engine runs a vision model without its image part, PNY reloads it before it sends a picture, and names the real reason if that fails.',
+          detail: 'When the PNY Engine runs a vision model without its image part, PNY reloads it before it sends a picture, and names the real reason if that fails.',
         },
         {
           title: 'Set the context window of an API model.',
@@ -565,20 +565,20 @@ const NOTE_310: ReleaseNote = {
       title: 'Local API and system',
       items: [
         {
-          title: 'SillyTavern sees LU Engine models again.',
-          detail: 'All installed LU Engine models are in /v1/models, and a request for a model that is not loaded loads it first. A short guide is in Settings, Local API.',
+          title: 'SillyTavern sees PNY Engine models again.',
+          detail: 'All installed PNY Engine models are in /v1/models, and a request for a model that is not loaded loads it first. A short guide is in Settings, Local API.',
         },
         {
-          title: 'Quitting PNY stops the LU Engine.',
+          title: 'Quitting PNY stops the PNY Engine.',
           detail: 'A kill, Ctrl+C or a service stop no longer leaves the engine running on macOS and Linux.',
         },
         {
-          title: 'PNY says why the LU Engine stopped.',
+          title: 'PNY says why the PNY Engine stopped.',
           detail: 'When the engine stops on its own, PNY logs its exit code and last output lines and tells you what happened, for example that the graphics card ran out of memory.',
         },
         {
           title: 'Uninstalling on Windows leaves nothing behind.',
-          detail: 'The uninstaller also removes the LU Engine\'s libraries and leftovers, and the program folder with them.',
+          detail: 'The uninstaller also removes the PNY Engine\'s libraries and leftovers, and the program folder with them.',
         },
         {
           title: 'Linux finds the graphics card without pciutils.',
@@ -707,7 +707,7 @@ const NOTE_313: ReleaseNote = {
     },
     {
       title: 'Inkling 2 Mini runs on your computer.',
-      detail: 'The 26B model from Thinking Machines sees pictures, calls tools and thinks. It comes in 23 sizes for the LU Engine, and through Ollama on a Mac. On a phone it runs through Remote.',
+      detail: 'The 26B model from Thinking Machines sees pictures, calls tools and thinks. It comes in 23 sizes for the PNY Engine, and through Ollama on a Mac. On a phone it runs through Remote.',
     },
     {
       title: 'MiniMax H3 is no longer a download.',
@@ -922,7 +922,7 @@ const NOTE_314: ReleaseNote = {
           detail: 'Up to 50 MB on a computer. A larger one is named with its size and the limit.',
         },
         {
-          title: 'A LU Engine that stops answering starts again.',
+          title: 'A PNY Engine that stops answering starts again.',
           detail: 'Once, before the error. An image model also reads a picture when the card is nearly full.',
         },
         {
@@ -1041,7 +1041,7 @@ const NOTE_316: ReleaseNote = {
     },
     {
       title: 'Qwen 4 models load.',
-      detail: 'LU Engine is updated to llama.cpp b12977 (v1.1.1), which knows Qwen 4. The Neuron tweaker does not work with Qwen 4 models and says so instead of stopping.',
+      detail: 'PNY Engine is updated to llama.cpp b12977 (v1.1.1), which knows Qwen 4. The Neuron tweaker does not work with Qwen 4 models and says so instead of stopping.',
     },
     {
       title: 'Installing an image model on a Mac no longer stops with "exit code 1".',
@@ -1153,7 +1153,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     lines: [
       {
         title: 'Local models load again on Macs with macOS 14 and 15.',
-        detail: 'Since 3.0.9 the LU Engine could not prepare its graphics code on macOS 14 and 15, so no local model loaded there. It does again, and if the graphics part of a Mac ever fails, the engine now really falls back to the processor.',
+        detail: 'Since 3.0.9 the PNY Engine could not prepare its graphics code on macOS 14 and 15, so no local model loaded there. It does again, and if the graphics part of a Mac ever fails, the engine now really falls back to the processor.',
       },
       ...NOTE_311.lines,
     ],
@@ -1286,11 +1286,11 @@ export const RELEASE_NOTES: ReleaseNote[] = [
             detail: 'A button in the Model Manager makes a copy of an installed GGUF that refuses fewer requests, next to the original, which stays untouched. PNY shows the license, plans memory, disk and time first, and checks original and copy with the same short prompts. It has run from the command line on a Mac; the run through the app is new.',
           },
           {
-            title: 'The LU Engine plans memory from the model file.',
+            title: 'The PNY Engine plans memory from the model file.',
             detail: 'When a model does not fit, the notice says how many layers fit at your context and at a shorter one, with buttons Context 16K and KV q8_0. On Windows the engine no longer keeps a second copy of the model in RAM.',
           },
           {
-            title: 'The LU Engine starts with a user name outside English.',
+            title: 'The PNY Engine starts with a user name outside English.',
             detail: 'A Windows user folder such as "Şaban Yılmaz" stopped the engine with "not a directory" (GitHub #190). On a Mac the image and video engines pass over a Python their packages do not exist for, such as 3.15 (GitHub #188), and the Linux AppImage keeps its icon (GitHub #191).',
           },
           {
@@ -1552,17 +1552,17 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein E10 (issue 175)
           {
             title: 'Sampling values per persona and per group member.',
-            detail: 'The persona editor takes its own temperature, top P, top K, min P, max tokens, penalties and DRY multiplier. They apply wherever the persona speaks, also on its seat in a group chat, and the chat\'s own Sampling popup still wins. Each value is only sent to a backend that reads it (issue 175). We checked in the app on Windows that a persona\'s values reach the LU Engine.',
+            detail: 'The persona editor takes its own temperature, top P, top K, min P, max tokens, penalties and DRY multiplier. They apply wherever the persona speaks, also on its seat in a group chat, and the chat\'s own Sampling popup still wins. Each value is only sent to a backend that reads it (issue 175). We checked in the app on Windows that a persona\'s values reach the PNY Engine.',
           },
           // Baustein E11 (issue 172)
           {
             title: 'Editing an earlier message no longer sends it or deletes the rest.',
-            detail: 'The edit field now has Cancel, Save and Save & resend. Save changes the text only and keeps every later turn, and Save & resend keeps the old answers as a version (issue 172). We checked it in the app on Windows with the LU Engine.',
+            detail: 'The edit field now has Cancel, Save and Save & resend. Save changes the text only and keeps every later turn, and Save & resend keeps the old answers as a version (issue 172). We checked it in the app on Windows with the PNY Engine.',
           },
           // Baustein E12 (issue 171)
           {
             title: 'An attached text file fits the model\'s context.',
-            detail: 'A text file was cut to its first 4000 characters without a word. The chat now keeps the whole text and sends as much as fits the model\'s window next to the conversation, and says so when it had to cut. A new setting, Attached file limit, caps the share. A group chat export names the persona and model of every answer (issue 171). On Windows a long Japanese text file went to the LU Engine whole; a file too long for the window has run in automated tests only.',
+            detail: 'A text file was cut to its first 4000 characters without a word. The chat now keeps the whole text and sends as much as fits the model\'s window next to the conversation, and says so when it had to cut. A new setting, Attached file limit, caps the share. A group chat export names the persona and model of every answer (issue 171). On Windows a long Japanese text file went to the PNY Engine whole; a file too long for the window has run in automated tests only.',
           },
           // Baustein E13
           {
@@ -1577,12 +1577,12 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein E2
           {
             title: 'A think budget for the backends that take one.',
-            detail: 'Think budget sits next to Think in the sampling popup and in Settings, Generation. It sets how many tokens a model may spend on thinking. 0 keeps the automatic choice, which on the LU Engine now follows the effort setting below. It works with the LU Engine and with Anthropic. For Ollama, LM Studio, other OpenAI-compatible servers and LU Cloud the field is off and says it is not supported there. We checked it with the LU Engine on Windows; with Anthropic it has run in automated tests only.',
+            detail: 'Think budget sits next to Think in the sampling popup and in Settings, Generation. It sets how many tokens a model may spend on thinking. 0 keeps the automatic choice, which on the PNY Engine now follows the effort setting below. It works with the PNY Engine and with Anthropic. For Ollama, LM Studio, other OpenAI-compatible servers and LU Cloud the field is off and says it is not supported there. We checked it with the PNY Engine on Windows; with Anthropic it has run in automated tests only.',
           },
           // Baustein E7 (issue 176)
           {
             title: 'Reasoning effort for local models.',
-            detail: 'The effort button next to Think, Low, Medium, High and Max, existed only for hosted models (issue 176). Local models now have it in the form each server reads. The LU Engine passes the level to the model\'s chat template, and Low and Medium also set a think budget of 1024 and 4096 tokens unless you set one yourself. LM Studio 0.4.8 and later gets the levels it lists for each model. KoboldCpp gets Low, Medium, High and Max, where Max leaves thinking unlimited. A llama.cpp server of your own gets the levels when the model\'s template reads them. Everywhere else the button is greyed and says why. Until you pick a level for a local model, it keeps running the way it did before. Think off still means no thinking. On Windows we checked the LU Engine in the app; LM Studio, KoboldCpp and llama.cpp have run in automated tests only.',
+            detail: 'The effort button next to Think, Low, Medium, High and Max, existed only for hosted models (issue 176). Local models now have it in the form each server reads. The PNY Engine passes the level to the model\'s chat template, and Low and Medium also set a think budget of 1024 and 4096 tokens unless you set one yourself. LM Studio 0.4.8 and later gets the levels it lists for each model. KoboldCpp gets Low, Medium, High and Max, where Max leaves thinking unlimited. A llama.cpp server of your own gets the levels when the model\'s template reads them. Everywhere else the button is greyed and says why. Until you pick a level for a local model, it keeps running the way it did before. Think off still means no thinking. On Windows we checked the PNY Engine in the app; LM Studio, KoboldCpp and llama.cpp have run in automated tests only.',
           },
           // Baustein E8 (issue 177)
           {
@@ -1597,7 +1597,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // GitHub #173
           {
             title: 'Several OpenAI-compatible backends at the same time.',
-            detail: 'Adding KoboldCpp while LM Studio or the LU Engine is on no longer pushes the other one out (issue 173). Each backend gets its own row in Settings, AI Backends, with its own name, address, optional key and model IDs, and its models appear in the picker under its name. A group chat can mix models from several of them. A backend that an earlier version pushed onto the standby card has a Run side by side button, and the startup dialog for detected backends can add all of them at once. Chats and settings from before keep their models. For a model of such a backend, the context window comes from that backend\'s own server (KoboldCpp, llama.cpp, LM Studio), and so do the history budget of a chat, the room for an attached file and the extra samplers; a server on your network is never cut to the send limit of a paid provider. This has run in automated tests and in the app on Windows with the LU Engine next to a stand-in server, not yet with two real servers. Settings, Local API still reaches only the LU Engine, Ollama and LM Studio.',
+            detail: 'Adding KoboldCpp while LM Studio or the PNY Engine is on no longer pushes the other one out (issue 173). Each backend gets its own row in Settings, AI Backends, with its own name, address, optional key and model IDs, and its models appear in the picker under its name. A group chat can mix models from several of them. A backend that an earlier version pushed onto the standby card has a Run side by side button, and the startup dialog for detected backends can add all of them at once. Chats and settings from before keep their models. For a model of such a backend, the context window comes from that backend\'s own server (KoboldCpp, llama.cpp, LM Studio), and so do the history budget of a chat, the room for an attached file and the extra samplers; a server on your network is never cut to the send limit of a paid provider. This has run in automated tests and in the app on Windows with the PNY Engine next to a stand-in server, not yet with two real servers. Settings, Local API still reaches only the PNY Engine, Ollama and LM Studio.',
           },
           // Baustein E4
           {
@@ -1662,17 +1662,17 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein F10 (issue 113)
           {
             title: 'Check files and Repair for installed models.',
-            detail: 'Image and video bundles and chat models of the LU Engine have a Check files button. It compares each file with the catalog by size and, where listed, SHA256, in the background with progress and Cancel. Repair downloads only the broken or missing files again; a wrong file goes to the Trash or Recycle Bin first, nothing is deleted for good. A download whose partial file already held the whole file no longer fails on every Retry (issue 113). Not offered for the Mac\'s own MLX models. We ran Check files on an image bundle in the app on Windows; Repair has not been clicked yet.',
+            detail: 'Image and video bundles and chat models of the PNY Engine have a Check files button. It compares each file with the catalog by size and, where listed, SHA256, in the background with progress and Cancel. Repair downloads only the broken or missing files again; a wrong file goes to the Trash or Recycle Bin first, nothing is deleted for good. A download whose partial file already held the whole file no longer fails on every Retry (issue 113). Not offered for the Mac\'s own MLX models. We ran Check files on an image bundle in the app on Windows; Repair has not been clicked yet.',
           },
           // Baustein F11
           {
             title: 'Use a GGUF file from anywhere on your drive as a chat model.',
-            detail: 'On the Chat lane of the Model Manager, GGUF file next to Pull picks the file, and PNY links it into the LU Engine folder without copying. The file must be on the same drive as that folder. The image part of a vision model comes along when it sits next to the model.',
+            detail: 'On the Chat lane of the Model Manager, GGUF file next to Pull picks the file, and PNY links it into the PNY Engine folder without copying. The file must be on the same drive as that folder. The image part of a vision model comes along when it sits next to the model.',
           },
           // Baustein F1
           {
-            title: 'GPU layers -1 lets the LU Engine fit the layers itself.',
-            detail: 'On AMD and Intel cards on Windows and Linux, PNY only knows the total memory of the card and guessed the number of layers from it, so -1 could run as slowly as the processor (issue 156). With -1 the LU Engine now fits the layers against the free memory it measures itself. We have no AMD or Intel card to check it on.',
+            title: 'GPU layers -1 lets the PNY Engine fit the layers itself.',
+            detail: 'On AMD and Intel cards on Windows and Linux, PNY only knows the total memory of the card and guessed the number of layers from it, so -1 could run as slowly as the processor (issue 156). With -1 the PNY Engine now fits the layers against the free memory it measures itself. We have no AMD or Intel card to check it on.',
           },
           // Baustein F2
           {
@@ -1687,12 +1687,12 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein F4
           {
             title: 'A chat model with image input no longer warns at every render.',
-            detail: 'Before a render, PNY saves where the chat model stands in the conversation, so the next answer starts faster. The LU Engine cannot do that for a model loaded with its image part, so every render tried, failed and warned. PNY now skips it for such a model.',
+            detail: 'Before a render, PNY saves where the chat model stands in the conversation, so the next answer starts faster. The PNY Engine cannot do that for a model loaded with its image part, so every render tried, failed and warned. PNY now skips it for such a model.',
           },
           // Baustein F5
           {
-            title: 'Importing a model follows the LU Engine folder you set.',
-            detail: 'With an LU Engine folder set under Model Storage, an import now links the model into that folder, and the error for a link across drives names that setting and a copy into the folder as the two ways out. A model imported into PNY\'s own folder earlier still shows as imported.',
+            title: 'Importing a model follows the PNY Engine folder you set.',
+            detail: 'With an PNY Engine folder set under Model Storage, an import now links the model into that folder, and the error for a link across drives names that setting and a copy into the folder as the two ways out. A model imported into PNY\'s own folder earlier still shows as imported.',
           },
           // Baustein F6
           {
@@ -1712,12 +1712,12 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein F9
           {
             title: 'Japanese, Chinese and Korean text is counted closer to its real token cost.',
-            detail: 'PNY estimated every text at four characters per token. Japanese takes about 1.4 characters per token on Gemma, so a long Japanese chat sent about 2.8 times more tokens than its budget, and the trim and auto compact only started after the server had already run over. The estimate now counts by script: plain English text as before, Japanese, Chinese and Korean at 1.25 characters per token, emoji and symbols higher. It lands a little above the real count on purpose. The same estimate now also sizes the reply limit sent to OpenAI compatible servers and the memory block. In a group chat the context counter no longer switches between speakers without a word: it names the speaker it counts for, the one answering or the one who opens the next round, and shows that speaker\'s own prompt over its own window (issue 167). PNY does not ask the server to count tokens yet. On Windows the estimate for a long Japanese text file on the LU Engine came within 1 percent of the count the engine reported.',
+            detail: 'PNY estimated every text at four characters per token. Japanese takes about 1.4 characters per token on Gemma, so a long Japanese chat sent about 2.8 times more tokens than its budget, and the trim and auto compact only started after the server had already run over. The estimate now counts by script: plain English text as before, Japanese, Chinese and Korean at 1.25 characters per token, emoji and symbols higher. It lands a little above the real count on purpose. The same estimate now also sizes the reply limit sent to OpenAI compatible servers and the memory block. In a group chat the context counter no longer switches between speakers without a word: it names the speaker it counts for, the one answering or the one who opens the next round, and shows that speaker\'s own prompt over its own window (issue 167). PNY does not ask the server to count tokens yet. On Windows the estimate for a long Japanese text file on the PNY Engine came within 1 percent of the count the engine reported.',
           },
           // Nachzug fix/307-token-overflow (Windows-Lauf d307-k, B5)
           {
             title: 'Numbers, hex and Base64 are counted at their real token cost.',
-            detail: 'PNY counted a digit at a quarter of a token. Most local models give every digit a token of its own, so a chat with a long numeric log, hex or Base64 could send more than the model\'s window holds, and the LU Engine refused it with "exceeds the available context size". Digits and such encoded text are now counted at their real cost, text without digits as before, and Japanese text with many numbers a little higher than before. When the engine still refuses a message as too long, plain chat shortens the history it sends once and tries again instead of only showing the error; the chat itself keeps every message. Where auto compact is on, it now writes its summary before older turns are cut to fit the window, also in chats the model counts with few tokens. This has run in automated tests against token counts from the Qwen 2.5 and Gemma 3 tokenizers, not yet in the app.',
+            detail: 'PNY counted a digit at a quarter of a token. Most local models give every digit a token of its own, so a chat with a long numeric log, hex or Base64 could send more than the model\'s window holds, and the PNY Engine refused it with "exceeds the available context size". Digits and such encoded text are now counted at their real cost, text without digits as before, and Japanese text with many numbers a little higher than before. When the engine still refuses a message as too long, plain chat shortens the history it sends once and tries again instead of only showing the error; the chat itself keeps every message. Where auto compact is on, it now writes its summary before older turns are cut to fit the window, also in chats the model counts with few tokens. This has run in automated tests against token counts from the Qwen 2.5 and Gemma 3 tokenizers, not yet in the app.',
           },
           // Nachzug fix/307-gpu-amd-intel (Funde aus Discord, ohne AMD- oder Intel-Karte geprueft)
           {
@@ -1755,7 +1755,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein G3
           {
             title: 'Settings, Privacy names the real data folders on Windows and Linux.',
-            detail: 'On Windows the data folder is %LOCALAPPDATA%\\pny-labs. The chat backup and the chat models of the LU Engine sit under %APPDATA%\\PNY Assistant, and Privacy now names both instead of saying that PNY writes nothing else. Linux gets its own folders named the same way.',
+            detail: 'On Windows the data folder is %LOCALAPPDATA%\\pny-labs. The chat backup and the chat models of the PNY Engine sit under %APPDATA%\\PNY Assistant, and Privacy now names both instead of saying that PNY writes nothing else. Linux gets its own folders named the same way.',
           },
           // Baustein G4 (issue 19)
           {
@@ -1794,7 +1794,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           },
           // Baustein S2
           {
-            title: 'The LU Engine runs models for PNY only.',
+            title: 'The PNY Engine runs models for PNY only.',
             detail: 'Each time PNY starts the engine, it gets a key that only this run of PNY holds, and PNY\'s own features send it. Other pages open in your browser can no longer run its model or read what it is doing.',
           },
           // Baustein S3
@@ -1932,7 +1932,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
   // liegt in pny-306-texte/release-notes-entry.md (Baustein S2) und kommt erst
   // hinein, wenn der Mac-Bau am Release haengt; der Test daneben haelt das fest.
   // Nachzug 10.10.2026 abends: die Gruppe Local models (Ollama, LM Studio,
-  // LU Engine, Model Manager) und was sonst seit der letzten Fassung kam. Die
+  // PNY Engine, Model Manager) und was sonst seit der letzten Fassung kam. Die
   // drei Posten, die nur den Mac betreffen (langer Videolauf, Speicherangabe
   // und LoRA bei Qwen-Image 2.1), stehen im CHANGELOG und aus demselben Grund
   // nicht hier.
@@ -1960,7 +1960,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       // Baustein B10
       {
         title: 'Local models with image input download with their image part.',
-        detail: 'A local chat model of the LU Engine takes pictures only when a second file, its image part, lies next to the model. PNY now fetches both as one download on the Models page, in onboarding and for a model you find through the hub search, with one progress bar and a checksum for each file. The two download dialogs have a ticked box, Include image input, with the size it adds. For a model you already have, Add image input fetches the missing file: on the model\'s row under Models and at the top of a chat once a picture is attached. The catalog lists 42 image parts, each with its exact size and checksum. If the graphics memory has no room for the part next to the model, the model loads without it and PNY says so.',
+        detail: 'A local chat model of the PNY Engine takes pictures only when a second file, its image part, lies next to the model. PNY now fetches both as one download on the Models page, in onboarding and for a model you find through the hub search, with one progress bar and a checksum for each file. The two download dialogs have a ticked box, Include image input, with the size it adds. For a model you already have, Add image input fetches the missing file: on the model\'s row under Models and at the top of a chat once a picture is attached. The catalog lists 42 image parts, each with its exact size and checksum. If the graphics memory has no room for the part next to the model, the model loads without it and PNY says so.',
       },
       // Baustein B11
       {
@@ -2152,7 +2152,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
             detail: 'The load switch of an LM Studio model turned for as long as the load took, and nothing could stop it. It is now Cancel while the model loads, a load ends after five minutes at the latest, and a failed load shows the sentence LM Studio\'s own command gave. After an unload the switch shows what LM Studio\'s list of loaded models says, so a model that is still loaded is not called unloaded. LM Studio goes on loading after a cancel, so PNY now tells it to unload the model right away, and unloads it once it is loaded if LM Studio did not take that. The switch reads Cancelling until the model has left memory and does not show On in between. On LM Studio 0.4.12 we have seen the unload end a running load in about a second.',
           },
           {
-            title: 'A stop of the LU Engine while a model loads no longer restarts it on the processor.',
+            title: 'A stop of the PNY Engine while a model loads no longer restarts it on the processor.',
             detail: 'A stop during a load was read as a crash, and PNY started the model again without the graphics card. That could happen when you switched to the Cloud, picked another backend, started a render that needs the memory or quit the app. A stop now ends the start.',
           },
           {
@@ -2164,7 +2164,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
             detail: 'Under Models, Chat, Get new on Windows and Linux, the button stood out over the right edge of its tile at some window widths. The row now wraps.',
           },
           {
-            title: 'The LU Engine finds an image part you placed by hand.',
+            title: 'The PNY Engine finds an image part you placed by hand.',
             detail: 'The engine only saw an image part under the name its own downloads write, <model>.mmproj.gguf (discussion 67). One you put next to a model under its original name is now used when it is clear which model it belongs to: its name carries the model\'s name, or it is the only image part in a folder that holds this one model. Where that is not clear, for example an image part without a model name next to several models, no model gets it. Image parts named like <model>.mmproj-Q8_0.gguf are no longer listed as chat models. This has run in automated tests only.',
           },
         ],
@@ -2482,7 +2482,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       },
       {
         title: 'Fixes from GitHub and Discord.',
-        detail: 'A group chat answers with every LU Engine model in it, also when the models sit in your Model Storage folder. Ollama models download without one already installed. A GGUF from the CivitAI search lands where ComfyUI reads it. A fresh ComfyUI install on Windows gets its own Python environment, which fixes "hipdnn_backend.dll Bad Image" on AMD cards. The window no longer disappears on Linux. A character trained on your own machine takes up to 100 photos, and Details on an LM Studio model says where to delete it. A newer image or video model with a missing encoder or VAE names that file and offers the download, instead of ending in "Value not in list". A LoRA deleted from the loras folder leaves the stack, a run only sends LoRAs ComfyUI lists, and Clear turns the stack off. The Code agent runs tool calls a cloud model writes into its answer or sends under the name "function", instead of stopping on them. A downloaded render is always the one you picked, and Download in the gallery strip opens the Save dialog on Windows. Create no longer offers the starter download while ComfyUI is still starting, and Turbo or Lightning checkpoints start at 4 steps. The Code area has an input box even before the first code conversation, and an installed .ckpt model no longer shows as safetensors. A render that left a LoRA out says so under the picture, a Cancel in the download question reads Not started instead of Generation failed, New Chat in Code no longer adds an empty session, and switching from Video back to Image gives the image model its own settings again.',
+        detail: 'A group chat answers with every PNY Engine model in it, also when the models sit in your Model Storage folder. Ollama models download without one already installed. A GGUF from the CivitAI search lands where ComfyUI reads it. A fresh ComfyUI install on Windows gets its own Python environment, which fixes "hipdnn_backend.dll Bad Image" on AMD cards. The window no longer disappears on Linux. A character trained on your own machine takes up to 100 photos, and Details on an LM Studio model says where to delete it. A newer image or video model with a missing encoder or VAE names that file and offers the download, instead of ending in "Value not in list". A LoRA deleted from the loras folder leaves the stack, a run only sends LoRAs ComfyUI lists, and Clear turns the stack off. The Code agent runs tool calls a cloud model writes into its answer or sends under the name "function", instead of stopping on them. A downloaded render is always the one you picked, and Download in the gallery strip opens the Save dialog on Windows. Create no longer offers the starter download while ComfyUI is still starting, and Turbo or Lightning checkpoints start at 4 steps. The Code area has an input box even before the first code conversation, and an installed .ckpt model no longer shows as safetensors. A render that left a LoRA out says so under the picture, a Cancel in the download question reads Not started instead of Generation failed, New Chat in Code no longer adds an empty session, and switching from Video back to Image gives the image model its own settings again.',
       },
       {
         title: 'Writing a long file no longer ends the run.',
@@ -2649,7 +2649,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       },
       {
         title: 'GPU memory that cannot be measured now gets a safer estimate.',
-        detail: 'On a GPU where the free VRAM could not actually be measured (no nvidia-smi, for instance), the LU Engine used to plan layers as if the whole card were sitting empty and log "N MiB are free" for a number that was really the total size, other programs included. It now takes a bigger safety margin on that weaker reading and logs it correctly as total capacity, not free memory, so a start plans fewer layers rather than too many.',
+        detail: 'On a GPU where the free VRAM could not actually be measured (no nvidia-smi, for instance), the PNY Engine used to plan layers as if the whole card were sitting empty and log "N MiB are free" for a number that was really the total size, other programs included. It now takes a bigger safety margin on that weaker reading and logs it correctly as total capacity, not free memory, so a start plans fewer layers rather than too many.',
       },
       {
         title: 'Linux AppImage programs no longer inherit its own environment variables.',
@@ -2680,7 +2680,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         items: [
           {
             title: 'A crash on an old CPU now names the missing instruction set.',
-            detail: 'The LU Engine crashing immediately on an old CPU now says which instruction set is missing, measured from the CPU itself rather than guessed, and stops retrying the same binary a second time since it would only fail the same way again.',
+            detail: 'The PNY Engine crashing immediately on an old CPU now says which instruction set is missing, measured from the CPU itself rather than guessed, and stops retrying the same binary a second time since it would only fail the same way again.',
           },
           {
             title: 'Engine startup messages now say clearly what stage a model is in.',
@@ -2974,8 +2974,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'The agent can leave a workspace folder. The x on the folder pill drops it and forgets the remembered default with it, in new chats and in old ones, and the agent falls back to ~/agent-workspace until you pick a new one. A folder that kept coming back is what made changing it feel useless.',
           'Models under 7B carry a plain warning in the catalogue and are no longer offered as a starting pick for chat.',
           'Training a character LoRA no longer dies with the libuv error on Windows. The trainer started a distributed launcher that switched to multi GPU mode on machines with two cards; it now runs the training script directly, on one card, and the error text of a failed run is readable and can be copied.',
-          'When the LU Engine exits before it serves, the log file now says why: the full command line, the exit code, the memory the card reported and the number of layers it was given. A card that is too small for the model gets a measured layer count instead of all of them, and if the first start still fails the second runs on the CPU and says so.',
-          'Switching Cloud off starts the LU Engine again and puts your last local model back in the picker. Each mode keeps its own pick now, so the trip into the cloud and back no longer leaves you on "Select a chat model". If the engine fails to come up, the reason stands above the prompt instead of only in the log file.',
+          'When the PNY Engine exits before it serves, the log file now says why: the full command line, the exit code, the memory the card reported and the number of layers it was given. A card that is too small for the model gets a measured layer count instead of all of them, and if the first start still fails the second runs on the CPU and says so.',
+          'Switching Cloud off starts the PNY Engine again and puts your last local model back in the picker. Each mode keeps its own pick now, so the trip into the cloud and back no longer leaves you on "Select a chat model". If the engine fails to come up, the reason stands above the prompt instead of only in the log file.',
           'Stop means stop. A finished background agent no longer wakes the main agent into a hidden turn, a stop between two loop passes ends the loop, and a shell command the agent started is killed with it.',
           'Stop in one chat no longer stops the answer running in another. The app still answers one chat at a time, so a second chat keeps its Send button where it is, disabled, and says that another chat is still answering, instead of turning into a Stop button for the run in that other chat.',
           'The Code tab tells you why a folder was refused instead of accepting it and then failing on every file. A turn cut off at the token limit now says so in the answer, with the plan step it stopped on, instead of ending without a word.',
@@ -2992,7 +2992,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     version: '2.6.9',
     headline: 'The navigation is back to the 2.6.7 layout, and updates work on every Linux install',
     lines: [
-      'Known in this release: after you switch Cloud off, the LU Engine stays stopped until you press Use on your model under Models. One click, a few seconds.',
+      'Known in this release: after you switch Cloud off, the PNY Engine stays stopped until you press Use on your model under Models. One click, a few seconds.',
       'The top bar and the Create toolbar are back to the 2.6.7 layout after your feedback on Discord: every entry stays where it is, nothing scrolls, nothing is cut off.',
       'The context size menu in Chat opens upwards when there is no room below it, so 16K, 32K and the hint line are reachable again.',
       'Linux: PNY installed from the AUR package or unpacked by hand no longer downloads a Debian package and fails after the password prompt. It fetches the signed AppImage into your home folder, points the start menu entry at it and restarts; from then on updates install in place, without a password.',
@@ -3027,12 +3027,12 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     version: '2.6.8',
     headline: 'Compact mode, background agents, and an effort control for reasoning models',
     lines: [
-      'Known in this release: after you switch Cloud off, the LU Engine stays stopped until you press Use on your model under Models. One click, a few seconds. A later release brings the engine back on its own when Cloud goes off.',
+      'Known in this release: after you switch Cloud off, the PNY Engine stays stopped until you press Use on your model under Models. One click, a few seconds. A later release brings the engine back on its own when Cloud goes off.',
       'Compact mode: type /compact and the older part of a long conversation is folded into a summary the chat model writes itself, so the chat keeps going instead of running out of room. Auto-compact stays off until you switch it on under Settings.',
       'Background agents in Agent and Code mode: the agent hands a self-contained task to a sub-agent that works while you carry on, a panel on the right shows what is running, and the main agent picks the result up on its own. Cloud and local models alike.',
       'Reasoning models have an effort control next to the Think button: Low, Medium or High, and Max on GLM 5.3. The setting decides how many tokens a reply may spend on thinking.',
-      'A Local API: one OpenAI-compatible address on your machine for every local model, with the LU Engine, Ollama and LM Studio behind it, a token in front of it, and off until you start it under Settings.',
-      'The built-in engine goes by LU Engine now, moves to a free port when 8127 is taken, and a downloaded chat model stays Installed with a Use button. GLM 5.3 (Pro) and GLM 5.3 Flash (Hosted) are in the cloud catalogue, Document Chat works in Cloud mode, and the full list below covers AMD, ComfyUI, Model Storage and the Linux packages.',
+      'A Local API: one OpenAI-compatible address on your machine for every local model, with the PNY Engine, Ollama and LM Studio behind it, a token in front of it, and off until you start it under Settings.',
+      'The built-in engine goes by PNY Engine now, moves to a free port when 8127 is taken, and a downloaded chat model stays Installed with a Use button. GLM 5.3 (Pro) and GLM 5.3 Flash (Hosted) are in the cloud catalogue, Document Chat works in Cloud mode, and the full list below covers AMD, ComfyUI, Model Storage and the Linux packages.',
     ],
     details: [
       {
@@ -3042,7 +3042,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Auto-compact is opt-in and off by default. Set a percentage under Settings, General, Generation, 80 for example, and the older turns are summarised once the context is that full, instead of being dropped without a word. Every automatic compaction announces itself in the transcript. On a thinking model the summary is written with thinking off, because with it on the whole budget went into the thinking channel and no summary came out at all.',
           'Background agents. In Agent and Code mode the agent can delegate a self-contained task to a sub-agent that works in the background while the main run goes on. The panel on the right lists the running agents, and when one finishes the main agent is woken and continues with the result, whether the chat runs on a cloud model or a local one. Delegating asks no question of its own: a sub-agent inherits the permissions of the run that started it, every tool call it makes still passes the same gate as the main run, and a read-only run stays read-only.',
           'A sub-agent that hits its step cap or is cancelled hands back what it gathered on the way, marked as raw material rather than an answer, and counts its failed lookups instead of quoting them. The caps for sub-agents have a section of their own under Settings, Agent, Sub-agents.',
-          'Local API. Settings, Local API starts an OpenAI-compatible server on your machine, port 8129 by default, that lists every local model from the LU Engine, Ollama and LM Studio under one address and streams the answers through, so any tool that talks to OpenAI can talk to your own machine. It listens on localhost unless you allow the LAN, always asks for a token, and the browser origins that may call it are an allow list that starts empty. A tool on that API can also ask which PNY tools this machine has, behind the same token.',
+          'Local API. Settings, Local API starts an OpenAI-compatible server on your machine, port 8129 by default, that lists every local model from the PNY Engine, Ollama and LM Studio under one address and streams the answers through, so any tool that talks to OpenAI can talk to your own machine. It listens on localhost unless you allow the LAN, always asks for a token, and the browser origins that may call it are an allow list that starts empty. A tool on that API can also ask which PNY tools this machine has, behind the same token.',
           'Ctrl+K opens a command palette over the actions the app already has: the views, the keyboard shortcuts, switching models, the side panel, and Quit once you search for it. Right-click menus follow one pattern across the app.',
           'First-run setup runs in a small window of its own, centred by the operating system, and the main window appears the moment setup is done.',
           'The side panel folds away. While it is closed your latest chats sit on the main screen, and they belong to the panel again the moment you open it. The collapsed panel is an icon rail with a way back rather than a gap, the chat column can be dragged wider, and a chat title is shown in full instead of cut at 30 characters.',
@@ -3065,16 +3065,16 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       {
         title: 'Local',
         items: [
-          'The built-in engine goes by LU Engine now. It is the same engine with the same models in the same folder; only the name in Settings, in the model list and in the messages changed.',
-          'An LU Engine model can be deleted from the Installed list. The rows had Bench and Details and no bin, and Details asked Ollama about a file Ollama had never seen, so a model PNY downloaded could neither be removed nor found. Each row has a bin now, the confirmation names the file it removes, a split model goes as one, Details shows the file and its size, and the loaded model is taken out of the engine first. Reported in the Discord help chat.',
-          'The LU Engine moves to a free port when 8127 is taken or reserved by the system, and after a start that fails it retries once instead of giving up until the next restart. The next start begins at 8127 again rather than staying on the port it had to move to. Windows port reservations are marked as researched rather than proven, because no such reservation could be staged here.',
+          'The built-in engine goes by PNY Engine now. It is the same engine with the same models in the same folder; only the name in Settings, in the model list and in the messages changed.',
+          'An PNY Engine model can be deleted from the Installed list. The rows had Bench and Details and no bin, and Details asked Ollama about a file Ollama had never seen, so a model PNY downloaded could neither be removed nor found. Each row has a bin now, the confirmation names the file it removes, a split model goes as one, Details shows the file and its size, and the loaded model is taken out of the engine first. Reported in the Discord help chat.',
+          'The PNY Engine moves to a free port when 8127 is taken or reserved by the system, and after a start that fails it retries once instead of giving up until the next restart. The next start begins at 8127 again rather than staying on the port it had to move to. Windows port reservations are marked as researched rather than proven, because no such reservation could be staged here.',
           'A chat model you downloaded stays visible as Installed even while the engine is not running, and its tile has a Use button that starts the engine and loads that model, rather than leaving you with a file you cannot reach. The model you just downloaded also becomes the active chat model, so the first message goes to it instead of swapping the engine back to the previous one, and the engine starts on it once rather than twice.',
-          'A running LM Studio stays in the model picker after the chat has moved to the LU Engine. Its models keep their own heading in the list, and picking one hands the local slot back to LM Studio, with a line that says so. The way back is one click, the same as the way out.',
-          'A click on a file the LU Engine cannot open no longer costs you the engine that is running. The first bytes of the file are read before anything is stopped, and a file without the GGUF mark is named and left alone instead of taking down a healthy engine for two failed attempts.',
+          'A running LM Studio stays in the model picker after the chat has moved to the PNY Engine. Its models keep their own heading in the list, and picking one hands the local slot back to LM Studio, with a line that says so. The way back is one click, the same as the way out.',
+          'A click on a file the PNY Engine cannot open no longer costs you the engine that is running. The first bytes of the file are read before anything is stopped, and a file without the GGUF mark is named and left alone instead of taking down a healthy engine for two failed attempts.',
           'The uncensored Qwen 3.8 27B rows come from OrcaRouter\'s abliteration now, bartowski\'s ungated GGUF requant with the vision projector, and Ollama gets OrcaRouter\'s own tag. A gated Hugging Face repo used to end in "trying again cannot help"; the download now says that the repo needs an accepted licence and a Hugging Face token, and names the field: Settings, AI Backends, Hugging Face token. The field exists on Windows and Linux now, and the token goes to huggingface.co with every model download.',
-          'Three uncensored models that were missing: Qwen 3.8 27B Heretic, Gemma 4 12B Heretic and Qwen3-VL 8B Abliterated, the first uncensored image understanding that fits an 8 GB card. GLM 5.3 is in the local catalogue in the one variant the LU Engine can open; the Flash files carry an architecture llama.cpp does not read yet, so they wait, and a catalogue check now reads the file header of every entry so that a model the engine cannot open never gets listed again. Hunyuan 3 295B left the list for that reason.',
-          'The folder you set under Model Storage is read now, not only written to. Every GGUF in it, up to four levels down, appears under Installed and loads from where it lies, whichever backend is serving your chat: on a machine running Ollama, a GGUF in that folder was found on disk and then listed nowhere. Its tile has a Use button that hands the chat to the LU Engine and says so in one line, and your Ollama models never leave the picker, so you go back by clicking one of them.',
-          'Model Storage says which backend each folder belongs to. It used to be one field labelled "(auto-detect)" over a paragraph that named all three backends at once, so you could not tell which backend you were setting a folder for. There are three named rows now: the LU Engine folder you set, with the folder that is actually being read spelled out while the field is empty; the LM Studio folder, read only, or a plain sentence that LM Studio is not installed; and Ollama, which keeps its own store and has no folder to set.',
+          'Three uncensored models that were missing: Qwen 3.8 27B Heretic, Gemma 4 12B Heretic and Qwen3-VL 8B Abliterated, the first uncensored image understanding that fits an 8 GB card. GLM 5.3 is in the local catalogue in the one variant the PNY Engine can open; the Flash files carry an architecture llama.cpp does not read yet, so they wait, and a catalogue check now reads the file header of every entry so that a model the engine cannot open never gets listed again. Hunyuan 3 295B left the list for that reason.',
+          'The folder you set under Model Storage is read now, not only written to. Every GGUF in it, up to four levels down, appears under Installed and loads from where it lies, whichever backend is serving your chat: on a machine running Ollama, a GGUF in that folder was found on disk and then listed nowhere. Its tile has a Use button that hands the chat to the PNY Engine and says so in one line, and your Ollama models never leave the picker, so you go back by clicking one of them.',
+          'Model Storage says which backend each folder belongs to. It used to be one field labelled "(auto-detect)" over a paragraph that named all three backends at once, so you could not tell which backend you were setting a folder for. There are three named rows now: the PNY Engine folder you set, with the folder that is actually being read spelled out while the field is empty; the LM Studio folder, read only, or a plain sentence that LM Studio is not installed; and Ollama, which keeps its own store and has no folder to set.',
           'The CivitAI API key has a field again, under Settings, AI Backends, Model Storage. Downloads from the CivitAI search carry the key, and a download CivitAI refuses names the missing setting instead of a bare error number.',
           'Subfolders named the way ComfyUI names its own, loras or checkpoints, go to ComfyUI through its extra model paths at the next start, so models on a second drive show up there.',
           'On the Mac, picking a model folder under Desktop, Documents or Downloads says up front that macOS will ask once for access to it, instead of letting that dialog arrive out of nowhere on the first scan.',
@@ -3088,9 +3088,9 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'AMD cards on Linux report their memory size without ROCm installed. PNY read AMD memory only through rocm-smi, which comes with the ROCm developer packages rather than with the driver, so the card was found and its size was not. The size comes from the kernel now. An integrated AMD chip is deliberately left out, because the number it reports there is the fixed carve-out rather than what it can actually use. This reading has now been measured on a rented AMD Instinct card, where the kernel number and the number ComfyUI reports for itself are the same number.',
           'An AMD compute card shows up at all now, and it shows up with its name. A card built without a display output reports itself to the system as a processing accelerator rather than as graphics, and PNY accepted only the three graphics classes, so an AMD Instinct was missing from the hardware list entirely. rocm-smi also names its columns differently from one version to the next, so the card that was found came out as "AMD GPU" and its gfx target was thrown away, although rocm-smi prints it in a column of its own. Measured on a rented AMD Instinct MI325X: the card is listed with its name, its gfx target and 255.7 GiB, PyTorch installs from the ROCm channel PNY picks, and Create rendered an image, a video, a song, a 4x upscale and a cutout on it.',
           'When ComfyUI does fall back to the processor, the reason it names is the real one. The only line in the output panel read "No NVIDIA driver detected", which is the wrong hardware to name in front of someone holding an AMD card: what actually decided it was the PyTorch inside that ComfyUI environment reporting no usable card. The line says that now, it says something different when the check did not answer at all, and it names the switch when you chose Force CPU yourself.',
-          'The Linux packages ask for the libraries the LU Engine links against. The deb and the rpm named the desktop libraries but not libvulkan1 and libgomp1, so on a machine without them the install went through, the engine died in the loader, and the message blamed your graphics card. The missing library is named now, together with the command that installs it. The AppImage needs the Vulkan loader (libvulkan1) from your system as well, because an AppImage cannot carry that one itself.',
+          'The Linux packages ask for the libraries the PNY Engine links against. The deb and the rpm named the desktop libraries but not libvulkan1 and libgomp1, so on a machine without them the install went through, the engine died in the loader, and the message blamed your graphics card. The missing library is named now, together with the command that installs it. The AppImage needs the Vulkan loader (libvulkan1) from your system as well, because an AppImage cannot carry that one itself.',
           'On the Mac, PNY stopped searching your whole home folder for a ComfyUI it never runs there. That search touched the Desktop and Music folders, so macOS asked for access to Apple Music and to the Desktop at first launch, and the window sat on LOADING while the search ran. On Windows and Linux the same search moved off the main thread, so a slow disk no longer freezes the window.',
-          'Settings shows the port the LU Engine actually runs on, and the Model Storage folder says when it could not be read or was too big to scan. A ComfyUI install or repair can be cancelled from Settings, and it keeps showing its progress while you look at other settings.',
+          'Settings shows the port the PNY Engine actually runs on, and the Model Storage folder says when it could not be read or was too big to scan. A ComfyUI install or repair can be cancelled from Settings, and it keeps showing its progress while you look at other settings.',
           'Error messages from Windows arrive in English, and a ComfyUI requirements.txt that cannot be used is named instead of silently skipped.',
           'Every Python step PNY starts now runs with UTF-8 output. One step out of eight did before, so on a Windows account whose name falls outside the English alphabet, a single character in a path could end an install or a probe partway through.',
           'The Coding Agent\'s working directory can be removed again. There is a Remove button beside the folder picker and one in the header, both are locked while a run is going, and picking a different folder moves the current chat over to it.',

@@ -4,7 +4,7 @@
  * A136, points 5 to 7 (PNY 3.1.7).
  *
  * 5. After an app restart a chat that fit was compacted at its first turn.
- *    The LU Engine's window was taken from the model listing, which holds the
+ *    The PNY Engine's window was taken from the model listing, which holds the
  *    -c the engine had when the list was read. The engine starts again with
  *    another one (agent raise, a pick in the header), the listing does not.
  *    Measured on the Mac on 11.12.2026: engine at 65536, the request built
@@ -49,7 +49,7 @@ import { useSettingsStore } from '../../stores/settingsStore'
 import type { ProviderConfig } from '../providers/types'
 
 const MANAGED: ProviderConfig = {
-  id: 'openai', name: 'LU Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true,
+  id: 'openai', name: 'PNY Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true,
 }
 
 function engineProvider(): OpenAIProvider {
@@ -70,7 +70,7 @@ beforeEach(() => {
   s.updateSettings({ contextWindowOverride: 0, builtinEngine: { ...s.settings.builtinEngine, ctx: 8192, ctxChosen: false } })
 })
 
-describe('A136 (5): the LU Engine window is the running one, not the one of the listing', () => {
+describe('A136 (5): the PNY Engine window is the running one, not the one of the listing', () => {
   it('reads 65536 from the running engine although the listing said 8192', async () => {
     expect(await engineProvider().getContextLength('qwen4-35b')).toBe(65536)
   })

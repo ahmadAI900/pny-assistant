@@ -3,7 +3,7 @@
  *
  * Mounted once inside the always-present header:
  *   - registers the app's real model activation path (`useModels().setActiveModel`)
- *     with the router, so an auto-switch does the same LU Engine swap / backend
+ *     with the router, so an auto-switch does the same PNY Engine swap / backend
  *     handover / unload work a click in the picker does,
  *   - keeps the cached VRAM reading fresh with one poll per second while the
  *     desktop backend is there (01-REQUIREMENTS A3). Sends use the cache, so

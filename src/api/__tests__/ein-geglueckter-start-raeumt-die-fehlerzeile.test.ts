@@ -27,10 +27,10 @@ describe('clearEngineErrorAfterSuccess', () => {
   })
 
   it('laesst eine Info-Zeile in Ruhe, die hat ihre eigene Uhr', () => {
-    usePnyEngineSwitchStore.getState().announce('Switched your chat provider to the LU Engine for this model.', 'info')
+    usePnyEngineSwitchStore.getState().announce('Switched your chat provider to the PNY Engine for this model.', 'info')
     clearEngineErrorAfterSuccess()
     expect(usePnyEngineSwitchStore.getState().note)
-      .toBe('Switched your chat provider to the LU Engine for this model.')
+      .toBe('Switched your chat provider to the PNY Engine for this model.')
   })
 
   it('tut nichts, wenn gar nichts steht', () => {

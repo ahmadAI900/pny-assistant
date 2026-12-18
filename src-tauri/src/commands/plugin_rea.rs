@@ -493,13 +493,12 @@ pub async fn plugin_rea_fetch() -> Result<Value, String> {
 // ── REA does not analyze PNY itself ──────────────────────────────────────────
 //
 // David, 27.10.2026: REA and Ghidra are not pointed at PNY Assistant's
-// own programs, nor at lu-labs.ai or LU Cloud. A hurdle, not a lock: the
-// desktop app is open source (AGPL), anyone can read it without REA. What
+// own programs. A hurdle, not a lock: the desktop app is open source (AGPL), anyone can read it without REA. What
 // actually protects PNY is that the client carries no secrets. The check
 // runs before every REA call, on every string the model passed.
 
 /// What the model is told instead of a result. One sentence, English.
-pub const PNY_TARGET_REFUSAL: &str = "REA does not analyze PNY itself (its app, its helper programs, lu-labs.ai or LU Cloud), so this call was not run; any other program or site works as usual.";
+pub const PNY_TARGET_REFUSAL: &str = "REA does not analyze PNY itself (its app and its helper programs), so this call was not run; any other program or site works as usual.";
 
 /// Names only PNY's own files, folders and services carry. Desktop only: the
 /// long name stays out of a phone build (mobile-name-im-programm.test.ts),

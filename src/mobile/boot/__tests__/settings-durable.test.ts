@@ -110,7 +110,7 @@ describe('which keys are kept', () => {
       'workflow-store': 'desktop only',
       'pny-local-api': 'desktop only',
       'pny-assistant-computer': 'desktop only: the settings of computer use, which the phone does not have',
-      'pny-neuron-tweaker': 'desktop only (3.0.9, P11): the Neuron tweaker steers LU Engine, which the phone does not have',
+      'pny-neuron-tweaker': 'desktop only (3.0.9, P11): the Neuron tweaker steers PNY Engine, which the phone does not have',
       'pny-neuron-window': 'desktop only (3.1.0): where the Neurons window stood, a window the phone does not have',
       'pny-watcher-settings': 'desktop only: the notification switches of the watchers, which the phone does not run',
       'pny-settings-audit': 'desktop only (3.1.0, C60): what the agent changed in the desktop app; the phone has no self-control tools',

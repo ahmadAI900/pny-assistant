@@ -119,7 +119,7 @@ pub(super) fn diagnose_pip_error_for(stderr: &str, python_bin: Option<&str>) -> 
             || lower.contains("modulenotfounderror")
     };
     match (needs_interpreter, python_bin) {
-        (true, Some(bin)) => format!("{base}\n\nLU used {}.", interpreter_description(bin)),
+        (true, Some(bin)) => format!("{base}\n\nPNY used {}.", interpreter_description(bin)),
         _ => base,
     }
 }

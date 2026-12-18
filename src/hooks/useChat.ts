@@ -327,7 +327,7 @@ async function writeGroupTurn(convId: string, model: string, allModels: string[]
         useChatStore.getState().updateMessageContent(
           convId,
           assistantMessage.id,
-          `Loading ${toLoad} into the LU Engine for this turn...`,
+          `Loading ${toLoad} into the PNY Engine for this turn...`,
         )
         await ensureBuiltinEngineAlive(model)
         // A stop during the load must not leave the loading line standing in
@@ -1961,7 +1961,7 @@ export function useChat() {
       // drives the honest empty-reply explanation below.
       let finishReason: string | undefined
 
-      // A22: a picture goes along. When the LU Engine runs this model without
+      // A22: a picture goes along. When the PNY Engine runs this model without
       // its image part (no room at start, or started before the part was
       // there), load it again first; the server would refuse the picture.
       if ((messages as Array<{ images?: unknown[] }>).some((m) => m.images?.length)) {
@@ -2215,7 +2215,7 @@ export function useChat() {
           // (lib/logic-notes.ts): the field says it is not the answer.
           useChatStore.getState().updateMessageError(run.convId, assistantMessage.id, { kind: 'generic', detail: rawMessage, at: run.content.length })
         } else if (isMultimodalUnsupportedError(errorMsg)) {
-          // A22: the true reason when it is the LU Engine's image part.
+          // A22: the true reason when it is the PNY Engine's image part.
           useChatStore.getState().updateMessageContent(
             run.convId,
             assistantMessage.id,

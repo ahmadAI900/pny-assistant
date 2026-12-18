@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { HOWTO, HOWTO_NOT_UPLOADED, HOWTO_GUIDE_BASE, HOWTO_VIDEO_BASE, howtoGuideUrl, howtoLineAt, howtoVideoUrl, stageHowtoTopic } from '../howto'
+import * as howtoModule from '../howto'
+import { HOWTO, HOWTO_NOT_UPLOADED, howtoLineAt, stageHowtoTopic } from '../howto'
 import { INTENTS } from '../../components/create/experimental/intents'
 
 // Swap Character (07.11.2026) has no film yet: it is recorded once the tab is
@@ -73,15 +74,14 @@ describe('how it works', () => {
     expect(howtoLineAt(HOWTO.image.films[0].steps, 0)).toBe(HOWTO.image.films[0].steps[0].text)
   })
 
-  it('loads a film from the one place the content policy allows', () => {
-    expect(howtoVideoUrl(HOWTO.code.films[1])).toBe(`${HOWTO_VIDEO_BASE}code-slash.mp4`)
-    expect(HOWTO_VIDEO_BASE.startsWith('https://lu-labs.ai/')).toBe(true)
-  })
-
-  it('links every topic to a handbook page on the site', () => {
+  it('carries no upstream film or guide URL', () => {
+    expect('HOWTO_VIDEO_BASE' in howtoModule).toBe(false)
+    expect('HOWTO_GUIDE_BASE' in howtoModule).toBe(false)
+    expect('howtoVideoUrl' in howtoModule).toBe(false)
+    expect('howtoGuideUrl' in howtoModule).toBe(false)
+    expect('handbookUrl' in howtoModule).toBe(false)
     for (const [key, topic] of Object.entries(HOWTO)) {
-      expect(topic.guide, key).toMatch(/^\/guide\/[a-z-]+\/$/)
-      expect(howtoGuideUrl(topic)).toBe(`${HOWTO_GUIDE_BASE}${topic.guide}`)
+      expect((topic as { guide?: string }).guide, key).toBeUndefined()
     }
   })
 
@@ -99,13 +99,13 @@ describe('how it works', () => {
   })
 
   // P11 (David, 30.10.2026): how a GGUF file the user already has becomes an
-  // LU Engine model, in Help (Settings, Storage) and in the Neuron tweaker.
+  // PNY Engine model, in Help (Settings, Storage) and in the Neuron tweaker.
   it('explains in two or three steps how to add a GGUF file, under Storage too', () => {
     const steps = HOWTO['gguf-file'].films[0].steps
     expect(steps.length).toBeGreaterThanOrEqual(2)
     expect(steps.length).toBeLessThanOrEqual(3)
     expect(steps[0].text).toMatch(/GGUF file/)
-    expect(steps.map((s) => s.text).join(' ')).toMatch(/LU Engine/)
+    expect(steps.map((s) => s.text).join(' ')).toMatch(/PNY Engine/)
     const settings = readFileSync(resolve(__dirname, '../../components/settings/SettingsPage.tsx'), 'utf8')
     expect(settings).toContain('<HowtoRow topic="gguf-file" />')
   })
@@ -114,9 +114,9 @@ describe('how it works', () => {
 // 3.1.2: the agent and sandbox films were re-recorded for the question in the
 // chat. They get new file names, so 3.1.0 and 3.1.1, whose lines carry the old
 // timings, keep playing the old agent.mp4 and sandbox.mp4 from the server.
-describe('re-recorded films get a file name of their own', () => {
-  it('agent and sandbox load the 3.1.2 films, not the old ones', () => {
-    expect(howtoVideoUrl(HOWTO.agent.films[0])).toBe('https://lu-labs.ai/howto/agent-312.mp4')
-    expect(howtoVideoUrl(HOWTO.sandbox.films[0])).toBe('https://lu-labs.ai/howto/sandbox-312.mp4')
+describe('re-recorded films keep a file name of their own', () => {
+  it('agent and sandbox name the 3.1.2 films, not the old ones', () => {
+    expect(HOWTO.agent.films[0].id).toBe('agent-312')
+    expect(HOWTO.sandbox.films[0].id).toBe('sandbox-312')
   })
 })

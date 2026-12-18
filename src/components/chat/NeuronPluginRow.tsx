@@ -2,7 +2,7 @@
 // own in the header; David, 08.11.2026: it belongs in the plugin section,
 // on and off like the others, and it runs in one window with pop-ups. On
 // opens that window right away; "Open" brings it back later. The sliders act
-// inside the LU Engine itself, so Chat, Code and Agent and all their tools
+// inside the PNY Engine itself, so Chat, Code and Agent and all their tools
 // run as before, only with the model steered: nothing goes through MCP.
 
 import { AudioLines, PanelRightOpen } from 'lucide-react'
@@ -13,10 +13,10 @@ import { NEURONS_HINT_LABEL, useNeuronsHint } from '../../lib/neurons-hint'
 import { HintDot, PluginRow } from './PluginRow'
 
 /** Why the switch is grey in Cloud mode. */
-export const NEURONS_CLOUD_REASON = 'Cloud models take no sliders. Neurons steers models the LU Engine runs on this computer.'
+export const NEURONS_CLOUD_REASON = 'Cloud models take no sliders. Neurons steers models the PNY Engine runs on this computer.'
 
 /** The line under the switch while Neurons is on. */
-export const NEURONS_ON_LINE = 'Your sliders steer the LU Engine model in Chat, Code and Agent. Tools work as before.'
+export const NEURONS_ON_LINE = 'Your sliders steer the PNY Engine model in Chat, Code and Agent. Tools work as before.'
 
 export function NeuronPluginRow({ onOpenWindow, hint = false }: { onOpenWindow?: () => void; hint?: boolean }) {
   const enabled = useSettingsStore((s) => s.settings.neuronsPluginEnabled === true)

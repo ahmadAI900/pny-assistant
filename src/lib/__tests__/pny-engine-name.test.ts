@@ -1,6 +1,6 @@
 /**
  * A14 (2.6.8): the app-managed llama-server sidecar shipped as "Built-in
- * Engine" and is called "LU Engine" from now on.
+ * Engine" and is called "PNY Engine" from now on.
  *
  * The rename is only a label, so the risk is not that the new name is wrong
  * anywhere. It is that the OLD name is still on disk: every `pny-providers`
@@ -12,7 +12,7 @@
  *   1. everything that ASKS "is this the app's own engine" answers yes to both
  *      names, so an old store does not lose its VRAM handling or its INSTALLED
  *      badges the moment it is opened by 2.6.8,
- *   2. everything the user READS says LU Engine, including the card drawn from
+ *   2. everything the user READS says PNY Engine, including the card drawn from
  *      that old store.
  *
  * The negative controls are the reason the matcher is a substring test and not
@@ -20,7 +20,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { PNY_ENGINE_NAME, LEGACY_ENGINE_NAME, isPnyEngineName, renameLegacyEngine } from '../engine-name'
+import { PNY_ENGINE_NAME, LEGACY_ENGINE_NAME, LEGACY_LU_ENGINE_NAME, isPnyEngineName, renameLegacyEngine } from '../engine-name'
 import { isBuiltinEngineEntry } from '../lmstudio-match'
 
 vi.mock('../../api/providers/registry', () => ({ clearProviderCache: vi.fn() }))
@@ -34,18 +34,21 @@ vi.mock('../../api/backend', () => ({
 
 describe('the name itself', () => {
   it('is the one the user reads', () => {
-    expect(PNY_ENGINE_NAME).toBe('LU Engine')
+    expect(PNY_ENGINE_NAME).toBe('PNY Engine')
     expect(LEGACY_ENGINE_NAME).toBe('Built-in Engine')
+    expect(LEGACY_LU_ENGINE_NAME).toBe('LU Engine')
   })
 })
 
 describe('isPnyEngineName answers for both names', () => {
   it('the new one', () => {
-    expect(isPnyEngineName('LU Engine')).toBe(true)
+    expect(isPnyEngineName('PNY Engine')).toBe(true)
     expect(isPnyEngineName('pny engine')).toBe(true)
   })
 
   it('the one still sitting in every store written before 2.6.8', () => {
+    expect(isPnyEngineName('LU Engine')).toBe(true)
+    expect(isPnyEngineName('lu engine')).toBe(true)
     expect(isPnyEngineName('Built-in Engine')).toBe(true)
     expect(isPnyEngineName('built-in engine')).toBe(true)
     expect(isPnyEngineName('Built in Engine')).toBe(true)
@@ -70,6 +73,7 @@ describe('the INSTALLED badge reads a row under either name', () => {
 
   it('a row recorded by an older version and still in the chat', () => {
     expect(isBuiltinEngineEntry(row(LEGACY_ENGINE_NAME))).toBe(true)
+    expect(isBuiltinEngineEntry(row(LEGACY_LU_ENGINE_NAME))).toBe(true)
   })
 
   // NEGATIVE CONTROL: an LM Studio row shares provider 'openai' with ours and
@@ -82,11 +86,12 @@ describe('the INSTALLED badge reads a row under either name', () => {
 
 describe('renameLegacyEngine relabels only the shipped name', () => {
   it('swaps the old label for the new one', () => {
-    expect(renameLegacyEngine({ name: 'Built-in Engine', baseUrl: 'x' })).toEqual({ name: 'LU Engine', baseUrl: 'x' })
+    expect(renameLegacyEngine({ name: 'Built-in Engine', baseUrl: 'x' })).toEqual({ name: 'PNY Engine', baseUrl: 'x' })
+    expect(renameLegacyEngine({ name: 'LU Engine', baseUrl: 'x' })).toEqual({ name: 'PNY Engine', baseUrl: 'x' })
   })
 
   it('leaves a config that already carries the new name alone, object identity included', () => {
-    const cfg = { name: 'LU Engine' }
+    const cfg = { name: 'PNY Engine' }
     expect(renameLegacyEngine(cfg)).toBe(cfg)
   })
 
@@ -137,7 +142,7 @@ describe('a store written before the rename opens under the new name', () => {
       }),
     })
     const store = await freshStore()
-    expect(store.getState().providers.openai.name).toBe('LU Engine')
+    expect(store.getState().providers.openai.name).toBe('PNY Engine')
     // The rename must not switch the engine off or hand the slot away.
     expect(store.getState().providers.openai.enabled).toBe(true)
     expect(store.getState().providers.openai.managed).toBe(true)
@@ -160,16 +165,16 @@ describe('a store written before the rename opens under the new name', () => {
     const store = await freshStore()
     const slot = store.getState().providers.openai
     // NEGATIVE CONTROL in the same frame: Jan is the user's own entry and keeps
-    // its name, while the card it owes now says LU Engine.
+    // its name, while the card it owes now says PNY Engine.
     expect(slot.name).toBe('Jan')
-    expect(slot.displaced?.name).toBe('LU Engine')
+    expect(slot.displaced?.name).toBe('PNY Engine')
     expect(slot.displaced?.managed).toBe(true)
   })
 
   it('a fresh install starts on the new name too', async () => {
     installLocalStorage()
     const store = await freshStore()
-    expect(store.getState().providers.openai.name).toBe('LU Engine')
+    expect(store.getState().providers.openai.name).toBe('PNY Engine')
   })
 })
 
@@ -211,6 +216,6 @@ describe('a broken pny-providers blob does not cost the user his keys', () => {
       }),
     })
     const store = await freshStore()
-    expect(store.getState().providers.openai.name).toBe('LU Engine')
+    expect(store.getState().providers.openai.name).toBe('PNY Engine')
   })
 })

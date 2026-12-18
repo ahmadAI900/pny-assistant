@@ -3,7 +3,7 @@
  *
  * Befund I1 auf der Windows-Box (integ/309 r2 6545eac24): der Modellschritt
  * des Assistenten zeigte unter "Models you already have" nur Ollamas Modelle.
- * Die GGUFs der LU Engine, die der Model Manager im selben Moment auflistet,
+ * Die GGUFs der PNY Engine, die der Model Manager im selben Moment auflistet,
  * fehlten. Wer nur PNY-Engine-Modelle hatte, stand vor "Pick a starter model",
  * als haette er keins.
  *
@@ -98,7 +98,7 @@ beforeEach(() => {
 })
 afterEach(cleanup)
 
-describe('Models you already have: die LU Engine gehoert dazu', () => {
+describe('Models you already have: die PNY Engine gehoert dazu', () => {
   it('nur PNY-Engine-GGUFs: sie stehen in der Liste, die Einbettung nicht', async () => {
     await schrittZeichnen()
     expect(screen.getByText('Models you already have')).toBeTruthy()
@@ -118,13 +118,13 @@ describe('Models you already have: die LU Engine gehoert dazu', () => {
     expect(screen.getByText(/Continue/)).toBeTruthy()
   })
 
-  it('Ollama und LU Engine zusammen, jede Zeile sagt ihre Maschine', async () => {
+  it('Ollama und PNY Engine zusammen, jede Zeile sagt ihre Maschine', async () => {
     listModels.mockResolvedValue([{ name: 'llama3.1:8b' }])
     await schrittZeichnen()
     expect(screen.getByText('llama3.1:8b')).toBeTruthy()
     expect(screen.getByText('Qwen3-8B-Q4_K_M')).toBeTruthy()
     expect(screen.getAllByText('Ollama').length).toBeGreaterThanOrEqual(1)
-    expect(screen.getAllByText('LU Engine').length).toBe(2)
+    expect(screen.getAllByText('PNY Engine').length).toBe(2)
   })
 
   it('ohne Sidecar (Web, Bruecke) bleibt es bei Ollamas Liste', async () => {
@@ -132,7 +132,7 @@ describe('Models you already have: die LU Engine gehoert dazu', () => {
     listModels.mockResolvedValue([{ name: 'llama3.1:8b' }])
     await schrittZeichnen()
     expect(screen.getByText('llama3.1:8b')).toBeTruthy()
-    expect(screen.queryByText('LU Engine')).toBeNull()
+    expect(screen.queryByText('PNY Engine')).toBeNull()
   })
 
   it('gar nichts installiert: der Starter mit Empfehlung, wie bisher', async () => {

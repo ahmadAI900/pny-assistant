@@ -2,13 +2,13 @@
  * @vitest-environment jsdom
  *
  * A16 counter-check follow-up 02.09.: the composer's picker answers a blocked
- * LU Engine pick with one sentence, and one of the three conditions it asks
+ * PNY Engine pick with one sentence, and one of the three conditions it asks
  * about is not about our engine at all.
  *
  *   if (selectingLms || togglingLms || !tryAcquirePnyEngineSwap())
  *
  * The first two are the picker's own in-flight state and are also set while LM
- * STUDIO warms a model of its own. "The LU Engine is still switching, one
+ * STUDIO warms a model of its own. "The PNY Engine is still switching, one
  * moment." was then a sentence about something that was not happening, and the
  * person who read it went looking for an engine swap he never started.
  *
@@ -44,7 +44,7 @@ describe('the sentence a blocked pick gets', () => {
   it('names LM Studio when LM Studio is the one loading', () => {
     announceLmStudioLoadBusy()
     expect(note()).toBe('LM Studio is still loading a model, one moment.')
-    expect(note(), 'it still blames the LU Engine').not.toBe(PNY_ENGINE_SWAP_BUSY_NOTE)
+    expect(note(), 'it still blames the PNY Engine').not.toBe(PNY_ENGINE_SWAP_BUSY_NOTE)
     expect(usePnyEngineSwitchStore.getState().tone, 'a wait is not a failure').toBe('info')
   })
 
@@ -53,9 +53,9 @@ describe('the sentence a blocked pick gets', () => {
     expect(LM_STUDIO_LOAD_BUSY_NOTE.toLowerCase()).not.toContain('pny engine')
   })
 
-  // NEGATIVE CONTROL: the LU Engine line is untouched, holdWhile included. It
+  // NEGATIVE CONTROL: the PNY Engine line is untouched, holdWhile included. It
   // is the one that has to outlive a cold GGUF load (A14-6).
-  it('leaves the LU Engine line saying what it always said', () => {
+  it('leaves the PNY Engine line saying what it always said', () => {
     tryAcquirePnyEngineSwap()
     announcePnyEngineSwapBusy()
     expect(note()).toBe(PNY_ENGINE_SWAP_BUSY_NOTE)

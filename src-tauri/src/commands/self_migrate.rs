@@ -300,7 +300,7 @@ pub fn desktop_entry(exec: &Path) -> String {
         "[Desktop Entry]\n\
          Type=Application\n\
          Name=PNY Assistant\n\
-         Comment=LU by LU Labs, private, local AI chat, image, and video generation\n\
+         Comment=PNY Assistant, private, local AI chat, image, and video generation\n\
          Exec={}\n\
          Icon={ICON_NAME}\n\
          Terminal=false\n\

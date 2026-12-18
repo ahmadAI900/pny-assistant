@@ -118,7 +118,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
       .catch(() => { if (!cancelled) setCpuNote(null) })
     return () => { cancelled = true }
   }, [ollamaModel, tick])
-  // A136 (6): the LU Engine says the same after a start, with its own plan of
+  // A136 (6): the PNY Engine says the same after a start, with its own plan of
   // card and RAM (vram_plan.rs, `memoryNote`). A large window is a warning
   // here, never a block: the choice stays, the engine says what it costs.
   const engineModel = open && activeModel && ctx.provider === 'builtin' ? activeModel : null
@@ -338,7 +338,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
             ? `Context sent per step: how much of this chat the model sees on every step. More remembers more and costs more per step.${ctx.modelWindow ? ` Model context window: ${formatContextWindow(ctx.modelWindow)}, ${SOURCE_LABEL[ctx.modelWindowSource ?? ctx.source]}.` : ''}`
             : ctx.provider === 'custom'
             ? `Context window: ${SOURCE_LABEL[ctx.source]}. This server decides its own context; pick the value it actually runs with so the counter and the request budget match it.`
-            : `Context window: ${ctx.provider === 'lmstudio' ? "LM Studio's loaded context" : ctx.provider === 'builtin' ? "the LU Engine's loaded context" : 'Ollama num_ctx'}. Changing it reloads the model so it takes effect now.`
+            : `Context window: ${ctx.provider === 'lmstudio' ? "LM Studio's loaded context" : ctx.provider === 'builtin' ? "the PNY Engine's loaded context" : 'Ollama num_ctx'}. Changing it reloads the model so it takes effect now.`
         }
         /* KF-9: der Knopf verdeckte seinen eigenen Messwert.
          *

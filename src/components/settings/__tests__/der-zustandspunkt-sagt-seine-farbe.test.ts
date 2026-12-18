@@ -63,7 +63,7 @@ beforeEach(() => {
   useProviderStore.setState({
     providers: {
       ollama: { id: 'ollama', name: 'Ollama', enabled: true, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true },
-      openai: aus('openai', 'LU Engine', 'http://127.0.0.1:8127/v1'),
+      openai: aus('openai', 'PNY Engine', 'http://127.0.0.1:8127/v1'),
       anthropic: aus('anthropic', 'Anthropic', 'https://api.anthropic.com'),
       'pny-cloud': aus('pny-cloud', 'LU Cloud', 'https://lu-labs.ai/api/inference/v1'),
     },

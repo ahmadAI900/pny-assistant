@@ -3,7 +3,7 @@
  *
  * In the running app the bridge component (RouterBridge, mounted in AppShell)
  * registers `useModels().setActiveModel` here: that is the activation path
- * every picker uses, including the LU Engine row swap, the bundled-engine
+ * every picker uses, including the PNY Engine row swap, the bundled-engine
  * handover and the per-conversation model note. When no bridge is mounted
  * (Node tests, a plain web preview of a page) the store setter is the
  * fallback, so the router still does the basic switch without React.

@@ -3314,7 +3314,7 @@ pub fn download_progress(state: State<'_, AppState>) -> Result<serde_json::Value
 #[allow(clippy::match_like_matches_macro)]
 pub(crate) fn is_builtin_provider(provider_lower: &str) -> bool {
     match provider_lower {
-        "builtin" | "pny engine" | "built-in engine" | "built in engine" => true,
+        "builtin" | "pny engine" | "lu engine" | "built-in engine" | "built in engine" => true,
         _ => false,
     }
 }
@@ -4502,11 +4502,11 @@ mod builtin_path_needs_no_home_tests {
     #[test]
     fn every_name_of_the_builtin_engine_gets_the_app_models_folder() {
         let want = crate::commands::engine::builtin_models_dir().unwrap();
-        // The two old spellings are put together here, so the sweep for the
+        // The two Built-in spellings are put together here, so the sweep for the
         // old name on screen finds no string of it in this file.
         let old_dashed = ["Built", "in Engine"].join("-");
         let old_spaced = ["built", "in engine"].join(" ");
-        for name in ["builtin", "LU Engine", old_dashed.as_str(), old_spaced.as_str()] {
+        for name in ["builtin", "PNY Engine", "LU Engine", old_dashed.as_str(), old_spaced.as_str()] {
             let got = detect_model_path(name.to_string()).unwrap();
             assert_eq!(got, serde_json::json!(want.to_string_lossy()), "{name}");
         }
@@ -4524,7 +4524,7 @@ mod builtin_path_needs_no_home_tests {
         let home = f.find("dirs::home_dir()").expect("the home lookup exists");
         assert!(
             builtin < home,
-            "detect_model_path must answer for the LU Engine before it asks for a home folder"
+            "detect_model_path must answer for the PNY Engine before it asks for a home folder"
         );
         let early = &f[builtin..home];
         assert!(early.contains("return crate::commands::engine::builtin_models_dir()"), "{early}");

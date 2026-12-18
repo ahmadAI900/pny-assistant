@@ -5,7 +5,7 @@
  * The finding (box and Mac, 20.10.2026): with the model already loaded, a
  * new chat message with web search sat on "Starting" for 11 to 72 seconds
  * before the first tool call (David's chat on the box, PNY 3.0.7, Qwen3.5-9B
- * on the LU Engine). The steps inside the same run took about two seconds
+ * on the PNY Engine). The steps inside the same run took about two seconds
  * each. The first step of every turn was reading the WHOLE conversation again.
  *
  * Why: the clock line ("Date and time at the start of this run: … 17:01")
@@ -83,7 +83,7 @@ export function withTurnContext<T extends { role: string }>(messages: T[], note:
 /**
  * Where the part of a request starts that the prompt cache cannot serve on a
  * follow-up message (3.1.7): the question before the last answer. Measured on
- * the LU Engine (Qwen3.5-9B, 11.12.2026): a follow-up after 100 s read 650 of
+ * the PNY Engine (Qwen3.5-9B, 11.12.2026): a follow-up after 100 s read 650 of
  * 867 tokens, the last exchange (the old note behind that question is gone,
  * and the shown answer differs from what the model wrote with its thought),
  * everything in front came from the cache. 0 on the first message of a chat,

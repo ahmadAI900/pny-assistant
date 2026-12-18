@@ -35,7 +35,7 @@ export const CLAIM =
   'and it does not make anything legal that was not legal before. PNY’s safety rules still apply.'
 
 interface Props {
-  /** Load the finished copy in the LU Engine. */
+  /** Load the finished copy in the PNY Engine. */
   onUse: (outputPath: string) => Promise<void> | void
   /** The model list changed (a copy arrived or went to the trash). */
   onModelsChanged: () => Promise<void> | void

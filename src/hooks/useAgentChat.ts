@@ -2316,7 +2316,7 @@ export function useAgentChat() {
           // A7: the first wait of a turn is the model reading the request.
           // Said in words and with its size instead of a bare "Starting"; the
           // first word, shown thought or tool call takes the line back.
-          // A22: a picture goes along and the LU Engine may be running this
+          // A22: a picture goes along and the PNY Engine may be running this
           // model without its image part. Load it again before the server
           // refuses the picture.
           // W76: also the step after image_read or image_generate handed it one.
@@ -4013,7 +4013,7 @@ export function useAgentChat() {
           useChatStore.getState().updateMessageContent(
             convId!, assistantMessage.id,
             reportMultimodalRefusal(visionFeedbackGiven)
-              // A22: the true reason when it is the LU Engine's image part.
+              // A22: the true reason when it is the PNY Engine's image part.
               ? await explainImageRefusal(activeModel).catch(() => MULTIMODAL_UNSUPPORTED_MESSAGE)
               : (runState.content.trim() || closingSummary())
           )

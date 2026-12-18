@@ -39,9 +39,9 @@ use super::search::{html_decode, strip_html, SearchResult};
 pub(crate) const FETCH_MAX_CHARS: usize = 40_000;
 
 /// What the app calls itself towards Wikimedia, Exa and You.com. Wikimedia
-/// asks every client for a name and a way to reach its maker.
+/// asks every client for a name.
 pub(crate) static APP_USER_AGENT: LazyLock<String> =
-    LazyLock::new(|| format!("{} (+https://lu-labs.ai)", crate::app_identity::outgoing_agent_for(crate::app_identity::APP_VERSION)));
+    LazyLock::new(|| crate::app_identity::outgoing_agent_for(crate::app_identity::APP_VERSION));
 
 /// The browser the DuckDuckGo tier poses as when the user set no User-Agent.
 pub(crate) const DDG_USER_AGENT: &str =

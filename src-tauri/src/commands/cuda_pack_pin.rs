@@ -1,4 +1,4 @@
-//! The CUDA pack for the LU Engine, pinned (314-CUDA).
+//! The CUDA pack for the PNY Engine, pinned (314-CUDA).
 //!
 //! NVIDIA cards can run the local chat on CUDA instead of Vulkan. The engine
 //! the installer ships stays as it is; CUDA is one more loadable ggml module
@@ -36,7 +36,8 @@ pub(crate) const CUDA_VERSION: &str = "13.5.0";
 pub(crate) const CUDA_PUBLISHED: &str = "2026-11-04";
 
 /// NVIDIA's manifest the archives below are copied from.
-pub(crate) const CUDA_MANIFEST_URL: &str = "https://developer.download.nvidia.com/compute/cuda/redist/redistrib_13.5.0.json";
+pub(crate) const CUDA_MANIFEST_URL: &str =
+    "https://developer.download.nvidia.com/compute/cuda/redist/redistrib_13.5.0.json";
 
 /// The license the NVIDIA archives come under (`license: "CUDA Toolkit"` in
 /// the manifest, the LICENSE file inside each archive).
@@ -178,7 +179,11 @@ pub(crate) fn pack_for(os: &str, arch: &str) -> Option<&'static PackPin> {
 /// The folder name of an installed pack: commit and CUDA version, so a pack
 /// of another engine build is never taken for this one.
 pub(crate) fn pack_folder_name() -> String {
-    format!("llama-{}-cuda-{}", &CUDA_PACK_LLAMA_COMMIT[..12], CUDA_VERSION)
+    format!(
+        "llama-{}-cuda-{}",
+        &CUDA_PACK_LLAMA_COMMIT[..12],
+        CUDA_VERSION
+    )
 }
 
 /// Every archive of a pin in download order: NVIDIA's first, PNY's module
@@ -192,7 +197,8 @@ pub(crate) fn archives(pin: &'static PackPin) -> Option<Vec<&'static PackArchive
 
 /// Bytes the whole pack downloads.
 pub(crate) fn download_bytes(pin: &PackPin) -> u64 {
-    pin.nvidia.iter().map(|a| a.bytes).sum::<u64>() + pin.module.as_ref().map(|m| m.bytes).unwrap_or(0)
+    pin.nvidia.iter().map(|a| a.bytes).sum::<u64>()
+        + pin.module.as_ref().map(|m| m.bytes).unwrap_or(0)
 }
 
 #[cfg(test)]
@@ -202,7 +208,9 @@ mod tests {
     const NV: &str = "https://developer.download.nvidia.com/compute/cuda/redist/";
 
     fn is_hex64(s: &str) -> bool {
-        s.len() == 64 && s.chars().all(|c| c.is_ascii_digit() || ('a'..='f').contains(&c))
+        s.len() == 64
+            && s.chars()
+                .all(|c| c.is_ascii_digit() || ('a'..='f').contains(&c))
     }
 
     #[test]
@@ -227,8 +235,17 @@ mod tests {
     #[test]
     fn the_build_script_builds_the_cuda_version_this_pin_downloads() {
         let script = include_str!("../../../scripts/build-llama-cuda-pack.sh");
-        let major_minor: String = CUDA_VERSION.split('.').take(2).collect::<Vec<_>>().join(".");
-        assert!(script.contains(&format!("CUDA_EXPECTED=\"${{CUDA_EXPECTED:-{major_minor}}}\"")), "build-llama-cuda-pack.sh expects CUDA {major_minor}");
+        let major_minor: String = CUDA_VERSION
+            .split('.')
+            .take(2)
+            .collect::<Vec<_>>()
+            .join(".");
+        assert!(
+            script.contains(&format!(
+                "CUDA_EXPECTED=\"${{CUDA_EXPECTED:-{major_minor}}}\""
+            )),
+            "build-llama-cuda-pack.sh expects CUDA {major_minor}"
+        );
     }
 
     #[test]
@@ -243,10 +260,22 @@ mod tests {
                 let file = a.url.rsplit('/').next().unwrap();
                 let stem = file.trim_end_matches(".zip").trim_end_matches(".tar.xz");
                 assert_eq!(a.kind == ArchiveKind::Zip, file.ends_with(".zip"), "{file}");
-                assert_eq!(a.kind == ArchiveKind::TarXz, file.ends_with(".tar.xz"), "{file}");
+                assert_eq!(
+                    a.kind == ArchiveKind::TarXz,
+                    file.ends_with(".tar.xz"),
+                    "{file}"
+                );
                 for f in a.files {
-                    assert!(f.member.starts_with(&format!("{stem}/")), "{} is not inside {stem}", f.member);
-                    assert!(!f.name.contains('/') && !f.name.contains('\\'), "{}", f.name);
+                    assert!(
+                        f.member.starts_with(&format!("{stem}/")),
+                        "{} is not inside {stem}",
+                        f.member
+                    );
+                    assert!(
+                        !f.name.contains('/') && !f.name.contains('\\'),
+                        "{}",
+                        f.name
+                    );
                 }
             }
         }
@@ -257,31 +286,55 @@ mod tests {
         // ggml/src/ggml-cuda/CMakeLists.txt links CUDA::cudart, CUDA::cublas
         // and CUDA::cublasLt (the non-static branch). The driver library
         // (nvcuda.dll / libcuda.so.1) comes with the driver, never with PNY.
-        let names = |pin: &PackPin| pin.nvidia.iter().flat_map(|a| a.files.iter().map(|f| f.name)).collect::<Vec<_>>();
-        assert_eq!(names(&PACK_WINDOWS_X64), vec!["cudart64_13.dll", "cublas64_13.dll", "cublasLt64_13.dll"]);
-        assert_eq!(names(&PACK_LINUX_X64), vec!["libcudart.so.13", "libcublas.so.13", "libcublasLt.so.13"]);
+        let names = |pin: &PackPin| {
+            pin.nvidia
+                .iter()
+                .flat_map(|a| a.files.iter().map(|f| f.name))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            names(&PACK_WINDOWS_X64),
+            vec!["cudart64_13.dll", "cublas64_13.dll", "cublasLt64_13.dll"]
+        );
+        assert_eq!(
+            names(&PACK_LINUX_X64),
+            vec!["libcudart.so.13", "libcublas.so.13", "libcublasLt.so.13"]
+        );
     }
 
     #[test]
     fn a_built_module_carries_its_digest_its_day_and_a_pny_release_address() {
         for pin in [&PACK_WINDOWS_X64, &PACK_LINUX_X64] {
-            assert_eq!(pin.module.is_some(), pin.module_published.is_some(), "{}", pin.platform);
+            assert_eq!(
+                pin.module.is_some(),
+                pin.module_published.is_some(),
+                "{}",
+                pin.platform
+            );
             if let Some(m) = &pin.module {
-                assert!(m.url.starts_with("https://github.com/purpledoubled/locally-uncensored/releases/download/"), "{}", m.url);
+                assert!(
+                    m.url.starts_with(
+                        "https://github.com/purpledoubled/pny-assistant/releases/download/"
+                    ),
+                    "{}",
+                    m.url
+                );
                 assert!(!m.url.contains("latest"));
                 assert!(is_hex64(m.sha256));
                 assert_eq!(m.kind, ArchiveKind::Zip);
                 assert_eq!(m.files.len(), 1);
                 assert_eq!(m.files[0].name, pin.module_file);
                 let day = pin.module_published.unwrap();
-                chrono::NaiveDate::parse_from_str(day, "%Y-%m-%d").expect("module_published reads YYYY-MM-DD");
+                chrono::NaiveDate::parse_from_str(day, "%Y-%m-%d")
+                    .expect("module_published reads YYYY-MM-DD");
             }
         }
     }
 
     #[test]
     fn the_publish_day_is_a_real_date_for_the_age_check() {
-        chrono::NaiveDate::parse_from_str(CUDA_PUBLISHED, "%Y-%m-%d").expect("CUDA_PUBLISHED must read YYYY-MM-DD");
+        chrono::NaiveDate::parse_from_str(CUDA_PUBLISHED, "%Y-%m-%d")
+            .expect("CUDA_PUBLISHED must read YYYY-MM-DD");
         assert!(CUDA_MANIFEST_URL.ends_with(&format!("redistrib_{CUDA_VERSION}.json")));
     }
 
@@ -298,7 +351,16 @@ mod tests {
     #[test]
     fn without_a_module_there_is_nothing_to_download() {
         assert!(archives(&PACK_WINDOWS_X64).is_none() || PACK_WINDOWS_X64.module.is_some());
-        assert_eq!(download_bytes(&PACK_WINDOWS_X64), 2_742_330 + 426_404_439 + PACK_WINDOWS_X64.module.as_ref().map(|m| m.bytes).unwrap_or(0));
+        assert_eq!(
+            download_bytes(&PACK_WINDOWS_X64),
+            2_742_330
+                + 426_404_439
+                + PACK_WINDOWS_X64
+                    .module
+                    .as_ref()
+                    .map(|m| m.bytes)
+                    .unwrap_or(0)
+        );
         assert!(pack_folder_name().starts_with("llama-1579b0254527-cuda-13.5.0"));
     }
 

@@ -1,13 +1,13 @@
 /**
  * C81 (3.1.0): an engine that dies on its own is named, with its cause, on the
- * LU Engine line. Negative control: return null from engineStoppedMessage and
+ * PNY Engine line. Negative control: return null from engineStoppedMessage and
  * the first case turns red.
  */
 import { describe, it, expect, beforeEach } from 'vitest'
 import { engineStoppedMessage, noteSidecarGone } from '../engine-exit-notice'
 import { usePnyEngineSwitchStore } from '../../stores/pnyEngineSwitchStore'
 
-const SENTENCE = 'The LU Engine stopped unexpectedly (signal 6, SIGABRT). The graphics card ran out of memory.'
+const SENTENCE = 'The PNY Engine stopped unexpectedly (signal 6, SIGABRT). The graphics card ran out of memory.'
 
 beforeEach(() => usePnyEngineSwitchStore.getState().dismiss())
 

@@ -134,7 +134,7 @@ afterEach(() => {
 })
 
 describe('the body every backend receives for a role play chat', () => {
-  it('LU Engine (built-in llama.cpp), stream and tool call, with and without tools', async () => {
+  it('PNY Engine (built-in llama.cpp), stream and tool call, with and without tools', async () => {
     vi.resetModules()
     const bodies = captureOpenAI(true, true)
     const { OpenAIProvider } = await import('../openai-provider')

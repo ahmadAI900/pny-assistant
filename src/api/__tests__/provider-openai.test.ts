@@ -794,8 +794,8 @@ describe('OpenAIProvider', () => {
       )
       await provider.listModels()
       const headers = fetchSpy.mock.calls[0][1]?.headers as Record<string, string>
-      expect(headers['HTTP-Referer']).toBe('https://lu-labs.ai')
-      expect(headers['X-Title']).toBe('PNY')
+      expect(headers['HTTP-Referer']).toBeUndefined()
+      expect(headers['X-Title']).toBe('PNY Assistant')
       vi.restoreAllMocks()
     })
 
@@ -809,6 +809,7 @@ describe('OpenAIProvider', () => {
       await provider.listModels()
       const headers = fetchSpy.mock.calls[0][1]?.headers as Record<string, string>
       expect(headers['HTTP-Referer']).toBeUndefined()
+      expect(headers['X-Title']).toBeUndefined()
       vi.restoreAllMocks()
     })
   })

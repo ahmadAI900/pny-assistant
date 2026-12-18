@@ -168,7 +168,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
     if (useBuiltinPath) {
       destDir = await pnyEngineDownloadDir()
       if (!destDir) {
-        setDownloadError('Could not create the LU Engine model folder. Check app permissions and retry.')
+        setDownloadError('Could not create the PNY Engine model folder. Check app permissions and retry.')
         return
       }
     } else if (!useOllamaPath) {
@@ -271,10 +271,10 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
           // together here, and the downloaded model is the one the chat uses.
           try {
             const found = await activateBuiltinModel(builtinModelNameFromPath(model.filename))
-            if (!found) setDownloadError(`Model downloaded, but the LU Engine did not find ${model.filename} in its model folder.`)
+            if (!found) setDownloadError(`Model downloaded, but the PNY Engine did not find ${model.filename} in its model folder.`)
             else { setActiveModel(bundledPickerIdForFile(model.filename)); builtinPulledThisRun.push(name) }
           } catch (e) {
-            setDownloadError(`Model downloaded, but the LU Engine failed to start: ${e instanceof Error ? e.message : String(e)}`)
+            setDownloadError(`Model downloaded, but the PNY Engine failed to start: ${e instanceof Error ? e.message : String(e)}`)
           }
         } else {
           // LM Studio etc.: nest under <user>/<repo>/ so the scanner finds
@@ -372,7 +372,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
   // Maschine dunkel bleibt. Erstlauf und frische Ablage tragen die Marke
   // nicht, dort bleibt alles wie vorher.
   //
-  // Die GGUFs der LU Engine stehen seit 3.0.9 mit in der Liste, aus derselben
+  // Die GGUFs der PNY Engine stehen seit 3.0.9 mit in der Liste, aus derselben
   // Quelle wie Model Manager und Waehler (`list_bundled_models`, App-Ordner
   // plus der eigene Ordner aus Storage). Befund I1 auf der Box, r2 6545eac24:
   // wer nur PNY-Engine-Modelle hatte, sah hier nichts davon und bekam den
@@ -476,7 +476,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
    * dort die PRIMAERE Maschine bestimmt wird, hier ein einzelnes Modell).
    */
   const waehleInstalliertes = (choice: InstalledChoice) => {
-    // Eine GGUF der LU Engine: die Wahl im Store reicht, denn
+    // Eine GGUF der PNY Engine: die Wahl im Store reicht, denn
     // `modelStore.setActiveModel` startet die Engine auf `openai::<name>`
     // selbst um (derselbe Weg wie der Use-Knopf im Model Manager).
     if (choice.engine === 'pny-engine') { setActiveModel(choice.id); return }

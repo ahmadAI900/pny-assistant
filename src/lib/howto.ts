@@ -23,36 +23,6 @@ export interface HowtoFilm {
 export interface HowtoTopic {
   title: string
   films: HowtoFilm[]
-  /** The handbook page on locallyuncensored.com that explains the same thing
-   *  in full, as a path ("/guide/agent/"). Opened in the browser on click. */
-  guide?: string
-}
-
-/** Where the films are loaded from, on click only. The app ships the lines,
- *  not the films: fifteen of them weigh more than half the installer. */
-export const HOWTO_VIDEO_BASE = 'https://lu-labs.ai/howto/'
-
-/** The site the handbook pages live on. */
-export const HOWTO_GUIDE_BASE = 'https://locallyuncensored.com'
-
-export function howtoGuideUrl(topic: HowtoTopic): string | null {
-  return topic.guide ? `${HOWTO_GUIDE_BASE}${topic.guide}` : null
-}
-
-/** A page of the handbook by its path ("/guide/beginners/"). */
-export function handbookUrl(path: string): string {
-  return `${HOWTO_GUIDE_BASE}${path}`
-}
-
-/** W70 (3.1.4, Discord 25.11.2026): where a beginner starts. The handbook has
- *  ten short chapters from installing to chat, agent and create; people asked
- *  for a beginners' guide without knowing it is there. */
-export const HANDBOOK_START = '/guide/beginners/'
-/** The chapter on photos for a character, for the tour of W50. */
-export const HANDBOOK_CHARACTER_PHOTOS = '/guide/character-studio/#photos'
-
-export function howtoVideoUrl(film: HowtoFilm): string {
-  return `${HOWTO_VIDEO_BASE}${film.id}.mp4`
 }
 
 /** The line for a moment of the film: the last step that has started. */
@@ -62,7 +32,7 @@ export function howtoLineAt(steps: HowtoStep[], seconds: number): string {
   return line
 }
 
-const one = (title: string, id: string, steps: HowtoStep[], guide = '/guide/create/'): HowtoTopic => ({ title, films: [{ id, steps }], guide })
+const one = (title: string, id: string, steps: HowtoStep[]): HowtoTopic => ({ title, films: [{ id, steps }] })
 
 export const HOWTO: Record<string, HowtoTopic> = {
   image: one('How Image works', 'image', [
@@ -104,7 +74,6 @@ export const HOWTO: Record<string, HowtoTopic> = {
   ]),
   character: {
     title: 'How Character works',
-    guide: '/guide/character-studio/',
     films: [
       {
         id: 'character', label: 'Train and use',
@@ -160,7 +129,6 @@ export const HOWTO: Record<string, HowtoTopic> = {
   ]),
   code: {
     title: 'How Code works',
-    guide: '/guide/code/',
     films: [
       {
         id: 'code-modes', label: 'Modes',
@@ -184,7 +152,6 @@ export const HOWTO: Record<string, HowtoTopic> = {
   },
   'character-local': {
     title: 'How Character works',
-    guide: '/guide/character-studio/',
     films: [
       {
         id: 'character-local', label: 'Train and use',
@@ -216,20 +183,19 @@ export const HOWTO: Record<string, HowtoTopic> = {
     ],
   },
   beginners: one('How the first start works', 'beginners', [
-    { from: 1.38, text: 'LU Engine is already selected. It runs on your machine, nothing to install.' },
+    { from: 1.38, text: 'PNY Engine is already selected. It runs on your machine, nothing to install.' },
     { from: 4.46, text: 'Image and video are not needed for chat. Skip them now, install them later in Settings.' },
     { from: 6.64, text: 'Recommended marks the strongest starter your graphics card can carry.' },
     { from: 8.9, text: 'Install waits until the file is complete, then starts the engine on it.' },
     { from: 10.6, text: 'Then type your first message. Your chats stay on your machine.' },
-  ], '/guide/beginners/'),
+  ]),
   storage: {
     title: 'How storage works',
-    guide: '/guide/storage/',
     films: [
       {
         id: 'storage', label: 'Models',
         steps: [
-          { from: 0, text: "The LU Engine folder is where chat models download. Empty means PNY's own folder." },
+          { from: 0, text: "The PNY Engine folder is where chat models download. Empty means PNY's own folder." },
           { from: 2.2, text: "Browse… picks a folder on another drive. Reset goes back to PNY's own folder." },
           { from: 5.06, text: 'Scan for local models finds models you already have in Ollama or LM Studio.' },
           { from: 6.74, text: 'Import links the file in, without a download or a copy. Both must be on one drive.' },
@@ -254,18 +220,18 @@ export const HOWTO: Record<string, HowtoTopic> = {
   // No film is online yet; until it is, the card shows these lines as a list.
   'gguf-file': one('How to add a GGUF file', 'gguf-file', [
     { from: 0, text: 'Press GGUF file and pick a .gguf chat model on your drive.' },
-    { from: 3, text: 'PNY links it into the LU Engine folder, without a copy. File and folder must be on one drive.' },
+    { from: 3, text: 'PNY links it into the PNY Engine folder, without a copy. File and folder must be on one drive.' },
     { from: 6, text: NEURONS_ENABLED
       ? 'It shows up in Neurons and under Models, Installed, where Use starts a chat with it.'
       : 'It shows up under Models, Installed, where Use starts a chat with it.' },
-  ], '/guide/storage/'),
+  ]),
   remote: one('How remote access works', 'remote', [
     { from: 0, text: 'Remote access starts in the Remote tab of the sidebar.' },
     { from: 1.58, text: 'Dispatch splits in two: LAN for your own network, Internet for anywhere.' },
     { from: 3.86, text: 'You pick a working folder, then a LIVE panel shows a QR code and a six-digit passcode.' },
     { from: 7.04, text: 'The QR only carries the address; the passcode is typed on the phone.' },
     { from: 10.02, text: 'Under Settings, Voice & Remote, four permission switches start off and apply to every paired device.' },
-  ], '/guide/remote-access-setup/'),
+  ]),
   // 3.1.2: neu aufgenommen (der Agent fragt im Chat). Eigener Dateiname, damit
   // 3.1.0 und 3.1.1 mit ihren Zeitmarken weiter den alten sandbox.mp4 zeigen.
   sandbox: one('How the sandbox works', 'sandbox-312', [
@@ -274,10 +240,9 @@ export const HOWTO: Record<string, HowtoTopic> = {
     { from: 8.37, text: 'Each shell command waits for Approve or Reject. Read it: it runs on this computer.' },
     { from: 11.35, text: 'The badge next to Agent shows where it works; a click picks a real folder.' },
     { from: 13.75, text: 'Tools switches a category such as Shell on or off for this chat only.' },
-  ], '/guide/agent-sandbox/'),
+  ]),
   'mac-hires': {
     title: 'How Image works on a Mac',
-    guide: '/guide/create/',
     films: [
       {
         id: 'mac-hires', label: 'HiRes',
@@ -303,21 +268,20 @@ export const HOWTO: Record<string, HowtoTopic> = {
     { from: 2.9, text: 'Paint the area and apply the mask: only that part is repainted.' },
     { from: 8, text: 'In Expert, Edit strength 1.00 edits from the prompt alone; lower keeps more of the image.' },
     { from: 12.46, text: 'Mask edge feather softens the edge of the mask, up to 64 px.' },
-  ], '/guide/create/'),
+  ]),
   'mac-cutout': one('How Cutout works on a Mac', 'mac-cutout', [
     { from: 0.3, text: 'On a Mac, Cutout needs no download: macOS Vision finds the subject.' },
     { from: 4.2, text: 'No prompt: Create cuts it out right on the Mac.' },
     { from: 7.88, text: 'The PNG has a transparent background, and the line under it names macOS Vision.' },
-  ], '/guide/create/'),
+  ]),
   'mac-upscale': one('How Enhance works on a Mac', 'mac-upscale', [
     { from: 0.3, text: 'On a Mac, Enhance Image runs SeedVR2 3B: get it under Models, Image.' },
     { from: 3.98, text: 'Then the Enhance tab in Create runs on the Mac.' },
     { from: 7.32, text: 'No prompt, one setting: 2x or 4x, up to 4096 pixels on the longest side.' },
     { from: 9.3, text: 'Create makes it four times larger, and the line under it names SeedVR2 3B.' },
-  ], '/guide/create/'),
+  ]),
   'mac-character': {
     title: 'How Character works on a Mac',
-    guide: '/guide/character-studio/',
     films: [
       {
         id: 'mac-train', label: 'Train new',
@@ -344,34 +308,33 @@ export const HOWTO: Record<string, HowtoTopic> = {
     { from: 4.56, text: "The LoRA stack lists the Mac's LoRA folder. A LoRA turned on goes into the run." },
     { from: 8.42, text: 'With a model that starts from an image, Extend Video runs on the Mac too.' },
     { from: 11.08, text: 'The last frame of your clip is where the next part starts.' },
-  ], '/guide/create/'),
+  ]),
   'mac-music': one('How Music works on a Mac', 'mac-music', [
     { from: 0.3, text: 'On a Mac, Music runs ACE-Step 1.5: get it under Models, Music.' },
     { from: 2.78, text: 'Then Music in Create is a local tab. The prompt sets the style, Lyrics takes your words.' },
     { from: 8, text: 'Length runs from 10 seconds to 4 minutes, and the seed sits in the advanced settings.' },
     { from: 12.2, text: 'Create makes the track on this Mac, and it lands in the gallery.' },
-  ], '/guide/create/'),
+  ]),
   'dictation': one('How dictation works', 'dictation', [
     { from: 0, text: 'The microphone in the chat box writes what you say into the field while you talk.' },
     { from: 3.88, text: 'Send or Enter ends the recording first and sends what the field shows.' },
     { from: 5.76, text: 'While the answer still runs, the microphone is free for the next take.' },
     { from: 9.42, text: 'Dictation runs on your computer with faster-whisper, set up under Settings, Voice & Remote.' },
-  ], '/guide/chat/'),
+  ]),
   'mac-lipsync': one('How Talking Character works on a Mac', 'mac-lipsync', [
     { from: 0.3, text: 'On a Mac, Lipsync (Talking Character) runs on LTX-2.3 Distilled 4-bit. The tab gets its extra 11.3 GB.' },
     { from: 2.58, text: 'Add a portrait and a voice recording. What the voice says is optional and helps the lips.' },
     { from: 6.5, text: 'No settings: the clip follows your voice, up to 10 seconds. It needs a Mac with 24 GB or more.' },
     { from: 8.5, text: 'Create makes the clip on this Mac, which takes minutes per second of clip, and puts it in the gallery.' },
-  ], '/guide/create/'),
+  ]),
   'mac-motion': one('How Motion Control works on a Mac', 'mac-motion', [
     { from: 0.3, text: 'On a Mac, Motion runs on LTX-2.3. The tab gets its Motion Control LoRA, about 650 MB.' },
     { from: 3.18, text: 'A start image and a motion clip. PNY turns the clip into edges, and the video follows them.' },
     { from: 6.04, text: 'No prompt here. Length is the one setting, 49 frames make 2 seconds.' },
     { from: 7.94, text: 'Create makes the video on this Mac and puts it in the gallery.' },
-  ], '/guide/create/'),
+  ]),
   workflows: {
     title: 'How your own workflows work',
-    guide: '/guide/create/',
     films: [
       {
         id: 'comfy-workflow', label: 'Import and use',
@@ -398,7 +361,6 @@ export const HOWTO: Record<string, HowtoTopic> = {
   },
   chats: {
     title: 'How chats work',
-    guide: '/guide/chat/',
     films: [
       {
         id: 'chat-branch', label: 'Branch',
@@ -425,7 +387,7 @@ export const HOWTO: Record<string, HowtoTopic> = {
     { from: 2.18, text: 'Fill in only what the persona needs. An empty field follows the chat.' },
     { from: 7.6, text: 'In the chat, the Sampling popup lists each speaker with the values that hold for it.' },
     { from: 11.76, text: "A value moved in this popup is the chat's own and wins over the persona." },
-  ], '/guide/chat/'),
+  ]),
   // 3.1.2: neu aufgenommen, eigener Dateiname wie bei sandbox-312.
   agent: one('How Agent works', 'agent-312', [
     { from: 0, text: 'Turn Agent on at the start of a chat.' },
@@ -433,10 +395,9 @@ export const HOWTO: Record<string, HowtoTopic> = {
     { from: 4.94, text: 'With your first message it asks where to work.' },
     { from: 9.35, text: 'Sandbox is a separate folder. Commands still run on this computer.' },
     { from: 12.43, text: 'Before a command runs you approve or reject it; the arrow shows its arguments.' },
-  ], '/guide/agent/'),
+  ]),
   '3d': {
     title: 'How 3D works',
-    guide: '/guide/create/',
     films: [
       {
         id: '3d', label: 'Make a model',
@@ -459,10 +420,9 @@ export const HOWTO: Record<string, HowtoTopic> = {
   },
 }
 
-/** Topics whose films are rendered but not yet on lu-labs.ai/howto/. They
- *  are kept apart from HOWTO, so nothing in the app offers a film the server
- *  does not have. Once the films are uploaded, the entry moves into HOWTO
- *  as it is (and the test's NO_FILM_YET loses it). */
+/** Topics whose steps are written but not yet in HOWTO. They are kept apart
+ *  so nothing in the app offers a topic that is not ready. Once it is ready,
+ *  the entry moves into HOWTO as it is (and the test's NO_FILM_YET loses it). */
 export const HOWTO_NOT_UPLOADED: Record<string, HowtoTopic> = {
 }
 

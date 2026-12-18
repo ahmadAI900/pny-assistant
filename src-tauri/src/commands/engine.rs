@@ -757,7 +757,7 @@ fn slot_save_dir_arg(dir: &Path) -> Option<String> {
     {
         let picked = ascii_slot_dir(long, || get_short_path_name(dir).map(|p| p.to_string_lossy().to_string()));
         if picked.is_none() {
-            tracing::warn!(target: "engine", dir = %dir.display(), "the KV-slot folder has no ASCII name, the LU Engine starts without slot save");
+            tracing::warn!(target: "engine", dir = %dir.display(), "the KV-slot folder has no ASCII name, the PNY Engine starts without slot save");
         }
         picked
     }
@@ -1439,7 +1439,7 @@ pub fn builtin_models_dir() -> Result<PathBuf, String> {
     dirs::data_dir().ok_or("Cannot resolve app data directory")?;
     let dir = crate::os_paths::builtin_models_dir();
     std::fs::create_dir_all(&dir)
-        .map_err(|e| format!("Create LU Engine models folder: {}", os_error::english(&e)))?;
+        .map_err(|e| format!("Create PNY Engine models folder: {}", os_error::english(&e)))?;
     Ok(dir)
 }
 
@@ -1633,8 +1633,8 @@ fn engine_binary_error(candidates: &[PathBuf], missing: impl FnOnce() -> String)
     });
     match stub {
         Some(len) => format!(
-            "The LU Engine program ({}) in this build is a placeholder of {len} bytes, not the engine, so it cannot start. \
-             A build from source needs the real file: run scripts/build-llama.sh, or take it from the latest release (CONTRIBUTING.md, \"The LU Engine\").",
+            "The PNY Engine program ({}) in this build is a placeholder of {len} bytes, not the engine, so it cannot start. \
+             A build from source needs the real file: run scripts/build-llama.sh, or take it from the latest release (CONTRIBUTING.md, \"The PNY Engine\").",
             sidecar_binary_name()
         ),
         None => missing(),
@@ -2514,7 +2514,7 @@ fn port_is_bindable(port: u16) -> bool {
 /// Said when the whole bounded walk came back empty.
 pub(crate) fn no_free_port_message(first: u16, last: u16) -> String {
     format!(
-        "The LU Engine could not open a local port. Every port it may use between {first} and {last} is taken or blocked on this machine. Close whatever is holding them (a llama-server left over from an earlier session is the usual cause), or check whether a firewall or a reserved Windows port range covers that block, then try again."
+        "The PNY Engine could not open a local port. Every port it may use between {first} and {last} is taken or blocked on this machine. Close whatever is holding them (a llama-server left over from an earlier session is the usual cause), or check whether a firewall or a reserved Windows port range covers that block, then try again."
     )
 }
 
@@ -2572,7 +2572,7 @@ fn wait_for_health(port: u16, timeout: Duration) -> Result<(), String> {
         std::thread::sleep(Duration::from_millis(300));
     }
     Err(format!(
-        "LU Engine did not become healthy on port {port} within {}s (the budget scales with model size, huge GGUFs can take minutes on a cold first load)",
+        "PNY Engine did not become healthy on port {port} within {}s (the budget scales with model size, huge GGUFs can take minutes on a cold first load)",
         timeout.as_secs()
     ))
 }
@@ -2642,7 +2642,7 @@ fn wait_for_health_or_exit(state: &AppState, port: u16, timeout: Duration) -> He
 /// Windows raises `STATUS_ILLEGAL_INSTRUCTION` (`0xC000001D`) when a process
 /// executes an opcode the CPU does not support. `ExitStatus::code()` hands
 /// that NTSTATUS back reinterpreted as a signed 32-bit number, which is this
-/// constant (K1, GH thread "LU Engine not running?", 2026-09-15: Win10, RTX
+/// constant (K1, GH thread "PNY Engine not running?", 2026-09-15: Win10, RTX
 /// 3050, exit -1073741795 on both the GPU and the CPU-only retry).
 ///
 /// `scripts/build-llama.sh` pins `-DGGML_NATIVE=OFF`, but ggml's own
@@ -2712,7 +2712,7 @@ fn log_cpu_features_once() {
             avx2 = is_x86_feature_detected!("avx2"),
             fma = is_x86_feature_detected!("fma"),
             f16c = is_x86_feature_detected!("f16c"),
-            "CPU instruction sets the LU Engine sidecar was built to require"
+            "CPU instruction sets the PNY Engine sidecar was built to require"
         );
         #[cfg(not(target_arch = "x86_64"))]
         tracing::info!(
@@ -2800,7 +2800,7 @@ pub(crate) fn engine_files_from_another_build(dir: &Path, commit: &str) -> Optio
 fn mixed_engine_files_message(other: &[&str], dir: &Path) -> String {
     let version = crate::app_identity::APP_VERSION;
     format!(
-        "The LU Engine stopped while loading because its own files do not belong together: {} in {} come from an older PNY version. \
+        "The PNY Engine stopped while loading because its own files do not belong together: {} in {} come from an older PNY version. \
          An update did not replace every file, and no setting in the app can fix this, GPU Layers included. \
          Uninstall PNY, delete what is left in that folder, then install PNY {version} again. \
          Chats, settings and models stay, as long as the box to delete app data stays unticked.",
@@ -2944,7 +2944,7 @@ fn install_commands_for(lib: &str) -> Option<(&'static str, &'static str)> {
 /// ICDs), so "reinstall and it comes along" would be a lie there.
 pub(crate) fn missing_library_hint(lib: &str, on_linux: bool) -> String {
     let head = format!(
-        " A system library the LU Engine needs is missing on this machine: {lib}."
+        " A system library the PNY Engine needs is missing on this machine: {lib}."
     );
     if !on_linux {
         return format!("{head} Install the package that provides it, then try again.");
@@ -3080,7 +3080,7 @@ fn stderr_blames_the_metal_library(stderr: &str) -> bool {
 }
 
 /// The sentence a user reads instead of the Metal compiler output.
-const METAL_LIBRARY_HINT: &str = "This Mac could not prepare the graphics code of the LU Engine, so no model could load. Update the app and macOS to the newest version. Until then Ollama works as a backend, pick it in Settings, AI Backends.";
+const METAL_LIBRARY_HINT: &str = "This Mac could not prepare the graphics code of the PNY Engine, so no model could load. Update the app and macOS to the newest version. Until then Ollama works as a backend, pick it in Settings, AI Backends.";
 
 fn stderr_blames_the_model(stderr: &str) -> bool {
     const MARKERS: &[&str] = &[
@@ -3293,7 +3293,7 @@ const LOG_FILE_NOTE: &str =
 /// since the concept does not apply there regardless of what it reads.
 fn illegal_instruction_repair_sentence(module_count: Option<usize>, is_macos: bool) -> String {
     if is_macos {
-        return " The LU Engine on Mac is one single build for every Mac, and this processor does \
+        return " The PNY Engine on Mac is one single build for every Mac, and this processor does \
                  not have the instruction sets that build needs. Reinstalling would not change \
                  that."
             .to_string();
@@ -3360,7 +3360,7 @@ fn died_failure_hint(stderr: &str, backend_dir_too_long: bool, on_linux: bool) -
     } else if stderr_blames_the_metal_library(stderr) {
         format!(" {METAL_LIBRARY_HINT}")
     } else if let Some(arch) = stderr_names_an_unknown_architecture(stderr) {
-        format!(" The model file is a {arch} model, and this LU Engine does not know that architecture yet. Downloading it again will not help. Run it through Ollama, or pick another model.")
+        format!(" The model file is a {arch} model, and this PNY Engine does not know that architecture yet. Downloading it again will not help. Run it through Ollama, or pick another model.")
     } else if backend_dir_too_long {
         format!(" {}", long_install_path_hint())
     } else if stderr_blames_the_model(stderr) {
@@ -3436,7 +3436,7 @@ pub(crate) fn start_failure_message(
         let repair_sentence =
             illegal_instruction_repair_sentence(module_count, cfg!(target_os = "macos"));
         format!(
-            "The LU Engine exited immediately with an illegal-instruction fault. {missing_sentence} \
+            "The PNY Engine exited immediately with an illegal-instruction fault. {missing_sentence} \
              The app did not retry, since the same binary would fail the same way again.{repair_sentence} \
              LU Cloud or a custom endpoint (Settings, AI Backends) stay available in the meantime. \
              Check Settings, Troubleshoot for the CPU features line in the log."
@@ -3483,10 +3483,10 @@ pub(crate) fn start_failure_message(
         // offload. Once the second attempt has run on the processor by itself,
         // "set GPU Layers to 0" is advice the app has already taken, and
         // repeating it sends the user to a switch that will change nothing.
-        format!("The LU Engine started and exited again before it could serve on port {port}. It was tried twice. This looks like a graphics-card problem. Open Settings, LU Engine and set GPU Layers to 0 to run on the CPU, then try again.")
+        format!("The PNY Engine started and exited again before it could serve on port {port}. It was tried twice. This looks like a graphics-card problem. Open Settings, PNY Engine and set GPU Layers to 0 to run on the CPU, then try again.")
     } else if failure.died && stderr_blames_the_port(&failure.stderr) {
         format!(
-            "The LU Engine could not open port {port}. Another program holds it, or the port sits in a range this system has reserved. The app already tried the next free ports and got the same answer. Close that program or reboot, then try again."
+            "The PNY Engine could not open port {port}. Another program holds it, or the port sits in a range this system has reserved. The app already tried the next free ports and got the same answer. Close that program or reboot, then try again."
         )
     } else if failure.died {
         let hint = died_failure_hint(
@@ -3496,18 +3496,18 @@ pub(crate) fn start_failure_message(
         );
         match second {
             SecondAttempt::SameOffload => format!(
-                "The LU Engine started and exited again before it could serve on port {port}. It was tried twice.{hint}"
+                "The PNY Engine started and exited again before it could serve on port {port}. It was tried twice.{hint}"
             ),
             // The card has already been taken out of the picture once, so the
             // sentence says so: there is no setting left for this user to try,
             // and the next useful thing anyone can do is read the log.
             SecondAttempt::CpuOnly => format!(
-                "The LU Engine exited before serving on port {port}. Tried with GPU offload and again on CPU.{hint}{LOG_FILE_NOTE}"
+                "The PNY Engine exited before serving on port {port}. Tried with GPU offload and again on CPU.{hint}{LOG_FILE_NOTE}"
             ),
         }
     } else {
         format!(
-            "The LU Engine did not become healthy on port {port} within {}s (the budget scales with model size, and huge GGUFs can take minutes on a cold first load).",
+            "The PNY Engine did not become healthy on port {port} within {}s (the budget scales with model size, and huge GGUFs can take minutes on a cold first load).",
             budget.as_secs()
         )
     };
@@ -3534,7 +3534,7 @@ pub(crate) fn embed_start_failure_message(timeout_error: &str, stderr_tail: &str
     if stderr_blames_the_metal_library(stderr_tail) {
         // A40: the embeddings server is the same binary, so the same Metal
         // failure kills Document Chat. Same sentence, no shader dump.
-        return format!("The embeddings server of the LU Engine could not start. {METAL_LIBRARY_HINT}");
+        return format!("The embeddings server of the PNY Engine could not start. {METAL_LIBRARY_HINT}");
     }
     let hint = stderr_names_a_missing_system_library(stderr_tail)
         .map(|lib| missing_library_hint(&lib, cfg!(target_os = "linux")))
@@ -3758,7 +3758,7 @@ struct PreviousEngine {
 /// What `start_after_stop` hands up when the engine was stopped on request
 /// before the model had finished loading. `settle_switch` turns it into
 /// `stopped_answer`, so this sentence is for the log and never for a user.
-const STOPPED_WHILE_LOADING: &str = "The LU Engine was stopped while it was loading the model.";
+const STOPPED_WHILE_LOADING: &str = "The PNY Engine was stopped while it was loading the model.";
 
 /// What a start answers when it was stopped on request. `port` is the port
 /// that was asked for: nothing listens anywhere, and the next start names its
@@ -3883,7 +3883,7 @@ fn start_after_stop(
         // is a build from source, and gets the build steps (GH #207).
         engine_binary_error(&candidates, || {
             format!(
-                "The LU Engine program ({}) is missing from this installation. Reinstall PNY Assistant, or pick a different backend in Settings, AI Backends.",
+                "The PNY Engine program ({}) is missing from this installation. Reinstall PNY Assistant, or pick a different backend in Settings, AI Backends.",
                 sidecar_binary_name()
             )
         })
@@ -3922,7 +3922,7 @@ fn start_after_stop(
         }
     };
     if port != preferred_port {
-        tracing::warn!(target: "engine", wanted = preferred_port, port, "the preferred port is taken, the LU Engine moves");
+        tracing::warn!(target: "engine", wanted = preferred_port, port, "the preferred port is taken, the PNY Engine moves");
     }
     // The layer count, decided against the card instead of assumed (bugs u and
     // a). Only for the auto default: a number typed into Settings is the
@@ -4141,7 +4141,7 @@ fn start_after_stop(
     );
     let failure = match first {
         Ok(startup) => {
-            tracing::info!(target: "engine", port, attempt = 1, "the LU Engine is serving");
+            tracing::info!(target: "engine", port, attempt = 1, "the PNY Engine is serving");
             let free_after = if card_reading.as_ref().is_some_and(|r| r.devices > 1) {
                 crate::commands::gpu_roles::summed_engine_reading(&list_engine_devices(&binary, backend_dir.as_deref()))
                     .filter(|r| r.free)
@@ -4174,7 +4174,7 @@ fn start_after_stop(
         // The child did not die, it was stopped while it was loading (the
         // user switched away, went into Cloud, or closed the app). Every
         // retry below would start the model that was just unloaded.
-        tracing::info!(target: "engine", port, "the LU Engine was stopped while it was loading, no second attempt");
+        tracing::info!(target: "engine", port, "the PNY Engine was stopped while it was loading, no second attempt");
         return Err(STOPPED_WHILE_LOADING.to_string());
     }
 
@@ -4198,7 +4198,7 @@ fn start_after_stop(
             port,
             exit_code = failure.exit_code.unwrap_or_default(),
             signal = failure.signal.unwrap_or_default(),
-            "the LU Engine crashed with an illegal-instruction fault, skipping the pointless second attempt"
+            "the PNY Engine crashed with an illegal-instruction fault, skipping the pointless second attempt"
         );
         return Err(start_failure_message(&failure, port, deadline, SecondAttempt::SameOffload, backend_dir.as_deref()));
     }
@@ -4222,7 +4222,7 @@ fn start_after_stop(
             backend_dir.as_deref(),
         ) {
             Ok(startup) => {
-                tracing::warn!(target: "engine", port, "the LU Engine is serving without the image part");
+                tracing::warn!(target: "engine", port, "the PNY Engine is serving without the image part");
                 let mut answer = serve_or_heal_garbled(
                     state,
                     &binary,
@@ -4297,7 +4297,7 @@ fn start_after_stop(
         tracing::warn!(
             target: "engine",
             port = retry_port,
-            "the retry drops GPU offload and runs the LU Engine on the processor"
+            "the retry drops GPU offload and runs the PNY Engine on the processor"
         );
         build_server_args(model_path, &retry_tuning, retry_port, slot_dir, mmproj, None)
     } else if retry_port != port || slot_dropped {
@@ -4325,10 +4325,10 @@ fn start_after_stop(
                 tracing::warn!(
                     target: "engine",
                     port = retry_port,
-                    "the LU Engine is serving on the processor only, the graphics card was taken out after the first attempt died"
+                    "the PNY Engine is serving on the processor only, the graphics card was taken out after the first attempt died"
                 );
             } else {
-                tracing::info!(target: "engine", port = retry_port, attempt = 2, "the LU Engine is serving");
+                tracing::info!(target: "engine", port = retry_port, attempt = 2, "the PNY Engine is serving");
             }
             // R1-10: the first attempt's success path already runs the
             // sanity probe (bug a) through serve_or_heal_garbled; the retry
@@ -4421,7 +4421,7 @@ fn serve_or_heal_garbled(
     // processor without a word (fanezeu, Linux server without a Vulkan
     // driver). The probe below may still put a weightier sentence over it.
     if let Some(note) = engine_sanity::no_gpu_device_note(startup, gpu_layers_in(args), std::env::consts::OS) {
-        tracing::warn!(target: "engine", port, "the LU Engine found no graphics card it can use and serves on the processor");
+        tracing::warn!(target: "engine", port, "the PNY Engine found no graphics card it can use and serves on the processor");
         remember_sanity_note(state, note);
     }
     // Measured once, from what llama-server itself printed on its way up. A
@@ -4448,7 +4448,7 @@ fn serve_or_heal_garbled(
             // the wording says so instead of reading like a fault.
             let cpu_only = gpu_layers_in(&serving_args).unwrap_or_default() == 0;
             let msg = format!(
-                "the sanity probe did not get an answer to judge within its budget{}, the LU Engine is left as it is",
+                "the sanity probe did not get an answer to judge within its budget{}, the PNY Engine is left as it is",
                 if cpu_only { " (a cold CPU-only load can be slower than that on its own)" } else { "" }
             );
             tracing::info!(
@@ -4475,7 +4475,7 @@ fn serve_or_heal_garbled(
             matrix_cores,
             flash_attention_rung = no_matrix_cores,
             answer = %probe.sample,
-            "sanity probe on the LU Engine"
+            "sanity probe on the PNY Engine"
         );
         // `cpu_rung` is what the status line later reports as `cpuOnly`: the
         // processor rung is a fallback the user did not ask for, the flash
@@ -4487,7 +4487,7 @@ fn serve_or_heal_garbled(
                     target: "engine",
                     port,
                     verdict = engine_sanity::verdict_label(probe.verdict, probe.still_thinking),
-                    "the LU Engine answers unreadably without the graphics card, so the card is not the cause"
+                    "the PNY Engine answers unreadably without the graphics card, so the card is not the cause"
                 );
                 answer["garbled"] = serde_json::json!(true);
                 answer["note"] = serde_json::json!(engine_sanity::GARBLED_ON_CPU_NOTE);
@@ -4499,7 +4499,7 @@ fn serve_or_heal_garbled(
                     target: "engine",
                     port,
                     verdict = engine_sanity::verdict_label(probe.verdict, probe.still_thinking),
-                    "this card reports no matrix cores, restarting the LU Engine with Flash Attention off"
+                    "this card reports no matrix cores, restarting the PNY Engine with Flash Attention off"
                 );
                 (without_flash_attention(&serving), false)
             }
@@ -4508,7 +4508,7 @@ fn serve_or_heal_garbled(
                     target: "engine",
                     port,
                     verdict = engine_sanity::verdict_label(probe.verdict, probe.still_thinking),
-                    "the graphics card produced unreadable output, restarting the LU Engine on the processor"
+                    "the graphics card produced unreadable output, restarting the PNY Engine on the processor"
                 );
                 (on_the_processor(&serving), true)
             }
@@ -4559,7 +4559,7 @@ fn serve_or_heal_garbled(
             tracing::error!(
                 target: "engine",
                 port,
-                "the restart did not come up, bringing the first LU Engine back"
+                "the restart did not come up, bringing the first PNY Engine back"
             );
             let _ = spawn_engine_attempt(
                 state,
@@ -4716,7 +4716,7 @@ fn spawn_engine_attempt(
         Err(f) => {
             // Once, at once, on Vulkan. Only when that comes up was CUDA the
             // cause, and only then is CUDA left alone for this session.
-            tracing::warn!(target: "engine", port, stderr = %f.stderr, "the LU Engine did not start on CUDA, trying Vulkan");
+            tracing::warn!(target: "engine", port, stderr = %f.stderr, "the PNY Engine did not start on CUDA, trying Vulkan");
             let why = cu::failure_note(&f.stderr);
             let again = spawn_engine_process(state, binary, args, model_path, port, ctx, flags, backend_dir, None);
             if again.is_ok() {
@@ -4832,7 +4832,7 @@ fn spawn_engine_process(
         ctx = ctx.unwrap_or_default(),
         model_bytes = std::fs::metadata(model_path).map(|m| m.len()).unwrap_or(0),
         command = %command_line(binary, args),
-        "starting the LU Engine llama-server"
+        "starting the PNY Engine llama-server"
     );
     let mut cmd = crate::process_util::hidden_command(binary);
     // The key the engine answers to, in its environment (engine_key.rs).
@@ -4859,10 +4859,10 @@ fn spawn_engine_process(
         // twice, and llama.cpp's own pick keeps the first of two devices
         // with the same id, which is the Vulkan one (engine_cuda.rs).
         let devices = launch.devices.join(",");
-        tracing::info!(target: "engine", device = %devices, "the LU Engine runs on CUDA");
+        tracing::info!(target: "engine", device = %devices, "the PNY Engine runs on CUDA");
         cmd.args(["--device", devices.as_str()]);
     } else if let Some(device) = chat_engine_device(state, binary, backend_dir) {
-        tracing::info!(target: "engine", device = %device, "the LU Engine is pinned to the chat card");
+        tracing::info!(target: "engine", device = %device, "the PNY Engine is pinned to the chat card");
         cmd.args(["--device", device.as_str()]);
     }
     cmd.stdin(Stdio::null())
@@ -4902,7 +4902,7 @@ fn spawn_engine_process(
         Ok(c) => c,
         Err(e) => {
             let why = os_error::english(&e);
-            tracing::error!(target: "engine", port, reason = %why, "the LU Engine program could not be started at all");
+            tracing::error!(target: "engine", port, reason = %why, "the PNY Engine program could not be started at all");
             // K1-14 (3.0.1, review-longpath.md Auflage 3): a spawn failure
             // while the backend dir is STILL over the classic Windows
             // current-directory length limit despite apply_engine_backend_dir
@@ -4977,16 +4977,16 @@ fn spawn_engine_process(
             port,
             exit_code = code.map(|c| c.to_string()).unwrap_or_else(|| "none".into()),
             signal = signal.map(|s| s.to_string()).unwrap_or_else(|| "none".into()),
-            "the LU Engine exited before it served"
+            "the PNY Engine exited before it served"
         ),
         HealthWait::Stopped => {
-            tracing::info!(target: "engine", port, "the LU Engine was stopped on request before it served")
+            tracing::info!(target: "engine", port, "the PNY Engine was stopped on request before it served")
         }
         HealthWait::TimedOut => tracing::warn!(
             target: "engine",
             port,
             budget_s = health_timeout_for(model_path).as_secs(),
-            "the health budget ran out with the LU Engine still alive"
+            "the health budget ran out with the PNY Engine still alive"
         ),
     }
     if matches!(outcome, HealthWait::Ready) {
@@ -5244,12 +5244,12 @@ pub async fn list_bundled_models(
     .map_err(|e| format!("list_bundled_models task: {e}"))?
 }
 
-/// Which files go when the user deletes an LU Engine row: the GGUF itself, or
+/// Which files go when the user deletes an PNY Engine row: the GGUF itself, or
 /// every part of a gguf-split set, and only inside a folder the listing reads
 /// (the app's own models dir, or one named under Storage).
 ///
 /// .dan_48 (help chat, 2026-09-05, 2.6.7, GTX 1660 Ti with 6 GB): the
-/// Installed list had a bin on Ollama rows and none on LU Engine rows, and
+/// Installed list had a bin on Ollama rows and none on PNY Engine rows, and
 /// nothing on the page said where the file was, so a model PNY had downloaded
 /// could neither be deleted nor found. The path is judged after canonicalize,
 /// so a `..` that walks out of the folder is refused by where it lands.
@@ -5303,11 +5303,11 @@ pub(crate) fn gguf_delete_plan(path: &Path, roots: &[PathBuf]) -> Result<Vec<Pat
     Ok(with_part(parts))
 }
 
-/// Delete an LU Engine row's file(s). The loaded model is refused: on Windows
+/// Delete an PNY Engine row's file(s). The loaded model is refused: on Windows
 /// the mapped file cannot be removed while the engine holds it, and a delete
 /// that half works is worse than one that says why. The frontend stops the
 /// engine first when the row is the active one.
-/// C17: what Delete would take off the disk for an LU Engine row, without
+/// C17: what Delete would take off the disk for an PNY Engine row, without
 /// taking it: every file of the model (all parts of a split set, the image
 /// part) with its size. The same plan `delete_bundled_model` acts on, so the
 /// dialog cannot list other files than the ones that go.
@@ -5365,7 +5365,7 @@ pub async fn delete_bundled_model(
         #[cfg(desktop)]
         if loaded.as_deref().is_some_and(|l| same(l, &path)) {
             return Err(
-                "This model is loaded in the LU Engine right now. Stop the engine or switch to another model, then delete it.".to_string(),
+                "This model is loaded in the PNY Engine right now. Stop the engine or switch to another model, then delete it.".to_string(),
             );
         }
         #[cfg(mobile)]
@@ -5643,7 +5643,7 @@ pub(crate) fn scan_lmstudio_models(root: &Path) -> Vec<ImportCandidate> {
 /// Hard link src into dest_dir under the sanitized name. Deliberately no copy
 /// fallback: a copy would eat the disk twice for a 10 GB model, and the error
 /// tells the user the honest way out. That way out only holds because the
-/// import links into the LU Engine folder set under Storage when there
+/// import links into the PNY Engine folder set under Storage when there
 /// is one (see `import_dest_dir`): pointing that folder at the drive of the
 /// file is then what makes the next import work.
 pub(crate) fn import_model_file(src: &Path, dest_dir: &Path, name: &str) -> Result<PathBuf, String> {
@@ -5653,17 +5653,17 @@ pub(crate) fn import_model_file(src: &Path, dest_dir: &Path, name: &str) -> Resu
     let target = dest_dir.join(sanitize_model_file_name(name));
     if target.exists() {
         return Err(format!(
-            "A model named {} already exists in the LU Engine models folder",
+            "A model named {} already exists in the PNY Engine models folder",
             target.file_name().and_then(|s| s.to_str()).unwrap_or("?")
         ));
     }
     std::fs::hard_link(src, &target).map_err(|e| {
         format!(
-            "Could not link the model into the LU Engine folder ({e}). \
-             Linking needs the model file and the LU Engine folder on the same drive. \
-             Set the LU Engine folder (Settings, AI Backends, Storage) to a folder \
+            "Could not link the model into the PNY Engine folder ({e}). \
+             Linking needs the model file and the PNY Engine folder on the same drive. \
+             Set the PNY Engine folder (Settings, AI Backends, Storage) to a folder \
              on the drive of the model file and import again, or copy the file into the \
-             LU Engine folder yourself."
+             PNY Engine folder yourself."
         )
     })?;
     // A vision model without its projector loads and answers but cannot see, so
@@ -5684,7 +5684,7 @@ pub(crate) fn import_model_file(src: &Path, dest_dir: &Path, name: &str) -> Resu
 #[tauri::command]
 pub async fn list_importable_models(dest_dir: Option<String>) -> Result<serde_json::Value, String> {
     tokio::task::spawn_blocking(move || {
-        // Both folders count: a model imported before the LU Engine folder
+        // Both folders count: a model imported before the PNY Engine folder
         // was set sits in PNY's own folder and is still listed from there.
         let dests = [import_dest_dir(dest_dir.as_deref())?, builtin_models_dir()?];
         let home = dirs::home_dir().ok_or("Cannot resolve home directory")?;
@@ -5706,7 +5706,7 @@ pub async fn list_importable_models(dest_dir: Option<String>) -> Result<serde_js
     .map_err(|e| format!("list_importable_models task: {e}"))?
 }
 
-/// Where an import lands: the LU Engine folder the user set under Model
+/// Where an import lands: the PNY Engine folder the user set under Model
 /// Storage, else the app's own models dir. The set folder is where downloads
 /// go and what the listing reads, and it is the one folder the user can move
 /// to another drive, which is what the cross drive error tells him to do.
@@ -5715,7 +5715,7 @@ pub(crate) fn import_dest_dir(dest_dir: Option<&str>) -> Result<PathBuf, String>
         Some(dir) => {
             let dir = PathBuf::from(dir);
             std::fs::create_dir_all(&dir).map_err(|e| {
-                format!("Create LU Engine folder {}: {}", dir.display(), os_error::english(&e))
+                format!("Create PNY Engine folder {}: {}", dir.display(), os_error::english(&e))
             })?;
             Ok(dir)
         }
@@ -5738,7 +5738,7 @@ pub async fn pick_gguf_file() -> Result<Option<String>, String> {
     Ok(picked.map(|f| f.path().to_string_lossy().to_string()))
 }
 
-/// Link one candidate into the LU Engine folder (zero copy hard link).
+/// Link one candidate into the PNY Engine folder (zero copy hard link).
 /// The next list_bundled_models picks it up like any downloaded GGUF.
 #[tauri::command]
 pub async fn import_local_model(
@@ -5950,12 +5950,12 @@ pub(crate) fn engine_exit_note(exit: &SidecarExit) -> String {
     let label = exit_label(exit.code, exit.signal);
     let tail = "It starts again with your next message; details are in the log.";
     if let Some(hint) = stderr_exit_hint(&exit.stderr_tail) {
-        return format!("The LU Engine stopped unexpectedly ({label}). {hint} {tail}");
+        return format!("The PNY Engine stopped unexpectedly ({label}). {hint} {tail}");
     }
     let memory = if exit.signal == Some(9) { " A smaller model or a shorter context usually fixes this." } else { "" };
     match exit_meaning(exit.code, exit.signal) {
-        Some(meaning) => format!("The LU Engine stopped unexpectedly ({label}): {meaning}.{memory} {tail}"),
-        None => format!("The LU Engine stopped unexpectedly ({label}). {tail}"),
+        Some(meaning) => format!("The PNY Engine stopped unexpectedly ({label}): {meaning}.{memory} {tail}"),
+        None => format!("The PNY Engine stopped unexpectedly ({label}). {tail}"),
     }
 }
 
@@ -6072,7 +6072,7 @@ pub(crate) fn sidecar_gone_payload(sidecar: &str, port: u16, exit: &SidecarExit)
 ///
 /// Seen in the window on 01.12.2026 (A91): the start said that the engine's
 /// files do not belong together and what to do. Seconds later the watch had
-/// reaped the same child and its "The LU Engine stopped unexpectedly (exit
+/// reaped the same child and its "The PNY Engine stopped unexpectedly (exit
 /// code -1073741511)" took that sentence's place. Never waits for the gate.
 /// A child that dies after its start is found at the next look.
 fn watched_engine_exit(
@@ -6141,7 +6141,7 @@ fn stop_engine_locked(state: &AppState) -> bool {
     if let Some(mut engine) = guard.take() {
         let _ = engine.child.kill();
         let _ = engine.child.wait();
-        tracing::info!(target: "engine", port = engine.port, model = %engine.model_path, "the LU Engine was stopped");
+        tracing::info!(target: "engine", port = engine.port, model = %engine.model_path, "the PNY Engine was stopped");
         true
     } else {
         false
@@ -6227,7 +6227,7 @@ fn start_bundled_embed_blocking(
         target: "engine",
         port,
         command = %command_line(&binary, &embed_args),
-        "starting the LU Engine embeddings server"
+        "starting the PNY Engine embeddings server"
     );
     let mut cmd = crate::process_util::hidden_command(&binary);
     super::engine_key::apply(&mut cmd);
@@ -6312,7 +6312,7 @@ fn start_bundled_embed_blocking(
         ));
     }
 
-    tracing::info!(target: "engine", port, "the LU Engine embeddings server is serving");
+    tracing::info!(target: "engine", port, "the PNY Engine embeddings server is serving");
     Ok(serde_json::json!({
         "status": "started",
         "port": port,
@@ -6373,14 +6373,14 @@ pub(crate) fn stop_embed_locked(state: &AppState) -> bool {
     if let Some(mut embed) = guard.take() {
         let _ = embed.child.kill();
         let _ = embed.child.wait();
-        tracing::info!(target: "engine", port = embed.port, "the LU Engine embeddings server was stopped");
+        tracing::info!(target: "engine", port = embed.port, "the PNY Engine embeddings server was stopped");
         true
     } else {
         false
     }
 }
 
-// ── 3.0.8 (A2): the chat role's card for the LU Engine ─────────────────
+// ── 3.0.8 (A2): the chat role's card for the PNY Engine ─────────────────
 
 /// What the engine itself lists as its devices (`--list-devices`), started
 /// the way a real start is (its companion libraries next to it). Bounded: a
@@ -6475,13 +6475,13 @@ fn describe_gpu_roles_blocking(app: &AppHandle, state: &AppState) -> Result<Vec<
     let (args, note) = match (crate::commands::gpu_roles::chat_card(state), resolve_engine_binary(app)) {
         (None, _) => (vec![], None),
         (Some(_), _) if cfg!(target_os = "macos") => (vec![], None),
-        (Some(_), None) => (vec![], Some("The LU Engine is not installed.".into())),
+        (Some(_), None) => (vec![], Some("The PNY Engine is not installed.".into())),
         (Some(card), Some(binary)) => match pinned_chat_device(state, &binary, resolve_engine_backend_dir(app).as_deref()) {
             Some(d) => (vec!["--device".into(), d.id.clone()], None),
-            None => (vec![], Some(format!("The LU Engine lists no device called \"{}\", so it would use every card.", card.name))),
+            None => (vec![], Some(format!("The PNY Engine lists no device called \"{}\", so it would use every card.", card.name))),
         },
     };
-    out.push(RolePlan { service: "LU Engine".into(), env: env_of(&chat), args, note });
+    out.push(RolePlan { service: "PNY Engine".into(), env: env_of(&chat), args, note });
     out.push(RolePlan {
         service: "LM Studio".into(),
         env: vec![],
@@ -6658,7 +6658,7 @@ fn load_into(
         port, ctx = n_ctx, gpu_layers = plan.layers,
         model_bytes = std::fs::metadata(model_path).map(|m| m.len()).unwrap_or(0),
         model = %model_path,
-        "starting the LU Engine in-process"
+        "starting the PNY Engine in-process"
     );
     let up = inproc::launch_with_fallback(&inproc::LaunchRequest {
         kind: inproc::Kind::Chat,
@@ -6709,7 +6709,7 @@ fn load_into(
         image_part_note: None,
         stderr: None,
     });
-    tracing::info!(target: "engine", port, ctx = up.n_ctx, gpu_layers = up.gpu_layers, cpu_fallback = up.cpu_fallback, "the LU Engine is serving in-process");
+    tracing::info!(target: "engine", port, ctx = up.n_ctx, gpu_layers = up.gpu_layers, cpu_fallback = up.cpu_fallback, "the PNY Engine is serving in-process");
     Ok(answer)
 }
 
@@ -6787,7 +6787,7 @@ fn start_bundled_embed_blocking(
     if chat_went || state.bundled_embed.lock().map(|g| g.is_none()).unwrap_or(false) {
         return Err(inproc::MEMORY_DURING_LOAD_MESSAGE.to_string());
     }
-    tracing::info!(target: "engine", port, "the LU Engine embeddings server is serving in-process");
+    tracing::info!(target: "engine", port, "the PNY Engine embeddings server is serving in-process");
     Ok(serde_json::json!({
         "status": "started",
         "port": port,
@@ -6921,7 +6921,7 @@ mod phone_tests {
 
 #[cfg(test)]
 mod tests {
-    // .dan_48 (help chat, 2026-09-05): the bin on an LU Engine row. What it may
+    // .dan_48 (help chat, 2026-09-05): the bin on an PNY Engine row. What it may
     // and may not take with it is decided here, on real files.
     #[test]
     fn the_delete_plan_takes_the_gguf_or_the_whole_split_and_nothing_outside_the_folder() {
@@ -7439,7 +7439,7 @@ mod tests {
 
     #[test]
     fn a_loaded_audio_model_does_not_see_either() {
-        // Measured in the Mac app: LFM3-Audio loaded in the LU Engine was
+        // Measured in the Mac app: LFM3-Audio loaded in the PNY Engine was
         // listed with vision=true, because the loaded model answered with
         // "started with --mmproj".
         let dir = tempfile::tempdir().unwrap();
@@ -8334,7 +8334,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
             // the card and Metal is no name in GPU_BACKENDS.
             assert!(!msg.contains("set GPU Layers to 0"), "{msg}");
         }
-        let embed = embed_start_failure_message("LU Engine did not become healthy on port 8128 within 30s", METAL_LIBRARY_STDERR);
+        let embed = embed_start_failure_message("PNY Engine did not become healthy on port 8128 within 30s", METAL_LIBRARY_STDERR);
         assert!(embed.contains(METAL_LIBRARY_HINT), "{embed}");
         assert!(!embed.contains("program_source"), "{embed}");
         // Any other death still carries llama-server's own words.
@@ -8372,7 +8372,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         assert!(same.contains("set GPU Layers to 0"), "{same}");
 
         let cpu = start_failure_message(&out_of_memory, 8127, Duration::from_secs(60), SecondAttempt::CpuOnly, None);
-        assert!(cpu.contains("The LU Engine exited before serving on port 8127."), "{cpu}");
+        assert!(cpu.contains("The PNY Engine exited before serving on port 8127."), "{cpu}");
         assert!(cpu.contains("Tried with GPU offload and again on CPU."), "{cpu}");
         assert!(!cpu.contains("GPU Layers"), "the way out was already taken:\n{cpu}");
         assert!(cpu.contains("Settings, Troubleshoot"), "{cpu}");
@@ -8611,7 +8611,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
                 .unwrap_or("")
                 .to_string()
         };
-        let rueckfall = block_ab("the restart did not come up, bringing the first LU Engine back");
+        let rueckfall = block_ab("the restart did not come up, bringing the first PNY Engine back");
         assert!(
             !rueckfall.contains("GARBLED_ON_CPU_NOTE"),
             "the restart that never came up still claims a CPU measurement: {rueckfall}"
@@ -8621,7 +8621,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
             "the restart that never came up says nothing at all: {rueckfall}"
         );
         let aufgegeben = block_ab(
-            "the LU Engine answers unreadably without the graphics card, so the card is not the cause",
+            "the PNY Engine answers unreadably without the graphics card, so the card is not the cause",
         );
         assert!(
             aufgegeben.contains("GARBLED_ON_CPU_NOTE"),
@@ -10365,7 +10365,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         assert_eq!(exit.code, None);
         assert!(exit.stderr_tail.ends_with("ROCm error: out of memory"), "{exit:?}");
         let note = engine_exit_note(&exit);
-        assert!(note.starts_with("The LU Engine stopped unexpectedly (signal 6, SIGABRT). The graphics card ran out of memory."), "{note}");
+        assert!(note.starts_with("The PNY Engine stopped unexpectedly (signal 6, SIGABRT). The graphics card ran out of memory."), "{note}");
         assert!(note.contains("ran out of memory"), "{note}");
         let payload = sidecar_gone_payload(SIDECAR_ENGINE, port, &exit);
         assert_eq!(payload["signal"], 6);
@@ -10415,7 +10415,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         let exit = SidecarExit { code: Some(1), signal: None, stderr_tail: "something".into(), embed: false };
         assert_eq!(
             engine_exit_note(&exit),
-            "The LU Engine stopped unexpectedly (exit code 1). It starts again with your next message; details are in the log.",
+            "The PNY Engine stopped unexpectedly (exit code 1). It starts again with your next message; details are in the log.",
         );
     }
 
@@ -11006,7 +11006,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         // does not come up. Not after a stop.
         let heal = body_of("fn serve_or_heal_garbled(");
         let asked = heal.find("if stop_was_requested(state) {").expect("the sanity restart no longer asks whether it was stopped");
-        let back = heal.find("bringing the first LU Engine back").expect("the sanity restart no longer puts the first engine back");
+        let back = heal.find("bringing the first PNY Engine back").expect("the sanity restart no longer puts the first engine back");
         assert!(asked < back, "the first engine is put back before the stop is asked about");
 
         // The requests from outside set the mark, the start's own stops do not.
@@ -11816,11 +11816,11 @@ srv    llama_server: exiting due to model loading error";
         // Same sidecar, same loader, same missing package. Document Chat used
         // to answer this with the raw stderr tail alone.
         let msg = embed_start_failure_message(
-            "LU Engine did not become healthy on port 8128 within 60s",
+            "PNY Engine did not become healthy on port 8128 within 60s",
             "pny-llama-server: error while loading shared libraries: libgomp.so.1: cannot open shared object file: No such file or directory",
         );
         assert!(msg.contains("libgomp.so.1"), "{msg}");
-        assert!(msg.contains("A system library the LU Engine needs is missing"), "{msg}");
+        assert!(msg.contains("A system library the PNY Engine needs is missing"), "{msg}");
         // The engine's own last words survive for a bug report.
         assert!(msg.contains("cannot open shared object file"), "{msg}");
         // No port or retry wording from the chat path: this one refuses a
@@ -11830,7 +11830,7 @@ srv    llama_server: exiting due to model loading error";
         // Negative control: an ordinary slow load keeps the plain message and
         // gains no packaging advice.
         let slow = embed_start_failure_message(
-            "LU Engine did not become healthy on port 8128 within 60s",
+            "PNY Engine did not become healthy on port 8128 within 60s",
             "load_tensors: loading model tensors",
         );
         assert!(!slow.contains("A system library"), "{slow}");
@@ -12040,7 +12040,7 @@ srv    llama_server: exiting due to model loading error";
         let src = store.path().join("m.gguf");
         std::fs::write(&src, b"w").unwrap();
         let err = import_model_file(&src, &dest.path().join("gone"), "m").unwrap_err();
-        assert!(err.contains("LU Engine folder (Settings, AI Backends, Storage)"), "{err}");
+        assert!(err.contains("PNY Engine folder (Settings, AI Backends, Storage)"), "{err}");
         assert!(!err.contains("Move the models folder"), "{err}");
     }
 }
