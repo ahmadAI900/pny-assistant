@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * Finding N6 (Android review): the notice "LU cannot read your saved chats" had
+ * Finding N6 (Android review): the notice "PNY cannot read your saved chats" had
  * no way to try again, so after the phone had room again it stayed until a
  * restart. It carries "Try again" now, like the other storage notices.
  *

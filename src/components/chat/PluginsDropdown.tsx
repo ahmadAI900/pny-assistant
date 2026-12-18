@@ -197,7 +197,7 @@ export function PluginsDropdown({
           // `data-active`, weil „ein Plugin laeuft" kein Auf-/Zu-Zustand
           // des Menues ist und deshalb nicht in `aria-expanded` gehoert.
           data-active={anyPluginActive || undefined}
-          className="lu-control lu-control--icon relative"
+          className="pny-control pny-control--icon relative"
         >
           <Plug size={11} />
           {triggerDot}
@@ -207,14 +207,14 @@ export function PluginsDropdown({
           onClick={() => setMenuOpen(!open)}
           aria-expanded={open}
           data-active={anyPluginActive || undefined}
-          className="lu-control relative"
+          className="pny-control relative"
         >
           {triggerDot}
           <Plug size={10} />
           <span className="@max-[26rem]:sr-only">Plugins</span>
           {anyPluginActive && (
             <div className="flex gap-0.5">
-              {createOn && <div data-testid="plugins-dot-create" className="w-1 h-1 rounded-full bg-lu-accent" />}
+              {createOn && <div data-testid="plugins-dot-create" className="w-1 h-1 rounded-full bg-pny-accent" />}
               {reaOn && <div data-testid="plugins-dot-rea" className="w-1 h-1 rounded-full bg-teal-400" />}
               {neuronsOn && <div data-testid="plugins-dot-neurons" className="w-1 h-1 rounded-full bg-sky-400" />}
               {/* Rosa, nicht mehr Bernstein: die vier Punkte sind Kategorien,
@@ -233,7 +233,7 @@ export function PluginsDropdown({
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setMenuOpen(false)} />
-          <div ref={menuRef} style={menu.style} className={`absolute right-0 z-50 w-56 rounded-lg lu-elevated py-1.5 overflow-y-auto scrollbar-thin ${menu.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
+          <div ref={menuRef} style={menu.style} className={`absolute right-0 z-50 w-56 rounded-lg pny-elevated py-1.5 overflow-y-auto scrollbar-thin ${menu.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
 
             {/* Chat Tools are always on since 3.0.7 (lib/chat-tools-reach.ts):
                 no switch here any more. Every plugin is one row of the same
@@ -246,7 +246,7 @@ export function PluginsDropdown({
               <PluginRow
                 testId="plugins-create"
                 icon={Sparkles}
-                onColor="text-lu-accent"
+                onColor="text-pny-accent"
                 name="Create"
                 mark={<BetaMark feature="create-in-chat" />}
                 line="image · video · music · voice"
@@ -410,7 +410,7 @@ export function PluginsDropdown({
                             className={`flex items-center gap-1 px-1.5 py-0.5 rounded cursor-grab active:cursor-grabbing transition-colors ${dragFrom === i ? 'opacity-50' : 'hover:bg-purple-500/5'}`}
                           >
                             <GripVertical size={9} className="shrink-0 text-gray-400" />
-                            <span className="lu-hud-num w-3 shrink-0 t-micro text-purple-500 dark:text-purple-400">{i + 1}</span>
+                            <span className="pny-hud-num w-3 shrink-0 t-micro text-purple-500 dark:text-purple-400">{i + 1}</span>
                             <span className="flex-1 min-w-0 truncate t-micro text-gray-600 dark:text-gray-300" title={displayModelName(name)}>{label}</span>
                             <button
                               disabled={i === 0}
@@ -475,7 +475,7 @@ export function PluginsDropdown({
                           >
                             {/* GH #200: the place in the round, where the dot was. */}
                             {on && (
-                              <span data-testid="group-participant-place" aria-hidden="true" className={`lu-hud-num w-3 shrink-0 t-micro ${m.unavailable ? 'text-gray-400' : 'text-purple-500 dark:text-purple-400'}`}>
+                              <span data-testid="group-participant-place" aria-hidden="true" className={`pny-hud-num w-3 shrink-0 t-micro ${m.unavailable ? 'text-gray-400' : 'text-purple-500 dark:text-purple-400'}`}>
                                 {groupModels.indexOf(m.name) + 1}
                               </span>
                             )}

@@ -45,14 +45,14 @@ test.use({
 })
 
 test('dictation', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   const rec = await Rec.boot(page, 'dictation', 'Dictate in the chat', {
     mode: 'local',
     tauri: { platform: 'windows', replyChunks: 14, replyChunkDelayMs: 600, assistantReply: 'A short list for a weekend hike: water, snacks, a map, a warm layer and a small first aid kit.' },
     initScript: () => {
       type Bridge = { invoke: (cmd: string, args: unknown) => Promise<unknown> }
-      const w = window as unknown as { __TAURI_INTERNALS__: Bridge; __luTake?: number }
+      const w = window as unknown as { __TAURI_INTERNALS__: Bridge; __pnyTake?: number }
       const bridge = w.__TAURI_INTERNALS__
       const invoke = bridge.invoke
       const takes = ['Write a short packing list for a weekend hike', 'Add a rain jacket']
@@ -61,8 +61,8 @@ test('dictation', async ({ page }) => {
       bridge.invoke = (cmd, args) => {
         if (cmd === 'whisper_status') return Promise.resolve({ available: true, backend: 'faster-whisper' })
         if (cmd === 'transcribe') {
-          // The spec sets __luTake before the second take.
-          if ((w.__luTake ?? 0) !== take) { take = w.__luTake ?? 0; calls = 0 }
+          // The spec sets __pnyTake before the second take.
+          if ((w.__pnyTake ?? 0) !== take) { take = w.__pnyTake ?? 0; calls = 0 }
           const words = takes[take].split(' ')
           calls += 1
           const n = Math.min(words.length, calls * 2 + (take === 0 ? 2 : 1))
@@ -109,7 +109,7 @@ test('dictation', async ({ page }) => {
   rec.hold(0.8)
 
   rec.scene('While the answer still runs, the microphone is free for the next take.')
-  await page.evaluate(() => { (window as unknown as { __luTake: number }).__luTake = 1 })
+  await page.evaluate(() => { (window as unknown as { __pnyTake: number }).__pnyTake = 1 })
   await rec.click(page.getByRole('button', { name: 'Start voice input' }), {
     dur: 0.6, after: 0.2,
     until: () => expect(page.getByRole('button', { name: 'Stop recording' })).toBeVisible(),

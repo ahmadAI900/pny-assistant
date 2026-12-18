@@ -59,7 +59,7 @@ export interface ActiveContext {
    * Die gespeicherte Wahl, die ueber dem laufenden Fenster des Servers lag und
    * darauf geklemmt wurde (0 oder fehlend = nichts geklemmt). Nur der eigene
    * OpenAI-kompatible Endpunkt kennt diesen Fall: Ollama, LM Studio und der
-   * LU-Motor laden bei einer Wahl neu, ein fremder Server nicht.
+   * PNY-Motor laden bei einer Wahl neu, ein fremder Server nicht.
    */
   clampedFrom?: number
   /**
@@ -132,7 +132,7 @@ export function remoteWindowSource(
   max: number,
 ): ContextSource {
   if (resolved) return resolved
-  return providerId === 'lu-cloud' && max > 0 ? 'probe' : 'guess'
+  return providerId === 'pny-cloud' && max > 0 ? 'probe' : 'guess'
 }
 
 /**
@@ -217,7 +217,7 @@ export async function resolveModelContext(model: string, use: WindowUse, k: Cont
       // GH #166: a stand in is no ceiling. A server that named no length
       // (KoboldCpp behind its Ollama emulation) got a picker that ended at
       // the 4096 stand in. 0 opens the whole list, and `maxUnknown` makes
-      // the picker say that LU cannot check the values.
+      // the picker say that PNY cannot check the values.
       modelMax: info.known ? info.max : 0,
       maxUnknown: !info.known,
       autoWindow: ollamaWindowFor(use, info.max),
@@ -297,7 +297,7 @@ export async function resolveModelContext(model: string, use: WindowUse, k: Cont
     if (info.loaded || info.max) {
       const loaded = info.loaded ?? 0
       const max = info.max ?? loaded
-      // Not loaded: the next load LU starts asks for this model's own
+      // Not loaded: the next load PNY starts asks for this model's own
       // pick (GH #168), or the auto window. The shared Ollama override
       // is not LM Studio's number.
       const saved = savedLmStudioContext({ contextWindowByModel: k.byModel }, model)
@@ -365,7 +365,7 @@ export async function resolveModelContext(model: string, use: WindowUse, k: Cont
   // C77: an OpenAI-compatible endpoint (it has a per model window key) that
   // did not say its window. A window the server named is never overridden
   // from here: the cascade clamps a pick to it anyway.
-  const modelWindowKey = providerId !== 'lu-cloud' && cloudClient?.contextWindowKey ? cloudClient.contextWindowKey(cloudId) : ''
+  const modelWindowKey = providerId !== 'pny-cloud' && cloudClient?.contextWindowKey ? cloudClient.contextWindowKey(cloudId) : ''
   const modelWindowSettable = !!modelWindowKey && !!cloudResolved && (cloudResolved.source === 'guess' || cloudResolved.source === 'user')
   return {
     provider: 'cloud',
@@ -435,8 +435,8 @@ export function useActiveContextWindow(reloadTick = 0, model?: string): ActiveCo
   const [reloadBump, setReloadBump] = useState(0)
   useEffect(() => {
     const onReloaded = () => setReloadBump((b) => b + 1)
-    window.addEventListener('lu-context-reloaded', onReloaded)
-    return () => window.removeEventListener('lu-context-reloaded', onReloaded)
+    window.addEventListener('pny-context-reloaded', onReloaded)
+    return () => window.removeEventListener('pny-context-reloaded', onReloaded)
   }, [])
 
   useEffect(() => {

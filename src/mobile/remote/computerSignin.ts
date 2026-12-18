@@ -1,14 +1,14 @@
 /**
- * "Sign in with my computer" (PROTOKOLL 15, LU 3.0.7).
+ * "Sign in with my computer" (PROTOKOLL 15, PNY 3.0.7).
  *
- * The phone gets its OWN session of the LU account the computer is signed
+ * The phone gets its OWN session of the PNY account the computer is signed
  * in with. No token of the computer ever comes to the phone:
  *   1. The phone asks the computer through the sealed channel
  *      (`POST /remote-api/signin/request`). The computer asks its user
  *      ("Sign this phone in ...?", up to 2 minutes) and, on yes, fetches a
  *      one time code at lu-labs.ai that is bound to this phone's Ed25519 key.
  *   2. Rust signs that code with the phone's key (`remote_sealed_signin`,
- *      domain `lu-remote-v1/signin`). Rust signs only a code that came out
+ *      domain `pny-remote-v1/signin`). Rust signs only a code that came out
  *      of the channel, never one this file names.
  *   3. The phone redeems: `POST https://lu-labs.ai/api/device-signin/redeem`
  *      with `{code, time, signature}` and gets `{token_hash, type, plan}`.
@@ -100,7 +100,7 @@ function headerOf(headers: unknown, name: string): string | null {
 
 export const SIGNIN_TEXT = {
   denied: 'Sign in was not allowed on your computer.',
-  desktopSignedOut: 'LU on your computer is not signed in. Sign in there first, then try again.',
+  desktopSignedOut: 'PNY on your computer is not signed in. Sign in there first, then try again.',
   pending: 'Your computer is already asking. Answer it there.',
   unavailable: 'Your computer could not get a sign in code right now. Try again in a moment.',
   notAllowed: 'This phone is not allowed to ask your computer for that. Pair it again.',
@@ -109,7 +109,7 @@ export const SIGNIN_TEXT = {
   rateLimited: (s: number) => `Too many tries. Wait ${s > 90 ? `${Math.ceil(s / 60)} minutes` : `${s} seconds`}, then try again.`,
   /** The computer asked its user too often in a short time (3 per phone, 10 in all, per 10 minutes). */
   desktopRateLimited: (s: number) => `Your computer was asked too often. Wait ${s > 90 ? `${Math.ceil(s / 60)} minutes` : `${s} seconds`}, then try again.`,
-  badRequest: 'The sign in could not be read. Update LU on this phone and on your computer.',
+  badRequest: 'The sign in could not be read. Update PNY on this phone and on your computer.',
   unreachable: 'LU Cloud cannot be reached. Check your connection and try again.',
   server: 'LU Cloud did not sign this phone in. Try again in a moment.',
   off: 'Sign in with your computer is not available in this version of the app.',

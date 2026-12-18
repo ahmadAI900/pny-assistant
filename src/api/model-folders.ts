@@ -1,5 +1,5 @@
 /**
- * Read-only questions about the model folders LU does NOT own.
+ * Read-only questions about the model folders PNY does NOT own.
  *
  * Deliberately separate from `detectProviderModelPath` in discover.ts: that
  * one asks the backend for a DOWNLOAD TARGET and the backend creates the

@@ -2,7 +2,7 @@
 /**
  * B28 (3.0.9): Discord .molot, 28.10.2026, "a preview while the video
  * renders, to stop early". ComfyUI can send a picture per sampling step, but
- * it starts with previews off, LU never asked for them, and the desktop's
+ * it starts with previews off, PNY never asked for them, and the desktop's
  * socket proxy dropped every binary frame. Now a video run asks for them in
  * its own prompt (extra_data.preview_method), the frame reaches the page, and
  * the waiting area shows the newest one.
@@ -53,11 +53,11 @@ describe('the preview frame', () => {
 describe('the prompt asks ComfyUI for previews', () => {
   beforeEach(() => { fetched.bodies.length = 0 })
   it('with previewMethod the prompt carries extra_data.preview_method', async () => {
-    await submitWorkflow({ '1': { class_type: 'SaveImage', inputs: {} } }, 'lu-x', { previewMethod: 'auto' })
-    expect(fetched.bodies[0]).toMatchObject({ client_id: 'lu-x', extra_data: { preview_method: 'auto' } })
+    await submitWorkflow({ '1': { class_type: 'SaveImage', inputs: {} } }, 'pny-x', { previewMethod: 'auto' })
+    expect(fetched.bodies[0]).toMatchObject({ client_id: 'pny-x', extra_data: { preview_method: 'auto' } })
   })
   it('without it nothing changes for a picture', async () => {
-    await submitWorkflow({ '1': { class_type: 'SaveImage', inputs: {} } }, 'lu-x')
+    await submitWorkflow({ '1': { class_type: 'SaveImage', inputs: {} } }, 'pny-x')
     expect(fetched.bodies[0]).not.toHaveProperty('extra_data')
   })
   it('Create asks for it on a video run, follows the previews and drops the last one at the end', () => {

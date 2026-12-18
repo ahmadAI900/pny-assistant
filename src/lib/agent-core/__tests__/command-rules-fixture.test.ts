@@ -1,7 +1,7 @@
 /**
  * The "Always allow" matcher exists twice: here (lib/agent-core/command-rules.ts)
  * and in Rust (src-tauri/src/agent_approval.rs), which decides with it while
- * LU's approval guard is on (314). Both read this one fixture, so neither can
+ * PNY's approval guard is on (314). Both read this one fixture, so neither can
  * change its answers alone. The Rust half:
  * `the_rule_matcher_answers_the_shared_fixture_like_typescript`.
  */

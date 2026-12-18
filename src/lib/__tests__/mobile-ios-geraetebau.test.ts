@@ -82,8 +82,8 @@ describe('Geraete-Bau ohne Signatur: das Skript', () => {
   })
 
   it('scheitert, wenn kein Archiv mit Programm entstanden ist, und prueft es sonst', () => {
-    expect(sh).toContain('ARCHIV="src-tauri/gen/apple/build/locally-uncensored_iOS.xcarchive"')
-    expect(sh).toMatch(/if \[ ! -x "\$APP\/LU" \]; then[\s\S]*?exit 1/)
+    expect(sh).toContain('ARCHIV="src-tauri/gen/apple/build/pny-assistant_iOS.xcarchive"')
+    expect(sh).toMatch(/if \[ ! -x "\$APP\/PNY" \]; then[\s\S]*?exit 1/)
     expect(sh).toContain('scripts/mobile/ios/pruefe-geraete-paket.sh" "$ARCHIV"')
   })
 
@@ -138,7 +138,7 @@ describe('Geraete-Bau ohne Signatur: die Paketpruefung', () => {
 
   it('prueft, welche Entitlements-Datei xcodebuild fuer das Geraet aufloest', () => {
     expect(sh).toMatch(/-sdk iphoneos[^\n]*-showBuildSettings/)
-    expect(sh).toContain('"locally-uncensored_iOS/LU-Geraet.entitlements"')
+    expect(sh).toContain('"pny-assistant_iOS/PNY-Geraet.entitlements"')
     expect(sh).toContain('com.apple.developer.kernel.increased-memory-limit')
   })
 
@@ -161,7 +161,7 @@ describe('Required-Reason-APIs: Skript und Manifest', () => {
   })
 
   it('das Manifest erklaert, was im Geraete-Bau vom 08.10.2026 vorkommt', () => {
-    const manifest = read('src-tauri/gen/apple/locally-uncensored_iOS/PrivacyInfo.xcprivacy')
+    const manifest = read('src-tauri/gen/apple/pny-assistant_iOS/PrivacyInfo.xcprivacy')
     const reasons = (cat: string): string[] => {
       const m = manifest.match(
         new RegExp(`<string>NSPrivacyAccessedAPICategory${cat}</string>\\s*<key>NSPrivacyAccessedAPITypeReasons</key>\\s*<array>([\\s\\S]*?)</array>`),
@@ -234,15 +234,15 @@ describe('Pruefliste fuer das echte iPhone', () => {
       'Hintergrund 1 Stunde': /eine Stunde/,
       'Hintergrund-Download': /Sperre das iPhone/,
       'Flugmodus': /Flugmodus/,
-      'Mikrofon': /LU records your voice/,
+      'Mikrofon': /PNY records your voice/,
       'Stummschalter': /Stummschalter/,
       'Anruf': /Anruf waehrend des Vorlesens/,
       'Google': /Continue with Google/,
       'GitHub': /Continue with GitHub/,
-      'geschlossene App': /wische die Karte von LU nach oben weg/,
+      'geschlossene App': /wische die Karte von PNY nach oben weg/,
       'Teilen-Blatt': /Teilen-Blatt/,
       'Fotos': /Save to Photos/,
-      'lokales Netz': /LU connects to LU on your own computer/,
+      'lokales Netz': /PNY connects to PNY on your own computer/,
       'Dynamic Island': /Dynamic Island/,
       'Home-Knopf': /Home-Knopf/,
       'Querformat': /Querformat/,
@@ -267,7 +267,7 @@ describe('Pruefliste fuer das echte iPhone', () => {
   it('die Diagnose-Seite, auf die sie sich stuetzt, steht als Anforderung an die Mobile-Shell', () => {
     expect(existsSync(join(root, WUENSCHE))).toBe(true)
     const w = read(WUENSCHE)
-    for (const k of ['Device', 'Memory available to LU', 'Storage free', 'Accelerator', 'Last speed', 'Run engine self test', 'Copy report']) {
+    for (const k of ['Device', 'Memory available to PNY', 'Storage free', 'Accelerator', 'Last speed', 'Run engine self test', 'Copy report']) {
       expect(w, k).toContain(k)
     }
     // Was die Liste an Knoepfen der Diagnose nennt, muss dort gefordert sein.

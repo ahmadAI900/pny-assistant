@@ -132,10 +132,10 @@ export interface SummariserRow extends CompactModelMeta {
  * is. Every local model gets null.
  */
 export function standInSummariser(activeModel: string, rows: readonly SummariserRow[]): SummariserRow | null {
-  if (!activeModel.startsWith('lu-cloud::')) return null
+  if (!activeModel.startsWith('pny-cloud::')) return null
   const chat = rows.find((r) => r.name === activeModel)
   if (!chat || chat.thinkMode !== 'always' || effortChoices(chat.effortLevels).length > 0) return null
-  const name = `lu-cloud::${CLOUD_SUMMARISER_ID}`
+  const name = `pny-cloud::${CLOUD_SUMMARISER_ID}`
   if (name === activeModel) return null
   const stand = rows.find((r) => r.name === name)
   if (!stand || stand.thinkMode === 'always') return null

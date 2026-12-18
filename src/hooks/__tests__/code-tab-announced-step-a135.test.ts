@@ -39,7 +39,7 @@ import { _resetCreditLedger } from '../../lib/agent-core/credit-ledger'
 import { ANNOUNCEMENT_CONTINUE_STEER } from '../../lib/unfinished-announcement'
 import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 
-const MODEL = 'lu-cloud::direct/deepseek-v4.1-flash'
+const MODEL = 'pny-cloud::direct/deepseek-v4.1-flash'
 const ANNOUNCE = 'The page skeleton is in place.\n\n## STAGE 2 CONTINUED: CSS styling'
 let bodies: Array<{ messages: Array<{ role: string; content: unknown }> }> = []
 let answerWith: (i: number) => Response
@@ -70,7 +70,7 @@ beforeEach(() => {
   useTodoStore.setState({ byConversation: {}, updatedAt: {} })
   useToolAuditStore.setState({ entries: {} })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
-  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
+  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } } }))
   useModelStore.setState({ models: [], activeModel: MODEL })
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
     if (!String(input).includes('/chat/completions')) return new Response('{}', { status: 200 })

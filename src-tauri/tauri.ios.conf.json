@@ -1,14 +1,15 @@
 {
-  "version": "3.1.8",
+  "version": "0.1.0",
   "build": {
-    "beforeBuildCommand": "VITE_LU_BUILD_TARGET=mobile npm run build",
-    "beforeDevCommand": "VITE_LU_BUILD_TARGET=mobile npm run dev"
+    "beforeBuildCommand": "VITE_PNY_BUILD_TARGET=mobile npm run build",
+    "beforeDevCommand": "VITE_PNY_BUILD_TARGET=mobile npm run dev"
   },
-  "identifier": "com.purpledoubled.lu",
+  "productName": "PNY Assistant",
+  "identifier": "com.pny.assistant",
   "app": {
     "windows": [
       {
-        "title": "LU",
+        "title": "PNY Assistant",
         "visible": true,
         "dragDropEnabled": false,
         "disableInputAccessoryView": true,
@@ -24,7 +25,7 @@
     "resources": [],
     "iOS": {
       "minimumSystemVersion": "17.0",
-      "bundleVersion": "30108001"
+      "bundleVersion": "1"
     }
   },
   "plugins": {
@@ -33,7 +34,7 @@
       "mobile": [
         {
           "scheme": [
-            "lu"
+            "pny"
           ],
           "appLink": false
         }

@@ -4,7 +4,7 @@
  * The Neurons row under Plugins (3.1.0, David 08.11.2026): Neurons on and off
  * like the other plugins, its window opening as it turns on, and Rust's
  * switch following the row (useNeuronPluginSync) without restarting the
- * engine at a start of LU when nothing changed.
+ * engine at a start of PNY when nothing changed.
  *
  * Run: npx vitest run src/components/chat/__tests__/plugins-menu-has-neurons.test.tsx
  */

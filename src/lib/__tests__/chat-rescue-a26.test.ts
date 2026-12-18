@@ -1,13 +1,13 @@
 /**
  * A26 (3.1.0): the restore hint at every start.
  *
- * LU-Admin, on 3.0.10: "Your backup holds N chats that are not in your chat
+ * PNY-Admin, on 3.0.10: "Your backup holds N chats that are not in your chat
  * list. Restore them?" came back at every start. The backup keeps every chat
  * that leaves the list (that is how perrt's chats were saved), a deleted chat
  * counted as missing, and Dismiss kept only the count: the next deleted chat
  * made the count larger and the hint was back.
  *
- * Since C46 a chat deleted while LU runs is noted and not offered. What A26
+ * Since C46 a chat deleted while PNY runs is noted and not offered. What A26
  * adds: the dismissal holds the ids (it lasts until a chat goes missing that
  * was not offered then), a 3.0.10 dismissal is carried over once, and the
  * backup can be cleared and opened from Settings.

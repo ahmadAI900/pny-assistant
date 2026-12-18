@@ -2,7 +2,7 @@
  * C69 (3.1.0): DeepSeek R1 and its distills get no system message.
  *
  * Discord, deepseek-r1:14b on Ollama: a plain "hi" got pages of thinking
- * ABOUT LU's system prompt ("so I want to figure out how to solve this
+ * ABOUT PNY's system prompt ("so I want to figure out how to solve this
  * problem where a model is supposed to be running solely for the user…")
  * and no answer. R1 was trained without system prompts, and DeepSeek's own
  * model card says to leave the system prompt out and put every instruction
@@ -10,7 +10,7 @@
  * Ollama `deepseek-r1:*` tags) inherit that.
  *
  * So, for these models only, on the wire only:
- *   * LU's own lines (the chat base role and the house rules from
+ *   * PNY's own lines (the chat base role and the house rules from
  *     lib/system-prompt.ts) are left out. They are what the model chewed on,
  *     and they are not the user's words.
  *   * Whatever else the system message carried (a persona, an agent role, a
@@ -46,13 +46,13 @@ export function isR1StyleModel(model: string | null | undefined): boolean {
     || /(^|[^a-z0-9])r1-1776(?![0-9])/.test(n)
 }
 
-/** LU's own lines, longest first so a whole block goes before its parts. */
-const LU_LINES = [CHAT_BASE_SYSTEM_PROMPT, HOUSE_RULES, HOUSE_CONDUCT, HOUSE_SCOPE, CHAT_BASE_ROLE]
+/** PNY's own lines, longest first so a whole block goes before its parts. */
+const PNY_LINES = [CHAT_BASE_SYSTEM_PROMPT, HOUSE_RULES, HOUSE_CONDUCT, HOUSE_SCOPE, CHAT_BASE_ROLE]
 
-/** The system text without LU's own lines. Empty when that was all of it. */
-export function withoutLuLines(system: string): string {
+/** The system text without PNY's own lines. Empty when that was all of it. */
+export function withoutPnyLines(system: string): string {
   let out = system
-  for (const line of LU_LINES) out = out.split(line).join('')
+  for (const line of PNY_LINES) out = out.split(line).join('')
   return out.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
 }
 
@@ -73,7 +73,7 @@ export function foldSystemForR1<T extends Roled>(model: string | null | undefine
   if (!isR1StyleModel(model) || messages[0]?.role !== 'system') return messages
   const system = typeof messages[0].content === 'string' ? messages[0].content : ''
   const rest = messages.slice(1)
-  const kept = withoutLuLines(system)
+  const kept = withoutPnyLines(system)
   if (!kept) return rest
 
   const block = `${OPEN}\n${kept}\n${CLOSE}`

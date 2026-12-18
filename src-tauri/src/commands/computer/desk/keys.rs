@@ -131,7 +131,7 @@ pub fn parse_chord(input: &str) -> Result<Chord, String> {
     if modifier(last).is_some() {
         return Err("A chord needs one key after the modifiers, for example ctrl+c.".to_string());
     }
-    let key = key(last).ok_or_else(|| format!("\"{last}\" is not a key LU knows. Use names such as enter, tab, escape, delete, up, f5 or a single character."))?;
+    let key = key(last).ok_or_else(|| format!("\"{last}\" is not a key PNY knows. Use names such as enter, tab, escape, delete, up, f5 or a single character."))?;
     Ok(Chord { modifiers, key })
 }
 

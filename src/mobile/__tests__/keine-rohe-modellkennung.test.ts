@@ -151,7 +151,7 @@ export function rawIdsInText(rel: string, source: string): Hit[] {
       const before = line.slice(0, m.index)
       if (/(?:data-[\w-]+|testid|key|id|href|src|to)=\{?`[^`]*$/.test(before)) continue
       // A text that is itself an id, a key or an address: "openai::<file>", "price:<model>", a route.
-      if (/::\s*$|`(?:price|model|chat|task|lu-[\w-]*):[^`]*$|\/[\w/-]*$/.test(before)) continue
+      if (/::\s*$|`(?:price|model|chat|task|pny-[\w-]*):[^`]*$|\/[\w/-]*$/.test(before)) continue
       found(m[1])
     }
     // A JSX text: >{id}< or a line that is only {id}.

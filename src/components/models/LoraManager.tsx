@@ -23,7 +23,7 @@ export interface LoraRow {
   name: string
   /** Bytes on disk, 0 when the size probe could not answer. */
   size: number
-  /** C41: the name the user gave it in LU. The file keeps its own. */
+  /** C41: the name the user gave it in PNY. The file keeps its own. */
   label?: string
   /** C41: the user's note (trigger words, a strength that works). */
   note?: string
@@ -167,7 +167,7 @@ export function LoraManager({ rows, total, searchQuery, onDelete, onInfo, onGetN
         icon={<Layers size={28} />}
         title="No LoRAs installed yet"
         action={(
-          <button onClick={onGetNew} className="lu-primary lu-control">
+          <button onClick={onGetNew} className="pny-primary pny-control">
             <Layers size={ICON_SM} /> Get new LoRAs
           </button>
         )}
@@ -192,7 +192,7 @@ export function LoraManager({ rows, total, searchQuery, onDelete, onInfo, onGetN
               key={row.name}
               data-testid="lora-row"
               onContextMenu={rowMenu.open(row.name)}
-              className="lu-tile flex items-center gap-3 px-3.5 py-2.5"
+              className="pny-tile flex items-center gap-3 px-3.5 py-2.5"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
@@ -201,7 +201,7 @@ export function LoraManager({ rows, total, searchQuery, onDelete, onInfo, onGetN
                     // The ink in the light: the edge colour that stood here
                     // reaches 3.37:1 on a light row, enough for a border and
                     // not for a word.
-                    <span className="shrink-0 px-1.5 py-0.5 rounded t-micro border border-lu-accent/30 bg-lu-accent-soft text-lu-accent-ink dark:text-lu-accent">
+                    <span className="shrink-0 px-1.5 py-0.5 rounded t-micro border border-pny-accent/30 bg-pny-accent-soft text-pny-accent-ink dark:text-pny-accent">
                       Character
                     </span>
                   )}
@@ -217,7 +217,7 @@ export function LoraManager({ rows, total, searchQuery, onDelete, onInfo, onGetN
                 onEdit={onEdit}
                 onToggleHidden={onToggleHidden}
                 onReveal={onReveal}
-                buttonClass="lu-control lu-control--icon lu-control--outline shrink-0"
+                buttonClass="pny-control pny-control--icon pny-control--outline shrink-0"
                 iconSize={ICON_SM}
               />
               {onInfo && (
@@ -225,7 +225,7 @@ export function LoraManager({ rows, total, searchQuery, onDelete, onInfo, onGetN
                   onClick={() => onInfo(row.name)}
                   title="Details"
                   aria-label={`Details of ${row.name}`}
-                  className="lu-control lu-control--icon lu-control--outline shrink-0"
+                  className="pny-control pny-control--icon pny-control--outline shrink-0"
                 >
                   <Info size={ICON_SM} />
                 </button>
@@ -234,7 +234,7 @@ export function LoraManager({ rows, total, searchQuery, onDelete, onInfo, onGetN
                 onClick={() => onDelete(row.name)}
                 title="Delete"
                 aria-label={`Delete ${row.name}`}
-                className="lu-control lu-control--icon lu-control--outline shrink-0"
+                className="pny-control pny-control--icon pny-control--outline shrink-0"
               >
                 <Trash2 size={ICON_SM} />
               </button>

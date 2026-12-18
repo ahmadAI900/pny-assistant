@@ -1,5 +1,5 @@
 // B7 — system_health Tauri command. Returns a structured probe of every
-// local backend LU cares about plus a couple of host facts, so the
+// local backend PNY cares about plus a couple of host facts, so the
 // Settings → Troubleshoot panel can render an "everything in one
 // glance" diagnostic. Each probe is bounded by a short HTTP timeout and
 // classified into one of `ok` / `unreachable` / `timeout` / `not_installed`
@@ -58,7 +58,7 @@ pub struct HostFacts {
     pub cpu_count: u32,
     /// Total physical memory, in GB rounded to 1 decimal.
     pub ram_gb: f64,
-    /// Free disk space on the LU install drive, in GB.
+    /// Free disk space on the PNY install drive, in GB.
     pub disk_free_gb: f64,
     /// Total VRAM of the (highest-memory) NVIDIA GPU, in GB rounded to 1
     /// decimal. `None` when nvidia-smi is absent / non-NVIDIA GPU / probe
@@ -282,7 +282,7 @@ fn parse_nvidia_vram_csv(s: &str) -> Option<(f64, f64)> {
 /// fine since this is one local subprocess, but we still hide the console
 /// window on Windows so it doesn't flash.
 fn query_nvidia_vram() -> Option<(f64, f64)> {
-    // K14: a foreign vendor CLI, never something LU bundles.
+    // K14: a foreign vendor CLI, never something PNY bundles.
     let mut cmd = crate::process_util::foreign_system_command("nvidia-smi");
     cmd.args([
         "--query-gpu=memory.total,memory.free",

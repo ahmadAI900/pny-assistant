@@ -1,7 +1,7 @@
 // LU Cloud account panel (Settings → General). Signed out: inline
 // email+password sign-in/sign-up. Signed in: email, tier, credits/token
 // meters, manage-subscription (system browser), sign out. Enabling the cloud
-// axis everywhere else (Create backend toggle, lu-cloud chat provider) hangs
+// axis everywhere else (Create backend toggle, pny-cloud chat provider) hangs
 // off the cloudAuthStore this panel drives via useCloudAuth.
 
 import { useRef, useState } from 'react'
@@ -206,7 +206,7 @@ export function AccountPanel() {
     return (
       <form onSubmit={submit} className="space-y-2">
         <p className="text-[0.7rem] text-gray-600 dark:text-gray-400">
-          Sign in to render images, video and chat on LU's cloud GPUs. Local features never need an account.
+          Sign in to render images, video and chat on PNY's cloud GPUs. Local features never need an account.
         </p>
         <input
           type="email"
@@ -231,11 +231,11 @@ export function AccountPanel() {
           <button
             type="submit"
             disabled={busy || !email || !password}
-            className="lu-primary flex items-center gap-1.5 px-3 py-1.5 rounded text-[0.7rem] disabled:opacity-40 transition-colors"
+            className="pny-primary flex items-center gap-1.5 px-3 py-1.5 rounded text-[0.7rem] disabled:opacity-40 transition-colors"
           >
             {busy ? <Loader2 size={11} className="animate-spin" /> : (
               /* Monogram, not the stock cloud glyph. Der Knopf traegt jetzt in
-                 BEIDEN Modi die Akzentflaeche mit dunklem Text (.lu-primary),
+                 BEIDEN Modi die Akzentflaeche mit dunklem Text (.pny-primary),
                  also muss das Monogramm auch in beiden Modi dunkel sein —
                  vorher kippte es mit dem Modus, weil der Knopf das tat. */
               <img

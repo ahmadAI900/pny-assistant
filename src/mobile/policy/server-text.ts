@@ -24,7 +24,7 @@ type Switches = Pick<StorePolicy, 'pricingWords' | 'externalLinks' | 'unfiltered
 const BUYING =
   /\b(?:plans?|upgrad\w*|buy|buys|buying|bought|subscri\w+|pricing|price|prices|priced|invoices?|checkout|bill|bills|billed|billing|purchas\w*|pay|pays|paid|paying|payments?|top[ -]?ups?|get more|premium|memberships?|free trial|monthly|yearly|annual(?:ly)?|redeem\w*|coupons?|discounts?|promo codes?|refunds?|refunded|charge|charges|charged|renew\w*|refill\w*)\b|\b(?:per|a|each|every) (?:month|year)\b|[$\u20ac\u00a3]\s?\d|\b\d+(?:[.,]\d+)?\s?(?:usd|eur|dollars?|euros?)\b|\b(?:add|adds|get|gets|need|needs)\s+(?:\w+\s+){0,2}credits?\b|\bmore credits\b|\baccount with credits\b/i
 /** The website and every other address: a store build opens the four legal links itself and names no other place. */
-const PLACE = /lu-labs\.ai|\bhttps?:\/\/|\bwww\.|\bwebsites?\b|\bweb ?app\b|\bdashboard\b/i
+const PLACE = /pny-labs\.ai|\bhttps?:\/\/|\bwww\.|\bwebsites?\b|\bweb ?app\b|\bdashboard\b/i
 /** The routed id of a model, and the id of a hosted model as its maker writes it ("maker/Model-8B"). */
 const MODEL_ID = /\b[a-z][\w-]*::[\w./-]+|\b[a-z][\w.-]*\/[\w.-]*\d[\w.-]*/i
 

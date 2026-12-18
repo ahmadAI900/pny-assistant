@@ -2,7 +2,7 @@
  * The context window a person picked for one LM Studio model.
  *
  * GH #168: "256K · max" was picked for an LM Studio model, the main model was
- * switched away and back, and LU loaded it again with 16384. Two things were
+ * switched away and back, and PNY loaded it again with 16384. Two things were
  * wrong. The picker wrote the pick only into `contextWindowOverride`, a single
  * number for every model and the same field Settings calls "Context window
  * (Ollama)", so a pick for LM Studio also changed the num_ctx of every Ollama
@@ -11,7 +11,7 @@
  *
  * Now the pick is saved per model, in `contextWindowByModel` under
  * `lmstudio|<id>` (the custom server picks live there too, under
- * `<baseUrl>|<id>`, so the keys cannot meet), and every load LU starts on its
+ * `<baseUrl>|<id>`, so the keys cannot meet), and every load PNY starts on its
  * own reads it back. Auto removes the entry.
  *
  * A size picked before 3.0.7 lives only in the shared override and is not
@@ -47,7 +47,7 @@ export function withLmStudioPick(
 }
 
 /**
- * The window to ask LM Studio for when LU loads the model by itself.
+ * The window to ask LM Studio for when PNY loads the model by itself.
  *
  * @param saved      `savedLmStudioContext`, 0 = Auto
  * @param modelMax   the model row's `contextLength`, else 0

@@ -46,7 +46,7 @@ vi.mock('../../../api/discover', () => ({
   detectProviderModelPath: vi.fn(async () => ''),
   startModelDownloadToPath: (url: string, dir: string, filename: string, bytes?: number, sha?: string) =>
     startModelDownloadToPath(url, dir, filename, bytes, sha),
-  luEngineDownloadDir: vi.fn(async () => '/fake/models'),
+  pnyEngineDownloadDir: vi.fn(async () => '/fake/models'),
 }))
 vi.mock('../../../api/engine', () => ({
   activateBuiltinModel: (name: string) => activateBuiltinModel(name),

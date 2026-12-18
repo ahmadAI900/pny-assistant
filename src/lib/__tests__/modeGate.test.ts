@@ -1,6 +1,6 @@
 /**
  * E4 (Discord bug-reports 2026-08-09): flipping the Cloud
- * switch to Local with no local model installed left the lu-cloud model
+ * switch to Local with no local model installed left the pny-cloud model
  * silently active, and every chat kept billing cloud credits. The send path
  * now refuses any model from the wrong mode via modelOutOfMode, and the
  * AppShell reselect clears the selection when the new mode has no fallback.
@@ -19,12 +19,12 @@ const here = dirname(fileURLToPath(import.meta.url))
 const read = (rel: string) => readFileSync(resolve(here, rel), 'utf8')
 
 describe('modelOutOfMode: the money gate predicate', () => {
-  it('blocks a lu-cloud model while the switch says Local (the reported bug)', () => {
-    expect(modelOutOfMode('lu-cloud::moonshotai/Kimi-K3', 'local')).toBe(true)
+  it('blocks a pny-cloud model while the switch says Local (the reported bug)', () => {
+    expect(modelOutOfMode('pny-cloud::moonshotai/Kimi-K3', 'local')).toBe(true)
   })
 
   it('NEGATIVE CONTROL: the same cloud model is fine in Cloud mode', () => {
-    expect(modelOutOfMode('lu-cloud::moonshotai/Kimi-K3', 'cloud')).toBe(false)
+    expect(modelOutOfMode('pny-cloud::moonshotai/Kimi-K3', 'cloud')).toBe(false)
   })
 
   it('blocks local models in Cloud mode (symmetric guard)', () => {
@@ -65,7 +65,7 @@ describe('wiring: the gate sits at the choke points', () => {
     // itself, not on the shape of the call site.
     const src = read('../../components/layout/AppShell.tsx')
     expect(src).toContain('if (pick.change) setActiveModel(pick.next)')
-    const cloudOnly = [{ name: 'lu-cloud::glm-5.3', type: 'text', provider: 'lu-cloud' }]
-    expect(pickForMode('lu-cloud::glm-5.3', cloudOnly, 'local')).toMatchObject({ change: true, next: null })
+    const cloudOnly = [{ name: 'pny-cloud::glm-5.3', type: 'text', provider: 'pny-cloud' }]
+    expect(pickForMode('pny-cloud::glm-5.3', cloudOnly, 'local')).toMatchObject({ change: true, next: null })
   })
 })

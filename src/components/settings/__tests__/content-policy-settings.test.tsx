@@ -132,7 +132,7 @@ describe('ContentPolicySettings', () => {
     const text = document.body.textContent ?? ''
     expect(text).toMatch(/Material involving minors is refused on every request\./)
     expect(text).toMatch(/Uploading photographs of real people without their consent is not allowed\./)
-    // LU has no technical check on photos of real adults, so no sentence may claim one.
+    // PNY has no technical check on photos of real adults, so no sentence may claim one.
     expect(text).not.toMatch(/photographs? of real[^.]*\b(refused|rejected|blocked|detected)\b/i)
   })
 

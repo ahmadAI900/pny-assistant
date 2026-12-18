@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * R13D Nebenfund 1, zweite Runde. Eigner am 21.09.2026: "die LU engine missing
+ * R13D Nebenfund 1, zweite Runde. Eigner am 21.09.2026: "die PNY engine missing
  * meldung ist schon wieder im prompt fenster! NICHTS im prompt fenster! verstau
  * das ordentlich wo es gut aussieht. eventuell im model dropdown ganz oben oder
  * so."

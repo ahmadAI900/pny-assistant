@@ -388,7 +388,7 @@ describe('ssrfSafeGet gegen echte Server', () => {
   it('reicht die Kopfzeilen des Aufrufers an jeden Sprung durch', async () => {
     const { response } = await ssrfSafeGet(
       `http://hop0.test:${hop0.port}/ende`,
-      { headers: { 'User-Agent': 'LU-Test/1.0' } },
+      { headers: { 'User-Agent': 'PNY-Test/1.0' } },
       deps(),
     )
     expect(response.statusCode).toBe(200)

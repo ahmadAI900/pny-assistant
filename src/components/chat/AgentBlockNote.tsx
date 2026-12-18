@@ -15,7 +15,7 @@ const BTN =
  *
  * No buttons for a closed place, for a turn from the paired phone or a
  * watcher, or when the card was made without a desktop to answer it
- * (`offer` is null then). The entry comes from LU's gate code only.
+ * (`offer` is null then). The entry comes from PNY's gate code only.
  */
 export function AgentBlockNote({ toolCallId }: { toolCallId: string }) {
   const entry = useAgentBlockStore((s) => s.entries[toolCallId])
@@ -82,7 +82,7 @@ export function AgentBlockNote({ toolCallId }: { toolCallId: string }) {
               disabled={busy}
               onClick={(e) => void run(e, 'folder')}
               data-testid="agent-block-allow-folder"
-              title={`Adds ${offer!.folder} to the folders of this chat. LU asks once in a window of the system.`}
+              title={`Adds ${offer!.folder} to the folders of this chat. PNY asks once in a window of the system.`}
               className={BTN}
             >
               Allow this folder for this chat
@@ -94,7 +94,7 @@ export function AgentBlockNote({ toolCallId }: { toolCallId: string }) {
               disabled={busy}
               onClick={(e) => void run(e, 'computer')}
               data-testid="agent-block-whole-computer"
-              title="Turns off the agent sandbox for every chat. LU asks in a window of the system first."
+              title="Turns off the agent sandbox for every chat. PNY asks in a window of the system first."
               className={BTN}
             >
               Work on whole computer

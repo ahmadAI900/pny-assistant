@@ -11,10 +11,10 @@ import { appModules, type AppWindow } from './support/ui'
  * transcript. The session state is set directly, without a voice loop; the
  * talk against the real one is voice-session-live.spec.ts.
  *
- * LU_VOICE_SHOTS=<folder> also writes pictures of each state.
+ * PNY_VOICE_SHOTS=<folder> also writes pictures of each state.
  */
 
-const SHOTS = process.env.LU_VOICE_SHOTS
+const SHOTS = process.env.PNY_VOICE_SHOTS
 const screen = (name: string) => readFileSync(resolve(process.cwd(), 'e2e/fixtures/computer-task', name)).toString('base64')
 const SCREENS = ['01-editor.jpg', '02-save-dialog.jpg', '03-saved.jpg'].map(screen)
 
@@ -93,8 +93,8 @@ for (const look of LOOKS) {
     // shimmer (3.1.0, tool steps in plain words) and three dots.
     const writing = view.locator('[data-tool="file_write"]')
     await expect(writing).toHaveAttribute('data-status', 'running')
-    await expect(writing.locator('.lu-tool-shimmer')).toHaveText('Writing shopping.txt')
-    await expect(writing.locator('.lu-band-dot')).toHaveCount(3)
+    await expect(writing.locator('.pny-tool-shimmer')).toHaveText('Writing shopping.txt')
+    await expect(writing.locator('.pny-band-dot')).toHaveCount(3)
     await shot(page, `02-tool-writing-${look.tag}`)
 
     await play(page, [
@@ -113,7 +113,7 @@ for (const look of LOOKS) {
     await play(page, [{ type: 'bot-silent' }])
     await expect(status).toHaveText('Listening')
 
-    // A screen task: the status names the step, the card shows what LU saw.
+    // A screen task: the status names the step, the card shows what PNY saw.
     await play(page, [
       { type: 'user-text', text: 'Now save my note on the screen.', final: true },
       { type: 'tool-running', id: 'call-3', name: 'computer_task', args: { goal: 'Save the note' } },
@@ -208,12 +208,12 @@ for (const look of LOOKS) {
     await boot(page, look)
     await page.getByTestId('voice-view').getByRole('button', { name: 'Voice settings' }).click()
     const dialog = page.getByRole('dialog', { name: 'Voice settings' })
-    await expect(dialog).toHaveClass(/lu-dialog/)
+    await expect(dialog).toHaveClass(/pny-dialog/)
     await expect(dialog.getByRole('button', { name: 'Close' })).toBeVisible()
-    for (const name of ['Repair', 'Uninstall']) await expect(dialog.getByRole('button', { name })).toHaveClass(/lu-dialog-btn/)
+    for (const name of ['Repair', 'Uninstall']) await expect(dialog.getByRole('button', { name })).toHaveClass(/pny-dialog-btn/)
     await shot(page, `08-voice-settings-${look.tag}`)
     await dialog.getByRole('button', { name: 'Uninstall' }).click()
-    await expect(dialog.getByRole('button', { name: 'Remove' })).toHaveClass(/lu-dialog-btn-danger/)
+    await expect(dialog.getByRole('button', { name: 'Remove' })).toHaveClass(/pny-dialog-btn-danger/)
     await shot(page, `09-voice-settings-uninstall-${look.tag}`)
     await page.keyboard.press('Escape')
     await expect(dialog).toHaveCount(0)

@@ -2,13 +2,13 @@
 # Prueft, dass ein Handy-Paket den langen Produktnamen nicht traegt.
 #
 # Aufruf:  scripts/mobile/release/pruefe-name-im-paket.sh [--alles] <paket> [paket ...]
-#          <paket>  ein APK, AAB oder IPA (wird entpackt), ein Ordner LU.app,
+#          <paket>  ein APK, AAB oder IPA (wird entpackt), ein Ordner PNY.app,
 #                   ein beliebiger Ordner, oder eine einzelne Datei (das
-#                   iOS-Programm LU, eine Android-Bibliothek .so)
+#                   iOS-Programm PNY, eine Android-Bibliothek .so)
 #          --alles  zeigt auch die erlaubten Stellen einzeln
 # Ende 0:  kein unerlaubter Fund. Ende 1: mindestens einer. Ende 2: falscher Aufruf.
 #
-# Die Handy-Apps heissen ueberall nur "LU". Die Oberflaeche haelt der
+# Die Handy-Apps heissen ueberall nur "PNY". Die Oberflaeche haelt der
 # Store-Waechter (Regel "product name"). Dieses Skript liest, was er nicht
 # sieht: das Programm selbst. Eine automatische Store-Pruefung liest es auch.
 #
@@ -22,7 +22,7 @@
 set -euo pipefail
 
 HIER="$(cd "$(dirname "$0")" && pwd)"
-ERLAUBT="${LU_NAME_ERLAUBT:-$HIER/name-im-paket.erlaubt}"
+ERLAUBT="${PNY_NAME_ERLAUBT:-$HIER/name-im-paket.erlaubt}"
 ALLES=0
 PAKETE=()
 for ARG in "$@"; do
@@ -47,7 +47,7 @@ for WERKZEUG in strings perl unzip; do
   fi
 done
 
-ARBEIT="$(mktemp -d "${TMPDIR:-/tmp}/lu-name.XXXXXX")"
+ARBEIT="$(mktemp -d "${TMPDIR:-/tmp}/pny-name.XXXXXX")"
 trap 'rm -rf "$ARBEIT"' EXIT
 
 # Liest Zeilen "datei<TAB>text", nimmt die erlaubten Stellen heraus und

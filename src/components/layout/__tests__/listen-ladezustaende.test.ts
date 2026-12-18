@@ -136,23 +136,23 @@ describe('die Skelette tragen die Geometrie der Liste, die kommt', () => {
   it('die Kachel-Huelle stimmt mit der echten Kachel ueberein', () => {
     // Die echte Kachel steht in ModelTiles.tsx. Radius und Rand schreibt sie
     // seit dem Redesign vom Oktober 2026 nicht mehr selbst aus, sie traegt die
-    // Hausflaeche `.lu-tile` (index.css) und p-3.5. Das Skelett muss dieselbe
+    // Hausflaeche `.pny-tile` (index.css) und p-3.5. Das Skelett muss dieselbe
     // Flaeche und dasselbe Mass tragen, sonst springt die Kachel beim Laden.
     const tile = read('components', 'models', 'ModelTiles.tsx')
-    expect(tile).toMatch(/lu-tile relative flex h-full flex-col p-3\.5/)
+    expect(tile).toMatch(/pny-tile relative flex h-full flex-col p-3\.5/)
     const s = skeleton('ModelGridSkeletonMac')
-    expect(s).toContain('lu-tile')
+    expect(s).toContain('pny-tile')
     expect(s).toContain('p-3.5')
     expect(s).not.toContain('rounded-xl border')
   })
 
   it('die klassische Kachel-Huelle stimmt mit der klassischen Kachel ueberein', () => {
     // Windows und Linux: das Mass von vor dem Redesign (p-3), die Flaeche
-    // seit dem 10.10.2026 dieselbe wie auf dem Mac (`.lu-tile`).
+    // seit dem 10.10.2026 dieselbe wie auf dem Mac (`.pny-tile`).
     const tile = read('components', 'models', 'skin', 'ClassicTiles.tsx')
-    expect(tile).toMatch(/'lu-tile relative p-3'/)
+    expect(tile).toMatch(/'pny-tile relative p-3'/)
     const s = skeleton('ModelGridSkeletonClassic')
-    expect(s).toContain('lu-tile')
+    expect(s).toContain('pny-tile')
     expect(s).toMatch(/(?<![\w.-])p-3(?![\w.-])/)
     expect(s).not.toContain('p-3.5')
   })
@@ -219,7 +219,7 @@ describe('die Bewegung erbt die Ausnahme, statt eine neue zu brauchen', () => {
     expect(SKELETONS).toContain('animate-pulse')
     // Ein eigenes `@keyframes` in dieser Datei gaebe es gar nicht — aber ein
     // eigener Klassenname, der in index.css ein Keyframe bekaeme, schon.
-    expect(SKELETONS).not.toMatch(/animation|keyframes|lu-skeleton|shimmer/i)
+    expect(SKELETONS).not.toMatch(/animation|keyframes|pny-skeleton|shimmer/i)
   })
 
   it('und index.css nimmt `animate-pulse` ausdruecklich von der Kuerzung aus', () => {

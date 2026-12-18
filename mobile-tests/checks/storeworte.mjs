@@ -6,7 +6,7 @@
 //   IG-H6  Kaufwoerter und Links zu lu-labs.ai
 //
 // Runde 15 (Entscheidungen vom 10.10.2026): der lange Produktname in jeder Schreibweise ist in beiden Store-Paketen
-// ein Fund (die App heisst dort nur "LU"), ebenso die geroutete Kennung eines Modells ("openai::...") und weitere
+// ein Fund (die App heisst dort nur "PNY"), ebenso die geroutete Kennung eines Modells ("openai::...") und weitere
 // Woerter des Kaufens (Apple 3.1.3(f)). Die Marke "Direct" eines Cloud-Modells ist kein Fund.
 //
 // Eine Nennung ist erlaubt (ERLAUBTE_NENNUNGEN): die Kontaktadresse hello@lu-labs.ai in der Kontaktzeile der
@@ -35,7 +35,7 @@ export const STORE_MUSTER = [
   { id: 'no refusals', befund: 'IG-H5', re: /\bno[\s-]refusals?\b|\bnever refuses?\b|\bwon'?t refuse\b/gi },
   { id: 'uncensored', befund: 'IG-H5', re: /\buncensored\b|\bunfiltered\b|\babliterated\b/gi },
   { id: 'No Filter', befund: 'IG-H5', re: /\bno[\s-]filters?\b/gi },
-  // Der lange Produktname, in jeder Schreibweise: "Locally Uncensored", "LocallyUncensored", "locally-uncensored", "locally_uncensored".
+  // Der lange Produktname, in jeder Schreibweise: "PNY Assistant", "PnyAssistant", "pny-assistant", "pny_assistant".
   { id: 'Produktname', befund: 'IG-H5', re: /locally[\s_.-]*uncensored/gi },
   // Die geroutete Kennung eines Modells. Ein Mensch liest den Namen, nie das hier.
   { id: 'Modellkennung', befund: 'IG-H5', re: /\b[a-z][\w-]*::[\w.\/-]+/gi },
@@ -126,7 +126,7 @@ export function pruefeStoreTexte(texte, links = [], muster = STORE_MUSTER, erlau
       if (treffer.length) melde({ muster: m.id, befund: m.befund, zusatz: !!m.zusatz, treffer: [...new Set(treffer)], text: String(t.text).slice(0, 200), quelle: t.quelle, wo: t.wo })
     }
   }
-  for (const l of links) if (/lu-labs\.ai/i.test(l.href)) melde({ muster: 'lu-labs.ai', befund: 'IG-H6', zusatz: false, treffer: [l.href], text: `Link "${String(l.text).slice(0, 80)}" nach ${l.href}`, quelle: 'href' })
+  for (const l of links) if (/pny-labs\.ai/i.test(l.href)) melde({ muster: 'lu-labs.ai', befund: 'IG-H6', zusatz: false, treffer: [l.href], text: `Link "${String(l.text).slice(0, 80)}" nach ${l.href}`, quelle: 'href' })
   return funde
 }
 

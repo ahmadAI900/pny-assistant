@@ -228,7 +228,7 @@ mod tests {
             ] {
                 assert!(auth.resolve_access(cmd, "main", "main", &remote(url)).is_none(), "{cmd} from {url}");
             }
-            for window in ["lu-browser", "computer-glow", "someone-else"] {
+            for window in ["pny-browser", "computer-glow", "someone-else"] {
                 assert!(auth.resolve_access(cmd, window, window, &Origin::Local).is_none(), "{cmd} in {window}");
                 assert!(auth.resolve_access(cmd, window, window, &remote("https://example.com/")).is_none());
             }

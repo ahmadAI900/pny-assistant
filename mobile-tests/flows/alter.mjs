@@ -7,12 +7,12 @@
 // Beide Antworten werden gespielt, jede auf frischen App-Daten:
 //   Nein  fragt ein zweites Mal ("You said you are under 18 ..."). "Go back" fuehrt zur Frage zurueck,
 //         nichts ist gespeichert (ein Neustart fragt wieder). Erst "Yes, I am under 18" fuehrt auf
-//         "LU is for adults" und bleibt dort, auch nach einem Neustart. Die Sperrseite hat keinen Knopf.
+//         "PNY is for adults" und bleibt dort, auch nach einem Neustart. Die Sperrseite hat keinen Knopf.
 //   Ja    laesst herein, fuer immer: Nach einem Neustart fragt die App nicht wieder
 //
 // Der Fluss loescht dafuer zweimal die App-Daten. Er laeuft deshalb nur mit
 // FRISCH=1 und nur auf einem Geraet, das einem allein gehoert. Welches Preset
-// ein Bau traegt, legt der Bau fest (VITE_LU_STORE_PRESET): Am Geraet prueft ein
+// ein Bau traegt, legt der Bau fest (VITE_PNY_STORE_PRESET): Am Geraet prueft ein
 // Lauf genau ein Preset, fuer drei Presets braucht es drei Pakete. In der
 // Vorschau schaltet der Schalter ?store= um, dort laufen alle drei.
 //
@@ -72,7 +72,7 @@ export async function alter({ d, config, laufDir }, env = process.env) {
     const preset = vorgabe ?? config.storePreset
     if (preset === 'open') continue
 
-    await f.schritt(`nein-${name}`, `Antwort Nein: "LU is for adults", auch nach einem Neustart (${name})`, async () => {
+    await f.schritt(`nein-${name}`, `Antwort Nein: "PNY is for adults", auch nach einem Neustart (${name})`, async () => {
       if (!(await f.istDa(S.alter.frage))) await frisch(vorgabe)
       // Runde 10: das erste Nein speichert nichts. Zurueck, Neustart, und die Frage steht wieder da.
       await f.tap(S.alter.nein)

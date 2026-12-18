@@ -11,7 +11,7 @@ import { cloudSwitch } from '../support/cloud-mock'
 //    video", "Detail" with Draft, Standard, Fine, "Cut out the background",
 //    "Drop a picture of one object".
 //  - lib/three/three-d-models.ts threeDControlFacts: in the cloud the model
-//    cuts out the object itself (no switch); the local lane has LU's own
+//    cuts out the object itself (no switch); the local lane has PNY's own
 //    cutout switch and a detail step.
 //  - components/three/ModelViewer.tsx: the 3D view turns by itself until it is
 //    touched ("Drag to turn. Scroll to zoom."), Color, Clay, Wireframe, and the
@@ -32,8 +32,8 @@ import { cloudSwitch } from '../support/cloud-mock'
 //  2. The cloud run: /api/jobs/upload keeps the picture, POST /api/jobs books
 //     job-3d-1, which has succeeded at the first look and serves chair.glb.
 //     chair.glb is a real TRELLIS.2 result of chair.png from the C3D cloud
-//     test (LU-3D-test/cloud/trellis-2-512.glb); chair.png is a plain render
-//     of a chair (LU-3D-test/inputs/chair-front.png). Not real: no run here.
+//     test (PNY-3D-test/cloud/trellis-2-512.glb); chair.png is a plain render
+//     of a chair (PNY-3D-test/inputs/chair-front.png). Not real: no run here.
 //  3. initScript: blender_status answers "Blender 4.5.3 found", so the menu
 //     carries the Blender entries as on a machine that has it; no Blender
 //     command is called. mlx_mesh3d_status answers "installed", so the local
@@ -101,7 +101,7 @@ const putChair = async (page: Page, a: string) => {
 
 // Film 1: how a model is made (the ways, Detail, the local lane with Cutout).
 test('3d', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(240_000)
   const { rec, a } = await boot(page, '3d', 'How 3D works')
   const way = (name: string) => page.getByRole('radio', { name, exact: true })
@@ -144,7 +144,7 @@ test('3d', async ({ page }) => {
 
 // Film 2: the result (the 3D view, its looks, the downloads, the gallery).
 test('3d-view', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(240_000)
   const { rec, a } = await boot(page, '3d-view', 'How 3D works')
   await putChair(page, a)

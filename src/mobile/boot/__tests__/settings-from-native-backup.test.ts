@@ -64,12 +64,12 @@ describe('settings from the native backup (L5)', () => {
 
   it('an older backup changes nothing, and keys it does not hold are never removed', async () => {
     localStorage.setItem('chat-settings', chat(true))
-    localStorage.setItem('lu-mobile-theme', 'dark')
+    localStorage.setItem('pny-mobile-theme', 'dark')
     localStorage.setItem(SETTINGS_STAMP_KEY, '9000')
     await expect(recoverSettingsAtStart(door(null), backup(5_000, { 'chat-settings': chat(false) }))).resolves.toBe('nothing')
     localStorage.setItem(SETTINGS_STAMP_KEY, '1000')
-    await expect(recoverSettingsAtStart(door(null), backup(5_000, { 'lu-mobile-download-wifi-only': '1' }))).resolves.toBe('recovered')
-    expect(localStorage.getItem('lu-mobile-theme')).toBe('dark')
+    await expect(recoverSettingsAtStart(door(null), backup(5_000, { 'pny-mobile-download-wifi-only': '1' }))).resolves.toBe('recovered')
+    expect(localStorage.getItem('pny-mobile-theme')).toBe('dark')
     expect(localStorage.getItem('chat-settings')).toBe(chat(true))
   })
 

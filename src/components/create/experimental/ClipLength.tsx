@@ -76,7 +76,7 @@ export function ClipLength({
       <div className="relative mt-1 h-5 flex items-center">
         <div className="absolute inset-x-0 h-1 rounded-full bg-white/[0.04]" />
         <div className="absolute h-1 rounded-full bg-white/10" style={{ left: 0, width: `${end}%` }} />
-        <div className="absolute h-1 rounded-full bg-lu-accent" style={{ left: 0, width: `${pos}%` }} />
+        <div className="absolute h-1 rounded-full bg-pny-accent" style={{ left: 0, width: `${pos}%` }} />
         <input
           id="swap-length"
           type="range"
@@ -95,7 +95,7 @@ export function ClipLength({
           style={{ zIndex: 2, opacity: 0, top: '-4px', height: '28px' }}
         />
         <div
-          className="absolute w-3.5 h-3.5 rounded-full pointer-events-none bg-gray-200 border border-lu-accent"
+          className="absolute w-3.5 h-3.5 rounded-full pointer-events-none bg-gray-200 border border-pny-accent"
           style={{ left: `calc(${pos}% - 7px)`, zIndex: 1, boxShadow: '0 1px 4px rgba(0,0,0,0.4)' }}
         />
       </div>

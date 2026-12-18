@@ -166,7 +166,7 @@ export class OllamaProvider implements ProviderClient {
     // v2.4.6 Bug L: dropped hardcoded `num_gpu: 99`. Old code forced ALL
     // layers onto the GPU on every chat request, which on 8 GB laptop cards
     // pushed the KV cache out into system RAM (Discord
-    // 2026-05-18: 30 tok/s in ollama CLI vs 6.9 tok/s in LU on RTX 4070
+    // 2026-05-18: 30 tok/s in ollama CLI vs 6.9 tok/s in PNY on RTX 4070
     // Laptop + gemma3:4b). Letting Ollama do its own VRAM-aware layer
     // placement restores CLI parity on tight cards and is a no-op on
     // cards with headroom.
@@ -469,7 +469,7 @@ export class OllamaProvider implements ProviderClient {
     // Vorher hat dieser Provider NUR `general.context_length` gecheckt, aber
     // viele Ollama-Modelle (z.B. qwen2.5:*, llama3.x:*) lassen das leer und
     // setzen stattdessen architecture-specific keys wie `qwen2.context_length`
-    // oder `llama.context_length`. Mit dem alten Code zeigte LU 4096 obwohl
+    // oder `llama.context_length`. Mit dem alten Code zeigte PNY 4096 obwohl
     // Modelle real 32K-128K koennen. Live-verified auf Arch 2026-05-17 gegen
     // pacman-ollama 0.23.2 + qwen2.5:0.5b (general.context_length=None,
     // qwen2.context_length=32768).

@@ -18,7 +18,7 @@ const AFTER = 'def greet(name="world"):\n    return f"Hello, {name}!"\n'
 const PLAN = '## Plan\n1. Read greet.py\n2. Add farewell(name) next to greet\n\n## Check\nRun pytest\n\n## Risk\nCallers that import by position'
 
 test('code-modes', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const rec = await Rec.boot(page, 'code-modes', 'How Code works: modes', { tauri: { files: { 'greet.py': BEFORE } } })
   await scriptModel(page, [

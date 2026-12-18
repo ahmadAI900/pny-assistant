@@ -21,8 +21,8 @@ import type { ComfyApiGraph, ComfyApiNode, ComfyLinkRef } from '../types/comfy-g
 
 // ─── Output filename slug (2026-06-11) ───
 //
-// Generated media used to be `locally_uncensored_00123_.png` /
-// `locally_uncensored_vid_00011.mp4` — opaque. Now the ComfyUI SaveImage /
+// Generated media used to be `pny_assistant_00123_.png` /
+// `pny_assistant_vid_00011.mp4` — opaque. Now the ComfyUI SaveImage /
 // VHS `filename_prefix` is derived from the PROMPT, so a file is
 // `red_apple_on_white_plate_00001_.png`. That makes the result string
 // self-descriptive, so a follow-up "animate the red-apple image" can pass the
@@ -41,7 +41,7 @@ export function promptFilenamePrefix(prompt: string | undefined, isVideo: boolea
     .join('_')
     .slice(0, 48)
     .replace(/_+$/g, '')
-  if (!slug) return isVideo ? 'locally_uncensored_vid' : 'locally_uncensored'
+  if (!slug) return isVideo ? 'pny_assistant_vid' : 'pny_assistant'
   // Keep a short tag so a folder full of generations is still recognisably ours
   // and videos never collide with the still they were made from.
   return isVideo ? `${slug}__vid` : slug

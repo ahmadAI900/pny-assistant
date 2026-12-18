@@ -85,7 +85,7 @@ describe('the sentence for each verdict', () => {
   })
 
   it('says a path that is no folder is no folder', () => {
-    expect(modelDirScanNote('unusable')).toBe('This path is not a folder LU can read.')
+    expect(modelDirScanNote('unusable')).toBe('This path is not a folder PNY can read.')
   })
 
   it('stays silent on a clean scan', () => {
@@ -105,7 +105,7 @@ describe('Storage shows it under the path', () => {
   })
 
   it('explains a path that is not a folder', async () => {
-    expect(await noteFor('unusable')).toBe('This path is not a folder LU can read.')
+    expect(await noteFor('unusable')).toBe('This path is not a folder PNY can read.')
   })
 
   it('says nothing at all when the scan finished', async () => {
@@ -132,7 +132,7 @@ describe('Storage shows it under the path', () => {
   })
 
   // Review 2026-09-02: truncated is NOT the same case. The folder is readable,
-  // the walk only ran out of budget, and what LU hands to ComfyUI is
+  // the walk only ran out of budget, and what PNY hands to ComfyUI is
   // unaffected, so swallowing the handoff line there hid a true sentence.
   it('keeps the ComfyUI handoff line next to the size warning', async () => {
     expect(await noteFor('truncated')).toContain('too big to scan completely')

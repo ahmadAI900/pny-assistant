@@ -16,7 +16,7 @@
  */
 
 /** localStorage key of the persisted store. Shape: `{ state: { ... }, version }`. */
-export const MOBILE_PREFS_KEY = 'lu-mobile-settings-prefs'
+export const MOBILE_PREFS_KEY = 'pny-mobile-settings-prefs'
 
 export interface MobilePrefsSnapshot {
   /** Settings, Privacy: count presses of the Cloud switch anonymously. Default true. */

@@ -1,7 +1,7 @@
 /**
  * Clipboard.
  *
- * The native layer comes first (plugin lu-native, `clipboard_read_text` and
+ * The native layer comes first (plugin pny-native, `clipboard_read_text` and
  * `clipboard_write_text`): the Android WebView refuses
  * navigator.clipboard.readText with NotAllowedError, so without it every
  * "Paste" button was dead there. The web way stays as the fallback for a
@@ -22,7 +22,7 @@ export type PasteResult =
 
 export const CLIPBOARD_TEXT = {
   empty: 'Nothing to paste',
-  unavailable: 'LU could not read the clipboard. Press and hold the field, then tap Paste.',
+  unavailable: 'PNY could not read the clipboard. Press and hold the field, then tap Paste.',
 } as const
 
 async function copyOnTheWeb(text: string): Promise<boolean> {

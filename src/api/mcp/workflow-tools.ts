@@ -4,10 +4,10 @@
 // (settings-tools.ts): the chat, Agent and Code, never a sub-agent, a voice
 // session, a workflow run or the local API (run.settingsCard is unset there).
 //
-//   workflow_find     reads: LU's own workflows, ComfyUI's templates, CivitAI,
+//   workflow_find     reads: PNY's own workflows, ComfyUI's templates, CivitAI,
 //                     GitHub repos of the Comfy Registry, a link the user sent.
 //   workflow_inspect  reads: the traffic light check (lib/workflow-inspect.ts).
-//   workflow_install  writes, after a card: packs from LU's pinned list
+//   workflow_install  writes, after a card: packs from PNY's pinned list
 //                     (Rust takes only their keys), downloads through the
 //                     catalog path with checksum, the workflow itself.
 //   workflow_assign   writes, after a card: the workflow becomes the one a
@@ -111,7 +111,7 @@ export async function executeWorkflowFind(args: ToolArgs, run?: AgentRunContext)
 
   if (url) {
     if (!linkIsFromUser(url, lastUserText(run?.conversationId))) {
-      return 'Refused: LU only opens a workflow link the user wrote into their own message. '
+      return 'Refused: PNY only opens a workflow link the user wrote into their own message. '
         + 'Search with a query instead, or ask the user for the link.'
     }
     const c = userLinkCandidate(url)
@@ -138,7 +138,7 @@ export async function executeWorkflowFind(args: ToolArgs, run?: AgentRunContext)
       errors.push(`${name}: ${errText(e, 160)}`)
     }
   }
-  if (source === 'all' || source === 'local') await take('Local (LU and ComfyUI)', () => searchLocal(query))
+  if (source === 'all' || source === 'local') await take('Local (PNY and ComfyUI)', () => searchLocal(query))
   // Without a CivitAI key its files cannot be fetched, so GitHub comes first.
   const civitaiFirst = !!useWorkflowStore.getState().civitaiApiKey
   const civitai = () => (source === 'all' || source === 'civitai') && take('CivitAI', () => searchCivitai(query))
@@ -250,7 +250,7 @@ export async function executeWorkflowInstall(args: ToolArgs, run?: AgentRunConte
     return `${reportForAgent(r, c.id, c.title)}\nRefused: a red workflow is never installed from the chat. Nothing changed.`
   }
   if (!r.comfyChecked) {
-    return 'Refused: ComfyUI is not running, so LU cannot check which nodes and models are there. '
+    return 'Refused: ComfyUI is not running, so PNY cannot check which nodes and models are there. '
       + 'Ask the user to start ComfyUI (Create, or Settings, AI Backends), then check again. Nothing changed.'
   }
   // Yellow installs packs or downloads files: the strong rule, no foreign
@@ -285,11 +285,11 @@ export async function applyInstall(checked: Checked, model: string | undefined):
   const done: string[] = []
   const notes: string[] = []
 
-  // 1. Packs of LU's list. Rust takes the key only (install_lu_node_pack).
+  // 1. Packs of PNY's list. Rust takes the key only (install_pny_node_pack).
   if (r.installPacks.length) {
     for (const p of r.installPacks) {
       try {
-        const res = await backendCall<{ status?: string; error?: string }>('install_lu_node_pack', { key: p.key })
+        const res = await backendCall<{ status?: string; error?: string }>('install_pny_node_pack', { key: p.key })
         if (res && typeof res === 'object' && res.status === 'error') throw new Error(res.error ?? 'failed')
         done.push(`Installed node pack ${p.name}${p.commit ? ` at ${p.commit.slice(0, 8)}` : ''}.`)
       } catch (e) {
@@ -368,7 +368,7 @@ export async function applyInstall(checked: Checked, model: string | undefined):
   }
 
   const mark: WorkflowInstallMark = { workflowId: wf.id, name: wf.name, ...(model ? { model } : {}), ...(before ? { before } : {}) }
-  return [...done, ...notes, 'The user can find it in Create, Workflows.', `<!-- lu-workflow ${JSON.stringify(mark)} -->`].join('\n')
+  return [...done, ...notes, 'The user can find it in Create, Workflows.', `<!-- pny-workflow ${JSON.stringify(mark)} -->`].join('\n')
 }
 
 // ── workflow_assign ─────────────────────────────────────────────────────────
@@ -414,7 +414,7 @@ export async function executeWorkflowAssign(args: ToolArgs, run?: AgentRunContex
 
   useWorkflowStore.getState().assignToModelName(m.name, wf.id)
   const mark: WorkflowInstallMark = { workflowId: wf.id, name: wf.name, model: m.name, ...(before ? { before } : {}) }
-  return `${m.name} now generates with "${wf.name}". The user can undo it on the card.\n<!-- lu-workflow ${JSON.stringify(mark)} -->`
+  return `${m.name} now generates with "${wf.name}". The user can undo it on the card.\n<!-- pny-workflow ${JSON.stringify(mark)} -->`
 }
 
 /** Undo from the card: the model gets back what it had. The workflow stays

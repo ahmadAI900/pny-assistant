@@ -15,12 +15,12 @@ const CATALOGUE_BYTES: Record<string, number> = Object.fromEntries(
 /**
  * 3.1.0 P-C, Create:
  *  - C50 (Discord 06.11.): the Start ComfyUI card carries "Start ComfyUI
- *    when LU starts", which before sat folded away in Settings.
+ *    when PNY starts", which before sat folded away in Settings.
  *  - Discord 08.11.: local Enhance had 2x and 4x only. It now has a size menu
  *    (factors, long sides, typed values) and a model menu.
- * LU_SHOTS=<folder> writes the screens.
+ * PNY_SHOTS=<folder> writes the screens.
  */
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 // A short wait first: the menus fade in and out.
 const shot = async (page: Page, name: string) => { if (SHOTS) { await page.waitForTimeout(500); await page.screenshot({ path: `${SHOTS}/${name}.png` }) } }
 
@@ -49,7 +49,7 @@ test('C50: the Start ComfyUI card has the autostart switch, and it saves', async
   await toCreate(page)
   await page.getByRole('radio', { name: 'Image', exact: true }).click()
   await expect(page.getByText('Your model files are already here')).toBeVisible({ timeout: 20_000 })
-  const box = page.getByRole('checkbox', { name: 'Start ComfyUI when LU starts' })
+  const box = page.getByRole('checkbox', { name: 'Start ComfyUI when PNY starts' })
   await expect(box).not.toBeChecked()
   await box.check()
   await expect.poll(() => page.evaluate(() => (window as unknown as { __AUTOSTART__: unknown[] }).__AUTOSTART__)).toEqual([true])

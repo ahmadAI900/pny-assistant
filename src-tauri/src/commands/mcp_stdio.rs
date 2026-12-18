@@ -10,9 +10,9 @@
 //!
 //! * it writes only in its own folder (`<data>/mcp/<server>/`, which also
 //!   holds its temp folder and its npm and uv caches), in the per-user temp
-//!   folder of a Mac, and in the work folder of LU's REA plugin when that is
+//!   folder of a Mac, and in the work folder of PNY's REA plugin when that is
 //!   the folder it runs in,
-//! * key, token and browser folders and LU's stores stay closed, as for the
+//! * key, token and browser folders and PNY's stores stay closed, as for the
 //!   agent's commands,
 //! * the network follows the sandbox's own switch.
 //!
@@ -104,7 +104,7 @@ fn is_program(p: &Path) -> bool {
 }
 
 /// Where `program` is: itself when it is a path, otherwise the first match on
-/// `path` (the PATH the server is given), or on LU's own PATH.
+/// `path` (the PATH the server is given), or on PNY's own PATH.
 ///
 /// Looked up here and not left to sandbox-exec or bwrap, so a missing `uvx`
 /// fails the start with the same "not found" the shell plugin gives, which the
@@ -161,7 +161,7 @@ pub fn server_fence(home: &Path, own: &Path, extra_write: Vec<PathBuf>, secrets:
 fn make_dirs(own: &Path) -> Result<(), String> {
     for d in [own.to_path_buf(), own.join("tmp"), own.join("cache")] {
         std::fs::create_dir_all(&d)
-            .map_err(|e| format!("LU could not create the sandbox folder of this server ({}): {}", d.display(), crate::os_error::english(&e)))?;
+            .map_err(|e| format!("PNY could not create the sandbox folder of this server ({}): {}", d.display(), crate::os_error::english(&e)))?;
     }
     Ok(())
 }
@@ -171,8 +171,8 @@ fn fence_for_server(own: &Path, block_network: bool) -> Result<Fence, String> {
     let real = agent_sandbox::real;
     let home = real(&crate::os_paths::home());
     let mut secrets: Vec<PathBuf> = agent_sandbox::HOME_SECRETS.iter().map(|r| home.join(r)).collect();
-    secrets.extend(agent_sandbox::lu_secret_dirs().iter().map(|p| real(p)));
-    let no_write = agent_sandbox::lu_no_write_dirs().iter().map(|p| real(p)).collect();
+    secrets.extend(agent_sandbox::pny_secret_dirs().iter().map(|p| real(p)));
+    let no_write = agent_sandbox::pny_no_write_dirs().iter().map(|p| real(p)).collect();
     Ok(server_fence(&home, &real(own), agent_sandbox::system_temp(), secrets, no_write, block_network))
 }
 
@@ -415,7 +415,7 @@ pub fn start_confined(
     }
     let confined = agent_sandbox::confine_in(inner, fence, reopen)?;
     if !confined.active {
-        return Err("The sandbox cannot run on this machine, so LU does not start this server through it.".into());
+        return Err("The sandbox cannot run on this machine, so PNY does not start this server through it.".into());
     }
     sweep_other_pages(page);
     let mut cmd = confined.cmd;
@@ -549,7 +549,7 @@ fn arm_exit_sweep() {
 }
 
 /// Windows needs no sweep: the sandbox's launcher ends itself, and with its
-/// Job Object the server, when LU ends (agent_sandbox_win.rs).
+/// Job Object the server, when PNY ends (agent_sandbox_win.rs).
 #[cfg(not(unix))]
 fn arm_exit_sweep() {}
 
@@ -638,7 +638,7 @@ pub async fn mcp_stdio_start(
         }
         let home = crate::os_paths::home();
         let named = program_for(&program, starters(), &home)
-            .ok_or_else(|| format!("LU only starts MCP servers through npx or uvx, not `{program}`."))?;
+            .ok_or_else(|| format!("PNY only starts MCP servers through npx or uvx, not `{program}`."))?;
         let env = env.unwrap_or_default();
         let path = env.iter().find(|(k, _)| k.eq_ignore_ascii_case("PATH")).map(|(_, v)| v.as_str());
         let resolved = find_program(&named, path).ok_or_else(|| format!("program not found: {program}"))?;
@@ -652,7 +652,7 @@ pub async fn mcp_stdio_start(
                 if !p.is_dir() {
                     return Err(format!("The folder this server runs in does not exist: {c}"));
                 }
-                // REA works in a folder of its own inside LU's data folder.
+                // REA works in a folder of its own inside PNY's data folder.
                 let rea_work = crate::commands::plugin_rea::work_dir(&crate::commands::plugin_rea::plugin_dir(&data));
                 if agent_sandbox::real(&p) == agent_sandbox::real(&rea_work) {
                     reopen.push(agent_sandbox::real(&p));
@@ -700,7 +700,7 @@ mod tests {
         // bwrap lays the sandbox's own temp folder over /tmp: a folder there
         // would be probed inside the sandbox's copy, not the real one.
         #[cfg(target_os = "linux")]
-        let root = tempfile::Builder::new().prefix(".lu-mcp-test-").tempdir_in(crate::os_paths::home()).unwrap();
+        let root = tempfile::Builder::new().prefix(".pny-mcp-test-").tempdir_in(crate::os_paths::home()).unwrap();
         let data = real(root.path()).join("data");
         let own = server_dir(&data, name);
         make_dirs(&own).unwrap();
@@ -834,7 +834,7 @@ mod tests {
     #[test]
     fn a_missing_program_is_not_found_and_a_path_is_taken_as_is() {
         let dir = tempfile::tempdir().unwrap();
-        assert_eq!(find_program(Path::new("lu-no-such-program"), Some(&dir.path().to_string_lossy())), None);
+        assert_eq!(find_program(Path::new("pny-no-such-program"), Some(&dir.path().to_string_lossy())), None);
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
@@ -858,20 +858,20 @@ mod tests {
     }
 
     /// The fence of a server writes in its own folder, its temp and cache
-    /// inside it, and reopens it after LU's folders are closed for writing.
+    /// inside it, and reopens it after PNY's folders are closed for writing.
     #[cfg(target_os = "macos")]
     #[test]
     fn the_profile_reopens_the_servers_folder_after_lus_folders_close() {
-        let own = Path::new("/Users/u/Library/Application Support/lu-x/mcp/s1");
-        let f = server_fence(Path::new("/Users/u"), own, vec![], vec![PathBuf::from("/Users/u/.ssh")], vec![PathBuf::from("/Users/u/Library/Application Support/lu-x")], false);
+        let own = Path::new("/Users/u/Library/Application Support/pny-x/mcp/s1");
+        let f = server_fence(Path::new("/Users/u"), own, vec![], vec![PathBuf::from("/Users/u/.ssh")], vec![PathBuf::from("/Users/u/Library/Application Support/pny-x")], false);
         assert_eq!(f.tmp, own.join("tmp"));
         assert_eq!(f.cache, own.join("cache"));
         let c = agent_sandbox::confine_in(std::process::Command::new("/bin/true"), &f, &[own.to_path_buf()]).unwrap();
         assert!(c.active);
         let args: Vec<String> = c.cmd.get_args().map(|a| a.to_string_lossy().to_string()).collect();
         let profile = &args[1];
-        let close = profile.find("(deny file-write* (subpath \"/Users/u/Library/Application Support/lu-x\"))").unwrap();
-        let reopen = profile.rfind("(allow file-write* (subpath \"/Users/u/Library/Application Support/lu-x/mcp/s1\"))").unwrap();
+        let close = profile.find("(deny file-write* (subpath \"/Users/u/Library/Application Support/pny-x\"))").unwrap();
+        let reopen = profile.rfind("(allow file-write* (subpath \"/Users/u/Library/Application Support/pny-x/mcp/s1\"))").unwrap();
         assert!(close < reopen, "the last match wins");
         let envs: HashMap<String, String> = c.cmd.get_envs().filter_map(|(k, v)| Some((k.to_string_lossy().to_string(), v?.to_string_lossy().to_string()))).collect();
         assert_eq!(envs["npm_config_cache"], own.join("cache/npm").to_string_lossy());
@@ -927,7 +927,7 @@ mod tests {
         assert!(probe.contains("own=OPEN"), "its own folder is writable: {probe}");
         assert!(probe.contains("tmp=OPEN"), "its temp folder is writable: {probe}");
         assert!(probe.contains("beside=BLOCKED"), "next to its folder is closed: {probe}");
-        assert!(probe.contains("data=BLOCKED"), "LU's data folder is closed: {probe}");
+        assert!(probe.contains("data=BLOCKED"), "PNY's data folder is closed: {probe}");
         assert!(!data.join("mcp/beside-probe").exists() && !data.join("data-probe").exists());
         if std::fs::read_dir(home.join(".ssh")).is_ok() {
             assert!(probe.contains("ssh=BLOCKED"), "~/.ssh is readable outside and must not be inside: {probe}");
@@ -975,30 +975,30 @@ mod tests {
     }
 
     /// npx itself in the fence, with the network blocked: a package tarball
-    /// on disk (`npm pack` of a package with a `lu-fake-mcp` bin, nothing
+    /// on disk (`npm pack` of a package with a `pny-fake-mcp` bin, nothing
     /// from the registry) installs into the server's own `_npx` cache and
     /// answers the handshake. For the manual matrix on a Mac. A package FOLDER
     /// does not work in the fence: npm links it and then changes the mode of
     /// its bin file, which lies outside the fence. Run:
-    /// LU_MCP_NPX_PKG=<dir> cargo test npx_runs_a_local_package -- --ignored --nocapture
+    /// PNY_MCP_NPX_PKG=<dir> cargo test npx_runs_a_local_package -- --ignored --nocapture
     #[cfg(any(target_os = "macos", target_os = "linux"))]
     #[test]
     #[ignore]
     fn npx_runs_a_local_package_fenced_and_offline() {
         let _turn = SERIAL.lock().unwrap_or_else(|p| p.into_inner());
-        let pkg = std::env::var("LU_MCP_NPX_PKG").expect("LU_MCP_NPX_PKG names a package tarball");
+        let pkg = std::env::var("PNY_MCP_NPX_PKG").expect("PNY_MCP_NPX_PKG names a package tarball");
         let (_root, _data, own, mut fence) = fake_fence("npx-local");
         fence.block_network = true;
         let path = std::env::var("PATH").unwrap();
         let npx = find_program(Path::new("npx"), Some(&path)).expect("npx on the PATH");
         let env: HashMap<String, String> = [("PATH".to_string(), path)].into_iter().collect();
-        let args: Vec<String> = ["--yes", &format!("--package=file:{pkg}"), "--", "lu-fake-mcp"].iter().map(|s| s.to_string()).collect();
+        let args: Vec<String> = ["--yes", &format!("--package=file:{pkg}"), "--", "pny-fake-mcp"].iter().map(|s| s.to_string()).collect();
         let events: Arc<Mutex<Vec<StdioEvent>>> = Arc::new(Mutex::new(Vec::new()));
         let seen = events.clone();
         let sink: Sink = Arc::new(move |ev| seen.lock().unwrap().push(ev));
         let started = start_confined("npx-page", &npx, &args, &env, &own, &fence, std::slice::from_ref(&own), sink).unwrap();
         write_to(started.handle, "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{}}\n").unwrap();
-        let ok = wait_until(60, || events.lock().unwrap().iter().any(|e| matches!(e, StdioEvent::Stdout { data } if data.contains("lu-fake-npx"))));
+        let ok = wait_until(60, || events.lock().unwrap().iter().any(|e| matches!(e, StdioEvent::Stdout { data } if data.contains("pny-fake-npx"))));
         for e in events.lock().unwrap().iter() {
             println!("{e:?}");
         }

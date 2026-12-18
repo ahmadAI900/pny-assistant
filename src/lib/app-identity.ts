@@ -26,7 +26,7 @@ export const AGENT_WORKSPACE_DIR = 'agent-workspace'
  * Ordner der `config.json` (ComfyUI-Pfad/-Port, Ollama-Basis).
  * Rust: `app_identity::APP_CONFIG_DIR`.
  */
-export const APP_CONFIG_DIR = 'locally-uncensored'
+export const APP_CONFIG_DIR = 'pny-assistant-config'
 
 /**
  * Haupt-Datenverzeichnis (Daten, Cache, Config).
@@ -35,11 +35,11 @@ export const APP_CONFIG_DIR = 'locally-uncensored'
  * Auf der TS-Seite bisher nur zur Vollständigkeit — sobald eine
  * vite-Middleware dorthin greift, kommt der Name von hier.
  */
-export const APP_DIR = 'lu-labs'
+export const APP_DIR = 'pny-assistant'
 
 /**
  * Anzeige-Schreibweise (Modellordner der eingebauten Engine,
  * `%APPDATA%`-Ordner der Store-Backups).
  * Rust: `app_identity::APP_DISPLAY_DIR`.
  */
-export const APP_DISPLAY_DIR = 'Locally Uncensored'
+export const APP_DISPLAY_DIR = 'PNY Assistant'

@@ -14,7 +14,7 @@
 //!     address or the tunnel address of the desktop,
 //!   * the quiet second handshake after `session_unknown`, `session_expired`
 //!     or `decrypt_failed` (once, never in a loop), the deferred answers
-//!     (`202` with `x-lu-pending`) and the result pieces with their SHA-256.
+//!     (`202` with `x-pny-pending`) and the result pieces with their SHA-256.
 //!
 //! The core below takes its network as a [`Wire`], so the tests drive it
 //! against a desktop in the same process that runs the real `remote_seal`
@@ -67,7 +67,7 @@ pub const SIGNIN_TIMEOUT_MS: u64 = 150_000;
 
 /// Account of the device secret in the secure storage. Not in any list of
 /// commands/secret.rs, so no `secret_get` from the webview can read it.
-pub const DEVICE_SECRET_ACCOUNT: &str = "lu-remote-device-key";
+pub const DEVICE_SECRET_ACCOUNT: &str = "pny-remote-device-key";
 
 /// A handshake gets this long.
 const HANDSHAKE_TIMEOUT_MS: u64 = 20_000;
@@ -85,10 +85,10 @@ pub const MAX_RESULT_BYTES: u64 = 64 * 1024 * 1024;
 const PIECE_RETRIES: u32 = 3;
 /// Inner request headers the phone sends at all. The desktop keeps only
 /// these anyway (`InnerRequest::for_router`); sending nothing else keeps an
-/// `authorization` from ever entering the channel. `x-lu-filename` (A17,
+/// `authorization` from ever entering the channel. `x-pny-filename` (A17,
 /// CHATS-V1): the name of a document for a chat; the desktop keeps it once
 /// its allowlist names it, until then it is dropped there.
-const SENT_HEADERS: &[&str] = &["accept", "content-type", "x-lu-app-version", "x-lu-filename"];
+const SENT_HEADERS: &[&str] = &["accept", "content-type", "x-lu-app-version", "x-pny-filename"];
 
 // ---------------------------------------------------------------------------
 // Errors
@@ -205,7 +205,7 @@ fn origin_of(base_url: &str) -> SealedResult<url::Url> {
 /// `true` for a Wi-Fi address (private range or a local name), the only
 /// place the six digit code may be used (decision E2).
 pub fn is_lan_address(base_url: &str) -> bool {
-    use tauri_plugin_lu_native::net::{classify_host, HostKind};
+    use tauri_plugin_pny_native::net::{classify_host, HostKind};
     let Ok(u) = origin_of(base_url) else { return false };
     match u.host() {
         Some(h) => matches!(classify_host(&h), HostKind::Private | HostKind::LocalName),
@@ -249,7 +249,7 @@ impl DesktopPin {
 /// How the phone was introduced to the desktop.
 #[derive(Debug, Clone)]
 pub enum Introduction {
-    /// The QR code (`lu://remote?v=2&...`). Wi-Fi and internet.
+    /// The QR code (`pny://remote?v=2&...`). Wi-Fi and internet.
     Link(String),
     /// The six digit code, with the key the Wi-Fi status showed. Wi-Fi only.
     Code { code: String, pin: DesktopPin },
@@ -347,7 +347,7 @@ impl From<InnerResponse> for SealedAnswer {
 
 /// The phone's proof for `POST https://lu-labs.ai/api/device-signin/redeem`
 /// (PROTOKOLL 15): the code the desktop handed over, the time and the
-/// Ed25519 signature over `lu-remote-v1/signin\n<code>\n<time>`. Made only
+/// Ed25519 signature over `pny-remote-v1/signin\n<code>\n<time>`. Made only
 /// for a code that just came out of the channel, never for one the WebView
 /// names, so this phone signs nothing it was not given by its own desktop.
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
@@ -423,7 +423,7 @@ fn parse_outer_error(outer: &Outer) -> SealedError {
     }
     match outer.status {
         // No such route: a desktop older than 3.0.7 (it redirects unknown
-        // paths to its /mobile page) or something that is not LU at all.
+        // paths to its /mobile page) or something that is not PNY at all.
         300..=399 | 404 | 405 => SealedError::NotSupported,
         429 => SealedError::RateLimited(outer.retry_after.unwrap_or(60)),
         // The tunnel gave up (Cloudflare 52x) or the desktop broke.
@@ -701,7 +701,7 @@ impl SealedClient {
     }
 
     /// A request through the channel. Follows a deferred answer (`202` with
-    /// `x-lu-pending`) until it is there, the time is up, or the caller
+    /// `x-pny-pending`) until it is there, the time is up, or the caller
     /// cancels; a cancelled or timed out deferred answer is cancelled at the
     /// desktop too (best effort).
     #[allow(clippy::too_many_arguments)]
@@ -798,8 +798,8 @@ impl SealedClient {
             let call = SealedCall { method: "GET".into(), path, timeout_ms: Some(ROUND_TRIP_TIMEOUT_MS), ..Default::default() };
             let got = self.request(wire, secret, base_url, pin, phone, call, now, cancel).await;
             match got {
-                // The desktop names the piece (x-lu-offset, x-lu-total-bytes,
-                // x-lu-sha256). A piece of another offset or another file is
+                // The desktop names the piece (x-pny-offset, x-pny-total-bytes,
+                // x-pny-sha256). A piece of another offset or another file is
                 // never put together with this one.
                 Ok(r) if r.status == 200 && !piece_matches(&r, offset, size, &want) => {
                     return Err(SealedError::ResultCorrupt);
@@ -886,17 +886,17 @@ impl SealedClient {
     }
 }
 
-/// Headers of a result piece (PROTOKOLL 9): `x-lu-offset`, `x-lu-total-bytes`
-/// and `x-lu-sha256` are required on every 200 and must name this offset,
+/// Headers of a result piece (PROTOKOLL 9): `x-pny-offset`, `x-pny-total-bytes`
+/// and `x-pny-sha256` are required on every 200 and must name this offset,
 /// this size and this file. A piece without one of them, or with one that
 /// cannot be read, is never put together with the others (F2 of
 /// ZUSAMMENSPIEL.md): the call ends with `result_corrupt`.
 fn piece_matches(r: &InnerResponse, offset: u64, size: u64, sha256_hex: &str) -> bool {
     let num = |name: &str| r.header(name).and_then(|v| v.trim().parse::<u64>().ok());
     let sum_ok = r
-        .header("x-lu-sha256")
+        .header("x-pny-sha256")
         .is_some_and(|sum| sum.trim().eq_ignore_ascii_case(sha256_hex));
-    num("x-lu-offset") == Some(offset) && num("x-lu-total-bytes") == Some(size) && sum_ok
+    num("x-pny-offset") == Some(offset) && num("x-pny-total-bytes") == Some(size) && sum_ok
 }
 
 fn hex(bytes: &[u8]) -> String {
@@ -953,8 +953,8 @@ mod device {
     use super::*;
     use std::sync::OnceLock;
     use tauri::AppHandle;
-    use tauri_plugin_lu_native::remote::CancelBook;
-    use tauri_plugin_lu_native::LuNativeExt;
+    use tauri_plugin_pny_native::remote::CancelBook;
+    use tauri_plugin_pny_native::PnyNativeExt;
 
     pub(super) fn client() -> &'static SealedClient {
         static CLIENT: OnceLock<SealedClient> = OnceLock::new();
@@ -999,7 +999,7 @@ mod device {
         }
         let handle = app.clone();
         let made = tauri::async_runtime::spawn_blocking(move || {
-            let native = handle.lu_native();
+            let native = handle.pny_native();
             load_or_create_secret(
                 || native.secret_get(DEVICE_SECRET_ACCOUNT).map_err(String::from),
                 |v| native.secret_set(DEVICE_SECRET_ACCOUNT, v).map_err(String::from),
@@ -1023,7 +1023,7 @@ mod device {
     impl Wire for HttpWire {
         fn post(&self, url: String, body: Vec<u8>, timeout_ms: u64) -> WireFuture<'_> {
             Box::pin(async move {
-                let target = tauri_plugin_lu_native::net::check_remote_url(&url)?;
+                let target = tauri_plugin_pny_native::net::check_remote_url(&url)?;
                 let client = reqwest::Client::builder()
                     .user_agent(self.user_agent.as_str())
                     .timeout(Duration::from_millis(timeout_ms))
@@ -1072,12 +1072,12 @@ mod device {
     }
 
     pub(super) fn wire(app: &AppHandle) -> HttpWire {
-        HttpWire { user_agent: app.lu_native().user_agent() }
+        HttpWire { user_agent: app.pny_native().user_agent() }
     }
 }
 
 /// Pair this phone with a desktop. `link` is the QR code
-/// (`lu://remote?v=2&...`); or `code` plus `desktopId` and `x25519` from the
+/// (`pny://remote?v=2&...`); or `code` plus `desktopId` and `x25519` from the
 /// Wi-Fi status. `baseUrl` is the address to use: one the link names, or a
 /// Wi-Fi address for the code.
 #[cfg(mobile)]

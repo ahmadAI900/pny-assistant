@@ -1,9 +1,9 @@
 /**
- * On an install the updater plugin cannot serve, LU installs itself.
+ * On an install the updater plugin cannot serve, PNY installs itself.
  *
  * Zen, Arch Linux, 06.09.2026: "auto update downloads the update, then asks me
- * for a password, I type my user password, then it fails." He installed LU
- * from the AUR package locally-uncensored-bin, which unpacks our .deb into
+ * for a password, I type my user password, then it fails." He installed PNY
+ * from the AUR package pny-assistant-bin, which unpacks our .deb into
  * /usr. The updater plugin decides between AppImage, deb and rpm by reading a
  * string the bundler patched into the binary rather than by looking at the
  * machine, so on Arch it picks linux-x86_64-deb out of latest.json, downloads
@@ -51,7 +51,7 @@ vi.mock('@tauri-apps/plugin-updater', () => ({
   })),
 }))
 
-/** The progress events the Rust side emits while it installs LU itself. */
+/** The progress events the Rust side emits while it installs PNY itself. */
 const events = vi.hoisted(() => ({
   listener: null as null | ((e: { payload: Record<string, unknown> }) => void),
   unlisten: vi.fn(),
@@ -73,7 +73,7 @@ const {
 
 /** The answer the Rust command gives, in the shape it gives it. */
 function method(over: Record<string, unknown> = {}) {
-  return { kind: 'unknown', exe_path: '/usr/bin/locally-uncensored', writable: false, ...over }
+  return { kind: 'unknown', exe_path: '/usr/bin/pny-assistant', writable: false, ...over }
 }
 
 function reset(kind: unknown) {
@@ -97,7 +97,7 @@ function reset(kind: unknown) {
       // The real command reports its download through events on the way.
       events.listener?.({ payload: { phase: 'download', downloaded: 50, total: 100 } })
       events.listener?.({ payload: { phase: 'verify', downloaded: 100, total: 100 } })
-      return { version: '2.6.8', bytes: 100, staged: '/home/bob/.local/share/locally-uncensored/x.part' }
+      return { version: '2.6.8', bytes: 100, staged: '/home/bob/.local/share/pny-assistant/x.part' }
     }
     return null
   })
@@ -130,11 +130,11 @@ const calls = (cmd: string) => backendCall.mock.calls.filter(([c]) => c === cmd)
 
 describe('who installs the update', () => {
   it('takes over on an AUR install, where the plugin would run dpkg', () => {
-    expect(installsItself({ kind: 'pacman', exePath: '/usr/bin/locally-uncensored', writable: false })).toBe(true)
+    expect(installsItself({ kind: 'pacman', exePath: '/usr/bin/pny-assistant', writable: false })).toBe(true)
   })
 
   it('takes over on a binary no package manager claims, but only on Linux', () => {
-    const m = { kind: 'unknown' as const, exePath: '/usr/bin/locally-uncensored', writable: false }
+    const m = { kind: 'unknown' as const, exePath: '/usr/bin/pny-assistant', writable: false }
     linux.yes = true
     expect(installsItself(m)).toBe(true)
     // On macOS an app in /Applications is 'unknown' too, and there the plugin
@@ -147,13 +147,13 @@ describe('who installs the update', () => {
   it('takes over for an AppImage in a folder the user cannot write to', () => {
     // The plugin's first move there is a rename INSIDE that folder, which
     // fails with EACCES and no prompt at all (updater.rs:1003).
-    expect(installsItself({ kind: 'appimage', exePath: '/opt/LU.AppImage', writable: false })).toBe(true)
-    expect(installsItself({ kind: 'appimage', exePath: '/home/bob/LU.AppImage', writable: true })).toBe(false)
+    expect(installsItself({ kind: 'appimage', exePath: '/opt/PNY.AppImage', writable: false })).toBe(true)
+    expect(installsItself({ kind: 'appimage', exePath: '/home/bob/PNY.AppImage', writable: true })).toBe(false)
   })
 
   it('leaves the lanes that work to the plugin', () => {
     for (const kind of ['deb', 'rpm', 'msi'] as const) {
-      expect(installsItself({ kind, exePath: '/usr/bin/locally-uncensored', writable: false })).toBe(false)
+      expect(installsItself({ kind, exePath: '/usr/bin/pny-assistant', writable: false })).toBe(false)
     }
   })
 
@@ -170,7 +170,7 @@ describe('who installs the update', () => {
 // ── The store, end to end ─────────────────────────────────────
 
 describe('the store on an AUR install', () => {
-  it('fetches LU s own AppImage instead of the Debian package', async () => {
+  it('fetches PNY s own AppImage instead of the Debian package', async () => {
     reset(method({ kind: 'pacman' }))
 
     await useUpdateStore.getState().checkForUpdate(true)
@@ -308,7 +308,7 @@ describe('the store on the installs the plugin serves', () => {
   })
 
   it('takes the AppImage in /opt off the plugin and onto our own install', async () => {
-    reset(method({ kind: 'appimage', exe_path: '/opt/LU.AppImage', writable: false }))
+    reset(method({ kind: 'appimage', exe_path: '/opt/PNY.AppImage', writable: false }))
 
     await useUpdateStore.getState().checkForUpdate(true)
     await settle()
@@ -321,7 +321,7 @@ describe('the store on the installs the plugin serves', () => {
   })
 
   it('leaves an AppImage the user owns on the plugin s in place swap', async () => {
-    reset(method({ kind: 'appimage', exe_path: '/home/bob/LU.AppImage', writable: true }))
+    reset(method({ kind: 'appimage', exe_path: '/home/bob/PNY.AppImage', writable: true }))
 
     await useUpdateStore.getState().checkForUpdate(true)
     await settle()

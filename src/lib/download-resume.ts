@@ -2,7 +2,7 @@ import { formatBytes } from './formatters'
 
 /**
  * A84 (3.1.4): a download that continues what an earlier one left says so,
- * with what was there already, and a line that dropped says that LU goes on
+ * with what was there already, and a line that dropped says that PNY goes on
  * by itself. The bar, the bytes, the speed and the time left stay as they
  * are; this is the one line under them.
  */

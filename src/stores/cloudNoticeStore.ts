@@ -10,7 +10,7 @@ import { safeJSONStorage } from "../lib/storage-quota"
  * is the signed URL lifetime, and the desktop silently re-signs an expired one
  * via the job id (galleryUrl.ts refreshResultUrl). Actually DELETING the
  * results bucket on that schedule is a server job the owner owns and operates in
- * lu-labs (his call, 2026-07-25) — the desktop's part is stating the policy,
+ * pny-labs (his call, 2026-07-25) — the desktop's part is stating the policy,
  * which is what this notice does. If the sweep is ever turned off, this copy is
  * the thing that has to change, not the other way round.
  */
@@ -38,7 +38,7 @@ export const useCloudNoticeStore = create<CloudNoticeState>()(
       setRetentionNoticeSeen: (v) => set({ retentionNoticeSeen: v }),
     }),
     {
-      name: "lu_cloud_notice",
+      name: "pny_cloud_notice",
       storage: safeJSONStorage(),
     },
   ),

@@ -1,6 +1,6 @@
 /**
  * C80 (3.1.0, GitHub #230): "Install a separate ComfyUI…" next to a ComfyUI
- * LU already found. Pick a folder, see where the new install goes, confirm.
+ * PNY already found. Pick a folder, see where the new install goes, confirm.
  * Used in Settings → ComfyUI and in the onboarding's ComfyUI step.
  */
 import { useState } from 'react'
@@ -10,7 +10,7 @@ import { separateComfyTarget } from '../../lib/separate-comfy-target'
 import { withDetail } from '../../lib/error-text'
 
 interface Props {
-  /** The ComfyUI LU uses now, shown as the one that stays untouched. */
+  /** The ComfyUI PNY uses now, shown as the one that stays untouched. */
   currentPath?: string | null
   /** Start the install into `target` (the caller owns progress and errors). */
   onInstall: (target: string) => void
@@ -54,7 +54,7 @@ export function SeparateComfyInstall({ currentPath, onInstall, disabled, buttonC
           <p className={`${text} leading-relaxed`} data-testid="separate-comfy-target">
             A new ComfyUI goes to <code className="font-mono break-all">{target}</code>.
             {currentPath ? <> Your current one at <code className="font-mono break-all">{currentPath}</code> stays as it is.</> : null}{' '}
-            When the install finishes, LU uses the new one; switch back any time with Path and Connect. If that folder already holds a ComfyUI, it is updated and used.
+            When the install finishes, PNY uses the new one; switch back any time with Path and Connect. If that folder already holds a ComfyUI, it is updated and used.
           </p>
           <div className="flex items-center gap-1.5">
             <button

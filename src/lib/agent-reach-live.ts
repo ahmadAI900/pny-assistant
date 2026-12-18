@@ -5,7 +5,7 @@
  *
  * Wer bestimmt, dass ein Lauf am ganzen Rechner arbeitet:
  *  - Rust (`fs_agent_reach`): laesst den Chat aus dem Ordner, solange die
- *    Sandbox aus ist. Mit LUs Freigabe-Waechter in Stellung "system" fragt es
+ *    Sandbox aus ist. Mit PNYs Freigabe-Waechter in Stellung "system" fragt es
  *    dafuer einmal pro App-Start in einem Fenster des Systems, das ein Skript
  *    in der Seite nicht klicken kann.
  *  - Hier: ein Zug vom gekoppelten Handy oder ein Waechter (turnCaps) und ein
@@ -133,7 +133,7 @@ export function reachAllowedForChat(conversationId: string | null | undefined): 
 
 /**
  * Die Ablehnung, die ein Aufruf sicher bekommt, weil er einen geheimen Ort
- * nennt (Schluessel, Browser-Profile, Passwortspeicher, LUs eigene Daten).
+ * nennt (Schluessel, Browser-Profile, Passwortspeicher, PNYs eigene Daten).
  * Dann braucht er keine Karte: ein Ja wuerde nichts oeffnen. Nur am ganzen
  * Rechner fragt es dafuer auch Rust; im Ordner lehnt das Werkzeug alles
  * draussen ohnehin ab, dort gilt nur die Liste in lib/secret-paths.ts.

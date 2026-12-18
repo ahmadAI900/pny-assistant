@@ -23,36 +23,36 @@ import { resolve } from 'node:path'
 import { liveSlotStatus, builtinSlotStatus } from '../builtin-slot-status'
 
 const lies = (p: string) => readFileSync(resolve(__dirname, '..', '..', p), 'utf8')
-const LU = { managed: true }
+const PNY = { managed: true }
 const FREMD = { managed: false }
 
 describe('A6: der Punkt in der Providerliste', () => {
   it('wird rot, wenn die Engine tot ist', () => {
     const tot = { status: { running: false, healthy: false }, geantwortet: true }
-    expect(liveSlotStatus('openai', LU, tot)).toBe('stopped')
+    expect(liveSlotStatus('openai', PNY, tot)).toBe('stopped')
   })
 
   it('bleibt gruen, solange sie antwortet', () => {
     const gesund = { status: { running: true, healthy: true }, geantwortet: true }
-    expect(liveSlotStatus('openai', LU, gesund)).toBe('connected')
+    expect(liveSlotStatus('openai', PNY, gesund)).toBe('connected')
   })
 
   it('sagt nichts, solange noch keine Antwort da war', () => {
     // Sonst blitzte beim Aufbauen eine Sekunde lang "stopped" auf.
-    expect(liveSlotStatus('openai', LU, { status: null, geantwortet: false })).toBeNull()
+    expect(liveSlotStatus('openai', PNY, { status: null, geantwortet: false })).toBeNull()
   })
 
   it('sagt nichts ueber eine Engine, die laeuft und noch nicht antwortet', () => {
     // Der Prozess bindet vielleicht gerade den Port. Das ist genau der Fall,
     // den eine echte Sonde beantworten soll.
     const waermt = { status: { running: true, healthy: false }, geantwortet: true }
-    expect(liveSlotStatus('openai', LU, waermt)).toBeNull()
+    expect(liveSlotStatus('openai', PNY, waermt)).toBeNull()
   })
 
   it('und sagt nie etwas ueber eine fremde Zeile', () => {
     const tot = { status: { running: false, healthy: false }, geantwortet: true }
     expect(liveSlotStatus('openai', FREMD, tot)).toBeNull()
-    expect(liveSlotStatus('ollama', LU, tot)).toBeNull()
+    expect(liveSlotStatus('ollama', PNY, tot)).toBeNull()
     expect(liveSlotStatus('anthropic', null, tot)).toBeNull()
   })
 
@@ -62,7 +62,7 @@ describe('A6: der Punkt in der Providerliste', () => {
       { running: true, healthy: true },
       { running: true, healthy: false },
     ]) {
-      expect(liveSlotStatus('openai', LU, { status: e, geantwortet: true }))
+      expect(liveSlotStatus('openai', PNY, { status: e, geantwortet: true }))
         .toBe(builtinSlotStatus(e))
     }
   })

@@ -20,8 +20,8 @@ import { Rec, HOWTO_OUT } from './rec'
 //    Workflow picker and Workflow parameters belong to the Motion Control
 //    model (resolveLocalOpPick); WorkflowFinder.tsx files it under Video.
 //  - hooks/useCreate.ts (localOp 'motion', laneWf) and api/workflows.ts
-//    injectLaneParameters: the picked workflow runs instead of LU's graph;
-//    LU fills in model, prompt, seed, character picture and driving video and
+//    injectLaneParameters: the picked workflow runs instead of PNY's graph;
+//    PNY fills in model, prompt, seed, character picture and driving video and
 //    leaves the rest as saved, then applies the values changed under Workflow
 //    parameters (applyParamOverrides, commit adaf10fda).
 //  - CHANGELOG 3.0.7: checked with tests on the Wan 2.2 Animate example
@@ -82,10 +82,10 @@ function defsFromFile(file: { nodes: Array<{ type: string; inputs?: Socket[] }> 
 }
 
 test('motion-own-workflow', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   // Fixture 5.
-  const dir = process.env.LU_HOWTO_TMP ?? '/private/tmp/claude-501/howto-motion-own-workflow-files'
+  const dir = process.env.PNY_HOWTO_TMP ?? '/private/tmp/claude-501/howto-motion-own-workflow-files'
   mkdirSync(dir, { recursive: true })
   const text = readFileSync(join(FIX, 'wan-animate/wan-animate-native.ui.json'), 'utf8')
   const wfFile = join(dir, 'Wan 2.2 Animate.json')
@@ -195,7 +195,7 @@ test('motion-own-workflow', async ({ page }) => {
   const params = page.getByRole('region', { name: 'Workflow parameters' })
   await expect(params).toBeVisible({ timeout: 15_000 })
 
-  rec.scene('LU fills in model, seed, picture and clip, the rest runs as saved. A value you change here goes in too.')
+  rec.scene('PNY fills in model, seed, picture and clip, the rest runs as saved. A value you change here goes in too.')
   const search = params.getByRole('searchbox', { name: 'Search workflow parameters' })
   await page.waitForTimeout(800)
   await search.scrollIntoViewIfNeeded()

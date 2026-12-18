@@ -1,7 +1,7 @@
 //! A quit by signal cleans up like a quit by menu (macOS and Linux).
 //!
 //! Found while testing the Local API for 3.1.0 (P-J): a `kill <pid>` of the
-//! app (SIGTERM) left its `lu-llama-server` running with the model loaded.
+//! app (SIGTERM) left its `pny-llama-server` running with the model loaded.
 //! Nothing in the app answered SIGTERM, SIGINT or SIGHUP, so the default
 //! action ended the process on the spot. `RunEvent::Exit` never ran, and
 //! neither did `AppState::shutdown_subprocesses`, the one routine every other
@@ -11,7 +11,7 @@
 //! model held its memory and its port.
 //!
 //! Who sends these signals: `kill`, `pkill`, a service manager stopping a
-//! headless LU on a Linux server (systemd sends SIGTERM, then SIGKILL after a
+//! headless PNY on a Linux server (systemd sends SIGTERM, then SIGKILL after a
 //! grace period), Ctrl+C in the terminal that started it (SIGINT), a closed
 //! terminal or SSH session (SIGHUP).
 //!
@@ -19,7 +19,7 @@
 //! leaves with the conventional code 128 + signal (143 for SIGTERM). The
 //! cleanup is bounded: if it has not finished after `GNADENFRIST`, or a second
 //! signal arrives, the process leaves anyway, so a hung child can never keep
-//! LU from quitting when it is told to.
+//! PNY from quitting when it is told to.
 //!
 //! Windows needs none of this: every engine child joins the app's
 //! kill-on-close job object (`commands::process::tie_child_to_app_lifetime`),
@@ -106,8 +106,8 @@ mod tests {
     use super::*;
     use std::process::{Command, Stdio};
 
-    const KIND_ENV: &str = "LU_QUIT_SIGNAL_CHILD";
-    const PID_DATEI_ENV: &str = "LU_QUIT_SIGNAL_PIDFILE";
+    const KIND_ENV: &str = "PNY_QUIT_SIGNAL_CHILD";
+    const PID_DATEI_ENV: &str = "PNY_QUIT_SIGNAL_PIDFILE";
 
     #[test]
     fn der_exitcode_ist_128_plus_signal() {
@@ -154,12 +154,12 @@ mod tests {
 
     /// A SIGTERM or SIGINT to the "app" ends its child as well, and the app
     /// leaves with 128 + signal. Without the watch, the grandchild survives
-    /// its parent (that was the orphaned `lu-llama-server`).
+    /// its parent (that was the orphaned `pny-llama-server`).
     #[test]
     fn ein_signal_raeumt_die_kinder_weg() {
         let exe = std::env::current_exe().unwrap();
         for (sig, name) in [(15, "TERM"), (2, "INT"), (1, "HUP")] {
-            let dir = std::env::temp_dir().join(format!("lu-quit-signal-{}-{}", std::process::id(), sig));
+            let dir = std::env::temp_dir().join(format!("pny-quit-signal-{}-{}", std::process::id(), sig));
             let _ = std::fs::remove_dir_all(&dir);
             std::fs::create_dir_all(&dir).unwrap();
             let datei = dir.join("enkel.pid");

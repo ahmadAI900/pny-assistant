@@ -64,7 +64,7 @@ export function speakerSamplingLines(input: {
     const values: SpeakerSamplingLine['values'] = [
       { label: 'Temperature', text: num(core.temperature), sent: true },
       { label: 'Top P', text: num(core.topP), sent: true },
-      { label: 'Top K', text: String(extras.topK ?? settings.topK), sent: providerId !== 'lu-cloud' },
+      { label: 'Top K', text: String(extras.topK ?? settings.topK), sent: providerId !== 'pny-cloud' },
       { label: 'Max tokens', text: core.maxTokens > 0 ? String(core.maxTokens) : 'auto', sent: true },
     ]
     for (const key of Object.keys(EXTRA_LABELS) as ExtraSamplerKey[]) {
@@ -73,7 +73,7 @@ export function speakerSamplingLines(input: {
     }
     // GH #198: the custom rows in force, the chat's over the persona's. Only
     // the ones that go out at all are listed; Anthropic and LU Cloud get none.
-    const customSent = providerId !== 'anthropic' && providerId !== 'lu-cloud'
+    const customSent = providerId !== 'anthropic' && providerId !== 'pny-cloud'
     for (const row of mergeCustomParams(conv.customParams, persona?.customParams)) {
       if (customParamProblem(row)) continue
       values.push({ label: row.key.trim(), text: customParamText(row), sent: customSent })

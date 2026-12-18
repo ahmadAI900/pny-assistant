@@ -304,7 +304,7 @@ export function SpeechSettings() {
     {/* N1: with an external dictation engine faster-whisper is not required. */}
     {showsHint(whisper) && voiceSettings.sttMode === 'whisper' && (
       <p className="text-[0.55rem] text-gray-500 leading-snug">
-        Required for the microphone. Installs faster-whisper into LU's Python; first run also downloads a small model.
+        Required for the microphone. Installs faster-whisper into PNY's Python; first run also downloads a small model.
       </p>
     )}
 
@@ -429,7 +429,7 @@ export function SpeechSettings() {
               // Theme-Knopf.
               'px-2 py-0.5 rounded border transition-colors ' +
               (voiceSettings.ttsMode === m
-                ? 'bg-lu-accent-soft text-gray-900 dark:text-white border-lu-accent-edge dark:border-lu-accent'
+                ? 'bg-pny-accent-soft text-gray-900 dark:text-white border-pny-accent-edge dark:border-pny-accent'
                 : 'text-gray-500 border-white/8 hover:text-gray-300')
             }
           >
@@ -515,7 +515,7 @@ function EngineSwitch<T extends string>({ label, value, options, onPick }: { lab
             className={
               'px-2 py-0.5 rounded border transition-colors ' +
               (value === m
-                ? 'bg-lu-accent-soft text-gray-900 dark:text-white border-lu-accent-edge dark:border-lu-accent'
+                ? 'bg-pny-accent-soft text-gray-900 dark:text-white border-pny-accent-edge dark:border-pny-accent'
                 : 'text-gray-500 border-white/8 hover:text-gray-300')
             }
           >

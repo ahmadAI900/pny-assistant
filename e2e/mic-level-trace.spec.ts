@@ -15,7 +15,7 @@ import { appModules, openNewChat, type AppWindow } from './support/ui'
  * through an AnalyserNode, the composer draws it. Speech-to-text is switched
  * on directly; it is not the subject here.
  *
- * LU_SHOTS_DIR=<dir> also saves the screens, light and dark.
+ * PNY_SHOTS_DIR=<dir> also saves the screens, light and dark.
  */
 
 const VOICE_STORE = '/src/stores/voiceStore.ts'
@@ -59,10 +59,10 @@ const bars = (page: Page) => page.getByTestId('mic-level-bars').locator('i').eva
   all.map((bar) => Number(/scaleY\(([\d.]+)\)/.exec((bar as HTMLElement).style.transform)?.[1] ?? 0)))
 
 async function shot(page: Page, name: string) {
-  const dir = process.env.LU_SHOTS_DIR
+  const dir = process.env.PNY_SHOTS_DIR
   if (!dir) return
   mkdirSync(dir, { recursive: true })
-  const composer = page.locator('textarea[data-lu-composer]').locator('xpath=ancestor::div[contains(@class,"rounded")][1]')
+  const composer = page.locator('textarea[data-pny-composer]').locator('xpath=ancestor::div[contains(@class,"rounded")][1]')
   await composer.screenshot({ path: `${dir}/${name}-composer.png` })
   await page.screenshot({ path: `${dir}/${name}-page.png` })
 }

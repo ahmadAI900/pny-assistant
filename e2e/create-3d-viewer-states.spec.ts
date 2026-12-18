@@ -14,11 +14,11 @@ import { cubeGlb } from '../src/lib/three/glb-build'
  * gone; no network is "try again" with the download; a signed-out account
  * is "sign in".
  *
- * LU_3D_GLB names another model to show (the default is a small cube),
- * LU_3D_SHOTS a folder for a picture of every state.
+ * PNY_3D_GLB names another model to show (the default is a small cube),
+ * PNY_3D_SHOTS a folder for a picture of every state.
  */
-const SHOTS = process.env.LU_3D_SHOTS ?? ''
-const GLB = process.env.LU_3D_GLB ? readFileSync(process.env.LU_3D_GLB) : Buffer.from(cubeGlb())
+const SHOTS = process.env.PNY_3D_SHOTS ?? ''
+const GLB = process.env.PNY_3D_GLB ? readFileSync(process.env.PNY_3D_GLB) : Buffer.from(cubeGlb())
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS' }
 const JOB = 'job-3d-old'
 const OLD = `https://lu-labs.ai/e2e/model.glb?sig=old`

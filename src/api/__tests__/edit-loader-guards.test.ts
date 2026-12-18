@@ -2,7 +2,7 @@
  * Discord 2026-09-26..28: Edit came back with
  * "ComfyUI rejected workflow: ... Node 1 (CheckpointLoaderSimple): Value not
  * in list" or "Node 2 (CLIPLoader): Value not in list". The builder picked the
- * loader from the file NAME, so a file LU cannot place that sits in
+ * loader from the file NAME, so a file PNY cannot place that sits in
  * diffusion_models went to CheckpointLoaderSimple, and a family whose text
  * encoder type the local ComfyUI does not have went to CLIPLoader anyway.
  * Both now stop before submit, and Create fixes what it can (see

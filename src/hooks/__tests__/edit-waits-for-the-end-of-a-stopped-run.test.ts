@@ -35,7 +35,7 @@ import { useSettingsStore } from '../../stores/settingsStore'
 import { DEFAULT_SETTINGS } from '../../lib/constants'
 import { __resetRunStopsForTests } from '../../lib/run-stop'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 const encoder = new TextEncoder()
 const piece = (text: string) => encoder.encode(`data: ${JSON.stringify({ choices: [{ delta: { content: text } }] })}\n\n`)
 
@@ -64,7 +64,7 @@ beforeEach(() => {
   useGenerationStore.setState({ generating: {}, aborters: {}, runs: {} })
   useReplyWriteStore.setState({ open: {} })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
-  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
+  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } } }))
   useModelStore.setState({ models: [{ name: MODEL } as never], activeModel: MODEL })
 })
 afterEach(() => { vi.restoreAllMocks() })

@@ -78,7 +78,7 @@ export function mockModelsAnswer(tier = 'hosted-pro') {
     data: MOCK_CHAT_CATALOGUE.map((m) => ({
       id: m.id,
       object: 'model',
-      owned_by: 'lu-labs',
+      owned_by: 'pny-labs',
       name: m.label,
       ...(m.context ? { context_length: m.context } : {}),
       max_output_length: 8192,

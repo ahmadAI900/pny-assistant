@@ -6,7 +6,7 @@
  * run dies with "System message must be at the beginning".
  *
  * Reported on Discord #bug-reports (2026-08-21): A user, "the problem is
- * only in LU. It has very often problems. When i use Unsloth Desktop, i can
+ * only in PNY. It has very often problems. When i use Unsloth Desktop, i can
  * copy paste the same prompts and no problem" (same prompts elsewhere are
  * fine because compaction only fires once the history is long), and
  * a user's diagnosis of the crash, "the system instructions or

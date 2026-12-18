@@ -163,7 +163,7 @@ describe('a pick becomes an attachment', () => {
     for (const rel of ['.env', 'config/.env.local', 'certs/server.pem', '.ssh/id_rsa']) {
       const result = await loadMention(root, entry(rel), fs)
       expect(result.ok).toBe(false)
-      if (!result.ok) expect(result.note).toMatch(/stays private: it holds .+\. LU never sends secret files to a model\./)
+      if (!result.ok) expect(result.note).toMatch(/stays private: it holds .+\. PNY never sends secret files to a model\./)
     }
     expect(calls).toEqual([])
     // The examples projects ship are fine.

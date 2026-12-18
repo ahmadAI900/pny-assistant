@@ -28,7 +28,7 @@ async function boot(page: Page, surface: 'code' | 'chat' | 'agent', agentTurns: 
   await seedOnboardingDone(page)
   if (surface === 'agent') {
     await page.addInitScript(() => {
-      window.localStorage.setItem('locally-uncensored-permissions', JSON.stringify({
+      window.localStorage.setItem('pny-assistant-permissions', JSON.stringify({
         state: {
           globalPermissions: { filesystem: 'auto', terminal: 'auto', desktop: 'auto', web: 'auto', system: 'auto', image: 'auto', video: 'auto', workflow: 'auto' },
           conversationOverrides: {}, perToolOverrides: {}, modeScope: 'agent',

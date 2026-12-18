@@ -104,7 +104,7 @@ export function HfTokenSetting() {
         <Hinweis className="leading-relaxed">
           No system keyring answered, so the token is saved in a file only your user account can read
           {store.path ? <>: <span className="font-mono break-all">{store.path}</span></> : null}. Start a
-          keyring (GNOME Keyring, KWallet or KeePassXC with Secret Service on) and LU moves it there on
+          keyring (GNOME Keyring, KWallet or KeePassXC with Secret Service on) and PNY moves it there on
           the next start.
         </Hinweis>
       )}

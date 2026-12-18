@@ -125,7 +125,7 @@ describe('a cold start does not strand the button (S1)', () => {
     // Exactly the event api/embed-install.ts fires when the GGUF has landed
     // and the server is up.
     await act(async () => {
-      window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+      window.dispatchEvent(new CustomEvent('pny-models-refresh'))
     })
     await waitFor(() => expect(state().getAttribute('data-lane')).toBe('bundled'))
     expect(state().getAttribute('data-needs-setup')).toBe('false')
@@ -176,7 +176,7 @@ describe('a cold start does not strand the button (S1)', () => {
     expect(probe).toHaveBeenCalledTimes(2)
 
     await act(async () => {
-      window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+      window.dispatchEvent(new CustomEvent('pny-models-refresh'))
     })
     await vi.waitFor(() => expect(probe).toHaveBeenCalledTimes(3))
     await act(async () => {
@@ -224,7 +224,7 @@ describe('nothing keeps running after the last consumer leaves (review 2)', () =
 
     view.unmount()
     await act(async () => {
-      window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+      window.dispatchEvent(new CustomEvent('pny-models-refresh'))
     })
     expect(probe).toHaveBeenCalledTimes(1)
   })
@@ -241,7 +241,7 @@ describe('nothing keeps running after the last consumer leaves (review 2)', () =
     })
     await act(async () => {
       await vi.advanceTimersByTimeAsync(EMBED_LANE_RETRY_MS * 4)
-      window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+      window.dispatchEvent(new CustomEvent('pny-models-refresh'))
     })
     expect(probe).toHaveBeenCalledTimes(1)
     // And the button is plain again, because local mode does not read a lane.

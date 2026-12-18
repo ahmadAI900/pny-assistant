@@ -38,7 +38,7 @@ vi.mock('../../../hooks/useModels', async () => {
 
 const TEXT = 'a message that must not get lost'
 const LOCAL = 'qwen3:8b'
-const CLOUD = 'lu-cloud::moonshotai/Kimi-K3'
+const CLOUD = 'pny-cloud::moonshotai/Kimi-K3'
 
 const box = () => screen.getByRole('textbox') as HTMLTextAreaElement
 const sendButton = () => screen.getByRole('button', { name: 'Send message' }) as HTMLButtonElement

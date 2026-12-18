@@ -1,5 +1,5 @@
 /**
- * B1 (lu-301/bau/klaerung-n7.md): what a workflow's LAST chat message says
+ * B1 (pny-301/bau/klaerung-n7.md): what a workflow's LAST chat message says
  * when it finishes.
  *
  * The tester's "run workflow Research Topic: the history of tea" showed only

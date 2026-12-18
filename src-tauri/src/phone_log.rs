@@ -3,15 +3,15 @@
 //! The desktop keeps the format `tracing` gives it: time, level, the module
 //! path of the caller, the message. On a phone that file is what "Share log"
 //! hands to another app, and the module path begins with the name of the
-//! crate: a log of 15 KB named `locally_uncensored_lib` 18 times, in a
-//! package that says "LU" everywhere else (check on the iPhone, round 22,
+//! crate: a log of 15 KB named `pny_assistant_lib` 18 times, in a
+//! package that says "PNY" everywhere else (check on the iPhone, round 22,
 //! N12). The allow list `scripts/mobile/release/name-im-paket.erlaubt` covers
 //! the binary, where the linker needs the name. It does not cover a text the
 //! user sends to somebody.
 //!
 //! So the phone formats its file lines itself: the same parts in the same
-//! order, with the crate named `lu`. Everything behind the crate stays, since
-//! `lu::os_paths` tells support exactly what the long form did.
+//! order, with the crate named `pny`. Everything behind the crate stays, since
+//! `pny::os_paths` tells support exactly what the long form did.
 //!
 //! Compiled into every build, used by the phone only: so the tests below run
 //! in the ordinary test run on the desktop.
@@ -24,7 +24,7 @@ use tracing_subscriber::registry::LookupSpan;
 
 /// What the crate is called in a line of the phone log.
 #[cfg_attr(not(mobile), allow(dead_code))]
-pub const NEUTRAL: &str = "lu";
+pub const NEUTRAL: &str = "pny";
 
 /// The name of this crate as `module_path!()` spells it. Taken from the
 /// compiler, so a renamed crate cannot leave this file behind.
@@ -34,8 +34,8 @@ fn crate_name() -> &'static str {
     path.split("::").next().unwrap_or(path)
 }
 
-/// The target of a line as the phone writes it: the crate is `lu`, the
-/// plugin of the native layer is `lu_native`, every other target stays.
+/// The target of a line as the phone writes it: the crate is `pny`, the
+/// plugin of the native layer is `pny_native`, every other target stays.
 #[cfg_attr(not(mobile), allow(dead_code))]
 pub fn phone_target(target: &str) -> String {
     let own = crate_name();
@@ -45,13 +45,13 @@ pub fn phone_target(target: &str) -> String {
     if let Some(rest) = target.strip_prefix(own).and_then(|r| r.strip_prefix("::")) {
         return format!("{NEUTRAL}::{rest}");
     }
-    if let Some(rest) = target.strip_prefix("tauri_plugin_lu_native") {
-        return format!("lu_native{rest}");
+    if let Some(rest) = target.strip_prefix("tauri_plugin_pny_native") {
+        return format!("pny_native{rest}");
     }
     target.to_string()
 }
 
-/// `2026-10-10T20:15:01.123456Z  INFO lu::os_paths: app folders data=...`
+/// `2026-10-10T20:15:01.123456Z  INFO pny::os_paths: app folders data=...`
 #[cfg_attr(not(mobile), allow(dead_code))]
 pub struct PhoneFormat;
 
@@ -127,7 +127,7 @@ mod tests {
     fn some_lines() {
         // These carry the module path of this test as their target, the way
         // every line of the crate carries its own.
-        tracing::info!(version = "3.0.7", "LU starting");
+        tracing::info!(version = "3.0.7", "PNY starting");
         tracing::info!(data = "/var/mobile/Containers/Data/Application/X/Library/Application Support", "app folders");
         tracing::warn!("the engine took long to answer");
         tracing::error!(code = 28, "no space left");
@@ -140,7 +140,7 @@ mod tests {
     #[test]
     fn the_long_name_is_what_the_desktop_format_writes_and_the_phone_format_does_not() {
         let long = crate_name();
-        assert_eq!(long, "locally_uncensored_lib", "the name Cargo.toml gives the library");
+        assert_eq!(long, "pny_assistant_lib", "the name Cargo.toml gives the library");
 
         // Control: with the format of the desktop the name is in every line of the crate.
         let desktop = desktop_log(some_lines);
@@ -164,10 +164,10 @@ mod tests {
             assert!(time.len() >= 20 && time.ends_with('Z') && time.as_bytes()[4] == b'-' && time.as_bytes()[10] == b'T', "time: {line}");
             assert!([" INFO ", " WARN ", "ERROR "].iter().any(|level| rest.starts_with(level)), "level: {line}");
         }
-        assert!(lines[0].ends_with("INFO lu::phone_log::tests: LU starting version=\"3.0.7\""), "got: {}", lines[0]);
-        assert!(lines[1].contains(" INFO lu::phone_log::tests: app folders data="), "got: {}", lines[1]);
-        assert!(lines[2].ends_with(" WARN lu::phone_log::tests: the engine took long to answer"), "got: {}", lines[2]);
-        assert!(lines[3].ends_with("ERROR lu::phone_log::tests: no space left code=28"), "got: {}", lines[3]);
+        assert!(lines[0].ends_with("INFO pny::phone_log::tests: PNY starting version=\"3.0.7\""), "got: {}", lines[0]);
+        assert!(lines[1].contains(" INFO pny::phone_log::tests: app folders data="), "got: {}", lines[1]);
+        assert!(lines[2].ends_with(" WARN pny::phone_log::tests: the engine took long to answer"), "got: {}", lines[2]);
+        assert!(lines[3].ends_with("ERROR pny::phone_log::tests: no space left code=28"), "got: {}", lines[3]);
         // Lines of the page and of a dependency keep their target.
         assert!(lines[4].ends_with(" WARN ui: a line of the page src=chat"), "got: {}", lines[4]);
         assert!(lines[5].ends_with(" INFO hyper_util::client: connected"), "got: {}", lines[5]);
@@ -187,13 +187,13 @@ mod tests {
 
     #[test]
     fn targets() {
-        assert_eq!(phone_target("locally_uncensored_lib"), "lu");
-        assert_eq!(phone_target("locally_uncensored_lib::os_paths"), "lu::os_paths");
-        assert_eq!(phone_target("locally_uncensored_lib::commands::engine"), "lu::commands::engine");
-        assert_eq!(phone_target("tauri_plugin_lu_native::download"), "lu_native::download");
-        assert_eq!(phone_target("tauri_plugin_lu_native"), "lu_native");
+        assert_eq!(phone_target("pny_assistant_lib"), "pny");
+        assert_eq!(phone_target("pny_assistant_lib::os_paths"), "pny::os_paths");
+        assert_eq!(phone_target("pny_assistant_lib::commands::engine"), "pny::commands::engine");
+        assert_eq!(phone_target("tauri_plugin_pny_native::download"), "pny_native::download");
+        assert_eq!(phone_target("tauri_plugin_pny_native"), "pny_native");
         // Not ours: unchanged, also when it only begins like ours.
-        assert_eq!(phone_target("locally_uncensored_library::x"), "locally_uncensored_library::x");
+        assert_eq!(phone_target("pny_assistant_library::x"), "pny_assistant_library::x");
         assert_eq!(phone_target("ui"), "ui");
         assert_eq!(phone_target("reqwest::connect"), "reqwest::connect");
         assert_eq!(phone_target(""), "");
@@ -218,7 +218,7 @@ mod tests {
 
         // And the first line of the log names the version of the package.
         let run = &SRC[SRC.find("\npub fn run() {").expect("run exists")..];
-        let run = &run[..run.find("\"LU starting\"").expect("the first line")];
+        let run = &run[..run.find("\"PNY starting\"").expect("the first line")];
         assert!(run.ends_with("version = app_identity::APP_VERSION,\n        "), "the first line takes the version from app_identity");
     }
 }

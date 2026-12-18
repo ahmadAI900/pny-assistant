@@ -42,7 +42,7 @@ pub fn suppress_window(cmd: &mut Command) {
 // on PATH. On Arch/CachyOS, whose `libpcre2-8`/`libssl` are newer than the
 // ones linuxdeploy bundled for the build host, the system `git` binary links
 // against ITS OWN system libpcre2/libssl by SONAME, the dynamic loader finds
-// LU's older bundled copies FIRST because of the inherited path, and either
+// PNY's older bundled copies FIRST because of the inherited path, and either
 // a symbol-versioning mismatch ("no version information available") or an
 // outright crash follows. Our own bundled sidecars (the llama.cpp server,
 // `whisper_server.py`'s interpreter, ...) need exactly the libraries that
@@ -52,7 +52,7 @@ pub fn suppress_window(cmd: &mut Command) {
 //
 // K14 (Reddit, Linux, 2026-09-17) is the same bug one variable over: a
 // ComfyUI venv's own `_ssl` extension failed to load under the same
-// inherited `LD_LIBRARY_PATH`, and LU's diagnosis misread the resulting
+// inherited `LD_LIBRARY_PATH`, and PNY's diagnosis misread the resulting
 // ImportError as "this Python was built without ssl". The original fix
 // above covered only `LD_LIBRARY_PATH` because that was the one variable
 // K11's report named; K14 generalises it to the whole table linuxdeploy's
@@ -62,7 +62,7 @@ pub fn suppress_window(cmd: &mut Command) {
 /// K14 (Reddit, Linux, 2026-09-17): the same poisoning K11 fixed for
 /// `LD_LIBRARY_PATH` also broke a ComfyUI venv's own `_ssl` extension after
 /// an in-app AppImage update, `import ssl` failed inside a bundled
-/// `LD_LIBRARY_PATH`, and LU's own diagnosis then misread that as "this
+/// `LD_LIBRARY_PATH`, and PNY's own diagnosis then misread that as "this
 /// Python was built without ssl" and sent the customer to reinstall Python,
 /// which fixes nothing. `LD_LIBRARY_PATH` was never the only variable
 /// linuxdeploy's AppRun exports for the bundle: PATH, PYTHONHOME, PYTHONPATH,
@@ -246,7 +246,7 @@ pub fn strip_appimage_env_tokio(cmd: &mut tokio::process::Command) {
 
 /// Build a `Command` for a FOREIGN system program, `git`, a system Python
 /// interpreter, `pip`, a system `ffmpeg`, `nvidia-smi`, `rocm-smi`,
-/// `xdg-open`, `uv`: anything on `$PATH` that LU did not build and does not
+/// `xdg-open`, `uv`: anything on `$PATH` that PNY did not build and does not
 /// bundle. Use this instead of a bare `Command::new` at every such call
 /// site: it clears the AppImage's own environment out of the child (K11,
 /// K14) so a foreign binary loads the SYSTEM libraries and modules it
@@ -263,8 +263,8 @@ pub fn foreign_system_command<S: AsRef<std::ffi::OsStr>>(program: S) -> Command 
     cmd
 }
 
-/// A program LU ships itself (a sidecar) or a system tool that must keep the
-/// AppImage environment: no environment cleanup, but like every start of LU
+/// A program PNY ships itself (a sidecar) or a system tool that must keep the
+/// AppImage environment: no environment cleanup, but like every start of PNY
 /// no console window on Windows (3.1.3). A GUI program is not affected by the
 /// flag. The guard `no_console_window_guard` keeps raw starts out.
 pub fn hidden_command<S: AsRef<std::ffi::OsStr>>(program: S) -> Command {
@@ -383,8 +383,8 @@ mod appimage_env_tests {
 
     #[test]
     fn a_single_value_var_inside_the_mount_is_always_removed() {
-        let appdir = "/tmp/.mount_LU";
-        let current = "/tmp/.mount_LU/etc/ssl/cert.pem";
+        let appdir = "/tmp/.mount_PNY";
+        let current = "/tmp/.mount_PNY/etc/ssl/cert.pem";
         assert_eq!(sanitized_env_value(VarShape::SingleValue, current, appdir, None), Some(None));
     }
 
@@ -392,8 +392,8 @@ mod appimage_env_tests {
 
     #[test]
     fn a_fully_poisoned_path_falls_back_to_a_base_list_instead_of_disappearing() {
-        let appdir = "/tmp/.mount_LU";
-        let current = "/tmp/.mount_LU/usr/bin";
+        let appdir = "/tmp/.mount_PNY";
+        let current = "/tmp/.mount_PNY/usr/bin";
         assert_eq!(
             sanitized_env_value(VarShape::PathList, current, appdir, Some(APPIMAGE_PATH_FALLBACK)),
             Some(Some(APPIMAGE_PATH_FALLBACK.to_string()))
@@ -406,8 +406,8 @@ mod appimage_env_tests {
         // passes no fallback, and must keep the pre-Punkt-10 removal
         // behaviour rather than silently inventing a value for a variable
         // this feature was never meant to touch.
-        let appdir = "/tmp/.mount_LU";
-        let current = "/tmp/.mount_LU/usr/share";
+        let appdir = "/tmp/.mount_PNY";
+        let current = "/tmp/.mount_PNY/usr/share";
         assert_eq!(sanitized_env_value(VarShape::PathList, current, appdir, None), Some(None));
     }
 
@@ -425,7 +425,7 @@ mod appimage_env_tests {
     #[test]
     fn foreign_system_command_cleans_the_env_a_spawned_git_would_inherit() {
         // K11/K2 (CachyOS/Arch AppImage, 2026-09-16): `git` on PATH
-        // inherited the AppImage's LD_LIBRARY_PATH and loaded LU's bundled
+        // inherited the AppImage's LD_LIBRARY_PATH and loaded PNY's bundled
         // libpcre2/libssl instead of the system's, printing "no version
         // information available". This is the exact call every
         // `Command::new("git")` in the codebase was switched to.
@@ -467,8 +467,8 @@ mod appimage_env_tests {
         // keep once the ONE path it names is inside the AppImage. K14's
         // customer case: a bundled cert bundle or module dir shadows the
         // system one and a foreign Python reads garbage or nothing.
-        let appdir = "/tmp/.mount_LU";
-        let current = "/tmp/.mount_LU/usr/lib/python3.11";
+        let appdir = "/tmp/.mount_PNY";
+        let current = "/tmp/.mount_PNY/usr/lib/python3.11";
         assert_eq!(sanitize(VarShape::SingleValue, current, appdir), Some(None));
     }
 
@@ -476,7 +476,7 @@ mod appimage_env_tests {
     fn a_single_value_variable_outside_the_mount_is_left_alone() {
         // Negative control: a user's own SSL_CERT_FILE (a corporate proxy's
         // CA bundle, say) must survive untouched.
-        let appdir = "/tmp/.mount_LU";
+        let appdir = "/tmp/.mount_PNY";
         let current = "/etc/ssl/certs/ca-certificates.crt";
         assert_eq!(sanitize(VarShape::SingleValue, current, appdir), None);
     }
@@ -489,15 +489,15 @@ mod appimage_env_tests {
         // which is worse than never having set it. So a PathList that
         // becomes empty after stripping is removed outright, same as a
         // SingleValue.
-        let appdir = "/tmp/.mount_LU";
-        let current = "/tmp/.mount_LU/usr/share:/tmp/.mount_LU/usr/share/gio-modules";
+        let appdir = "/tmp/.mount_PNY";
+        let current = "/tmp/.mount_PNY/usr/share:/tmp/.mount_PNY/usr/share/gio-modules";
         assert_eq!(sanitize(VarShape::PathList, current, appdir), Some(None));
     }
 
     #[test]
     fn a_path_list_variable_keeps_its_non_appimage_entries() {
-        let appdir = "/tmp/.mount_LU";
-        let current = "/tmp/.mount_LU/usr/share:/usr/local/share:/usr/share";
+        let appdir = "/tmp/.mount_PNY";
+        let current = "/tmp/.mount_PNY/usr/share:/usr/local/share:/usr/share";
         assert_eq!(
             sanitize(VarShape::PathList, current, appdir),
             Some(Some("/usr/local/share:/usr/share".to_string()))
@@ -528,7 +528,7 @@ mod appimage_env_tests {
         // (the realistic AppRun shape), one strip_appimage_env call, every
         // one of them comes back clean or gone.
         let _guard = env_guard();
-        let appdir = "/tmp/.mount_LU2";
+        let appdir = "/tmp/.mount_PNY2";
         std::env::set_var("APPDIR", appdir);
         std::env::set_var("LD_LIBRARY_PATH", format!("{appdir}/usr/lib:/usr/local/lib"));
         std::env::set_var("PYTHONHOME", format!("{appdir}/usr"));
@@ -761,7 +761,7 @@ pub fn kill_tree(child: &mut Child) -> std::io::Result<()> {
             }
             // The caller drops its `Child` without waiting, and a dropped
             // Child is never reaped — the job would sit in the table as a
-            // zombie for as long as LU runs. Its pid also cannot be recycled
+            // zombie for as long as PNY runs. Its pid also cannot be recycled
             // until this call, which is what makes the SIGKILL above safe.
             unsafe {
                 let mut status: libc::c_int = 0;
@@ -774,7 +774,7 @@ pub fn kill_tree(child: &mut Child) -> std::io::Result<()> {
 
 /// Same escalation as [`kill_tree`], but for a pid this process does NOT own.
 ///
-/// The case it exists for (T-68): LU is hard-killed, its ComfyUI child is
+/// The case it exists for (T-68): PNY is hard-killed, its ComfyUI child is
 /// reparented to init and survives. The next launch can identify that process
 /// but has no `Child` for it — so there is nothing to `wait()` on, and calling
 /// `waitpid` on a stranger would fail with ECHILD anyway. Everything else is
@@ -859,7 +859,7 @@ pub fn listeners_on_port(port: u16) -> Vec<PortListener> {
 /// on the port, no questions asked (N2's finding, 13.11.2026). Its caller is
 /// the quit path, and the quit path also runs in `Drop for AppState`, so every
 /// `cargo test` that built and dropped an `AppState` ended the MLX sidecar of
-/// the real LU running on the same Mac. A second LU, or a test build with its
+/// the real PNY running on the same Mac. A second PNY, or a test build with its
 /// own identity, lost its sidecar the same way when the other one quit. The
 /// caller now names what it owns; a stranger on the port is left alone.
 #[cfg(target_os = "macos")]
@@ -1148,7 +1148,7 @@ mod process_table_tests {
         use std::process::{Command, Stdio};
         // The trailing `; :` stops sh from exec'ing the single command and
         // handing over its own argv — which would erase what is being read.
-        let marker = "lu-process-table-probe-8f3a";
+        let marker = "pny-process-table-probe-8f3a";
         let mut child = Command::new("/bin/sh")
             .args(["-c", "sleep 30; :", marker, "--flag", "value"])
             .stdin(Stdio::null())
@@ -1273,7 +1273,7 @@ mod command_new_coverage_guard {
         // The bundled llama-server keeps its AppImage environment, so its
         // starts use `hidden_command` rather than the foreign adapter.
         ("src/commands/engine.rs", 0),
-        // `lu-llama-quantize`, a sidecar, through `hidden_command`.
+        // `pny-llama-quantize`, a sidecar, through `hidden_command`.
         ("src/commands/abliterate/mod.rs", 0),
         // The login shell that is asked for the user's PATH on a Mac is a
         // foreign program like any other and goes through the adapter.
@@ -1463,7 +1463,7 @@ mod mac_only_port_sweep_guard {
 }
 
 /// 3.1.3 (David on purple): an empty console stood open through the whole
-/// install. Every process LU starts goes through a helper that sets
+/// install. Every process PNY starts goes through a helper that sets
 /// CREATE_NO_WINDOW. This walks all of `src`, so a new file is covered too.
 #[cfg(test)]
 mod no_console_window_guard {

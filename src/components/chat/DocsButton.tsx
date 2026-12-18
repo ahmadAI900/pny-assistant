@@ -27,7 +27,7 @@ export function DocsButton({ availability, open, ragEnabled, docCount, onToggle 
       onClick={onToggle}
       disabled={!availability.enabled}
       // Der Ein-Zustand (Panel offen ODER RAG an) kommt aus ARIA, nicht aus
-      // einer zweiten Klassenkette: `.lu-control` liest `aria-pressed` und
+      // einer zweiten Klassenkette: `.pny-control` liest `aria-pressed` und
       // setzt den Behaelter. Vorher war Ein ein gruenes Pill mit eigenem
       // Rand, also eine achte Formsprache in einer Leiste, die nur noch zwei
       // kennt (composer-grammar.test.ts).
@@ -37,8 +37,8 @@ export function DocsButton({ availability, open, ragEnabled, docCount, onToggle 
       // can install the embedding engine, so disabling it would lock the door
       // to the repair shop (review B1). Die Daempfung ist das EINZIGE, was
       // diese Call-Site dem Rezept hinzufuegt; Farbe, Hover und der
-      // Ein-Behaelter kommen aus `.lu-control`.
-      className={'lu-control' + (availability.needsSetup ? ' opacity-60' : '')}
+      // Ein-Behaelter kommen aus `.pny-control`.
+      className={'pny-control' + (availability.needsSetup ? ' opacity-60' : '')}
     >
       <FileText size={11} />
       {/* In a narrow composer only the icon shows; the name stays for the

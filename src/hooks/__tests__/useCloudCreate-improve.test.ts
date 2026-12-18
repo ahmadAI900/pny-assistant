@@ -122,7 +122,7 @@ beforeEach(() => {
     isGenerating: false, error: null, backend: 'cloud', source: null, mask: null, references: [],
     gallery: [], cloudStudioOptions: {}, cloudStudioCredits: null, cloudImageCount: 1, improvePrompt: false,
   })
-  useModelStore.setState({ activeModel: 'lu-cloud::glm-5.3' } as never)
+  useModelStore.setState({ activeModel: 'pny-cloud::glm-5.3' } as never)
   useCreateStore.getState().setPrompt('my own words')
   useCreateStore.getState().setIntent('image')
   useCreateStore.getState().setCloudImageModel('flux-schnell')

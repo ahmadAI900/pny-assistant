@@ -9,7 +9,7 @@
  * all accept. Nothing in that path is local-only, which is why hiding the Docs
  * button on `appMode === 'cloud'` was a guess and not a limit.
  *
- * The request below goes out through LuCloudProvider, the real one, against a
+ * The request below goes out through PnyCloudProvider, the real one, against a
  * spied fetch. What we assert is the JSON body: the passages are in the system
  * message, and the bearer is the cloud session token, so this is the cloud
  * lane and not a local one wearing its name.
@@ -24,7 +24,7 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { buildRagSuffix, RAG_INSTRUCTION } from '../../lib/rag-prompt'
-import { LuCloudProvider } from '../providers/lu-cloud-provider'
+import { PnyCloudProvider } from '../providers/pny-cloud-provider'
 import type { ProviderConfig } from '../providers/types'
 
 vi.mock('../cloud/supabase', () => ({
@@ -32,7 +32,7 @@ vi.mock('../cloud/supabase', () => ({
 }))
 
 const config: ProviderConfig = {
-  id: 'lu-cloud',
+  id: 'pny-cloud',
   name: 'LU Cloud',
   enabled: true,
   baseUrl: 'https://lu-labs.ai/api/inference/v1',
@@ -57,7 +57,7 @@ async function drain(gen: AsyncGenerator<unknown>) {
 async function sendCloudTurn(systemPrompt: string) {
   const spy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(okStream())
   await drain(
-    new LuCloudProvider(config).chatStream(
+    new PnyCloudProvider(config).chatStream(
       'zai-org/GLM-5.3',
       [
         ...(systemPrompt ? [{ role: 'system' as const, content: systemPrompt }] : []),

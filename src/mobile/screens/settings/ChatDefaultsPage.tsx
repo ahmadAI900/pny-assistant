@@ -1,7 +1,7 @@
 /**
  * E5 Chat defaults. Route /settings/chat, page, strand 5 (Account, cloud, settings).
  *
- * The sampling values every new answer starts with, when LU sums up a long
+ * The sampling values every new answer starts with, when PNY sums up a long
  * chat by itself, and where reading aloud is switched. Every control saves at once.
  */
 import { RotateCcw } from 'lucide-react'

@@ -218,12 +218,12 @@ describe('die neue Stufe ist keine neue Zahl', () => {
 
 // ── D-T03: die Anzeigeschrift war die ganze Zeit im Haus ───────────────
 
-const FONT_CSS_PFAD = resolve(ROOT, 'public', 'fonts', 'lu-fonts.css')
+const FONT_CSS_PFAD = resolve(ROOT, 'public', 'fonts', 'pny-fonts.css')
 
 describe('die Displaystufe traegt die Markenschrift, die schon ausgeliefert wird', () => {
   const fontCss = readFileSync(FONT_CSS_PFAD, 'utf8')
 
-  it('lu-fonts.css enthaelt Space Grotesk — der Audit sagte, sie enthalte nur Inter', () => {
+  it('pny-fonts.css enthaelt Space Grotesk — der Audit sagte, sie enthalte nur Inter', () => {
     const familien = new Map<string, number>()
     for (const m of fontCss.matchAll(/font-family:\s*'([^']+)'/g)) {
       familien.set(m[1], (familien.get(m[1]) ?? 0) + 1)
@@ -260,7 +260,7 @@ describe('die Displaystufe traegt die Markenschrift, die schon ausgeliefert wird
 
   it('index.html laedt die Datei — nichts wird nachgeladen', () => {
     const html = readFileSync(resolve(ROOT, 'index.html'), 'utf8')
-    expect(html).toContain('/fonts/lu-fonts.css')
+    expect(html).toContain('/fonts/pny-fonts.css')
   })
 
   it('--font-display nennt Space Grotesk zuerst und hat einen echten Rueckfall', () => {

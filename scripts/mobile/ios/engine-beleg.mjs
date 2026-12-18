@@ -9,7 +9,7 @@
 // Aufruf:
 //   node scripts/mobile/ios/engine-beleg.mjs <udid|name> <chat.gguf> [embed.gguf] [--gpu-erzwingen] [--behalten]
 //
-//   --gpu-erzwingen  startet die App mit LU_INPROC_FORCE_GPU=1 neu. Im Simulator
+//   --gpu-erzwingen  startet die App mit PNY_INPROC_FORCE_GPU=1 neu. Im Simulator
 //                    rechnet Metal falsch, der Selbsttest muss das fangen und die
 //                    Engine sichtbar auf den Prozessor zurueckfallen.
 //   --behalten       loescht das Modell am Ende nicht (fuer Lebenszyklus-Messungen).
@@ -21,7 +21,7 @@ import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import { connect, udidVon } from "./ios-harness.mjs";
 
-const BUNDLE = process.env.LU_IOS_BUNDLE || "com.purpledoubled.lu";
+const BUNDLE = process.env.PNY_IOS_BUNDLE || "com.purpledoubled.pny";
 const argv = process.argv.slice(2);
 const gpuErzwingen = argv.includes("--gpu-erzwingen");
 const behalten = argv.includes("--behalten");
@@ -42,8 +42,8 @@ const pruefe = (name, ok, detail = "") => {
 // App frisch starten, damit die Umgebungsvariable sicher gilt oder sicher fehlt.
 try { simctl("terminate", udid, BUNDLE); } catch { /* lief nicht */ }
 const env = { ...process.env };
-delete env.SIMCTL_CHILD_LU_INPROC_FORCE_GPU;
-if (gpuErzwingen) env.SIMCTL_CHILD_LU_INPROC_FORCE_GPU = "1";
+delete env.SIMCTL_CHILD_PNY_INPROC_FORCE_GPU;
+if (gpuErzwingen) env.SIMCTL_CHILD_PNY_INPROC_FORCE_GPU = "1";
 execFileSync("xcrun", ["simctl", "launch", udid, BUNDLE], { env, encoding: "utf8" });
 await sleep(1500);
 

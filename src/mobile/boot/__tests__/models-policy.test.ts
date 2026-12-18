@@ -15,8 +15,8 @@ type Catalogue = ReturnType<typeof useCloudCatalogStore.getState>['models']
 
 const CHAT = [
   { name: 'openai::local-3b', provider: 'openai', model: 'local-3b', providerName: 'LU Engine', size: 0, type: 'text' },
-  { name: 'lu-cloud::plain', provider: 'lu-cloud', model: 'plain', providerName: 'LU Cloud', size: 0, type: 'text' },
-  { name: 'lu-cloud::marked', provider: 'lu-cloud', model: 'marked', providerName: 'LU Cloud', size: 0, type: 'text', unfiltered: 'full' },
+  { name: 'pny-cloud::plain', provider: 'pny-cloud', model: 'plain', providerName: 'LU Cloud', size: 0, type: 'text' },
+  { name: 'pny-cloud::marked', provider: 'pny-cloud', model: 'marked', providerName: 'LU Cloud', size: 0, type: 'text', unfiltered: 'full' },
 ] as unknown as Models
 
 const before = {
@@ -38,13 +38,13 @@ afterEach(() => {
 
 describe('the rules', () => {
   it('only a marked LU Cloud model is unlisted, and an unknown name is left alone', () => {
-    expect(unlistedChatModel('lu-cloud::marked', CHAT)).toBe(true)
-    expect(unlistedChatModel('lu-cloud::plain', CHAT)).toBe(false)
+    expect(unlistedChatModel('pny-cloud::marked', CHAT)).toBe(true)
+    expect(unlistedChatModel('pny-cloud::plain', CHAT)).toBe(false)
     // The second mark of the catalogue (the makers' statement) counts like the measured one.
-    expect(unlistedChatModel('s', [{ name: 's', provider: 'lu-cloud', unrestricted: true }])).toBe(true)
-    expect(unlistedChatModel('s', [{ name: 's', provider: 'lu-cloud', unrestricted: false }])).toBe(false)
+    expect(unlistedChatModel('s', [{ name: 's', provider: 'pny-cloud', unrestricted: true }])).toBe(true)
+    expect(unlistedChatModel('s', [{ name: 's', provider: 'pny-cloud', unrestricted: false }])).toBe(false)
     expect(unlistedChatModel('openai::local-3b', CHAT)).toBe(false)
-    expect(unlistedChatModel('lu-cloud::not-in-the-list-yet', CHAT)).toBe(false)
+    expect(unlistedChatModel('pny-cloud::not-in-the-list-yet', CHAT)).toBe(false)
     expect(unlistedChatModel(null, CHAT)).toBe(false)
     // A model on the phone is the user's own file; its mark is not judged here.
     expect(unlistedChatModel('x', [{ name: 'x', provider: 'openai', unfiltered: 'full' }])).toBe(false)
@@ -74,11 +74,11 @@ describe('at the start and on every change', () => {
     expect(spicy).toBeDefined()
     for (const preset of [null, 'open'] as const) {
       setStorePresetForTests(preset)
-      useModelStore.setState({ activeModel: 'lu-cloud::marked', lastCloudModel: 'lu-cloud::marked' })
+      useModelStore.setState({ activeModel: 'pny-cloud::marked', lastCloudModel: 'pny-cloud::marked' })
       useCreateStore.setState({ cloudImageModel: spicy!.id })
       enforceModelPolicy()
-      expect(useModelStore.getState().activeModel).toBe('lu-cloud::marked')
-      expect(useModelStore.getState().lastCloudModel).toBe('lu-cloud::marked')
+      expect(useModelStore.getState().activeModel).toBe('pny-cloud::marked')
+      expect(useModelStore.getState().lastCloudModel).toBe('pny-cloud::marked')
       expect(useCreateStore.getState().cloudImageModel).toBe(spicy!.id)
     }
   })
@@ -88,7 +88,7 @@ describe('at the start and on every change', () => {
     it(`${store}: what an earlier build left active is put down at the start`, () => {
       const spicy = adultImage()!
       expect(defaultCloudModel('image')?.adult).not.toBe(true)
-      useModelStore.setState({ activeModel: 'lu-cloud::marked', lastCloudModel: 'lu-cloud::marked' })
+      useModelStore.setState({ activeModel: 'pny-cloud::marked', lastCloudModel: 'pny-cloud::marked' })
       useCreateStore.setState({ cloudImageModel: spicy.id })
       setStorePresetForTests(store)
       enforceModelPolicy()
@@ -101,17 +101,17 @@ describe('at the start and on every change', () => {
       setStorePresetForTests(store)
       enforceModelPolicy()
 
-      useModelStore.getState().setActiveModel('lu-cloud::plain')
-      expect(useModelStore.getState().activeModel).toBe('lu-cloud::plain')
-      useModelStore.getState().setActiveModel('lu-cloud::marked')
+      useModelStore.getState().setActiveModel('pny-cloud::plain')
+      expect(useModelStore.getState().activeModel).toBe('pny-cloud::plain')
+      useModelStore.getState().setActiveModel('pny-cloud::marked')
       expect(useModelStore.getState().activeModel).toBeNull()
-      expect(useModelStore.getState().lastCloudModel).not.toBe('lu-cloud::marked')
+      expect(useModelStore.getState().lastCloudModel).not.toBe('pny-cloud::marked')
       useModelStore.getState().setActiveModel('openai::local-3b')
       expect(useModelStore.getState().activeModel).toBe('openai::local-3b')
 
       // The name is active before the list knows it: judged as soon as the list arrives.
-      useModelStore.setState({ models: CHAT.slice(0, 2), activeModel: 'lu-cloud::marked' })
-      expect(useModelStore.getState().activeModel).toBe('lu-cloud::marked')
+      useModelStore.setState({ models: CHAT.slice(0, 2), activeModel: 'pny-cloud::marked' })
+      expect(useModelStore.getState().activeModel).toBe('pny-cloud::marked')
       useModelStore.setState({ models: CHAT })
       expect(useModelStore.getState().activeModel).toBeNull()
 

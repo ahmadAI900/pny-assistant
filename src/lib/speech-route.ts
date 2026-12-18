@@ -1,5 +1,5 @@
 /**
- * Where dictation and read-aloud go when they do not use LU's own engines
+ * Where dictation and read-aloud go when they do not use PNY's own engines
  * (faster-whisper, Piper, the voice loop's Whisper and Pocket TTS).
  *
  * N1, 30.10.2026, Liquid LFM3 Audio / Omni. Two kinds of service hear and
@@ -16,7 +16,7 @@
  * Pure on purpose: which address a take goes to is the part to get right.
  */
 
-/** 'parakeet': NVIDIA Parakeet TDT on NVIDIA's own runtime, run by LU itself
+/** 'parakeet': NVIDIA Parakeet TDT on NVIDIA's own runtime, run by PNY itself
  *  (#233, commands/parakeet.rs). Like 'whisper' it has no route here. */
 export type SttMode = 'whisper' | 'external' | 'engine' | 'parakeet'
 /** 'pocket': Kyutai Pocket TTS of the voice loop, in the voice of Voice
@@ -43,7 +43,7 @@ export interface SpeechSettings {
 }
 
 /** llama-server answers any model name; this one names the slot in its log. */
-export const ENGINE_SPEECH_MODEL = 'lu-engine'
+export const ENGINE_SPEECH_MODEL = 'pny-engine'
 
 /** The managed engine's `…/v1` base without the `/v1`. */
 function engineRoot(engineBaseUrl: string | null | undefined): string | null {
@@ -56,7 +56,7 @@ export function engineSpeechUrls(engineBaseUrl: string): { stt: string; tts: str
   return root ? { stt: `${root}/v1/audio/transcriptions`, tts: `${root}/tts` } : null
 }
 
-/** Dictation's route, or null for LU's own engines, faster-whisper and
+/** Dictation's route, or null for PNY's own engines, faster-whisper and
  *  Parakeet (also null when half filled in). */
 export function sttRoute(s: Pick<SpeechSettings, 'sttMode' | 'externalSttUrl' | 'externalSttModel'>, engineBaseUrl: string | null | undefined): SpeechRoute | null {
   if (s.sttMode === 'engine') {
@@ -68,7 +68,7 @@ export function sttRoute(s: Pick<SpeechSettings, 'sttMode' | 'externalSttUrl' | 
   return s.sttMode === 'external' && url && model ? { url, model, engine: false } : null
 }
 
-/** Read-aloud's route, or null for LU's own engines (Pocket TTS, Piper). */
+/** Read-aloud's route, or null for PNY's own engines (Pocket TTS, Piper). */
 export function ttsRoute(s: Pick<SpeechSettings, 'ttsMode' | 'externalTtsUrl' | 'externalTtsModel' | 'externalTtsVoice'>, engineBaseUrl: string | null | undefined): SpeechRoute | null {
   if (s.ttsMode === 'engine') {
     const urls = engineSpeechUrls(engineBaseUrl ?? '')
@@ -82,7 +82,7 @@ export function ttsRoute(s: Pick<SpeechSettings, 'ttsMode' | 'externalTtsUrl' | 
 /**
  * The sentence for a service that does not take sound. llama-server answers a
  * take with HTTP 400/500 when the loaded model has no audio encoder; Ollama
- * with "does not support audio". Said in LU's words, with the way out.
+ * with "does not support audio". Said in PNY's words, with the way out.
  */
 export function speechRefusalText(message: string, route: SpeechRoute | null): string | null {
   const m = message.toLowerCase()

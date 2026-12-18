@@ -16,12 +16,12 @@ const OPTIONS: { value: ApprovalGuardMode; label: string }[] = [
 
 const HINTS: Record<ApprovalGuardMode, string> = {
   off: 'Off: the app window alone decides whether you are asked before the agent runs a terminal command or code.',
-  on: 'On: a terminal command or code from the agent runs only with an approval from LU’s core for exactly that command. The Terminal level and the Always allow rules are kept there too, and loosening them asks in a system dialog.',
+  on: 'On: a terminal command or code from the agent runs only with an approval from PNY’s core for exactly that command. The Terminal level and the Always allow rules are kept there too, and loosening them asks in a system dialog.',
   system: 'On, ask in a system dialog: as On, and every question about a command is answered in a dialog of the system instead of the chat. Only the global Terminal level and folder rules count here; levels and rules of single chats count again under On.',
 }
 
 /**
- * LU's approval guard (314). The value lives in Rust, not in the settings
+ * PNY's approval guard (314). The value lives in Rust, not in the settings
  * store: the commands check it there, so a call from the page cannot switch
  * it off. Loosening it asks in a window of the system.
  */

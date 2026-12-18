@@ -165,7 +165,7 @@ export function CloudTeaserModal() {
         : null
 
 
-  // The sheets of the Character area carry the LU mark alone (David, 21.11.2026).
+  // The sheets of the Character area carry the PNY mark alone (David, 21.11.2026).
   const hubSheet = target?.surface === 'intent' && isHubIntent(target.intent)
   useDismissOnEscape(!!target && !!copy, close)
   return (
@@ -175,7 +175,7 @@ export function CloudTeaserModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[90] flex overflow-y-auto overscroll-contain p-4 lu-dialog-scrim"
+          className="fixed inset-0 z-[90] flex overflow-y-auto overscroll-contain p-4 pny-dialog-scrim"
           onClick={close}
         >
           <motion.div
@@ -187,7 +187,7 @@ export function CloudTeaserModal() {
             role="dialog"
             aria-modal="true"
             aria-label={copy.title}
-            className="m-auto shrink-0 w-[360px] max-w-[92vw] rounded-2xl lu-dialog overflow-hidden"
+            className="m-auto shrink-0 w-[360px] max-w-[92vw] rounded-2xl pny-dialog overflow-hidden"
           >
             {/* Demo stage */}
             <div className="relative h-[130px] bg-black/30 border-b border-white/[0.06] overflow-hidden">
@@ -267,13 +267,13 @@ export function CloudTeaserModal() {
 // ── "Show me" demos — tiny looping motion sketches, one per tool. Pure
 // CSS/SVG so they ship inside the bundle (no media assets, theme-crisp). ──
 
-/** The LU mark, breathing slowly. */
+/** The PNY Assistant mark, breathing slowly. */
 function LogoStage() {
   return (
     <div className="absolute inset-0 flex items-center justify-center" data-testid="cloud-teaser-logo">
       <motion.img
         src={MONOGRAM}
-        alt="LU"
+        alt="PNY Assistant"
         className={`h-14 w-14 ${MONOGRAM_INVERT}`}
         animate={{ opacity: [0.72, 1, 0.72], scale: [0.98, 1.02, 0.98] }}
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}

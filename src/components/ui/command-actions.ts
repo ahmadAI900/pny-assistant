@@ -37,7 +37,7 @@ export interface Command {
   readonly mark?: ModelMark
   /**
    * Erst sichtbar, wenn wirklich gesucht wurde. Genau ein Eintrag trägt das:
-   * „Quit LU". Er steht sonst in einer Liste, in der man mit Pfeil-hoch und
+   * „Quit PNY". Er steht sonst in einer Liste, in der man mit Pfeil-hoch und
    * Enter navigiert, und ein versehentliches Beenden ist der einzige Fehler
    * dieser Palette, den man nicht rückgängig machen kann.
    */
@@ -97,7 +97,7 @@ export function paletteModels<M extends { readonly name: string; readonly provid
   host: { readonly cloud: boolean },
 ): readonly M[] {
   if (!host.cloud) return models
-  return models.filter((m) => m.provider === 'lu-cloud')
+  return models.filter((m) => m.provider === 'pny-cloud')
 }
 
 const GROUP_CHAT = 'Chat'
@@ -164,7 +164,7 @@ export function buildCommands(ctx: CommandContext): Command[] {
 
   out.push(withKeys('show-shortcuts', 'Keyboard shortcuts', GROUP_APP))
   if (ctx.quit) {
-    out.push({ id: 'quit', label: 'Quit LU', group: GROUP_APP, run: ctx.quit, hiddenUntilSearched: true })
+    out.push({ id: 'quit', label: 'Quit PNY', group: GROUP_APP, run: ctx.quit, hiddenUntilSearched: true })
   }
 
   return out

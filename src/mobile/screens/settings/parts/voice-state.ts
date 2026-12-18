@@ -13,7 +13,7 @@ export interface DictationInput {
   signedIn: boolean
   /** Signed in with a plan that can use LU Cloud. */
   cloudUsable: boolean
-  /** The system refused the microphone for LU. */
+  /** The system refused the microphone for PNY. */
   micDenied: boolean
   online: boolean
 }

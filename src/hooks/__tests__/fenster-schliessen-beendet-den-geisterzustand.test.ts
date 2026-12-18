@@ -57,7 +57,7 @@ import { useGenerationStore } from '../../stores/generationStore'
 import { DEFAULT_SETTINGS } from '../../lib/constants'
 import { stopAllBackgroundWork } from '../../lib/background-shutdown'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 
 function controllableSSE() {
   let controller!: ReadableStreamDefaultController<Uint8Array>
@@ -90,7 +90,7 @@ beforeEach(() => {
   useGenerationStore.setState({ generating: {}, aborters: {}, runs: {} })
   useModelStore.setState({ models: [], activeModel: MODEL })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
-  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
+  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } } }))
 })
 afterEach(() => vi.restoreAllMocks())
 

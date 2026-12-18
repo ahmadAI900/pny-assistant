@@ -2,7 +2,7 @@
 /**
  * C1 (Desktop Create parity, web reference:
  * the web app +
- * createStore.animateFrom in lu-300-web): a finished image's result view had
+ * createStore.animateFrom in pny-300-web): a finished image's result view had
  * no "Animate this image" affordance on Desktop: Edit-with-mask, Download
  * and Fullscreen were the only hover actions. Desktop's own createStore
  * already carries a correct `case 'animate':` in setIntent() (keeps
@@ -29,7 +29,7 @@ function makeItem(overrides: Partial<GalleryItem> = {}): GalleryItem {
   return {
     id: 'g1',
     type: 'image',
-    filename: 'lu_00001_.png',
+    filename: 'pny_00001_.png',
     subfolder: '',
     prompt: 'a lighthouse at dusk',
     negativePrompt: '',

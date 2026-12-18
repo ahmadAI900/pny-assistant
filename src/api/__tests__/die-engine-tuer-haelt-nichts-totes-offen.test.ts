@@ -3,7 +3,7 @@
  *
  * Drei Stellen taten das nicht mehr, alle drei aus derselben Runde:
  *
- *  - `announceLuEngineStartFailure` baute den ganzen Satz und gab ihn zurueck,
+ *  - `announcePnyEngineStartFailure` baute den ganzen Satz und gab ihn zurueck,
  *    "hand it back for the door it came through". Beide Tueren in der
  *    Anwendung warfen ihn weg, und die eine, die ihn haette anzeigen koennen,
  *    darf es ausdruecklich nicht (der-waehler-verdeckt-seine-eigene-meldung-
@@ -13,7 +13,7 @@
  *    obwohl ihr einziger Leser drei Zeilen weiter unten in derselben Datei
  *    steht.
  *
- * Wer den Wortlaut ohne Ansage braucht, fragt `luEngineStartFailureNote`, und
+ * Wer den Wortlaut ohne Ansage braucht, fragt `pnyEngineStartFailureNote`, und
  * die bleibt exportiert, weil der Waehler sie kennt.
  *
  * Run: npx vitest run src/api/__tests__/die-engine-tuer-haelt-nichts-totes-offen.test.ts
@@ -21,27 +21,27 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import * as tuer from '../lu-engine-switch'
+import * as tuer from '../pny-engine-switch'
 
-const SRC = readFileSync(resolve(__dirname, '..', 'lu-engine-switch.ts'), 'utf8')
+const SRC = readFileSync(resolve(__dirname, '..', 'pny-engine-switch.ts'), 'utf8')
 
 describe('die Fehlstart-Ansage sagt an und gibt nichts zurueck', () => {
   it('die Signatur nennt void, und der alte Rueckgabeweg ist weg', () => {
     expect(SRC).toMatch(
-      /export function announceLuEngineStartFailure\([^)]*\):\s*void\s*\{/,
+      /export function announcePnyEngineStartFailure\([^)]*\):\s*void\s*\{/,
     )
     expect(SRC).not.toContain('return full')
   })
 
   it('und zur Laufzeit kommt auch nichts zurueck', () => {
-    const alsFunktion = tuer.announceLuEngineStartFailure as unknown as
+    const alsFunktion = tuer.announcePnyEngineStartFailure as unknown as
       (...a: unknown[]) => unknown
     expect(alsFunktion('openai::X', new Error('boom'), false)).toBeUndefined()
   })
 
   it('der Wortlaut selbst bleibt zu haben, ohne dass etwas angesagt wird', () => {
-    expect(typeof tuer.luEngineStartFailureNote).toBe('function')
-    expect(tuer.luEngineStartFailureNote('openai::X', new Error('boom')))
+    expect(typeof tuer.pnyEngineStartFailureNote).toBe('function')
+    expect(tuer.pnyEngineStartFailureNote('openai::X', new Error('boom')))
       .toContain('boom')
   })
 })

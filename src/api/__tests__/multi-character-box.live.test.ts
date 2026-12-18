@@ -1,5 +1,5 @@
 /**
- * C55 box run: builds the graphs of the before/after comparison with LU's own
+ * C55 box run: builds the graphs of the before/after comparison with PNY's own
  * builder against the node list of a real ComfyUI, and writes them as JSON for
  * the box script to queue. Nothing is sent from here.
  *

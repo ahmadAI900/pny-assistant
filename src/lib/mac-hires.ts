@@ -7,7 +7,7 @@
 // `--strength` starts that run partway down the schedule (mflux 0.22.0,
 // `qwen21_edit_generate.py`). Only a model that edits can do this, which is
 // Qwen-Image 2.1. Its text to image command (`qwen21_generate`) would be the
-// plainer road, but it does not load the 4-bit pack LU installs (the VAE
+// plainer road, but it does not load the 4-bit pack PNY installs (the VAE
 // keys do not match, real run 14.10.2026).
 //
 // mflux runs `steps * strength` of the steps it is given. Windows runs all

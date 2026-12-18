@@ -1,5 +1,5 @@
 /**
- * #232: over the internet only the LU app gets through (sealed channel, E3).
+ * #232: over the internet only the PNY app gets through (sealed channel, E3).
  * The tunnel address has no browser page, so the panel used to hand out an
  * address that showed a blank screen on the phone. Now the panel shows the
  * Wi-Fi address for the browser and says that the internet takes the app.
@@ -24,8 +24,8 @@ const SIDEBAR = fs.readFileSync(path.join(ROOT, 'src', 'components', 'layout', '
 const LAN = { mobileUrl: 'http://192.168.1.20:11435/mobile', lanUrl: 'http://192.168.1.20:11435' }
 
 describe('the panel hint for the internet way', () => {
-  it('says that the internet takes the LU app and a browser the same Wi-Fi', () => {
-    expect(INTERNET_APP_ONLY_HINT).toBe('Internet works only with the LU app. A browser on your phone needs the same Wi-Fi.')
+  it('says that the internet takes the PNY app and a browser the same Wi-Fi', () => {
+    expect(INTERNET_APP_ONLY_HINT).toBe('Internet works only with the PNY app. A browser on your phone needs the same Wi-Fi.')
     expect(INTERNET_APP_ONLY_HINT).not.toMatch(/[–—]/)
   })
 

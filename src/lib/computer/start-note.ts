@@ -1,5 +1,5 @@
 /**
- * The short note "LU is controlling this computer" after the first yes in a
+ * The short note "PNY is controlling this computer" after the first yes in a
  * chat (ComputerNote). It stands above the input field of the window, and
  * on Windows and macOS that window becomes the small panel with the first
  * look at the screen. So the first look waits for as long as the note

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 
 // CA test builds (14.11.2026) keep the cloud session out of the keychain with
 // the `insecure-test-keychain` feature, so a rebuild keeps the login. That
-// feature turns on a plaintext fallback (LU_NO_KEYCHAIN / ~/.lu-no-keychain)
+// feature turns on a plaintext fallback (PNY_NO_KEYCHAIN / ~/.pny-no-keychain)
 // and must never reach a shipped build: not a default, and no release path
 // may pass it.
 const root = process.cwd()
@@ -41,10 +41,10 @@ describe('insecure-test-keychain stays out of every shipped build', () => {
     expect(fn).toMatch(/#\[cfg\(not\(feature = "insecure-test-keychain"\)\)\]\s*\{\s*false\s*\}/)
     // The only reads of the switch sit behind the feature gate.
     const gated = fn.slice(fn.indexOf('#[cfg(feature = "insecure-test-keychain")]'))
-    expect(gated).toMatch(/LU_NO_KEYCHAIN/)
+    expect(gated).toMatch(/PNY_NO_KEYCHAIN/)
     // And nowhere else in the file reads it.
-    expect((secret.match(/var_os\("LU_NO_KEYCHAIN"\)/g) ?? []).length).toBe(1)
-    expect((secret.match(/\.lu-no-keychain"\)/g) ?? []).length).toBe(1)
-    expect(gated).toMatch(/var_os\("LU_NO_KEYCHAIN"\)/)
+    expect((secret.match(/var_os\("PNY_NO_KEYCHAIN"\)/g) ?? []).length).toBe(1)
+    expect((secret.match(/\.pny-no-keychain"\)/g) ?? []).length).toBe(1)
+    expect(gated).toMatch(/var_os\("PNY_NO_KEYCHAIN"\)/)
   })
 })

@@ -592,7 +592,7 @@ const BUILTIN_TOOLS: MCPToolDefinition[] = [
       },
       // prompt intentionally NOT required: image-to-video can animate a still
       // without an explicit text prompt, and small models sometimes omit it —
-      // LU defaults a gentle-motion prompt rather than rejecting the call.
+      // PNY defaults a gentle-motion prompt rather than rejecting the call.
       required: [],
     },
     category: 'video',
@@ -667,7 +667,7 @@ async function executeWebSearch(args: ToolArgs, run?: AgentRunContext): Promise<
   // The text the model reads, and the one sentence it gets when every tier
   // failed: lib/search-providers.ts. A failure starts with "Error:", so a
   // `tool` workflow step counts it as failed (Auflage 2.1,
-  // lu-301/bau/review-offload2.md), never as a result.
+  // pny-301/bau/review-offload2.md), never as a result.
   return webSearchResultText(data, query)
 }
 
@@ -779,7 +779,7 @@ async function executeWebFetch(args: ToolArgs, run?: AgentRunContext, signal?: A
   // complaining it "only sees the header" of the page.
   try {
     const data = await backendCall<WebFetchResult>('web_fetch', { url, userAgent })
-    // Auflage 2.1 (lu-301/bau/review-offload2.md): every response from the
+    // Auflage 2.1 (pny-301/bau/review-offload2.md): every response from the
     // Rust command used to render as the SAME "Title/URL/Status/..." block
     // regardless of the actual HTTP status or an empty body, so a 404, a
     // 403 or a blank page all counted as `status: 'completed'` for
@@ -1132,7 +1132,7 @@ async function executeFileSearch(args: ToolArgs, run?: AgentRunContext): Promise
  * 3.1.7 (lib/agent-reach.ts): the agent works on the whole computer unless the
  * user keeps it in its folder (the agent sandbox), or the turn came from the
  * paired phone or a watcher. Whole computer: only the closed places (keys,
- * tokens, passwords, browser profiles, LU's own data) are refused here; whether
+ * tokens, passwords, browser profiles, PNY's own data) are refused here; whether
  * a call asks first was decided in front of it by the approval mode. In the
  * folder: a command that points at the home folder, the disk root or a path
  * outside the folders is refused, as before. "Outside" is the backend jail's
@@ -1489,7 +1489,7 @@ async function executeShellExecuteBg(
   if (refusal) return refusal
   const outside = await outsideFolderRefusal(command, args.cwd, run)
   if (outside) return outside
-  // Thread the chat context through, or the task starts in LU's own directory
+  // Thread the chat context through, or the task starts in PNY's own directory
   // instead of the workspace the foreground shell tool uses.
   const { id } = await bgStart({
     command,
@@ -2534,7 +2534,7 @@ async function executeRunWorkflow(args: ToolArgs, run?: AgentRunContext, abort?:
   // is not the same as `onError`, which fires only on a thrown exception),
   // so without `hadStepError` that handler would overwrite the error
   // message set here with whatever ran before the failure. B1
-  // (lu-301/bau/klaerung-n7.md): the message itself now comes from
+  // (pny-301/bau/klaerung-n7.md): the message itself now comes from
   // `describeWorkflowCompletion` (workflow-engine.ts), shared with
   // `useAgentChat.ts`'s "run workflow" chat trigger; the old
   // `results.filter(r => r.output).pop()` here always picked a trailing
@@ -2561,7 +2561,7 @@ async function executeRunWorkflow(args: ToolArgs, run?: AgentRunContext, abort?:
       // THAT engine's own `onComplete` then wrapped it in its own
       // "Workflow complete" header, a false positive one level removed from
       // the one Auflage 2.1 fixed at the tool layer.
-      // R2-5 (lu-301/bau/review-offload2.md, Runde 2): `error` itself is
+      // R2-5 (pny-301/bau/review-offload2.md, Runde 2): `error` itself is
       // often already the tool's own "Error: ..." text (see the comment
       // above), so prefixing blindly used to read "Error: Workflow stopped
       // at step 1 of 5: Error: Web search failed: ...". One "Error:" is the
@@ -2819,10 +2819,10 @@ export function registerBuiltinTools(registry: ToolRegistry) {
       registry.registerBuiltin(toolDefinitionForThisDevice(tool), guardSecrets(tool.name, executor))
     }
   }
-  // P-L (3.1.0): the LU browser, reading only, where it is built (macOS and
+  // P-L (3.1.0): the PNY browser, reading only, where it is built (macOS and
   // Windows desktop). Kept in its own list (lib/browser-tools.ts).
   if (browserExistsHere()) {
-    // C53: the acting four only where the page cannot see LU's scripts (macOS).
+    // C53: the acting four only where the page cannot see PNY's scripts (macOS).
     for (const def of BROWSER_TOOL_DEFS) {
       if (isBrowserActTool(def.name) && !browserActsHere()) continue
       registry.registerBuiltin(def, BROWSER_EXECUTORS[def.name])

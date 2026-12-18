@@ -67,7 +67,7 @@ export function executorCandidates(models: readonly AIModel[]): ExecutorCandidat
   const out: ExecutorCandidate[] = []
   for (const model of models) {
     if (model.type !== 'text') continue
-    const cloud = getProviderIdFromModel(model.name) === 'lu-cloud'
+    const cloud = getProviderIdFromModel(model.name) === 'pny-cloud'
     const declared = declaredVision(model)
     const sees = cloud ? declared === true : declared ?? modelNameSuggestsVision(model.name)
     if (!sees) continue

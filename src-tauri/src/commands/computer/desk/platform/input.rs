@@ -16,7 +16,7 @@ thread_local! {
 
 fn connect() -> PlatformResult<Enigo> {
     let settings = Settings {
-        // LU says in its own words what is missing; no system prompt.
+        // PNY says in its own words what is missing; no system prompt.
         open_prompt_to_get_permissions: false,
         release_keys_when_dropped: true,
         ..Settings::default()
@@ -24,9 +24,9 @@ fn connect() -> PlatformResult<Enigo> {
     Enigo::new(&settings).map_err(|error| match error {
         NewConError::NoPermission => PlatformError::needs(
             super::super::types::Permission::Accessibility,
-            "LU needs the Accessibility permission to control the mouse and keyboard. Grant it in System Settings under Privacy and Security, Accessibility, then try again.",
+            "PNY needs the Accessibility permission to control the mouse and keyboard. Grant it in System Settings under Privacy and Security, Accessibility, then try again.",
         ),
-        _ => PlatformError::unavailable("LU could not connect to the input system of this desktop."),
+        _ => PlatformError::unavailable("PNY could not connect to the input system of this desktop."),
     })
 }
 

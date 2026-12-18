@@ -37,7 +37,7 @@ const entry = (id: string): ApprovalEntry & { answered: boolean[] } => {
 }
 
 function seed(): string {
-  return useChatStore.getState().createConversation('lu-cloud::zai-org/GLM-5.3', '')
+  return useChatStore.getState().createConversation('pny-cloud::zai-org/GLM-5.3', '')
 }
 
 beforeEach(() => {

@@ -21,7 +21,7 @@ import { useSendSizeStore } from '../../stores/sendSizeStore'
 
 describe('A2: the paid-provider send cap', () => {
   it('gives a 262k cloud model a 64k budget, not 209k', () => {
-    const budget = effectiveSendWindow({ providerId: 'lu-cloud', modelWindow: 262144 })
+    const budget = effectiveSendWindow({ providerId: 'pny-cloud', modelWindow: 262144 })
     expect(budget).toBe(DEFAULT_SEND_WINDOW_TOKENS)
   })
 
@@ -29,7 +29,7 @@ describe('A2: the paid-provider send cap', () => {
     // Decay off used to mean 0.8 of the window, 209k per step on this model.
     // The support logs of that week show runs sending 120-278k per paid step.
     const budget = effectiveSendWindow({
-      providerId: 'lu-cloud',
+      providerId: 'pny-cloud',
       modelWindow: 262144,
       capEnabled: false,
     })
@@ -43,7 +43,7 @@ describe('A2: the paid-provider send cap', () => {
 
   it('never RAISES a small model to the cap', () => {
     // 32k model: 0.8 x 32768 = 26214, well under 64k, so the cap does nothing.
-    expect(effectiveSendWindow({ providerId: 'lu-cloud', modelWindow: 32768 }))
+    expect(effectiveSendWindow({ providerId: 'pny-cloud', modelWindow: 32768 }))
       .toBe(Math.floor(32768 * 0.8))
   })
 
@@ -55,7 +55,7 @@ describe('A2: the paid-provider send cap', () => {
   })
 
   it('applies to every provider that bills, and to no other', () => {
-    expect(isPaidProvider('lu-cloud')).toBe(true)
+    expect(isPaidProvider('pny-cloud')).toBe(true)
     expect(isPaidProvider('openai')).toBe(true)
     expect(isPaidProvider('anthropic')).toBe(true)
     expect(isPaidProvider('ollama')).toBe(false)
@@ -63,7 +63,7 @@ describe('A2: the paid-provider send cap', () => {
 
   it('lets a power user raise the ceiling', () => {
     expect(effectiveSendWindow({
-      providerId: 'lu-cloud',
+      providerId: 'pny-cloud',
       modelWindow: 262144,
       sendWindowTokens: 120000,
     })).toBe(120000)
@@ -71,14 +71,14 @@ describe('A2: the paid-provider send cap', () => {
 
   it('keeps Small-Model Mode tighter than the cap', () => {
     expect(effectiveSendWindow({
-      providerId: 'lu-cloud',
+      providerId: 'pny-cloud',
       modelWindow: 262144,
       smallModelMode: true,
     })).toBe(6000)
   })
 
   it('survives a model whose window is unknown', () => {
-    expect(effectiveSendWindow({ providerId: 'lu-cloud', modelWindow: 0 })).toBe(0)
+    expect(effectiveSendWindow({ providerId: 'pny-cloud', modelWindow: 0 })).toBe(0)
   })
 })
 
@@ -208,10 +208,10 @@ describe('A2 meter honesty: the tool catalog is part of the request', () => {
 describe('sendWindowFor: the per-model pick from the context dropdown', () => {
   it('a pick for this model wins, other models keep the default', async () => {
     const { sendWindowFor } = await import('../send-window')
-    const settings = { codexSendWindowTokens: 32768, cloudSendWindowByModel: { 'lu-cloud::Kimi': 131072 } }
-    expect(sendWindowFor(settings, 'lu-cloud::Kimi')).toBe(131072)
-    expect(sendWindowFor(settings, 'lu-cloud::GLM')).toBe(32768)
-    expect(sendWindowFor({ codexSendWindowTokens: 32768 }, 'lu-cloud::Kimi')).toBe(32768)
+    const settings = { codexSendWindowTokens: 32768, cloudSendWindowByModel: { 'pny-cloud::Kimi': 131072 } }
+    expect(sendWindowFor(settings, 'pny-cloud::Kimi')).toBe(131072)
+    expect(sendWindowFor(settings, 'pny-cloud::GLM')).toBe(32768)
+    expect(sendWindowFor({ codexSendWindowTokens: 32768 }, 'pny-cloud::Kimi')).toBe(32768)
   })
 })
 

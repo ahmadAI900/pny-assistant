@@ -25,7 +25,7 @@ const read = (path: string): string => readFileSync(resolve(root, path), 'utf8')
 
 const RES = 'src-tauri/gen/android/app/src/main/res'
 const APPLE = 'src-tauri/gen/apple'
-const PLUGIN = 'src-tauri/plugins/lu-native'
+const PLUGIN = 'src-tauri/plugins/pny-native'
 
 /** `--m-canvas` of one block of tokens.css, lower case with the hash. */
 function canvasOf(block: 'dark' | 'light'): string {
@@ -57,31 +57,31 @@ describe('the two canvas colours', () => {
 })
 
 describe('Android: start screen and window', () => {
-  const day = read(`${RES}/values/lu_colors.xml`)
-  const night = read(`${RES}/values-night/lu_colors.xml`)
+  const day = read(`${RES}/values/pny_colors.xml`)
+  const night = read(`${RES}/values-night/pny_colors.xml`)
 
   it('names the two canvas colours once, with the values of the tokens', () => {
-    expect(day.toLowerCase()).toContain(`<color name="lu_canvas_light">${LIGHT}</color>`)
-    expect(day.toLowerCase()).toContain(`<color name="lu_canvas_dark">${DARK}</color>`)
+    expect(day.toLowerCase()).toContain(`<color name="pny_canvas_light">${LIGHT}</color>`)
+    expect(day.toLowerCase()).toContain(`<color name="pny_canvas_dark">${DARK}</color>`)
   })
 
   it('follows the system: light by day, dark by night, bar symbols to match', () => {
-    expect(day).toContain('<color name="lu_splash_background">@color/lu_canvas_light</color>')
-    expect(night).toContain('<color name="lu_splash_background">@color/lu_canvas_dark</color>')
-    expect(day).toContain('<bool name="lu_light_bars">true</bool>')
-    expect(night).toContain('<bool name="lu_light_bars">false</bool>')
+    expect(day).toContain('<color name="pny_splash_background">@color/pny_canvas_light</color>')
+    expect(night).toContain('<color name="pny_splash_background">@color/pny_canvas_dark</color>')
+    expect(day).toContain('<bool name="pny_light_bars">true</bool>')
+    expect(night).toContain('<bool name="pny_light_bars">false</bool>')
   })
 
   it('both themes take colour and bar symbols from there, no fixed value', () => {
     for (const file of ['values/themes.xml', 'values-v31/themes.xml']) {
       const theme = read(`${RES}/${file}`)
-      expect(theme, file).toContain('<item name="android:windowBackground">@color/lu_splash_background</item>')
-      expect(theme, file).toContain('<item name="android:windowLightStatusBar">@bool/lu_light_bars</item>')
+      expect(theme, file).toContain('<item name="android:windowBackground">@color/pny_splash_background</item>')
+      expect(theme, file).toContain('<item name="android:windowLightStatusBar">@bool/pny_light_bars</item>')
       expect(theme.replace(/<!--[\s\S]*?-->/g, ''), file).not.toMatch(/#[0-9a-fA-F]{6}|>(true|false)</)
     }
     const v31 = read(`${RES}/values-v31/themes.xml`)
-    expect(v31).toContain('<item name="android:windowSplashScreenBackground">@color/lu_splash_background</item>')
-    expect(v31).toContain('<item name="android:windowLightNavigationBar">@bool/lu_light_bars</item>')
+    expect(v31).toContain('<item name="android:windowSplashScreenBackground">@color/pny_splash_background</item>')
+    expect(v31).toContain('<item name="android:windowLightNavigationBar">@bool/pny_light_bars</item>')
     // A theme file of its own for the night would be a second place to forget.
     expect(existsSync(resolve(root, `${RES}/values-night/themes.xml`))).toBe(false)
     expect(existsSync(resolve(root, `${RES}/values-night-v31/themes.xml`))).toBe(false)
@@ -89,17 +89,17 @@ describe('Android: start screen and window', () => {
 
   it('has the icon of the start screen for both grounds, in every density', () => {
     for (const density of ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi']) {
-      const onLight = readFileSync(resolve(root, `${RES}/drawable-${density}/lu_splash_icon.png`))
-      const onDark = readFileSync(resolve(root, `${RES}/drawable-night-${density}/lu_splash_icon.png`))
+      const onLight = readFileSync(resolve(root, `${RES}/drawable-${density}/pny_splash_icon.png`))
+      const onDark = readFileSync(resolve(root, `${RES}/drawable-night-${density}/pny_splash_icon.png`))
       expect(onLight.equals(onDark), density).toBe(false)
     }
   })
 
   it('the window and the web view take the theme of the app before the first frame', () => {
-    const kotlin = read(`${PLUGIN}/android/src/main/java/com/purpledoubled/lunative/StartTheme.kt`)
+    const kotlin = read(`${PLUGIN}/android/src/main/java/com/purpledoubled/pnynative/StartTheme.kt`)
     expect(kotlin).toContain(`const val CANVAS_LIGHT: Int = 0xFF${bare(LIGHT)}.toInt()`)
     expect(kotlin).toContain(`const val CANVAS_DARK: Int = 0xFF${bare(DARK)}.toInt()`)
-    const activity = read('src-tauri/gen/android/app/src/main/java/com/purpledoubled/locallyuncensored/MainActivity.kt')
+    const activity = read('src-tauri/gen/android/app/src/main/java/com/purpledoubled/pnyassistant/MainActivity.kt')
     // Decided before super.onCreate, so before anything of the activity is drawn.
     expect(activity.indexOf('StartTheme.isDark(this)')).toBeGreaterThan(-1)
     expect(activity.indexOf('StartTheme.isDark(this)')).toBeLessThan(activity.indexOf('super.onCreate('))
@@ -172,7 +172,7 @@ describe('iOS: launch screen, window and web view', () => {
     ]) {
       expect(swift, line).toContain(line)
     }
-    const plugin = read(`${PLUGIN}/ios/Sources/LuNativePlugin.swift`)
+    const plugin = read(`${PLUGIN}/ios/Sources/PnyNativePlugin.swift`)
     expect(plugin).toMatch(/override func load\(webview: WKWebView\) \{\s*StartTheme\.apply\(webview: webview\)/)
     expect(plugin).toContain('observe(UIWindow.didBecomeVisibleNotification)')
   })
@@ -189,14 +189,14 @@ describe('the page', () => {
     expect(script).toContain(`root.style.background = '${LIGHT}'`)
     expect(script).toContain(`root.style.background = '${DARK}'`)
     const css = read('public/first-paint.css')
-    expect(css).toContain(`html.lu-first-light #splash { background: ${LIGHT} !important; }`)
-    expect(css).toContain(`html.lu-first-dark #splash { background: ${DARK} !important; }`)
+    expect(css).toContain(`html.pny-first-light #splash { background: ${LIGHT} !important; }`)
+    expect(css).toContain(`html.pny-first-dark #splash { background: ${DARK} !important; }`)
     const theme = read('src/mobile/platform/theme.ts')
     expect(theme).toContain(`root.style.background = resolved === 'dark' ? '${DARK}' : '${LIGHT}'`)
   })
 
   it('hands the choice of the user to the native side under the key the shell uses', () => {
-    const bridge = read('src/lib/lu-native.ts')
+    const bridge = read('src/lib/pny-native.ts')
     expect(bridge).toContain(`const START_THEME_KEY = '${THEME_KEY}'`)
     expect(bridge).toContain(`const START_THEME_EVENT = '${THEME_EVENT}'`)
     expect(bridge).toContain('window.addEventListener(START_THEME_EVENT, sync)')

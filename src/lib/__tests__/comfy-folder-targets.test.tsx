@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * GH #183: LU ignored the shared folders configured for ComfyUI. Which folder
+ * GH #183: PNY ignored the shared folders configured for ComfyUI. Which folder
  * wins per key is proven in Rust (`comfy_user_paths.rs`, with real
  * `extra_model_paths.yaml` examples); this file proves the Settings readout
  * shows the backend's answer, one short line per kind, and stays silent

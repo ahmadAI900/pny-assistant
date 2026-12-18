@@ -34,7 +34,7 @@ describe('R1: the App Store build says "credits" without a hint at getting more'
 })
 
 /** A sentence that reads as unfinished work or names the inside of LU Cloud. */
-const UNFINISHED = /not available[^.]*\byet\b|in this build|this version of LU cannot|cannot[^.]*\byet\b|\bGPU fleet\b|\bfleet is not live\b/i
+const UNFINISHED = /not available[^.]*\byet\b|in this build|this version of PNY cannot|cannot[^.]*\byet\b|\bGPU fleet\b|\bfleet is not live\b/i
 
 describe('R1, second part: the price sheet and the sheet for a used up video share say the same without "this period"', () => {
   const read = () => [SETTINGS_STRINGS.price.creditsLeft('120'), SETTINGS_STRINGS.price.creditsNone, SETTINGS_STRINGS.credits.textVideoPlain]
@@ -104,8 +104,8 @@ describe('R3: the App Store notes say what is filtered and what is not', () => {
 
 describe('S6: the comments of the Privacy Manifest name the code that uses each reason API', () => {
   const ROOT = path.resolve(SRC_DIR, '..')
-  const manifest = fs.readFileSync(path.join(ROOT, 'src-tauri/gen/apple/locally-uncensored_iOS/PrivacyInfo.xcprivacy'), 'utf8')
-  const swiftDir = path.join(ROOT, 'src-tauri/plugins/lu-native/ios/Sources')
+  const manifest = fs.readFileSync(path.join(ROOT, 'src-tauri/gen/apple/pny-assistant_iOS/PrivacyInfo.xcprivacy'), 'utf8')
+  const swiftDir = path.join(ROOT, 'src-tauri/plugins/pny-native/ios/Sources')
   const swift = (name: string) => fs.readFileSync(path.join(swiftDir, name), 'utf8')
 
   it('no entry is called a precaution while the plugin uses it', () => {

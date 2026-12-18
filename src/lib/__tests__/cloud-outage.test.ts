@@ -147,7 +147,7 @@ describe('a failed cloud request', () => {
   })
 
   it('keeps the sentences that are the person\'s to act on', () => {
-    expect(failureMayBeOutage(new ProviderError('Sign in', 'lu-cloud', 'signed_out', 401))).toBe(false)
+    expect(failureMayBeOutage(new ProviderError('Sign in', 'pny-cloud', 'signed_out', 401))).toBe(false)
     expect(failureMayBeOutage(Object.assign(new Error('empty'), { code: 'credits_exhausted' }))).toBe(false)
     expect(failureMayBeOutage(new CloudJobError('slow down', 429))).toBe(false)
     expect(failureMayBeOutage(new CloudJobError('price moved', 409, { code: 'quote_changed' }))).toBe(false)
@@ -159,12 +159,12 @@ describe('a failed cloud request', () => {
   it('reads the server and the way to it as possibly the outage', () => {
     expect(failureMayBeOutage(new CloudJobError('Bad gateway', 502))).toBe(true)
     expect(failureMayBeOutage(new CloudJobError('Could not reach the LU Cloud server.', 0))).toBe(true)
-    expect(failureMayBeOutage(new ProviderError('upstream', 'lu-cloud', 'upstream_unavailable', 502))).toBe(true)
+    expect(failureMayBeOutage(new ProviderError('upstream', 'pny-cloud', 'upstream_unavailable', 502))).toBe(true)
     expect(failureMayBeOutage(new TypeError('Failed to fetch'))).toBe(true)
   })
 
   it('is not retried by the agent once it reads as the outage', () => {
-    expect(isTerminalModelError(new ProviderError('Down.', 'lu-cloud', 'outage', 503))).toBe(true)
+    expect(isTerminalModelError(new ProviderError('Down.', 'pny-cloud', 'outage', 503))).toBe(true)
   })
 })
 
@@ -172,7 +172,7 @@ describe('the store on disk', () => {
   it('keeps only which sentence was closed', () => {
     useCloudOutageStore.getState().setOutage(true, 'Down.')
     useCloudOutageStore.getState().dismiss()
-    const saved = JSON.parse(localStorage.getItem('lu-cloud-outage') ?? '{}')
+    const saved = JSON.parse(localStorage.getItem('pny-cloud-outage') ?? '{}')
     expect(saved.state).toEqual({ dismissedMessage: 'Down.' })
   })
 })

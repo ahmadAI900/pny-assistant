@@ -399,6 +399,6 @@ const HARD_BLOCKS: Array<{ test: RegExp | ((command: string) => boolean); why: s
 export function hardBlockedShellCommand(command: string): string | null {
   const hit = HARD_BLOCKS.find((b) => (typeof b.test === 'function' ? b.test(command) : b.test.test(command)))
   return hit
-    ? `Refused: LU never runs this command, in any mode, because ${hit.why}. Nothing was executed. Do the task another way, or tell the user what you would need.`
+    ? `Refused: PNY never runs this command, in any mode, because ${hit.why}. Nothing was executed. Do the task another way, or tell the user what you would need.`
     : null
 }

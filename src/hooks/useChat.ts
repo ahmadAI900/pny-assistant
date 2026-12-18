@@ -55,6 +55,7 @@ import { runInLane } from "../lib/run-slot"
 import { laneOf, currentLaneFacts } from "../lib/run-lane-of-model"
 import { yieldSilentRunsTo } from "../lib/silent-runs-yield"
 import { yieldSilentLocalRuns } from "../lib/silent-runs"
+import { autoRouteForSend } from "../lib/router/auto-route"
 import { resolveChatToolRoute, CHAT_TOOLS, noToolRanNote, type ChatToolRouteMsg } from "../lib/chat-tool-intent"
 import { localMediaToolsExist } from "../lib/mobile-tools"
 import { asksForLocalFiles, LOCAL_FILES_NOTICE } from "../lib/local-file-intent"
@@ -129,7 +130,7 @@ function lastMediaFromBlocks(m: Message): { kind: 'image' | 'video'; args?: Reco
   return null
 }
 
-/** A11: the message is about LU's settings, or answers a question the model
+/** A11: the message is about PNY's settings, or answers a question the model
  *  asked while it was reading or changing one ("80", "yes, dark").
  *  C60: in Agent mode the wider gate of the self-control tools (models,
  *  services, downloads), generated from the settings catalog; plain chat keeps
@@ -475,7 +476,7 @@ async function writeGroupTurn(convId: string, model: string, allModels: string[]
       useChatStore.getState().updateMessageError(
         convId,
         assistantMessage.id,
-        messageErrorFor(err, { cloud: getProviderIdFromModel(model) === 'lu-cloud' }, ''),
+        messageErrorFor(err, { cloud: getProviderIdFromModel(model) === 'pny-cloud' }, ''),
       )
     }
   }
@@ -867,7 +868,7 @@ export function useChat() {
   const sendMessage = useCallback(async (content: string, images?: ImageAttachment[], files?: ChatFileInput[], media?: PendingMedia[], opts?: { continueFrom?: string }) => {
     // A new question comes before learning from the last answer (phone only, see yieldMemoryLearning).
     yieldMemoryLearning()
-    const { activeModel } = useModelStore.getState()
+    let { activeModel } = useModelStore.getState()
     const { settings } = useSettingsStore.getState()
     const store = useChatStore.getState()
     const persona = useSettingsStore.getState().getActivePersona()
@@ -1014,6 +1015,28 @@ export function useChat() {
           })
         }
         return
+      }
+    }
+
+    // Auto-router (Phase 2): classify this request, pick the model that suits
+    // the task and the free VRAM, and switch before the request is built.
+    // Group rounds talk to several models by design and never take part; the
+    // router also leaves image/video/voice sends to their own pipelines and
+    // does nothing while Auto is off. It never throws, so a failed decision
+    // just keeps the current model.
+    {
+      const conv = store.conversations.find((c) => c.id === store.activeConversationId)
+      if (!isGroupChat(conv?.groupModels)) {
+        const routed = await autoRouteForSend({
+          text: content,
+          images: images?.length ?? 0,
+          files: files?.length ?? 0,
+          media: media?.length ?? 0,
+          agentMode: !!store.activeConversationId && useAgentModeStore.getState().isActive(store.activeConversationId),
+          appMode: settings.appMode,
+          activeModel,
+        })
+        if (routed?.switched && routed.decision.model) activeModel = routed.decision.model
       }
     }
 
@@ -1343,7 +1366,7 @@ export function useChat() {
     systemPrompt = withCreateText(systemPrompt, createSystemText(settings, activeModel, createLive, content))
     // A message that asks about tools the router did not send to them: the
     // model learns for this turn that the chat has tools and how they start,
-    // instead of telling the user LU has none (lib/chat-tool-intent.ts). It
+    // instead of telling the user PNY has none (lib/chat-tool-intent.ts). It
     // rides behind the newest user message with the other notes of a turn
     // (turnContext below), so the system prompt stays byte for byte what it
     // was and a local model keeps its prompt cache (review 02.12.2026).
@@ -2157,7 +2180,7 @@ export function useChat() {
         // Text leer und der Notnagel sprang ein. `errorText` liest beide
         // Formen, so wie der Waehlerweg und der Coding-Agent es laengst tun.
         const rawMessage = errorText(err)
-        const isCloudRun = getProviderIdFromModel(activeModel) === 'lu-cloud'
+        const isCloudRun = getProviderIdFromModel(activeModel) === 'pny-cloud'
         const errorMsg = code === 'auth' || code === 'signed_out' || code === 'rate_limit'
           ? rawMessage
           : `Error: ${rawMessage || 'Connection failed'}`

@@ -71,4 +71,4 @@ export function mesh3dRunLine(progress: { phase?: string | null }, elapsedSec: n
 }
 
 /** The words for a picture in which no object was found (`NO_OBJECT`). */
-export const MESH3D_NO_OBJECT = 'LU could not find a clear object in this picture. Try one with a plain background.'
+export const MESH3D_NO_OBJECT = 'PNY could not find a clear object in this picture. Try one with a plain background.'

@@ -11,7 +11,7 @@
  *
  * The button is here now, on LU Engine rows that are not already active, and
  * it takes exactly the path the tile click takes (`activateModel` in
- * useModels, behind the shared bolt in api/lu-engine-swap-lock).
+ * useModels, behind the shared bolt in api/pny-engine-swap-lock).
  *
  * Run: npx vitest run src/components/models/__tests__/installed-tile-has-a-use-button.test.ts
  */
@@ -79,7 +79,7 @@ vi.mock('../../../api/engine', async () => {
 const { ModelManager } = await import('../ModelManager')
 const { useModelStore } = await import('../../../stores/modelStore')
 const { useProviderStore } = await import('../../../stores/providerStore')
-const { __resetLuEngineSwapLockForTests } = await import('../../../api/lu-engine-swap-lock')
+const { __resetPnyEngineSwapLockForTests } = await import('../../../api/pny-engine-swap-lock')
 const { displayModelName } = await import('../../../api/providers/model-name')
 
 const ACTIVE = 'openai::Phi-4-mini-instruct-Q4_K_M'
@@ -131,12 +131,12 @@ function nameRow(name: string): HTMLElement {
 }
 
 /** How a row is recognised in each face. */
-const ROW = { classic: 'div[class*="rounded-lg"]', mac: '.lu-tile' } as const
+const ROW = { classic: 'div[class*="rounded-lg"]', mac: '.pny-tile' } as const
 
 /** The Use button on the row for `name`, or null when the row has none. */
 function useButtonFor(name: string): HTMLElement | null {
   // The row is found by its surface: the corner radius it spells out in the
-  // classic face, the house surface `.lu-tile` in the Mac face.
+  // classic face, the house surface `.pny-tile` in the Mac face.
   const row = nameRow(name).closest(ROW[face.name])
   if (!row) throw new Error(`no row surface for ${name} in the ${face.name} face`)
   return row?.querySelector('[data-testid="model-card-use"]') as HTMLElement | null
@@ -147,14 +147,14 @@ beforeEach(() => {
   activateBuiltinModel.mockResolvedValue(true)
   engineStatus.mockReset()
   engineStatus.mockResolvedValue({ running: true, healthy: true, port: 8127 })
-  __resetLuEngineSwapLockForTests()
+  __resetPnyEngineSwapLockForTests()
   useProviderStore.getState().resetProvidersToDefaults()
   useProviderStore.getState().setProviderConfig('openai', {
     enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
   })
   useModelStore.setState({ models: installedList(), activeModel: ACTIVE, categoryFilter: 'text' })
 })
-afterEach(() => { cleanup(); __resetLuEngineSwapLockForTests() })
+afterEach(() => { cleanup(); __resetPnyEngineSwapLockForTests() })
 
 describe.each(['classic', 'mac'] as const)('Fassung %s', (fassung) => {
   beforeEach(() => { face.name = fassung })
@@ -242,9 +242,9 @@ describe.each(['classic', 'mac'] as const)('Fassung %s', (fassung) => {
     // the shared bolt. A press while another swap is running must not send a
     // second swap_bundled_model at one llama-server.
     it('is blocked by the shared swap bolt like every other door', async () => {
-      const { tryAcquireLuEngineSwap } = await import('../../../api/lu-engine-swap-lock')
+      const { tryAcquirePnyEngineSwap } = await import('../../../api/pny-engine-swap-lock')
       await openInstalled()
-      expect(tryAcquireLuEngineSwap(), 'someone else is mid swap').toBe(true)
+      expect(tryAcquirePnyEngineSwap(), 'someone else is mid swap').toBe(true)
       await act(async () => { fireEvent.click(useButtonFor(OTHER)!) })
       expect(activateBuiltinModel).not.toHaveBeenCalled()
     })

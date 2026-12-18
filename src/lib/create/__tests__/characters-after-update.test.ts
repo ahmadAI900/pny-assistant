@@ -7,7 +7,7 @@
  *   (a) LoRA files of this machine: `char_<name>_zimage.safetensors`, the
  *       name the trainer has written since 3.0.0, also in a subfolder;
  *   (b) characters trained in LU Cloud: the rows of /api/loras;
- *   (c) characters saved from photos: the IndexedDB `lu-saved-characters`,
+ *   (c) characters saved from photos: the IndexedDB `pny-saved-characters`,
  *       version 1, store `characters`, rows { id, name, createdAt, photos }.
  * Nothing is migrated, because nothing changed place or shape.
  */
@@ -54,7 +54,7 @@ describe('characters from 3.0.x after the update', () => {
 
   it('(c) the store of the saved characters is the one 3.0.5 to 3.0.10 wrote: same name, version, store and row', () => {
     const now = src('lib/saved-characters.ts')
-    expect(now).toContain("const DB_NAME = 'lu-saved-characters'")
+    expect(now).toContain("const DB_NAME = 'pny-saved-characters'")
     expect(now).toContain("const STORE = 'characters'")
     expect(now).toContain('indexedDB.open(DB_NAME, 1)')
     expect(now).toMatch(/createObjectStore\(STORE, \{ keyPath: 'id' \}\)/)

@@ -44,7 +44,7 @@ export function pickerFixtureModels(): AIModel[] {
   return PICKER_FIXTURE.map((m) => cloudModelRow({
     id: m.id,
     name: m.label,
-    provider: 'lu-cloud',
+    provider: 'pny-cloud',
     providerName: 'LU Cloud',
     // What the app budgets with. Always a number, stated or not.
     contextLength: m.context ?? 8192,
@@ -79,7 +79,7 @@ export function directFixtureModels(): AIModel[] {
   return DIRECT_FIXTURE.map((m) => cloudModelRow({
     id: m.id,
     name: m.nativeName ?? m.label,
-    provider: 'lu-cloud',
+    provider: 'pny-cloud',
     providerName: 'LU Cloud',
     contextLength: m.context ?? 8192,
     declaredContext: m.context,

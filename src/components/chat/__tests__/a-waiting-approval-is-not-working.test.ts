@@ -18,7 +18,7 @@ vi.mock('../VoiceButton', () => ({ VoiceButton: () => null }))
 beforeEach(() => {
   Element.prototype.scrollTo = () => {}
   const conv: Conversation = {
-    id: 'c1', title: 'Poem', model: 'test-model', systemPrompt: '', mode: 'lu', createdAt: 1, updatedAt: 1,
+    id: 'c1', title: 'Poem', model: 'test-model', systemPrompt: '', mode: 'pny', createdAt: 1, updatedAt: 1,
     messages: [
       { id: 'u1', role: 'user', content: 'write a poem to poem.txt', timestamp: 1 },
       { id: 'a1', role: 'assistant', content: '', timestamp: 2 },

@@ -45,7 +45,7 @@ test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 const REWRITE = 'A tall red lighthouse on a rocky islet at dusk, storm clouds glowing orange and violet overhead, green waves breaking white against brown rocks, painted in thick, textured brushstrokes.'
 
 test('mac-enhancer', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   const dir = `${HOWTO_OUT}/mac-enhancer/assets`
   const rec = await Rec.boot(page, 'mac-enhancer', 'Prompt enhancer on a Mac', {

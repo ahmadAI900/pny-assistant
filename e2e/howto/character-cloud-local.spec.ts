@@ -86,7 +86,7 @@ function localFixtures() {
       return Promise.resolve({
         envReady: true, basesReady: true,
         dit: 'z_image_bf16.safetensors', textEncoder: 'qwen_3_4b.safetensors', vae: 'ae.safetensors',
-        root: 'C:\\Users\\example\\AppData\\Roaming\\LU\\trainer', customized: false, suggestedRoot: null,
+        root: 'C:\\Users\\example\\AppData\\Roaming\\PNY\\trainer', customized: false, suggestedRoot: null,
         install: { status: 'complete', logs: [] },
       })
     }
@@ -119,7 +119,7 @@ async function boot(page: Page): Promise<Rec> {
 }
 
 test('character-cloud-local', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   const rec = await boot(page)
   await rec.openCreate('Character Studio')
@@ -143,14 +143,14 @@ test('character-cloud-local', async ({ page }) => {
   await rec.key(300)
   rec.hold(1.2)
 
-  rec.scene('A character of another model family stays in LU Cloud, and LU says why.')
+  rec.scene('A character of another model family stays in LU Cloud, and PNY says why.')
   await rec.cam(page.getByTitle('Juniper, trigger word: juniperowl'), 1.5, 0.8)
   await rec.click(useLocally.nth(1), { dur: 0.7, settle: 500, after: 0.2 })
   await expect(page.getByText('Only Z-Image characters run locally', { exact: true })).toBeVisible()
   await rec.move(page.getByText('Only Z-Image characters run locally', { exact: true }), { dur: 0.5, at: { dy: 20 }, real: false })
   rec.hold(1.4)
 
-  rec.scene('Once the file is there, LU stops and says so instead of replacing it.')
+  rec.scene('Once the file is there, PNY stops and says so instead of replacing it.')
   await rec.click(useLocally.first(), { dur: 0.6, settle: 600, after: 0.2 })
   const bar = page.getByText(/^Use locally failed: A local character named char_rustyfox_zimage\.safetensors is already on this computer\./)
   await expect(bar).toBeVisible({ timeout: 10_000 })

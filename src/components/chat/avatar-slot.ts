@@ -2,7 +2,7 @@
  * The avatar column of a conversation, one recipe for chat and code view.
  *
  * The user has a chip: a framed square with their picture or a small figure.
- * The model has none. Its sign is the LU mark, bare, at the size of the mark
+ * The model has none. Its sign is the PNY mark, bare, at the size of the mark
  * that shows while it works (GRID in status/glyph-geometry.ts, 20 px), so the
  * line that says "Working" and the answers above it read as one speaker. The
  * grey chip behind the mark made it look like a second user.

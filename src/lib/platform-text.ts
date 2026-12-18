@@ -20,8 +20,8 @@ interface Wording { desktop: string; mobile: string }
 const TEXTS = {
   // ── Voice (hooks/useVoice.ts) ──────────────────────────────────────────
   micUnavailable: {
-    desktop: 'Microphone unavailable, check mic permissions for LU in System Settings',
-    mobile: 'Microphone unavailable. Allow the microphone for LU in the settings of this device, then try again.',
+    desktop: 'Microphone unavailable, check mic permissions for PNY in System Settings',
+    mobile: 'Microphone unavailable. Allow the microphone for PNY in the settings of this device, then try again.',
   },
   transcriptionFailed: {
     desktop: 'Transcription failed, check the microphone and try again',
@@ -46,12 +46,12 @@ const TEXTS = {
 
   // ── Chat and Agent (hooks/useAgentChat.ts, hooks/useChat.ts) ───────────
   agentBackendLost: {
-    desktop: 'Lost the connection to the local model backend mid-response, it may have crashed, been closed, or was busy swapping models. LU already retried automatically.\n\nCheck that Ollama / LM Studio is running (and the model still loads), then send the message again.\n\nDetails: {details}',
-    mobile: 'Lost the connection to the model on this device mid-response. The system may have stopped it to free memory. LU already retried automatically.\n\nOpen Models and load the model again, then send the message again.\n\nDetails: {details}',
+    desktop: 'Lost the connection to the local model backend mid-response, it may have crashed, been closed, or was busy swapping models. PNY already retried automatically.\n\nCheck that Ollama / LM Studio is running (and the model still loads), then send the message again.\n\nDetails: {details}',
+    mobile: 'Lost the connection to the model on this device mid-response. The system may have stopped it to free memory. PNY already retried automatically.\n\nOpen Models and load the model again, then send the message again.\n\nDetails: {details}',
   },
   agentToolTransportSwitched: {
-    desktop: 'This model refused native tool calling, so this run could not use tools. LU has switched it to the prompt-based tool transport, the same one the Coding surface uses. Send your message again and the agent will run with tools.',
-    mobile: 'This model refused native tool calling, so this run could not use tools. LU has switched it to the prompt-based tool transport. Send your message again and the agent will run with tools.',
+    desktop: 'This model refused native tool calling, so this run could not use tools. PNY has switched it to the prompt-based tool transport, the same one the Coding surface uses. Send your message again and the agent will run with tools.',
+    mobile: 'This model refused native tool calling, so this run could not use tools. PNY has switched it to the prompt-based tool transport. Send your message again and the agent will run with tools.',
   },
   agentNoToolSupport: {
     desktop: "This model does not support tool calling, so it can't run in Agent mode. Pick a model shown with the tools badge, or turn tools off for plain chat.",
@@ -196,7 +196,7 @@ export const MOBILE_TEXT = {
   /** The loop stop of the engine on a phone (lib/repetition-stop.ts, LoopStop). The desktop engine has no such stop. */
   repeatedOutput: 'Generation stopped because the model on this device kept repeating the same text. Ask again, or pick a larger model. Very small models get stuck this way.',
   dictationNeedsCloud: 'Dictation runs on LU Cloud on this device. Sign in to your LU Cloud account to use it.',
-  dictationStoppedInBackground: 'Recording stopped because LU left the screen. Your recording is kept, tap retry to transcribe it.',
+  dictationStoppedInBackground: 'Recording stopped because PNY left the screen. Your recording is kept, tap retry to transcribe it.',
   readAloudNeedsCloud: 'Read aloud runs on LU Cloud on this device. Sign in to your LU Cloud account to use it.',
   dictationNeedsConsent: 'Dictation sends your recording to LU Cloud. Nothing was recorded, because you have not agreed to that.',
   readAloudNeedsConsent: 'Read aloud sends the text to LU Cloud. Nothing was sent, because you have not agreed to that.',
@@ -204,5 +204,5 @@ export const MOBILE_TEXT = {
   readAloudCloudFailedSystemVoice: 'LU Cloud could not read this aloud, so the system voice was used. Try again in a moment.',
   readAloudOutOfCredits: 'You are out of credits, so LU Cloud could not read this aloud. Add credits to your LU Cloud account, then try again.',
   /** A document whose passages neither IndexedDB nor the native backup took (D-VW, check of package 17). `{name}`: the file. */
-  documentNotKept: 'LU could not save "{name}" on this phone, so it cannot be searched. LU needs a restart before it can save documents again.',
+  documentNotKept: 'PNY could not save "{name}" on this phone, so it cannot be searched. PNY needs a restart before it can save documents again.',
 } as const

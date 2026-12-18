@@ -87,7 +87,7 @@ export async function restoreChatsFromBackup(
  * What the user dismissed the hint for. Since A26 (3.1.0) a JSON list of the
  * chat ids it offered then; up to 3.0.10 a bare count.
  */
-export const RESCUE_HINT_DISMISSED_KEY = 'lu-chat-rescue-hint-dismissed'
+export const RESCUE_HINT_DISMISSED_KEY = 'pny-chat-rescue-hint-dismissed'
 /** Like DELETED_CHATS_MAX: a chat older than that is out of every backup file. */
 export const RESCUE_HINT_DISMISSED_MAX = 500
 
@@ -106,7 +106,7 @@ export interface RescueDismissal {
  * had started a new chat. So: the backups hold more chats than the store, and
  * among them is one the user has not dismissed the hint for yet.
  *
- * A26 (3.1.0, LU-Admin): up to 3.0.10 the dismissal kept only the count, and
+ * A26 (3.1.0, PNY-Admin): up to 3.0.10 the dismissal kept only the count, and
  * every chat deleted afterwards made the count larger and brought the hint
  * back at the next start. Deleted chats are left out of `offered` since C46;
  * the dismissal now holds the ids, so it lasts until a chat goes missing that

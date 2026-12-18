@@ -7,7 +7,7 @@
 // iPhone, round 5, N8).
 //
 // This runs before the body is parsed and before the app is loaded. It reads
-// what theme.ts will read (the preference under "lu-mobile-theme", else the
+// what theme.ts will read (the preference under "pny-mobile-theme", else the
 // system) and marks <html>, so the loading screen has the ground colour of
 // the phone shell from its first frame, light or dark. The native side shows
 // the same two colours before this page exists (start screen, window, empty
@@ -17,7 +17,7 @@
 // app allows scripts from the app only.
 ;(function () {
   try {
-    var host = window.__LU_HOST__
+    var host = window.__PNY_HOST__
     var nav = window.navigator || {}
     var ua = nav.userAgent || ''
     var platform = nav.platform || ''
@@ -36,7 +36,7 @@
     if (!phone) return
     var pref = null
     try {
-      pref = window.localStorage.getItem('lu-mobile-theme')
+      pref = window.localStorage.getItem('pny-mobile-theme')
     } catch (e) {
       pref = null
     }
@@ -48,12 +48,12 @@
       // The dark canvas of the phone shell (#141414), not the dark of the
       // desktop start (#161616): the native window behind this page has the
       // canvas already, and nothing may change colour on the way.
-      root.classList.add('lu-first-dark')
+      root.classList.add('pny-first-dark')
       root.style.background = '#141414'
       return
     }
     root.classList.remove('dark')
-    root.classList.add('light', 'lu-first-light')
+    root.classList.add('light', 'pny-first-light')
     root.style.background = '#f3f4f6'
   } catch (e) {
     // The dark loading screen stays. The app sets the theme a moment later either way.

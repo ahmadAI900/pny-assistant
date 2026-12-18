@@ -52,9 +52,9 @@ describe('tool-capability cache', () => {
 
   it('normalizes the provider prefix so cloud id and picker id converge', () => {
     // hooks mark the raw id sent to the provider; the picker looks up model.name
-    markToolsUnsupported('lu-cloud::meta-llama/Meta-Llama-3.1-8B')
+    markToolsUnsupported('pny-cloud::meta-llama/Meta-Llama-3.1-8B')
     expect(getToolCapability('meta-llama/Meta-Llama-3.1-8B')).toBe('unsupported')
-    expect(getToolCapability('lu-cloud::meta-llama/Meta-Llama-3.1-8B')).toBe('unsupported')
+    expect(getToolCapability('pny-cloud::meta-llama/Meta-Llama-3.1-8B')).toBe('unsupported')
   })
 
   it('clears a single entry back to unknown', () => {

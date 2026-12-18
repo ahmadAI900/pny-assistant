@@ -74,7 +74,7 @@ export const useBenchmarkStore = create<BenchmarkState>()(
       }),
     }),
     {
-      name: 'lu-benchmark-store',
+      name: 'pny-benchmark-store',
       storage: safeJSONStorage(),
       // Only the measurements are worth keeping. Run state is about the run
       // that is happening now: a persisted isRunning left over from a crash
@@ -122,7 +122,7 @@ export function toMarkdownReport(
   const lines = [
     '# Local model benchmark',
     '',
-    `Generated ${generatedAt} by Locally Uncensored.`,
+    `Generated ${generatedAt} by PNY Assistant.`,
     '',
   ]
   if (board.length === 0) {

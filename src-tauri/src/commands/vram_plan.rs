@@ -49,13 +49,13 @@ pub(crate) const MIB: u64 = 1024 * 1024;
 const GIB: u64 = 1024 * MIB;
 
 /// llama-server's slots when `-np` is not given: 4, on one unified KV cache
-/// (tools/server/server.cpp). LU never passes `-np`.
+/// (tools/server/server.cpp). PNY never passes `-np`.
 pub(crate) const SERVER_SLOTS: u64 = 4;
 /// Physical batch (`-ub`), llama.cpp's default. The sliding window cache adds
 /// one of these to the window, and the work buffers scale with it.
 pub(crate) const UBATCH: u64 = 512;
 
-/// The KV cache types LU offers.
+/// The KV cache types PNY offers.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum KvType {
     F16,
@@ -65,7 +65,7 @@ pub(crate) enum KvType {
 }
 
 impl KvType {
-    /// Anything LU does not offer reads as f16, which is what llama-server
+    /// Anything PNY does not offer reads as f16, which is what llama-server
     /// gets when engine.rs leaves the flag out.
     pub(crate) fn parse(s: &str) -> Self {
         match s {
@@ -778,7 +778,7 @@ impl ImagePart {
 pub(crate) const RESERVE_MEASURED: u64 = 768 * MIB;
 
 /// What the engine takes on a Windows card beyond the buffers this file
-/// counts, at the least, before any start has taught LU more.
+/// counts, at the least, before any start has taught PNY more.
 ///
 /// Measured on an RTX 5080 (Vulkan, 29.11.2026, Qwen3.8-27B as Q3_K_M, 8K):
 /// the plan expects 13,637 MiB on the card, the engine reported 13,424 MiB
@@ -1095,7 +1095,7 @@ pub(crate) fn learn(plan: &Split, report: &EngineReport, free_before: Option<u64
 
 // ── The start decision: context, layers, image part, advice ──────────────
 
-/// What the person asked for, in the terms the plan needs (from the LU
+/// What the person asked for, in the terms the plan needs (from the PNY
 /// Engine settings, engine.rs `EngineTuning`).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct Request {

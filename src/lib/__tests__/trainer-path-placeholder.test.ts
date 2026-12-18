@@ -1,6 +1,6 @@
 /**
  * K5 Blocker 1 (Opus review of `4fda5a0a`): the trainer's install-path
- * placeholder used to suggest `~/LU-Trainer` on Mac and Linux, a path Rust
+ * placeholder used to suggest `~/PNY-Trainer` on Mac and Linux, a path Rust
  * never expands (`PathBuf::from` takes it literally). Absolute examples
  * only, mirrored on the Rust side by `example_trainer_path` in
  * `commands/trainer.rs`.
@@ -10,7 +10,7 @@ import { trainerPathPlaceholder } from '../trainer-path-placeholder'
 
 describe('trainerPathPlaceholder', () => {
   it('Windows keeps the drive-letter example', () => {
-    expect(trainerPathPlaceholder(true, false)).toBe('D:\\LU-Trainer')
+    expect(trainerPathPlaceholder(true, false)).toBe('D:\\PNY-Trainer')
   })
 
   it('THE FIX: Mac gets an absolute example, not a tilde', () => {
@@ -28,7 +28,7 @@ describe('trainerPathPlaceholder', () => {
   it('DIE ROTE ZAHL: the historic bug, reproduced -- a tilde example on a non-Windows box', () => {
     // What the field showed before this fix. Kept as a literal, negative
     // assertion so a regression back to it fails loudly.
-    const oldPlaceholder = (onWindows: boolean) => (onWindows ? 'D:\\LU-Trainer' : '~/LU-Trainer')
+    const oldPlaceholder = (onWindows: boolean) => (onWindows ? 'D:\\PNY-Trainer' : '~/PNY-Trainer')
     expect(oldPlaceholder(false)).not.toBe(trainerPathPlaceholder(false, false))
     expect(oldPlaceholder(false)).not.toBe(trainerPathPlaceholder(false, true))
   })

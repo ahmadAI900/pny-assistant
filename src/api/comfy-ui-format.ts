@@ -409,7 +409,7 @@ export function flattenSubgraphs(ui: UiGraph): FlattenResult {
         emit(childLevel(level, node))
         continue
       }
-      if (flatNodes.length >= MAX_FLAT_NODES) throw new FlattenError('This workflow unpacks to more nodes than LU can import.')
+      if (flatNodes.length >= MAX_FLAT_NODES) throw new FlattenError('This workflow unpacks to more nodes than PNY can import.')
       const flatId = `${level.prefix}${nodeKey(node)}`
       const inputs = (node.inputs ?? []).map((input, slot): UiNodeInput => {
         if (!isRecord(input) || typeof input.link !== 'number') return input

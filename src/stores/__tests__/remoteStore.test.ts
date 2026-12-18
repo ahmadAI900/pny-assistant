@@ -41,7 +41,7 @@ describe('remoteBackendArgs (#87 non-Ollama remote routing)', () => {
 
   it('falls back to Ollama for cloud/anthropic (not reachable over remote yet)', () => {
     expect(remoteBackendArgs('anthropic::claude', providers, noKey).backendKind).toBe('ollama')
-    expect(remoteBackendArgs('lu-cloud::x', providers, noKey).backendKind).toBe('ollama')
+    expect(remoteBackendArgs('pny-cloud::x', providers, noKey).backendKind).toBe('ollama')
   })
 
   it('defaults to Ollama with no dispatched model', () => {

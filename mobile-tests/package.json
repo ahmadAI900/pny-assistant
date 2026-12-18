@@ -1,8 +1,8 @@
 {
-  "name": "lu-mobile-tests",
+  "name": "pny-mobile-tests",
   "private": true,
   "version": "0.1.0",
-  "description": "Abnahmerahmen fuer LU Mobile (Android und iOS). Reine .mjs-Module, keine Abhaengigkeiten, braucht Node 22 oder neuer (eingebauter WebSocket und fetch).",
+  "description": "Abnahmerahmen fuer PNY Mobile (Android und iOS). Reine .mjs-Module, keine Abhaengigkeiten, braucht Node 22 oder neuer (eingebauter WebSocket und fetch).",
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {

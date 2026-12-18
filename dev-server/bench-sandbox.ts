@@ -3,7 +3,7 @@
  *
  * A bench run works in Bypass, and a shell command can go anywhere the user
  * can: in the first run a 27B searched the disk for a folder and named files
- * from the user's Desktop. With LU_BENCH_SANDBOX=1 (set by
+ * from the user's Desktop. With PNY_BENCH_SANDBOX=1 (set by
  * playwright.agent-live.config.ts, not switchable off there) every shell
  * command of the dev server runs under macOS sandbox-exec: nothing under the
  * real home folder and nothing under /Volumes can be read or written, except
@@ -46,7 +46,7 @@ export type Fenced = { bin: string; args: string[] } | { refused: string }
 
 /** The command line for one shell command: fenced when the bench asks for it. */
 export function fenceShell(bin: string, args: string[], env: NodeJS.ProcessEnv = process.env, platform = process.platform): Fenced {
-  if (env.LU_BENCH_SANDBOX !== '1') return { bin, args }
+  if (env.PNY_BENCH_SANDBOX !== '1') return { bin, args }
   if (platform !== 'darwin' || !existsSync(SANDBOX_EXEC)) {
     return { refused: 'The bench sandbox is on, but this machine has no sandbox-exec. Nothing was run.' }
   }

@@ -52,7 +52,7 @@ const DETAIL: MlxLora = { name: 'qwen/detail.safetensors', sizeBytes: 153_000_00
 const KOHYA: MlxLora = { name: 'zimage-style.safetensors', sizeBytes: 41_000_000, keys: 'kohya' }
 const refresh = vi.fn(async () => {})
 const folder = (loras: MlxLora[], extra: Partial<MlxLoraFolder> = {}): MlxLoraFolder =>
-  ({ loaded: true, dir: '/Users/x/Library/Application Support/lu-labs/loras', loras, error: null, refresh, ...extra })
+  ({ loaded: true, dir: '/Users/x/Library/Application Support/pny-labs/loras', loras, error: null, refresh, ...extra })
 const HIT = {
   id: 7, name: 'Qwen Image 2.1 Detail', description: '', type: 'LORA', sourceUrl: 'https://civitai.com/models/7',
   downloadUrl: 'https://civitai.com/api/download/models/7', filename: 'qwen-2.1-detail.safetensors', subfolder: 'loras',
@@ -74,7 +74,7 @@ describe('Installed: the folder and what is in it', () => {
     expect(within(rows[0]).queryByTestId('lora-keys-note')).toBeNull()
     expect(within(rows[1]).getByTestId('lora-keys-note').textContent).toMatch(/Qwen-Image 2\.1 does not/)
     // The tile recipe of the Mac design, like every other row of the page.
-    for (const row of rows) expect(row.className).toContain('lu-tile')
+    for (const row of rows) expect(row.className).toContain('pny-tile')
   })
 
   it('says of a file whose layers carry different alphas that Qwen-Image 2.1 runs it in full', () => {
@@ -93,9 +93,9 @@ describe('Installed: the folder and what is in it', () => {
   it('names the folder and opens it in Finder, with the tinted action of a tile', () => {
     lane(folder([DETAIL]), 'installed')
     const row = screen.getByTestId('mac-lora-folder')
-    expect(row.textContent).toContain('/Users/x/Library/Application Support/lu-labs/loras')
+    expect(row.textContent).toContain('/Users/x/Library/Application Support/pny-labs/loras')
     const open = within(row).getByRole('button', { name: /Open folder/ })
-    expect(open.className).toContain('lu-tonal')
+    expect(open.className).toContain('pny-tonal')
     fireEvent.click(open)
     expect(io.open).toHaveBeenCalledTimes(1)
   })

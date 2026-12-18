@@ -2,13 +2,13 @@
  * IndexedDB persistence for MEMORY embeddings (Feature FF, v2.5.0).
  *
  * Modeled 1:1 on ragDB.ts. Memory entries live in localStorage (the Zustand
- * `locally-uncensored-memory` store), but their nomic-embed-text vectors are
+ * `pny-assistant-memory` store), but their nomic-embed-text vectors are
  * 768 floats each — far too large for the ~5 MB localStorage budget. We keep
  * the vectors out of localStorage entirely and stash them here, keyed by the
  * memory entry id.
  *
  * Schema:
- *   DB: "locally-uncensored-memory-embeddings" (v1)
+ *   DB: "pny-assistant-memory-embeddings" (v1)
  *   ObjectStore: "vectors" — key: memory entry id, value: MemoryVectorRecord
  *
  * The record stores `model` + `dim` alongside the vector so the retrieval
@@ -34,7 +34,7 @@ export interface MemoryVectorRecord {
   contentHash: string
 }
 
-const DB_NAME = "locally-uncensored-memory-embeddings"
+const DB_NAME = "pny-assistant-memory-embeddings"
 const DB_VERSION = 1
 const STORE_NAME = "vectors"
 

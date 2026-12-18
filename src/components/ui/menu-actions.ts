@@ -97,7 +97,7 @@ export interface ModelMenuHandlers {
   readonly removeRefusals?: () => void
   /** W33: a ComfyUI file (image or video model) shown in its folder. */
   readonly reveal?: () => void
-  /** W33: the name LU shows for a ComfyUI file (the file stays). */
+  /** W33: the name PNY shows for a ComfyUI file (the file stays). */
   readonly rename?: () => void
 }
 
@@ -123,7 +123,7 @@ export function buildModelCardMenu(h: ModelMenuHandlers, s: ModelMenuState): Men
 
 /** W33: the right click on a LoRA row in the Models tab. Only actions the
  *  row already has as buttons: its folder, the rename-and-note dialog (C41;
- *  it renames the name LU shows, the file stays), Details, and Delete, which
+ *  it renames the name PNY shows, the file stays), Details, and Delete, which
  *  opens the same confirmation as the row's Delete button. */
 export interface LoraMenuHandlers {
   readonly reveal?: () => void

@@ -38,9 +38,9 @@ import { LazyModelViewer } from '../../three/LazyModelViewer'
 // solche Stellen haben Farbe in der App bedeutungslos gemacht. Die Phase sagt
 // jetzt allein das Symbol, nicht mehr die Farbe.
 function phaseIcon(phase: ProgressPhase) {
-  if (phase === 'loading-model' || phase === 'loading-clip' || phase === 'loading-vae') return <Cpu size={20} className="text-lu-accent" />
-  if (phase === 'decoding') return <ImageDown size={20} className="text-lu-accent" />
-  return <Sparkles size={20} className="text-lu-accent" />
+  if (phase === 'loading-model' || phase === 'loading-clip' || phase === 'loading-vae') return <Cpu size={20} className="text-pny-accent" />
+  if (phase === 'decoding') return <ImageDown size={20} className="text-pny-accent" />
+  return <Sparkles size={20} className="text-pny-accent" />
 }
 
 // Wie schnell die Wellen laufen, sagt die Phase weiterhin. Laden ist der
@@ -116,7 +116,7 @@ export function GeneratingView() {
               flackert die ganze Flaeche im Takt mit. */}
           <motion.div
             aria-hidden
-            className="absolute -inset-8 rounded-full bg-lu-accent/25 blur-2xl"
+            className="absolute -inset-8 rounded-full bg-pny-accent/25 blur-2xl"
             animate={{ opacity: [0.3, 0.7, 0.3] }}
             transition={{ duration: beat * 2, repeat: Infinity, ease: 'easeInOut' }}
           />
@@ -124,13 +124,13 @@ export function GeneratingView() {
             <motion.div
               key={i}
               aria-hidden
-              className="absolute inset-0 rounded-full border border-lu-accent/45"
+              className="absolute inset-0 rounded-full border border-pny-accent/45"
               style={{ boxShadow: '0 0 16px rgba(160, 148, 248, 0.45)' }}
               animate={{ scale: [1, 1.95], opacity: [0.6, 0] }}
               transition={{ duration: beat, repeat: Infinity, ease: 'easeOut', delay: (beat / 3) * i }}
             />
           ))}
-          <div className="absolute inset-0 rounded-full border border-lu-accent/30 bg-lu-accent/[0.07] flex items-center justify-center" style={{ boxShadow: '0 0 24px rgba(160, 148, 248, 0.3) inset' }}>
+          <div className="absolute inset-0 rounded-full border border-pny-accent/30 bg-pny-accent/[0.07] flex items-center justify-center" style={{ boxShadow: '0 0 24px rgba(160, 148, 248, 0.3) inset' }}>
             {isLoading ? (
               <motion.div animate={{ rotate: 360 }} transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}>{phaseIcon(progressPhase)}</motion.div>
             ) : phaseIcon(progressPhase)}
@@ -158,7 +158,7 @@ export function GeneratingView() {
         {scenes && <SceneProgress />}
         {progress > 0 && !scenes && (
           <div className="w-56 h-1 bg-white/10 rounded-full overflow-hidden">
-            <motion.div className="h-full rounded-full bg-lu-accent" initial={{ width: 0 }} animate={{ width: `${Math.min(progress, 100)}%` }} transition={{ duration: 0.3 }} />
+            <motion.div className="h-full rounded-full bg-pny-accent" initial={{ width: 0 }} animate={{ width: `${Math.min(progress, 100)}%` }} transition={{ duration: 0.3 }} />
           </div>
         )}
       </div>
@@ -262,12 +262,12 @@ export function ResultView({ item, onFullscreen, onShowPrompt, onSendToEditor, o
             // A click on the picture opens the large view, where its prompt
             // stands unfolded.
             onClick={onFullscreen}
-            className={cn(!maxHeight && 'max-h-[62vh]', 'max-w-full cursor-zoom-in object-contain rounded-[var(--radius-panel)] border border-white/[0.06]', itemHasAlpha(item) && 'lu-checker')}
+            className={cn(!maxHeight && 'max-h-[62vh]', 'max-w-full cursor-zoom-in object-contain rounded-[var(--radius-panel)] border border-white/[0.06]', itemHasAlpha(item) && 'pny-checker')}
             style={maxHeight ? { maxHeight } : undefined}
           />
         )}
         {item.unavailable && (
-          <div className="lu-on-dark absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-[var(--radius-panel)] bg-black/60 text-gray-400 p-6 text-center">
+          <div className="pny-on-dark absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-[var(--radius-panel)] bg-black/60 text-gray-400 p-6 text-center">
             <MonitorOff size={ICON_LG} />
             <span className="t-body">
               {unavailableLine(item.unavailableReason === 'gone', isMlxImageHost())}
@@ -355,7 +355,7 @@ function IconBtn({ children, title, onClick, disabled }: { children: React.React
       title={title}
       disabled={disabled}
       className={cn(
-        'lu-on-dark w-7 h-7 flex items-center justify-center rounded-lg bg-black/50 backdrop-blur transition-colors',
+        'pny-on-dark w-7 h-7 flex items-center justify-center rounded-lg bg-black/50 backdrop-blur transition-colors',
         disabled ? 'text-gray-600 cursor-not-allowed' : 'text-gray-200 hover:text-white hover:bg-black/70',
       )}
     >

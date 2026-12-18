@@ -52,7 +52,7 @@ function baseline(openai: ProviderConfig, engineOptedOut = false) {
       ollama: aus('ollama', 'Ollama', 'http://localhost:11434'),
       openai,
       anthropic: aus('anthropic', 'Anthropic', 'https://api.anthropic.com'),
-      'lu-cloud': aus('lu-cloud', 'LU Cloud', 'https://lu-labs.ai/api/inference/v1'),
+      'pny-cloud': aus('pny-cloud', 'LU Cloud', 'https://lu-labs.ai/api/inference/v1'),
     },
     // Opus review: a stale opt-out from an earlier test in this file (or a
     // stale value the persisted singleton store carried in from elsewhere)
@@ -182,8 +182,8 @@ describe('the LU Engine missing notice in Settings, AI Backends, Providers', () 
     expect(banner).not.toContain('HINWEIS_TEXT.fehler')
     expect(banner).not.toContain('text-red-')
     // Kein Kasten mehr um den Restore-Knopf, er ist ein Textknopf im Akzent.
-    expect(banner).toContain('text-lu-accent')
-    expect(banner).not.toContain('lu-control')
+    expect(banner).toContain('text-pny-accent')
+    expect(banner).not.toContain('pny-control')
     // NEGATIVKONTROLLE mit Zahl: der Ausschnitt ist wirklich die Zeile und
     // nicht ein leerer String, sonst waere jede Aussage oben wertlos.
     expect(banner.length).toBeGreaterThan(200)
@@ -201,7 +201,7 @@ describe('the LU Engine missing notice in Settings, AI Backends, Providers', () 
       picker.indexOf('Bug Q v2.4.7'),
     )
     expect(zeile).toContain('HINWEIS_TEXT.ruhig')
-    expect(zeile).toContain('text-lu-accent')
+    expect(zeile).toContain('text-pny-accent')
     expect(zeile).not.toContain('text-red-')
     expect(zeile.length).toBeGreaterThan(200)
   })

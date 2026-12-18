@@ -166,7 +166,7 @@ describe('a GPU note is a quiet line, not a fault', () => {
   // stayed yellow. The owner killed the third colour outright on 04.09.2026 ("kein
   // gelb mehr ohne farbe"), and with it the reason for the branch: neither note
   // is a fault. One names the ROCm version and the architecture, the other says
-  // LU could not check the compute layer, and the card is listed, selectable
+  // PNY could not check the compute layer, and the card is listed, selectable
   // and usable either way. Two notes that both only inform get one tone, the
   // quiet one from lib/hinweis.ts, and the severity is not read here any more.
   const settings = () => readFileSync(join(__dirname, '../../components/settings/HardwareSettings.tsx'), 'utf8')

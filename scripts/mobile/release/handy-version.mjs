@@ -19,7 +19,7 @@
 //   src-tauri/tauri.android.conf.json   version, bundle.android.versionCode
 //   src-tauri/tauri.ios.conf.json       version, bundle.iOS.bundleVersion
 //   src-tauri/gen/apple/project.yml     CFBundleShortVersionString, CFBundleVersion
-//   src-tauri/gen/apple/locally-uncensored_iOS/Info.plist   dieselben zwei Schluessel
+//   src-tauri/gen/apple/pny-assistant_iOS/Info.plist   dieselben zwei Schluessel
 //
 // Die Desktop-Version (src-tauri/tauri.conf.json, package.json, src-tauri/Cargo.toml)
 // fasst diese Datei nie an, und sie muss der Handy-Version nicht gleichen: die
@@ -37,7 +37,7 @@ export const DATEIEN = {
   android: 'src-tauri/tauri.android.conf.json',
   ios: 'src-tauri/tauri.ios.conf.json',
   projectYml: 'src-tauri/gen/apple/project.yml',
-  infoPlist: 'src-tauri/gen/apple/locally-uncensored_iOS/Info.plist',
+  infoPlist: 'src-tauri/gen/apple/pny-assistant_iOS/Info.plist',
 }
 /** Gelesen, nie geschrieben. */
 export const DESKTOP = { basis: 'src-tauri/tauri.conf.json', paket: 'package.json', cargo: 'src-tauri/Cargo.toml' }

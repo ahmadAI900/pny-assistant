@@ -3,14 +3,14 @@
  * send out: "an error happened in the page".
  *
  * The frame is closed off (sandbox without same origin), so the page cannot
- * read anything of LU. The only thing let through is a small reporter that
+ * read anything of PNY. The only thing let through is a small reporter that
  * is put in front of the page code and tells the frame's owner when a script
  * of the page throws. The message carries a token made per page view, so a
  * page cannot fake the message of another view.
  */
 import { buildDocument } from '../../../../lib/html-preview'
 
-export const PREVIEW_MESSAGE = 'lu-preview-error'
+export const PREVIEW_MESSAGE = 'pny-preview-error'
 /**
  * Sent by the reporter the moment it runs: "scripts run in this frame". In
  * the installed app they do not: the frame is a srcdoc document and takes
@@ -22,7 +22,7 @@ export const PREVIEW_MESSAGE = 'lu-preview-error'
  * index.html made Tauri add one, and every style attribute was refused, in
  * the preview as well; second check on Android, F2).
  */
-export const PREVIEW_READY = 'lu-preview-ready'
+export const PREVIEW_READY = 'pny-preview-ready'
 /** How long the preview waits for PREVIEW_READY before it says that scripts do not run. */
 export const PREVIEW_READY_WAIT_MS = 1200
 /** The width "Wide" lays the page out in. It is then scaled down to the screen. */
@@ -51,7 +51,7 @@ function reporter(token: string): string {
  * The policy of the previewed page itself, as the first thing in its head.
  *
  * The frame is a srcdoc document and takes over the policy of the app. That
- * one is written for LU: it lets a page reach localhost and a list of hosts
+ * one is written for PNY: it lets a page reach localhost and a list of hosts
  * (images, media), which a page the model wrote has no business doing. This
  * one closes the network for the page entirely and says what the preview is
  * for: the page's own markup and its own styles, in a style attribute and in

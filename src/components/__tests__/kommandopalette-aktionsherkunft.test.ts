@@ -367,15 +367,15 @@ describe('in Cloud mode the palette offers no local model', () => {
   const STORE = [
     { name: 'openai::qwen2.5-7b-instruct-q4_k_m', provider: 'openai' },
     { name: 'llama3.3:latest', provider: 'ollama' },
-    { name: 'lu-cloud::glm-5', provider: 'lu-cloud' },
+    { name: 'pny-cloud::glm-5', provider: 'pny-cloud' },
   ]
 
   it('offers what the chat model picker offers there', async () => {
     const { paletteModels } = await import('../ui/command-actions')
     const models = paletteModels(STORE, { cloud: true })
-    expect(models.map((m) => m.name)).toEqual(['lu-cloud::glm-5'])
+    expect(models.map((m) => m.name)).toEqual(['pny-cloud::glm-5'])
     const cmds = buildCommands(ctxWith({ models, activeModel: null, localViewsAvailable: false }))
-    expect(cmds.filter((c) => c.id.startsWith('model:')).map((c) => c.id)).toEqual(['model:lu-cloud::glm-5'])
+    expect(cmds.filter((c) => c.id.startsWith('model:')).map((c) => c.id)).toEqual(['model:pny-cloud::glm-5'])
   })
 
   it('in Local mode the list stays whole', async () => {

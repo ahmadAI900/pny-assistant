@@ -7,14 +7,14 @@ import { gradientPng } from './support/png'
  * 3.0.9 D4, clicked through on a stand-in ComfyUI (Windows or Linux, local):
  * two LoRAs picked, the second moved up with its button, and the graph posted
  * to /prompt chains them in the new order. The order is saved with the picks
- * and is still there after a reload. LU_SHOTS=<folder> writes the screenshots.
+ * and is still there after a reload. PNY_SHOTS=<folder> writes the screenshots.
  * The stand-in is the one of create-q1-309.spec.ts.
  */
 
 const MODEL = 'juggernautXL.safetensors'
 const VIDEO = 'wan2.2_t2v_14B_fp8.safetensors'
 const LORAS = ['film_grain_xl.safetensors', 'detail_tweaker_xl.safetensors']
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 const PNG = gradientPng(512, 384).toString('base64')
 
 type Posted = { prompt: Record<string, { class_type: string; inputs: Record<string, unknown> }> }

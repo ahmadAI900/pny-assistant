@@ -18,7 +18,7 @@ import { registerExecRoutes } from '../exec-routes'
 import { killAllDevTasks } from '../shell-tasks'
 import { anfrage, routeHolen } from './echte-anfrage'
 
-const ws = mkdtempSync(join(tmpdir(), 'lu-t1-'))
+const ws = mkdtempSync(join(tmpdir(), 'pny-t1-'))
 afterAll(() => {
   killAllDevTasks()
   rmSync(ws, { recursive: true, force: true })

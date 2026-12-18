@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# verify-mac-bundle.sh: is this LU.app the thing the release promises?
+# verify-mac-bundle.sh: is this PNY.app the thing the release promises?
 #
 # It judges the BUILT bundle, not the configuration it was built from, and it
 # asks only questions that need no certificate, so the same script runs on the
@@ -11,7 +11,7 @@
 #   1. Every Mach-O file in the bundle is arm64 and nothing else. Not
 #      universal, not x86_64: the release ships one architecture, and the
 #      updater key is `darwin-aarch64`.
-#   2. Every Mach-O file runs on the oldest macOS LU supports (`minos` of its
+#   2. Every Mach-O file runs on the oldest macOS PNY supports (`minos` of its
 #      LC_BUILD_VERSION). A sidecar stamped with the build machine's OS
 #      refuses to start on every older Mac.
 #   3. The main program named in Info.plist and every sidecar of
@@ -28,11 +28,11 @@
 # need the Developer ID and stay in release.yml.
 #
 # Usage:
-#   scripts/verify-mac-bundle.sh <path/to/LU.app>
-#   scripts/verify-mac-bundle.sh --allow-stub-sidecar <path/to/LU.app>
+#   scripts/verify-mac-bundle.sh <path/to/PNY.app>
+#   scripts/verify-mac-bundle.sh --allow-stub-sidecar <path/to/PNY.app>
 #
-# --allow-stub-sidecar accepts EMPTY sidecars (lu-llama-server and, since
-# 3.0.8, lu-llama-quantize). ci.yml's macos-gate bundles zero-byte
+# --allow-stub-sidecar accepts EMPTY sidecars (pny-llama-server and, since
+# 3.0.8, pny-llama-quantize). ci.yml's macos-gate bundles zero-byte
 # placeholders because it does not build llama.cpp.
 # The release lane never passes it.
 #
@@ -44,7 +44,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 CONF_DIR="${CONF_DIR:-$ROOT/src-tauri}"
 
-SIDECAR_NAME="lu-llama-server"
+SIDECAR_NAME="pny-llama-server"
 REQUIRED_PLIST_KEYS="NSMicrophoneUsageDescription NSLocalNetworkUsageDescription"
 
 failures=0
@@ -60,7 +60,7 @@ for arg in "$@"; do
     *) app="$arg" ;;
   esac
 done
-[ -n "$app" ] || { printf 'usage: %s [--allow-stub-sidecar] <path/to/LU.app>\n' "$0" >&2; exit 2; }
+[ -n "$app" ] || { printf 'usage: %s [--allow-stub-sidecar] <path/to/PNY.app>\n' "$0" >&2; exit 2; }
 [ -d "$app/Contents" ] || { printf 'FAIL: %s is not an app bundle\n' "$app" >&2; exit 1; }
 
 conf() {
@@ -102,7 +102,7 @@ while IFS= read -r -d '' path; do
   if [ -z "$minos" ]; then
     fail "$rel names no minimum OS (no LC_BUILD_VERSION)"
   elif needs_newer_than_min "$minos"; then
-    fail "$rel needs macOS $minos, LU promises $MIN_MACOS"
+    fail "$rel needs macOS $minos, PNY promises $MIN_MACOS"
   else
     ok "$rel runs from macOS $minos (promised: $MIN_MACOS)"
   fi
@@ -120,7 +120,7 @@ else
 fi
 
 # Every sidecar tauri.macos.conf.json bundles, not only llama-server: since
-# 3.0.8 lu-llama-quantize ships too (A14, the refusal-removal tool), and a
+# 3.0.8 pny-llama-quantize ships too (A14, the refusal-removal tool), and a
 # release with an empty quantizer passed this check before.
 sidecars="$(conf tauri.macos.conf.json bundle.externalBin)" || sidecars=""
 printf '%s\n' "$sidecars" | grep -qx "bin/$SIDECAR_NAME" || fail "tauri.macos.conf.json does not bundle bin/$SIDECAR_NAME"

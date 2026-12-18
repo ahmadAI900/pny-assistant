@@ -4,7 +4,7 @@
  * Discord, 28.10.2026: a 27B model at IQ2_M on an 8 GB card sat on "Reading
  * the conversation" with nothing else said, until the user gave up. Ollama
  * had put most of the model on the CPU, and reading the conversation there
- * takes minutes. LU knew nothing of it, because it never asked.
+ * takes minutes. PNY knew nothing of it, because it never asked.
  *
  * Now it asks, once the wait is long enough to need words: /api/ps says
  * whether the model is loaded yet and how much of it sits in graphics memory
@@ -23,7 +23,7 @@ import { cpuSharePercent } from './ollama-window-fit'
 import { lastChatRoomSentence } from './vram-room'
 import { useRunActivityStore, type RunActivity } from '../stores/runActivityStore'
 
-/** How long a first wait runs before LU looks why. A turn that answers sooner needs no sentence. */
+/** How long a first wait runs before PNY looks why. A turn that answers sooner needs no sentence. */
 export const FIRST_WAIT_LOOK_AFTER_MS = 10_000
 /** How often it looks again while the wait goes on. */
 export const FIRST_WAIT_LOOK_EVERY_MS = 5_000
@@ -95,7 +95,7 @@ export function firstWaitActivity(input: {
     : onCard > 0
       ? `A model under ${gigabytes(onCard * FIT_HEADROOM)} fits on your card and answers much faster.`
       : 'A smaller model, or one with a lower quantization, answers much faster.'
-  // 3.1.4: what LU already unloaded for this model and what other programs
+  // 3.1.4: what PNY already unloaded for this model and what other programs
   // still hold, when it made room before the load (lib/vram-room).
   const room = lastChatRoomSentence('ollama', model)
   return { ...reading, hint: room ? `${where} ${room} ${advice}` : `${where} ${advice}` }

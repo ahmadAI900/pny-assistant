@@ -18,7 +18,7 @@ afterEach(() => {
 
 function composer(onSend: (text: string) => void) {
   const view = render(<ChatInput onSend={(text) => onSend(text)} onStop={() => {}} isGenerating={false} modelReady={() => true} />)
-  const field = view.container.querySelector('textarea[data-lu-composer]') as HTMLTextAreaElement
+  const field = view.container.querySelector('textarea[data-pny-composer]') as HTMLTextAreaElement
   fireEvent.change(field, { target: { value: 'line one' } })
   return field
 }

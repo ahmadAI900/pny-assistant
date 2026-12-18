@@ -120,9 +120,9 @@ export function warmupBudgetMs(promptConfirmedAlive: boolean): number {
 }
 
 /**
- * What LU knows about the device this render actually used.
+ * What PNY knows about the device this render actually used.
  *
- * `startedCpu` is true only when LU itself started ComfyUI with `--cpu` this
+ * `startedCpu` is true only when PNY itself started ComfyUI with `--cpu` this
  * session, which is the one case where we can say the cause instead of guessing
  * at it. Read from `get_comfy_gpu_status`.
  *
@@ -136,7 +136,7 @@ export interface CpuRenderFacts {
   mode: ComfyGpuModeName
   hasAmd: boolean
   isWindows: boolean
-  /** LU installs a ROCm PyTorch for this AMD card here (3.0.8). */
+  /** PNY installs a ROCm PyTorch for this AMD card here (3.0.8). */
   amdRocmServed?: boolean
 }
 
@@ -166,10 +166,10 @@ export function cpuCauseSuffix(facts: CpuRenderFacts | null | undefined): string
   }
   const head = 'Image generation is running on the CPU because no supported GPU path is active, so it is many times slower than it would be on a card.'
   if (facts.hasAmd && facts.isWindows && facts.amdRocmServed) {
-    return ` ${head} Your card is AMD and LU installs a ROCm PyTorch for it on Windows, but this ComfyUI environment does not have it yet. Rebuild it from Settings, ComfyUI, Repair environment.`
+    return ` ${head} Your card is AMD and PNY installs a ROCm PyTorch for it on Windows, but this ComfyUI environment does not have it yet. Rebuild it from Settings, ComfyUI, Repair environment.`
   }
   if (facts.hasAmd && facts.isWindows) {
-    return ` ${head} Your card is AMD and LU could not install a PyTorch that drives it on Windows.`
+    return ` ${head} Your card is AMD and PNY could not install a PyTorch that drives it on Windows.`
   }
   if (facts.hasAmd) {
     return ` ${head} Your card is AMD and the PyTorch in this ComfyUI environment cannot reach it. Rebuild it from Settings, ComfyUI, Repair environment.`

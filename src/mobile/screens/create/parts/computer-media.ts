@@ -26,7 +26,7 @@ export function computerItemId(resultId: string): string {
   return `${COMPUTER_ITEM_PREFIX}${resultId}`
 }
 
-const DB_NAME = 'lu-computer-media'
+const DB_NAME = 'pny-computer-media'
 const STORE = 'files'
 
 export interface MediaShelf {

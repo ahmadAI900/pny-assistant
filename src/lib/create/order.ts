@@ -1109,7 +1109,7 @@ export async function executeOrder(start: Order, deps: ExecuteDeps): Promise<Ord
           emit({
             ...replaceRun(order, item.n, index, { status: 'failed', refunded: false, error: LOST_TRACK_ERROR, interrupted: true, lostTrack: true }),
             state: 'stopped',
-            note: `Item ${item.n} is with LU Cloud, but its answer did not arrive (${failure.text ?? 'no reply'}). LU keeps checking; it is charged only if it finishes.`,
+            note: `Item ${item.n} is with LU Cloud, but its answer did not arrive (${failure.text ?? 'no reply'}). PNY keeps checking; it is charged only if it finishes.`,
           })
           return order
         }

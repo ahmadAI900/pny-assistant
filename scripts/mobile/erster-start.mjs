@@ -5,9 +5,9 @@
 //   Teilen-Dialog aus dem Chat-Export, Deep Link warm und kalt, Hintergrund und
 //   zurueck, Abschuss und Neustart.
 //
-//   PLATFORM=android ANDROID_SERIAL=emulator-5572 APP_PKG=com.purpledoubled.locallyuncensored \
+//   PLATFORM=android ANDROID_SERIAL=emulator-5572 APP_PKG=com.purpledoubled.pnyassistant \
 //     node scripts/mobile/erster-start.mjs merge-android-klein
-//   PLATFORM=ios IOS_SIM=<name> APP_PKG=com.purpledoubled.lu \
+//   PLATFORM=ios IOS_SIM=<name> APP_PKG=com.purpledoubled.pny \
 //     node scripts/mobile/erster-start.mjs merge-ios-klein
 //
 // Voraussetzung: die App ist frisch installiert (keine Daten) und laeuft noch
@@ -24,8 +24,8 @@ const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const PRAEFIX = process.argv[2] ?? `merge-${process.env.PLATFORM}`
 const BELEGE = resolve(WURZEL, 'mobile-docs/belege')
 mkdirSync(BELEGE, { recursive: true })
-const LINK = 'lu://remote?url=https%3A%2F%2F192.168.77.5%3A8443&code=123456'
-const MODELL = process.env.LU_MODELL ?? 'SmolLM2 360M'
+const LINK = 'pny://remote?url=https%3A%2F%2F192.168.77.5%3A8443&code=123456'
+const MODELL = process.env.PNY_MODELL ?? 'SmolLM2 360M'
 const tid = (id) => `[data-testid="${id}"]`
 const da = (id) => `!!document.querySelector('[data-testid="${id}"]')?.offsetParent`
 
@@ -65,7 +65,7 @@ let weiter = await schritt('frischer-start-onboarding', async () => {
   await d.connect({ pkg: process.env.APP_PKG, start: true, timeoutMs: 60000 })
   await d.waitFor(da('m-onboarding-screen'), 30000)
   const v = await d.viewport()
-  return { viewport: `${v.w}x${v.h}@${v.dpr}`, testhaken: await d.evalJs('typeof window.__LU_TEST__'), bild: await bild('onboarding') }
+  return { viewport: `${v.w}x${v.h}@${v.dpr}`, testhaken: await d.evalJs('typeof window.__PNY_TEST__'), bild: await bild('onboarding') }
 })
 weiter = weiter && await schritt('modell-laden', async () => {
   await d.tap(tid('m-onboarding-next'))

@@ -184,7 +184,7 @@ async function main() {
       hasChat: !!document.getElementById('msg-input'),
       hasAuth: !!document.getElementById('auth-code'),
       authErr: (document.getElementById('auth-err')?.textContent || '').trim(),
-      hasToken: !!localStorage.getItem('lu-remote-token'),
+      hasToken: !!localStorage.getItem('pny-remote-token'),
     })).catch(() => ({ hasChat: false, hasAuth: false }))
     if (state.hasChat) { authOk = true; break }
     if (state.authErr) { console.error(`[browser] auth error from page: "${state.authErr}"`); break }
@@ -208,10 +208,10 @@ async function main() {
     // Open the drawer, switch to a Codex chat. Easier path: set
     // currentChat.mode = 'codex' via JS.
     await page.evaluate(() => {
-      const cs = JSON.parse(localStorage.getItem('lu-mobile-chats') || '[]')
+      const cs = JSON.parse(localStorage.getItem('pny-mobile-chats') || '[]')
       if (cs.length) {
         cs[0].mode = 'codex'
-        localStorage.setItem('lu-mobile-chats', JSON.stringify(cs))
+        localStorage.setItem('pny-mobile-chats', JSON.stringify(cs))
       }
     })
     await page.reload()
@@ -225,20 +225,20 @@ async function main() {
   await page.evaluate(() => {
     if (!window.currentModel || window.currentModel === '') {
       // Pull any tag from /api/tags
-      return fetch('/api/tags', { headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('lu-remote-token') || '') } })
+      return fetch('/api/tags', { headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('pny-remote-token') || '') } })
         .then(r => r.json()).then(d => {
           if (d?.models?.length) {
             window.currentModel = d.models[0].name
-            localStorage.setItem('lu-mobile-current-model', window.currentModel)
+            localStorage.setItem('pny-mobile-current-model', window.currentModel)
           }
         }).catch(() => {})
     }
   })
   // Re-check via mobile JS' own internal state
   const modelInfo = await page.evaluate(() => ({
-    currentModel: window.currentModel || localStorage.getItem('lu-mobile-current-model'),
-    chatId: window.currentChatId || localStorage.getItem('lu-mobile-current-chat'),
-    chats: JSON.parse(localStorage.getItem('lu-mobile-chats') || '[]').length,
+    currentModel: window.currentModel || localStorage.getItem('pny-mobile-current-model'),
+    chatId: window.currentChatId || localStorage.getItem('pny-mobile-current-chat'),
+    chats: JSON.parse(localStorage.getItem('pny-mobile-chats') || '[]').length,
   }))
   console.log(`[browser] state: ${JSON.stringify(modelInfo)}`)
 
@@ -298,8 +298,8 @@ async function main() {
 
   // ── Step 7: collect transcript via localStorage (mobile persists chats there) ──
   final = await page.evaluate(() => {
-    const chats = JSON.parse(localStorage.getItem('lu-mobile-chats') || '[]')
-    const cur = localStorage.getItem('lu-mobile-current-chat') || ''
+    const chats = JSON.parse(localStorage.getItem('pny-mobile-chats') || '[]')
+    const cur = localStorage.getItem('pny-mobile-current-chat') || ''
     const c = chats.find(x => x.id === cur) || chats[0]
     if (!c || !Array.isArray(c.msgs)) return []
     return c.msgs.map(m => ({

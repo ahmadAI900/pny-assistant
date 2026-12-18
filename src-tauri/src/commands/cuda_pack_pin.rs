@@ -8,13 +8,13 @@
 //! Two sources, both pinned the way cloudflared is (`cloudflared_pin.rs`):
 //!
 //! * NVIDIA's runtime (cudart, cublas, cublasLt) comes straight from NVIDIA's
-//!   redist server. LU does not host NVIDIA files. Size and SHA-256 below are
+//!   redist server. PNY does not host NVIDIA files. Size and SHA-256 below are
 //!   copied from NVIDIA's own manifest `redistrib_13.5.0.json` and were
 //!   checked on 27.11.2026 by downloading each archive and hashing it.
-//! * The ggml-cuda module is LU's own build of the same llama.cpp commit the
+//! * The ggml-cuda module is PNY's own build of the same llama.cpp commit the
 //!   engine is built from, with the same patches (`scripts/build-llama-cuda-
 //!   pack.sh`, workflow `engine-cuda-pack.yml`). Until that workflow has run
-//!   and its files sit on a LU release, `module` is `None` and the app says
+//!   and its files sit on a PNY release, `module` is `None` and the app says
 //!   the pack is not available in this build.
 //!
 //! The CUDA version is the one llama.cpp's own release workflow builds its
@@ -98,8 +98,8 @@ pub(crate) struct PackPin {
     /// `windows-x86_64` / `linux-x86_64`, the redist platform names.
     pub platform: &'static str,
     pub nvidia: &'static [PackArchive],
-    /// LU's ggml-cuda build. `None` until engine-cuda-pack.yml has run and
-    /// its zip is on a LU release.
+    /// PNY's ggml-cuda build. `None` until engine-cuda-pack.yml has run and
+    /// its zip is on a PNY release.
     pub module: Option<PackArchive>,
     /// The module's file name, the one `GGML_BACKEND_PATH` points at.
     pub module_file: &'static str,
@@ -166,7 +166,7 @@ pub(crate) const PACK_LINUX_X64: PackPin = PackPin {
 
 /// The pack for this system (`std::env::consts::OS` and `ARCH`). Only the two
 /// platforms the engine ships a Vulkan build for on x86_64; macOS runs Metal,
-/// and Windows/Linux on ARM have no LU engine with these modules.
+/// and Windows/Linux on ARM have no PNY engine with these modules.
 pub(crate) fn pack_for(os: &str, arch: &str) -> Option<&'static PackPin> {
     match (os, arch) {
         ("windows", "x86_64") => Some(&PACK_WINDOWS_X64),
@@ -181,7 +181,7 @@ pub(crate) fn pack_folder_name() -> String {
     format!("llama-{}-cuda-{}", &CUDA_PACK_LLAMA_COMMIT[..12], CUDA_VERSION)
 }
 
-/// Every archive of a pin in download order: NVIDIA's first, LU's module
+/// Every archive of a pin in download order: NVIDIA's first, PNY's module
 /// last. `None` while the module is not built.
 pub(crate) fn archives(pin: &'static PackPin) -> Option<Vec<&'static PackArchive>> {
     let module = pin.module.as_ref()?;
@@ -256,14 +256,14 @@ mod tests {
     fn the_pack_holds_exactly_what_the_module_links_against() {
         // ggml/src/ggml-cuda/CMakeLists.txt links CUDA::cudart, CUDA::cublas
         // and CUDA::cublasLt (the non-static branch). The driver library
-        // (nvcuda.dll / libcuda.so.1) comes with the driver, never with LU.
+        // (nvcuda.dll / libcuda.so.1) comes with the driver, never with PNY.
         let names = |pin: &PackPin| pin.nvidia.iter().flat_map(|a| a.files.iter().map(|f| f.name)).collect::<Vec<_>>();
         assert_eq!(names(&PACK_WINDOWS_X64), vec!["cudart64_13.dll", "cublas64_13.dll", "cublasLt64_13.dll"]);
         assert_eq!(names(&PACK_LINUX_X64), vec!["libcudart.so.13", "libcublas.so.13", "libcublasLt.so.13"]);
     }
 
     #[test]
-    fn a_built_module_carries_its_digest_its_day_and_a_lu_release_address() {
+    fn a_built_module_carries_its_digest_its_day_and_a_pny_release_address() {
         for pin in [&PACK_WINDOWS_X64, &PACK_LINUX_X64] {
             assert_eq!(pin.module.is_some(), pin.module_published.is_some(), "{}", pin.platform);
             if let Some(m) = &pin.module {

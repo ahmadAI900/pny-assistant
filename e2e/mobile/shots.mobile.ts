@@ -3,7 +3,7 @@
  * (mobile-docs/design/mock) and DESIGN.md.
  *
  * Not part of a normal run: it writes images into the repo. Run it with
- *   LU_MOBILE_SHOTS=1 npx playwright test --project=mobile shots
+ *   PNY_MOBILE_SHOTS=1 npx playwright test --project=mobile shots
  * Output: mobile-docs/design/shell-shots/<size>-<theme>-<text>--<view>.png
  * Sizes 390x844 and 320x568, dark and light, text at 100 and 200 percent,
  * plus one landscape set.
@@ -36,7 +36,7 @@ async function settle(page: Page): Promise<void> {
 }
 
 test.describe('shell screenshots', () => {
-  test.skip(!process.env.LU_MOBILE_SHOTS, 'set LU_MOBILE_SHOTS=1 to write the screenshots')
+  test.skip(!process.env.PNY_MOBILE_SHOTS, 'set PNY_MOBILE_SHOTS=1 to write the screenshots')
   test.use({ deviceScaleFactor: 1 })
 
   for (const v of VARIANTS) {

@@ -65,5 +65,5 @@ export async function dokPortBelegt({ plattform, port = DOK_PORT, lauf = lese } 
 export function dokPortSatz(befund) {
   if (!befund) return ''
   const wer = befund.fremde.map((f) => `${f.pfad.split('/').pop() || f.name || 'unbekannt'} (pid ${f.pid})`).join(', ')
-  return `Port ${befund.port} auf dem Mac ist belegt von ${wer}. Der Simulator teilt das Netz des Macs; das Dokumentenmodell der App kann ${befund.port} dann nicht oeffnen (F-R9, Umgebung, kein App-Fund). Laeuft die Desktop-App von LU, beendet sie ein Mensch fuer die Dokumentpruefungen; der Rahmen fasst sie nicht an.`
+  return `Port ${befund.port} auf dem Mac ist belegt von ${wer}. Der Simulator teilt das Netz des Macs; das Dokumentenmodell der App kann ${befund.port} dann nicht oeffnen (F-R9, Umgebung, kein App-Fund). Laeuft die Desktop-App von PNY, beendet sie ein Mensch fuer die Dokumentpruefungen; der Rahmen fasst sie nicht an.`
 }

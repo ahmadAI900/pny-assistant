@@ -4,7 +4,7 @@
 //! one engine of the process, hands the commands to the blocking pool, and
 //! wires the ways a stop or a pause reaches the engine from outside the
 //! interface: the two global shortcuts and the app quitting. `surface` is
-//! what the user sees of LU meanwhile: the panel and the glow.
+//! what the user sees of PNY meanwhile: the panel and the glow.
 //!
 //! A refusal (blocked app, missing approval, stale screenshot, stopped) is a
 //! normal answer, not an error: every command returns `{ ok: false, refusal }`
@@ -30,7 +30,7 @@ const STOP_SHORTCUT: &str = "ctrl+alt+escape";
 /// Emitted to the interface when a session is stopped from outside it.
 pub const STOPPED_EVENT: &str = "computer://stopped";
 /// "Pause and open": holds the session and brings up the question, without
-/// the user touching the mouse LU is working with.
+/// the user touching the mouse PNY is working with.
 const PAUSE_SHORTCUT: &str = "ctrl+alt+space";
 /// Emitted to the interface when the session pauses: the user moved the
 /// mouse, pressed a key, or pressed the pause shortcut.
@@ -91,7 +91,7 @@ impl ComputerHandle {
         }
     }
 
-    /// The shortcut is only held while a session exists, so LU does not take
+    /// The shortcut is only held while a session exists, so PNY does not take
     /// a key combination from every other app for good.
     fn register_shortcut(&self, app: &AppHandle, engine: &Arc<Engine>) -> bool {
         let mut registered = self.shortcut_registered.lock().unwrap_or_else(|p| p.into_inner());
@@ -172,14 +172,14 @@ fn refused(refusal: &Refusal) -> Value {
 
 /// The model is told this when the panel was over the spot it aimed at and
 /// has moved. The interface adds the new look.
-const PANEL_MOVED: &str = "LU's own panel was over that spot, so this step did not run. The panel has moved to another corner and the spot is free now.";
-/// And this when a window of LU was there in the screenshot and is not now.
-const PANEL_WAS_THERE: &str = "A window of LU itself was over that spot in the last screenshot, so this step did not run. It is not there any more.";
+const PANEL_MOVED: &str = "PNY's own panel was over that spot, so this step did not run. The panel has moved to another corner and the spot is free now.";
+/// And this when a window of PNY was there in the screenshot and is not now.
+const PANEL_WAS_THERE: &str = "A window of PNY itself was over that spot in the last screenshot, so this step did not run. It is not there any more.";
 
-/// An action aimed at a spot under a window of LU itself, and `room` is what
+/// An action aimed at a spot under a window of PNY itself, and `room` is what
 /// became of that spot. With the spot free, the refusal turns into "look
 /// again": the code the interface takes a new screenshot for, and the corner
-/// the panel is in now. With LU still over it, the refusal stands as it is.
+/// the panel is in now. With PNY still over it, the refusal stands as it is.
 fn room_answer(refusal: Refusal, there_now: bool, room: surface::Room) -> (Refusal, Option<surface::Corner>) {
     match room {
         surface::Room::Made(corner) => (Refusal::new(code::COVERED, PANEL_MOVED), Some(corner)),
@@ -231,7 +231,7 @@ pub async fn computer_permission_request(app: AppHandle, permission: Permission)
     blocking(|| json!({ "ok": true, "permissions": platform::permissions() })).await
 }
 
-/// Drop what the operating system stored about LU for one permission, then
+/// Drop what the operating system stored about PNY for one permission, then
 /// ask for it again. For the entry of an older build that still stands in
 /// the list of System Settings and no longer counts.
 #[tauri::command]
@@ -337,11 +337,11 @@ pub fn computer_stop(app: AppHandle, state: State<'_, AppState>) -> Value {
 pub async fn computer_pause(app: AppHandle, state: State<'_, AppState>) -> Result<Value, String> {
     let engine = state.computer.engine(&app);
     // Off the main thread: the pause asks the desktop which window is in
-    // front, and the main thread must stay free to answer for LU's own.
+    // front, and the main thread must stay free to answer for PNY's own.
     blocking(move || json!({ "ok": true, "paused": engine.pause() })).await
 }
 
-/// The user's answer to the pause: let LU continue, or take over. Called for
+/// The user's answer to the pause: let PNY continue, or take over. Called for
 /// the user's click in the paused view and for nothing else. No tool reaches
 /// this command, so nothing a model writes can lift a pause.
 #[tauri::command]
@@ -367,7 +367,7 @@ pub async fn computer_watch(app: AppHandle, state: State<'_, AppState>) -> Resul
     blocking(move || json!({ "ok": true, "paused": engine.watch() })).await
 }
 
-/// What LU shows of itself while it works on the screen: the panel, the
+/// What PNY shows of itself while it works on the screen: the panel, the
 /// paused view, or the ordinary window. Sent again every few
 /// seconds while computer control is busy; see `surface`.
 #[tauri::command]
@@ -408,8 +408,8 @@ pub async fn computer_surface_corner(app: AppHandle, state: State<'_, AppState>,
     .await
 }
 
-/// Bring LU's window to the front, because a question for the user is
-/// waiting in it and the user is looking at another app. Not while LU is
+/// Bring PNY's window to the front, because a question for the user is
+/// waiting in it and the user is looking at another app. Not while PNY is
 /// the panel: that is on top already and takes no focus.
 ///
 /// Never a synchronous command. Those run on the main thread, and this one
@@ -470,7 +470,7 @@ pub async fn computer_screen(app: AppHandle, state: State<'_, AppState>, session
     })
 }
 
-/// The first look of a task is taken while LU is still the large window the
+/// The first look of a task is taken while PNY is still the large window the
 /// user typed into: the interface asks for the panel a moment later. That
 /// picture was almost all black (box, 08.10.2026). So the window becomes the
 /// panel here, before anything is captured. The interface asks for the same
@@ -579,7 +579,7 @@ mod tests {
 
     #[test]
     fn a_spot_under_the_panel_becomes_look_again_once_the_panel_has_moved() {
-        let own = || Refusal::new(code::BLOCKED, "LU does not control its own window.");
+        let own = || Refusal::new(code::BLOCKED, "PNY does not control its own window.");
         // The panel was there and moved: the model looks again, and the interface learns the corner.
         let (refusal, corner) = room_answer(own(), true, surface::Room::Made(surface::Corner::BottomRight));
         assert_eq!((refusal.code, corner), (code::COVERED, Some(surface::Corner::BottomRight)));
@@ -587,7 +587,7 @@ mod tests {
         // It was there in the screenshot only (the user sent it elsewhere since): look again too.
         let (refusal, corner) = room_answer(own(), false, surface::Room::Free);
         assert_eq!((refusal.code, corner), (code::COVERED, None));
-        // LU's ordinary window, or a panel with nowhere to go: off limits, as ever.
+        // PNY's ordinary window, or a panel with nowhere to go: off limits, as ever.
         for room in [surface::Room::Free, surface::Room::Stuck] {
             let (refusal, corner) = room_answer(own(), true, room);
             assert_eq!((refusal.code, corner), (code::BLOCKED, None));

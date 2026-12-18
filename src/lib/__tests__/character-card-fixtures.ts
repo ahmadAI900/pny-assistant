@@ -18,7 +18,7 @@ export const V2_CARD = {
     post_history_instructions: 'Stay in character as {{char}}.',
     alternate_greetings: ['The kettle whistles. {{char}} glances at {{user}}.', 'A gull screams outside.'],
     tags: ['fantasy', 'calm'],
-    creator: 'lu-tests',
+    creator: 'pny-tests',
     character_version: '1.0',
     extensions: { talkativeness: '0.5' },
   },

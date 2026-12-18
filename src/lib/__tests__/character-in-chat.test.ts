@@ -24,7 +24,7 @@ function deps(over: Partial<CharacterChatDeps> = {}): CharacterChatDeps & { rend
     renders,
     characters: async () => [MIRA, ZOE],
     imageModels: async () => [model('qwen_image_2512_fp8_e4m3fn.safetensors'), model('z_image_bf16.safetensors')],
-    renderImage: async (a) => { renders.push(a); return 'Image generated: LU_00012_.png (prompt: "x")\nhttp://127.0.0.1:8188/view?filename=LU_00012_.png' },
+    renderImage: async (a) => { renders.push(a); return 'Image generated: PNY_00012_.png (prompt: "x")\nhttp://127.0.0.1:8188/view?filename=LU_00012_.png' },
     failed: (r) => r.startsWith('Error'),
     takesStartImage: isI2VModel,
     ...over,
@@ -68,7 +68,7 @@ describe('video_generate with a character', () => {
     const d = deps()
     const out = await characterVideoArgs('zoe', { prompt: 'dancing in the rain', seconds: 4 }, d)
     expect(d.renders).toEqual([{ prompt: 'zoe, dancing in the rain', model: 'z_image_bf16.safetensors', lora: ['char_zoe_zimage.safetensors'], loraStrength: [0.8] }])
-    expect(out).toEqual({ prompt: 'dancing in the rain', seconds: 4, inputImage: 'LU_00012_.png' })
+    expect(out).toEqual({ prompt: 'dancing in the rain', seconds: 4, inputImage: 'PNY_00012_.png' })
   })
 
   it('a text only model is refused before anything renders', async () => {

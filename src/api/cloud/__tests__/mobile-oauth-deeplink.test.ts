@@ -1,6 +1,6 @@
 /**
  * Point 5 of the mobile groundwork: Google and GitHub sign-in on a phone
- * comes back through the link lu://oauth/callback, on a running app and on a
+ * comes back through the link pny://oauth/callback, on a running app and on a
  * cold start.
  *
  * The desktop flow binds a 127.0.0.1 port and waits up to five minutes while
@@ -63,27 +63,27 @@ afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers() })
 
 /** What an earlier run of the app left behind when it opened the browser for a sign-in. */
 function signInWasStarted(agoMs = 30_000): void {
-  store.set('lu-oauth-expected-until', String(Date.now() - agoMs + OAUTH_SIGNIN_WINDOW_MS))
+  store.set('pny-oauth-expected-until', String(Date.now() - agoMs + OAUTH_SIGNIN_WINDOW_MS))
 }
 
 describe('reading the link', () => {
   it('is pure and takes the code from the query or the fragment', () => {
-    expect(MOBILE_OAUTH_REDIRECT).toBe('lu://oauth/callback')
-    expect(parseOAuthCallbackUrl('lu://oauth/callback?code=abc')).toEqual({ kind: 'code', code: 'abc' })
-    expect(parseOAuthCallbackUrl('lu://oauth/callback/?code=abc&state=x')).toEqual({ kind: 'code', code: 'abc' })
-    expect(parseOAuthCallbackUrl('LU://OAuth/Callback#code=frag')).toEqual({ kind: 'code', code: 'frag' })
-    expect(parseOAuthCallbackUrl('  lu://oauth/callback?code=abc  ')).toEqual({ kind: 'code', code: 'abc' })
+    expect(MOBILE_OAUTH_REDIRECT).toBe('pny://oauth/callback')
+    expect(parseOAuthCallbackUrl('pny://oauth/callback?code=abc')).toEqual({ kind: 'code', code: 'abc' })
+    expect(parseOAuthCallbackUrl('pny://oauth/callback/?code=abc&state=x')).toEqual({ kind: 'code', code: 'abc' })
+    expect(parseOAuthCallbackUrl('PNY://OAuth/Callback#code=frag')).toEqual({ kind: 'code', code: 'frag' })
+    expect(parseOAuthCallbackUrl('  pny://oauth/callback?code=abc  ')).toEqual({ kind: 'code', code: 'abc' })
   })
 
   it('a link without a code is an error with the provider parameters', () => {
-    const out = parseOAuthCallbackUrl('lu://oauth/callback?error=access_denied&error_description=No+thanks')
+    const out = parseOAuthCallbackUrl('pny://oauth/callback?error=access_denied&error_description=No+thanks')
     expect(out.kind).toBe('error')
     expect(out.kind === 'error' && out.params.get('error_description')).toBe('No thanks')
-    expect(parseOAuthCallbackUrl('lu://oauth/callback').kind).toBe('error')
+    expect(parseOAuthCallbackUrl('pny://oauth/callback').kind).toBe('error')
   })
 
   it('everything else is not ours', () => {
-    for (const url of ['lu://chat/123', 'lu://oauth/callbackx?code=1', 'https://evil.test/lu://oauth/callback?code=1', '', null, undefined, 42]) {
+    for (const url of ['pny://chat/123', 'pny://oauth/callbackx?code=1', 'https://evil.test/lu://oauth/callback?code=1', '', null, undefined, 42]) {
       expect(parseOAuthCallbackUrl(url), String(url)).toEqual({ kind: 'not-oauth' })
       expect(isOAuthCallbackUrl(url)).toBe(false)
     }
@@ -99,12 +99,12 @@ describe('sign-in on a phone', () => {
     expect(backend.openExternal).not.toHaveBeenCalled()
     expect(auth.signInWithOAuth).toHaveBeenCalledWith({
       provider: 'google',
-      options: { redirectTo: 'lu://oauth/callback', skipBrowserRedirect: true },
+      options: { redirectTo: 'pny://oauth/callback', skipBrowserRedirect: true },
     })
     expect(backend.oauthStart).not.toHaveBeenCalled()
     expect(backend.oauthWait).not.toHaveBeenCalled()
 
-    expect(await reportIncomingUrl('lu://oauth/callback?code=phone-code')).toBe(true)
+    expect(await reportIncomingUrl('pny://oauth/callback?code=phone-code')).toBe(true)
     await expect(login).resolves.toBeUndefined()
     expect(auth.exchangeCodeForSession).toHaveBeenCalledWith('phone-code')
   })
@@ -114,7 +114,7 @@ describe('sign-in on a phone', () => {
     signInWasStarted()
     const probe = vi.fn()
     onOAuthSignedIn(probe)
-    const result = await handleOAuthCallbackUrl('lu://oauth/callback?code=cold-code')
+    const result = await handleOAuthCallbackUrl('pny://oauth/callback?code=cold-code')
     expect(result).toEqual({ handled: true, ok: true })
     expect(auth.exchangeCodeForSession).toHaveBeenCalledWith('cold-code')
     expect(probe).toHaveBeenCalledTimes(1)
@@ -123,8 +123,8 @@ describe('sign-in on a phone', () => {
   it('the same link twice is one exchange', async () => {
     standOn('android')
     signInWasStarted()
-    const first = await handleOAuthCallbackUrl('lu://oauth/callback?code=once')
-    const second = await handleOAuthCallbackUrl('lu://oauth/callback?code=once')
+    const first = await handleOAuthCallbackUrl('pny://oauth/callback?code=once')
+    const second = await handleOAuthCallbackUrl('pny://oauth/callback?code=once')
     expect(first).toEqual({ handled: true, ok: true })
     expect(second).toEqual(first)
     expect(auth.exchangeCodeForSession).toHaveBeenCalledTimes(1)
@@ -135,7 +135,7 @@ describe('sign-in on a phone', () => {
     const login = loginWithProvider('github')
     login.catch(() => {})
     await vi.waitFor(() => expect(phonePage.showPhoneOAuthPage).toHaveBeenCalled())
-    const result = await handleOAuthCallbackUrl('lu://oauth/callback?error=access_denied&error_description=Your+account+is+locked')
+    const result = await handleOAuthCallbackUrl('pny://oauth/callback?error=access_denied&error_description=Your+account+is+locked')
     expect(result).toEqual({ handled: true, ok: false, error: 'The sign-in page reported: "Your account is locked"' })
     await expect(login).rejects.toThrow('The sign-in page reported: "Your account is locked"')
     expect(auth.exchangeCodeForSession).not.toHaveBeenCalled()
@@ -147,7 +147,7 @@ describe('sign-in on a phone', () => {
     const login = loginWithProvider('google')
     login.catch(() => {})
     await vi.waitFor(() => expect(phonePage.showPhoneOAuthPage).toHaveBeenCalled())
-    expect(await handleOAuthCallbackUrl('lu://oauth/callback?code=bad')).toEqual({ handled: true, ok: false, error: 'invalid flow state' })
+    expect(await handleOAuthCallbackUrl('pny://oauth/callback?code=bad')).toEqual({ handled: true, ok: false, error: 'invalid flow state' })
     await expect(login).rejects.toThrow('invalid flow state')
   })
 
@@ -161,16 +161,16 @@ describe('sign-in on a phone', () => {
     await expect(login).rejects.toThrow('Sign-in cancelled.')
   })
 
-  // Review N2: any app or page on the phone can open lu://oauth/callback.
+  // Review N2: any app or page on the phone can open pny://oauth/callback.
   it('a link nobody asked for is dropped: no exchange, nobody is told', async () => {
     standOn('android')
     const probe = vi.fn()
     onOAuthSignedIn(probe)
     expect(oauthCallbackExpected()).toBe(false)
-    expect(await handleOAuthCallbackUrl('lu://oauth/callback?code=x')).toEqual({ handled: true, ok: false, error: OAUTH_NOT_EXPECTED })
-    expect(await handleOAuthCallbackUrl('lu://oauth/callback?error=access_denied')).toEqual({ handled: true, ok: false, error: OAUTH_NOT_EXPECTED })
+    expect(await handleOAuthCallbackUrl('pny://oauth/callback?code=x')).toEqual({ handled: true, ok: false, error: OAUTH_NOT_EXPECTED })
+    expect(await handleOAuthCallbackUrl('pny://oauth/callback?error=access_denied')).toEqual({ handled: true, ok: false, error: OAUTH_NOT_EXPECTED })
     // Through the door of the shell it counts as taken, so it never becomes an offer either.
-    expect(await reportIncomingUrl('lu://oauth/callback?code=x')).toBe(true)
+    expect(await reportIncomingUrl('pny://oauth/callback?code=x')).toBe(true)
     expect(auth.exchangeCodeForSession).not.toHaveBeenCalled()
     expect(probe).not.toHaveBeenCalled()
   })
@@ -178,10 +178,10 @@ describe('sign-in on a phone', () => {
   it('a sign-in that was started too long ago no longer takes a link', async () => {
     standOn('iphone')
     signInWasStarted(OAUTH_SIGNIN_WINDOW_MS + 1_000)
-    expect(await handleOAuthCallbackUrl('lu://oauth/callback?code=late')).toMatchObject({ handled: true, ok: false })
+    expect(await handleOAuthCallbackUrl('pny://oauth/callback?code=late')).toMatchObject({ handled: true, ok: false })
     expect(auth.exchangeCodeForSession).not.toHaveBeenCalled()
     // A mark far in the future is not one the app wrote.
-    store.set('lu-oauth-expected-until', String(Date.now() + 30 * 24 * 3600_000))
+    store.set('pny-oauth-expected-until', String(Date.now() + 30 * 24 * 3600_000))
     expect(oauthCallbackExpected()).toBe(false)
   })
 
@@ -190,12 +190,12 @@ describe('sign-in on a phone', () => {
     const login = loginWithProvider('google')
     await vi.waitFor(() => expect(phonePage.showPhoneOAuthPage).toHaveBeenCalled())
     expect(oauthCallbackExpected()).toBe(true)
-    expect(Number(store.get('lu-oauth-expected-until'))).toBeGreaterThan(Date.now())
-    expect(await handleOAuthCallbackUrl('lu://oauth/callback?code=mine')).toEqual({ handled: true, ok: true })
+    expect(Number(store.get('pny-oauth-expected-until'))).toBeGreaterThan(Date.now())
+    expect(await handleOAuthCallbackUrl('pny://oauth/callback?code=mine')).toEqual({ handled: true, ok: true })
     await login
     expect(oauthCallbackExpected()).toBe(false)
     // A second link after it, from somebody else: dropped.
-    expect(await handleOAuthCallbackUrl('lu://oauth/callback?code=theirs')).toMatchObject({ handled: true, ok: false })
+    expect(await handleOAuthCallbackUrl('pny://oauth/callback?code=theirs')).toMatchObject({ handled: true, ok: false })
     expect(auth.exchangeCodeForSession).toHaveBeenCalledTimes(1)
   })
 
@@ -207,7 +207,7 @@ describe('sign-in on a phone', () => {
     expect(backend.openExternal).toHaveBeenCalledWith('https://accounts.google.test/o')
     expect(phonePage.showPhoneOAuthPage).not.toHaveBeenCalled()
     expect(browserOpen).not.toHaveBeenCalled()
-    expect(store.has('lu-oauth-expected-until')).toBe(false)
+    expect(store.has('pny-oauth-expected-until')).toBe(false)
   })
 
   // Round 43: back in the app by hand, the page asks whether a link came, and ends the wait when none did.
@@ -225,20 +225,20 @@ describe('sign-in on a phone', () => {
     await expect(login).rejects.toThrow('Sign-in cancelled.')
     expect(oauthCallbackExpected()).toBe(true)
     // A link nobody asked for does not count as one that came back.
-    expect(await handleOAuthCallbackUrl('lu://chat/1')).toEqual({ handled: false })
+    expect(await handleOAuthCallbackUrl('pny://chat/1')).toEqual({ handled: false })
     expect(oauthCallbackSeenSince(since)).toBe(false)
     // The link comes late after all: taken, the account probe is told.
-    expect(await handleOAuthCallbackUrl('lu://oauth/callback?code=late')).toEqual({ handled: true, ok: true })
+    expect(await handleOAuthCallbackUrl('pny://oauth/callback?code=late')).toEqual({ handled: true, ok: true })
     expect(oauthCallbackSeenSince(since)).toBe(true)
     expect(oauthCallbackSeenSince(Date.now() + 1000)).toBe(false)
     expect(probe).toHaveBeenCalledTimes(1)
   })
 
   it('a link that is not the sign-in link goes to the other handlers', async () => {
-    const other = vi.fn(async (url: string) => url.startsWith('lu://chat/'))
+    const other = vi.fn(async (url: string) => url.startsWith('pny://chat/'))
     const off = onIncomingUrl(other)
-    expect(await reportIncomingUrl('lu://chat/42')).toBe(true)
-    expect(await reportIncomingUrl('lu://unknown')).toBe(false)
+    expect(await reportIncomingUrl('pny://chat/42')).toBe(true)
+    expect(await reportIncomingUrl('pny://unknown')).toBe(false)
     expect(await reportIncomingUrl(null)).toBe(false)
     expect(auth.exchangeCodeForSession).not.toHaveBeenCalled()
     off()
@@ -269,16 +269,16 @@ describe('the session store on a phone', () => {
     retryKeychainStorage()
     // Today: the stub answers "keychain unsupported" and the adapter falls back.
     backend.secretSet.mockRejectedValueOnce(new Error('keychain unsupported on this platform'))
-    await keychainStorage.setItem('lu-cloud-session', SESSION)
-    expect(store.has('lu-cloud-session')).toBe(true)
-    expect(store.get('lu-cloud-session')).not.toContain('refresh_token')
+    await keychainStorage.setItem('pny-cloud-session', SESSION)
+    expect(store.has('pny-cloud-session')).toBe(true)
+    expect(store.get('pny-cloud-session')).not.toContain('refresh_token')
 
     // Rust ships a store: the shell says so, the next write goes there.
     backend.secretSet.mockResolvedValue(undefined)
     retryKeychainStorage()
-    await keychainStorage.setItem('lu-cloud-session', SESSION)
-    expect(backend.secretSet).toHaveBeenLastCalledWith('lu-cloud-session', SESSION)
-    expect(store.has('lu-cloud-session')).toBe(false)
+    await keychainStorage.setItem('pny-cloud-session', SESSION)
+    expect(backend.secretSet).toHaveBeenLastCalledWith('pny-cloud-session', SESSION)
+    expect(store.has('pny-cloud-session')).toBe(false)
   })
 
   it('says who the saved session belongs to without any network', async () => {
@@ -304,13 +304,13 @@ describe('showing the provider page on a phone (round 22, N5)', () => {
     void login.then(() => { settled = true }, () => { settled = true })
     await Promise.resolve()
     expect(settled).toBe(false)
-    await reportIncomingUrl('lu://oauth/callback?code=later')
+    await reportIncomingUrl('pny://oauth/callback?code=later')
     await expect(login).resolves.toBeUndefined()
   })
 
   it('iPhone: the sheet of the system hands the link back, and the sign-in is finished without a deep link', async () => {
     standOn('iphone')
-    phonePage.showPhoneOAuthPage.mockResolvedValue({ kind: 'returned', url: 'lu://oauth/callback?code=sheet-code' })
+    phonePage.showPhoneOAuthPage.mockResolvedValue({ kind: 'returned', url: 'pny://oauth/callback?code=sheet-code' })
     const browserOpen = vi.fn()
     const probe = vi.fn()
     onOAuthSignedIn(probe)
@@ -329,7 +329,7 @@ describe('showing the provider page on a phone (round 22, N5)', () => {
     await expect(loginWithProvider('google')).rejects.toThrow('Sign-in cancelled.')
     expect(auth.exchangeCodeForSession).not.toHaveBeenCalled()
     // A second attempt right after it is a fresh one, not the "replaced" first.
-    phonePage.showPhoneOAuthPage.mockResolvedValue({ kind: 'returned', url: 'lu://oauth/callback?code=second' })
+    phonePage.showPhoneOAuthPage.mockResolvedValue({ kind: 'returned', url: 'pny://oauth/callback?code=second' })
     await expect(loginWithProvider('google')).resolves.toBeUndefined()
   })
 
@@ -355,14 +355,14 @@ describe('showing the provider page on a phone (round 22, N5)', () => {
 
   it('the sheet comes back with a refusal of the provider: the sentence for it, quoted', async () => {
     standOn('iphone')
-    phonePage.showPhoneOAuthPage.mockResolvedValue({ kind: 'returned', url: 'lu://oauth/callback?error=access_denied&error_description=No+thanks' })
+    phonePage.showPhoneOAuthPage.mockResolvedValue({ kind: 'returned', url: 'pny://oauth/callback?error=access_denied&error_description=No+thanks' })
     await expect(loginWithProvider('google')).rejects.toThrow('The sign-in page reported: "No thanks"')
     expect(auth.exchangeCodeForSession).not.toHaveBeenCalled()
   })
 
   it('the sheet comes back with something that is not the sign-in link: not opened, nothing exchanged', async () => {
     standOn('iphone')
-    phonePage.showPhoneOAuthPage.mockResolvedValue({ kind: 'returned', url: 'lu://chat/123' })
+    phonePage.showPhoneOAuthPage.mockResolvedValue({ kind: 'returned', url: 'pny://chat/123' })
     await expect(loginWithProvider('google')).rejects.toThrow(MOBILE_OAUTH_NOT_OPENED)
     expect(auth.exchangeCodeForSession).not.toHaveBeenCalled()
   })
@@ -370,7 +370,7 @@ describe('showing the provider page on a phone (round 22, N5)', () => {
   it('the exchange of the code from the sheet fails: the reason, and no endless wait', async () => {
     standOn('iphone')
     auth.exchangeCodeForSession.mockResolvedValue({ error: { message: 'invalid flow state' } })
-    phonePage.showPhoneOAuthPage.mockResolvedValue({ kind: 'returned', url: 'lu://oauth/callback?code=bad' })
+    phonePage.showPhoneOAuthPage.mockResolvedValue({ kind: 'returned', url: 'pny://oauth/callback?code=bad' })
     await expect(loginWithProvider('google')).rejects.toThrow('invalid flow state')
   })
 

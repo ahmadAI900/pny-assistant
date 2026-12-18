@@ -1,14 +1,14 @@
 //! Moving a folder of models or pictures to another place, file by file.
 //!
 //! Discord "Storage Management" (12.–17.10.2026):
-//! models, the gallery and LU's runtime filled drive C:, and a folder could be
+//! models, the gallery and PNY's runtime filled drive C:, and a folder could be
 //! chosen for new files only. What was there stayed on C:.
 //!
 //! The rules, each one a test below:
 //!
 //! * A move, not a copy. On the same drive a file is renamed, which costs no
 //!   space and no time. Across drives it is copied next to its new name
-//!   (`<name>.lu-part`), checked (size, and the first and last MiB read back
+//!   (`<name>.pny-part`), checked (size, and the first and last MiB read back
 //!   against the original), given its name, and only then is the original
 //!   removed. At no point is a file in neither place.
 //! * Nothing is overwritten. A file that already exists at the new place is
@@ -19,7 +19,7 @@
 //! * The space is checked before the first file moves ([`plan_tree`] says how
 //!   much has to cross drives), by the caller, against the target drive.
 //! * Cancel stops between files and inside a copy; a copy that was cut short is
-//!   only ever the `.lu-part` file LU itself wrote.
+//!   only ever the `.pny-part` file PNY itself wrote.
 
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
@@ -29,8 +29,8 @@ use serde::Serialize;
 
 use crate::os_error;
 
-/// The suffix of a copy that is not finished. Never a name LU or ComfyUI reads.
-pub const PART_SUFFIX: &str = ".lu-part";
+/// The suffix of a copy that is not finished. Never a name PNY or ComfyUI reads.
+pub const PART_SUFFIX: &str = ".pny-part";
 
 /// How much is read back from each end of a copied file.
 const CHECK_BYTES: u64 = 1024 * 1024;
@@ -237,7 +237,7 @@ fn move_file_with(
     let meta = std::fs::symlink_metadata(from).map_err(|e| os_error::io_english(&e))?;
     if let Some(parent) = to.parent() {
         std::fs::create_dir_all(parent)
-            .map_err(|e| format!("LU cannot create {}: {}", parent.display(), os_error::io_english(&e)))?;
+            .map_err(|e| format!("PNY cannot create {}: {}", parent.display(), os_error::io_english(&e)))?;
     }
     // Same drive: one rename, nothing copied.
     if rename_first(from, to).is_ok() {
@@ -245,12 +245,12 @@ fn move_file_with(
         return Ok(FileMove::Moved(meta.len()));
     }
     if meta.file_type().is_symlink() {
-        return Err("a link, which LU does not carry to another drive".to_string());
+        return Err("a link, which PNY does not carry to another drive".to_string());
     }
     let mut part = to.as_os_str().to_os_string();
     part.push(PART_SUFFIX);
     let part = PathBuf::from(part);
-    // A part file of an earlier, cut short move is LU's own leftover.
+    // A part file of an earlier, cut short move is PNY's own leftover.
     let _ = std::fs::remove_file(&part);
     let take_back = |why: String| {
         let _ = std::fs::remove_file(&part);
@@ -351,7 +351,7 @@ mod tests {
     #[test]
     fn a_move_on_one_drive_renames_every_file_and_keeps_the_layout() {
         let tmp = tempfile::tempdir().unwrap();
-        let (from, to) = (tmp.path().join("C").join("models"), tmp.path().join("D").join("LU").join("Models"));
+        let (from, to) = (tmp.path().join("C").join("models"), tmp.path().join("D").join("PNY").join("Models"));
         put(&from.join("loras").join("a.safetensors"), b"aaaa");
         put(&from.join("checkpoints").join("deep").join("b.safetensors"), b"bb");
         let plan = plan_tree(&from, &to);
@@ -442,7 +442,7 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         let from = tmp.path().join("a.bin");
         std::fs::write(&from, vec![7u8; 3 * CHUNK]).unwrap();
-        let part = tmp.path().join("a.bin.lu-part");
+        let part = tmp.path().join("a.bin.pny-part");
         let cancel = AtomicBool::new(false);
         let mut chunks = 0;
         let finished = copy_with_cancel(&from, &part, &cancel, &mut |_| {

@@ -56,7 +56,7 @@ export const useNeuronStore = create<NeuronState>()(
       introSeen: false,
       setIntroSeen: (seen) => set({ introSeen: seen }),
     }),
-    { name: 'lu-neuron-tweaker', storage: safeJSONStorage() },
+    { name: 'pny-neuron-tweaker', storage: safeJSONStorage() },
   ),
 )
 

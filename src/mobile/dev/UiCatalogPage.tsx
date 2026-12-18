@@ -2,14 +2,14 @@
  * /dev/ui: every base component of src/mobile/ui in all its states.
  *
  * Internal: only reachable with the developer switch (a dev build, ?dev=1, or
- * localStorage lu-mobile-dev=1). The screenshots under
+ * localStorage pny-mobile-dev=1). The screenshots under
  * mobile-docs/design/shell-shots/ are taken from this page, in both themes
  * and at 100 and 200 percent text size.
  */
 import { useState, type ReactNode } from 'react'
 import { Brain, Download, FileText, Globe, MoreHorizontal, Palette, Plus, Search, SlidersHorizontal, Sparkles, Trash2, User, Wrench } from 'lucide-react'
 import { CREDITS_EXHAUSTED_EVENT } from '../../lib/credits-exhausted'
-import { useLuEngineSwitchStore } from '../../stores/luEngineSwitchStore'
+import { usePnyEngineSwitchStore } from '../../stores/pnyEngineSwitchStore'
 import { reportGenerationSpeed, useDiagnostics } from '../lib/diagnostics'
 import { STORAGE_QUOTA_EVENT } from '../lib/storage-alerts'
 import { nav } from '../nav'
@@ -139,7 +139,7 @@ function ScaffoldSection() {
         <Button
           block
           onPress={() => {
-            shareFile({ name: 'lu-diagnostics.txt', mime: 'text/plain', data: report || 'LU diagnostics' }).then(
+            shareFile({ name: 'pny-diagnostics.txt', mime: 'text/plain', data: report || 'PNY diagnostics' }).then(
               (r) => setResult(r.completed ? `Shared (${r.via})` : 'Share sheet closed'),
               (err: unknown) => setResult(err instanceof Error ? err.message : 'Sharing failed'),
             )
@@ -170,7 +170,7 @@ function ScaffoldSection() {
         </Button>
         <Button
           block
-          onPress={() => useLuEngineSwitchStore.getState().announce('"Gemma 3 4B" is gone from the model list, so the chat switched to "Qwen 2.5 3B".')}
+          onPress={() => usePnyEngineSwitchStore.getState().announce('"Gemma 3 4B" is gone from the model list, so the chat switched to "Qwen 2.5 3B".')}
           testid="m-dev-ui-model-note"
         >
           Signal: the chat model was replaced
@@ -540,7 +540,7 @@ export default function UiCatalogPage() {
           ]}
           testid="m-dev-ui-banner-two"
         >
-          LU was closed while answering. The answer is saved up to this point.
+          PNY was closed while answering. The answer is saved up to this point.
         </Banner>
         <Box>
           <span />
@@ -548,7 +548,7 @@ export default function UiCatalogPage() {
         <Notice title="Document Chat">Documents are read and searched on this phone. Only the passages that match your question are sent to the model.</Notice>
         <Notice
           variant="warn"
-          title="LU was closed while answering"
+          title="PNY was closed while answering"
           actions={
             <>
               <Button compact variant="primary">
@@ -626,7 +626,7 @@ export default function UiCatalogPage() {
         <Block lead testid="m-dev-ui-block">
           <Heading>What stays on this phone</Heading>
           <Hint strong>Chats, documents and memories are stored on this phone.</Hint>
-          <Hint>Only what you send to LU Cloud leaves it, and LU asks before the first time.</Hint>
+          <Hint>Only what you send to LU Cloud leaves it, and PNY asks before the first time.</Hint>
         </Block>
         <Strip label="Recent results" testid="m-dev-ui-strip">
           {['Harbour at dawn', 'Tile pattern', 'Tram 28', 'Viewpoint', 'River at night', 'Old town', 'Bridge', 'Market hall'].map((name) => (
@@ -652,7 +652,7 @@ export default function UiCatalogPage() {
       </Section>
 
       <Section title="EmptyState, ErrorState" id="empty">
-        <EmptyState title="Ask LU anything" actions={<Button variant="primary" block icon={Plus}>New chat</Button>}>
+        <EmptyState title="Ask PNY anything" actions={<Button variant="primary" block icon={Plus}>New chat</Button>}>
           Your chats stay on this phone.
         </EmptyState>
         <EmptyState icon={FileText} title="No documents in this chat yet." />
@@ -758,7 +758,7 @@ export default function UiCatalogPage() {
           <Button block onPress={() => toast('Copied')} testid="m-dev-ui-toast">
             Show a toast
           </Button>
-          <Button block onPress={() => toast('LU is running out of space for chats.', { tone: 'error', action: { label: 'Manage storage', onPress: () => {} } })} testid="m-dev-ui-toast-action">
+          <Button block onPress={() => toast('PNY is running out of space for chats.', { tone: 'error', action: { label: 'Manage storage', onPress: () => {} } })} testid="m-dev-ui-toast-action">
             Show a toast with an action
           </Button>
         </Box>

@@ -16,7 +16,7 @@
  *  - keine langen Striche,
  *  - die Laenge, die das Feld der Konsole erlaubt,
  *  - keine Preisaussage,
- *  - der Name der App ist in beiden Stores nur "LU" (entschieden 10.10.2026),
+ *  - der Name der App ist in beiden Stores nur "PNY" (entschieden 10.10.2026),
  *    und kein Text nennt den langen Namen des Desktop-Produkts oder ein Wort
  *    ueber Antworten ohne Ablehnungen,
  *  - jede Kennung in doppelten geschweiften Klammern steht in PLATZHALTER.md,
@@ -161,7 +161,7 @@ for (const entry of ENTRIES) {
         // Seit Runde 56 (18.10.2026, Option c): keine fremde Modelldatei und kein Modell, das fuer Inhalte ohne Ablehnung gemacht ist.
         expect(text).not.toMatch(/your own model file|model file|gguf|\bimport\b|\bdirect\b/i)
         // Der eine Satz steht, wenn ueberhaupt, woertlich da.
-        expect(text.split(PLAY_SENTENCE).join(' ')).not.toMatch(/lu-labs\.ai/)
+        expect(text.split(PLAY_SENTENCE).join(' ')).not.toMatch(/pny-labs\.ai/)
       }
     })
 
@@ -178,25 +178,25 @@ for (const entry of ENTRIES) {
 }
 
 /**
- * Entschieden am 10.10.2026: die App heisst in beiden Stores nur "LU". Kein
+ * Entschieden am 10.10.2026: die App heisst in beiden Stores nur "PNY". Kein
  * Text der Unterlagen, der in eine Konsole kopiert wird, nennt den langen
  * Namen oder ein Wort ueber Antworten ohne Ablehnungen, auch nicht als
  * Schlagwort. Was die App ist, sagen neutrale Woerter.
  */
-describe('Store-Unterlagen: der Name ist LU, die Woerter sind neutral', () => {
+describe('Store-Unterlagen: der Name ist PNY, die Woerter sind neutral', () => {
   /** Auch der Block fuer die Pruefer (Kennung `review`), der die Woerter des Kaufens nennen darf. */
   const everyBlock = (markdown: string) => [...markdown.matchAll(/^```(?:store|review) (\S+) max=(\d+)\n([\s\S]*?)\n```$/gm)].map((m) => ({ id: m[1], max: Number(m[2]), text: m[3] }))
 
-  it('der Name in beiden Stores ist genau "LU"', () => {
+  it('der Name in beiden Stores ist genau "PNY"', () => {
     const play = blocks(read('PLAY-EINTRAG.md')).find((b) => b.id === 'play.title')!
     const apple = blocks(read('APPSTORE-EINTRAG.md')).find((b) => b.id === 'appstore.name')!
-    expect(play.text).toBe('LU')
-    expect(apple.text).toBe('LU')
+    expect(play.text).toBe('PNY')
+    expect(apple.text).toBe('PNY')
   })
 
   it('kein Block nennt den langen Namen, in keiner Schreibweise, und kein Wort der einen Liste', () => {
     // Die Regel greift: jede Schreibweise des Namens waere ein Fund.
-    for (const spelling of ['Locally Uncensored', 'LocallyUncensored', 'locally-uncensored', 'locallyuncensored', 'locally_uncensored']) expect(FULL_NAME_SPELLINGS.test(spelling), spelling).toBe(true)
+    for (const spelling of ['PNY Assistant', 'PnyAssistant', 'pny-assistant', 'pnyassistant', 'pny_assistant']) expect(FULL_NAME_SPELLINGS.test(spelling), spelling).toBe(true)
     expect(UNFILTERED_SPELLINGS.length).toBeGreaterThan(30)
     for (const entry of ENTRIES) {
       const all = everyBlock(read(entry.file))
@@ -229,7 +229,7 @@ describe('Store-Unterlagen: der Name ist LU, die Woerter sind neutral', () => {
     expect(review.text.replace(PLACEHOLDER, 'x'.repeat(60)).length + 2 + note!.text.length).toBeLessThanOrEqual(4000)
     for (const must of [/3\.1\.3\(f\)/, /free to download/i, /without an account/i, /paid web-based service/i, /no purchasing inside the app/i, /no call to action for purchase outside of the app/i, /no prices/i, /test account[^.]*has credits/i]) expect(note!.text, String(must)).toMatch(must)
     // Auch dieser Block nennt keine Adresse, keinen Betrag und keinen Weg zum Kauf.
-    expect(note!.text).not.toMatch(/lu-labs\.ai|https?:|www\.|[$\u20ac]\s?\d|\b\d+\s?(eur|usd)\b/i)
+    expect(note!.text).not.toMatch(/pny-labs\.ai|https?:|www\.|[$\u20ac]\s?\d|\b\d+\s?(eur|usd)\b/i)
     expect(note!.text).not.toMatch(/[\u2012\u2013\u2014\u2015]/)
     // Was der Block ueber den Bau sagt, steht im Preset.
     expect(text).toMatch(/purchase: 'none'/)

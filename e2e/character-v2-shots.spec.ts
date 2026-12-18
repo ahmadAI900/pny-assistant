@@ -2,8 +2,8 @@ import { test, expect, type Page } from '@playwright/test'
 import { PNG, bootLocal, type Graph, type TrainerState } from './support/character-local'
 import { openCharacterHub } from './support/character-hub'
 
-/** Screens of the Character area for David's review (LU_V2_SHOTS=<folder>). */
-const DIR = process.env.LU_V2_SHOTS
+/** Screens of the Character area for David's review (PNY_V2_SHOTS=<folder>). */
+const DIR = process.env.PNY_V2_SHOTS
 
 async function shoot(page: Page, name: string) {
   if (!DIR) return
@@ -23,7 +23,7 @@ async function newWithPhotos(page: Page) {
 
 for (const trainer of ['none', 'bases', 'ready'] as TrainerState[]) {
   test(`shots: train ${trainer}`, async ({ page }) => {
-    test.skip(!DIR, 'set LU_V2_SHOTS')
+    test.skip(!DIR, 'set PNY_V2_SHOTS')
     await bootLocal(page, { trainer })
     await openCharacterHub(page)
     await expect(page.locator('[data-hub-new]')).toBeVisible({ timeout: 15_000 })
@@ -38,7 +38,7 @@ for (const trainer of ['none', 'bases', 'ready'] as TrainerState[]) {
 }
 
 test('shots: cloud sheet and motion without model', async ({ page }) => {
-  test.skip(!DIR, 'set LU_V2_SHOTS')
+  test.skip(!DIR, 'set PNY_V2_SHOTS')
   await bootLocal(page, { videoModels: false })
   await openCharacterHub(page)
   await expect(page.locator('[data-hub-new]')).toBeVisible({ timeout: 15_000 })

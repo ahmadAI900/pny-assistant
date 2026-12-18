@@ -1,5 +1,5 @@
 /**
- * Keeps the terminal level and the "Always allow" rules in step with LU's
+ * Keeps the terminal level and the "Always allow" rules in step with PNY's
  * approval guard in Rust (314, lib/agent-core/agent-approval.ts).
  *
  * With the guard on, Rust holds them (agent-approval.json) and decides with

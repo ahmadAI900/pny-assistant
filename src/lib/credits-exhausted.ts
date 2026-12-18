@@ -8,7 +8,7 @@
 import { CLOUD_BASE } from '../api/cloud/config'
 import { cloudLink } from './cloud-links'
 
-export const CREDITS_EXHAUSTED_EVENT = 'lu:credits-exhausted'
+export const CREDITS_EXHAUSTED_EVENT = 'pny:credits-exhausted'
 
 /** Which cap said no, drives the dialog title and copy. 'credits' = the
  *  shared pool, 'video_budget' = the monthly video sub-budget (top-ups

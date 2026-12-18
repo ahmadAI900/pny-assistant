@@ -18,7 +18,7 @@ import { runLedger, type DecayMessage } from '../../lib/context-decay'
  *  2. DER WAISENSCHNITT. Die Deckelung allein WAERE EIN FEHLER: schneidet das
  *     Fenster mitten in ein Aufruf/Ergebnis-Paar, beginnt die behaltene Kette
  *     mit einem Ergebnis, dessen Aufruf draussen liegt. Ein strenger Anbieter
- *     (lu-cloud) antwortet darauf mit 422 und der ganze
+ *     (pny-cloud) antwortet darauf mit 422 und der ganze
  *     Folgezug faellt aus. Deshalb gehoeren die beiden Schritte zusammen und
  *     nicht in zwei Zeilen quer durch einen `finally`-Block.
  *

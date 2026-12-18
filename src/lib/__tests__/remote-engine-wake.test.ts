@@ -30,7 +30,7 @@ describe('a phone wakes the LU Engine', () => {
     expect(ensure).toHaveBeenCalledWith('qwen3-8b')
   })
 
-  it('not during a render, in Cloud mode, when switched off, not LU’s engine, or without a model', async () => {
+  it('not during a render, in Cloud mode, when switched off, not PNY’s engine, or without a model', async () => {
     for (const change of [{ handoff: true }, { generating: true }, { mode: 'cloud' as const }, { off: true }, { managed: false }]) {
       Object.assign(state, { managed: true, off: false, handoff: false, generating: false, mode: 'local' }, change)
       expect(await wakeForPhone('qwen3-8b'), JSON.stringify(change)).toBe('skipped')

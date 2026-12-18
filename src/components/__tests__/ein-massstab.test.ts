@@ -24,7 +24,7 @@
  *   • wie viele Zeichen in eine Zeile passen. Das hängt an der Schrift und
  *     an der Sprache, nicht an der Quelle; eine hier eingetragene Konstante
  *     wäre eine Behauptung, kein Messwert. Die gemessenen Werte stehen im
- *     --lu-measure-Kommentar von `index.css`.
+ *     --pny-measure-Kommentar von `index.css`.
  *   • ob JEDE Schriftgröße der App auf einem ganzen Pixel sitzt. Sie tut es
  *     nicht: die ~967 `text-[0.xx rem]`-Fundstellen außerhalb der drei
  *     umgebauten Teilbäume sind die zweite Hälfte des Audit-Punkts
@@ -105,9 +105,9 @@ describe('die 15 % sind ein Token und werden genau einmal angewandt', () => {
     // mit Strg/Cmd + Mausrad waehlt, wie der Zoom eines Browsers, und er
     // steht auf 1, bis der Nutzer ihn aendert. Genau diese eine Regel, genau
     // dieses Token, sonst keine.
-    const reading = RULES.filter(([sel, body]) => sel === '.lu-chat-zoom' && /zoom\s*:\s*var\(--lu-chat-zoom,\s*1\)/.test(body))
+    const reading = RULES.filter(([sel, body]) => sel === '.pny-chat-zoom' && /zoom\s*:\s*var\(--pny-chat-zoom,\s*1\)/.test(body))
     expect(reading).toHaveLength(1)
-    const withZoom = RULES.filter(([sel, body]) => sel !== '.lu-chat-zoom' && /(^|[;\s])zoom\s*:/.test(body))
+    const withZoom = RULES.filter(([sel, body]) => sel !== '.pny-chat-zoom' && /(^|[;\s])zoom\s*:/.test(body))
     expect(withZoom).toHaveLength(1)
     const [selector, body] = withZoom[0]
     expect(/zoom\s*:\s*var\(--ui-scale\)/.test(body)).toBe(true)
@@ -181,11 +181,11 @@ describe('die Lesespalte wird am gerenderten Wert festgehalten, nicht am Token',
     return Number.parseFloat(m![1])
   }
 
-  it('--lu-measure × --ui-scale ergibt ~760 gerenderte px', () => {
-    // Absichtlich NICHT `--lu-measure === 660`: der Token allein sagt nichts
+  it('--pny-measure × --ui-scale ergibt ~760 gerenderte px', () => {
+    // Absichtlich NICHT `--pny-measure === 660`: der Token allein sagt nichts
     // mehr, seit er mitskaliert wird. Bricht jemand später --ui-scale, soll
     // dieser Test fallen — sonst wandert die Lesespalte still mit.
-    const gerendert = tokenPx('lu-measure') * uiScale()
+    const gerendert = tokenPx('pny-measure') * uiScale()
     expect(gerendert).toBeGreaterThan(750)
     expect(gerendert).toBeLessThan(770)
   })
@@ -204,7 +204,7 @@ describe('die Lesespalte wird am gerenderten Wert festgehalten, nicht am Token',
   // bei „77 Zeichen, im Band", während die Spalte real 86 Zeichen trägt.
   // Ein Test, der eine bequeme Fiktion festhält, ist schlechter als kein
   // Test. Die drei gemessenen Zeichenbreiten samt Messgrundlage stehen
-  // jetzt im --lu-measure-Kommentar in index.css, wo sie hingehören:
+  // jetzt im --pny-measure-Kommentar in index.css, wo sie hingehören:
   // als Beleg, nicht als Zusicherung.
 })
 

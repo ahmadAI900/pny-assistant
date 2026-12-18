@@ -5,13 +5,13 @@ import { openNewChat } from './support/ui'
 /**
  * C77: an API model on a hosted OpenAI-compatible endpoint that reports no
  * context window. The context button offers the model window and says where
- * the number comes from. Screenshots go to LU_SHOTS_DIR when it is set.
+ * the number comes from. Screenshots go to PNY_SHOTS_DIR when it is set.
  *
  * Real app in the browser with the Tauri bridge mocked; the hosted endpoint
  * is never asked (its window is not probed, LAN rule), so nothing leaves the
  * machine.
  */
-const SHOTS = process.env.LU_SHOTS_DIR
+const SHOTS = process.env.PNY_SHOTS_DIR
 
 /** A store module of the running app, loaded by its dev server path (same instance as the app's). */
 type Store = { getState: () => any; setState: (u: unknown) => void } // eslint-disable-line @typescript-eslint/no-explicit-any

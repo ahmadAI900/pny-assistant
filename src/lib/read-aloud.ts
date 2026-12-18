@@ -164,7 +164,7 @@ export function speechPieces(text: string): string[] {
 export type ReadAloudFallback = 'piper' | 'system' | 'none'
 
 /**
- * The order after Pocket TTS: Piper, then the system voice. LU's Piper voices
+ * The order after Pocket TTS: Piper, then the system voice. PNY's Piper voices
  * are English, so Piper reads only English text; anything else goes to the
  * system voice, which has voices for many languages.
  */

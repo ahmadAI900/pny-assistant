@@ -32,7 +32,7 @@
 export const DICTATION_TEXT = {
   tooShort: 'The recording was too short to write down. Tap the microphone, speak, then tap it again to stop.',
   empty: 'LU Cloud received an empty recording, so there was nothing to write down. Tap the microphone, speak, then tap it again to stop.',
-  unsupported: 'LU Cloud cannot read the format of this recording (error {status}). Record it again. If this keeps happening, update LU.',
+  unsupported: 'LU Cloud cannot read the format of this recording (error {status}). Record it again. If this keeps happening, update PNY.',
   unreadable: 'This recording could not be read. Record it again.',
   tooLong: 'This recording is too long for LU Cloud. Record a shorter take of at most five minutes.',
   noPlan: 'Your LU Cloud plan does not include dictation, so this recording was not written down.',

@@ -63,7 +63,7 @@ describe('the 3D view says the right thing', () => {
     render(createElement(ModelViewer, { item }))
     await waitFor(() => expect(phase()).toBe('unreachable'))
     fireEvent.click(screen.getByTestId('mv-download-again'))
-    await waitFor(() => expect(saveBytes).toHaveBeenCalledWith(GLB, 'lu-g1.glb', 'glb'))
+    await waitFor(() => expect(saveBytes).toHaveBeenCalledWith(GLB, 'pny-g1.glb', 'glb'))
   })
   it('a view that cannot draw says so and keeps the download', async () => {
     fetchModel.mockResolvedValue({ ok: true, bytes: GLB })
@@ -71,7 +71,7 @@ describe('the 3D view says the right thing', () => {
     render(createElement(ModelViewer, { item }))
     await waitFor(() => expect(state()).toBe(VIEWER_TEXT.showFailed))
     fireEvent.click(screen.getByTestId('mv-download'))
-    await waitFor(() => expect(saveBytes).toHaveBeenCalledWith(GLB, 'lu-g1.glb', 'glb'))
+    await waitFor(() => expect(saveBytes).toHaveBeenCalledWith(GLB, 'pny-g1.glb', 'glb'))
     expect(fetchModel).toHaveBeenCalledTimes(1)
   })
   it('a file that is no model says so', async () => {

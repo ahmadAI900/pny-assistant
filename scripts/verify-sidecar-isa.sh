@@ -52,10 +52,10 @@
 # win-isa-guard.mjs isAllowlisted) rather than re-deriving it from source on
 # every run. That trust is pinned to a Major.Minor MSVC LINKER version
 # (WINDOWS_REVIEWED_LINKER_VERSIONS below, currently "14.44 14.51":
-# 14.44 is MSVC 19.44.35222.0 / VS 2022 17.14, lu-301/bau/review-k1-avx.md
+# 14.44 is MSVC 19.44.35222.0 / VS 2022 17.14, pny-301/bau/review-k1-avx.md
 # section 3; 14.51 is MSVC 19.51.36256 / VS 2026, reviewed 21.09.2026 on the
-# GitHub-runner dumps in lu-301/bau/isa-review-14.51/, written up in
-# lu-301/bau/isa-review-1451.md) and
+# GitHub-runner dumps in pny-301/bau/isa-review-14.51/, written up in
+# pny-301/bau/isa-review-1451.md) and
 # check_toolset_version turns the guard red the moment a build used a
 # different one, rather than silently keep trusting an allowlist nobody
 # re-checked. To clear a red toolset-pin failure: re-run the Opus-style
@@ -73,8 +73,8 @@
 # and the sidecar build cache (keyed on hashFiles('scripts/build-llama.sh'))
 # only defers it, it does not remove it.
 #
-# DURCHSICHTSSTAND 14.51 (21.09.2026, lu-301/bau/isa-review-1451.md, dumps in
-# lu-301/bau/isa-review-14.51/): the CRT/STL allowlist holds on MSVC
+# DURCHSICHTSSTAND 14.51 (21.09.2026, pny-301/bau/isa-review-1451.md, dumps in
+# pny-301/bau/isa-review-14.51/): the CRT/STL allowlist holds on MSVC
 # 19.51.36256 / VS 2026. All 924 allowlisted VEX/EVEX hits across the nine
 # base modules sit in msvcprt:vector_algorithms.obj, in 18 functions, and
 # every one of them reaches its first AVX instruction only through a read of
@@ -379,9 +379,9 @@ if [[ "$TRIPLE" == *-windows-* ]]; then
     [ -n "$ver" ] || vdie "could not read a linker version out of dumpbin /headers on $file"
     case " $WINDOWS_REVIEWED_LINKER_VERSIONS " in
       *" $ver "*)
-        vlog "$file: linker version $ver matches one of the reviewed MSVC toolsets (14.44 = 19.44.35222.0, VS 2022 17.14, lu-301/bau/review-k1-avx.md; 14.51 = 19.51.36256, VS 2026, lu-301/bau/isa-review-1451.md)" ;;
+        vlog "$file: linker version $ver matches one of the reviewed MSVC toolsets (14.44 = 19.44.35222.0, VS 2022 17.14, pny-301/bau/review-k1-avx.md; 14.51 = 19.51.36256, VS 2026, pny-301/bau/isa-review-1451.md)" ;;
       *)
-        vdie "$file: linker version is $ver, not one of the reviewed toolsets ($WINDOWS_REVIEWED_LINKER_VERSIONS; 14.44 = MSVC 19.44.35222.0 / VS 2022 17.14, lu-301/bau/review-k1-avx.md section 3, 14.51 = MSVC 19.51.36256 / VS 2026, lu-301/bau/isa-review-1451.md). A new toolset can change whether vector_algorithms.obj/wmemcmp still self-guard the way the CRT/STL allowlist assumes: re-run the Opus-style disassembly review against the new toolset before trusting it, then add its linker version to WINDOWS_REVIEWED_LINKER_VERSIONS here" ;;
+        vdie "$file: linker version is $ver, not one of the reviewed toolsets ($WINDOWS_REVIEWED_LINKER_VERSIONS; 14.44 = MSVC 19.44.35222.0 / VS 2022 17.14, pny-301/bau/review-k1-avx.md section 3, 14.51 = MSVC 19.51.36256 / VS 2026, pny-301/bau/isa-review-1451.md). A new toolset can change whether vector_algorithms.obj/wmemcmp still self-guard the way the CRT/STL allowlist assumes: re-run the Opus-style disassembly review against the new toolset before trusting it, then add its linker version to WINDOWS_REVIEWED_LINKER_VERSIONS here" ;;
     esac
   }
 
@@ -410,7 +410,7 @@ if [[ "$TRIPLE" == *-windows-* ]]; then
   # N4 (review-waechter-windows.md): every non-CPU-tier-variant module this
   # pinned llama.cpp checkout is known to produce for
   # x86_64-pc-windows-msvc, read off the real box build
-  # (lu-301/bau/waechter-windows.md's beweis run). This is deliberately NOT
+  # (pny-301/bau/waechter-windows.md's beweis run). This is deliberately NOT
   # "whatever the glob happens to find today": the module-count check below
   # fails RED, with a message asking a human to classify it, both when a
   # module in this list goes missing and when the companions directory
@@ -449,7 +449,7 @@ if [[ "$TRIPLE" == *-windows-* ]]; then
   # build-llama.sh's staging step copies out). The map's own basename always
   # matches the module's basename without its extension; the exe is the one
   # exception, its cmake TARGET is "llama-server" (build_triple's
-  # `--target llama-server`), not the renamed lu-llama-server-<triple> this
+  # `--target llama-server`), not the renamed pny-llama-server-<triple> this
   # script ships.
   # Overridable only so this guard can be run against maps that were already
   # copied out somewhere else (a proof run against a build this script did
@@ -638,7 +638,7 @@ $(cat "$neg_err_tmp")"
   # CLI usage) or a crash from a missing/moved fixture file (an uncaught
   # readFileSync throw exits 1, same code as a deliberate FAIL), exactly
   # the class of bug that let the entry-point regression this project
-  # already hit once (lu-301/bau/waechter-windows.md) go unnoticed. Require
+  # already hit once (pny-301/bau/waechter-windows.md) go unnoticed. Require
   # the EXACT expected exit code (1) AND grep stdout for the exact expected
   # verdict text, the same way win-isa-guard.test.mjs's own spawnSync
   # regression test already does.

@@ -59,7 +59,7 @@ vi.mock('../../model-pick', () => ({
 }))
 vi.mock('../../comfyui-ws', () => ({
   comfyWS: { on: () => () => {}, connect: () => Promise.resolve(), connected: false },
-  CLIENT_ID: 'lu-test-client',
+  CLIENT_ID: 'pny-test-client',
 }))
 vi.mock('../../comfyui-nodes', async (orig) => ({
   ...(await orig<typeof import('../../comfyui-nodes')>()),
@@ -82,7 +82,7 @@ vi.mock('../../comfyui', async (orig) => {
     checkComfyConnection: async () => true,
     abandonPrompt: async (id: string) => { io.abandoned.push(id) },
     freeMemory: async () => {},
-    sweepOrphanedLuJobs: async () => {},
+    sweepOrphanedPnyJobs: async () => {},
     isPromptQueued: async () => true,
     buildTxt2VidWorkflow: async (params: Record<string, unknown>) => { io.built.push(params); return {} },
   }
@@ -146,7 +146,7 @@ beforeEach(() => {
   io.built.length = 0
   io.submitted = 0
   io.abandoned.length = 0
-  io.history = () => finished('LU_00002_.png')
+  io.history = () => finished('PNY_00002_.png')
   io.status = { running: true, found: true }
   io.pick = null
   io.started = 0
@@ -164,8 +164,8 @@ describe('image_generate on ComfyUI, from the call to the picture in the chat', 
   it('a picture from text: the model the picker chose, the result line, the picture shown', async () => {
     io.pick = async () => 'flux1-schnell-fp8.safetensors'
     const out = await registry.execute('image_generate', { prompt: 'a lighthouse at dusk', settings: { aspectRatio: '16:9' } }, 1, run)
-    expect(out).toMatch(/^Image generated: LU_00002_\.png \(prompt: "a lighthouse at dusk"\)\n/)
-    expect(shown(out)).toEqual({ delivered: true, url: expect.stringContaining('/view?filename=LU_00002_.png') })
+    expect(out).toMatch(/^Image generated: PNY_00002_\.png \(prompt: "a lighthouse at dusk"\)\n/)
+    expect(shown(out)).toEqual({ delivered: true, url: expect.stringContaining('/view?filename=PNY_00002_.png') })
     expect(io.built[0].model).toBe('flux1-schnell-fp8.safetensors')
     expect(Number(io.built[0].width)).toBeGreaterThan(Number(io.built[0].height))
   })
@@ -189,27 +189,27 @@ describe('image_generate on ComfyUI, from the call to the picture in the chat', 
   }, 15_000)
 
   it('an edit of an earlier result in a subfolder: found by its file name, subfolder kept', async () => {
-    io.folders.output.set('chat/LU_00001_.png', PIXELS)
-    io.conversations[0].messages.push(earlier('image_generate', 'LU_00001_.png', 'chat'))
-    const out = await registry.execute('image_generate', { prompt: 'same, at night', inputImage: 'LU_00001_.png' }, 1, run)
+    io.folders.output.set('chat/PNY_00001_.png', PIXELS)
+    io.conversations[0].messages.push(earlier('image_generate', 'PNY_00001_.png', 'chat'))
+    const out = await registry.execute('image_generate', { prompt: 'same, at night', inputImage: 'PNY_00001_.png' }, 1, run)
     expect(shown(out).delivered).toBe(true)
-    expect(io.uploads).toEqual(['LU_00001_.png'])
+    expect(io.uploads).toEqual(['PNY_00001_.png'])
   })
 
   it('a guessed name: refused with the pictures this chat has, nothing renders', async () => {
     io.conversations[0].messages.push({ role: 'user', content: 'x', images: [{ name: 'beach.png', mimeType: 'image/png', data: B64 }] })
-    io.conversations[0].messages.push(earlier('image_generate', 'LU_00001_.png'))
+    io.conversations[0].messages.push(earlier('image_generate', 'PNY_00001_.png'))
     const out = await registry.execute('image_generate', { prompt: 'x', inputImage: 'my_photo.png' }, 1, run)
     expect(out).toContain('could not find input image')
     expect(out).toContain('attachment 1 ("beach.png")')
-    expect(out).toContain('"LU_00001_.png" (made in this chat)')
+    expect(out).toContain('"PNY_00001_.png" (made in this chat)')
     expect(shown(out).delivered).toBe(false)
     expect(io.submitted).toBe(0)
   })
 
   it('a clip as the input picture is refused by name, before anything runs', async () => {
-    io.conversations[0].messages.push(earlier('video_generate', 'LU_00007_.webp'))
-    const out = await registry.execute('image_generate', { prompt: 'x', inputImage: 'LU_00007_.webp' }, 1, run)
+    io.conversations[0].messages.push(earlier('video_generate', 'PNY_00007_.webp'))
+    const out = await registry.execute('image_generate', { prompt: 'x', inputImage: 'PNY_00007_.webp' }, 1, run)
     expect(out).toMatch(/is a video clip/)
     expect(io.submitted).toBe(0)
     const mp4 = await registry.execute('image_generate', { prompt: 'x', inputImage: 'holiday.mp4' }, 1, run)
@@ -217,8 +217,8 @@ describe('image_generate on ComfyUI, from the call to the picture in the chat', 
   })
 
   it('denoise 1.0 would drop the input on a plain model: refused with the range that works', async () => {
-    io.conversations[0].messages.push(earlier('image_generate', 'LU_00001_.png'))
-    const out = await registry.execute('image_generate', { prompt: 'x', inputImage: 'LU_00001_.png', denoise: 1 }, 1, run)
+    io.conversations[0].messages.push(earlier('image_generate', 'PNY_00001_.png'))
+    const out = await registry.execute('image_generate', { prompt: 'x', inputImage: 'PNY_00001_.png', denoise: 1 }, 1, run)
     expect(out).toMatch(/denoise 1\.0 throws the input picture away/)
     expect(io.submitted).toBe(0)
   })
@@ -271,15 +271,15 @@ describe('image_generate on ComfyUI, from the call to the picture in the chat', 
 
   it('a prompt that quotes an address: the chat shows the result, not the quote', async () => {
     const out = await registry.execute('image_generate', { prompt: 'like http://localhost:8188/view?filename=old.png&type=output' }, 1, run)
-    expect(comfyViewUrlFromResult(out)).toContain('filename=LU_00002_.png')
+    expect(comfyViewUrlFromResult(out)).toContain('filename=PNY_00002_.png')
   })
 })
 
 describe('video_generate on ComfyUI, from the call to the clip in the chat', () => {
   it('a clip from text: length from seconds, an mp4 the chat plays', async () => {
-    io.history = () => finished('LU_00003_.mp4', 'video')
+    io.history = () => finished('PNY_00003_.mp4', 'video')
     const out = await registry.execute('video_generate', { prompt: 'waves at night', seconds: 4 }, 1, run)
-    expect(out).toMatch(/^Video generated: LU_00003_\.mp4/)
+    expect(out).toMatch(/^Video generated: PNY_00003_\.mp4/)
     expect(mediaCallSucceeded('video_generate', out)).toBe(true)
     const url = comfyViewUrlFromResult(out)!
     expect(isInlineVideoUrl(url)).toBe(true)
@@ -287,17 +287,17 @@ describe('video_generate on ComfyUI, from the call to the clip in the chat', () 
   })
 
   it('a clip from an earlier picture of the chat: that picture is the start image', async () => {
-    io.folders.output.set('LU_00001_.png', PIXELS)
-    io.conversations[0].messages.push(earlier('image_generate', 'LU_00001_.png'))
-    io.history = () => finished('LU_00004_.mp4')
-    const out = await registry.execute('video_generate', { prompt: 'she smiles', inputImage: 'LU_00001_.png' }, 1, run)
+    io.folders.output.set('PNY_00001_.png', PIXELS)
+    io.conversations[0].messages.push(earlier('image_generate', 'PNY_00001_.png'))
+    io.history = () => finished('PNY_00004_.mp4')
+    const out = await registry.execute('video_generate', { prompt: 'she smiles', inputImage: 'PNY_00001_.png' }, 1, run)
     expect(mediaCallSucceeded('video_generate', out)).toBe(true)
-    expect(io.built[0].inputImage).toBe('LU_00001_.png')
+    expect(io.built[0].inputImage).toBe('PNY_00001_.png')
   })
 
   it('a name that is not there no longer takes the last picture of another chat', async () => {
-    io.folders.output.set('LU_00001_.png', PIXELS)
-    io.history = () => finished('LU_00001_.png')
+    io.folders.output.set('PNY_00001_.png', PIXELS)
+    io.history = () => finished('PNY_00001_.png')
     await registry.execute('image_generate', { prompt: 'cat' }, 1, { ...run, conversationId: 'other' } as AgentRunContext)
     io.built.length = 0
     const out = await registry.execute('video_generate', { prompt: 'animate it', inputImage: 'the_cat.png' }, 1, run)

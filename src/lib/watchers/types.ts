@@ -43,7 +43,7 @@ export interface Watcher {
   runs: WatcherRun[]
 }
 
-/** A watcher the last quit of LU ended, shown once after the start. */
+/** A watcher the last quit of PNY ended, shown once after the start. */
 export interface WatcherHint {
   id: string
   name: string

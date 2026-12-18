@@ -4,7 +4,7 @@
  * voice may stand in while Cloud is off (E11.5), the time of the last backup
  * the user asked for (E16.4), and the one time hint of E4.3.
  *
- * Kept in one persisted store under `lu-mobile-settings-prefs`, so a setting
+ * Kept in one persisted store under `pny-mobile-settings-prefs`, so a setting
  * survives a restart like every other one.
  */
 import { create } from 'zustand'
@@ -51,7 +51,7 @@ export const useMobilePrefs = create<MobilePrefs>()(
       setPref: (key, value) => set({ [key]: value } as Partial<MobilePrefs>),
     }),
     {
-      name: 'lu-mobile-settings-prefs',
+      name: 'pny-mobile-settings-prefs',
       storage: safeJSONStorage(),
       partialize: (s) => ({
         switchCounter: s.switchCounter,

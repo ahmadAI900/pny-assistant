@@ -1,5 +1,5 @@
 /**
- * Which shape LU's window has while computer control works, and when the
+ * Which shape PNY's window has while computer control works, and when the
  * edge of the display glows.
  *
  * The rule that must never break: the glow is up exactly while computer
@@ -50,7 +50,7 @@ describe('the shape of the window', () => {
     expect(wantedSurface({ busy: true, stopped: false, asking: false, paused: false })).toEqual({ mode: 'panel', active: true, focus: false })
   })
 
-  it('is the same panel for a question, without taking the focus from the app LU works in', () => {
+  it('is the same panel for a question, without taking the focus from the app PNY works in', () => {
     expect(wantedSurface({ busy: true, stopped: false, asking: true, paused: false })).toEqual({ mode: 'panel', active: true, focus: false })
   })
 
@@ -77,7 +77,7 @@ describe('the page that draws the glow', () => {
   const page = read('public/computer-glow.html')
 
   it('uses the accent of the app', () => {
-    const token = /--color-lu-accent:\s*#([0-9a-f]{6});/i.exec(read('src/index.css'))
+    const token = /--color-pny-accent:\s*#([0-9a-f]{6});/i.exec(read('src/index.css'))
     expect(token).not.toBeNull()
     const hex = token![1]
     const rgb = [0, 2, 4].map((at) => parseInt(hex.slice(at, at + 2), 16)).join(', ')
@@ -206,12 +206,12 @@ describe('what the model is told about the part of the picture the panel hides',
   it('names the area on the grid and the way to get at what is under it', () => {
     const sentence = coveredSentence([[796, 11, 994, 456]])
     expect(sentence).toContain('from 796, 11 to 994, 456')
-    expect(sentence).toContain("LU's own panel")
+    expect(sentence).toContain("PNY's own panel")
     expect(sentence).toContain('click where it should be')
     expect(sentence).toContain('new picture')
   })
 
-  it('says nothing when nothing of LU is in the picture', () => {
+  it('says nothing when nothing of PNY is in the picture', () => {
     expect(coveredSentence([])).toBeNull()
     expect(coveredSentence(undefined)).toBeNull()
     expect(coveredSentence([[1, 2, 3]])).toBeNull()

@@ -13,7 +13,7 @@
  * deep link seam, empty credits, an expired session, a provider key (save,
  * test, delete, never shown), backup, restore, import and "delete all".
  *
- * Screenshots: LU_SETTINGS_SHOTS=1 npx playwright test --project=mobile settings
+ * Screenshots: PNY_SETTINGS_SHOTS=1 npx playwright test --project=mobile settings
  * writes mobile-docs/design/strang-shots/settings/<variant>--<view>.png.
  */
 import { createHash } from 'node:crypto'
@@ -175,7 +175,7 @@ async function mockBackend(page: Page, backend: Backend): Promise<void> {
   await page.addInitScript(() => {
     // Every load starts with a fresh stack, so a page opened by address is on screen once.
     try {
-      localStorage.removeItem('lu-mobile-nav')
+      localStorage.removeItem('pny-mobile-nav')
     } catch {
       /* storage blocked: nothing to clear */
     }
@@ -445,7 +445,7 @@ function unexpected(errors: string[]): string[] {
 }
 
 const SAMPLE_BACKUP = JSON.stringify({
-  app: 'locally-uncensored',
+  app: 'pny-assistant',
   kind: 'chat-export',
   version: 1,
   exportedAt: 1,
@@ -583,7 +583,7 @@ for (const size of SIZES) {
 
       await page.getByTestId('m-settings-appearance-theme-light').tap()
       await expect(page.locator('html')).toHaveClass(/light/)
-      expect(await persisted(page, 'lu-mobile-theme')).toBe('light')
+      expect(await persisted(page, 'pny-mobile-theme')).toBe('light')
       await page.getByTestId('m-settings-appearance-theme-dark').tap()
       await expect(page.locator('html')).not.toHaveClass(/light/)
 
@@ -614,7 +614,7 @@ for (const size of SIZES) {
       await page.getByTestId('m-settings-appearance-picture-remove').tap()
       await expect(page.getByTestId('m-settings-appearance-picture')).toHaveAttribute('data-has', 'no')
       await page.getByTestId('m-settings-appearance-theme-system').tap()
-      expect(await persisted(page, 'lu-mobile-theme')).toBe('system')
+      expect(await persisted(page, 'pny-mobile-theme')).toBe('system')
       // The root shows the choice.
       await openSettingsRoot(page)
       await expect(page.getByTestId('m-settings-theme')).toContainText('System')
@@ -968,7 +968,7 @@ for (const size of SIZES) {
       // Never at a plain start of the app.
       await expect(sheet).toHaveCount(0)
 
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:credits-exhausted', { detail: { reason: 'credits' } })))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:credits-exhausted', { detail: { reason: 'credits' } })))
       await expect(sheet).toBeVisible()
       await expect(sheet).toContainText("You're out of credits")
       await expect(sheet).toContainText('Your message is kept in the box. On device models still work and cost nothing.')
@@ -976,7 +976,7 @@ for (const size of SIZES) {
       await page.getByTestId('m-credits-plans').tap()
       expect(await opened(page)).toContain(`${CLOUD}/pricing`)
       // A second signal while it is open does not stack a second sheet.
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:credits-exhausted', { detail: { reason: 'credits' } })))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:credits-exhausted', { detail: { reason: 'credits' } })))
       await expect(page.locator('[data-testid="m-account-credits-empty"]')).toHaveCount(1)
       // In a chat, "Switch to an on device model" opens the model sheet.
       await page.getByTestId('m-credits-on-device').tap()
@@ -984,13 +984,13 @@ for (const size of SIZES) {
       await expect(page.getByTestId('m-sheet-model')).toBeVisible()
       await page.goBack()
 
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:credits-exhausted', { detail: { reason: 'video_budget' } })))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:credits-exhausted', { detail: { reason: 'video_budget' } })))
       await expect(sheet).toContainText("This month's video budget is used up")
       await expect(page.getByTestId('m-credits-reason')).toHaveAttribute('data-reason', 'video_budget')
       await page.getByTestId('m-credits-not-now').tap()
       await expect(sheet).toHaveCount(0)
 
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:credits-exhausted', { detail: { reason: 'trainings' } })))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:credits-exhausted', { detail: { reason: 'trainings' } })))
       await expect(sheet).toContainText('Top up to keep training')
       await page.goBack()
       await expect(sheet).toHaveCount(0)
@@ -998,7 +998,7 @@ for (const size of SIZES) {
       // Outside the Chat tab there is no chat to switch a model for.
       await page.getByTestId('m-page-back').tap()
       await page.getByTestId('m-nav-create').tap()
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:credits-exhausted')))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:credits-exhausted')))
       await expect(sheet).toContainText("You're out of credits")
       await expect(page.getByTestId('m-credits-on-device')).toHaveCount(0)
     })
@@ -1153,11 +1153,11 @@ for (const size of SIZES) {
       const counter = page.getByTestId('m-settings-privacy-counter')
       await expect(counter).toHaveAttribute('aria-checked', 'true')
       // N15: while the counter is on the page does not claim "no analytics", and it says when the counter sends at all.
-      await expect(page.getByTestId('m-settings-privacy-nothing-else')).toHaveText('Apart from that one counter LU has no analytics. No ad tracking, and your chats are not read for training.')
+      await expect(page.getByTestId('m-settings-privacy-nothing-else')).toHaveText('Apart from that one counter PNY has no analytics. No ad tracking, and your chats are not read for training.')
       await expect(page.getByTestId('m-settings-privacy-screen')).toContainText('Nothing is sent before you tap that switch')
       await counter.tap()
       await expect(counter).toHaveAttribute('aria-checked', 'false')
-      await expect(page.getByTestId('m-settings-privacy-nothing-else')).toContainText('With the counter off LU has no analytics at all.')
+      await expect(page.getByTestId('m-settings-privacy-nothing-else')).toContainText('With the counter off PNY has no analytics at all.')
       await expect(page.getByTestId('m-settings-privacy-counter-state')).toHaveText('The switch count is off')
       await page.getByTestId('m-settings-privacy-policy').tap()
       expect(await opened(page)).toContain(`${CLOUD}/privacy`)
@@ -1347,7 +1347,7 @@ for (const size of SIZES) {
       const download = page.waitForEvent('download')
       await page.getByTestId('m-settings-data-backup').tap()
       const file = await download
-      expect(file.suggestedFilename()).toMatch(/^lu-chats-\d{4}-\d{2}-\d{2}-2\.json$/)
+      expect(file.suggestedFilename()).toMatch(/^pny-chats-\d{4}-\d{2}-\d{2}-2\.json$/)
       const saved = JSON.parse(fs.readFileSync(await file.path(), 'utf8')) as { kind: string; count: number; conversations: Array<{ id: string }> }
       expect(saved.kind).toBe('chat-export')
       expect(saved.conversations.map((c) => c.id).sort()).toEqual(['backup-1', 'backup-2'])
@@ -1357,7 +1357,7 @@ for (const size of SIZES) {
       const second = page.waitForEvent('download')
       await page.getByTestId('m-settings-data-backup-save').tap()
       const kept = await second
-      expect(kept.suggestedFilename()).toMatch(/^lu-chats-\d{4}-\d{2}-\d{2}-2\.json$/)
+      expect(kept.suggestedFilename()).toMatch(/^pny-chats-\d{4}-\d{2}-\d{2}-2\.json$/)
       const note = page.getByTestId('m-settings-data-backup-note')
       await expect(note).toContainText(`Backup of 2 chats downloaded as ${kept.suggestedFilename()}. It is in the downloads of this browser.`)
       await expect(note).toContainText('tap Restore from a backup file and pick that file')
@@ -1451,10 +1451,10 @@ for (const size of SIZES) {
       expect(await layout(page)).toEqual(CLEAN)
       await page.getByTestId('m-dialog-gate').fill('DELETE')
       // An unsent draft of Create sits in the storage of the phone. It goes with the chats.
-      await page.evaluate(() => localStorage.setItem('lu-create-draft', JSON.stringify({ v: 1, at: Date.now(), prompt: 'a lighthouse' })))
+      await page.evaluate(() => localStorage.setItem('pny-create-draft', JSON.stringify({ v: 1, at: Date.now(), prompt: 'a lighthouse' })))
       await page.getByTestId('m-dialog-confirm').tap()
       await expect(page.getByTestId('m-toast-delete-all-done')).toHaveText('2 chats deleted')
-      expect(await page.evaluate(() => localStorage.getItem('lu-create-draft'))).toBeNull()
+      expect(await page.evaluate(() => localStorage.getItem('pny-create-draft'))).toBeNull()
       // "Deleted" means written: opened again at once, nothing comes back.
       await openShell(page, { route: '/settings/data' })
       await expect.poll(() => chatCount(page)).toBe(0)
@@ -1531,7 +1531,7 @@ for (const size of SIZES) {
 
       // Diagnostics: every row is there; what a browser cannot know says where it is shown, never "Not available".
       const diag = page.getByTestId('m-settings-troubleshooting-diagnostics')
-      for (const label of ['Device', 'App version', 'Memory', 'Memory available to LU', 'Storage free', 'Storage used by LU', 'Accelerator', 'Model loaded', 'Last speed']) {
+      for (const label of ['Device', 'App version', 'Memory', 'Memory available to PNY', 'Storage free', 'Storage used by PNY', 'Accelerator', 'Model loaded', 'Last speed']) {
         await expect(diag).toContainText(label)
       }
       await expect(page.getByTestId('m-settings-troubleshooting-diag-app-version')).toContainText(/\d+\.\d+\.\d+/)
@@ -1550,7 +1550,7 @@ for (const size of SIZES) {
       await page.getByTestId('m-settings-troubleshooting-copy-report').tap()
       await expect(page.getByTestId('m-toast-report-copied')).toBeVisible()
       const report = await page.evaluate(() => navigator.clipboard.readText())
-      expect(report.split('\n')[0]).toBe('LU diagnostics report')
+      expect(report.split('\n')[0]).toBe('PNY diagnostics report')
       expect(report).toContain('App version: ')
       expect(report).toContain('Device: ')
       expect(report).not.toContain('Not available')
@@ -1561,17 +1561,17 @@ for (const size of SIZES) {
       const reportFile = page.waitForEvent('download')
       await page.getByTestId('m-settings-troubleshooting-share-report').tap()
       const r = await reportFile
-      expect(r.suggestedFilename()).toBe('lu-diagnostics.txt')
-      expect(fs.readFileSync(await r.path(), 'utf8').split('\n')[0]).toBe('LU diagnostics report')
+      expect(r.suggestedFilename()).toBe('pny-diagnostics.txt')
+      expect(fs.readFileSync(await r.path(), 'utf8').split('\n')[0]).toBe('PNY diagnostics report')
       const logFile = page.waitForEvent('download')
       await page.getByTestId('m-settings-troubleshooting-share-log').tap()
       const l = await logFile
-      expect(l.suggestedFilename()).toBe('lu-log.txt')
+      expect(l.suggestedFilename()).toBe('pny-log.txt')
       const logText = fs.readFileSync(await l.path(), 'utf8')
-      expect(logText).toContain('Errors since LU was opened')
+      expect(logText).toContain('Errors since PNY was opened')
       // No log file in a browser: the shared text says that, and still carries the report and what this session recorded.
       expect(logText).toContain('The log file of the app could not be read here.')
-      expect(logText.split('\n')[0]).toBe('LU diagnostics report')
+      expect(logText.split('\n')[0]).toBe('PNY diagnostics report')
 
       // Without network the lights change, with a sentence that says what still works.
       await context.setOffline(true)
@@ -1622,7 +1622,7 @@ for (const size of SIZES) {
       expect(version.split(' ')[0]).toBe(phoneVersion(path.resolve(HERE, '../..')))
       await page.getByTestId('m-settings-about-version').tap()
       await expect(page.getByTestId('m-toast-version-copied')).toBeVisible()
-      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`Locally Uncensored ${version}`)
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`PNY Assistant ${version}`)
 
       await page.getByTestId('m-settings-about-licenses').tap()
       await expect(page.getByTestId('m-sheet-settings-licenses')).toBeVisible()
@@ -1713,7 +1713,7 @@ for (const size of SIZES) {
       await expect(page.getByTestId('m-sheet-link-offer')).toHaveCount(0)
 
       // A desktop link is offered, never followed by itself; "Continue" hands it to the remote pages.
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://remote?address=studio.local:8765' } })))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://remote?address=studio.local:8765' } })))
       await expect(page.getByTestId('m-link-offer-kind')).toHaveAttribute('data-kind', 'remote')
       await expect(page.getByTestId('m-sheet-link-offer')).toContainText('Connect to studio.local:8765?')
       await expectClean(page)
@@ -1987,7 +1987,7 @@ for (const size of SIZES) {
       await expectRisk(['m-settings-data-backup'], 'leaves-app')
 
       // The sheets of the resilience layer.
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:credits-exhausted', { detail: { reason: 'credits' } })))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:credits-exhausted', { detail: { reason: 'credits' } })))
       await expectRisk(['m-credits-plans'], 'paid')
       await expectRisk(['m-credits-not-now'], null)
       expect(await layout(page)).toEqual(CLEAN)
@@ -2053,7 +2053,7 @@ for (const size of SIZES) {
       // Pick it: saved where reading aloud in the chat looks it up, and it survives a reload.
       await list.locator('[data-m-id="Daniel"]').tap()
       await expect(list.locator('[data-m-id="Daniel"]')).toHaveAttribute('aria-checked', 'true')
-      const saved = () => page.evaluate(() => (JSON.parse(localStorage.getItem('locally-uncensored-voice') ?? '{}') as { state?: { ttsVoice?: string } }).state?.ttsVoice)
+      const saved = () => page.evaluate(() => (JSON.parse(localStorage.getItem('pny-assistant-voice') ?? '{}') as { state?: { ttsVoice?: string } }).state?.ttsVoice)
       await expect.poll(saved).toBe('Daniel')
       await openShell(page, { route: '/settings/voice' })
       await expect(page.getByTestId('m-settings-voice-phone-list').locator('[data-m-id="Daniel"]')).toHaveAttribute('aria-checked', 'true')
@@ -2130,7 +2130,7 @@ for (const size of SIZES) {
       // The system voice: the switch says what it changes, and writes the key the chat reads.
       const system = page.getByTestId('m-settings-voice-system')
       if ((await system.count()) > 0) {
-        const pref = () => page.evaluate(() => (JSON.parse(localStorage.getItem('lu-mobile-settings-prefs') ?? '{}') as { state?: { systemVoiceFallback?: boolean } }).state?.systemVoiceFallback)
+        const pref = () => page.evaluate(() => (JSON.parse(localStorage.getItem('pny-mobile-settings-prefs') ?? '{}') as { state?: { systemVoiceFallback?: boolean } }).state?.systemVoiceFallback)
         const allowed = () => page.evaluate(async () => (((await import(/* @vite-ignore */ '/src/lib/mobile-prefs.ts' as string)) as typeof import('../../src/lib/mobile-prefs'))).systemVoiceFallbackAllowed())
         await expect(system).toHaveAttribute('aria-checked', 'true')
         await expect(page.getByTestId('m-settings-voice-system-state')).toHaveText('While Cloud is off or does not answer, answers are read by the voice of this phone.')
@@ -2470,7 +2470,7 @@ for (const size of SIZES) {
         // Since r56 (18.10.2026, Option c) the Play build leaves the same models out, so it names no number either.
         const band = page.getByTestId('m-cloud-count')
         if (store !== 'open') {
-          await expect(band).toContainText('Chat, image and video models on LU hardware')
+          await expect(band).toContainText('Chat, image and video models on PNY hardware')
           expect(await band.innerText()).not.toMatch(/\d/)
         } else {
           await expect(band.getByTestId('m-cloud-count-total')).toHaveText(/^\d+$/)
@@ -2510,7 +2510,7 @@ for (const size of SIZES) {
         if (store === 'appstore') expect(await page.getByTestId('m-account-screen').innerText()).not.toMatch(WORDS)
 
         // Credits empty.
-        await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:credits-exhausted', { detail: { reason: 'credits' } })))
+        await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:credits-exhausted', { detail: { reason: 'credits' } })))
         const sheet = page.getByTestId('m-account-credits-empty')
         await expect(sheet).toContainText("You're out of credits")
         await expect(page.getByTestId('m-credits-plans')).toHaveCount(links ? 1 : 0)
@@ -2527,7 +2527,7 @@ for (const size of SIZES) {
         await page.evaluate(async () => {
           const { useModelStore } = ((await import(/* @vite-ignore */ '/src/stores/modelStore.ts' as string)) as typeof import('../../src/stores/modelStore'))
           const { nav } = ((await import(/* @vite-ignore */ '/src/mobile/nav/index.ts' as string)) as typeof import('../../src/mobile/nav/index'))
-          const model = { name: 'lu-cloud::e2e-large', provider: 'lu-cloud', providerName: 'LU Cloud', model: 'e2e-large', size: 0, type: 'text' }
+          const model = { name: 'pny-cloud::e2e-large', provider: 'pny-cloud', providerName: 'LU Cloud', model: 'e2e-large', size: 0, type: 'text' }
           // The model list is read again whenever the account changes. The row of this test is put back each time.
           // The chosen model stays what the mode allows; the sheet is asked about this row by name.
           const put = () => {
@@ -2546,7 +2546,7 @@ for (const size of SIZES) {
         await expect(page.getByTestId('m-price-plans')).toHaveCount(links ? 1 : 0)
         await expect(page.getByTestId('m-price-plans-text')).toHaveCount(text ? 1 : 0)
         if (text) await expect(page.getByTestId('m-price-plans-text')).toHaveText('Plans and credits are available on lu-labs.ai.')
-        if (store === 'appstore') expect(await price.innerText()).not.toMatch(/bought|pack|\bplans?\b|pricing|renew|lu-labs\.ai/i)
+        if (store === 'appstore') expect(await price.innerText()).not.toMatch(/bought|pack|\bplans?\b|pricing|renew|pny-labs\.ai/i)
         expect(await layout(page)).toEqual(CLEAN)
         if (links) {
           await page.getByTestId('m-price-plans').tap()
@@ -2602,7 +2602,7 @@ for (const size of SIZES) {
         await expect(expired).toBeVisible()
         await expect(page.getByTestId('m-session-signin')).toBeVisible()
         await expect(page.getByTestId('m-session-on-device')).toBeVisible()
-        expect(await expired.innerText()).not.toMatch(/bought|pack|\bplans?\b|pricing|renew|credits|lu-labs\.ai/i)
+        expect(await expired.innerText()).not.toMatch(/bought|pack|\bplans?\b|pricing|renew|credits|pny-labs\.ai/i)
         await expect(expired.getByRole('button', { name: /plan|credit|pricing/i })).toHaveCount(0)
         expect(await layout(page)).toEqual(CLEAN)
         expect(backend.calls.filter((c) => c.startsWith('UNMOCKED'))).toEqual([])
@@ -2686,12 +2686,12 @@ test.describe('settings, sign in through the browser', () => {
     // The provider page went to the system browser, with the app link as the way back.
     const link = (await opened(page)).find((l) => l.startsWith(`${AUTH}/auth/v1/authorize`)) ?? ''
     expect(link).toContain('provider=google')
-    expect(decodeURIComponent(link)).toContain('redirect_to=lu://oauth/callback')
+    expect(decodeURIComponent(link)).toContain('redirect_to=pny://oauth/callback')
     expect(link).toContain('code_challenge=')
 
     // The system hands the link to the app. The user started this sign in a moment ago, so it is finished without a second question.
     expect(backend.calls.some((c) => c.includes('grant_type=pkce'))).toBe(false)
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://oauth/callback?code=mock-oauth-code' } })))
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://oauth/callback?code=mock-oauth-code' } })))
     await expect(page.getByTestId('m-account-signedin')).toBeVisible()
     await expect(page.getByTestId('m-sheet-link-offer')).toHaveCount(0)
     await expect(page.getByTestId('m-account-email-shown')).toHaveText(EMAIL)
@@ -2700,18 +2700,18 @@ test.describe('settings, sign in through the browser', () => {
   })
 
   // Round 43: the account server led the browser to the website instead of back into the app (check on the Android phone, 15.10.2026).
-  test('back in LU by hand and no link came: one sentence with "Try again", the wait ends, email and password stay right there', async ({ page }) => {
+  test('back in PNY by hand and no link came: one sentence with "Try again", the wait ends, email and password stay right there', async ({ page }) => {
     const backend = freshBackend()
     await mockBackend(page, backend)
     await openShell(page, { route: '/settings/account' })
     await page.getByTestId('m-account-google').tap()
     await expect(page.getByTestId('m-account-oauth-waiting')).toContainText('Waiting for your browser.')
     await page.evaluate(() => {
-      window.dispatchEvent(new Event('lu:background'))
-      window.dispatchEvent(new Event('lu:foreground'))
+      window.dispatchEvent(new Event('pny:background'))
+      window.dispatchEvent(new Event('pny:foreground'))
     })
     const box = page.getByTestId('m-account-oauth-not-back')
-    await expect(box).toHaveText(/Sign-in did not come back to LU\. Try again, or sign in with your email and password\./)
+    await expect(box).toHaveText(/Sign-in did not come back to PNY\. Try again, or sign in with your email and password\./)
     await expect(page.getByTestId('m-account-oauth-waiting')).toHaveCount(0)
     await expect(page.getByTestId('m-account-google')).not.toHaveAttribute('aria-busy', 'true')
     await expect(page.getByTestId('m-account-email')).toBeVisible()
@@ -2722,27 +2722,27 @@ test.describe('settings, sign in through the browser', () => {
     await page.getByTestId('m-account-oauth-not-back-retry').tap()
     await expect(box).toHaveCount(0)
     await expect(page.getByTestId('m-account-oauth-waiting')).toBeVisible()
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://oauth/callback?code=mock-oauth-code' } })))
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://oauth/callback?code=mock-oauth-code' } })))
     await expect(page.getByTestId('m-account-signedin')).toBeVisible()
   })
 
-  test('back in LU together with the link: signed in, and no word about a link that did not come', async ({ page }) => {
+  test('back in PNY together with the link: signed in, and no word about a link that did not come', async ({ page }) => {
     const backend = freshBackend()
     await mockBackend(page, backend)
     await openShell(page, { route: '/settings/account' })
     await page.getByTestId('m-account-github').tap()
     await expect(page.getByTestId('m-account-oauth-waiting')).toBeVisible()
     await page.evaluate(() => {
-      window.dispatchEvent(new Event('lu:background'))
-      window.dispatchEvent(new Event('lu:foreground'))
-      window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://oauth/callback?code=mock-oauth-code' } }))
+      window.dispatchEvent(new Event('pny:background'))
+      window.dispatchEvent(new Event('pny:foreground'))
+      window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://oauth/callback?code=mock-oauth-code' } }))
     })
     await expect(page.getByTestId('m-account-signedin')).toBeVisible()
     await page.waitForTimeout(2500)
     await expect(page.getByTestId('m-account-oauth-not-back')).toHaveCount(0)
   })
 
-  test('Forgot password: back in LU and the link of the mail did not come, the sheet asks and offers "Try again"', async ({ page }) => {
+  test('Forgot password: back in PNY and the link of the mail did not come, the sheet asks and offers "Try again"', async ({ page }) => {
     const backend = freshBackend()
     await mockBackend(page, backend)
     await openShell(page, { route: '/settings/account' })
@@ -2751,10 +2751,10 @@ test.describe('settings, sign in through the browser', () => {
     await page.getByTestId('m-account-reset-send').tap()
     await expect(page.getByTestId('m-account-reset-sent')).toBeVisible()
     await page.evaluate(() => {
-      window.dispatchEvent(new Event('lu:background'))
-      window.dispatchEvent(new Event('lu:foreground'))
+      window.dispatchEvent(new Event('pny:background'))
+      window.dispatchEvent(new Event('pny:foreground'))
     })
-    await expect(page.getByTestId('m-account-reset-not-back')).toContainText('Did the link open a web page instead of LU?')
+    await expect(page.getByTestId('m-account-reset-not-back')).toContainText('Did the link open a web page instead of PNY?')
     expect(await layout(page)).toEqual(CLEAN)
     const asked = () => backend.calls.filter((c) => c.startsWith('POST auth/auth/v1/recover')).length
     const before = asked()
@@ -2808,14 +2808,14 @@ test.describe('settings, sign in through the browser', () => {
     await expect(page.getByTestId('m-account-reset-sent')).toContainText('If this address has an account, an email is on its way.')
     // The mail leads back into this app, not to a website.
     const asked = backend.calls.find((c) => c.startsWith('POST auth/auth/v1/recover')) ?? ''
-    expect(decodeURIComponent(asked)).toContain('redirect_to=lu://oauth/callback')
+    expect(decodeURIComponent(asked)).toContain('redirect_to=pny://oauth/callback')
     expect(await opened(page)).toEqual([])
     await page.getByTestId('m-account-reset-done').tap()
     await expect(page.getByTestId('m-sheet-settings-forgot-password')).toHaveCount(0)
     await expect(page.getByTestId('m-account-state')).toHaveAttribute('data-state', 'signed-out')
 
     // The user taps the link in the mail. The system hands it to the app.
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://oauth/callback?code=mock-oauth-code' } })))
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://oauth/callback?code=mock-oauth-code' } })))
     const sheet = page.getByTestId('m-sheet-settings-new-password')
     await expect(sheet).toBeVisible()
     await expect(page.getByTestId('m-sheet-link-offer')).toHaveCount(0)
@@ -2857,7 +2857,7 @@ test.describe('settings, sign in through the browser', () => {
     await page.getByTestId('m-account-reset-send').tap()
     await expect(page.getByTestId('m-account-reset-sent')).toBeVisible()
     // The link comes back while the sheet of the request is still open.
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://oauth/callback?code=mock-oauth-code' } })))
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://oauth/callback?code=mock-oauth-code' } })))
     const sheet = page.getByTestId('m-sheet-settings-new-password')
     await expect(sheet).toBeVisible()
     await expect(sheet).toContainText('Without a new password the old one stays.')
@@ -2869,7 +2869,7 @@ test.describe('settings, sign in through the browser', () => {
     await expect(page.getByTestId('m-account-signedin')).toBeVisible()
     // The same link a second time does nothing: no second sheet, no second exchange.
     const exchanges = backend.calls.filter((c) => c.includes('grant_type=pkce')).length
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://oauth/callback?code=mock-oauth-code' } })))
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://oauth/callback?code=mock-oauth-code' } })))
     await page.waitForTimeout(600)
     await expect(sheet).toHaveCount(0)
     expect(backend.calls.filter((c) => c.includes('grant_type=pkce')).length).toBe(exchanges)
@@ -2925,7 +2925,7 @@ test.describe('settings, sign in through the browser', () => {
     expect(await layout(page), 'reset sent').toEqual(CLEAN)
 
     // Choose a new password, opened by the link of the mail.
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://oauth/callback?code=mock-oauth-code' } })))
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://oauth/callback?code=mock-oauth-code' } })))
     await expect(page.getByTestId('m-sheet-settings-new-password')).toBeVisible()
     await page.getByTestId('m-account-new-password').fill('short')
     await page.getByTestId('m-account-new-password-save').tap()
@@ -2970,7 +2970,7 @@ test.describe('settings, sign in through the browser', () => {
     await expect(page.getByTestId('m-account-google')).toBeEnabled()
 
     // A sign in link that is not the callback is no offer at all: no sheet, nothing is exchanged (review N3).
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://auth?code=mock-oauth-code' } })))
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://auth?code=mock-oauth-code' } })))
     await page.waitForTimeout(300)
     await expect(page.getByTestId('m-sheet-link-offer')).toHaveCount(0)
     await expect(page.getByTestId('m-account-state')).toHaveAttribute('data-state', 'signed-out')
@@ -2979,7 +2979,7 @@ test.describe('settings, sign in through the browser', () => {
     // A code the server refuses, while the page waits for the browser: the wait ends with the reason.
     await page.getByTestId('m-account-google').tap()
     await expect(page.getByTestId('m-account-oauth-waiting')).toBeVisible()
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://oauth/callback?code=some-other-code' } })))
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://oauth/callback?code=some-other-code' } })))
     await expect(page.getByTestId('m-account-oauth-waiting')).toHaveCount(0)
     await expect(page.getByTestId('m-account-state')).toHaveAttribute('data-state', 'signed-out')
     await expect(page.getByTestId('m-sheet-link-offer')).toHaveCount(0)
@@ -3009,10 +3009,10 @@ test.describe('settings, Continue with Google and GitHub through the native laye
         const record = await phone(page)
         // One sheet, for the page of the provider, waiting for the scheme of the app.
         expect(record.webAuth).toHaveLength(1)
-        expect(record.webAuth[0].callbackScheme).toBe('lu')
+        expect(record.webAuth[0].callbackScheme).toBe('pny')
         expect(record.webAuth[0].url).toContain(`${AUTH}/auth/v1/authorize`)
         expect(record.webAuth[0].url).toContain(`provider=${provider}`)
-        expect(decodeURIComponent(record.webAuth[0].url)).toContain('redirect_to=lu://oauth/callback')
+        expect(decodeURIComponent(record.webAuth[0].url)).toContain('redirect_to=pny://oauth/callback')
         expect(record.webAuth[0].url).toContain('code_challenge=')
         // No browser, no shell plugin, no window: the app was never left.
         expect(record.external).toEqual([])
@@ -3076,7 +3076,7 @@ test.describe('settings, Continue with Google and GitHub through the native laye
       expect(record.external[0]).toContain('provider=github')
       expect(record.calls).not.toContain('plugin:shell|open')
       // The link comes back through the system and finishes the sign-in.
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://oauth/callback?code=mock-oauth-code' } })))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://oauth/callback?code=mock-oauth-code' } })))
       await expect(page.getByTestId('m-account-signedin')).toBeVisible()
     })
   })
@@ -3093,11 +3093,11 @@ test.describe('settings, Continue with Google and GitHub through the native laye
       const record = await phone(page)
       expect(record.external).toHaveLength(1)
       expect(record.external[0]).toContain('provider=google')
-      expect(decodeURIComponent(record.external[0])).toContain('redirect_to=lu://oauth/callback')
+      expect(decodeURIComponent(record.external[0])).toContain('redirect_to=pny://oauth/callback')
       expect(record.webAuth).toEqual([])
       expect(record.calls).not.toContain('plugin:shell|open')
       expect(await opened(page)).toEqual([])
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://oauth/callback?code=mock-oauth-code' } })))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://oauth/callback?code=mock-oauth-code' } })))
       await expect(page.getByTestId('m-account-signedin')).toBeVisible()
     })
 
@@ -3293,8 +3293,8 @@ test.describe('settings, Sign in with Apple on an iPhone', () => {
     expect(await layout(page)).toEqual(CLEAN)
 
     await page.getByTestId('m-account-delete-without-apple').tap()
-    await expect(page.getByTestId('m-account-delete-apple-left')).toContainText('Your account is deleted. LU could not end Sign in with Apple for it.')
-    await expect(page.getByTestId('m-account-delete-apple-left')).toContainText('Sign in with Apple, and remove LU.')
+    await expect(page.getByTestId('m-account-delete-apple-left')).toContainText('Your account is deleted. PNY could not end Sign in with Apple for it.')
+    await expect(page.getByTestId('m-account-delete-apple-left')).toContainText('Sign in with Apple, and remove PNY.')
     expect(cloudCalls(backend)).toEqual(['POST cloud/api/account/delete'])
     expect(backend.deleted).toBe(true)
     expect(await layout(page)).toEqual(CLEAN)
@@ -3311,7 +3311,7 @@ test.describe('settings, Sign in with Apple on an iPhone', () => {
       const backend = freshBackend(over)
       await startPhone(page, backend, opts)
       await signInWithAppleAndAskToDelete(page)
-      await expect(page.getByTestId('m-account-delete-apple-left')).toContainText('LU could not end Sign in with Apple for it.')
+      await expect(page.getByTestId('m-account-delete-apple-left')).toContainText('PNY could not end Sign in with Apple for it.')
       await expect(page.getByTestId('m-toast-account-deleted')).toHaveCount(0)
       expect(backend.appleCodes).toEqual(['mock-apple-code-2'])
       expect(backend.deleted).toBe(true)
@@ -3417,7 +3417,7 @@ function installPhone(opts: PhoneMock): void {
   const router = (cmd: string, args: any): Promise<unknown> => {
     record.calls.push(cmd)
     switch (cmd) {
-      case 'plugin:lu-native|device_info':
+      case 'plugin:pny-native|device_info':
         return Promise.resolve({
           platform: 'android',
           model: 'Pixel 8',
@@ -3436,7 +3436,7 @@ function installPhone(opts: PhoneMock): void {
           modelsDir: '/data/models',
         })
       // "Sign in with Apple" as AppleSignIn.swift answers: Apple writes the SHA-256 of the nonce into the token.
-      case 'plugin:lu-native|apple_sign_in': {
+      case 'plugin:pny-native|apple_sign_in': {
         if (!opts.apple) return Promise.reject('Command apple_sign_in not found')
         record.apple.push(String(args?.nonce ?? ''))
         if (opts.apple === 'closed') return Promise.resolve({ cancelled: true })
@@ -3451,14 +3451,14 @@ function installPhone(opts: PhoneMock): void {
         })
       }
       // The sign-in sheet of the system as WebAuth.swift answers: the link the page ended on, or cancelled.
-      case 'plugin:lu-native|web_auth': {
-        if (!opts.webAuth) return Promise.reject('Command plugin:lu-native|web_auth not found')
+      case 'plugin:pny-native|web_auth': {
+        if (!opts.webAuth) return Promise.reject('Command plugin:pny-native|web_auth not found')
         record.webAuth.push({ url: String(args?.url ?? ''), callbackScheme: String(args?.callbackScheme ?? '') })
         if (opts.webAuth === 'closed') return Promise.resolve({ cancelled: true })
         if (opts.webAuth === 'fail' || (opts.webAuth === 'fail-once' && record.webAuth.length === 1)) return Promise.reject('The sign-in page could not be shown. Try again.')
-        return Promise.resolve({ cancelled: false, url: 'lu://oauth/callback?code=mock-oauth-code' })
+        return Promise.resolve({ cancelled: false, url: 'pny://oauth/callback?code=mock-oauth-code' })
       }
-      case 'plugin:lu-native|open_external':
+      case 'plugin:pny-native|open_external':
         if (!opts.openExternal) return Promise.resolve(0)
         record.external.push(String(args?.url ?? ''))
         if (opts.openExternal === 'fail') return Promise.reject('No app on this phone can open this link.')
@@ -3468,13 +3468,13 @@ function installPhone(opts: PhoneMock): void {
         return Promise.reject('Scoped shell IO error: No such file or directory (os error 2)')
       case 'read_log_tail':
         if (opts.log === 'fail') return Promise.reject('log file is locked')
-        return Promise.resolve({ file: 'lu.log', text: '12:00:01 INFO engine started\n12:00:05 WARN slow answer from the mock', lineCount: 2, truncated: true, lastCrash: '2026-10-07 09:15 panic in mock_module' })
-      case 'plugin:lu-native|share_file':
+        return Promise.resolve({ file: 'pny.log', text: '12:00:01 INFO engine started\n12:00:05 WARN slow answer from the mock', lineCount: 2, truncated: true, lastCrash: '2026-10-07 09:15 panic in mock_module' })
+      case 'plugin:pny-native|share_file':
         record.shared.push(args ?? {})
         return Promise.resolve({ presented: true })
-      case 'plugin:lu-native|tts_voices':
+      case 'plugin:pny-native|tts_voices':
         return Promise.resolve({ available: (opts.voices ?? []).length > 0, voices: opts.voices ?? [] })
-      case 'plugin:lu-native|tts_speak': {
+      case 'plugin:pny-native|tts_speak': {
         if ((opts.voices ?? []).length === 0) return Promise.reject('This phone has no voice for reading aloud. Install a text to speech engine in the system settings.')
         record.spoken.push(args ?? {})
         const id = `tts-${record.spoken.length}`
@@ -3482,18 +3482,18 @@ function installPhone(opts: PhoneMock): void {
         setTimeout(() => emit('tts-end', { id, stopped: false }), 120)
         return Promise.resolve({ id })
       }
-      case 'plugin:lu-native|tts_stop':
+      case 'plugin:pny-native|tts_stop':
         return Promise.resolve({ ok: true })
-      case 'plugin:lu-native|save_to_files':
+      case 'plugin:pny-native|save_to_files':
         if (opts.save === 'missing') return Promise.reject('Command save_to_files not found')
         record.saved.push(args ?? {})
-        return Promise.resolve(opts.save === 'closed' ? { saved: false } : { saved: true, uri: 'content://documents/lu-chats.json' })
+        return Promise.resolve(opts.save === 'closed' ? { saved: false } : { saved: true, uri: 'content://documents/pny-chats.json' })
       case 'save_to_device':
         return Promise.reject('Command save_to_device not found')
-      case 'plugin:lu-native|write_temp_file':
+      case 'plugin:pny-native|write_temp_file':
         record.temp.push(args ?? {})
-        return Promise.resolve({ path: '/cache/share/lu-file.txt', bytes: 1 })
-      case 'plugin:lu-native|delete_temp_file':
+        return Promise.resolve({ path: '/cache/share/pny-file.txt', bytes: 1 })
+      case 'plugin:pny-native|delete_temp_file':
         return Promise.resolve(true)
       case 'backup_stores':
         record.backups.push(String(args?.data ?? ''))
@@ -3593,7 +3593,7 @@ test.describe('settings in the installed app (mocked native layer)', () => {
       await expect(page.getByTestId('m-settings-troubleshooting-diag-memory-free')).toContainText('3')
       await expect(page.getByTestId('m-settings-troubleshooting-diag-storage-free')).toContainText('40')
       await expect(page.getByTestId('m-settings-troubleshooting-diag-text-size')).toContainText('130')
-      // N16: one sum of what LU keeps, split into models and the rest. The mocked phone has no model installed.
+      // N16: one sum of what PNY keeps, split into models and the rest. The mocked phone has no model installed.
       await expect(page.getByTestId('m-settings-troubleshooting-diag-storage-used')).toContainText(/Models 0 B, chats and files \d/)
       // What the phone reports is shown. Nothing reads "Not available", and nothing sends the user to "the installed app": this is it.
       const text = await diag.innerText()
@@ -3608,9 +3608,9 @@ test.describe('settings in the installed app (mocked native layer)', () => {
       await expect(page.getByTestId('m-toast-log-shared')).toBeVisible()
       const record = await phone(page)
       expect(record.calls).toContain('read_log_tail')
-      expect(record.calls).toContain('plugin:lu-native|share_file')
+      expect(record.calls).toContain('plugin:pny-native|share_file')
       const sent = sharedText(record)
-      expect(sent).toContain('LU diagnostics report')
+      expect(sent).toContain('PNY diagnostics report')
       expect(sent).toContain('App log')
       expect(sent).toContain('12:00:01 INFO engine started')
       expect(sent).toContain('12:00:05 WARN slow answer from the mock')
@@ -3631,7 +3631,7 @@ test.describe('settings in the installed app (mocked native layer)', () => {
     await expect(page.getByTestId('m-toast-log-shared')).toBeVisible()
     const sent = sharedText(await phone(page))
     expect(sent).toContain('The log file of the app could not be read here.')
-    expect(sent).toContain('Errors since LU was opened')
+    expect(sent).toContain('Errors since PNY was opened')
   })
 
   test('H2 Android: no speechSynthesis in the WebView, the voices come from the native layer and can be heard', async ({ page }) => {
@@ -3673,7 +3673,7 @@ test.describe('settings in the installed app (mocked native layer)', () => {
     await list.locator('[data-m-id="en-us-x-sfg-local"]').tap()
     await expect(list.locator('[data-m-id="en-us-x-sfg-local"]')).toHaveAttribute('aria-checked', 'true')
     await expect(page.getByTestId('m-settings-voice-phone-failed')).toHaveCount(0)
-    expect((await phone(page)).calls).toContain('plugin:lu-native|tts_voices')
+    expect((await phone(page)).calls).toContain('plugin:pny-native|tts_voices')
   })
 
   test('H2: a phone without a speech engine and without speechSynthesis is the only one told "no voice installed"', async ({ page }) => {
@@ -3682,7 +3682,7 @@ test.describe('settings in the installed app (mocked native layer)', () => {
     await openShell(page, { route: '/settings/voice' })
     await expect(page.getByTestId('m-settings-voice-phone')).toHaveAttribute('data-source', 'none')
     await expect(page.getByTestId('m-settings-voice-phone-none')).toContainText('This phone has no voice installed.')
-    expect((await phone(page)).calls).toContain('plugin:lu-native|tts_voices')
+    expect((await phone(page)).calls).toContain('plugin:pny-native|tts_voices')
     expect((await phone(page)).spoken).toHaveLength(0)
   })
 
@@ -3695,21 +3695,21 @@ test.describe('settings in the installed app (mocked native layer)', () => {
 
     await page.getByTestId('m-settings-data-backup-save').tap()
     const note = page.getByTestId('m-settings-data-backup-note')
-    await expect(note).toContainText(/Backup of 2 chats saved as lu-chats-\d{4}-\d{2}-\d{2}-2\.json in the folder you picked\./)
+    await expect(note).toContainText(/Backup of 2 chats saved as pny-chats-\d{4}-\d{2}-\d{2}-2\.json in the folder you picked\./)
     await expect(note).toContainText('tap Restore from a backup file and pick that file')
     await expect(page.getByTestId('m-settings-data-backup-note-text')).toHaveAttribute('data-ok', 'yes')
     await expect(page.getByTestId('m-toast-backup-done')).toHaveText('Backup of 2 chats saved')
     const record = await phone(page)
-    expect(record.calls).toContain('plugin:lu-native|save_to_files')
-    expect(record.calls).not.toContain('plugin:lu-native|share_file')
+    expect(record.calls).toContain('plugin:pny-native|save_to_files')
+    expect(record.calls).not.toContain('plugin:pny-native|share_file')
     expect(record.saved).toHaveLength(1)
-    expect(String(record.saved[0].filename)).toMatch(/^lu-chats-.*-2\.json$/)
+    expect(String(record.saved[0].filename)).toMatch(/^pny-chats-.*-2\.json$/)
     expect(await layout(page)).toEqual(CLEAN)
 
     // Sharing stays possible next to it, and says that the place is the choice of the other app.
     await page.getByTestId('m-settings-data-backup').tap()
     await expect(note).toContainText('handed to the share sheet')
-    expect((await phone(page)).calls).toContain('plugin:lu-native|share_file')
+    expect((await phone(page)).calls).toContain('plugin:pny-native|share_file')
   })
 
   test('M8 the save dialog closed without a folder: nothing is claimed', async ({ page }) => {
@@ -3748,7 +3748,7 @@ test.describe('settings in the installed app (mocked native layer)', () => {
     await page.getByTestId('m-settings-provider-key-save').tap()
     await expect(page.getByTestId('m-settings-provider-state')).toHaveAttribute('data-key', 'saved')
     // The premise of this test: without secure storage the encoded key really sits in the storage of the app.
-    expect(await persisted(page, 'lu-providers')).toContain(ENCODED)
+    expect(await persisted(page, 'pny-providers')).toContain(ENCODED)
     // A search key in the chat settings, as plain text.
     await page.evaluate(async () => {
       const { useSettingsStore } = ((await import(/* @vite-ignore */ '/src/stores/settingsStore.ts' as string)) as typeof import('../../src/stores/settingsStore'))
@@ -3778,15 +3778,15 @@ test.describe('settings in the installed app (mocked native layer)', () => {
     }
     const last = JSON.parse(record.backups.at(-1) ?? '{}') as Record<string, string>
     // The phone settings are part of it.
-    expect(last['lu-mobile-theme']).toBe('light')
-    expect(JSON.parse(last['lu-mobile-settings-prefs']).state.switchCounter).toBe(false)
+    expect(last['pny-mobile-theme']).toBe('light')
+    expect(JSON.parse(last['pny-mobile-settings-prefs']).state.switchCounter).toBe(false)
     // The provider keeps its entry, without the key.
-    const providers = JSON.parse(last['lu-providers']) as { state: { providers: Record<string, { apiKey?: string; baseUrl?: string }> } }
+    const providers = JSON.parse(last['pny-providers']) as { state: { providers: Record<string, { apiKey?: string; baseUrl?: string }> } }
     const entries = Object.values(providers.state.providers)
     expect(entries.some((entry) => (entry.baseUrl ?? '').includes('groq'))).toBe(true)
     expect(entries.map((entry) => entry.apiKey ?? '').filter(Boolean)).toEqual([])
     // And the app itself still has the key: leaving it out of the backup took nothing away.
-    expect(await persisted(page, 'lu-providers')).toContain(ENCODED)
+    expect(await persisted(page, 'pny-providers')).toContain(ENCODED)
   })
 
   test('A custom endpoint on any https host: "Test connection" goes through the native layer, which the page policy does not block', async ({ page }) => {
@@ -3812,7 +3812,7 @@ test.describe('settings in the installed app (mocked native layer)', () => {
     // Switched on, its models are in the model list of the app (audit 1.3, 1.6, 15.8: a provider that is saved is also used).
     await page.getByTestId('m-settings-provider-use').tap()
     await expect(page.getByTestId('m-settings-provider-state')).toHaveAttribute('data-enabled', 'yes')
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu-models-refresh')))
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny-models-refresh')))
     await expect
       .poll(() =>
         page.evaluate(async () => {
@@ -3829,7 +3829,7 @@ test.describe('settings in the installed app (mocked native layer)', () => {
 
 // Screenshots of every page and sheet of the strand, for looking at them. Not part of a normal run.
 test.describe('settings screenshots', () => {
-  test.skip(!process.env.LU_SETTINGS_SHOTS, 'set LU_SETTINGS_SHOTS=1 to write the screenshots')
+  test.skip(!process.env.PNY_SETTINGS_SHOTS, 'set PNY_SETTINGS_SHOTS=1 to write the screenshots')
   test.use({ deviceScaleFactor: 1 })
 
   const VARIANTS = [
@@ -3974,14 +3974,14 @@ test.describe('settings screenshots', () => {
 
       // The sheets of the strand.
       await openShell(page, options)
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:credits-exhausted', { detail: { reason: 'credits' } })))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:credits-exhausted', { detail: { reason: 'credits' } })))
       await shot('30-credits-sheet')
       await sheet('session')
       await shot('31-session-sheet')
       await sheet('price')
       await shot('32-price-sheet')
       await open('/dev/routes')
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://auth?code=mock-oauth-code' } })))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://auth?code=mock-oauth-code' } })))
       await shot('33-link-offer-sheet')
 
       // Account states that need another backend answer.

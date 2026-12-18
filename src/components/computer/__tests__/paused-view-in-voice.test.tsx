@@ -57,7 +57,7 @@ afterEach(() => {
 describe('the paused view during a voice session', () => {
   it('shows a thought of the model as the folded thinking block, not as text', () => {
     render(createElement(ComputerSurface))
-    const view = screen.getByRole('alertdialog', { name: 'LU has paused' })
+    const view = screen.getByRole('alertdialog', { name: 'PNY has paused' })
     const activity = within(view).getByTestId('computer-activity')
     const thoughts = activity.querySelectorAll('[data-role="thought"]')
     expect(thoughts).toHaveLength(1)
@@ -93,9 +93,9 @@ describe('the paused view during a voice session', () => {
 
   it('says how the pause came about: by the hand, or because the user asked by voice', () => {
     render(createElement(ComputerSurface))
-    expect(screen.getByRole('alertdialog').textContent).toContain('You moved the mouse or pressed a key. LU does nothing until you choose.')
+    expect(screen.getByRole('alertdialog').textContent).toContain('You moved the mouse or pressed a key. PNY does nothing until you choose.')
     act(() => { useComputerStore.setState({ pauseAsked: true }) })
-    expect(screen.getByRole('alertdialog').textContent).toContain('You asked LU to wait. LU does nothing until you choose.')
+    expect(screen.getByRole('alertdialog').textContent).toContain('You asked PNY to wait. PNY does nothing until you choose.')
     expect(screen.getByRole('alertdialog').textContent).not.toContain('You moved the mouse')
     // The next pause is not marked as asked for.
     act(() => { useComputerStore.getState().setPaused(false) })

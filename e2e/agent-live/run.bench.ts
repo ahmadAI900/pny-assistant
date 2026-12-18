@@ -9,20 +9,20 @@ import { seedOnboardingDone } from '../support/cloud-mock'
 import { appModules, type AppWindow } from '../support/ui'
 import { TASKS, type BenchTask } from './tasks'
 
-const HOME = process.env.LU_BENCH_HOME!
-const OUT = process.env.LU_BENCH_OUT || join(HOME, 'out')
-const LABEL = process.env.LU_BENCH_LABEL || 'run'
-const MODELS = (process.env.LU_BENCH_MODELS || '').split(',').map((s) => s.trim()).filter(Boolean)
-const WANTED = (process.env.LU_BENCH_TASKS || '').split(',').map((s) => s.trim()).filter(Boolean)
-const RUNS = Number(process.env.LU_BENCH_RUNS) || 1
-const RUN_MS = Number(process.env.LU_BENCH_RUN_MS) || 10 * 60_000
+const HOME = process.env.PNY_BENCH_HOME!
+const OUT = process.env.PNY_BENCH_OUT || join(HOME, 'out')
+const LABEL = process.env.PNY_BENCH_LABEL || 'run'
+const MODELS = (process.env.PNY_BENCH_MODELS || '').split(',').map((s) => s.trim()).filter(Boolean)
+const WANTED = (process.env.PNY_BENCH_TASKS || '').split(',').map((s) => s.trim()).filter(Boolean)
+const RUNS = Number(process.env.PNY_BENCH_RUNS) || 1
+const RUN_MS = Number(process.env.PNY_BENCH_RUN_MS) || 10 * 60_000
 /** Cloud mode: the picker lists LU Cloud models. Needs a signed-in session. */
-const CLOUD = process.env.LU_BENCH_CLOUD === '1'
-/** CA: LU's own engine (the bundled llama-server, same binary and flags) run as
+const CLOUD = process.env.PNY_BENCH_CLOUD === '1'
+/** CA: PNY's own engine (the bundled llama-server, same binary and flags) run as
  *  a test instance on its own port, e.g. http://127.0.0.1:18731/v1. The app
  *  reaches it through the same OpenAI-compatible slot the built-in engine
  *  uses; only the lifecycle is outside the app. Ollama stays off. */
-const ENGINE_URL = process.env.LU_BENCH_ENGINE_URL || ''
+const ENGINE_URL = process.env.PNY_BENCH_ENGINE_URL || ''
 
 const STORES = [
   '/src/stores/chatStore.ts',
@@ -139,7 +139,7 @@ async function seedApp(page: Page, task: BenchTask) {
     const convs = (sd.conversations ?? []).map((c, i) => {
       const at = now - c.daysAgo * 86_400_000
       return {
-        id: `seed-${i}-${at}`, title: c.title, model: 'seed', systemPrompt: '', mode: 'lu', createdAt: at, updatedAt: at,
+        id: `seed-${i}-${at}`, title: c.title, model: 'seed', systemPrompt: '', mode: 'pny', createdAt: at, updatedAt: at,
         messages: c.messages.map((m, j) => ({ id: `seed-${i}-${j}`, role: m.role, content: m.content, timestamp: at + j * 1000 })),
       }
     })

@@ -79,15 +79,15 @@ beforeEach(() => {
 describe('K5: der Installationspfad des Trainers erreicht den Aufruf', () => {
   it('THE FIX: ein eingetragener Pfad wird an installCharacterTrainer uebergeben', async () => {
     render(<SpecialControls intent="character" />)
-    const feld = await screen.findByPlaceholderText('e.g. D:\\LU-Trainer')
-    fireEvent.change(feld, { target: { value: '  D:\\LU-Trainer  ' } })
+    const feld = await screen.findByPlaceholderText('e.g. D:\\PNY-Trainer')
+    fireEvent.change(feld, { target: { value: '  D:\\PNY-Trainer  ' } })
     fireEvent.click(screen.getByRole('button', { name: 'Set up trainer' }))
-    expect(installCharacterTrainer).toHaveBeenCalledWith('D:\\LU-Trainer')
+    expect(installCharacterTrainer).toHaveBeenCalledWith('D:\\PNY-Trainer')
   })
 
   it('GEGENPROBE: ein leeres Feld traegt keinen Pfad weiter, der Standard bleibt', async () => {
     render(<SpecialControls intent="character" />)
-    await screen.findByPlaceholderText('e.g. D:\\LU-Trainer')
+    await screen.findByPlaceholderText('e.g. D:\\PNY-Trainer')
     fireEvent.click(screen.getByRole('button', { name: 'Set up trainer' }))
     expect(installCharacterTrainer).toHaveBeenCalledWith(undefined)
   })

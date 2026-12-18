@@ -128,7 +128,7 @@ const paramsVon = (route) => BEISPIEL_PARAMS[route] ?? Object.fromEntries([...ro
 
 // Jede Route: name, oeffne(d) stellt den Screen von einem beliebigen Zustand aus
 // her (der Sweep ruft es vor JEDEM Tipp). Reihenfolge in oeffneRoute: Testhaken
-// window.__LU_TEST__, sonst Tippweg, sonst (nur Vorschau) die Entwicklerseite.
+// window.__PNY_TEST__, sonst Tippweg, sonst (nur Vorschau) die Entwicklerseite.
 // Eine Route ohne Weg und ohne Haken wirft HakenFehlt, der Sweep meldet sie dann
 // als "nicht herstellbar" mit dem Grund aus OHNE_WEG.
 const seiten = tabelle.routen
@@ -156,7 +156,7 @@ const blaetter = tabelle.blaetter
   })
 
 export default {
-  pkg: process.env.APP_PKG ?? 'com.purpledoubled.locallyuncensored',
+  pkg: process.env.APP_PKG ?? 'com.purpledoubled.pnyassistant',
   urlFilter: process.env.APP_URL_FILTER ?? null,
 
   routen: [...seiten, ...blaetter],

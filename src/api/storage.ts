@@ -1,5 +1,5 @@
 /**
- * Settings → Storage: one folder for everything LU downloads and makes
+ * Settings → Storage: one folder for everything PNY downloads and makes
  * (Discord "Storage Management", 12.–17.10.2026). The rules live in Rust
  * (`commands/storage.rs`, `storage_move.rs`); this is the call surface.
  * Desktop only: the browser build has no files of its own to place.
@@ -60,7 +60,7 @@ export interface TreePlan {
 export type ItemGroup = 'models' | 'comfyModels' | 'gallery' | 'runtime'
 
 export interface ItemPlan {
-  /** `luEngine`, `modelFolder`, `comfy:<key>`, `gallery`, `runtime:<kind>`. */
+  /** `pnyEngine`, `modelFolder`, `comfy:<key>`, `gallery`, `runtime:<kind>`. */
   id: string
   group: ItemGroup
   from: string
@@ -79,7 +79,7 @@ export interface StoragePlan {
   enoughSpace: boolean
   /** Why the move cannot start now. Choosing the folder for new files works anyway. */
   blocker: string | null
-  /** What LU stops for the move. */
+  /** What PNY stops for the move. */
   stops: string[]
   /** W69: planned as shared (asked for, or other computers found there). */
   shared: boolean

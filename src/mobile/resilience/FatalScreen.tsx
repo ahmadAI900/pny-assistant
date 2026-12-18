@@ -7,7 +7,7 @@
  * result of "Copy report" are states of this same screen.
  *
  * What it promises, and keeps:
- *   - Nothing is deleted. "Restart LU" loads the app again with everything
+ *   - Nothing is deleted. "Restart PNY" loads the app again with everything
  *     in place, after the chat that was being written has reached the disk.
  *   - "Copy report" puts the error and the device figures on the clipboard
  *     (lib/diagnostics.ts, buildDiagnosticsReport). No chat text is in it.
@@ -19,7 +19,7 @@
  * older than the chats on screen. A button that can lose data does not
  * belong on a screen that promises none is lost (wish in remote.md).
  *
- *   - **G4 Fehlerschirm.** Ersetzt die Shell, wenn sie nicht starten kann. "LU could not start." Ein Satz
+ *   - **G4 Fehlerschirm.** Ersetzt die Shell, wenn sie nicht starten kann. "PNY could not start." Ein Satz
  *     Grund. G4.1 "Try again", G4.2 "Restore from backup", G4.3 "Share log", G4.4 "Reset settings and
  *     restart".
  */
@@ -65,9 +65,9 @@ export function buildFatalReport(error: unknown): string {
   try {
     figures = buildDiagnosticsReport()
   } catch {
-    figures = 'LU diagnostics\nNot available'
+    figures = 'PNY diagnostics\nNot available'
   }
-  const head = ['LU error report', ...errorLines(error), whereItHappened()].filter((line) => line !== '')
+  const head = ['PNY error report', ...errorLines(error), whereItHappened()].filter((line) => line !== '')
   return [...head, '', figures].join('\n')
 }
 
@@ -86,7 +86,7 @@ export async function flushBeforeRestart(budgetMs: number = FLUSH_BUDGET_MS): Pr
 
 /**
  * `running` says the app had started when the error came (the boundary of the
- * shell). Then the title and the sentence say so: "LU could not start." is not
+ * shell). Then the title and the sentence say so: "PNY could not start." is not
  * true for an app the user was just using. One title at a time, never both.
  */
 export function FatalScreen({ error, running = false }: { error?: unknown; running?: boolean }) {

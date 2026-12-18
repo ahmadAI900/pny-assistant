@@ -9,14 +9,14 @@ import { mockModelsAnswer } from './support/chat-catalogue'
  * a picture needs (the thing is on screen), so the spec skips unless a folder
  * is named:
  *
- *   CI=1 LU_E2E_PORT=5311 LU_E2E_SHOT_DIR=/path/to/folder npx playwright test e2e/modellwahl-bilder.spec.ts
+ *   CI=1 PNY_E2E_PORT=5311 PNY_E2E_SHOT_DIR=/path/to/folder npx playwright test e2e/modellwahl-bilder.spec.ts
  *
  * Each state is written twice: the whole window, and the menu alone
  * (`-nur-menue`).
  */
 
-const OUT = process.env.LU_E2E_SHOT_DIR
-test.skip(!OUT, 'set LU_E2E_SHOT_DIR to write the pictures')
+const OUT = process.env.PNY_E2E_SHOT_DIR
+test.skip(!OUT, 'set PNY_E2E_SHOT_DIR to write the pictures')
 
 const OPTS: TauriMockOptions = {
   assistantReply: DEFAULT_ASSISTANT_REPLY,
@@ -147,7 +147,7 @@ for (const theme of ['dark', 'light'] as const) {
   test(`Create select, cloud, ${theme}`, async ({ page }) => {
     await bootIntoCloud(page, theme, { tierCatalog: true })
     const imageMenu = await openCreate(page, 'Image')
-    await expect(imageMenu.locator('.lu-picker-head').first()).toBeVisible()
+    await expect(imageMenu.locator('.pny-picker-head').first()).toBeVisible()
     await shoot(page, `create-cloud-bild-${theme}`, imageMenu)
     await page.keyboard.press('Escape')
     const videoMenu = await openCreate(page, 'Video')

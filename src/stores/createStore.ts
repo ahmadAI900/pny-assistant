@@ -1376,7 +1376,7 @@ function startTrainSteps(): number {
 
 export const useCreateStore = create<CreateState>()(
   persist(
-    // Explicit param/return types: LU compiles with `strict: true` (the web
+    // Explicit param/return types: PNY compiles with `strict: true` (the web
     // repo does not), and zustand v5's persist loses contextual typing of the
     // state-creator there — annotating restores set/get and setter types.
     (
@@ -2294,7 +2294,7 @@ export const useCreateStore = create<CreateState>()(
         // jeder Pfad, der einen Eintrag aus der Galerie wirft, gibt seine
         // blob-URL frei. Ein lokaler MLX-Clip, den eine Wolken-Hydrierung vom
         // Deckel schiebt, hielt seine Bytes sonst fuer den Rest der
-        // Fenster-Lebensdauer fest (lu-desktop-oom-persist).
+        // Fenster-Lebensdauer fest (pny-desktop-oom-persist).
         const { kept, dropped } = capGallery(merged)
         for (const g of dropped) releaseItemMedia(g)
         return dropped.length > 0 ? { gallery: kept, galleryNotice: GALLERY_TRIMMED_NOTICE } : { gallery: kept }
@@ -2498,7 +2498,7 @@ export const useCreateStore = create<CreateState>()(
         // persistence. Cloud items carry remoteUrl + jobId and re-sign lazily.
         //
         // 3.1.0 (C27): once the full list has its own IndexedDB key
-        // (lib/gallery-persist.ts) this is only the small copy an older LU
+        // (lib/gallery-persist.ts) this is only the small copy an older PNY
         // reads after a downgrade. Before that, and wherever IndexedDB cannot
         // be read, it is the whole (capped) list, as it always was.
         gallery: (galleryUncapped ? downgradeMirror(state.gallery) : state.gallery)

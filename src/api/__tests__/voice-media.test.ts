@@ -2,7 +2,7 @@
 // loop of the microphone before and after the connection, the settle tone on
 // the output, and the silence around the start of the first answer.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { LuVoiceMediaManager } from '../voice-media'
+import { PnyVoiceMediaManager } from '../voice-media'
 import { renderStartSound, START_SOUND_PEAK } from '../../lib/voice/start-sound'
 import { FIRST_SPEECH_GUARD_SECS, HELD_MIC_SECS, SETTLE_TONE_GAIN, SETTLE_TONE_HZ, SETTLE_TONE_SECS } from '../../lib/voice/mic-start'
 import { ECHO_TAIL_SECS, GATE_HOLD_SECS } from '../../lib/voice/mic-gate'
@@ -74,8 +74,8 @@ function speak(context: FakeContext, value = 0.5, samples = 512) {
   context.scripts.at(-1)!.onaudioprocess!({ inputBuffer: { getChannelData: () => block } })
 }
 
-async function opened(options: ConstructorParameters<typeof LuVoiceMediaManager>[0] = {}) {
-  const media = new LuVoiceMediaManager(options)
+async function opened(options: ConstructorParameters<typeof PnyVoiceMediaManager>[0] = {}) {
+  const media = new PnyVoiceMediaManager(options)
   const sent: Int16Array[] = []
   media.setUserAudioCallback((data) => sent.push(new Int16Array(data)))
   await media.initialize()
@@ -266,7 +266,7 @@ describe('the start of the first answer', () => {
 
 describe('what of the microphone a session hears (W52)', () => {
   const loud = (chunk: Int16Array) => chunk.some((sample) => sample !== 0)
-  async function live(gate: NonNullable<ConstructorParameters<typeof LuVoiceMediaManager>[0]>['gate']) {
+  async function live(gate: NonNullable<ConstructorParameters<typeof PnyVoiceMediaManager>[0]>['gate']) {
     const opened_ = await opened({ gate })
     await opened_.media.connect()
     opened_.media.sendHeld()

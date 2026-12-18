@@ -2,7 +2,7 @@
  * Der Cloud-Wechsel raeumt lokale Modelle weg. Ein laufender lokaler Zug darf
  * dabei nicht sterben.
  *
- * ── DER FUND (F3, lu-301/bau/leer2.md) ───────────────────────────────────────
+ * ── DER FUND (F3, pny-301/bau/leer2.md) ───────────────────────────────────────
  *
  * `AppShell.tsx` rief beim Wechsel in den Cloud-Modus bisher unbedingt
  * `offload_local_models`, das auf der Rust-Seite den Motor beendet
@@ -54,7 +54,7 @@
  * zu toeten. Der einzige Ausweg aus diesem Zustand ist Stop auf dem
  * haengenden Lauf selbst.
  *
- * Zweiter Preis (R2-4, lu-301/bau/review-offload2.md, Runde 2): beendet der
+ * Zweiter Preis (R2-4, pny-301/bau/review-offload2.md, Runde 2): beendet der
  * Nutzer die App, waehrend ein Entladen wartet, raeumt `shutdown_subprocesses`
  * nur die eigenen Kindprozesse des eingebauten Motors weg, nie ein
  * LM-Studio- oder Ollama-Modell, das dadurch nie entladen wird. Ollama holt

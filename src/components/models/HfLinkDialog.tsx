@@ -29,7 +29,7 @@ interface Props {
 }
 
 /**
- * The question a `locallyuncensored://open-model` link asks in Models,
+ * The question a `pnyassistant://open-model` link asks in Models,
  * Discover: this repository, this file, this size, download? Nothing starts
  * before the button, and the button waits a second after the question
  * changes, so a link fired while the user was clicking elsewhere cannot catch
@@ -61,7 +61,7 @@ export function HfLinkDialog({ link, onCancel, onConfirm, target }: Props) {
         }
         const choices = ggufChoicesFromTree(entries)
         if (choices.length === 0) {
-          setLoad({ state: 'failed', message: 'This repository has no GGUF model file. Locally Uncensored runs GGUF models.' })
+          setLoad({ state: 'failed', message: 'This repository has no GGUF model file. PNY Assistant runs GGUF models.' })
           return
         }
         const named = link.file ? choiceForFile(choices, link.file) : defaultChoice(choices, budgetBytes)

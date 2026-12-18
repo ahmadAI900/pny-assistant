@@ -14,9 +14,9 @@ import { readFileSync } from 'fs'
 import { join } from 'path'
 
 const read = (file: string) => readFileSync(join(process.cwd(), file), 'utf8')
-const downloads = read('src-tauri/plugins/lu-native/ios/Sources/Downloads.swift')
-const rule = read('src-tauri/plugins/lu-native/ios/Sources/WifiRule.swift')
-const plugin = read('src-tauri/plugins/lu-native/ios/Sources/LuNativePlugin.swift')
+const downloads = read('src-tauri/plugins/pny-native/ios/Sources/Downloads.swift')
+const rule = read('src-tauri/plugins/pny-native/ios/Sources/WifiRule.swift')
+const plugin = read('src-tauri/plugins/pny-native/ios/Sources/LuNativePlugin.swift')
 
 describe('the Wi-Fi rule on iOS', () => {
   it('the deciding file has no iOS parts, so the Mac can run it', () => {
@@ -45,9 +45,9 @@ describe('the Wi-Fi rule on iOS', () => {
   it('the page reaches it: command, permission, bridge, and the start of the app', () => {
     expect(plugin).toMatch(/@objc public func bgNetworkRule\(_ invoke: Invoke\)/)
     expect(plugin).toMatch(/@objc public func connectionInfo\(_ invoke: Invoke\)/)
-    expect(read('src-tauri/plugins/lu-native/permissions/default.toml')).toContain('allow-bg-download-network-rule')
-    expect(read('src-tauri/plugins/lu-native/permissions/default.toml')).toContain('allow-connection-info')
-    expect(read('src/lib/lu-native.ts')).toMatch(/bg_download_network_rule/)
+    expect(read('src-tauri/plugins/pny-native/permissions/default.toml')).toContain('allow-bg-download-network-rule')
+    expect(read('src-tauri/plugins/pny-native/permissions/default.toml')).toContain('allow-connection-info')
+    expect(read('src/lib/pny-native.ts')).toMatch(/bg_download_network_rule/)
     const prefs = read('src/mobile/screens/models/parts/adapters/prefs.ts')
     expect(prefs).toContain('export function installWifiOnlyRule')
     // Somebody calls it when the app starts.

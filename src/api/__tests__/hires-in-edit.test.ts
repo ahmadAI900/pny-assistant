@@ -104,7 +104,7 @@ describe('Native HiRes on a local Edit graph', () => {
   it('Qwen-Image 2.1 edit: the refinement keeps the encoder output with the reference latents', async () => {
     vi.mocked(getAllNodeInfo).mockResolvedValue(QWEN_NODES as never)
     const wf = await buildDynamicWorkflow({
-      ...sdxl, model: QWEN21_OFFICIAL_MODEL, cfgScale: 1, prompt: 'put a blue hat on the person', inputImage: 'lu_source.png', denoise: 0.7,
+      ...sdxl, model: QWEN21_OFFICIAL_MODEL, cfgScale: 1, prompt: 'put a blue hat on the person', inputImage: 'pny_source.png', denoise: 0.7,
     } as never)
     const [encId] = nodeOf(wf, 'TextEncodeQwenImage21')!
     const out = applyNativeHiresFix(wf, { ...hires, baseWidth: 1376, baseHeight: 768 })

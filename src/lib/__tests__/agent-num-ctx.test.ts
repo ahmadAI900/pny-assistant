@@ -98,17 +98,17 @@ describe('resolveAgentNumCtx — one num_ctx per model, per turn', () => {
   it('resolves a cloud model to its REAL window from the catalog', async () => {
     catalog.mockResolvedValue(262144)
     expect(
-      await resolveAgentNumCtx('Qwen/Qwen3-Coder-480B', 'lu-cloud', 0, 'lu-cloud:Qwen/Qwen3-Coder-480B'),
+      await resolveAgentNumCtx('Qwen/Qwen3-Coder-480B', 'pny-cloud', 0, 'pny-cloud:Qwen/Qwen3-Coder-480B'),
     ).toBe(262144)
     // The catalog is asked with the FULL model name (prefix included) — the
     // model store indexes by it.
-    expect(catalog).toHaveBeenCalledWith('lu-cloud:Qwen/Qwen3-Coder-480B')
+    expect(catalog).toHaveBeenCalledWith('pny-cloud:Qwen/Qwen3-Coder-480B')
     expect(probe).not.toHaveBeenCalled()
   })
 
   it('keeps the 8192 floor for a cloud model the catalog does not know', async () => {
     catalog.mockResolvedValue(4096) // getModelMaxTokens' own catch-all value
-    expect(await resolveAgentNumCtx('Qwen/Qwen3-Coder-480B', 'lu-cloud', 0)).toBe(8192)
+    expect(await resolveAgentNumCtx('Qwen/Qwen3-Coder-480B', 'pny-cloud', 0)).toBe(8192)
     expect(probe).not.toHaveBeenCalled()
   })
 

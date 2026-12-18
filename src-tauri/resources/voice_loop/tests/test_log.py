@@ -6,7 +6,7 @@ import logging
 
 import pytest
 from conftest import TOKEN, quiet_test_logging
-from lu_voice_loop.log import redact_record, setup_logging
+from pny_voice_loop.log import redact_record, setup_logging
 from test_tools import COMPLETED, call_then_answer, say
 from wire import message_frame, tool_result
 
@@ -19,15 +19,15 @@ def test_third_party_records_lose_their_text():
 
 
 def test_own_records_keep_their_text():
-    assert redact_record("lu_voice_loop.server", "f", 1, "Session started (2 tools offered).", None) == "Session started (2 tools offered)."
+    assert redact_record("pny_voice_loop.server", "f", 1, "Session started (2 tools offered).", None) == "Session started (2 tools offered)."
     # A look-alike package name does not count as ours.
-    assert "secret" not in redact_record("lu_voice_loop_evil", "f", 1, "secret", None)
+    assert "secret" not in redact_record("pny_voice_loop_evil", "f", 1, "secret", None)
 
 
 @pytest.fixture
 def log_text(monkeypatch):
     """The redacted log of this test, as the sidecar would write it to stderr."""
-    monkeypatch.delenv("LU_VOICE_LOG_CONTENT", raising=False)
+    monkeypatch.delenv("PNY_VOICE_LOG_CONTENT", raising=False)
     stream = io.StringIO()
     setup_logging(stream)
     yield stream.getvalue

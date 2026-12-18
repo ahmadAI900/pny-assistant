@@ -219,7 +219,7 @@ export function SceneStage() {
             )}
             data-scene-empty
           >
-            <Film className="text-lu-accent drop-shadow-[0_0_7px_var(--color-lu-accent-ring)]" size={30} strokeWidth={ICON_STROKE_MARK} />
+            <Film className="text-pny-accent drop-shadow-[0_0_7px_var(--color-pny-accent-ring)]" size={30} strokeWidth={ICON_STROKE_MARK} />
             <div className="text-center">
               <div className="t-title text-gray-300">Replace any scene with its camera move.</div>
               <div className="t-body text-gray-500">Drop a video or click · MP4, MOV, WebM · 2 to 10 s</div>

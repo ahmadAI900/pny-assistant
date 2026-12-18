@@ -2,7 +2,7 @@
  * GH #166: a server behind the Ollama API that names no context length.
  *
  * KoboldCpp started with 262144 and reached through its Ollama emulation
- * answers `/api/show` with an empty `model_info`. LU read that as 4096: the
+ * answers `/api/show` with an empty `model_info`. PNY read that as 4096: the
  * picker offered "Auto · 4K" and "4K · max" only, and the history of a long
  * chat was trimmed to a fraction of 4096 while num_ctx 262144 (from Settings)
  * went out with every request.

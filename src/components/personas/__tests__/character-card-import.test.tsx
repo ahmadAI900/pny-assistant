@@ -77,7 +77,7 @@ describe('importing a character card in the persona panel', () => {
 
 describe('the greeting switcher', () => {
   it('steps through the greetings with wrap around', () => {
-    const id = useChatStore.getState().createConversation('m', '', 'lu')
+    const id = useChatStore.getState().createConversation('m', '', 'pny')
     const msg = { id: 'g', role: 'assistant' as const, content: 'A', greetings: ['A', 'B', 'C'], greetingIndex: 0, timestamp: 1 }
     useChatStore.getState().addMessage(id, msg)
     const view = () => {

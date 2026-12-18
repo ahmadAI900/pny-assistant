@@ -4,7 +4,7 @@
  * character goes into this computer's LoRA folder and the local shelves are
  * read again. Any other family has no button at all, only a fixed "Cloud
  * only" label (3.0.8): a customer read the button as a promise and trained a
- * Qwen character for local use. A failure lands in the red bar, a file LU
+ * Qwen character for local use. A failure lands in the red bar, a file PNY
  * cannot vouch for too.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest'

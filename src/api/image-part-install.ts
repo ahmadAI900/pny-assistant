@@ -144,7 +144,7 @@ function watchForArrival(partFile: string, modelPath: string): void {
 }
 
 async function partArrived(modelPath: string): Promise<void> {
-  window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+  window.dispatchEvent(new CustomEvent('pny-models-refresh'))
   try {
     const status = await bundledEngineStatus()
     if (!status?.running || !sameFile(status.model_path, modelPath)) return
@@ -153,7 +153,7 @@ async function partArrived(modelPath: string): Promise<void> {
     // under a running answer would cut the answer off.
     whenRunsIdle(() => {
       void swapBundledModel(modelPath)
-        .then(() => window.dispatchEvent(new CustomEvent('lu-models-refresh')))
+        .then(() => window.dispatchEvent(new CustomEvent('pny-models-refresh')))
         .catch((err) => log.warn('[image-part] the model could not be loaded again with its image part', { err }))
     })
   } catch (err) {

@@ -66,7 +66,7 @@ describe('think budget in the sampling popup', () => {
   for (const [name, model, managed] of [
     ['Ollama', 'qwen3:8b', false],
     ['LM Studio or another OpenAI-compatible server', 'openai::qwen3-8b', false],
-    ['the hosted models', 'lu-cloud::glm-5', false],
+    ['the hosted models', 'pny-cloud::glm-5', false],
   ] as const) {
     it(`${name}: disabled and says it is not supported`, () => {
       setBackend(model, managed)

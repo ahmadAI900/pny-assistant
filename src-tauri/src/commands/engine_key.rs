@@ -6,12 +6,12 @@
 //! 127.0.0.1: read its state, read what sits in its slots and run the model.
 //! Reproduced on the Mac build of the same server.
 //!
-//! The fix is the server's own lock. Every engine LU starts (chat and
+//! The fix is the server's own lock. Every engine PNY starts (chat and
 //! embeddings) gets one key, made fresh when the app starts and handed over in
 //! the environment (`LLAMA_API_KEY`), never on the command line where every
 //! program of the user can read it. The web view never learns it: everything
 //! that talks to the engine goes through the Rust side, and the Rust side puts
-//! the key on exactly the requests that go to a port an LU engine holds.
+//! the key on exactly the requests that go to a port an PNY engine holds.
 //!
 //! What stays open: llama-server answers a few addresses without a key
 //! (`/health`, `/models`, `/v1/models`). They say that an engine runs and which
@@ -34,7 +34,7 @@ pub fn apply(cmd: &mut std::process::Command) {
     cmd.env(KEY_ENV, engine_key());
 }
 
-/// The ports the LU engines of this app run hold right now.
+/// The ports the PNY engines of this app run hold right now.
 pub fn engine_ports(state: &crate::state::AppState) -> Vec<u16> {
     let mut ports = Vec::new();
     for slot in [&state.bundled_engine, &state.bundled_embed] {
@@ -47,7 +47,7 @@ pub fn engine_ports(state: &crate::state::AppState) -> Vec<u16> {
     ports
 }
 
-/// Does a request to `url` go to one of the LU engines? Only a loopback
+/// Does a request to `url` go to one of the PNY engines? Only a loopback
 /// address on one of their ports counts: the key never leaves this machine,
 /// and a foreign server on another port never sees it.
 pub fn goes_to_engine(url: &str, ports: &[u16]) -> bool {
@@ -64,12 +64,12 @@ pub fn goes_to_engine(url: &str, ports: &[u16]) -> bool {
     loopback && parsed.port_or_known_default().is_some_and(|p| ports.contains(&p))
 }
 
-/// The `Authorization` value for a request to an LU engine.
+/// The `Authorization` value for a request to an PNY engine.
 pub fn bearer() -> String {
     format!("Bearer {}", engine_key())
 }
 
-/// Adds the key to a request that goes to an LU engine, and leaves any other
+/// Adds the key to a request that goes to an PNY engine, and leaves any other
 /// request as it was.
 pub fn authorize(
     request: reqwest::RequestBuilder,
@@ -91,7 +91,7 @@ pub fn authorize_blocking(request: reqwest::blocking::RequestBuilder) -> reqwest
 
 /// The key for the one caller outside the Rust side that talks to the engine
 /// itself: the voice service (a Python process the web view hands its model
-/// settings to). Only for an address that is an LU engine of this run, so the
+/// settings to). Only for an address that is an PNY engine of this run, so the
 /// web view cannot fish the key out for anything else.
 #[tauri::command]
 pub fn engine_key_for(url: String, state: tauri::State<'_, crate::state::AppState>) -> Option<String> {

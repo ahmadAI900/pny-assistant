@@ -40,7 +40,7 @@ import { _resetCreditLedger } from '../../lib/agent-core/credit-ledger'
 import { SERVER_LOOP_MESSAGE } from '../../lib/agent-core/server-loop-cut'
 import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 
-const MODEL = 'lu-cloud::direct/deepseek-v4.1-flash'
+const MODEL = 'pny-cloud::direct/deepseek-v4.1-flash'
 let requests = 0
 let answerWith: (i: number) => Response
 
@@ -62,7 +62,7 @@ beforeEach(() => {
   useTodoStore.setState({ byConversation: {}, updatedAt: {} })
   useToolAuditStore.setState({ entries: {} })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
-  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
+  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } } }))
   useModelStore.setState({ models: [], activeModel: MODEL })
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
     if (!String(input).includes('/chat/completions')) return new Response('{}', { status: 200 })

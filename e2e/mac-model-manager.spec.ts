@@ -114,7 +114,7 @@ test('Get auf ein mflux-Paket richtet die mflux-Engine ein und nicht die Sidecar
   const pick = tile(page, 'qwen-image-2.1-8bit')
   // The sentences the description ends on are marks on the tile (macTileNotes.ts).
   await expect(pick.locator('[data-tile-note="non-commercial"]')).toHaveAttribute('title', 'Research license, non-commercial use only.')
-  // All three have run in LU (real runs, 09.10.2026), so their tiles keep
+  // All three have run in PNY (real runs, 09.10.2026), so their tiles keep
   // the licence and lose "Experimental". A pack that has not run keeps it.
   for (const id of ['qwen-image-2.1-4bit', 'qwen-image-2.1-8bit', 'qwen-image-2.1-turbo']) {
     const ran = tile(page, id)
@@ -122,7 +122,7 @@ test('Get auf ein mflux-Paket richtet die mflux-Engine ein und nicht die Sidecar
     await expect(ran.locator('[data-tile-note="non-commercial"]')).toHaveAttribute('title', 'Research license, non-commercial use only.')
     await expect(ran.locator('[data-tile-note="experimental"]')).toHaveCount(0)
   }
-  await expect(tile(page, 'qwen-image-2512-8bit').locator('[data-tile-note="experimental"]')).toHaveAttribute('title', 'Experimental: not yet tested in LU.')
+  await expect(tile(page, 'qwen-image-2512-8bit').locator('[data-tile-note="experimental"]')).toHaveAttribute('title', 'Experimental: not yet tested in PNY.')
   await expect(tile(page, 'qwen-image-2.1-turbo')).toContainText('six steps')
   // The diffusers entry of the 20B model is still there.
   await expect(tile(page, 'qwen-image-2512')).toBeVisible()
@@ -247,7 +247,7 @@ test('video: the installed model is listed, and the lane has both sides of the s
   const shownUnfiltered = await tiles(page).count()
   expect(shownUnfiltered).toBeGreaterThanOrEqual(8)
   await expect(tile(page, 'nsfw-wan21-14b')).toBeVisible()
-  await expect(tile(page, 'ltx-2.3-dev-abliterated').locator('[data-tile-note="experimental"]')).toHaveAttribute('title', 'Experimental: not yet tested in LU.')
+  await expect(tile(page, 'ltx-2.3-dev-abliterated').locator('[data-tile-note="experimental"]')).toHaveAttribute('title', 'Experimental: not yet tested in PNY.')
   await expect(tile(page, 'wan21-t2v-1.3b')).toHaveCount(0)
 
   await mainstream.click()
@@ -286,12 +286,12 @@ test('video: a quantized LTX pack brings its own engine, and the first engine is
   await expect(lane.locator('[data-engine-state="missing"]')).toBeVisible()
 
   // The packs for Macs under 64 GB are in the catalogue, marked as untested,
-  // except the one that has run in LU (real run, 09.10.2026: LTX-2.3 4-bit
+  // except the one that has run in PNY (real run, 09.10.2026: LTX-2.3 4-bit
   // from text and from an image, with sound).
   const pick = tile(page, 'ltx-2.3-q4')
   await expect(pick).toBeVisible()
   await expect(pick.locator('[data-tile-note="experimental"]')).toHaveCount(0)
-  await expect(tile(page, 'ltx-2.3-q8').locator('[data-tile-note="experimental"]')).toHaveAttribute('title', 'Experimental: not yet tested in LU.')
+  await expect(tile(page, 'ltx-2.3-q8').locator('[data-tile-note="experimental"]')).toHaveAttribute('title', 'Experimental: not yet tested in PNY.')
   await expect(tile(page, 'ltx-2.5-q8')).toContainText('Needs a Hugging Face token')
   await pick.getByRole('button', { name: /^Get/ }).click()
   await expect(pick).toHaveAttribute('data-state', 'installed', { timeout: 30_000 })
@@ -347,7 +347,7 @@ test('LoRAs: the rail leads to the folder of the image engine, with its files, O
   const lane = page.getByTestId('mac-lora-lane')
 
   // Get new: where a file goes, and a CivitAI search for Qwen-Image 2.1.
-  await expect(lane.getByTestId('mac-lora-folder')).toContainText('/tmp/lu-e2e/loras')
+  await expect(lane.getByTestId('mac-lora-folder')).toContainText('/tmp/pny-e2e/loras')
   await expect(lane.getByRole('textbox', { name: 'Search CivitAI for Qwen-Image 2.1 LoRAs' })).toBeVisible()
   await expect(page.getByText(/ComfyUI/i)).toHaveCount(0)
   await expect(page.getByRole('button', { name: /^Pull$/ })).toHaveCount(0)
@@ -359,9 +359,9 @@ test('LoRAs: the rail leads to the folder of the image engine, with its files, O
   await expect(rows.nth(0)).toContainText(/MB/)
   await expect(rows.nth(1).getByTestId('lora-keys-note')).toContainText('Qwen-Image 2.1 does not')
   // The Mac design: the tile surface for a row, the tinted action for the folder.
-  await expect(lane.locator('[data-testid="lora-row"].lu-tile')).toHaveCount(2)
-  await expect(lane.getByRole('button', { name: /Open folder/ })).toHaveClass(/lu-tonal/)
-  if (process.env.LU_SHOTS) await page.screenshot({ path: `${process.env.LU_SHOTS}/mac-lora-lane.png` })
+  await expect(lane.locator('[data-testid="lora-row"].pny-tile')).toHaveCount(2)
+  await expect(lane.getByRole('button', { name: /Open folder/ })).toHaveClass(/pny-tonal/)
+  if (process.env.PNY_SHOTS) await page.screenshot({ path: `${process.env.PNY_SHOTS}/mac-lora-lane.png` })
 
   await lane.getByRole('button', { name: /Open folder/ }).click()
   await expect.poll(async () => (await mlxCalls(page)).filter((c) => c.cmd === 'mlx_loras_open_folder').length).toBe(1)
@@ -456,9 +456,9 @@ test('COUNTER-CHECK: the same chat rail on a PC still names the GPU and the PC',
   await expect(pane.getByRole('heading', { level: 1 })).toHaveText('Models')
   await expect(pane.locator('h1 ~ [data-models-view]')).toBeVisible()
   await expect(page.locator('aside[aria-label="Model lanes"]')).toHaveCount(0)
-  await expect(pane.locator('[data-model-tile].lu-tile').first()).toBeVisible()
+  await expect(pane.locator('[data-model-tile].pny-tile').first()).toBeVisible()
   await expect(pane.locator('[data-model-tile]').first()).toHaveCSS('padding', '12px')
-  await expect(pane.locator('[data-model-tile] .lu-tonal').first()).toBeVisible()
+  await expect(pane.locator('[data-model-tile] .pny-tonal').first()).toBeVisible()
 })
 
 test('COUNTER-CHECK of the counter-check: a Mac draws the new face', async ({ page }) => {
@@ -467,8 +467,8 @@ test('COUNTER-CHECK of the counter-check: a Mac draws the new face', async ({ pa
   const pane = page.getByTestId('models-pane')
   await expect(pane.getByRole('heading', { level: 1 })).toHaveText('Chat models')
   await expect(page.locator('aside[aria-label="Model lanes"]')).toBeVisible()
-  await expect(pane.locator('[data-model-tile].lu-tile').first()).toBeVisible()
-  await expect(pane.locator('.lu-tonal').first()).toBeVisible()
+  await expect(pane.locator('[data-model-tile].pny-tile').first()).toBeVisible()
+  await expect(pane.locator('.pny-tonal').first()).toBeVisible()
   await expect(pane.locator('h1 ~ [data-models-view]')).toHaveCount(0)
 })
 

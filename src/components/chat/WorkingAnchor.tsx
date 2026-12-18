@@ -29,7 +29,7 @@ interface Props {
 const waitSince = new Map<string, number>()
 
 /**
- * THE bottom-of-run status line: the LU mark showing what the run is doing,
+ * THE bottom-of-run status line: the PNY mark showing what the run is doing,
  * the word for it, and the elapsed clock. One anchor per run on every surface
  * (Chat, Agent, Code), so a run always says that the app is alive, what it is
  * doing, and for how long.

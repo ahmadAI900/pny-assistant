@@ -17,7 +17,7 @@
 #      hand its path to the build step as an extra --config argument.
 #
 # With a signCommand in place the bundler signs, read at tauri-cli 2.10.1: the
-# main binary, every externalBin (lu-llama-server.exe), every binary among the
+# main binary, every externalBin (pny-llama-server.exe), every binary among the
 # bundle resources that is not signed yet (the ggml and llama DLLs), the NSIS
 # plugins and uninstaller, the NSIS installer, and the MSI. The updater
 # signature (.sig) is taken from the signed installer.

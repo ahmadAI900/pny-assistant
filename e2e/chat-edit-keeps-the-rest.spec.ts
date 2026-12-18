@@ -15,7 +15,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
  *  - "Save & resend" asks again but keeps the old continuation as a version
  *    of the chat, switchable with "< 1/2 >", and that survives a reload.
  *
- * Run: LU_E2E_PORT=5296 CI=1 npx playwright test e2e/chat-edit-keeps-the-rest.spec.ts
+ * Run: PNY_E2E_PORT=5296 CI=1 npx playwright test e2e/chat-edit-keeps-the-rest.spec.ts
  */
 
 const CONV_ID = 'seeded-branch-chat'
@@ -35,7 +35,7 @@ function seededChat() {
     state: {
       conversations: [{
         id: CONV_ID, title: 'Harbour story', messages, model: DEFAULT_MODEL_NAME,
-        systemPrompt: '', mode: 'lu', createdAt: now - 20_000, updatedAt: now - 10_000, personaEnabled: false,
+        systemPrompt: '', mode: 'pny', createdAt: now - 20_000, updatedAt: now - 10_000, personaEnabled: false,
       }],
       activeConversationId: CONV_ID,
     },
@@ -96,7 +96,7 @@ async function startEdit(page: Page, text: string): Promise<Locator> {
 async function persistedMessages(page: Page): Promise<string[] | null> {
   return page.evaluate(async (id) => {
     const raw: string | null = await new Promise((res) => {
-      const req = indexedDB.open('locally-uncensored-store', 1)
+      const req = indexedDB.open('pny-assistant-store', 1)
       req.onsuccess = () => {
         const r = req.result.transaction('kv', 'readonly').objectStore('kv').get('chat-conversations')
         r.onsuccess = () => res(typeof r.result === 'string' ? r.result : null)

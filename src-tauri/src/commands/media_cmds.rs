@@ -11,7 +11,7 @@
 //! key args" warning). `src/api/mlx-image.ts` / `src/api/mlx-video.ts` do
 //! this via a small `invokeMedia` helper.
 //!
-//! No separate lu-bridge daemon: the app spawns its own MLX Python sidecar
+//! No separate pny-bridge daemon: the app spawns its own MLX Python sidecar
 //! (server.py on 127.0.0.1:47712) directly from `commands::mlx`, exactly
 //! like the existing ComfyUI/whisper sidecars.
 
@@ -451,7 +451,7 @@ pub async fn mlx_train_cancel(app: AppHandle, args: Value) -> Result<Value, Stri
 // (`mlx_generate` proxies to :47712 and returns base64 straight from the
 // response body) — `video_generate` runs `mlx_video.*.generate` as a bare
 // subprocess and writes an mp4 to disk (`commands::video::outputs_root()`).
-// With the lu-bridge daemon gone there is nothing serving that file at
+// With the pny-bridge daemon gone there is nothing serving that file at
 // :47711/videos/<file> anymore, and the CSP's `media-src` has no `file:`
 // grant (only `'self' blob: http://localhost:* http://127.0.0.1:*`), so a
 // `<video src="file:///...">` would just be blocked. Read the bytes here

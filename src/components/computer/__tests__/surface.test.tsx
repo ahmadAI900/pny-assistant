@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * What the user sees of LU while it works on the screen: the one panel with
+ * What the user sees of PNY while it works on the screen: the one panel with
  * what the model does and with Pause and Stop, the question above an input
  * field instead of a dialog at the top, and the paused view with its two
  * answers.
@@ -80,18 +80,18 @@ describe('the grip of the panel', () => {
     fireEvent.pointerUp(grip, { button: 0, clientX: 190 + dx, clientY: 6 + dy, pointerId: 1 })
   }
 
-  it('is in the panel while LU works, asks and is paused, and takes none of their room', () => {
+  it('is in the panel while PNY works, asks and is paused, and takes none of their room', () => {
     useComputerStore.setState({ surface: 'panel', task: TASK })
     const { rerender } = render(createElement(ComputerSurface))
     const grip = screen.getByTestId('computer-grip')
     expect(grip.getAttribute('aria-label')).toBe('Move the panel to another corner')
-    expect(grip.className).toBe('lu-computer-grip')
+    expect(grip.className).toBe('pny-computer-grip')
     // Pause and Stop stand where they stood.
     expect(screen.getByTestId('computer-pause-button')).toBeTruthy()
     expect(screen.getByTestId('computer-stop')).toBeTruthy()
     act(() => { useComputerStore.setState({ paused: true }) })
     rerender(createElement(ComputerSurface))
-    expect(screen.getByRole('alertdialog', { name: 'LU has paused' })).toBeTruthy()
+    expect(screen.getByRole('alertdialog', { name: 'PNY has paused' })).toBeTruthy()
     expect(screen.getByTestId('computer-grip')).toBeTruthy()
   })
 
@@ -121,10 +121,10 @@ describe('the grip of the panel', () => {
     expect(sent.corners).toEqual(['bottom_left'])
   })
 
-  it('is not there where LU stays a window or covers the display', () => {
+  it('is not there where PNY stays a window or covers the display', () => {
     useComputerStore.setState({ surface: 'window', paused: true })
     render(createElement(ComputerSurface))
-    expect(screen.getByRole('alertdialog', { name: 'LU has paused' })).toBeTruthy()
+    expect(screen.getByRole('alertdialog', { name: 'PNY has paused' })).toBeTruthy()
     expect(screen.queryByTestId('computer-grip')).toBeNull()
   })
 })
@@ -182,7 +182,7 @@ describe('the panel', () => {
 
     act(() => { void waitForPauseAnswer() })
     act(() => { useComputerStore.getState().setPaused(true) })
-    expect(within(panel).getByRole('alertdialog', { name: 'LU has paused' })).toBeTruthy()
+    expect(within(panel).getByRole('alertdialog', { name: 'PNY has paused' })).toBeTruthy()
     expect(surface.hasAttribute('data-waiting')).toBe(true)
 
     expect(screen.getByTestId('computer-surface')).toBe(surface)
@@ -224,12 +224,12 @@ describe('a question', () => {
     let answer: string | null = null
     act(() => { void askAppApproval(APP, null).then((value) => { answer = value }) })
     await flush()
-    const question = screen.getByRole('group', { name: 'Allow LU to control Notepad?' })
+    const question = screen.getByRole('group', { name: 'Allow PNY to control Notepad?' })
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(screen.queryByTestId('computer-question-fallback')).toBeNull()
     // Above the input field in the document.
     expect(question.compareDocumentPosition(screen.getByLabelText('Message')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(question.textContent).toContain('Terminals, password managers, system dialogs and LU itself stay off limits')
+    expect(question.textContent).toContain('Terminals, password managers, system dialogs and PNY itself stay off limits')
     for (const name of ['Deny', 'Always allow', 'Allow once', 'Allow for this session']) expect(within(question).getByRole('button', { name })).toBeTruthy()
     // The way out has the focus, as in the confirmation: the question takes the
     // focus from wherever the user was typing, and the Enter that was meant for
@@ -274,14 +274,14 @@ describe('a question', () => {
     expect(within(screen.getByTestId('computer-question-fallback')).getByRole('group', { name: 'Confirm this action' })).toBeTruthy()
   })
 
-  it('stands in the panel instead while LU is shrunk: the places in the window stay empty', async () => {
+  it('stands in the panel instead while PNY is shrunk: the places in the window stay empty', async () => {
     useComputerStore.setState({ surface: 'panel' })
     render(createElement('div', { 'data-testid': 'window' }, createElement(ComputerQuestionSlot), createElement(ComputerControlHost)))
     act(() => { void askAppApproval(APP, null) })
     await flush()
     expect(within(screen.getByTestId('window')).queryByTestId('computer-question')).toBeNull()
     const panel = screen.getByTestId('computer-panel')
-    expect(within(panel).getByRole('group', { name: 'Allow LU to control Notepad?' })).toBeTruthy()
+    expect(within(panel).getByRole('group', { name: 'Allow PNY to control Notepad?' })).toBeTruthy()
     // The agent waits, so Stop can be pressed here.
     fireEvent.click(within(panel).getByTestId('computer-stop'))
     expect(sent.stops).toBe(1)
@@ -303,11 +303,11 @@ describe('the paused view', () => {
     try {
       render(createElement(ComputerSurface))
       const state = pause()
-      const view = screen.getByRole('alertdialog', { name: 'LU has paused' })
-      expect(view.textContent).toContain('LU does nothing until you choose.')
+      const view = screen.getByRole('alertdialog', { name: 'PNY has paused' })
+      expect(view.textContent).toContain('PNY does nothing until you choose.')
       expect(document.activeElement).toBe(within(view).getByRole('button', { name: 'Take over' }))
       expect(within(view).getByRole('button', { name: 'Let it continue' })).toBeTruthy()
-      expect(document.activeElement).not.toBe(within(view).getByLabelText('Instruction for LU'))
+      expect(document.activeElement).not.toBe(within(view).getByLabelText('Instruction for PNY'))
       await act(async () => { await vi.advanceTimersByTimeAsync(60 * 60 * 1000) })
       expect(state.answer).toBeNull()
       expect(sent.answers).toEqual([])
@@ -320,7 +320,7 @@ describe('the paused view', () => {
   it('covers the window where the window does not shrink, and the page under it stays', async () => {
     useComputerStore.setState({ surface: 'window', paused: true })
     render(createElement(ComputerSurface))
-    const view = screen.getByRole('alertdialog', { name: 'LU has paused' })
+    const view = screen.getByRole('alertdialog', { name: 'PNY has paused' })
     expect(within(view).getByRole('button', { name: 'Take over' })).toBeTruthy()
     expect(screen.getByTestId('computer-surface').getAttribute('data-surface')).toBe('pause')
     expect(document.documentElement.dataset.computerSurface).toBe('window')
@@ -332,7 +332,7 @@ describe('the paused view', () => {
   it('"Let it continue" sends the answer and the instruction that was typed', async () => {
     render(createElement(ComputerSurface))
     const state = pause()
-    fireEvent.change(screen.getByLabelText('Instruction for LU'), { target: { value: 'use the second tab' } })
+    fireEvent.change(screen.getByLabelText('Instruction for PNY'), { target: { value: 'use the second tab' } })
     fireEvent.click(screen.getByRole('button', { name: 'Let it continue' }))
     await flush()
     expect(sent.answers).toEqual([true])
@@ -344,12 +344,12 @@ describe('the paused view', () => {
   it('Enter in the instruction field continues, Escape anywhere takes over', async () => {
     render(createElement(ComputerSurface))
     let state = pause()
-    fireEvent.submit(screen.getByLabelText('Instruction for LU').closest('form')!)
+    fireEvent.submit(screen.getByLabelText('Instruction for PNY').closest('form')!)
     await flush()
     expect(state.answer).toBe(true)
 
     state = pause()
-    fireEvent.keyDown(screen.getByLabelText('Instruction for LU'), { key: 'Escape' })
+    fireEvent.keyDown(screen.getByLabelText('Instruction for PNY'), { key: 'Escape' })
     await flush()
     expect(sent.answers).toEqual([true, false])
     expect(state.answer).toBe(false)
@@ -358,7 +358,7 @@ describe('the paused view', () => {
   it('"Take over" ends it and drops what was typed', async () => {
     render(createElement(ComputerSurface))
     const state = pause()
-    fireEvent.change(screen.getByLabelText('Instruction for LU'), { target: { value: 'never mind' } })
+    fireEvent.change(screen.getByLabelText('Instruction for PNY'), { target: { value: 'never mind' } })
     fireEvent.click(screen.getByRole('button', { name: 'Take over' }))
     await flush()
     expect(sent.answers).toEqual([false])

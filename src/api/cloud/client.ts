@@ -183,7 +183,7 @@ export async function cloudFetch(path: string, init: CloudFetchInit = {}): Promi
   //
   // Two things must be able to end all of it, the caller's signal (a
   // cancelled run) and the deadline, and fetch takes one. AbortSignal.any
-  // would merge them, but it is newer than the WKWebView LU runs inside on
+  // would merge them, but it is newer than the WKWebView PNY runs inside on
   // older macOS, so the relay is wired by hand.
   const ac = new AbortController()
   // D2 (3.0.1): set the moment the CALLER's own signal is why `ac` aborted,

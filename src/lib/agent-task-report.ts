@@ -13,7 +13,7 @@
  *    attachNoteToUserMaterial).
  *  - `role:'tool'` braucht eine `tool_call_id`, die zu einem WIRKLICH
  *    gestellten Aufruf gehört. Eine erfundene lässt openai, anthropic und
- *    lu-cloud mit 400/422 abbrechen — sub-agent.ts hat sich genau das beim
+ *    pny-cloud mit 400/422 abbrechen — sub-agent.ts hat sich genau das beim
  *    Zuordnen doppelter Aufrufe schon einmal eingefangen.
  *
  * Nutzer-Material ist der einzige Kanal, der auf allen drei Werkzeugschemata

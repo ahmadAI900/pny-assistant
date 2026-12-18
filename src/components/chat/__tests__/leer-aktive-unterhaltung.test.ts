@@ -14,7 +14,7 @@
  * ECHTEN Leerzustand zeigt.
  *
  * Dieser Test haelt fest: eine aktive, leere Unterhaltung zeigt den
- * Leerzustand-Block ("Ask LU anything") IMMER, unabhaengig vom
+ * Leerzustand-Block ("Ask PNY anything") IMMER, unabhaengig vom
  * Seitenleisten-Zustand, nicht nur wenn `activeConversationId === null`
  * ist. Die Liste der letzten Chats bleibt darin weiterhin nur bei
  * zugeklappter Seitenleiste (D-S06, siehe home-recent-chats.test.ts).
@@ -23,12 +23,12 @@
  *
  * Auflage A3 (review-leer2-offload.md): dieselbe leere Flaeche traf auch
  * einen dispatchten Remote-Chat vor der ersten Mobil-Nachricht, weil die
- * Bedingung `conv.mode !== 'lu'` jeden anderen Modus ausschloss. `mode:
+ * Bedingung `conv.mode !== 'pny'` jeden anderen Modus ausschloss. `mode:
  * 'remote'` zaehlt jetzt mit (Fix in ChatView.tsx, activeConvIsEmpty).
  *
  * BLOCKER (review-teil15.md): der A3-Umbau schrieb die Bedingung als
- * `conv.mode !== 'lu' && conv.mode !== 'remote'` und liess dabei die alte
- * Vorbelegung "kein mode-Feld heisst lu" fallen. Fuer eine Unterhaltung ohne
+ * `conv.mode !== 'pny' && conv.mode !== 'remote'` und liess dabei die alte
+ * Vorbelegung "kein mode-Feld heisst pny" fallen. Fuer eine Unterhaltung ohne
  * `mode` (Chats von vor 5382d831, oder importiert ueber
  * lib/parsers/chatbot-export.ts) lautete das Ergebnis wieder `false`, also
  * derselbe leere Hauptbereich wie das urspruengliche F1-Symptom. Fix: die
@@ -49,7 +49,7 @@ vi.mock('../VoiceButton', () => ({ VoiceButton: () => null }))
 
 const NOW = Date.UTC(2026, 8, 19, 12, 0, 0)
 const conv = (id: string, title: string, updatedAt: number): Conversation => ({
-  id, title, messages: [], model: 'test-model', systemPrompt: '', mode: 'lu',
+  id, title, messages: [], model: 'test-model', systemPrompt: '', mode: 'pny',
   createdAt: updatedAt, updatedAt,
 })
 
@@ -71,7 +71,7 @@ describe('F1: eine aktive, leere Unterhaltung zeigt nie einen komplett leeren Ha
     useUIStore.setState({ sidebarOpen: true })
     render(createElement(ChatView))
     expect(screen.getByTestId('chat-landing')).toBeTruthy()
-    expect(screen.getByText('Ask LU anything')).toBeTruthy()
+    expect(screen.getByText('Ask PNY anything')).toBeTruthy()
   })
 
   it('aufgeklappte Seitenleiste: keine zweite Chat-Liste im Hauptbereich (Doppelung mit der Seitenleiste)', () => {
@@ -88,7 +88,7 @@ describe('F1: eine aktive, leere Unterhaltung zeigt nie einen komplett leeren Ha
     useUIStore.setState({ sidebarOpen: false })
     render(createElement(ChatView))
     expect(screen.getByTestId('chat-landing')).toBeTruthy()
-    expect(screen.getByText('Ask LU anything')).toBeTruthy()
+    expect(screen.getByText('Ask PNY anything')).toBeTruthy()
     expect(screen.getByTestId('home-recent-chats').textContent).toContain('Yesterdays thread')
   })
 
@@ -115,7 +115,7 @@ describe('F1: eine aktive, leere Unterhaltung zeigt nie einen komplett leeren Ha
   it('BLOCKER-FIX (review-teil15.md): eine leere Unterhaltung OHNE mode-Feld zeigt den Leerzustand, nicht eine leere Flaeche', () => {
     // Pre-Migration-Chats (mode eingefuehrt 5382d831, 05.04.2026) und Importe
     // ueber chatbot-export.ts tragen kein `mode`-Feld. `conv.mode` ist hier
-    // absichtlich `undefined`, nicht `'lu'`.
+    // absichtlich `undefined`, nicht `'pny'`.
     useUIStore.setState({ sidebarOpen: true })
     const { mode: _mode, ...withoutMode } = conv('legacy', 'Legacy Chat', NOW)
     useChatStore.setState({
@@ -124,7 +124,7 @@ describe('F1: eine aktive, leere Unterhaltung zeigt nie einen komplett leeren Ha
     })
     render(createElement(ChatView))
     expect(screen.getByTestId('chat-landing')).toBeTruthy()
-    expect(screen.getByText('Ask LU anything')).toBeTruthy()
+    expect(screen.getByText('Ask PNY anything')).toBeTruthy()
   })
 
   it('A3: ein dispatchter, noch leerer Remote-Chat zeigt denselben Leerzustand-Block, nicht eine leere Flaeche', () => {
@@ -135,10 +135,10 @@ describe('F1: eine aktive, leere Unterhaltung zeigt nie einen komplett leeren Ha
     })
     render(createElement(ChatView))
     expect(screen.getByTestId('chat-landing')).toBeTruthy()
-    expect(screen.getByText('Ask LU anything')).toBeTruthy()
+    expect(screen.getByText('Ask PNY anything')).toBeTruthy()
   })
 
-  it('A3-WAECHTER (keine Negativkontrolle fuer diesen Fix, siehe review-teil15.md Auflage 3): ein Remote-Chat mit der ersten Nachricht weicht dem Transkript, wie bei lu; waere auch ohne den A3-Fix gruen, weil ein Remote-Chat vor A3 nie einen Landing-Block zeigte', () => {
+  it('A3-WAECHTER (keine Negativkontrolle fuer diesen Fix, siehe review-teil15.md Auflage 3): ein Remote-Chat mit der ersten Nachricht weicht dem Transkript, wie bei pny; waere auch ohne den A3-Fix gruen, weil ein Remote-Chat vor A3 nie einen Landing-Block zeigte', () => {
     useUIStore.setState({ sidebarOpen: true })
     useChatStore.setState({
       conversations: [{

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fuehrt einen JS-Ausdruck in der laufenden LU-App im iOS-Simulator aus und
+// Fuehrt einen JS-Ausdruck in der laufenden PNY-App im iOS-Simulator aus und
 // gibt das Ergebnis als JSON aus. Gegenstueck zu ../android-webview-eval.mjs.
 //
 // Aufruf:
@@ -7,14 +7,14 @@
 //   node scripts/mobile/ios/eval.mjs <udid|name|booted> --invoke <kommando> ['<json-argumente>']
 //
 // Beispiele:
-//   node scripts/mobile/ios/eval.mjs LU-iOS-klein 'document.title'
-//   node scripts/mobile/ios/eval.mjs LU-iOS-klein --invoke bundled_engine_status
+//   node scripts/mobile/ios/eval.mjs PNY-iOS-klein 'document.title'
+//   node scripts/mobile/ios/eval.mjs PNY-iOS-klein --invoke bundled_engine_status
 //
 // Die WebView muss inspizierbar sein: Debug-Bau, oder Release-Bau mit dem
-// Cargo-Feature `abnahme`. Umgebung: LU_IOS_BUNDLE waehlt die Kennung.
+// Cargo-Feature `abnahme`. Umgebung: PNY_IOS_BUNDLE waehlt die Kennung.
 import { connect } from "./ios-harness.mjs";
 
-const BUNDLE = process.env.LU_IOS_BUNDLE || "com.purpledoubled.lu";
+const BUNDLE = process.env.PNY_IOS_BUNDLE || "com.purpledoubled.pny";
 const [geraet, ...rest] = process.argv.slice(2);
 let src;
 if (rest[0] === "--invoke") {

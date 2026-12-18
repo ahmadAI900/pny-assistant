@@ -12,7 +12,7 @@ const S = CHAT_STRINGS.list
 
 /** Chats of the local list. Remote sessions and the desktop agent modes have their own places. */
 export function phoneChats(conversations: readonly Conversation[]): Conversation[] {
-  return conversations.filter((c) => !c.mode || c.mode === 'lu').sort((a, b) => b.updatedAt - a.updatedAt)
+  return conversations.filter((c) => !c.mode || c.mode === 'pny').sort((a, b) => b.updatedAt - a.updatedAt)
 }
 
 /** What a user reads of a message: the typed text, not the attachment block the model gets. */

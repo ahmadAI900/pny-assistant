@@ -1,5 +1,5 @@
 /**
- * GitHub wish G2: what LU asks CivitAI and Hugging Face for a pasted LoRA
+ * GitHub wish G2: what PNY asks CivitAI and Hugging Face for a pasted LoRA
  * link, where the CivitAI key goes (a header to CivitAI, never a URL, never
  * a message), and how the file is handed to the download path.
  *

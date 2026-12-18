@@ -10,7 +10,7 @@
 //! It runs only when asked for by name, with the variable set:
 //!
 //! ```sh
-//! LU_REAL_RUN=1 cargo test real_run_mac::status -- --ignored --nocapture --test-threads=1
+//! PNY_REAL_RUN=1 cargo test real_run_mac::status -- --ignored --nocapture --test-threads=1
 //! ```
 //!
 //! Without both it reads as ignored, and `os_paths::test_storage::real_run`
@@ -34,19 +34,19 @@
 //!     through the same function on the same slot, one step below the command.
 //!
 //! The steps are steered by variables so that one binary serves every run:
-//! `LU_REAL_MODEL`, `LU_REAL_PROMPT`, `LU_REAL_NEGATIVE`, `LU_REAL_LORAS` (`name:strength|...`), `LU_REAL_STEPS`,
-//! `LU_REAL_GUIDANCE`, `LU_REAL_SEED`, `LU_REAL_WIDTH`, `LU_REAL_HEIGHT`, `LU_REAL_STALL_SECS`,
-//! `LU_REAL_IMAGES` (paths, separated by `|`), `LU_REAL_MOTION` (the motion
-//! video of a Motion Control run), `LU_REAL_RESOLUTION` (the side
-//! an edit scales its images to), `LU_REAL_SECONDS`, `LU_REAL_AUDIO` (the voice
+//! `PNY_REAL_MODEL`, `PNY_REAL_PROMPT`, `PNY_REAL_NEGATIVE`, `PNY_REAL_LORAS` (`name:strength|...`), `PNY_REAL_STEPS`,
+//! `PNY_REAL_GUIDANCE`, `PNY_REAL_SEED`, `PNY_REAL_WIDTH`, `PNY_REAL_HEIGHT`, `PNY_REAL_STALL_SECS`,
+//! `PNY_REAL_IMAGES` (paths, separated by `|`), `PNY_REAL_MOTION` (the motion
+//! video of a Motion Control run), `PNY_REAL_RESOLUTION` (the side
+//! an edit scales its images to), `PNY_REAL_SECONDS`, `PNY_REAL_AUDIO` (the voice
 //! of a Talking Character run, which makes it the engine's `a2v`),
-//! `LU_REAL_CANCEL_AFTER` (seconds into an install or a video),
-//! `LU_REAL_CANCEL_AT_STEP` (an image), `LU_REAL_NAME` (the name the result is
-//! kept under), `LU_REAL_OUT` (the folder for results and the record),
-//! `LU_REAL_ANY_POWER` (`1`: do not wait for mains), `LU_REAL_TRAIN_BASE` (the
-//! base model of `train_run`, e.g. `flux2klein`), `LU_REAL_3D_MODEL` (`triposr` or
-//! `sf3d`, the 3D model of `mesh_run` and `mesh_text`), `LU_REAL_TEXTURE` (the
-//! texture side of Stable Fast 3D) and `LU_REAL_RUN_HOME`
+//! `PNY_REAL_CANCEL_AFTER` (seconds into an install or a video),
+//! `PNY_REAL_CANCEL_AT_STEP` (an image), `PNY_REAL_NAME` (the name the result is
+//! kept under), `PNY_REAL_OUT` (the folder for results and the record),
+//! `PNY_REAL_ANY_POWER` (`1`: do not wait for mains), `PNY_REAL_TRAIN_BASE` (the
+//! base model of `train_run`, e.g. `flux2klein`), `PNY_REAL_3D_MODEL` (`triposr` or
+//! `sf3d`, the 3D model of `mesh_run` and `mesh_text`), `PNY_REAL_TEXTURE` (the
+//! texture side of Stable Fast 3D) and `PNY_REAL_RUN_HOME`
 //! (an absolute folder the run takes as the app's data, config and cache
 //! folders, so the real app's folders on this Mac stay untouched; the 3D
 //! runs use it, see `mesh_install`).
@@ -65,19 +65,19 @@ use std::time::{Duration, Instant};
 /// that was started by hand does not pass in silence.
 fn on() -> bool {
     if !crate::os_paths::test_storage::real_run() {
-        eprintln!("real run skipped: set LU_REAL_RUN=1 and name real_run_mac as the only filter");
+        eprintln!("real run skipped: set PNY_REAL_RUN=1 and name real_run_mac as the only filter");
         return false;
     }
     let data = crate::os_paths::data_dir();
     match crate::os_paths::test_storage::real_run_home() {
-        // `LU_REAL_RUN_HOME`: a test folder of its own, never the app's.
+        // `PNY_REAL_RUN_HOME`: a test folder of its own, never the app's.
         Some(home) => assert!(
             data.starts_with(&home) && !data.to_string_lossy().contains("Library/Application Support"),
             "the real run is not looking at its own folder: {}",
             data.display()
         ),
         None => assert!(
-            data.ends_with("Library/Application Support/lu-labs"),
+            data.ends_with("Library/Application Support/pny-labs"),
             "the real run is not looking at the app's data folder: {}",
             data.display()
         ),
@@ -111,9 +111,9 @@ fn runtime() -> tokio::runtime::Runtime {
 // ── The record ────────────────────────────────────────────────────────
 
 fn out_dir() -> PathBuf {
-    let dir = var("LU_REAL_OUT")
+    let dir = var("PNY_REAL_OUT")
         .map(PathBuf::from)
-        .unwrap_or_else(|| std::env::temp_dir().join("lu-real-run"));
+        .unwrap_or_else(|| std::env::temp_dir().join("pny-real-run"));
     std::fs::create_dir_all(&dir).expect("the folder for the results");
     dir
 }
@@ -167,9 +167,9 @@ fn on_mains() -> bool {
     any_power() || shell("pmset", &["-g", "batt"]).contains("AC Power")
 }
 
-/// `LU_REAL_ANY_POWER=1`: the owner has said to run on the battery too.
+/// `PNY_REAL_ANY_POWER=1`: the owner has said to run on the battery too.
 fn any_power() -> bool {
-    var("LU_REAL_ANY_POWER").is_some_and(|v| v == "1")
+    var("PNY_REAL_ANY_POWER").is_some_and(|v| v == "1")
 }
 
 fn wait_for_mains() {
@@ -334,7 +334,7 @@ fn models_of(list: &Value, family: Option<&str>) -> Vec<Value> {
 }
 
 #[test]
-#[ignore = "the real run: needs LU_REAL_RUN=1"]
+#[ignore = "the real run: needs PNY_REAL_RUN=1"]
 fn status() {
     if !on() {
         return;
@@ -401,7 +401,7 @@ fn music_lane() -> Lane {
 }
 
 /// The 3D lane installs its engine, its source and its weights on one slot,
-/// for the model `LU_REAL_MODEL` names (`triposr` or `sf3d`).
+/// for the model `PNY_REAL_MODEL` names (`triposr` or `sf3d`).
 fn mesh_lane() -> Lane {
     Lane {
         name: "mesh3d",
@@ -412,7 +412,7 @@ fn mesh_lane() -> Lane {
     }
 }
 
-/// The folder of the 3D model `LU_REAL_MODEL` names.
+/// The folder of the 3D model `PNY_REAL_MODEL` names.
 fn mesh_root() -> PathBuf {
     if mesh_model() == super::mesh3d_sf3d::MODEL_ID {
         super::mesh3d_sf3d::root()
@@ -421,11 +421,11 @@ fn mesh_root() -> PathBuf {
     }
 }
 
-/// `LU_REAL_3D_MODEL`, else `LU_REAL_MODEL` when it names a 3D model (the
-/// install), else TripoSR. `mesh_text` uses `LU_REAL_MODEL` for its image model.
+/// `PNY_REAL_3D_MODEL`, else `PNY_REAL_MODEL` when it names a 3D model (the
+/// install), else TripoSR. `mesh_text` uses `PNY_REAL_MODEL` for its image model.
 fn mesh_model() -> String {
     let three_d = |m: &String| m == mesh3d::MODEL_ID || m == super::mesh3d_sf3d::MODEL_ID;
-    var("LU_REAL_3D_MODEL").or_else(|| var("LU_REAL_MODEL").filter(three_d)).unwrap_or_else(|| mesh3d::MODEL_ID.to_string())
+    var("PNY_REAL_3D_MODEL").or_else(|| var("PNY_REAL_MODEL").filter(three_d)).unwrap_or_else(|| mesh3d::MODEL_ID.to_string())
 }
 
 /// A gated model downloads with a Hugging Face token. The real run takes the
@@ -547,11 +547,11 @@ fn stop_install(lane: &Lane, state: &AppState) -> Value {
 }
 
 /// Get, as the tile does it: the install command, then the slot until it is
-/// through. With `LU_REAL_CANCEL_AFTER` the download is stopped once on the
+/// through. With `PNY_REAL_CANCEL_AFTER` the download is stopped once on the
 /// way and started again in the same process, where the slot and its stop
 /// flag are the same objects, as in the app.
 fn install_model(lane: Lane) {
-    let id = var("LU_REAL_MODEL").expect("LU_REAL_MODEL names the model to install");
+    let id = var("PNY_REAL_MODEL").expect("PNY_REAL_MODEL names the model to install");
     let state = state();
     wait_for_mains();
     wait_for_the_line();
@@ -566,7 +566,7 @@ fn install_model(lane: Lane) {
     println!("install answered after {answered} ms: {answer:?}");
     let answer = answer.unwrap_or_else(|e| json!({ "ERROR": e }));
 
-    if let Some(after) = number::<u64>("LU_REAL_CANCEL_AFTER") {
+    if let Some(after) = number::<u64>("PNY_REAL_CANCEL_AFTER") {
         let (snap, seen) = follow_install(&lane, state, started, Some(Duration::from_secs(after)));
         if snap["status"] == "installing" {
             stopped = stop_install(&lane, state);
@@ -618,7 +618,7 @@ fn install_model(lane: Lane) {
 }
 
 #[test]
-#[ignore = "the real run: needs LU_REAL_RUN=1"]
+#[ignore = "the real run: needs PNY_REAL_RUN=1"]
 fn install_image_model() {
     if on() {
         install_model(image_lane());
@@ -626,7 +626,7 @@ fn install_image_model() {
 }
 
 #[test]
-#[ignore = "the real run: needs LU_REAL_RUN=1"]
+#[ignore = "the real run: needs PNY_REAL_RUN=1"]
 fn install_video_model() {
     if on() {
         install_model(video_lane());
@@ -642,7 +642,7 @@ fn install_engine(lane: Lane, what: &str, claim: fn(&AppState) -> bool, venv: Pa
     let started = Instant::now();
     assert!(claim(state), "the install slot of the {} lane is taken", lane.name);
     let mut stopped = Value::Null;
-    if let Some(after) = number::<u64>("LU_REAL_CANCEL_AFTER") {
+    if let Some(after) = number::<u64>("PNY_REAL_CANCEL_AFTER") {
         let (snap, _) = follow_install(&lane, state, started, Some(Duration::from_secs(after)));
         if snap["status"] == "installing" {
             stopped = stop_install(&lane, state);
@@ -673,7 +673,7 @@ fn install_engine(lane: Lane, what: &str, claim: fn(&AppState) -> bool, venv: Pa
 }
 
 #[test]
-#[ignore = "the real run: needs LU_REAL_RUN=1"]
+#[ignore = "the real run: needs PNY_REAL_RUN=1"]
 fn engine_mflux() {
     if on() {
         let venv = crate::os_paths::data_dir().join("mlx").join("venv-mflux");
@@ -682,7 +682,7 @@ fn engine_mflux() {
 }
 
 #[test]
-#[ignore = "the real run: needs LU_REAL_RUN=1"]
+#[ignore = "the real run: needs PNY_REAL_RUN=1"]
 fn engine_ltx2() {
     if on() {
         let venv = crate::os_paths::data_dir().join("mlx-video").join("venv-ltx2");
@@ -726,7 +726,7 @@ fn edit_resolution(width: u32, height: u32) -> u32 {
 }
 
 #[test]
-#[ignore = "the real run: needs LU_REAL_RUN=1"]
+#[ignore = "the real run: needs PNY_REAL_RUN=1"]
 fn image() {
     if !on() {
         return;
@@ -734,8 +734,8 @@ fn image() {
     let state = state();
     let rt = runtime();
     let none = json!({});
-    let id = var("LU_REAL_MODEL").expect("LU_REAL_MODEL names the model");
-    let name = var("LU_REAL_NAME").unwrap_or_else(|| format!("{id}-run"));
+    let id = var("PNY_REAL_MODEL").expect("PNY_REAL_MODEL names the model");
+    let name = var("PNY_REAL_NAME").unwrap_or_else(|| format!("{id}-run"));
     wait_for_mains();
 
     // Create opens: status and the list, and the model's own line of it.
@@ -746,13 +746,13 @@ fn image() {
     let user_sampling = model["userSampling"] == true;
 
     // The values of Create: the catalogue's where nothing else is asked for.
-    let width = number::<u32>("LU_REAL_WIDTH").unwrap_or(model["defaultSize"].as_u64().unwrap() as u32);
-    let height = number::<u32>("LU_REAL_HEIGHT").unwrap_or(width);
-    let steps = number::<u32>("LU_REAL_STEPS").unwrap_or(model["steps"].as_u64().unwrap() as u32);
-    let guidance = number::<f64>("LU_REAL_GUIDANCE").unwrap_or(model["guidance"].as_f64().unwrap());
-    let seed = number::<u64>("LU_REAL_SEED").unwrap_or(42);
-    let prompt = var("LU_REAL_PROMPT").expect("LU_REAL_PROMPT");
-    let sources: Vec<String> = var("LU_REAL_IMAGES").map(|v| v.split('|').map(str::to_string).collect()).unwrap_or_default();
+    let width = number::<u32>("PNY_REAL_WIDTH").unwrap_or(model["defaultSize"].as_u64().unwrap() as u32);
+    let height = number::<u32>("PNY_REAL_HEIGHT").unwrap_or(width);
+    let steps = number::<u32>("PNY_REAL_STEPS").unwrap_or(model["steps"].as_u64().unwrap() as u32);
+    let guidance = number::<f64>("PNY_REAL_GUIDANCE").unwrap_or(model["guidance"].as_f64().unwrap());
+    let seed = number::<u64>("PNY_REAL_SEED").unwrap_or(42);
+    let prompt = var("PNY_REAL_PROMPT").expect("PNY_REAL_PROMPT");
+    let sources: Vec<String> = var("PNY_REAL_IMAGES").map(|v| v.split('|').map(str::to_string).collect()).unwrap_or_default();
 
     // The argument object of `mlxGenerate`, built as `useCreate` builds it.
     let mut args = json!({ "prompt": prompt, "model": id, "seed": seed });
@@ -764,16 +764,16 @@ fn image() {
         // (`generateMlxImageDataUrl`, the `plain` request).
         args["steps"] = json!(steps);
     }
-    if let Some(negative) = var("LU_REAL_NEGATIVE") {
+    if let Some(negative) = var("PNY_REAL_NEGATIVE") {
         args["negative_prompt"] = json!(negative);
     }
-    // `LU_REAL_STALL_SECS`: Settings' Image timeout for a sidecar model (C71).
-    if let Some(stall) = number::<u64>("LU_REAL_STALL_SECS") {
+    // `PNY_REAL_STALL_SECS`: Settings' Image timeout for a sidecar model (C71).
+    if let Some(stall) = number::<u64>("PNY_REAL_STALL_SECS") {
         args["stall_timeout_secs"] = json!(stall);
     }
-    // `LU_REAL_LORAS`: names in LU's LoRA folder, each with its strength
+    // `PNY_REAL_LORAS`: names in PNY's LoRA folder, each with its strength
     // after a colon, separated by `|`, as the stack of Create sends them.
-    if let Some(stack) = var("LU_REAL_LORAS") {
+    if let Some(stack) = var("PNY_REAL_LORAS") {
         let loras: Vec<Value> = stack
             .split('|')
             .map(|one| {
@@ -788,7 +788,7 @@ fn image() {
         args["height"] = json!(height);
     } else {
         let staged: Vec<String> = sources.iter().map(|p| stage(p)).collect();
-        let side = number::<u32>("LU_REAL_RESOLUTION").unwrap_or_else(|| edit_resolution(width, height));
+        let side = number::<u32>("PNY_REAL_RESOLUTION").unwrap_or_else(|| edit_resolution(width, height));
         args["resolution"] = json!(side);
         if staged.len() > 1 {
             let (w, h) = edit_canvas(side, png_size(&sources[0]));
@@ -814,7 +814,7 @@ fn image() {
     let images_before = std::fs::read_dir(mlx::images_root()).map(|d| d.count()).unwrap_or(0);
     let available_before = available_memory_gb();
     let sampler = sample_memory(|| descendants().into_iter().find(|(_, command)| command.contains("mflux.models")).map(|(pid, _)| pid));
-    let cancel_at = number::<u32>("LU_REAL_CANCEL_AT_STEP");
+    let cancel_at = number::<u32>("PNY_REAL_CANCEL_AT_STEP");
 
     let started = Instant::now();
     let call_args = args.clone();
@@ -919,15 +919,15 @@ fn image() {
 // ── Video ─────────────────────────────────────────────────────────────
 
 #[test]
-#[ignore = "the real run: needs LU_REAL_RUN=1"]
+#[ignore = "the real run: needs PNY_REAL_RUN=1"]
 fn video_run() {
     if !on() {
         return;
     }
     let state = state();
     let none = json!({});
-    let id = var("LU_REAL_MODEL").expect("LU_REAL_MODEL names the model");
-    let name = var("LU_REAL_NAME").unwrap_or_else(|| format!("{id}-run"));
+    let id = var("PNY_REAL_MODEL").expect("PNY_REAL_MODEL names the model");
+    let name = var("PNY_REAL_NAME").unwrap_or_else(|| format!("{id}-run"));
     wait_for_mains();
 
     let status = video::video_status(state, &none).expect("video_status");
@@ -936,23 +936,23 @@ fn video_run() {
     assert_eq!(model["installed"], true, "{id} is not installed");
 
     // The argument object of `generateVideo` in `src/api/mlx-video.ts`.
-    let mut args = json!({ "id": id, "prompt": var("LU_REAL_PROMPT").expect("LU_REAL_PROMPT"), "seed": number::<i64>("LU_REAL_SEED").unwrap_or(42) });
-    if let Some(seconds) = number::<f64>("LU_REAL_SECONDS") {
+    let mut args = json!({ "id": id, "prompt": var("PNY_REAL_PROMPT").expect("PNY_REAL_PROMPT"), "seed": number::<i64>("PNY_REAL_SEED").unwrap_or(42) });
+    if let Some(seconds) = number::<f64>("PNY_REAL_SECONDS") {
         args["seconds"] = json!(seconds);
     }
-    if let Some(negative) = var("LU_REAL_NEGATIVE") {
+    if let Some(negative) = var("PNY_REAL_NEGATIVE") {
         args["negative_prompt"] = json!(negative);
     }
     // Size, steps and the LoRA stack, as `generateVideo` sends them since the
     // second engine takes them (`mlxVideoRunSize`, `mlxVideoRunSteps`).
-    if let (Some(width), Some(height)) = (number::<u32>("LU_REAL_WIDTH"), number::<u32>("LU_REAL_HEIGHT")) {
+    if let (Some(width), Some(height)) = (number::<u32>("PNY_REAL_WIDTH"), number::<u32>("PNY_REAL_HEIGHT")) {
         args["width"] = json!(width);
         args["height"] = json!(height);
     }
-    if let Some(steps) = number::<u32>("LU_REAL_STEPS") {
+    if let Some(steps) = number::<u32>("PNY_REAL_STEPS") {
         args["steps"] = json!(steps);
     }
-    if let Some(stack) = var("LU_REAL_LORAS") {
+    if let Some(stack) = var("PNY_REAL_LORAS") {
         let loras: Vec<Value> = stack
             .split('|')
             .map(|one| {
@@ -962,13 +962,13 @@ fn video_run() {
             .collect();
         args["loras"] = json!(loras);
     }
-    if let Some(image) = var("LU_REAL_IMAGES") {
+    if let Some(image) = var("PNY_REAL_IMAGES") {
         assert_eq!(model["acceptsImage"], true, "{id} takes no start image by the catalogue");
         args["init_image"] = json!(stage(&image));
     }
     // Talking Character: the voice is staged the way the interface stages it
     // (`media_cmds::video_stage_voice`), and the clip is as long as it.
-    if let Some(audio) = var("LU_REAL_AUDIO") {
+    if let Some(audio) = var("PNY_REAL_AUDIO") {
         assert_eq!(model["talkingReady"], true, "{id} has no Talking Character part on disk");
         let bytes = std::fs::read(&audio).expect("the voice");
         let data = base64::Engine::encode(&base64::engine::general_purpose::STANDARD, bytes);
@@ -977,7 +977,7 @@ fn video_run() {
     }
     // Motion Control: the clip goes to disk the way the interface stages it
     // (`video_stage_motion_video`), and the run follows its motion.
-    if let Some(clip) = var("LU_REAL_MOTION") {
+    if let Some(clip) = var("PNY_REAL_MOTION") {
         assert_eq!(model["motion"], true, "{id} cannot follow a motion video by the catalogue");
         assert_eq!(status["motionInstalled"], true, "the Motion Control LoRA is not installed");
         let bytes = std::fs::read(&clip).expect("read the motion video");
@@ -996,7 +996,7 @@ fn video_run() {
     };
     let pid = job["pid"].as_u64().unwrap_or(0) as u32;
     let sampler = sample_memory(move || Some(pid));
-    let cancel_after = number::<u64>("LU_REAL_CANCEL_AFTER");
+    let cancel_after = number::<u64>("PNY_REAL_CANCEL_AFTER");
 
     let mut printed = 0usize;
     let mut stop = Value::Null;
@@ -1072,9 +1072,9 @@ fn video_run() {
 // ── Music ─────────────────────────────────────────────────────────────
 
 /// The install of the music lane: the engine into its venv, then the
-/// weights. `LU_REAL_MODEL` is `acestep-v15-turbo`, the one entry.
+/// weights. `PNY_REAL_MODEL` is `acestep-v15-turbo`, the one entry.
 #[test]
-#[ignore = "the real run: needs LU_REAL_RUN=1"]
+#[ignore = "the real run: needs PNY_REAL_RUN=1"]
 fn install_music_model() {
     if on() {
         install_model(music_lane());
@@ -1083,28 +1083,28 @@ fn install_music_model() {
 
 /// One track, as Create makes it: the argument object of `generateMusic` in
 /// `src/api/mlx-music.ts`, then the progress every two seconds until it is
-/// through. `LU_REAL_PROMPT` is the style, `LU_REAL_LYRICS` the lyrics
-/// (empty: an instrumental), `LU_REAL_SECONDS` the length,
-/// `LU_REAL_CANCEL_AFTER` stops it on the way.
+/// through. `PNY_REAL_PROMPT` is the style, `PNY_REAL_LYRICS` the lyrics
+/// (empty: an instrumental), `PNY_REAL_SECONDS` the length,
+/// `PNY_REAL_CANCEL_AFTER` stops it on the way.
 #[test]
-#[ignore = "the real run: needs LU_REAL_RUN=1"]
+#[ignore = "the real run: needs PNY_REAL_RUN=1"]
 fn music_run() {
     if !on() {
         return;
     }
     let state = state();
     let none = json!({});
-    let name = var("LU_REAL_NAME").unwrap_or_else(|| "music-run".to_string());
+    let name = var("PNY_REAL_NAME").unwrap_or_else(|| "music-run".to_string());
     wait_for_mains();
     let status = music::music_status(state, &none).expect("mlx_music_status");
     assert_eq!(status["installed"], true, "the music model is not installed: {status}");
     let mut args = json!({
-        "prompt": var("LU_REAL_PROMPT").expect("LU_REAL_PROMPT"),
-        "seed": number::<i64>("LU_REAL_SEED").unwrap_or(42),
-        "seconds": number::<f64>("LU_REAL_SECONDS").unwrap_or(30.0),
+        "prompt": var("PNY_REAL_PROMPT").expect("PNY_REAL_PROMPT"),
+        "seed": number::<i64>("PNY_REAL_SEED").unwrap_or(42),
+        "seconds": number::<f64>("PNY_REAL_SECONDS").unwrap_or(30.0),
         "run": "real-run",
     });
-    if let Some(lyrics) = var("LU_REAL_LYRICS") {
+    if let Some(lyrics) = var("PNY_REAL_LYRICS") {
         args["lyrics"] = json!(lyrics);
     }
     println!("mlx_music_generate {args}");
@@ -1117,7 +1117,7 @@ fn music_run() {
     };
     let pid = job["pid"].as_u64().unwrap_or(0) as u32;
     let sampler = sample_memory(move || Some(pid));
-    let cancel_after = number::<u64>("LU_REAL_CANCEL_AFTER");
+    let cancel_after = number::<u64>("PNY_REAL_CANCEL_AFTER");
     let mut stop = Value::Null;
     let mut printed = String::new();
     let last = loop {
@@ -1172,23 +1172,23 @@ fn music_run() {
 }
 
 /// A character trained on this Mac, as Create trains it: the photos of
-/// `LU_REAL_IMAGES` (a folder) staged one by one with the caption Create
-/// writes, then `mlx_train_start` with the trigger word `LU_REAL_NAME` and
-/// `LU_REAL_STEPS` steps, then the progress every two seconds until it is
-/// through. `LU_REAL_CANCEL_AFTER` stops it on the way. The character is
+/// `PNY_REAL_IMAGES` (a folder) staged one by one with the caption Create
+/// writes, then `mlx_train_start` with the trigger word `PNY_REAL_NAME` and
+/// `PNY_REAL_STEPS` steps, then the progress every two seconds until it is
+/// through. `PNY_REAL_CANCEL_AFTER` stops it on the way. The character is
 /// copied to the results folder.
 #[test]
-#[ignore = "the real run: needs LU_REAL_RUN=1"]
+#[ignore = "the real run: needs PNY_REAL_RUN=1"]
 fn train_run() {
     if !on() {
         return;
     }
     let state = state();
     let none = json!({});
-    let trigger = var("LU_REAL_NAME").unwrap_or_else(|| "luxfox".to_string());
-    // `LU_REAL_TRAIN_BASE` (3.1.4): the base model, as `lib/train-bases.ts`
+    let trigger = var("PNY_REAL_NAME").unwrap_or_else(|| "luxfox".to_string());
+    // `PNY_REAL_TRAIN_BASE` (3.1.4): the base model, as `lib/train-bases.ts`
     // names it. Missing is Z-Image, which trains on the Turbo pack.
-    let train_base = var("LU_REAL_TRAIN_BASE");
+    let train_base = var("PNY_REAL_TRAIN_BASE");
     wait_for_mains();
     let status = mlx::train::train_status(state, &json!({ "trainBase": train_base })).expect("mlx_train_status");
     println!("mlx_train_status {status}");
@@ -1197,7 +1197,7 @@ fn train_run() {
     }
     assert!(status["trainBaseRefusal"].is_null(), "this Mac does not train the base: {status}");
 
-    let folder = var("LU_REAL_IMAGES").expect("LU_REAL_IMAGES names the folder of the photos");
+    let folder = var("PNY_REAL_IMAGES").expect("PNY_REAL_IMAGES names the folder of the photos");
     let mut photos: Vec<PathBuf> = std::fs::read_dir(&folder)
         .expect("the folder of the photos")
         .flatten()
@@ -1223,7 +1223,7 @@ fn train_run() {
         mlx::train::train_stage(state, &json!({ "set": trigger, "data": data, "caption": caption })).expect("mlx_train_stage");
     }
 
-    let args = json!({ "set": trigger, "trigger": trigger, "steps": number::<u32>("LU_REAL_STEPS"), "run": "real-run", "trainBase": train_base });
+    let args = json!({ "set": trigger, "trigger": trigger, "steps": number::<u32>("PNY_REAL_STEPS"), "run": "real-run", "trainBase": train_base });
     println!("mlx_train_start {args}");
     let available_before = available_memory_gb();
     let started = Instant::now();
@@ -1235,7 +1235,7 @@ fn train_run() {
     println!("{job}");
     let pid = job["pid"].as_u64().unwrap_or(0) as u32;
     let sampler = sample_memory(move || Some(pid));
-    let cancel_after = number::<u64>("LU_REAL_CANCEL_AFTER");
+    let cancel_after = number::<u64>("PNY_REAL_CANCEL_AFTER");
     let mut stop = Value::Null;
     let mut printed = String::new();
     let mut phases: Vec<(f64, String)> = Vec::new();
@@ -1297,25 +1297,25 @@ fn train_run() {
 
 // ── 3D ────────────────────────────────────────────────────────────────
 
-/// The 3D runs write only below `LU_REAL_RUN_HOME`: they are not to touch
+/// The 3D runs write only below `PNY_REAL_RUN_HOME`: they are not to touch
 /// the app's own folders on this Mac.
 fn own_folder_only() -> bool {
     if crate::os_paths::test_storage::real_run_home().is_none() {
-        eprintln!("the 3D real run needs LU_REAL_RUN_HOME, an absolute folder of its own");
+        eprintln!("the 3D real run needs PNY_REAL_RUN_HOME, an absolute folder of its own");
         return false;
     }
     true
 }
 
-/// The install of the 3D lane: LU's Python, the venv, the TripoSR source and
-/// the weights. `LU_REAL_MODEL` is `triposr`, the one entry.
+/// The install of the 3D lane: PNY's Python, the venv, the TripoSR source and
+/// the weights. `PNY_REAL_MODEL` is `triposr`, the one entry.
 ///
 /// ```sh
-/// LU_REAL_RUN=1 LU_REAL_RUN_HOME=/path/to/test LU_REAL_MODEL=triposr \
+/// PNY_REAL_RUN=1 PNY_REAL_RUN_HOME=/path/to/test PNY_REAL_MODEL=triposr \
 ///   cargo test real_run_mac::mesh_install -- --ignored --nocapture --test-threads=1
 /// ```
 #[test]
-#[ignore = "the real run: needs LU_REAL_RUN=1"]
+#[ignore = "the real run: needs PNY_REAL_RUN=1"]
 fn mesh_install() {
     if on() && own_folder_only() {
         if mesh_model() == super::mesh3d_sf3d::MODEL_ID {
@@ -1328,20 +1328,20 @@ fn mesh_install() {
 }
 
 /// One model from one picture, as Create makes it: the picture of
-/// `LU_REAL_IMAGES` staged, then `mlx_mesh3d_generate` with the argument
+/// `PNY_REAL_IMAGES` staged, then `mlx_mesh3d_generate` with the argument
 /// object of `generateMesh3d` in `src/api/mlx-3d.ts`, then the progress every
-/// second until it is through. `LU_REAL_RESOLUTION` is the grid,
-/// `LU_REAL_CANCEL_AFTER` stops it on the way and then looks that no process
+/// second until it is through. `PNY_REAL_RESOLUTION` is the grid,
+/// `PNY_REAL_CANCEL_AFTER` stops it on the way and then looks that no process
 /// of the run is left.
 #[test]
-#[ignore = "the real run: needs LU_REAL_RUN=1"]
+#[ignore = "the real run: needs PNY_REAL_RUN=1"]
 fn mesh_run() {
     if !on() || !own_folder_only() {
         return;
     }
-    let name = var("LU_REAL_NAME").unwrap_or_else(|| "mesh-run".to_string());
+    let name = var("PNY_REAL_NAME").unwrap_or_else(|| "mesh-run".to_string());
     wait_for_mains();
-    let picture = var("LU_REAL_IMAGES").expect("LU_REAL_IMAGES names the picture");
+    let picture = var("PNY_REAL_IMAGES").expect("PNY_REAL_IMAGES names the picture");
     mesh_from_picture(state(), &picture, &name, Value::Null);
 }
 
@@ -1357,11 +1357,11 @@ fn mesh_from_picture(state: &'static AppState, picture: &str, name: &str, before
     let staged = stage(picture);
     let run = format!("real-run-{}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0));
     let mut args = json!({ "run": run, "imagePath": staged, "model": model });
-    if let Some(resolution) = number::<u32>("LU_REAL_RESOLUTION") {
+    if let Some(resolution) = number::<u32>("PNY_REAL_RESOLUTION") {
         args["resolution"] = json!(resolution);
     }
     // Stable Fast 3D's texture side (512, 1024, 2048).
-    if let Some(texture) = number::<u32>("LU_REAL_TEXTURE") {
+    if let Some(texture) = number::<u32>("PNY_REAL_TEXTURE") {
         args["texture"] = json!(texture);
     }
     println!("mlx_mesh3d_generate {args}");
@@ -1373,7 +1373,7 @@ fn mesh_from_picture(state: &'static AppState, picture: &str, name: &str, before
         panic!("mlx_mesh3d_generate refused");
     };
     let sampler = sample_memory(move || mesh3d::mesh3d_progress(state, &json!({})).ok().and_then(|p| p["pid"].as_u64()).map(|p| p as u32));
-    let cancel_after = number::<u64>("LU_REAL_CANCEL_AFTER");
+    let cancel_after = number::<u64>("PNY_REAL_CANCEL_AFTER");
     let mut stop = Value::Null;
     let mut printed = String::new();
     let mut seen_pid = None::<u32>;
@@ -1457,16 +1457,16 @@ const THREE_D_PICTURE_SUFFIX: &str = ", a single object, whole and centered, pla
 
 /// 3D from text, as Create runs it on a Mac: the image engine and its
 /// smallest model (`sd-turbo`) set up if they are not, one picture of
-/// `threeDPicturePrompt(LU_REAL_PROMPT)` at 512 px with the model's own
+/// `threeDPicturePrompt(PNY_REAL_PROMPT)` at 512 px with the model's own
 /// steps, then that picture through the 3D engine. Kept as
-/// `<LU_REAL_NAME>-picture.png` and `<LU_REAL_NAME>.glb`.
+/// `<PNY_REAL_NAME>-picture.png` and `<PNY_REAL_NAME>.glb`.
 ///
 /// ```sh
-/// LU_REAL_RUN=1 LU_REAL_RUN_HOME=/path/to/test LU_REAL_PROMPT="a small friendly robot, toy style" \
+/// PNY_REAL_RUN=1 PNY_REAL_RUN_HOME=/path/to/test PNY_REAL_PROMPT="a small friendly robot, toy style" \
 ///   cargo test real_run_mac::mesh_text -- --ignored --nocapture --test-threads=1
 /// ```
 #[test]
-#[ignore = "the real run: needs LU_REAL_RUN=1"]
+#[ignore = "the real run: needs PNY_REAL_RUN=1"]
 fn mesh_text() {
     if !on() || !own_folder_only() {
         return;
@@ -1474,8 +1474,8 @@ fn mesh_text() {
     let state = state();
     let none = json!({});
     let rt = runtime();
-    let name = var("LU_REAL_NAME").unwrap_or_else(|| "mesh-text".to_string());
-    let id = var("LU_REAL_MODEL").unwrap_or_else(|| "sd-turbo".to_string());
+    let name = var("PNY_REAL_NAME").unwrap_or_else(|| "mesh-text".to_string());
+    let id = var("PNY_REAL_MODEL").unwrap_or_else(|| "sd-turbo".to_string());
     wait_for_mains();
     // The port of the image sidecar must be free: a sidecar of the app
     // would answer for this run, from the app's own folder.
@@ -1512,12 +1512,12 @@ fn mesh_text() {
 
     // The picture, with the argument object of `mlxGenerate` for a model of
     // the sidecar (`steps`, no guidance), as the 3D lane asks for it.
-    let picture_prompt = three_d_picture_prompt(&var("LU_REAL_PROMPT").expect("LU_REAL_PROMPT, the user's words"));
-    let side = number::<u32>("LU_REAL_WIDTH").unwrap_or(512);
+    let picture_prompt = three_d_picture_prompt(&var("PNY_REAL_PROMPT").expect("PNY_REAL_PROMPT, the user's words"));
+    let side = number::<u32>("PNY_REAL_WIDTH").unwrap_or(512);
     let args = json!({
         "prompt": picture_prompt,
         "model": id,
-        "seed": number::<u64>("LU_REAL_SEED").unwrap_or(42),
+        "seed": number::<u64>("PNY_REAL_SEED").unwrap_or(42),
         "steps": model["steps"],
         "width": side,
         "height": side,

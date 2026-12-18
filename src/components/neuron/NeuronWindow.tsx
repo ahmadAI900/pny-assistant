@@ -161,7 +161,7 @@ export function NeuronWindow() {
         initial={reduced ? false : { opacity: 0, y: 8, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.16, ease: 'easeOut' }}
-        className="h-full lu-elevated rounded-xl overflow-hidden flex flex-col"
+        className="h-full pny-elevated rounded-xl overflow-hidden flex flex-col"
       >
         <NeuronPanel chrome={{ onDragStart, collapsed, onCollapse: setCollapsed, onClose: hide }} />
       </motion.div>

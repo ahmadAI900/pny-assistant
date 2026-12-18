@@ -2,7 +2,7 @@
  * "Rewind to here" (CA U4).
  *
  * Claude Code, Cursor and Codex keep the files an agent touches, per user
- * turn, so a run that went wrong can be taken back with one click. LU only had
+ * turn, so a run that went wrong can be taken back with one click. PNY only had
  * `/undo`, which asks the model to sort it out with git and does nothing
  * outside a repository.
  *

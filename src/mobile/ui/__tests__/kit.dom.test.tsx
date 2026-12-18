@@ -131,7 +131,7 @@ describe('Banner', () => {
     const dismiss = vi.fn()
     render(
       <Banner testid="banner" actions={[{ label: 'Open chat', onPress: open, testid: 'open' }, { label: 'Dismiss', onPress: dismiss, testid: 'dismiss' }]}>
-        LU was closed while answering.
+        PNY was closed while answering.
       </Banner>,
     )
     expect(screen.getByTestId('banner').querySelectorAll('button').length).toBe(2)

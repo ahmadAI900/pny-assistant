@@ -27,7 +27,7 @@ export interface FitAction {
   kv?: 'q8_0' | 'q4_0'
 }
 
-/** Only what Rust may send: a context in tokens or a KV type LU offers. */
+/** Only what Rust may send: a context in tokens or a KV type PNY offers. */
 export function isFitAction(v: unknown): v is FitAction {
   if (!v || typeof v !== 'object') return false
   const a = v as Record<string, unknown>

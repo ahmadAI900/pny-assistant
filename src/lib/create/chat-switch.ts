@@ -102,7 +102,7 @@ export function createInChatOf(
   activeModel: string | null,
   models: ReadonlyArray<ModelRow> = useModelStore.getState().models,
 ): boolean {
-  if (!activeModel || getProviderIdFromModel(activeModel) !== 'lu-cloud') return false
+  if (!activeModel || getProviderIdFromModel(activeModel) !== 'pny-cloud') return false
   return rowOf(activeModel, models)?.createInChat === true
 }
 

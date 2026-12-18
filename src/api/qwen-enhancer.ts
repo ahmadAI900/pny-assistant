@@ -189,7 +189,7 @@ export async function runQwenEnhancer(
   const { signal } = opts
   if (signal?.aborted) return { status: 'failed' }
   let promptId: string | null = null
-  // B41: the card is handed over BEFORE the enhancer too. LU keeps the last
+  // B41: the card is handed over BEFORE the enhancer too. PNY keeps the last
   // picture's model warm in ComfyUI on purpose (vram-handoff), so after an
   // edit without the rewrite, Qwen-Image 2.1 Edit still sat on the card when
   // the 9 GB enhancer loaded next to it, which then wrote its tokens partly

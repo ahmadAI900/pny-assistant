@@ -1,5 +1,5 @@
 /**
- * Answers of CivitAI and Hugging Face, shortened to the fields LU reads and
+ * Answers of CivitAI and Hugging Face, shortened to the fields PNY reads and
  * shaped like the real ones measured on 15.10.2026:
  *  - civitai.com/api/v1/model-versions/2449544 (a Z-Image LoRA, baseModel
  *    "ZImageTurbo", one primary SafeTensor file with hashes.SHA256 in capitals)

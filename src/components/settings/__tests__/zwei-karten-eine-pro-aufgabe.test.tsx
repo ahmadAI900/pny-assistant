@@ -101,7 +101,7 @@ describe('a card per task', () => {
     expect(screen.queryByLabelText('Chat (LU Engine, Ollama)')).toBeNull()
   })
 
-  it('a card of a vendor LU cannot pin (Apple, unknown) does not count as a second card', async () => {
+  it('a card of a vendor PNY cannot pin (Apple, unknown) does not count as a second card', async () => {
     cards = [TWO[0], { index: 0, vendor: 'unknown', name: 'Microsoft Basic Display Adapter', memory_mib: null, source: 'wmic' }]
     render(<HardwareSettings />)
     await screen.findAllByText(/RTX 4090/)

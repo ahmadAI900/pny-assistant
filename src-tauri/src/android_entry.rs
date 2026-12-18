@@ -24,7 +24,7 @@
 //! `FORTIFY: pthread_mutex_lock called on a destroyed mutex` (SIGABRT, crash
 //! dialog; reproduced on 2026-10-08 with
 //! `adb shell cmd overlay enable com.android.internal.systemui.navbar.threebutton`
-//! while LU was open), or the second instance waited for a WebView that the
+//! while PNY was open), or the second instance waited for a WebView that the
 //! dying first one never created and wry panicked with `Timeout` after 10 s
 //! (seen once, on the very first start after the first boot of an emulator).
 //!

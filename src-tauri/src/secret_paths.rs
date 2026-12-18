@@ -108,7 +108,7 @@ pub fn hit_in_args(args: &serde_json::Value) -> Option<(String, &'static str)> {
 }
 
 pub fn refusal(path: &str, why: &str) -> String {
-    format!("Refused: {} holds {}. LU never lets an agent read, list, search or run commands on secret files, in any mode. Nothing was read.", path, why)
+    format!("Refused: {} holds {}. PNY never lets an agent read, list, search or run commands on secret files, in any mode. Nothing was read.", path, why)
 }
 
 #[cfg(test)]

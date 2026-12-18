@@ -121,12 +121,12 @@ describe('extractComfyOutputFiles and SaveGLB', () => {
   // under "3d", next to a camera_info of [None] and an empty model_3d_info.
   it('finds the model under the "3d" key and skips the rest', () => {
     const output = {
-      '3d': [{ filename: 'locally_uncensored_3d_abc123_00001_.glb', subfolder: '3d', type: 'output' }],
+      '3d': [{ filename: 'pny_assistant_3d_abc123_00001_.glb', subfolder: '3d', type: 'output' }],
       camera_info: [null],
       model_3d_info: [],
     }
     expect(extractComfyOutputFiles(output)).toEqual([
-      { filename: 'locally_uncensored_3d_abc123_00001_.glb', subfolder: '3d', type: 'output' },
+      { filename: 'pny_assistant_3d_abc123_00001_.glb', subfolder: '3d', type: 'output' },
     ])
   })
 })

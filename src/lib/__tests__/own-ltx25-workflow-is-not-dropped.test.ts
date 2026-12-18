@@ -1,8 +1,8 @@
 /**
- * GitHub #196 (P5, 3.0.9): with an LTX 2.5 model picked, LU set the user's own
+ * GitHub #196 (P5, 3.0.9): with an LTX 2.5 model picked, PNY set the user's own
  * workflow aside before it ever reached injectParameters, because LTX 2.5 was
  * not on a fixed list of UNETLoader families. The Comfy-Org template loads its
- * transformer with UNETLoader, so LU rendered its own graph instead, silently.
+ * transformer with UNETLoader, so PNY rendered its own graph instead, silently.
  *
  * Run: npx vitest run src/lib/__tests__/own-ltx25-workflow-is-not-dropped.test.ts
  */

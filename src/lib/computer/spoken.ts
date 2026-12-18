@@ -8,10 +8,10 @@
 //
 // A spoken yes is weaker than a click. Speech recognition mishears, and the
 // microphone hears the room: a video, a call, a web page that plays a voice.
-// The echo cancellation removes what LU itself says, not what another app
+// The echo cancellation removes what PNY itself says, not what another app
 // plays. So the voice may answer only where a wrong yes is cheap:
 //
-//   - May LU use this app? Yes means "for this session", never "always".
+//   - May PNY use this app? Yes means "for this session", never "always".
 //     The blocklist and every later check still apply, and "stop" holds it.
 //   - Run this one ordinary action in a supervised session? A click, a
 //     scroll, text in a field.

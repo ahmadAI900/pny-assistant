@@ -7,7 +7,7 @@
  * sich mit 1. Alle fuenf liefen ueber dieselbe Datei:
  *
  *   1) api/builtin-ensure > stores/providerStore > lib/builtin-slot-eviction
- *   2) api/lu-engine-switch > api/providers > api/providers/openai-provider >
+ *   2) api/pny-engine-switch > api/providers > api/providers/openai-provider >
  *      api/builtin-ensure > stores/providerStore > lib/builtin-slot-eviction
  *   3) api/builtin-ensure > stores/providerStore > lib/builtin-slot-eviction >
  *      stores/modelStore > api/engine
@@ -29,7 +29,7 @@
  *
  * Diese Wache haelt beides fest, den offenen Kreis UND die Wirkung, die dabei
  * unveraendert bleiben musste. Der Steckplatzwechsel ohne geladene Wechselzeile
- * steht in der-steckplatz-nimmt-die-wahl-mit.test.ts, die api/lu-engine-switch
+ * steht in der-steckplatz-nimmt-die-wahl-mit.test.ts, die api/pny-engine-switch
  * bewusst nicht laedt.
  *
  * Run: npx vitest run src/lib/__tests__/die-leitung-oeffnet-den-kreis.test.ts
@@ -65,10 +65,10 @@ const {
   BUILTIN_SLOT_OFFLOAD_GRACE_MS,
 } = await import('../builtin-slot-eviction')
 const { slotHandbackUpdate } = await import('../openai-slot-handover')
-const { handbackAwaitsTheUsersPick, CHAT_PROVIDER_SWITCH_HOLD_MS } = await import('../../api/lu-engine-switch')
+const { handbackAwaitsTheUsersPick, CHAT_PROVIDER_SWITCH_HOLD_MS } = await import('../../api/pny-engine-switch')
 const { useModelStore } = await import('../../stores/modelStore')
 const { useProviderStore } = await import('../../stores/providerStore')
-const { useLuEngineSwitchStore } = await import('../../stores/luEngineSwitchStore')
+const { usePnyEngineSwitchStore } = await import('../../stores/pnyEngineSwitchStore')
 
 const here = dirname(fileURLToPath(import.meta.url))
 const repo = resolve(here, '../../..')
@@ -77,20 +77,20 @@ const read = (rel: string) => readFileSync(resolve(repo, rel), 'utf8')
 const ohneKommentare = (quelle: string) =>
   quelle.split('\n').filter((z) => !/^\s*(\*|\/\/|\/\*)/.test(z)).join('\n')
 
-const LU_ROW = 'openai::Qwen3-4B-Q4_K_M'
+const PNY_ROW = 'openai::Qwen3-4B-Q4_K_M'
 const LMS_ROW = 'openai::qwen2.5-0.5b-instruct@q4_k_m'
 const OLLAMA_ROW = 'llama3:8b'
 const LMS_URL = 'http://localhost:1234/v1'
 
 const ROWS = [
-  { name: LU_ROW, model: 'Qwen3-4B-Q4_K_M', size: 2_300_000_000, type: 'text', provider: 'openai', providerName: 'LU Engine' },
+  { name: PNY_ROW, model: 'Qwen3-4B-Q4_K_M', size: 2_300_000_000, type: 'text', provider: 'openai', providerName: 'LU Engine' },
   { name: LMS_ROW, model: 'qwen2.5-0.5b-instruct@q4_k_m', size: 0, type: 'text', provider: 'openai', providerName: 'LM Studio' },
   { name: OLLAMA_ROW, model: OLLAMA_ROW, size: 0, type: 'text', provider: 'ollama', providerName: 'Ollama' },
 ]
 
 /** Der Steckplatz nach einem Wechsel zur LU Engine: unsere Engine drin, LM
  *  Studio auf der Standby-Karte. */
-function luEngineImSteckplatz(): void {
+function pnyEngineImSteckplatz(): void {
   useProviderStore.getState().setProviderConfig('openai', {
     enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
     isLocal: true, displaced: { name: 'LM Studio', baseUrl: LMS_URL, isLocal: true },
@@ -109,7 +109,7 @@ async function durchlassen(): Promise<void> {
   for (let i = 0; i < 4; i++) await vi.advanceTimersByTimeAsync(0)
 }
 
-const zeile = () => useLuEngineSwitchStore.getState().note
+const zeile = () => usePnyEngineSwitchStore.getState().note
 
 beforeEach(async () => {
   vi.useFakeTimers()
@@ -118,13 +118,13 @@ beforeEach(async () => {
   backendCall.mockClear()
   ensureSpy.mockClear()
   __resetBuiltinSlotOffloadForTests()
-  useLuEngineSwitchStore.getState().dismiss()
+  usePnyEngineSwitchStore.getState().dismiss()
   useModelStore.setState({ activeModel: null })
   useProviderStore.getState().resetProvidersToDefaults()
   await durchlassen()
   useModelStore.setState({ models: ROWS as never, activeModel: null })
   __resetBuiltinSlotOffloadForTests()
-  useLuEngineSwitchStore.getState().dismiss()
+  usePnyEngineSwitchStore.getState().dismiss()
   backendCall.mockClear()
   ensureSpy.mockClear()
 })
@@ -155,15 +155,15 @@ describe('DER KREIS IST AUF, nicht nur unsichtbar', () => {
   })
 
   it('die Wechselzeile meldet sich an, und ihr Modul haengt am Hauptfenster', () => {
-    // Anders als der Modell-Store ist api/lu-engine-switch nicht in jedem
+    // Anders als der Modell-Store ist api/pny-engine-switch nicht in jedem
     // Webview geladen. Im Hauptfenster traegt es AppShell; faellt dieser Anker,
     // wird die Ansage stumm, ohne dass sonst etwas rot wird.
-    expect(read('src/api/lu-engine-switch.ts')).toMatch(/onChatPickLostItsEngine\(/)
+    expect(read('src/api/pny-engine-switch.ts')).toMatch(/onChatPickLostItsEngine\(/)
     expect(read('src/components/layout/AppShell.tsx'))
-      .toMatch(/from '\.\.\/\.\.\/api\/lu-engine-switch'/)
+      .toMatch(/from '\.\.\/\.\.\/api\/pny-engine-switch'/)
 
     // Die Kette hat ein zweites Glied, und ohne dieses hier war sie nur halb
-    // bewacht: dass AppShell aus lu-engine-switch importiert, nuetzt nichts,
+    // bewacht: dass AppShell aus pny-engine-switch importiert, nuetzt nichts,
     // wenn AppShell selbst erst spaeter geladen wird. Wird der Import in
     // App.tsx eines Tages ein `lazy(() => import(...))`, bliebe die Zusicherung
     // darueber gruen und die Ansage im Hauptfenster trotzdem stumm. Deshalb
@@ -182,9 +182,9 @@ describe('DER KREIS IST AUF, nicht nur unsichtbar', () => {
 
 describe('DIE WIRKUNG BLEIBT: Enable auf der Standby-Karte', () => {
   it('die Wahl faellt, und die Zeile nennt beide Namen', async () => {
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     enableAufDerStandbyKarte()
     await durchlassen()
@@ -198,9 +198,9 @@ describe('DIE WIRKUNG BLEIBT: Enable auf der Standby-Karte', () => {
   })
 
   it('und die Nachsicht bleibt ganz: geraeumt wird ohne zweites stop_bundled_engine', async () => {
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     enableAufDerStandbyKarte()
     await durchlassen()
@@ -216,9 +216,9 @@ describe('DIE WIRKUNG BLEIBT: Enable auf der Standby-Karte', () => {
     // Die Reihenfolge aus useModels.activateModel. Die Zustellung muss deshalb
     // hinter der laufenden set()-Runde liegen, sonst raeumt dieser Weg eine
     // Wahl, die er heute stehen laesst.
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     enableAufDerStandbyKarte()
     useModelStore.setState({ activeModel: LMS_ROW })
@@ -229,7 +229,7 @@ describe('DIE WIRKUNG BLEIBT: Enable auf der Standby-Karte', () => {
   })
 
   it('eine Ollama-Wahl ueberlebt die Uebergabe und bekommt kein Wort', async () => {
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
     useModelStore.setState({ activeModel: OLLAMA_ROW })
 
@@ -241,9 +241,9 @@ describe('DIE WIRKUNG BLEIBT: Enable auf der Standby-Karte', () => {
   })
 
   it('der Rueckweg holt die Engine mit der stehenden Wahl zurueck', async () => {
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     // Die Freigabe wirklich laufen lassen, sonst ist der Rueckweg nur eine
     // abgesagte Frist und hat nichts zu holen.
@@ -254,24 +254,24 @@ describe('DIE WIRKUNG BLEIBT: Enable auf der Standby-Karte', () => {
 
     // Die Wahl ist mit dem Steckplatz gefallen. Der Nutzer waehlt sie neu, dann
     // kommt der Steckplatz zurueck (Enable auf der Karte der LU Engine).
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
     enableAufDerStandbyKarte()
     await durchlassen()
 
     expect(useProviderStore.getState().providers.openai.managed).toBe(true)
-    expect(ensureSpy).toHaveBeenCalledWith(LU_ROW)
+    expect(ensureSpy).toHaveBeenCalledWith(PNY_ROW)
   })
 
   it('ohne gelaufene Freigabe wird nichts zurueckgeholt', async () => {
     // Sonst wuerde jedes Enable auf einer Karte, die den Steckplatz nie
     // verloren hat, eine Engine anstossen, die laengst laeuft.
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     enableAufDerStandbyKarte()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
     enableAufDerStandbyKarte()
     await durchlassen()
 

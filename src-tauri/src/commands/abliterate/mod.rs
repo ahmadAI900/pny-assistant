@@ -2,14 +2,14 @@
 //!
 //! A button in the Model Manager takes an installed GGUF, finds the original
 //! Hugging Face weights it was made from, runs Heretic 1.4.0 (AGPL-3.0, like
-//! LU) on them, checks the result against the original, converts it back to a
+//! PNY) on them, checks the result against the original, converts it back to a
 //! GGUF and puts it next to the original as a model of its own. The original
 //! file is never written to. Grundlage: KONZEPT-ABLITERATION.md and the Mac
 //! prototype of 20.10.2026.
 //!
 //! The steps of a run, each one a process the app can read and stop:
 //!
-//! 1. setup: LU's own Python (`private_python`), a venv of its own in
+//! 1. setup: PNY's own Python (`private_python`), a venv of its own in
 //!    `<data_dir>/abliterate/venv` with PyTorch for the chosen device and the
 //!    pinned rest (`resources/abliterate/constraints.txt`), and llama.cpp's
 //!    converter at the commit the engine is built from.
@@ -19,15 +19,15 @@
 //!    prompts, false alarms on 50 harmless ones, 1000 MMLU questions, each
 //!    answer kept as right or wrong so the two runs compare question by
 //!    question).
-//! 4. search: Heretic's trials, without its menus (`lu_abliterate.py search`).
+//! 4. search: Heretic's trials, without its menus (`pny_abliterate.py search`).
 //!    A stopped run carries on from Heretic's checkpoint next time.
 //! 5. merge: the adapter into the original weights, shard by shard.
 //! 6. convert and quantize: to the same quant type as the original.
 //! 7. check after, then the intermediate files go.
 //!
 //! What it never does: upload anything (Heretic's upload is not reachable),
-//! give a run more rights anywhere else in LU, or keep prompts and answers of
-//! the check (only counts). The safety rules of LU do not depend on the model
+//! give a run more rights anywhere else in PNY, or keep prompts and answers of
+//! the check (only counts). The safety rules of PNY do not depend on the model
 //! refusing (see `src/lib/render/safety.ts` and the image and video tools).
 //!
 //! A run for larger models in LU Cloud is not built. `plan` only reports
@@ -52,7 +52,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tauri::Manager;
 
 /// Bumped when the environment has to be rebuilt.
-const ENV_VERSION: &str = "lu-abliterate-1";
+const ENV_VERSION: &str = "pny-abliterate-1";
 const HERETIC_VERSION: &str = "1.4.0";
 /// PyTorch for Apple Silicon from PyPI: the version the prototype ran on.
 const TORCH_MAC: &str = "torch==2.14.1";
@@ -109,12 +109,12 @@ fn runs_dir() -> PathBuf {
 }
 
 fn env_marker() -> PathBuf {
-    venv_dir().join(".lu-abliterate-ready")
+    venv_dir().join(".pny-abliterate-ready")
 }
 
 /// The script, from the bundle or, in development, from the source tree.
 fn script_path(app: &tauri::AppHandle) -> Option<PathBuf> {
-    let rel = Path::new("resources").join("abliterate").join("lu_abliterate.py");
+    let rel = Path::new("resources").join("abliterate").join("pny_abliterate.py");
     let mut candidates = Vec::new();
     if let Ok(res) = app.path().resource_dir() {
         candidates.push(res.join(&rel));
@@ -129,10 +129,10 @@ fn script_path(app: &tauri::AppHandle) -> Option<PathBuf> {
     candidates.into_iter().find(|p| p.is_file())
 }
 
-/// `lu-llama-quantize`, shipped next to the engine on macOS. Where it is
+/// `pny-llama-quantize`, shipped next to the engine on macOS. Where it is
 /// missing the copy is written by the converter itself, as Q8_0.
 fn quantize_binary(app: &tauri::AppHandle) -> Option<PathBuf> {
-    crate::commands::engine::resolve_sidecar(app, "lu-llama-quantize")
+    crate::commands::engine::resolve_sidecar(app, "pny-llama-quantize")
 }
 
 // ── Run state ─────────────────────────────────────────────────────────────
@@ -381,10 +381,10 @@ fn hub_info(repo: &str) -> Result<HubInfo, String> {
                 "{repo} needs a Hugging Face account with access. Accept the model's terms on its page, add your token under Settings, then try again."
             ))
         }
-        404 => return Err(format!("LU found no model named {repo} on Hugging Face.")),
+        404 => return Err(format!("PNY found no model named {repo} on Hugging Face.")),
         s => return Err(format!("Hugging Face answered {s} for {repo}.")),
     }
-    let v: Value = resp.json().map_err(|e| format!("Hugging Face sent something LU could not read: {e}"))?;
+    let v: Value = resp.json().map_err(|e| format!("Hugging Face sent something PNY could not read: {e}"))?;
     Ok(parse_hub_info(&v))
 }
 
@@ -571,7 +571,7 @@ fn plan_blocking(path: &str, repo_override: Option<String>) -> Result<Value, Str
         return Err(format!("{} has no safetensors weights at the top level, so there is nothing to work on.", guess.repo));
     }
     let Some(params) = hub.params else {
-        return Err(format!("Hugging Face does not say how large {} is, so LU cannot plan the run.", guess.repo));
+        return Err(format!("Hugging Face does not say how large {} is, so PNY cannot plan the run.", guess.repo));
     };
     let license = plan::license_verdict(hub.license.as_deref(), hub.license_name.as_deref(), &guess.repo);
     let free = crate::commands::download::available_space_for(&existing_ancestor(&root()));
@@ -714,7 +714,7 @@ fn start_blocking(app: &tauri::AppHandle, args: StartArgs) -> Result<Value, Stri
     }
     let facts = crate::commands::gguf::read_general(&args.path);
     if plan::made_by_lu(&facts) {
-        return Err("This model already had its refusals removed by LU.".into());
+        return Err("This model already had its refusals removed by PNY.".into());
     }
     // Everything the dialog showed is asked again here: the client only
     // names its choice.
@@ -741,9 +741,9 @@ fn start_blocking(app: &tauri::AppHandle, args: StartArgs) -> Result<Value, Stri
     if !estimate.fits {
         return Err(estimate.why_not.unwrap_or_else(|| "This run does not fit on this machine.".into()));
     }
-    let script = script_path(app).ok_or("The refusal-removal script is missing. Reinstall LU to restore it.")?;
+    let script = script_path(app).ok_or("The refusal-removal script is missing. Reinstall PNY to restore it.")?;
     if crate::private_python::version_here().is_none() {
-        return Err("LU has no Python of its own for this system, which the tool needs.".into());
+        return Err("PNY has no Python of its own for this system, which the tool needs.".into());
     }
 
     let key = work_key(&repo, &hub.sha, args.trials, &args.mode, &device.kind, estimate.quantization);
@@ -985,7 +985,7 @@ fn run_job(app: &tauri::AppHandle, job: &Job) -> Result<RunRecord, String> {
 
     // 2. the original, checked
     let before_json = job.work.join("check-before.json");
-    // A check from an older LU asked fewer MMLU questions and would not
+    // A check from an older PNY asked fewer MMLU questions and would not
     // compare with the copy's.
     if !check_is_current(read_json::<Check>(&before_json).as_ref()) {
         set_phase("check_before", "Checking the original");
@@ -1078,7 +1078,7 @@ fn run_job(app: &tauri::AppHandle, job: &Job) -> Result<RunRecord, String> {
         (None, None) => (
             "q8_0",
             None,
-            Some(format!("Saved as Q8_0: this build of LU has no {} quantizer.", job.quant)),
+            Some(format!("Saved as Q8_0: this build of PNY has no {} quantizer.", job.quant)),
         ),
     };
     let converted = if quantize_to.is_some() { job.work.join("converted-bf16.gguf") } else { partial.clone() };
@@ -1261,7 +1261,7 @@ fn python(py: &Path, job: &Job) -> Command {
     cmd
 }
 
-/// Run a step, feed its "@lu" events to `on_event`, keep the rest as log.
+/// Run a step, feed its "@pny" events to `on_event`, keep the rest as log.
 fn run_python(mut cmd: Command, label: &str, mut on_event: impl FnMut(&Value)) -> Result<(), String> {
     cmd.stdin(Stdio::null());
     let mut child = crate::process_util::spawn_piped(cmd).map_err(|e| format!("{label} could not start: {}", os_error::english(&e)))?;
@@ -1276,7 +1276,7 @@ fn run_python(mut cmd: Command, label: &str, mut on_event: impl FnMut(&Value)) -
     });
     if let Some(stdout) = child.stdout.take() {
         crate::commands::trainer::for_each_progress_line(stdout, |line| {
-            if let Some(rest) = line.strip_prefix("@lu ") {
+            if let Some(rest) = line.strip_prefix("@pny ") {
                 if let Ok(ev) = serde_json::from_str::<Value>(rest) {
                     on_event(&ev);
                 }
@@ -1430,7 +1430,7 @@ fn check_gguf(app: &tauri::AppHandle, py: &Path, job: &Job, model: &Path, out: &
     let mut server = crate::commands::engine::spawn_private_server(app, &model.to_string_lossy(), port, 4096)?;
     with_run(|r| r.total = (CHECK_N * 2 + MMLU_N) as u64);
     let mut cmd = python(py, job);
-    cmd.env("LU_ENGINE_BEARER", crate::commands::engine_key::bearer());
+    cmd.env("PNY_ENGINE_BEARER", crate::commands::engine_key::bearer());
     cmd.arg(&job.script)
         .args(["measure", "--port", &port.to_string(), "--label", label, "--n", &CHECK_N.to_string(), "--mmlu-n", &MMLU_N.to_string(), "--out"])
         .arg(out);
@@ -1465,8 +1465,8 @@ impl crate::private_python::Progress for RunProgress {
 }
 
 const WHY: crate::private_python::Why<'static> = crate::private_python::Why {
-    log: "the refusal-removal tool runs on LU's own Python",
-    sentence: "The refusal-removal tool needs LU's own Python",
+    log: "the refusal-removal tool runs on PNY's own Python",
+    sentence: "The refusal-removal tool needs PNY's own Python",
 };
 
 fn ensure_env(job: &Job) -> Result<PathBuf, String> {
@@ -1489,7 +1489,7 @@ fn ensure_env(job: &Job) -> Result<PathBuf, String> {
         let mut cmd = crate::python::python_command(&vpy);
         cmd.env_remove("PYTHONHOME").env_remove("PYTHONPATH");
         // "raw" writes "Progress <done> of <total>" per file even into a
-        // pipe (pip 24.1 and later; LU's Python 3.12.15 brings 25.x).
+        // pipe (pip 24.1 and later; PNY's Python 3.12.15 brings 25.x).
         cmd.args(["-m", "pip", "install", "--disable-pip-version-check", "--no-warn-script-location", "--progress-bar", "raw"]);
         cmd.args(extra);
         cmd
@@ -1532,7 +1532,7 @@ fn retry_network(mut f: impl FnMut() -> Result<(), String>) -> Result<(), String
 /// llama.cpp's converter at the engine's commit, verified by size and digest.
 fn ensure_converter() -> Result<(), String> {
     let dir = convert_dir();
-    let marker = dir.join(".lu-complete");
+    let marker = dir.join(".pny-complete");
     if marker.is_file() {
         return Ok(());
     }
@@ -1590,7 +1590,7 @@ fn ensure_converter() -> Result<(), String> {
     if !tmp.join("convert_hf_to_gguf.py").is_file() {
         return Err("The converter archive did not contain the converter.".into());
     }
-    std::fs::write(tmp.join(".lu-complete"), LLAMA_COMMIT).map_err(|e| format!("Could not unpack the converter: {}", os_error::english(&e)))?;
+    std::fs::write(tmp.join(".pny-complete"), LLAMA_COMMIT).map_err(|e| format!("Could not unpack the converter: {}", os_error::english(&e)))?;
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::rename(&tmp, &dir).map_err(|e| format!("Could not put the converter in place: {}", os_error::english(&e)))?;
     Ok(())

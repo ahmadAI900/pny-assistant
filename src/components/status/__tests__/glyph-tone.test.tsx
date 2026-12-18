@@ -18,7 +18,7 @@ const rootClass = (html: string): string => /data-testid="status-glyph"[^>]*clas
 describe('the colour of the letters in the sign', () => {
   it('a layout class does not take the colour away', () => {
     const html = renderToStaticMarkup(<StatusGlyph kind="approval" className="shrink-0" />)
-    expect(rootClass(html)).toContain('text-lu-accent')
+    expect(rootClass(html)).toContain('text-pny-accent')
     expect(rootClass(html)).toContain('shrink-0')
   })
 

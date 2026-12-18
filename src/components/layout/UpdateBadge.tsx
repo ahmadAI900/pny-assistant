@@ -112,7 +112,7 @@ export function UpdateBadge() {
           „nur die Flaeche umzustellen waere eine Verschlimmbesserung, das
           Innere ist durchgehend dunkelmodus-only gefaerbt". Genau deshalb
           geht hier BEIDES zusammen — die Flaeche auf Tokens (`bg-white
-          dark:bg-lu-overlay`) UND jeder Akzent darin auf ein Hell-Pendant.
+          dark:bg-pny-overlay`) UND jeder Akzent darin auf ein Hell-Pendant.
           Vorher im Hellmodus: der Rescue-Layer drehte die Schrift nach unten
           (`.light .text-gray-500 → #374151`), die Flaeche blieb #363636 →
           1,17:1. Nachher 10,31:1. Emerald 1,92:1 → 5,48:1.
@@ -124,7 +124,7 @@ export function UpdateBadge() {
           <motion.div
             ref={panelRef}
             style={panel.style}
-            className={`absolute right-0 w-72 rounded-lg overflow-x-hidden overflow-y-auto scrollbar-thin z-50 lu-elevated ${panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5'}`}
+            className={`absolute right-0 w-72 rounded-lg overflow-x-hidden overflow-y-auto scrollbar-thin z-50 pny-elevated ${panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5'}`}
             initial={{ opacity: 0, y: panel.nachOben ? 6 : -6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: panel.nachOben ? 6 : -6, scale: 0.98 }}
@@ -177,7 +177,7 @@ export function UpdateBadge() {
                 </div>
                 <div className="flex items-center justify-between mt-1">
                   <span className="text-[0.55rem] text-gray-500">
-                    {/* The steps of LU's own install have a name instead of a
+                    {/* The steps of PNY's own install have a name instead of a
                         percentage; the plugin's download has only the bar. */}
                     {progressNote ?? (isDownloaded ? 'Download complete' : `${downloadProgress}%`)}
                   </span>

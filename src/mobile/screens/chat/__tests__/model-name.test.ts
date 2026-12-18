@@ -7,7 +7,7 @@ const rows = [
   { name: 'openai::SmolLM2-360M-Instruct-Q4_K_M', provider: 'openai', type: 'text' },
   { name: 'openai::Qwen3-0.6B-Q4_K_M', provider: 'openai', type: 'text' },
   { name: 'openai::my-own-finetune-Q5_K_M', provider: 'openai', type: 'text' },
-  { name: 'lu-cloud::moonshotai/Kimi-K2.6', provider: 'lu-cloud', type: 'text', displayName: 'Kimi K2.6' },
+  { name: 'pny-cloud::moonshotai/Kimi-K2.6', provider: 'pny-cloud', type: 'text', displayName: 'Kimi K2.6' },
 ]
 
 describe('chatModelLabel', () => {
@@ -32,8 +32,8 @@ describe('chatModelLabel', () => {
     expect(chatModelLabel(rows, 'openai::smollm2-360m-instruct-q4_k_m')).toBe('SmolLM2 360M')
   })
   it('leaves a cloud model to the name its catalogue gives it', () => {
-    expect(chatModelLabel(rows, 'lu-cloud::moonshotai/Kimi-K2.6')).toBe('Kimi K2.6')
-    expect(catalogueModel('lu-cloud::moonshotai/Kimi-K2.6')).toBeUndefined()
+    expect(chatModelLabel(rows, 'pny-cloud::moonshotai/Kimi-K2.6')).toBe('Kimi K2.6')
+    expect(catalogueModel('pny-cloud::moonshotai/Kimi-K2.6')).toBeUndefined()
     expect(catalogueModel(null)).toBeUndefined()
   })
 })
@@ -52,7 +52,7 @@ describe('the catalogue tells the logic layer which files think', () => {
     expect(after.find((m) => m.name.endsWith('SmolLM2-360M-Instruct-Q4_K_M'))?.thinkMode).toBe('never')
     expect(after.find((m) => m.name.endsWith('Qwen3-0.6B-Q4_K_M'))?.thinkMode).toBe('toggle')
     expect(after.find((m) => m.name.endsWith('my-own-finetune-Q5_K_M'))?.thinkMode).toBeUndefined()
-    expect(after.find((m) => m.name.startsWith('lu-cloud::'))?.thinkMode).toBeUndefined()
+    expect(after.find((m) => m.name.startsWith('pny-cloud::'))?.thinkMode).toBeUndefined()
   })
 
   it('what the running engine says wins over the catalogue', () => {

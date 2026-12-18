@@ -5,7 +5,7 @@
  * LU Engine pick with one sentence, and one of the three conditions it asks
  * about is not about our engine at all.
  *
- *   if (selectingLms || togglingLms || !tryAcquireLuEngineSwap())
+ *   if (selectingLms || togglingLms || !tryAcquirePnyEngineSwap())
  *
  * The first two are the picker's own in-flight state and are also set while LM
  * STUDIO warms a model of its own. "The LU Engine is still switching, one
@@ -23,42 +23,42 @@ import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const {
-  LU_ENGINE_SWAP_BUSY_NOTE, announceLuEngineSwapBusy,
+  PNY_ENGINE_SWAP_BUSY_NOTE, announcePnyEngineSwapBusy,
   LM_STUDIO_LOAD_BUSY_NOTE, announceLmStudioLoadBusy,
-} = await import('../lu-engine-switch')
-const { useLuEngineSwitchStore, LU_ENGINE_SWITCH_NOTE_MS } = await import('../../stores/luEngineSwitchStore')
-const { __resetLuEngineSwapLockForTests, tryAcquireLuEngineSwap } = await import('../lu-engine-swap-lock')
+} = await import('../pny-engine-switch')
+const { usePnyEngineSwitchStore, PNY_ENGINE_SWITCH_NOTE_MS } = await import('../../stores/pnyEngineSwitchStore')
+const { __resetPnyEngineSwapLockForTests, tryAcquirePnyEngineSwap } = await import('../pny-engine-swap-lock')
 
-function note() { return useLuEngineSwitchStore.getState().note }
+function note() { return usePnyEngineSwitchStore.getState().note }
 
 beforeEach(() => {
-  useLuEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
-  __resetLuEngineSwapLockForTests()
+  usePnyEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
+  __resetPnyEngineSwapLockForTests()
 })
 afterEach(() => {
-  useLuEngineSwitchStore.getState().dismiss()
-  __resetLuEngineSwapLockForTests()
+  usePnyEngineSwitchStore.getState().dismiss()
+  __resetPnyEngineSwapLockForTests()
 })
 
 describe('the sentence a blocked pick gets', () => {
   it('names LM Studio when LM Studio is the one loading', () => {
     announceLmStudioLoadBusy()
     expect(note()).toBe('LM Studio is still loading a model, one moment.')
-    expect(note(), 'it still blames the LU Engine').not.toBe(LU_ENGINE_SWAP_BUSY_NOTE)
-    expect(useLuEngineSwitchStore.getState().tone, 'a wait is not a failure').toBe('info')
+    expect(note(), 'it still blames the LU Engine').not.toBe(PNY_ENGINE_SWAP_BUSY_NOTE)
+    expect(usePnyEngineSwitchStore.getState().tone, 'a wait is not a failure').toBe('info')
   })
 
   it('and the two sentences are not the same sentence', () => {
-    expect(LM_STUDIO_LOAD_BUSY_NOTE).not.toBe(LU_ENGINE_SWAP_BUSY_NOTE)
-    expect(LM_STUDIO_LOAD_BUSY_NOTE.toLowerCase()).not.toContain('lu engine')
+    expect(LM_STUDIO_LOAD_BUSY_NOTE).not.toBe(PNY_ENGINE_SWAP_BUSY_NOTE)
+    expect(LM_STUDIO_LOAD_BUSY_NOTE.toLowerCase()).not.toContain('pny engine')
   })
 
   // NEGATIVE CONTROL: the LU Engine line is untouched, holdWhile included. It
   // is the one that has to outlive a cold GGUF load (A14-6).
   it('leaves the LU Engine line saying what it always said', () => {
-    tryAcquireLuEngineSwap()
-    announceLuEngineSwapBusy()
-    expect(note()).toBe(LU_ENGINE_SWAP_BUSY_NOTE)
+    tryAcquirePnyEngineSwap()
+    announcePnyEngineSwapBusy()
+    expect(note()).toBe(PNY_ENGINE_SWAP_BUSY_NOTE)
   })
 
   // The picker has no render harness (see model-selector-lms.test.ts), so its
@@ -72,13 +72,13 @@ describe('the sentence a blocked pick gets', () => {
     )
     // The condition from A14-6 is unchanged: one condition, one answer, bolt
     // asked last so a blocked pick does not take it.
-    expect(src).toContain('if (selectingLms || togglingLms || !tryAcquireLuEngineSwap()) {')
-    // And inside it, the split. `luEngineSwapInFlight()` is the only thing
+    expect(src).toContain('if (selectingLms || togglingLms || !tryAcquirePnyEngineSwap()) {')
+    // And inside it, the split. `pnyEngineSwapInFlight()` is the only thing
     // that can tell an LM Studio load from a swap of ours.
     expect(src, 'the picker still says one sentence for both waits')
-      .toContain('if ((selectingLms || togglingLms) && !luEngineSwapInFlight()) {')
+      .toContain('if ((selectingLms || togglingLms) && !pnyEngineSwapInFlight()) {')
     expect(src).toContain('announceLmStudioLoadBusy()')
-    expect(src).toContain('announceLuEngineSwapBusy()')
+    expect(src).toContain('announcePnyEngineSwapBusy()')
   })
 
   // NEGATIVE CONTROL: the LM Studio line is on the ordinary clock. It
@@ -89,7 +89,7 @@ describe('the sentence a blocked pick gets', () => {
     vi.useFakeTimers()
     try {
       announceLmStudioLoadBusy()
-      await vi.advanceTimersByTimeAsync(LU_ENGINE_SWITCH_NOTE_MS + 100)
+      await vi.advanceTimersByTimeAsync(PNY_ENGINE_SWITCH_NOTE_MS + 100)
       expect(note(), 'the line never left').toBeNull()
     } finally {
       vi.useRealTimers()

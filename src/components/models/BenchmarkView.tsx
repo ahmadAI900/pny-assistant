@@ -15,7 +15,7 @@ import { saveOrShare } from '../../lib/save-or-share'
 export function BenchmarkView() {
   const { setView } = useUIStore()
   // appMode-filtered view (useModels choke point) — the raw store also holds
-  // hosted lu-cloud models, which would get a "Run Benchmark" button on this
+  // hosted pny-cloud models, which would get a "Run Benchmark" button on this
   // local-hardware view and burn credits measuring network speed.
   const { models } = useModels()
   const results = useBenchmarkStore((s) => s.results)
@@ -53,7 +53,7 @@ export function BenchmarkView() {
     const md = toMarkdownReport(results, exportTimestamp(new Date()))
     // App: the native Save As (GH #334: the WebView on the Mac ignores a blob
     // download, so Export did nothing). Browser: a download. Phone: the share sheet.
-    void saveOrShare({ filename: 'lu-benchmark.md', mime: 'text/markdown', text: md }, { anchorOnDialogFailure: true }).then((outcome) => {
+    void saveOrShare({ filename: 'pny-benchmark.md', mime: 'text/markdown', text: md }, { anchorOnDialogFailure: true }).then((outcome) => {
       if (outcome.status === 'error') useBenchmarkStore.getState().setError(`Export failed. ${outcome.error}`)
     })
   }

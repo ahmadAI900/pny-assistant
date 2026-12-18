@@ -282,7 +282,7 @@ pub fn install_searxng(state: State<'_, AppState>) -> Result<serde_json::Value, 
 
     // Run docker pull + run in background.
     // On Windows we add CREATE_NO_WINDOW so the docker CLI doesn't flash a
-    // console window at the user when they install SearXNG from LU.
+    // console window at the user when they install SearXNG from PNY.
     let slot = state.searxng_install.clone();
     let cancel = crate::commands::install_jobs::fresh_cancel_flag("searxng");
     std::thread::spawn(move || {

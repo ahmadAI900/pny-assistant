@@ -14,7 +14,7 @@
  * What was typed stays in the fields through every error. The code is never
  * kept anywhere but in this page while it is open.
  *
- * A pairing link (lu://remote?url=...&code=...) that the user confirmed in
+ * A pairing link (pny://remote?url=...&code=...) that the user confirmed in
  * the sheet G14 arrives here through the store (`pendingLink`). It fills the
  * address, and the code when the link carried one. It never connects by
  * itself: any app on the phone can send such a link, so "Connect" stays a
@@ -64,7 +64,7 @@ export default function ConnectPage() {
   const [start] = useState(initialStart)
   // Address and code came out of the scanner (review N4): same rule as a link, its own sentence.
   const [scanned] = useState(() => wasHandedByScan() && !!remote().pendingLink)
-  // A QR code of LU 3.0.7 (lu://remote?v=2): pairing over the sealed channel, no code to type.
+  // A QR code of PNY 3.0.7 (pny://remote?v=2): pairing over the sealed channel, no code to type.
   const [sealedLink] = useState(() => remote().pendingLink?.sealed ?? null)
   const confirm = useRemote((s) => s.confirmOnDesktop)
   const [address, setAddress] = useState(start.address)

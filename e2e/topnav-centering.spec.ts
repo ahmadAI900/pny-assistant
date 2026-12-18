@@ -93,11 +93,11 @@ for (const width of WIDTHS) {
  */
 async function seedStaleAndUpdate(page: Page, model: string, latestVersion: string) {
   await page.addInitScript(({ model, latestVersion }) => {
-    // modelHealthStore ("locally-uncensored-model-health"): marks `model`
+    // modelHealthStore ("pny-assistant-model-health"): marks `model`
     // stale so Header's effect (Header.tsx:154-182) raises the chip without
     // a failed load attempt first.
     window.localStorage.setItem(
-      'locally-uncensored-model-health',
+      'pny-assistant-model-health',
       JSON.stringify({
         state: { staleModels: [model], lastScanTime: Date.now(), scanning: false, dismissed: false },
         version: 0,
@@ -112,11 +112,11 @@ async function seedStaleAndUpdate(page: Page, model: string, latestVersion: stri
         version: 0,
       }),
     )
-    // updateStore ("lu-update-checker-v2"): `latestVersion` must be newer
+    // updateStore ("pny-update-checker-v2"): `latestVersion` must be newer
     // than the running build or `onRehydrateStorage` (updateStore.ts:569-573)
     // resets it straight back to null.
     window.localStorage.setItem(
-      'lu-update-checker-v2',
+      'pny-update-checker-v2',
       JSON.stringify({
         state: {
           lastChecked: Date.now(),
@@ -128,7 +128,7 @@ async function seedStaleAndUpdate(page: Page, model: string, latestVersion: stri
         version: 0,
       }),
     )
-    // lu-providers: Ollama is `enabled: false` by default (providerStore.ts),
+    // pny-providers: Ollama is `enabled: false` by default (providerStore.ts),
     // so `chat-models`' persisted pick above would fail `useModels.ts`'
     // "stillValid" check on the very first fetch (the model never shows up in
     // any enabled provider's list) and get swapped for the built-in engine's
@@ -136,7 +136,7 @@ async function seedStaleAndUpdate(page: Page, model: string, latestVersion: stri
     // regardless of provider). Same fixture shape as
     // anbieter-test-sagt-was-er-geprueft-hat.spec.ts.
     window.localStorage.setItem(
-      'lu-providers',
+      'pny-providers',
       JSON.stringify({
         state: {
           hideBackendSelector: true,
@@ -144,7 +144,7 @@ async function seedStaleAndUpdate(page: Page, model: string, latestVersion: stri
             ollama: { id: 'ollama', name: 'Ollama', enabled: true, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true },
             openai: { id: 'openai', name: 'LU Engine', enabled: false, baseUrl: 'http://localhost:8127/v1', apiKey: '', isLocal: true },
             anthropic: { id: 'anthropic', name: 'Anthropic', enabled: false, baseUrl: 'https://api.anthropic.com', apiKey: '', isLocal: false },
-            'lu-cloud': { id: 'lu-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
+            'pny-cloud': { id: 'pny-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
           },
         },
         version: 1,
@@ -210,7 +210,7 @@ test('at the lg breakpoint the centered bar does not overlap the side groups', a
 
   const bar = page.locator('nav[aria-label="Main"] > div.hidden.lg\\:flex')
   const barBox = await bar.boundingBox()
-  const logo = await page.getByRole('button', { name: 'LU' }).boundingBox()
+  const logo = await page.getByRole('button', { name: 'PNY' }).boundingBox()
   const cloudSwitch = await page.getByRole('switch', { name: /^Cloud$/i }).boundingBox()
   expect(barBox && logo && cloudSwitch, 'bar, logo and cloud switch all present').toBeTruthy()
 

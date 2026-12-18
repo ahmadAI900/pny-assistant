@@ -12,8 +12,8 @@ use crate::os_error;
 /// The LU Labs project (lu-labs.ai). The anon key is the browser key of the
 /// web app, public by design; the counter table itself is service-role only,
 /// the app can only call the counting function.
-const LUC_SUPABASE_URL: &str = "https://lrrhheztdytyfpizvuup.supabase.co";
-const LUC_SUPABASE_ANON_KEY: &str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxycmhoZXp0ZHl0eWZwaXp2dXVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxNDkwNzUsImV4cCI6MjA5ODcyNTA3NX0.1AuX4tmup82d3NHLAgQx1KdXhwlCkPcX7liB6eNSkAU";
+const PNY_SUPABASE_URL: &str = "https://lrrhheztdytyfpizvuup.supabase.co";
+const PNY_SUPABASE_ANON_KEY: &str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxycmhoZXp0ZHl0eWZwaXp2dXVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxNDkwNzUsImV4cCI6MjA5ODcyNTA3NX0.1AuX4tmup82d3NHLAgQx1KdXhwlCkPcX7liB6eNSkAU";
 
 /// The four things a press on the Cloud switch can do (lib/cloud-switch-guard
 /// on the frontend), the three clicks in the pop-up behind it (a model, a
@@ -82,11 +82,11 @@ pub async fn funnel_ping(event: String) -> Result<(), String> {
             Ok(c) => c,
             Err(_) => return,
         };
-        let url = format!("{LUC_SUPABASE_URL}/rest/v1/rpc/funnel_count");
+        let url = format!("{PNY_SUPABASE_URL}/rest/v1/rpc/funnel_count");
         match client
             .post(&url)
-            .header("apikey", LUC_SUPABASE_ANON_KEY)
-            .header("Authorization", format!("Bearer {LUC_SUPABASE_ANON_KEY}"))
+            .header("apikey", PNY_SUPABASE_ANON_KEY)
+            .header("Authorization", format!("Bearer {PNY_SUPABASE_ANON_KEY}"))
             .header("Content-Type", "application/json")
             .body(payload.to_string())
             .send()

@@ -63,11 +63,11 @@ describe('the runtime refusal is a downgrade, not a dead end', () => {
   })
 
   it('a local provider gets the fallback message, factually correct', () => {
-    expect(agent).toContain("getProviderIdFromModel(activeModel) !== 'lu-cloud'")
+    expect(agent).toContain("getProviderIdFromModel(activeModel) !== 'pny-cloud'")
     // The sentence lives in lib/platform-text.ts since the phone work; the
     // branch asks for it by key.
     expect(agent).toContain("? platformText('agentToolTransportSwitched')")
-    expect(PLATFORM_TEXTS.agentToolTransportSwitched.desktop).toContain('LU has switched it to the prompt-based tool transport')
+    expect(PLATFORM_TEXTS.agentToolTransportSwitched.desktop).toContain('PNY has switched it to the prompt-based tool transport')
   })
 
   it('the factually wrong gate text is gone', () => {

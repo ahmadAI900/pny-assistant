@@ -125,11 +125,11 @@ describe('D-S35: der Anzeiger zaehlt Arbeitsschritte, nicht Bildschirme', () => 
 
 describe('D-S36: der Hover macht den Primaerknopf heller, nicht dunkler', () => {
   it('das Onboarding benutzt das vorhandene Rezept statt eines eigenen', () => {
-    expect(ALL).toContain("const primaryBtn = 'lu-primary")
+    expect(ALL).toContain("const primaryBtn = 'pny-primary")
     // Und die vier weiteren Primaerknoepfe, die ihr Grau inline abgeschrieben
     // hatten, ebenfalls: Ollama, LM Studio (Server starten), ComfyUI,
     // „Install N models".
-    expect((ALL.match(/lu-primary/g) ?? []).length).toBeGreaterThanOrEqual(5)
+    expect((ALL.match(/pny-primary/g) ?? []).length).toBeGreaterThanOrEqual(5)
   })
 
   it('das Graphit-Rezept steht nirgends mehr in dieser Datei', () => {
@@ -138,8 +138,8 @@ describe('D-S36: der Hover macht den Primaerknopf heller, nicht dunkler', () => 
   })
 
   it('das Rezept liegt weiterhin an EINER Stelle, in index.css', () => {
-    expect((CSS.match(/^\.lu-primary\s*\{/gm) ?? [])).toHaveLength(1)
-    expect(CSS).toMatch(/\.lu-primary:hover:not\(:disabled\)\s*\{/)
+    expect((CSS.match(/^\.pny-primary\s*\{/gm) ?? [])).toHaveLength(1)
+    expect(CSS).toMatch(/\.pny-primary:hover:not\(:disabled\)\s*\{/)
   })
 
   it('DER BEFUND, nachgerechnet: das alte Paar wurde im Hover dunkler', () => {
@@ -152,9 +152,9 @@ describe('D-S36: der Hover macht den Primaerknopf heller, nicht dunkler', () => 
   })
 
   it('DIE ABHILFE, nachgerechnet: der Akzent wird im Hover heller — in beiden Modi gleich', () => {
-    const accent = CSS.match(/--color-lu-accent:\s*(#[0-9a-fA-F]{6})/)?.[1] ?? ''
-    const hover = CSS.match(/--color-lu-accent-hover:\s*(#[0-9a-fA-F]{6})/)?.[1] ?? ''
-    const onAccent = CSS.match(/--color-lu-on-accent:\s*(#[0-9a-fA-F]{6})/)?.[1] ?? ''
+    const accent = CSS.match(/--color-pny-accent:\s*(#[0-9a-fA-F]{6})/)?.[1] ?? ''
+    const hover = CSS.match(/--color-pny-accent-hover:\s*(#[0-9a-fA-F]{6})/)?.[1] ?? ''
+    const onAccent = CSS.match(/--color-pny-on-accent:\s*(#[0-9a-fA-F]{6})/)?.[1] ?? ''
     expect([accent, hover, onAccent]).toEqual(['#a094f8', '#b1a6ff', '#111827'])
     expect(luminance(hover)).toBeGreaterThan(luminance(accent))
     // Und beide Zustaende bleiben lesbar: 6.83:1 bzw. 8.25:1.
@@ -164,7 +164,7 @@ describe('D-S36: der Hover macht den Primaerknopf heller, nicht dunkler', () => 
 
   it('die Sekundaerknoepfe bleiben sekundaer — sonst waere nur alles laut', () => {
     expect(ALL).toContain("const secondaryBtn = ")
-    expect(ALL).not.toContain("const secondaryBtn = 'lu-primary")
+    expect(ALL).not.toContain("const secondaryBtn = 'pny-primary")
   })
 })
 
@@ -243,7 +243,7 @@ describe('D-S39: Schritt 3 zeigt ein Zeichen statt eines Punktes', () => {
   })
 
   it('an seiner Stelle steht das Icon des Schrittes, auf einer Leiterstufe', () => {
-    expect(ALL).toMatch(/<ImageIcon size=\{ICON_LG\} className="text-lu-accent" \/>/)
+    expect(ALL).toMatch(/<ImageIcon size=\{ICON_LG\} className="text-pny-accent" \/>/)
     expect(ALL).toContain("Image as ImageIcon")
     // Keine neue Icon-Groesse: ICON_LG ist die vorhandene 20er-Stufe. Die
     // Sperrklinke in src/components/__tests__/icon-leiter.test.ts zaehlt
@@ -252,7 +252,7 @@ describe('D-S39: Schritt 3 zeigt ein Zeichen statt eines Punktes', () => {
   })
 
   it('die Flaeche darunter ist dieselbe, die der Akzent sonst traegt', () => {
-    expect(ALL).toContain('rounded-full bg-lu-accent-soft flex items-center justify-center')
+    expect(ALL).toContain('rounded-full bg-pny-accent-soft flex items-center justify-center')
     // Und der Akzent steht auf dem dunklen Grund des Onboardings fuer sich:
     // #a094f8 auf #202020 = 6.27:1.
     expect(contrast('#a094f8', '#202020')).toBeCloseTo(6.27, 2)
@@ -263,7 +263,7 @@ describe('D-S39: Schritt 3 zeigt ein Zeichen statt eines Punktes', () => {
 //
 // Der Audit-Bullet hatte zwei Teile. Der erste (das Icon oben) war erledigt,
 // der zweite nicht: auf DEM Bildschirm, den D-S39 benennt, standen vier
-// Knoepfe in vier Behandlungen. Zwei liefen bereits ueber `.lu-primary`
+// Knoepfe in vier Behandlungen. Zwei liefen bereits ueber `.pny-primary`
 // (`Install ComfyUI`, `Connect`), zwei nicht:
 //
 //   „I already have ComfyUI"  Sekundaerrezept fuer die Farbe, aber Breite und
@@ -274,7 +274,7 @@ describe('D-S39: Schritt 3 zeigt ein Zeichen statt eines Punktes', () => {
 //
 // Beide sind jetzt auf vorhandenen Rezepten, ohne eine neue Farbe und ohne
 // eine neue Klasse: der eine auf der Sekundaerbehandlung dieser Datei, der
-// andere auf `.lu-control` aus index.css.
+// andere auf `.pny-control` aus index.css.
 
 describe('D-S39 (2): die vier Knoepfe des ComfyUI-Schrittes tragen zwei Rezepte', () => {
   const COMFY = codeOnly(readFileSync(resolve(DIR, 'ComfyStep.tsx'), 'utf8'))
@@ -314,7 +314,7 @@ describe('D-S39 (2): die vier Knoepfe des ComfyUI-Schrittes tragen zwei Rezepte'
   })
 
   it('die zwei, die schon auf dem Rezept liefen, laufen weiter darauf', () => {
-    expect(COMFY).toContain('className="lu-primary w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[0.7rem] transition-all"')
+    expect(COMFY).toContain('className="pny-primary w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[0.7rem] transition-all"')
     expect(COMFY).toMatch(/className=\{primaryBtn\}\s*>\s*\n\s*Connect/)
   })
 
@@ -324,12 +324,12 @@ describe('D-S39 (2): die vier Knoepfe des ComfyUI-Schrittes tragen zwei Rezepte'
     expect(ALL).not.toContain("style={{ width: '100%', justifyContent: 'center' }}")
     // Und die Vokabel ist die seines Nachbarn, keine neue: derselbe
     // Install-Knopf darueber sagt Breite und Ausrichtung genauso.
-    expect(COMFY).toContain('lu-primary w-full flex items-center justify-center')
+    expect(COMFY).toContain('pny-primary w-full flex items-center justify-center')
   })
 
   it('„Cancel" traegt das neutrale Hausrezept, nicht mehr sein eigenes', () => {
     expect(COMFY).toContain('data-active="true"')
-    expect(COMFY).toContain('className="lu-control"')
+    expect(COMFY).toContain('className="pny-control"')
     // Das Einzelstueck ist fort: eigene Schriftgroesse, eigenes Polster,
     // eigener Radius, eigene Kante.
     expect(ALL).not.toContain('text-[0.55rem] px-1.5 py-[1px] rounded border transition-colors')
@@ -337,10 +337,10 @@ describe('D-S39 (2): die vier Knoepfe des ComfyUI-Schrittes tragen zwei Rezepte'
     expect(ALL).not.toContain('border-red-300 text-red-600 hover:bg-red-50')
   })
 
-  it('`.lu-control` ist nicht hier erfunden, sondern das Rezept aus index.css', () => {
-    expect((CSS.match(/^\.lu-control\s*\{/gm) ?? [])).toHaveLength(1)
+  it('`.pny-control` ist nicht hier erfunden, sondern das Rezept aus index.css', () => {
+    expect((CSS.match(/^\.pny-control\s*\{/gm) ?? [])).toHaveLength(1)
     // `data-active` ist dort ein echter Zustand, keine Dekoration.
-    expect(CSS).toMatch(/\.lu-control:not\(\.lu-primary\)\[data-active='true'\]/)
+    expect(CSS).toMatch(/\.pny-control:not\(\.pny-primary\)\[data-active='true'\]/)
   })
 
   it('DIE BEGRUENDUNG, nachgerechnet: neutral ist hier nicht die leisere Wahl', () => {
@@ -365,7 +365,7 @@ describe('D-S39 (2): die vier Knoepfe des ComfyUI-Schrittes tragen zwei Rezepte'
     // namentlich stehen: die Zeilen der Install-Auswahl (eine Liste) und
     // „None of these…" (ein Textlink).
     const fremd = KNOEPFE.filter((c) =>
-      !/primaryBtn|secondaryBtn|lu-primary|lu-control/.test(c),
+      !/primaryBtn|secondaryBtn|pny-primary|pny-control/.test(c),
     )
     expect(fremd).toHaveLength(2)
     expect(fremd[0]).toContain('w-full text-left px-3 py-2 rounded-lg border')

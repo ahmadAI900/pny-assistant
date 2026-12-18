@@ -12,11 +12,11 @@ import { appModules, type AppWindow } from './support/ui'
  *   A82  a CivitAI download that does not start says why on the hit
  *   W66  folders left out of the gallery restore, in Settings and the dialog
  *
- * Every state in LU Light and LU Dark. LU_SHOTS=<folder> writes the
+ * Every state in PNY Light and PNY Dark. PNY_SHOTS=<folder> writes the
  * screenshots there.
  */
 
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 const PNG = gradientPng(768, 512).toString('base64')
 const I2V_HIGH = 'wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors'
 const I2V_LOW = 'wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors'
@@ -111,7 +111,7 @@ const pastePicture = (page: Page) => page.evaluate((png) => {
 }, PNG)
 
 for (const theme of THEMES) {
-  test.describe(`3.1.4 Create, LU ${theme === 'light' ? 'Light' : 'Dark'}`, () => {
+  test.describe(`3.1.4 Create, PNY ${theme === 'light' ? 'Light' : 'Dark'}`, () => {
     test(`W71: Ctrl+V puts a screenshot on the Animate stage (${theme})`, async ({ page }) => {
       await boot(page, theme, { unets: [I2V_HIGH, I2V_LOW] })
       await openCreate(page, 'Animate Image')

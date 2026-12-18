@@ -10,12 +10,12 @@
  *  - the host is a phone or tablet, by the helpers every other platform
  *    question already uses (isMobile in api/backend.ts), or
  *  - a developer asked for it in a browser: `?mobile=1` in the address, or
- *    localStorage `lu-mobile-shell` = "1". `?mobile=0` says no for one load.
+ *    localStorage `pny-mobile-shell` = "1". `?mobile=0` says no for one load.
  *
  * Never in a desktop release. That lock stands in front of everything else,
  * the device detection included, and it has two independent sources:
  *  - the bundle itself: only a build that names the phone
- *    (`VITE_LU_BUILD_TARGET=mobile`) carries the mobile shell at all. Every
+ *    (`VITE_PNY_BUILD_TARGET=mobile`) carries the mobile shell at all. Every
  *    other build is a desktop build, and no desktop build sets the variable.
  *  - the Rust side, which says what the binary was compiled for
  *    (`nativeHost`, src-tauri/src/host_kind.rs).
@@ -28,12 +28,12 @@
 import { isTauri } from '../api/in-tauri'
 import { isMobile, nativeHost, type NativeHost } from './device-kind'
 
-export const MOBILE_SHELL_KEY = 'lu-mobile-shell'
+export const MOBILE_SHELL_KEY = 'pny-mobile-shell'
 
 /** True in a bundle that was built for the phone. Replaced by a constant at
  *  build time. Without it the bundle is a desktop bundle and the mobile shell
  *  is not in it (see main.tsx). */
-export const MOBILE_BUILD: boolean = import.meta.env.VITE_LU_BUILD_TARGET === 'mobile'
+export const MOBILE_BUILD: boolean = import.meta.env.VITE_PNY_BUILD_TARGET === 'mobile'
 
 export interface MobileHostInput {
   mobileDevice: boolean
@@ -45,7 +45,7 @@ export interface MobileHostInput {
    *  browser. */
   nativeHost?: NativeHost | null
   /** True in a bundle that does not carry the mobile shell: every build
-   *  that was not made with VITE_LU_BUILD_TARGET=mobile. */
+   *  that was not made with VITE_PNY_BUILD_TARGET=mobile. */
   desktopBuild?: boolean
 }
 

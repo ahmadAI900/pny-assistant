@@ -24,7 +24,7 @@ pub struct LinuxDesktop {
 
 impl LinuxDesktop {
     pub fn new(own_pid: u32) -> Self {
-        Self { own_pid, worker: Worker::spawn("lu-computer", || {}) }
+        Self { own_pid, worker: Worker::spawn("pny-computer", || {}) }
     }
 
     fn run<R: Send + 'static>(&self, work: impl FnOnce() -> PlatformResult<R> + Send + 'static) -> PlatformResult<R> {
@@ -66,7 +66,7 @@ struct X {
 impl X {
     fn connect() -> PlatformResult<X> {
         session_check()?;
-        let (conn, screen) = RustConnection::connect(None).map_err(|_| PlatformError::unavailable("LU could not connect to the X server of this desktop."))?;
+        let (conn, screen) = RustConnection::connect(None).map_err(|_| PlatformError::unavailable("PNY could not connect to the X server of this desktop."))?;
         let root = conn.setup().roots.get(screen).ok_or_else(x_failed)?.root;
         Ok(X { conn, root })
     }
@@ -159,7 +159,7 @@ impl X {
             .reply()
             .map_err(|_| PlatformError::failed("The X server did not hand out the screen."))?;
         bgrx_to_rgba(&reply.data, rect.width as u32, rect.height as u32)
-            .ok_or_else(|| PlatformError::failed("This X server uses a pixel format LU cannot read. A 24 or 32 bit display is needed."))
+            .ok_or_else(|| PlatformError::failed("This X server uses a pixel format PNY cannot read. A 24 or 32 bit display is needed."))
     }
 }
 

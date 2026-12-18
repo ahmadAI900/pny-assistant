@@ -74,7 +74,7 @@ export const useMCPStore = create<MCPState>()(
         }),
     }),
     {
-      name: 'locally-uncensored-mcp-servers',
+      name: 'pny-assistant-mcp-servers',
       storage: safeJSONStorage(),
       partialize: (state) => ({
         servers: state.servers,

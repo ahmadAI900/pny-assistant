@@ -51,7 +51,7 @@ test('deleting through Memory Settings survives a late automatic extraction and 
   await appModules(page, ['/src/lib/idbStorage.ts'])
   await expect.poll(() => page.evaluate(async () => {
     const { idbStorage } = (window as unknown as AppWindow).__APP__['/src/lib/idbStorage.ts'] as typeof import('../src/lib/idbStorage')
-    const raw = await idbStorage.getItem('locally-uncensored-memory')
+    const raw = await idbStorage.getItem('pny-assistant-memory')
     if (!raw) return -1
     const parsed: unknown = JSON.parse(raw)
     if (typeof parsed !== 'object' || parsed === null) return -1

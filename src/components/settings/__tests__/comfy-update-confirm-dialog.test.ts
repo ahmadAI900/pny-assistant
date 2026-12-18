@@ -16,8 +16,8 @@
  * start blocks the click before the dialog even opens.
  *
  * Final review 19.09.2026 added two more cases: `ownedByApp` (not
- * `processAlive`, which lies about LU's own ComfyUI after an app restart,
- * B2) decides ownership, the dialog text says LU stops its own ComfyUI
+ * `processAlive`, which lies about PNY's own ComfyUI after an app restart,
+ * B2) decides ownership, the dialog text says PNY stops its own ComfyUI
  * first (B4), and a fast double click on the dialog's own Update button
  * fires the backend only once (K2).
  *
@@ -76,12 +76,12 @@ describe('the Update ComfyUI confirmation dialog', () => {
     expect(backendCall.mock.calls.some(([cmd]) => cmd === 'update_comfyui')).toBe(false)
   })
 
-  it('names the folder as read-only text and says LU stops its own ComfyUI first (B4)', async () => {
+  it('names the folder as read-only text and says PNY stops its own ComfyUI first (B4)', async () => {
     await mountPanel()
     await act(async () => { fireEvent.click(screen.getByText('Update ComfyUI')) })
 
     // B4: the old wording ("ComfyUI must not be running") hid the fact that
-    // LU itself kills a running, own ComfyUI as part of the update.
+    // PNY itself kills a running, own ComfyUI as part of the update.
     expect(screen.getByText(/it will be stopped first/)).toBeTruthy()
     expect(screen.getByText(/C:\\ComfyUI/)).toBeTruthy()
     // Read-only: no textbox for the folder, unlike the Path field above it.
@@ -348,7 +348,7 @@ describe('a ComfyUI this app did not start blocks the click, negative control in
     expect(screen.getByText(/did not start is using this folder/)).toBeTruthy()
     expect(backendCall.mock.calls.some(([cmd]) => cmd === 'update_comfyui')).toBe(false)
     // The status line itself says so too (ownedByApp: false while running).
-    expect(screen.getByText('Running (started outside LU)')).toBeTruthy()
+    expect(screen.getByText('Running (started outside PNY)')).toBeTruthy()
   })
 
   it('GEGENPROBE: the app\'s own running ComfyUI opens the dialog like any other case', async () => {
@@ -368,6 +368,6 @@ describe('a ComfyUI this app did not start blocks the click, negative control in
     // frontend cannot and must not tell those two apart on its own, it only
     // reads the one shared verdict. The Rust-side distinction itself is
     // proven in `process.rs`'s `comfy_adoption_tests` (`classify_comfyui_ownership`).
-    expect(screen.queryByText('Running (started outside LU)')).toBeNull()
+    expect(screen.queryByText('Running (started outside PNY)')).toBeNull()
   })
 })

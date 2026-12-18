@@ -383,7 +383,7 @@ export function fileBlock(file: FileAttachment, surface: 'chat' | 'workspace'): 
   // A binary in the working folder: the facts and the path. The tools read
   // the bytes; a dump of them here would only cost context.
   // Discord feature request, 03.10.2026: "load binary files (such as ROMs)
-  // directly". The working folder path is what LU's own file and shell tools
+  // directly". The working folder path is what PNY's own file and shell tools
   // take; a tool of a plugin (REA's open_binary) runs in its own folder and
   // needs the full path.
   const full = file.absolutePath ? `Full path on this computer: ${file.absolutePath}` : null

@@ -9,7 +9,7 @@
 //! Recording for the capture and for window titles. Nothing in the adapter
 //! itself requests them: a missing one comes back as an error that names it,
 //! and the interface then offers the way to grant it (`request_permission`).
-//! Without that request a fresh LU never shows up in the two lists of System
+//! Without that request a fresh PNY never shows up in the two lists of System
 //! Settings, and an entry of a copy with another signature does not count
 //! for this one (`forget_permission`). The owner's test of 07.10.2026 ended with a sentence
 //! about permissions and no way to act on it.
@@ -53,18 +53,18 @@ impl MacDesktop {
 fn no_accessibility() -> PlatformError {
     PlatformError::needs(
         Permission::Accessibility,
-        "LU needs the Accessibility permission to control the mouse and keyboard. Grant it in System Settings under Privacy and Security, Accessibility, then try again.",
+        "PNY needs the Accessibility permission to control the mouse and keyboard. Grant it in System Settings under Privacy and Security, Accessibility, then try again.",
     )
 }
 
 fn no_screen_recording() -> PlatformError {
     PlatformError::needs(
         Permission::ScreenRecording,
-        "LU needs the Screen Recording permission to see the screen. Grant it in System Settings under Privacy and Security, Screen Recording, then restart LU.",
+        "PNY needs the Screen Recording permission to see the screen. Grant it in System Settings under Privacy and Security, Screen Recording, then restart PNY.",
     )
 }
 
-/// What macOS has granted LU right now.
+/// What macOS has granted PNY right now.
 pub fn permissions() -> Permissions {
     Permissions {
         needed: true,
@@ -88,7 +88,7 @@ fn settings_url(permission: Permission) -> String {
 
 /// Ask macOS for one permission and open the list it is granted in.
 ///
-/// The request is what puts LU into that list: macOS shows its own prompt
+/// The request is what puts PNY into that list: macOS shows its own prompt
 /// the first time and adds the app with the switch off. After that the
 /// request does nothing visible, so the list is opened as well. Call it on
 /// the main thread.
@@ -107,7 +107,7 @@ pub fn request_permission(permission: Permission) {
     let _ = crate::process_util::hidden_command("/usr/bin/open").arg(settings_url(permission)).spawn();
 }
 
-/// What `tccutil` is called with to drop LU's entry for one permission.
+/// What `tccutil` is called with to drop PNY's entry for one permission.
 /// None for an id that is not a plain bundle id: without one `tccutil` would
 /// reset that permission for every app on the Mac.
 fn forget_arguments(permission: Permission, bundle_id: &str) -> Option<[String; 3]> {
@@ -117,19 +117,19 @@ fn forget_arguments(permission: Permission, bundle_id: &str) -> Option<[String; 
     plain.then(|| ["reset".to_string(), privacy_service(permission).to_string(), bundle_id.to_string()])
 }
 
-/// Make macOS forget what it stored about LU for one permission.
+/// Make macOS forget what it stored about PNY for one permission.
 ///
-/// macOS ties a grant to the signature of the app. The released LU is signed
+/// macOS ties a grant to the signature of the app. The released PNY is signed
 /// with one fixed identity, so its grant carries over to every update. A test
 /// build without that signature is identified by the hash of its code, and an
 /// entry it left behind makes the released app a stranger: the list in System
-/// Settings still shows LU, even switched on, and the system answers "not
+/// Settings still shows PNY, even switched on, and the system answers "not
 /// granted" all the same (the owner's Mac on 07.10.2026: an Accessibility
 /// entry and a Screen Recording entry of two builds from August; on
 /// 12.10.2026 a Screen Recording entry of a test build). Dropping the entry
 /// lets the next request create one for the copy that is running.
 pub fn forget_permission(permission: Permission, bundle_id: &str) -> PlatformResult<()> {
-    let failed = || PlatformError::failed("macOS did not remove the old entry of LU. Remove LU from the list in System Settings with the minus button, then try again.");
+    let failed = || PlatformError::failed("macOS did not remove the old entry of PNY. Remove PNY from the list in System Settings with the minus button, then try again.");
     let arguments = forget_arguments(permission, bundle_id).ok_or_else(failed)?;
     let status = crate::process_util::hidden_command("/usr/bin/tccutil").args(arguments).status().map_err(|_| failed())?;
     if status.success() {
@@ -269,7 +269,7 @@ impl Desktop for MacDesktop {
             .ok_or_else(|| PlatformError::failed("That app is not running any more."))?;
         // macOS brings an app to the front, not one of its windows.
         if !app.activateWithOptions(NSApplicationActivationOptions::ActivateAllWindows) {
-            return Err(PlatformError::failed("macOS did not let LU bring that app to the front. Click it once yourself, then try again."));
+            return Err(PlatformError::failed("macOS did not let PNY bring that app to the front. Click it once yourself, then try again."));
         }
         Ok(())
     }
@@ -311,8 +311,8 @@ mod tests {
     #[test]
     fn forgetting_names_the_permission_and_only_this_app() {
         assert_eq!(
-            forget_arguments(Permission::Accessibility, "com.purpledoubled.locally-uncensored").unwrap(),
-            ["reset", "Accessibility", "com.purpledoubled.locally-uncensored"]
+            forget_arguments(Permission::Accessibility, "com.purpledoubled.pny-assistant").unwrap(),
+            ["reset", "Accessibility", "com.purpledoubled.pny-assistant"]
         );
         assert_eq!(forget_arguments(Permission::ScreenRecording, "com.example.app").unwrap()[1], "ScreenCapture");
     }
@@ -320,7 +320,7 @@ mod tests {
     /// `tccutil reset Accessibility` without an id resets every app.
     #[test]
     fn forgetting_without_a_plain_bundle_id_never_reaches_tccutil() {
-        for id in ["", " ", "LU", "com.example.app --all", "com.example/app", "-com.example", "com.example\n"] {
+        for id in ["", " ", "PNY", "com.example.app --all", "com.example/app", "-com.example", "com.example\n"] {
             assert!(forget_arguments(Permission::Accessibility, id).is_none(), "{id:?}");
             assert!(forget_permission(Permission::Accessibility, id).is_err(), "{id:?}");
         }
@@ -330,6 +330,6 @@ mod tests {
     fn a_missing_permission_names_itself_in_the_error() {
         assert_eq!(no_accessibility().permission, Some(Permission::Accessibility));
         assert_eq!(no_screen_recording().permission, Some(Permission::ScreenRecording));
-        assert!(no_screen_recording().message.contains("restart LU"));
+        assert!(no_screen_recording().message.contains("restart PNY"));
     }
 }

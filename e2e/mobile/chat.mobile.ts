@@ -10,7 +10,7 @@
  * the app handed to the system (clipboard, share sheet, browser, Photos).
  * LU Cloud is mocked at the network (routeCloud); no real request leaves.
  *
- * Screenshots: LU_CHAT_SHOTS=1 npx playwright test --project=mobile chat
+ * Screenshots: PNY_CHAT_SHOTS=1 npx playwright test --project=mobile chat
  * writes mobile-docs/design/strang-shots/chat/.
  */
 import fs from 'node:fs'
@@ -172,8 +172,8 @@ function chatBackend(opts: BackendOptions) {
         return ctl.attachments[String(args?.id)] ? Promise.resolve(ctl.attachments[String(args?.id)]) : Promise.reject('attachment not found')
       case 'restore_stores':
         return ctl.backup ? Promise.resolve(ctl.backup) : inner(cmd, args)
-      // The clipboard goes through the native bridge (plugin lu-native) since round 4, the contract command is the older way.
-      case 'plugin:lu-native|clipboard_write_text':
+      // The clipboard goes through the native bridge (plugin pny-native) since round 4, the contract command is the older way.
+      case 'plugin:pny-native|clipboard_write_text':
         if (ctl.refuse.copy) return Promise.resolve({ ok: false })
         ctl.copied.push(String(args?.text ?? ''))
         return Promise.resolve({ ok: true })
@@ -197,7 +197,7 @@ function chatBackend(opts: BackendOptions) {
         ctl.saved.push({ name: String(args?.name), target: String(args?.target) })
         return Promise.resolve({ saved: true, location: 'Photos' })
       // The native bridge opens a link through its plugin on a phone, the contract command is the older way.
-      case 'plugin:lu-native|open_external':
+      case 'plugin:pny-native|open_external':
       case 'open_external_url':
         if (ctl.refuse.open) return Promise.reject('open_external: refused by the test')
         ctl.opened.push(String(args?.url))
@@ -271,7 +271,7 @@ interface BootOptions extends OpenOptions {
   store?: 'play' | 'appstore'
   loaded?: string | null
   startDelay?: number
-  /** What the engine says about thinking in GET /props (lu.thinking). Left out: it says nothing. */
+  /** What the engine says about thinking in GET /props (pny.thinking). Left out: it says nothing. */
   engineThinks?: boolean
   /** The model the app was set up with. Default: the small Qwen. */
   modelName?: string
@@ -293,13 +293,13 @@ async function boot(page: Page, options: BootOptions = {}): Promise<void> {
   // arrangement the mock has for the voice loop: keep the request the page had before the mock, and
   // let this one port through to it. Every other loopback port stays refused.
   await page.addInitScript(() => {
-    const w = window as unknown as { __LU_E2E_PAGE_FETCH__?: typeof fetch }
-    w.__LU_E2E_PAGE_FETCH__ = window.fetch.bind(window)
+    const w = window as unknown as { __PNY_E2E_PAGE_FETCH__?: typeof fetch }
+    w.__PNY_E2E_PAGE_FETCH__ = window.fetch.bind(window)
   })
   await page.addInitScript(tauriMockInit, { assistantReply: 'unused', modelName: options.modelName ?? SMALL })
   await page.addInitScript(() => {
-    const w = window as unknown as { __LU_E2E_PAGE_FETCH__?: typeof fetch }
-    const pageFetch = w.__LU_E2E_PAGE_FETCH__
+    const w = window as unknown as { __PNY_E2E_PAGE_FETCH__?: typeof fetch }
+    const pageFetch = w.__PNY_E2E_PAGE_FETCH__
     if (!pageFetch) return
     const refusing = window.fetch.bind(window)
     const engine = /^http:\/\/127\.0\.0\.1:8127(?:[/?#]|$)/
@@ -321,7 +321,7 @@ async function boot(page: Page, options: BootOptions = {}): Promise<void> {
   // app then asks the port directly; answer there, so nothing reaches a real engine on this machine.
   await page.route('http://127.0.0.1:8127/**', (route) => {
     options.onEngineRequest?.(route.request().url())
-    const props = { default_generation_settings: { n_ctx: 4096 }, ...(options.engineThinks === undefined ? {} : { lu: { thinking: options.engineThinks } }) }
+    const props = { default_generation_settings: { n_ctx: 4096 }, ...(options.engineThinks === undefined ? {} : { pny: { thinking: options.engineThinks } }) }
     const body = route.request().url().endsWith('/props') ? props : {}
     return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) })
   })
@@ -419,7 +419,7 @@ async function signInCloud(page: Page): Promise<void> {
     const { probeAccount } = await import(/* @vite-ignore */ `${location.origin}/src/hooks/useCloudAuth.ts`)
     await supabaseCloud().auth.signInWithPassword({ email: 'qa@lu-labs.ai', password: 'e2e-password' })
     await probeAccount()
-    window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+    window.dispatchEvent(new CustomEvent('pny-models-refresh'))
   })
 }
 
@@ -621,7 +621,7 @@ for (const size of SIZES) {
       await expect(userMessages(page)).toHaveText(/What is the capital of France\?/)
       await expect(page.getByTestId('m-chat-model-by').last()).toContainText('Qwen2.5-0.5B')
       // The chat got its id and its place in the list.
-      expect(await page.evaluate(() => JSON.parse(localStorage.getItem('lu-mobile-nav') ?? '{}'))).toBeTruthy()
+      expect(await page.evaluate(() => JSON.parse(localStorage.getItem('pny-mobile-nav') ?? '{}'))).toBeTruthy()
       expect(await layout(page)).toEqual(CLEAN)
 
       // Copy: the toast only after the system took the text.
@@ -1092,7 +1092,7 @@ for (const size of SIZES) {
       await expect(answer.getByTestId('m-chat-code-preview')).toHaveCount(1)
       await answer.getByTestId('m-chat-code-preview').tap()
       await expect(page.getByTestId('m-chat-preview-screen')).toBeVisible()
-      expect(await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('lu-mobile-nav') ?? '{}')))).toContain('md-m1~1')
+      expect(await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('pny-mobile-nav') ?? '{}')))).toContain('md-m1~1')
       // The page of strand 2 found the same block the chat counted: the web page, not the Python block before it.
       await expect(page.getByTestId('m-preview-frame')).toHaveAttribute('srcdoc', /<h1>Hello<\/h1>/)
       await expect(page.getByTestId('m-preview-missing')).toHaveCount(0)
@@ -1270,7 +1270,7 @@ for (const size of SIZES) {
       expect(await layout(page)).toEqual(CLEAN)
 
       // Credits are empty: the server says so, the event opens G5, the transcript keeps a box with the next steps.
-      // Store policy: before the first send to a cloud model LU asks. "Not now" sends nothing and keeps the text.
+      // Store policy: before the first send to a cloud model PNY asks. "Not now" sends nothing and keeps the text.
       let cloudCalls = 0
       page.on('request', (request) => {
         if (request.method() === 'POST' && request.url().includes('/api/inference/')) cloudCalls += 1
@@ -1283,7 +1283,7 @@ for (const size of SIZES) {
       await expect(page.getByTestId('m-chat-input')).toHaveValue('Hello cloud')
       await expect(userMessages(page)).toHaveCount(0)
       expect(cloudCalls).toBe(0)
-      // Asked again on the next try. Agreed: the message goes out, and LU does not ask a second time.
+      // Asked again on the next try. Agreed: the message goes out, and PNY does not ask a second time.
       await page.getByTestId('m-chat-send').tap()
       await page.getByTestId('m-consent-agree').tap()
       await expect(page.getByTestId('m-sheet-credits')).toBeVisible({ timeout: 20_000 })
@@ -1327,7 +1327,7 @@ for (const size of SIZES) {
       const errors = watchErrors(page)
       const outside: string[] = []
       page.on('request', (request) => {
-        if (/lu-labs\.ai|report/i.test(request.url()) && !request.url().startsWith('http://localhost') && !CLOUD_PROBE.test(request.url())) outside.push(request.url())
+        if (/pny-labs\.ai|report/i.test(request.url()) && !request.url().startsWith('http://localhost') && !CLOUD_PROBE.test(request.url())) outside.push(request.url())
       })
       await boot(page)
       await waitForModel(page)
@@ -1377,7 +1377,7 @@ for (const size of SIZES) {
             title: 'Spent',
             messages: [
               { role: 'user', content: 'Hello cloud' },
-              { role: 'assistant', modelId: 'lu-cloud::some-model', content: OUT_OF_CREDITS },
+              { role: 'assistant', modelId: 'pny-cloud::some-model', content: OUT_OF_CREDITS },
             ],
           },
         ])
@@ -1395,7 +1395,7 @@ for (const size of SIZES) {
           await expect(box).not.toContainText(/out of credits|buy|upgrade/i)
         } else {
           await expect(box).toContainText('LU Cloud cannot answer right now')
-          await expect(box).not.toContainText(/credit|plan|buy|upgrade|lu-labs/i)
+          await expect(box).not.toContainText(/credit|plan|buy|upgrade|pny-labs/i)
         }
         await expect(box).toContainText('On device models keep working.')
         expect(await layout(page)).toEqual(CLEAN)
@@ -1523,8 +1523,8 @@ for (const size of SIZES) {
 
       // The engine failed to start: the chat and the model sheet say why, "Dismiss" takes the line away.
       await page.evaluate(async () => {
-        const { useLuEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/luEngineSwitchStore.ts`)
-        useLuEngineSwitchStore.getState().announce('Not enough memory for this model.', 'error')
+        const { usePnyEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/pnyEngineSwitchStore.ts`)
+        usePnyEngineSwitchStore.getState().announce('Not enough memory for this model.', 'error')
       })
       // Said once: the notice of the engine carries it, with the way to another model. No second box with the same words.
       await expect(page.getByTestId('m-engine-notice-failed')).toContainText('Not enough memory for this model.')
@@ -1552,7 +1552,7 @@ for (const size of SIZES) {
     test('the credits event opens the sheet for it', async ({ page }) => {
       await boot(page)
       await waitForModel(page)
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:credits-exhausted', { detail: { reason: 'credits' } })))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:credits-exhausted', { detail: { reason: 'credits' } })))
       await expect(page.getByTestId('m-sheet-credits')).toBeVisible()
       await page.getByTestId('m-sheet-close').tap()
       await expect(page.getByTestId('m-chat-screen')).toBeVisible()
@@ -1765,10 +1765,10 @@ for (const size of SIZES) {
       await expect(page.getByTestId('m-chat-not-loaded')).toHaveCount(0)
       const startsBefore = await backend(page, (ctl) => ctl.engineStarts.length)
 
-      // The native side unloads the chat model and says so (event lu-engine-memory-unload).
+      // The native side unloads the chat model and says so (event pny-engine-memory-unload).
       await backend(page, (ctl) => {
         ctl.loaded = null
-        ctl.emit('lu-engine-memory-unload', { level: 'critical', chat: true, embeddings: false, message: 'The model was unloaded because the phone was low on memory. It loads again with your next message.' })
+        ctl.emit('pny-engine-memory-unload', { level: 'critical', chat: true, embeddings: false, message: 'The model was unloaded because the phone was low on memory. It loads again with your next message.' })
       })
       const line = page.getByTestId('m-chat-not-loaded')
       await expect(line).toContainText(`${SMALL} is not loaded.`)
@@ -1868,13 +1868,13 @@ for (const size of SIZES) {
       // The chat opens while the call runs and the history of the page moves with it, which can end an evaluate
       // that still waits (seen on CI, about one run in three): the call starts on its own, its answer is read after.
       await page.evaluate((chatId) => {
-        const w = window as unknown as { __luOpened?: string }
+        const w = window as unknown as { __pnyOpened?: string }
         window.setTimeout(async () => {
           const { sendFromOutside } = await import(/* @vite-ignore */ `${location.origin}/src/mobile/screens/chat/parts/controller.ts`)
-          w.__luOpened = await sendFromOutside(chatId, 'One more thing')
+          w.__pnyOpened = await sendFromOutside(chatId, 'One more thing')
         }, 0)
       }, stored.chatId)
-      await expect.poll(() => page.evaluate(() => (window as unknown as { __luOpened?: string }).__luOpened)).toBe('opened')
+      await expect.poll(() => page.evaluate(() => (window as unknown as { __pnyOpened?: string }).__pnyOpened)).toBe('opened')
       await expect(page.getByTestId('m-chat-screen')).toBeVisible()
       await answerDone(page, 'Opened and answered.')
       await expect(userMessages(page).last()).toContainText('One more thing')
@@ -2155,7 +2155,7 @@ for (const size of SIZES) {
       // The system refuses the microphone.
       await page.evaluate('window.__MIC__.deny = true')
       await page.getByTestId('m-chat-mic').tap()
-      await expect(page.getByTestId('m-toast-mic-denied')).toContainText('LU has no access to the microphone')
+      await expect(page.getByTestId('m-toast-mic-denied')).toContainText('PNY has no access to the microphone')
       await expect(meter).toHaveCount(0)
       expect(errors().filter((e) => !/500|speech service|transcri|NotAllowed|denied/i.test(e))).toEqual([])
     })
@@ -2327,7 +2327,7 @@ for (const size of SIZES) {
       await page.getByTestId('m-report-send').tap()
       await expect(page.locator('[data-testid^="m-toast-report-"]')).toContainText(/Report (saved|sent)/)
       const shown = (await page.getByTestId('m-chat-model-by').last().innerText()).trim()
-      const reported = await page.evaluate(() => JSON.parse(localStorage.getItem('lu-mobile-report-queue') ?? '[]').at(-1)?.model as string | undefined)
+      const reported = await page.evaluate(() => JSON.parse(localStorage.getItem('pny-mobile-report-queue') ?? '[]').at(-1)?.model as string | undefined)
       expect(reported).toBeTruthy()
       expect(reported).not.toContain('::')
       expect(shown).toContain(reported!)
@@ -2582,7 +2582,7 @@ for (const size of SIZES) {
       }, png)
       await expect(page.getByTestId('m-chat-attachment')).toHaveCount(1)
       // Written a moment after the last change, without anybody pressing anything.
-      await expect.poll(() => page.evaluate(() => localStorage.getItem('lu-mobile-chat-drafts') ?? '')).toContain('Half a thought about tides')
+      await expect.poll(() => page.evaluate(() => localStorage.getItem('pny-mobile-chat-drafts') ?? '')).toContain('Half a thought about tides')
       await page.waitForTimeout(700)
 
       // The system ends the app; the user opens it again.
@@ -2604,7 +2604,7 @@ for (const size of SIZES) {
       await page.getByTestId('m-chat-send').tap()
       await answerDone(page)
       await expect(page.getByTestId('m-chat-input')).toHaveValue('')
-      await expect.poll(() => page.evaluate(() => localStorage.getItem('lu-mobile-chat-drafts'))).toBeNull()
+      await expect.poll(() => page.evaluate(() => localStorage.getItem('pny-mobile-chat-drafts'))).toBeNull()
       await page.waitForTimeout(700)
       await page.reload()
       await page.getByTestId('m-app').waitFor()
@@ -2698,8 +2698,8 @@ for (const size of SIZES) {
 
 /**
  * Runs inside the page: a phone whose storage is full, as check 4 on Android saw it (finding F11).
- * While `lu-e2e-full` is set in the session, a write to the chat store fails with the words of that
- * phone; while `lu-e2e-blind` is set, a read of it fails. Both are read at the moment of the call.
+ * While `pny-e2e-full` is set in the session, a write to the chat store fails with the words of that
+ * phone; while `pny-e2e-blind` is set, a read of it fails. Both are read at the moment of the call.
  */
 function fullPhone() {
   const flag = (name: string) => {
@@ -2711,13 +2711,13 @@ function fullPhone() {
   }
   const put = IDBObjectStore.prototype.put
   IDBObjectStore.prototype.put = function (this: IDBObjectStore, ...args: Parameters<IDBObjectStore['put']>) {
-    if (this.name === 'kv' && flag('lu-e2e-full')) throw new DOMException('Failed to write blobs (IOError)', 'DataError')
+    if (this.name === 'kv' && flag('pny-e2e-full')) throw new DOMException('Failed to write blobs (IOError)', 'DataError')
     return put.apply(this, args)
   }
   for (const method of ['get', 'count'] as const) {
     const original = IDBObjectStore.prototype[method] as (...args: unknown[]) => IDBRequest
     ;(IDBObjectStore.prototype as unknown as Record<string, unknown>)[method] = function (this: IDBObjectStore, ...args: unknown[]) {
-      if (this.name === 'kv' && flag('lu-e2e-blind')) throw new DOMException('Internal error opening backing store for indexedDB.open.', 'UnknownError')
+      if (this.name === 'kv' && flag('pny-e2e-blind')) throw new DOMException('Internal error opening backing store for indexedDB.open.', 'UnknownError')
       return original.apply(this, args)
     }
   }
@@ -2728,7 +2728,7 @@ async function storedChatTitles(page: Page): Promise<string[]> {
   return page.evaluate(
     () =>
       new Promise<string[]>((resolve) => {
-        const open = indexedDB.open('locally-uncensored-store')
+        const open = indexedDB.open('pny-assistant-store')
         open.onerror = () => resolve([])
         open.onsuccess = () => {
           const read = open.result.transaction('kv', 'readonly').objectStore('kv').getAll(IDBKeyRange.only('chat-conversations'))
@@ -2757,7 +2757,7 @@ test.describe('a phone that is out of storage (check 4 on Android, F11)', () => 
     await seedChats(page, [{ id: 'kept', title: 'Kept', messages: [{ role: 'user', content: 'old question' }, { role: 'assistant', content: 'old answer' }] }])
     await expect.poll(() => storedChatTitles(page)).toEqual(['Kept:2'])
 
-    await page.evaluate(() => sessionStorage.setItem('lu-e2e-full', '1'))
+    await page.evaluate(() => sessionStorage.setItem('pny-e2e-full', '1'))
     await openChat(page, 'kept')
     await send(page, 'Is this saved?')
     await answerDone(page)
@@ -2775,13 +2775,13 @@ test.describe('a phone that is out of storage (check 4 on Android, F11)', () => 
     expect(await storedChatTitles(page)).toEqual(['Kept:2'])
 
     // Room again. Nothing is tapped: the app writes the chat by itself.
-    await page.evaluate(() => sessionStorage.removeItem('lu-e2e-full'))
+    await page.evaluate(() => sessionStorage.removeItem('pny-e2e-full'))
     await expect.poll(() => storedChatTitles(page), { timeout: 15_000 }).toEqual(['Kept:4'])
     await expect(notice).toHaveCount(0)
     await expect(page.locator('[data-testid^="m-toast-storage-saved-again"]')).toBeVisible()
 
     // The way to the storage page.
-    await page.evaluate(() => sessionStorage.setItem('lu-e2e-full', '1'))
+    await page.evaluate(() => sessionStorage.setItem('pny-e2e-full', '1'))
     await send(page, 'And this?')
     await expect(notice).toBeVisible()
     await page.getByTestId('m-app-storage-manage').tap()
@@ -2805,7 +2805,7 @@ test.describe('a phone that is out of storage (check 4 on Android, F11)', () => 
     })
 
     // The next start, with the phone full.
-    await page.evaluate(() => sessionStorage.setItem('lu-e2e-blind', '1'))
+    await page.evaluate(() => sessionStorage.setItem('pny-e2e-blind', '1'))
     await page.reload()
     await page.getByTestId('m-app').waitFor()
     await screensLoaded(page)
@@ -2830,7 +2830,7 @@ test.describe('a phone that is out of storage (check 4 on Android, F11)', () => 
     await page.getByTestId('m-nav-chat').tap()
 
     // Room again: "Try again" reads them.
-    await page.evaluate(() => sessionStorage.removeItem('lu-e2e-blind'))
+    await page.evaluate(() => sessionStorage.removeItem('pny-e2e-blind'))
     await page.getByTestId('m-chats-unreadable-retry').tap()
     await expect(page.getByTestId('m-chats-item')).toHaveCount(2)
     await expect(page.getByTestId('m-chats-unreadable')).toHaveCount(0)
@@ -2959,8 +2959,8 @@ for (const size of [{ width: 360, height: 640 }, { width: 320, height: 568 }]) {
 
     const announce = (page: Page, note: string) =>
       page.evaluate(async (text) => {
-        const { useLuEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/luEngineSwitchStore.ts`)
-        useLuEngineSwitchStore.getState().announce(text, 'error')
+        const { usePnyEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/pnyEngineSwitchStore.ts`)
+        usePnyEngineSwitchStore.getState().announce(text, 'error')
       }, note)
     const onAControl = (page: Page) =>
       page.evaluate(() => {
@@ -3073,8 +3073,8 @@ for (const lage of [
       await waitForModel(page)
       await page.getByTestId('m-chat-input').fill('Hello')
       await page.evaluate(async (text) => {
-        const { useLuEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/luEngineSwitchStore.ts`)
-        useLuEngineSwitchStore.getState().announce(text, 'error')
+        const { usePnyEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/pnyEngineSwitchStore.ts`)
+        usePnyEngineSwitchStore.getState().announce(text, 'error')
       }, FILE_GONE)
       await page.getByTestId('m-chat-input').focus()
       await page.setViewportSize({ width: lage.open.width, height: lage.keyboard })
@@ -3147,8 +3147,8 @@ for (const lage of E6_ZOOM_LAGEN) {
       await waitForModel(page)
       await androidTextZoom(page, 2)
       await page.evaluate(async (text) => {
-        const { useLuEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/luEngineSwitchStore.ts`)
-        useLuEngineSwitchStore.getState().announce(text, 'error')
+        const { usePnyEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/pnyEngineSwitchStore.ts`)
+        usePnyEngineSwitchStore.getState().announce(text, 'error')
       }, FILE_GONE)
       await expect(page.getByTestId('m-engine-notice-failed')).toBeVisible()
     }
@@ -3188,7 +3188,7 @@ for (const lage of E6_ZOOM_LAGEN) {
       expect(await page.getByTestId('m-chat-send').evaluate((el) => { const r = el.getBoundingClientRect(); return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)) })).toBe(true)
     })
 
-    // Check Android package 17, A1: on its side at 511x272 "Ask LU anything" stood between the notice and the composer,
+    // Check Android package 17, A1: on its side at 511x272 "Ask PNY anything" stood between the notice and the composer,
     // its lower half under the composer. What of the greeting is shown is whole in view; what does not fit is not shown.
     test('the greeting of the empty chat is whole in view or not shown, never cut by the composer', async ({ page }) => {
       await showNote(page)
@@ -3207,7 +3207,7 @@ for (const lage of E6_ZOOM_LAGEN) {
         expect(m.bottom, `${what} above the composer`).toBeLessThanOrEqual(dockTop + 0.5)
       }
       // Where there is room the heading is there: hiding is for the strip that cannot hold it.
-      if (lage.open.height >= 640) expect(shown.join(' ')).toContain('Ask LU')
+      if (lage.open.height >= 640) expect(shown.join(' ')).toContain('Ask PNY')
     })
 
     test('without the keyboard "Pick another model" and "Dismiss" are in view without scrolling', async ({ page }) => {
@@ -3241,7 +3241,7 @@ for (const lage of E6_ZOOM_LAGEN) {
 }
 
 // Check Android package 18, A1 rest: 320x568 upright at the text zoom 1.0 with the note about a missing model file,
-// the WebView had 320x487 between the bars. "Ask LU anything" stood half under the composer (3 of 3). Outside little
+// the WebView had 320x487 between the bars. "Ask PNY anything" stood half under the composer (3 of 3). Outside little
 // room the mark of the greeting was not taken away when it did not fit, it only went invisible and kept its place,
 // so it pushed the heading down that the measure had counted without it. Every part of the greeting that shows is
 // whole above the composer, with and without the note, and with the note the heading is there.
@@ -3255,8 +3255,8 @@ for (const size of [{ width: 320, height: 487 }, { width: 320, height: 568 }]) {
         await waitForModel(page)
         if (withNote) {
           await page.evaluate(async (text) => {
-            const { useLuEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/luEngineSwitchStore.ts`)
-            useLuEngineSwitchStore.getState().announce(text, 'error')
+            const { usePnyEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/pnyEngineSwitchStore.ts`)
+            usePnyEngineSwitchStore.getState().announce(text, 'error')
           }, FILE_GONE)
           await expect(page.getByTestId('m-engine-notice-failed')).toBeVisible()
         }
@@ -3278,7 +3278,7 @@ for (const size of [{ width: 320, height: 487 }, { width: 320, height: 568 }]) {
           expect(part.top, `${part.what} starts in view`).toBeGreaterThanOrEqual(seen.bodyTop - 0.5)
           expect(part.bottom, `${part.what} above the composer`).toBeLessThanOrEqual(seen.dockTop + 0.5)
         }
-        expect(seen.parts.map((p) => p.what).join(' ')).toContain('Ask LU')
+        expect(seen.parts.map((p) => p.what).join(' ')).toContain('Ask PNY')
       })
     })
   }
@@ -3384,8 +3384,8 @@ test.describe('on its side at the largest text, two notices leave the transcript
     await openChat(page, 'other')
     await expect(page.getByTestId('m-chat-model-hint')).toContainText('This chat ran on')
     await page.evaluate(async (text) => {
-      const { useLuEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/luEngineSwitchStore.ts`)
-      useLuEngineSwitchStore.getState().announce(text, 'error')
+      const { usePnyEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/pnyEngineSwitchStore.ts`)
+      usePnyEngineSwitchStore.getState().announce(text, 'error')
     }, 'Couldn\'t start the LU Engine with "Qwen3.5-0.8B-Q4_K_M": The model file "Qwen3.5-0.8B-Q4_K_M" is not on this device. It may have been deleted, or the download did not finish. Open Models and download it again, then pick it in the chat.')
     await expect(page.getByTestId('m-engine-notice-failed')).toBeVisible()
     await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || !Number.isFinite(a.effect?.getComputedTiming().endTime ?? Infinity)))
@@ -3423,8 +3423,8 @@ for (const lage of [
       await seedChats(page, [{ id: 'other', title: 'Other model', messages: [{ role: 'user', content: 'Hi' }, { role: 'assistant', content: 'Hello.', modelId: `openai::${VISION}` }] }])
       await openChat(page, 'other')
       await page.evaluate(async (text) => {
-        const { useLuEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/luEngineSwitchStore.ts`)
-        useLuEngineSwitchStore.getState().announce(text, 'error')
+        const { usePnyEngineSwitchStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/pnyEngineSwitchStore.ts`)
+        usePnyEngineSwitchStore.getState().announce(text, 'error')
       }, FILE_GONE)
       await expect(page.getByTestId('m-engine-notice-failed')).toBeVisible()
       await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || !Number.isFinite(a.effect?.getComputedTiming().endTime ?? Infinity)))
@@ -3500,10 +3500,10 @@ test.describe('chat, a provider with the own key', () => {
     const KEY = 'gsk_mock_key_for_tests_0123456789'
     // What the settings page saves for Groq: an extra slot of the provider store, switched on.
     await page.addInitScript((key) => {
-      if (localStorage.getItem('lu-providers')) return
+      if (localStorage.getItem('pny-providers')) return
       const obfuscated = btoa(key.split('').reverse().join(''))
       localStorage.setItem(
-        'lu-providers',
+        'pny-providers',
         JSON.stringify({
           state: { providers: { 'openai-groq': { id: 'openai-groq', name: 'Groq', enabled: true, baseUrl: 'https://api.groq.com/openai/v1', apiKey: obfuscated, isLocal: false } } },
           version: 1,
@@ -3538,7 +3538,7 @@ test.describe('chat, a provider with the own key', () => {
     await expect(page.getByTestId('m-sheet-model')).toHaveCount(0)
     await waitForModel(page, 'llama-3.3-70b')
     // Not a model of this phone: the settings button names the model and nothing that says it runs here. Prompt v2 has
-    // no chip colour for "elsewhere" any more; data-m-place says LU Cloud or not (a provider costs no LU credits).
+    // no chip colour for "elsewhere" any more; data-m-place says LU Cloud or not (a provider costs no PNY credits).
     await expect(page.getByTestId('m-chat-options')).toHaveAttribute('aria-label', 'Chat settings: llama-3.3-70b')
 
     await send(page, 'Hello provider')
@@ -3623,7 +3623,7 @@ test.describe('chat, a long history', () => {
 
 /* ------------------------------------------------------------------ */
 /* Screenshots of every page and sheet of the strand.                  */
-/* Run with LU_CHAT_SHOTS=1; the files go to mobile-docs/design/strang-shots/chat. */
+/* Run with PNY_CHAT_SHOTS=1; the files go to mobile-docs/design/strang-shots/chat. */
 /* ------------------------------------------------------------------ */
 
 const SHOT_VARIANTS = [
@@ -3657,7 +3657,7 @@ const RICH_ANSWER = [
  * height shrinks while a text field has the focus (the path of Android with adjustResize in
  * platform/keyboard.ts), and the shell then is as high as what is left above the keyboard.
  */
-// Check on Android with 4 GB, F1: 360x640, the notice "LU was closed while answering" above the pages, the
+// Check on Android with 4 GB, F1: 360x640, the notice "PNY was closed while answering" above the pages, the
 // keyboard open and a text of three lines: the Send button stood 27 of 44 px under the keyboard.
 test.describe('the text field stands above the keyboard, also under the notice after a return', () => {
   const THREE_LINES = 'This is a text that is long enough to fill three lines of the field on a narrow phone, yes.'
@@ -3792,7 +3792,7 @@ test.describe('the mark of a new chat follows the room, not the text size', () =
 // Short check on the iPhone, package 8, F1: the app was ended 0.2 to 0.4 s after Send. The question was in the
 // chat and still in the field, because the draft was only written 400 ms after its last change.
 test.describe('a sent question does not wait in the storage as a draft', () => {
-  const drafts = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('lu-mobile-chat-drafts') ?? '{}') as Record<string, { text: string }>)
+  const drafts = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('pny-mobile-chat-drafts') ?? '{}') as Record<string, { text: string }>)
 
   test('new chat and a chat that is there: the draft is gone from the storage with the tap, not a moment later', async ({ page }) => {
     await boot(page, { delay: 400 })
@@ -4137,9 +4137,9 @@ test.describe('chat, round 3 on the small iPhone', () => {
     await expect(page.locator('html')).toHaveClass(/m-kb-open/)
   }
 
-  /** LU_R3_SHOTS=<folder> keeps a picture of each state, to look at what the numbers say. */
+  /** PNY_R3_SHOTS=<folder> keeps a picture of each state, to look at what the numbers say. */
   const picture = async (page: Page, name: string) => {
-    if (process.env.LU_R3_SHOTS) await page.screenshot({ path: path.join(process.env.LU_R3_SHOTS, `${name}.png`) })
+    if (process.env.PNY_R3_SHOTS) await page.screenshot({ path: path.join(process.env.PNY_R3_SHOTS, `${name}.png`) })
   }
   const boxOf = async (page: Page, testid: string) => (await page.getByTestId(testid).boundingBox())!
   const transcriptHeight = (page: Page) => page.locator('[data-testid="m-chat-screen"] .m-body').evaluate((el) => el.getBoundingClientRect().height)
@@ -4320,16 +4320,16 @@ test.describe('chat, round 3 on the small iPhone', () => {
           const record = (w.__FILES_E2E__ = { picks: [] as unknown[], reads: [] as unknown[], deleted: [] as string[], fields: 0, answer: 'file' as 'file' | 'closed' })
           const inner = w.__TAURI_INTERNALS__.invoke
           w.__TAURI_INTERNALS__.invoke = (cmd: string, args: any) => {
-            if (cmd === 'plugin:lu-native|pick_documents') {
+            if (cmd === 'plugin:pny-native|pick_documents') {
               record.picks.push(args)
               if (record.answer === 'closed') return Promise.resolve({ cancelled: true })
-              return Promise.resolve({ cancelled: false, files: [{ path: '/cache/lu-native-tmp/abc/file.ts', name: 'notes.ts', bytes: text.length, mime: '' }], more: false })
+              return Promise.resolve({ cancelled: false, files: [{ path: '/cache/pny-native-tmp/abc/file.ts', name: 'notes.ts', bytes: text.length, mime: '' }], more: false })
             }
-            if (cmd === 'plugin:lu-native|read_temp_file') {
+            if (cmd === 'plugin:pny-native|read_temp_file') {
               record.reads.push(args)
               return Promise.resolve({ dataBase64: btoa(text), bytes: text.length, totalBytes: text.length, done: true })
             }
-            if (cmd === 'plugin:lu-native|delete_temp_file') {
+            if (cmd === 'plugin:pny-native|delete_temp_file') {
               record.deleted.push(String(args?.path))
               return Promise.resolve(true)
             }
@@ -4365,8 +4365,8 @@ test.describe('chat, round 3 on the small iPhone', () => {
       const record = await files()
       expect(record.picks).toHaveLength(2)
       expect(record.picks[1].maxFiles).toBe(4)
-      expect(record.reads[0].path).toBe('/cache/lu-native-tmp/abc/file.ts')
-      expect(record.deleted).toEqual(['/cache/lu-native-tmp/abc/file.ts'])
+      expect(record.reads[0].path).toBe('/cache/pny-native-tmp/abc/file.ts')
+      expect(record.deleted).toEqual(['/cache/pny-native-tmp/abc/file.ts'])
       expect(record.fields).toBe(0)
       await page.getByTestId('m-chat-attachment-open').tap()
       await expect(page.getByTestId('m-chat-file-text')).toHaveText('Remember the tram ticket.')
@@ -4526,7 +4526,7 @@ test.describe('chat, round 3 on the small iPhone', () => {
     })
 
     // Small iPhone, K10 (acceptance line 5.9): at the largest text, with a notice above the chat, the greeting of an
-    // empty chat lay under the composer: "Ask LU anything" half cut, the line under it not to be seen.
+    // empty chat lay under the composer: "Ask PNY anything" half cut, the line under it not to be seen.
     test('K10: the largest text and a notice above an empty chat, the greeting is whole and above the composer', async ({ page }) => {
       const errors = watchErrors(page)
       await boot(page, { fontScale: 200 })
@@ -4639,7 +4639,7 @@ test.describe('chat, round 3 on the small iPhone', () => {
       await expect(answers(page).last()).toContainText('Kept answer')
     })
 
-    // Round 57 (David): closed and started again, LU is in a new, empty chat with the model of the last chat and
+    // Round 57 (David): closed and started again, PNY is in a new, empty chat with the model of the last chat and
     // the composer; the chat that was open is one step back in the list, and no empty chat was added there.
     test('a cold start opens a new chat with the model choice, the chat that was open waits in the list', async ({ page }) => {
       const errors = watchErrors(page)
@@ -4656,7 +4656,7 @@ test.describe('chat, round 3 on the small iPhone', () => {
         await expect(page.getByTestId('m-chat-screen')).toBeVisible()
         expect(await topRoute(page)).toBe('/chat/:id')
         const empty = page.getByTestId('m-chat-empty')
-        await expect(empty).toContainText('Ask LU anything')
+        await expect(empty).toContainText('Ask PNY anything')
         await expect(empty).toContainText('Type below to start.')
         await waitForModel(page)
         await expect(page.getByTestId('m-chat-input')).toHaveValue('')
@@ -4717,8 +4717,8 @@ test.describe('chat, round 3 on the small iPhone', () => {
             new Promise<string>((resolve) => {
               void (async () => {
               // Only look at a database that is there: opening one that is not would create it, empty.
-              if (!(await indexedDB.databases()).some((d) => d.name === 'lu-answer-checkpoints')) return resolve('')
-              const open = indexedDB.open('lu-answer-checkpoints')
+              if (!(await indexedDB.databases()).some((d) => d.name === 'pny-answer-checkpoints')) return resolve('')
+              const open = indexedDB.open('pny-answer-checkpoints')
               open.onerror = () => resolve('')
               open.onsuccess = () => {
                 const db = open.result
@@ -4738,7 +4738,7 @@ test.describe('chat, round 3 on the small iPhone', () => {
           new Promise<void>((resolve, reject) => {
             window.addEventListener('pagehide', (event) => event.stopImmediatePropagation(), true)
             document.addEventListener('visibilitychange', (event) => event.stopImmediatePropagation(), true)
-            const open = indexedDB.open('locally-uncensored-store')
+            const open = indexedDB.open('pny-assistant-store')
             open.onerror = () => reject(new Error('no store'))
             open.onsuccess = () => {
               const tx = open.result.transaction('kv', 'readwrite')
@@ -4766,14 +4766,14 @@ test.describe('chat, round 3 on the small iPhone', () => {
       await screensLoaded(page)
       await backend(page, (ctl) => { ctl.reply = 'and so the tide turns twice a day.'; ctl.chunks = 4; ctl.delay = 5 })
 
-      // LU opens where it was, in this chat. The answer has its part back and the box under it says what happened.
+      // PNY opens where it was, in this chat. The answer has its part back and the box under it says what happened.
       await expect(page.getByTestId('m-chat-screen')).toBeVisible()
       // The notice above the pages is for a cut answer in ANOTHER place. With its chat on screen it is done with
       // and leaves the room to the chat (checks on Android with 4 GB, F1 and F7, and on the iPhone, M4).
       await expect(page.getByTestId('m-app-resume')).toHaveCount(0)
       await expect(answers(page).last()).toContainText('Sentence 3 ')
       const cut = page.getByTestId('m-chat-error')
-      await expect(cut).toContainText('LU was closed while answering.')
+      await expect(cut).toContainText('PNY was closed while answering.')
       await expect(cut).toContainText('The part that arrived is kept. Continue goes on from there.')
       await expect(page.getByTestId('m-chat-error-action')).toHaveText('Continue')
       await page.getByTestId('m-chat-error-action').tap()
@@ -4958,7 +4958,7 @@ test.describe('chat, round 3 on the small iPhone', () => {
 })
 
 test.describe('chat, screenshots', () => {
-  test.skip(!process.env.LU_CHAT_SHOTS, 'set LU_CHAT_SHOTS=1 to write the screenshots')
+  test.skip(!process.env.PNY_CHAT_SHOTS, 'set PNY_CHAT_SHOTS=1 to write the screenshots')
 
   for (const variant of SHOT_VARIANTS) {
     test.describe(variant.id, () => {
@@ -4998,7 +4998,7 @@ test.describe('chat, screenshots', () => {
           },
           { id: 'plain', title: 'Dinner for six, no nuts', ago: 40, messages: [{ role: 'user', content: 'A menu please' }, { role: 'assistant', content: 'Start with a tomato soup, then a risotto with mushrooms.' }] },
           { id: 'longtitle', title: 'A very long title that has to be cut somewhere before the edge of the phone', ago: 200, messages: [{ role: 'user', content: 'A question with a rather long first line that does not fit into the row either' }] },
-          { id: 'spent', title: 'Cloud chat without credits', ago: 1500, messages: [{ role: 'user', content: 'Hello cloud' }, { role: 'assistant', modelId: 'lu-cloud::some-model', content: OUT_OF_CREDITS }] },
+          { id: 'spent', title: 'Cloud chat without credits', ago: 1500, messages: [{ role: 'user', content: 'Hello cloud' }, { role: 'assistant', modelId: 'pny-cloud::some-model', content: OUT_OF_CREDITS }] },
           { id: 'broken', title: 'Engine did not answer', ago: 3000, messages: [{ role: 'user', content: 'Hello phone' }, { role: 'assistant', content: 'Error: The on device engine is not running.' }] },
           { id: 'dropped', title: 'Connection dropped', ago: 90000, messages: [{ role: 'user', content: 'Tell me a story' }, { role: 'assistant', content: 'Once upon a time there was\n\nError: Failed to fetch' }] },
         ])

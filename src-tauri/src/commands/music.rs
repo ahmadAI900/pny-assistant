@@ -266,7 +266,7 @@ pub(crate) fn pip_cache() -> PathBuf {
 /// Written when the install ran to its end. It records what was installed,
 /// so a venv from an older pin does not pass for the current engine.
 fn stamp_file(venv: &Path) -> PathBuf {
-    venv.join(".lu-acestep-engine")
+    venv.join(".pny-acestep-engine")
 }
 
 fn stamp() -> String {
@@ -357,7 +357,7 @@ fn ensure_engine_at(slot: &InstallSlot, base: Option<String>, venv: &Path) -> Re
 /// Written into the checkpoints folder when every file is on disk at the
 /// size the hub lists. A folder that merely has something in it proves
 /// nothing.
-const MANIFEST: &str = ".lu-music-pack.json";
+const MANIFEST: &str = ".pny-music-pack.json";
 
 #[derive(Serialize, Deserialize, Debug, PartialEq)]
 struct ManifestFile {
@@ -837,7 +837,7 @@ fn job_json(root: &Path, caption: &str, lyrics: &str, seconds: u32, seed: u32, j
 /// The program a run is. It loads the DiT and the language model, makes one
 /// track of the length asked, writes it as WAV and moves it to where the app
 /// keeps it. What it does is said on stdout in lines that begin with
-/// `LU-MUSIC `, each a JSON object, besides what the engine prints itself.
+/// `PNY-MUSIC `, each a JSON object, besides what the engine prints itself.
 ///
 /// The track is written here and not by the engine. Its own writer
 /// (`AudioSaver` in `acestep/audio_utils.py`) hands WAV and FLAC to
@@ -857,9 +857,9 @@ const RUNNER: &str = r#"
 import json, os, shutil, sys, traceback
 
 def say(**fields):
-    print("LU-MUSIC " + json.dumps(fields), flush=True)
+    print("PNY-MUSIC " + json.dumps(fields), flush=True)
 
-job = json.load(open(sys.argv[sys.argv.index("--lu-acestep-job") + 1], encoding="utf-8"))
+job = json.load(open(sys.argv[sys.argv.index("--pny-acestep-job") + 1], encoding="utf-8"))
 say(phase="load")
 try:
     from acestep.handler import AceStepHandler
@@ -940,7 +940,7 @@ except BaseException as e:
 
 /// The flag that names the job file. It is also how a run is recognised
 /// after a crash of the app.
-const JOB_FLAG: &str = "--lu-acestep-job";
+const JOB_FLAG: &str = "--pny-acestep-job";
 
 /// The piece the audio decoder works in, see `run_command`.
 const VAE_CHUNK: &str = "256";
@@ -1124,7 +1124,7 @@ impl Runs {
     fn note(&self, line: &str) {
         self.heard_now();
         let mut view = self.view();
-        if let Some(said) = line.strip_prefix("LU-MUSIC ").and_then(|j| serde_json::from_str::<Value>(j).ok()) {
+        if let Some(said) = line.strip_prefix("PNY-MUSIC ").and_then(|j| serde_json::from_str::<Value>(j).ok()) {
             match said["phase"].as_str().unwrap_or("") {
                 "load" => {
                     view.phase = "Loading the music model".to_string();
@@ -1870,7 +1870,7 @@ mod tests {
     #[test]
     fn the_finished_track_says_how_long_it_is() {
         let runs = Runs::new();
-        runs.note(r#"LU-MUSIC {"phase": "done", "output": "/o.wav", "seconds": 93.4}"#);
+        runs.note(r#"PNY-MUSIC {"phase": "done", "output": "/o.wav", "seconds": 93.4}"#);
         assert_eq!(runs.view().seconds, Some(93.4));
     }
 
@@ -1935,10 +1935,10 @@ mod tests {
         let runs = Runs::new();
         let _claim = runs.claim(None, "j1").unwrap();
         assert_eq!(runs.view().status, "running");
-        runs.note("LU-MUSIC {\"phase\": \"load\"}");
+        runs.note("PNY-MUSIC {\"phase\": \"load\"}");
         assert_eq!(runs.view().phase, "Loading the music model");
-        runs.note("LU-MUSIC {\"phase\": \"generate\"}");
-        runs.note("LU-MUSIC {\"phase\": \"progress\", \"fraction\": 0.5, \"desc\": \"Phase 2: Generating audio codes\"}");
+        runs.note("PNY-MUSIC {\"phase\": \"generate\"}");
+        runs.note("PNY-MUSIC {\"phase\": \"progress\", \"fraction\": 0.5, \"desc\": \"Phase 2: Generating audio codes\"}");
         let view = runs.view().clone();
         assert_eq!(view.percent, 55);
         assert_eq!(view.detail, "Phase 2: Generating audio codes");
@@ -1948,9 +1948,9 @@ mod tests {
         runs.note("LLM Constrained Decoding:  10%|#  | 100/1000 [00:01<00:09]");
         assert_eq!({ let v = runs.view(); (v.step, v.steps) }, (4, 8));
         // A fraction that goes back does not move the bar backwards.
-        runs.note("LU-MUSIC {\"phase\": \"progress\", \"fraction\": 0.1}");
+        runs.note("PNY-MUSIC {\"phase\": \"progress\", \"fraction\": 0.1}");
         assert_eq!(runs.view().percent, 55);
-        runs.note("LU-MUSIC {\"phase\": \"error\", \"error\": \"no audio came back\"}");
+        runs.note("PNY-MUSIC {\"phase\": \"error\", \"error\": \"no audio came back\"}");
         assert_eq!(runs.view().error.as_deref(), Some("no audio came back"));
         for i in 0..60 {
             runs.note(&format!("line {i}"));
@@ -1993,7 +1993,7 @@ mod tests {
         let runs = Runs::new();
         let _claim = runs.claim(None, "j1").unwrap();
         let script = format!(
-            "echo 'LU-MUSIC {{\"phase\": \"load\"}}'; printf 'MLX DiT diffusion: 100%%|##| 8/8 [00:01<00:00]\\r'; echo; echo RIFF > '{}'; echo 'LU-MUSIC {{\"phase\": \"done\"}}'",
+            "echo 'PNY-MUSIC {{\"phase\": \"load\"}}'; printf 'MLX DiT diffusion: 100%%|##| 8/8 [00:01<00:00]\\r'; echo; echo RIFF > '{}'; echo 'PNY-MUSIC {{\"phase\": \"done\"}}'",
             out.display()
         );
         let child = start(&runs, shell(&script), Some(&pid_file)).unwrap();
@@ -2013,7 +2013,7 @@ mod tests {
         let out = tmp.path().join("t.wav");
         let runs = Runs::new();
         let _claim = runs.claim(None, "j1").unwrap();
-        let script = format!("echo half > '{}'; echo 'LU-MUSIC {{\"phase\": \"error\", \"error\": \"Error initializing model\"}}'; exit 3", out.display());
+        let script = format!("echo half > '{}'; echo 'PNY-MUSIC {{\"phase\": \"error\", \"error\": \"Error initializing model\"}}'; exit 3", out.display());
         let child = start(&runs, shell(&script), None).unwrap();
         let verdict = finish(&runs, child, &out, None, Duration::from_secs(30), Duration::from_secs(30));
         assert_eq!(verdict.unwrap_err(), "The music engine stopped: Error initializing model");

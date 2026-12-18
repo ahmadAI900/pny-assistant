@@ -1,6 +1,6 @@
 // Qwen-Image 2.1 Turbo on ComfyUI (Discord, 28.10.2026: "Turbo looks bad in
-// LU, the normal 2.1 is fine"). Turbo is a distilled 8 step checkpoint with
-// its own sigma schedule. LU ran it through the same KSampler as the full
+// PNY, the normal 2.1 is fine"). Turbo is a distilled 8 step checkpoint with
+// its own sigma schedule. PNY ran it through the same KSampler as the full
 // model, at the 25 steps and the simple scheduler of the full model, and the
 // pictures came out wrong.
 //

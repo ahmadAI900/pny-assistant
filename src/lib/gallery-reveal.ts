@@ -1,7 +1,7 @@
 // "Open file location" in the large view of the gallery (3.1.4, Discord
 // 23.11.2026). The file of a local render selected in Explorer or Finder:
 // a ComfyUI render in its output folder (commands/gallery_files.rs
-// reveal_comfy_output), a render of the Mac's engines in LU's output folders
+// reveal_comfy_output), a render of the Mac's engines in PNY's output folders
 // (commands/mlx_outputs.rs mlx_output_reveal). A cloud result has no file on
 // this computer, so it has no such button.
 

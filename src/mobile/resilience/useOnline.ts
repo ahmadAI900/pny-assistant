@@ -10,9 +10,9 @@
  *                     reports its own failure, and LU Cloud being down or
  *                     filtered must never lock a model from huggingface.co.
  *
- *   useCloudOnline()  the same, and while Cloud is switched on also "LU
+ *   useCloudOnline()  the same, and while Cloud is switched on also "PNY
  *                     Cloud answers". Only then one tiny request goes to
- *                     the cloud of LU. With Cloud off the app asks nobody,
+ *                     the cloud of PNY. With Cloud off the app asks nobody,
  *                     so a phone that only works on device stays silent.
  *
  * The confirmed answer (Cloud on):
@@ -30,7 +30,7 @@
  *                  needs the cloud is on screen, and whenever a screen
  *                  reports a request that failed (noteNetworkFailure).
  *
- * The probe: in the native app a HEAD to the cloud of LU. No account, no
+ * The probe: in the native app a HEAD to the cloud of PNY. No account, no
  * body, any answer counts, even an error page. In a plain browser (developer
  * server, Playwright) the app's own server is asked instead, so a test run
  * never leaves the machine.
@@ -249,7 +249,7 @@ export function createOnlineMonitor(deps: OnlineMonitorDeps): OnlineMonitor {
 /** The address the probe asks. Exported for the test. */
 export function probeUrl(native: boolean, origin: string): string {
   // The front page of the cloud always exists. In the browser a file of the app itself, so no 404 lands in the console.
-  return native ? `${CLOUD_BASE.replace(/\/+$/, '')}/` : `${origin}/LU-monogram.svg`
+  return native ? `${CLOUD_BASE.replace(/\/+$/, '')}/` : `${origin}/PNY-monogram.svg`
 }
 
 /** One tiny request. True when anything answered, false on a network failure or after the time limit. */

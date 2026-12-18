@@ -2,7 +2,7 @@
  * R16 Befund 5, measured on the Windows box (2026-08-30): ComfyUI was killed
  * while the app kept running. Create then answered "ComfyUI is not running.
  * Wait for it to start." on every press, and nothing ever started it. Ten
- * minutes later port 8188 was still shut. LU starts ComfyUI at app launch and
+ * minutes later port 8188 was still shut. PNY starts ComfyUI at app launch and
  * nowhere else, so the sentence promised an actor that did not exist.
  *
  * House rule: self healing before an error message.
@@ -92,7 +92,7 @@ describe('the guard in front of a render', () => {
     expect(out).toBe('unmanaged')
     expect(start).not.toHaveBeenCalled()
     const msg = comfyGuardMessage('unmanaged')
-    expect(msg).toMatch(/not managed by LU/)
+    expect(msg).toMatch(/not managed by PNY/)
     // It must not promise that something is on its way.
     expect(msg).not.toMatch(/wait for it to start/i)
   })

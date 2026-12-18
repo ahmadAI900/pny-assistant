@@ -63,7 +63,7 @@ describe('isTerminalModelError', () => {
 // ── a lapsed cloud session is not a dead end (review 2026-08-14) ────────────
 //
 // LU Cloud's bearer is a Supabase access token that lives about an hour, and
-// LuCloudProvider.delegate() re-mints it on EVERY call. So a 401 an hour into
+// PnyCloudProvider.delegate() re-mints it on EVERY call. So a 401 an hour into
 // an agent run usually means the token aged out between two steps, and the
 // next attempt already carries a fresh one. Ending the run there threw away
 // the only thing that would have fixed it, and told a signed-in user either
@@ -72,7 +72,7 @@ describe('isTerminalModelError', () => {
 // same cloud for the same reason.
 describe('401 depends on whose credential it is', () => {
   it('a lapsed LU Cloud token is retried, which is what re-mints it', () => {
-    expect(isTerminalModelError(new ProviderError('unauthenticated', 'lu-cloud', 'auth', 401))).toBe(false)
+    expect(isTerminalModelError(new ProviderError('unauthenticated', 'pny-cloud', 'auth', 401))).toBe(false)
   })
 
   it('but a wrong API key on a configured provider still stops at once', () => {
@@ -85,12 +85,12 @@ describe('401 depends on whose credential it is', () => {
     // What delegate() throws when getAccessToken() comes back empty: there is
     // no session left to refresh, so retrying only delays the true message.
     expect(isTerminalModelError(
-      new ProviderError('Sign in to your LU Cloud account to chat in the cloud.', 'lu-cloud', 'signed_out', 401),
+      new ProviderError('Sign in to your LU Cloud account to chat in the cloud.', 'pny-cloud', 'signed_out', 401),
     )).toBe(true)
   })
 
   it('a 403 from the cloud stays terminal, it is not about a stale token', () => {
-    expect(isTerminalModelError(new ProviderError('closed beta', 'lu-cloud', 'auth', 403))).toBe(true)
+    expect(isTerminalModelError(new ProviderError('closed beta', 'pny-cloud', 'auth', 403))).toBe(true)
   })
 
   it('a request timeout is worth another try on any provider', () => {
@@ -110,7 +110,7 @@ describe('R5-53: flash_timeout is terminal like credits_exhausted', () => {
   it('a 504 carrying code: flash_timeout is terminal', () => {
     expect(isTerminalModelError(new ProviderError(
       'The free chat request reached its four-minute limit. Please retry.',
-      'lu-cloud', 'flash_timeout', 504,
+      'pny-cloud', 'flash_timeout', 504,
     ))).toBe(true)
   })
 
@@ -122,7 +122,7 @@ describe('R5-53: flash_timeout is terminal like credits_exhausted', () => {
   })
 
   it('NEGATIVE CONTROL: a 504 WITHOUT that code is still retried', () => {
-    expect(isTerminalModelError(new ProviderError('bad gateway', 'lu-cloud', undefined, 504))).toBe(false)
+    expect(isTerminalModelError(new ProviderError('bad gateway', 'pny-cloud', undefined, 504))).toBe(false)
     expect(isTerminalModelError(Object.assign(new Error('gateway timeout'), { statusCode: 504 }))).toBe(false)
   })
 })

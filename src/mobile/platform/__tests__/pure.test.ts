@@ -61,10 +61,10 @@ describe('readDevSwitches', () => {
     // The same build flags with the door open (developer server, acceptance build).
     expect(readDevSwitches('?dev=1', none, false, true).devPages).toBe(true)
     expect(readDevSwitches('', stored, false, true).devPages).toBe(true)
-    // The door is the build: DEV or VITE_LU_ABNAHME, nothing a link or a page can set.
+    // The door is the build: DEV or VITE_PNY_ABNAHME, nothing a link or a page can set.
     const src = readFileSync(resolve(__dirname, '../detect.ts'), 'utf8')
     const gate = src.slice(src.indexOf('export function buildAllowsDevPages()'), src.indexOf('export function readDevSwitches('))
-    expect(gate).toContain("import.meta.env.DEV === true || import.meta.env.VITE_LU_ABNAHME === '1'")
+    expect(gate).toContain("import.meta.env.DEV === true || import.meta.env.VITE_PNY_ABNAHME === '1'")
     expect(gate).not.toMatch(/localStorage|location|searchParams/)
   })
 
@@ -134,7 +134,7 @@ describe('native contract', () => {
     expect(commands.length).toBeGreaterThan(10)
     expect(new Set(events).size).toBe(events.length)
     for (const c of commands) expect(c).toMatch(/^[a-z][a-z0-9_]*$/)
-    for (const e of events) expect(e).toMatch(/^lu:[a-z][a-z-]*$/)
+    for (const e of events) expect(e).toMatch(/^pny:[a-z][a-z-]*$/)
   })
 
   it('every command names the file of the seam that calls it', () => {

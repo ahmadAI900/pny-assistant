@@ -49,7 +49,7 @@ beforeEach(() => {
 describe('who gets the key', () => {
   it('recognises CivitAI and its mirror by host', () => {
     expect(isCivitaiUrl(CIVITAI)).toBe(true)
-    // GH #53: the mirror LU offers where .com is blocked.
+    // GH #53: the mirror PNY offers where .com is blocked.
     expect(isCivitaiUrl('https://civitai.red/api/download/models/1')).toBe(true)
     expect(civitaiAuthToken(CIVITAI)).toBe(KEY)
   })

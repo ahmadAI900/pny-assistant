@@ -72,7 +72,7 @@ const MEMORY_313 = 'A memory is no longer cut at 500 characters without a word. 
 // 3.1.5 page, shown again on the 3.1.6 phone (3.1.6 changes nothing there).
 const ITEMS_315: readonly NoteItem[] = [
   'In a long agent run, shortening the history no longer repeats until the run ends. Your requests, open items and values stay. After two attempts in a row that did not fit, older steps are only shortened, so a very long run can still lose detail.',
-  'The tools of LU read "LU Service", "LU Models", "LU Download" and "LU Open Settings".',
+  'The tools of PNY read "PNY Service", "PNY Models", "PNY Download" and "PNY Open Settings".',
   {
     text: 'Create on your computer lists the LoRAs there that fit the model, each with a switch and a strength. Both galleries show which ones a picture used.',
     needs: 'remoteCreate',
@@ -160,7 +160,7 @@ export const MOBILE_RELEASE_NOTES: readonly MobileReleaseNote[] = [
     'When the chat list comes back without its chats, the backup on this phone keeps the previous copy of those chats instead of replacing it.',
   ]),
   // 3.0.7 is the first version the phone app ships with (the desktop of 3.0.5 and 3.0.6 had no phone app).
-  note('3.0.7', 'LU is on your phone.', [
+  note('3.0.7', 'PNY is on your phone.', [
     'Chat with models that run on this phone. No connection needed, and such a chat is not sent to any server.',
     'A model list made for phones. Every model says if it fits this phone before you download it.',
     {

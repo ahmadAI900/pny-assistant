@@ -23,13 +23,13 @@ import { appModules, type AppWindow } from './support/ui'
  * for the screen starts nothing of computer control.
  *
  * Run:
- *   LU_E2E_PORT=5273 LU_VOICE_PYTHON=<venv>/bin/python LU_VOICE_MODELS_DIR=<models> \
- *   LU_VOICE_LLM_MODEL=<ollama tag with tools and vision> \
+ *   PNY_E2E_PORT=5273 PNY_VOICE_PYTHON=<venv>/bin/python PNY_VOICE_MODELS_DIR=<models> \
+ *   PNY_VOICE_LLM_MODEL=<ollama tag with tools and vision> \
  *   npx playwright test e2e/voice-screen-task-live.spec.ts --project=chromium
  */
 
-const SHOTS = process.env.LU_VOICE_SHOTS
-const MEASURE_OUT = process.env.LU_VOICE_MEASURE_OUT
+const SHOTS = process.env.PNY_VOICE_SHOTS
+const MEASURE_OUT = process.env.PNY_VOICE_MEASURE_OUT
 const SENTENCES = {
   // Said the way it leaves no doubt that the screen is meant. "Save my note"
   // alone makes a 9B model ask for a file name (measured 06.10.2026).
@@ -45,7 +45,7 @@ const clips = LIVE_READY
   : ({} as Record<Clip, string>)
 const screen = (name: string) => readFileSync(resolve(process.cwd(), 'e2e/fixtures/computer-task', name)).toString('base64')
 
-test.skip(!LIVE_READY, 'Needs LU_VOICE_PYTHON, LU_VOICE_MODELS_DIR and LU_VOICE_LLM_MODEL (a real voice loop and a local model that sees).')
+test.skip(!LIVE_READY, 'Needs PNY_VOICE_PYTHON, PNY_VOICE_MODELS_DIR and PNY_VOICE_LLM_MODEL (a real voice loop and a local model that sees).')
 test.describe.configure({ mode: 'serial' })
 test.setTimeout(420_000)
 test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } })
@@ -112,12 +112,12 @@ function micInit(recordings: Record<string, string>) {
 }
 
 async function boot(page: Page, work: { agent: boolean; scope: 'workspace' | 'computer' } = { agent: true, scope: 'computer' }) {
-  // LU_VOICE_SESSION_DUMP=<file> keeps what the surface asked the voice loop for, without the key.
+  // PNY_VOICE_SESSION_DUMP=<file> keeps what the surface asked the voice loop for, without the key.
   page.on('request', (request) => {
-    if (!process.env.LU_VOICE_SESSION_DUMP || !request.url().endsWith('/session') || request.method() !== 'POST') return
+    if (!process.env.PNY_VOICE_SESSION_DUMP || !request.url().endsWith('/session') || request.method() !== 'POST') return
     const body = JSON.parse(request.postData() ?? '{}') as { llm?: { api_key?: string } }
     if (body.llm) body.llm.api_key = ''
-    writeFileSync(process.env.LU_VOICE_SESSION_DUMP, JSON.stringify(body, null, 1))
+    writeFileSync(process.env.PNY_VOICE_SESSION_DUMP, JSON.stringify(body, null, 1))
   })
   await page.addInitScript(micInit, clips)
   await page.addInitScript(tauriMockInit, {
@@ -138,24 +138,24 @@ async function boot(page: Page, work: { agent: boolean; scope: 'workspace' | 'co
     localStorage.setItem('chat-models', JSON.stringify({
       state: { activeModel: model, lastLocalModel: model, lastCloudModel: null, categoryFilter: 'all' }, version: 0,
     }))
-    localStorage.setItem('lu-providers', JSON.stringify({
+    localStorage.setItem('pny-providers', JSON.stringify({
       state: {
         hideBackendSelector: true,
         providers: {
           ollama: { id: 'ollama', name: 'Ollama', enabled: true, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true },
           openai: { id: 'openai', name: 'LU Engine', enabled: false, baseUrl: 'http://localhost:8127/v1', apiKey: '', isLocal: true },
           anthropic: { id: 'anthropic', name: 'Anthropic', enabled: false, baseUrl: 'https://api.anthropic.com', apiKey: '', isLocal: false },
-          'lu-cloud': { id: 'lu-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
+          'pny-cloud': { id: 'pny-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
         },
       },
       version: 1,
     }))
     // Computer control is on, the way the user switched it on in the settings.
     // The screen belongs to "Whole computer", and the user said yes to that level before.
-    localStorage.setItem('locally-uncensored-voice', JSON.stringify({
+    localStorage.setItem('pny-assistant-voice', JSON.stringify({
       state: { loopAgent: work.agent, loopScope: work.scope, loopComputerConfirmed: true }, version: 0,
     }))
-    localStorage.setItem('locally-uncensored-computer', JSON.stringify({
+    localStorage.setItem('pny-assistant-computer', JSON.stringify({
       state: { enabled: true, alwaysAllowed: [], executorModel: null }, version: 1,
     }))
   }, { model: LIVE.llmModel, work })
@@ -268,7 +268,7 @@ test('a task on the screen by voice: asked aloud, answered with yes, never click
     stepTimes.push(await now(page))
     const title = await question.getByRole('heading').first().textContent()
     if (questions === 1) {
-      expect(title).toBe('Allow LU to control Notepad?')
+      expect(title).toBe('Allow PNY to control Notepad?')
       await expect(view.getByTestId('voice-status')).toHaveText('Waiting for your answer')
       await expect(bar.getByTestId('computer-task-progress')).toContainText('Task:')
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/22-voice-task-question.png` })
@@ -313,14 +313,14 @@ test('"stop" by voice pauses the task: the session goes on, the question comes b
   await startSession(page)
   const view = page.getByTestId('voice-view')
   await say(page, 'save')
-  const question = page.getByRole('group', { name: 'Allow LU to control Notepad?' })
+  const question = page.getByRole('group', { name: 'Allow PNY to control Notepad?' })
   await expect(question).toBeVisible({ timeout: 180_000 })
   await waitQuiet(page)
   const stop = await say(page, 'stop')
-  const paused = page.getByRole('alertdialog', { name: 'LU has paused' })
+  const paused = page.getByRole('alertdialog', { name: 'PNY has paused' })
   await expect(paused).toBeVisible({ timeout: 15_000 })
   measured.stop = { fromEndOfWordToPausedMs: Math.round((await now(page)) - stop.endedAt) }
-  await expect(paused).toContainText('You asked LU to wait. LU does nothing until you choose.')
+  await expect(paused).toContainText('You asked PNY to wait. PNY does nothing until you choose.')
   await expect(paused.getByRole('button', { name: 'Take over' })).toBeFocused()
   // Paused through the engine, not stopped, and nothing ran.
   expect(await computerCalls(page)).toContain('computer_pause')
@@ -365,11 +365,11 @@ for (const state of ['waits for an answer', 'is paused'] as const) {
     await startSession(page)
     const view = page.getByTestId('voice-view')
     await say(page, 'save')
-    await expect(page.getByRole('group', { name: 'Allow LU to control Notepad?' })).toBeVisible({ timeout: 180_000 })
+    await expect(page.getByRole('group', { name: 'Allow PNY to control Notepad?' })).toBeVisible({ timeout: 180_000 })
     await waitQuiet(page)
     if (state === 'is paused') {
       await say(page, 'stop')
-      await expect(page.getByRole('alertdialog', { name: 'LU has paused' })).toBeVisible({ timeout: 15_000 })
+      await expect(page.getByRole('alertdialog', { name: 'PNY has paused' })).toBeVisible({ timeout: 15_000 })
       // The paused view covers the window, so the light switch is not in reach: Voice is unloaded the way the switch does it.
       // Not awaited across the protocol (see appModules in support/ui.ts): the checks below wait for the outcome.
       await page.evaluate(() => {
@@ -379,7 +379,7 @@ for (const state of ['waits for an answer', 'is paused'] as const) {
       await view.getByTestId('voice-unload').click()
     }
     await expect(view.getByTestId('voice-session')).toHaveAttribute('data-phase', 'idle', { timeout: 15_000 })
-    await expect(page.getByRole('alertdialog', { name: 'LU has paused' })).toHaveCount(0)
+    await expect(page.getByRole('alertdialog', { name: 'PNY has paused' })).toHaveCount(0)
     await expect(page.getByTestId('computer-question')).toHaveCount(0)
     await expect(page.getByTestId('computer-surface')).toHaveCount(0)
     await expect(page.getByTestId('computer-task-progress')).toHaveCount(0, { timeout: 15_000 })
@@ -391,7 +391,7 @@ for (const state of ['waits for an answer', 'is paused'] as const) {
     await expect(view.getByRole('button', { name: /Start/ })).toBeVisible()
     // The bar goes with the work: a few seconds after the stop note is closed or the linger is over.
     const bar = page.getByTestId('computer-control-bar')
-    if (await bar.count()) await expect(bar).not.toContainText('LU is controlling this computer', { timeout: 15_000 })
+    if (await bar.count()) await expect(bar).not.toContainText('PNY is controlling this computer', { timeout: 15_000 })
   })
 }
 

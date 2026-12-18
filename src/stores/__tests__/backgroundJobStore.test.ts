@@ -10,10 +10,10 @@ import {
 import { BACKGROUND_FINISHED_PREFIX } from '../../lib/background-tools'
 import type { AgentToolCall } from '../../types/agent-mode'
 
-const VIDEO = 'Video generated: lu_00001.mp4 (prompt: "x")\nhttp://127.0.0.1:8188/view?filename=lu_00001.mp4&subfolder=&type=output'
+const VIDEO = 'Video generated: pny_00001.mp4 (prompt: "x")\nhttp://127.0.0.1:8188/view?filename=lu_00001.mp4&subfolder=&type=output'
 
 function seedConversationWithRunningCall(): { convId: string; messageId: string } {
-  const convId = useChatStore.getState().createConversation('lu-cloud::m', '')
+  const convId = useChatStore.getState().createConversation('pny-cloud::m', '')
   const messageId = 'assistant-1'
   const call: AgentToolCall = {
     id: 'call-1', toolName: 'video_generate', args: { prompt: 'x' }, status: 'running', timestamp: 1,

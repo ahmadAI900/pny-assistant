@@ -4,7 +4,7 @@
  * KSamplerAdvanced.INPUT_TYPES), and the map named `seed` for it as for a
  * KSampler. ComfyUI drops an input a node does not declare, so every run
  * sampled with the seed saved in the file: the same picture or clip each
- * time, while the gallery showed the seed LU had thrown.
+ * time, while the gallery showed the seed PNY had thrown.
  *
  * The two-stage Wan 2.2 14B templates of Comfy-Org are built this way, and in
  * them only the first stage adds noise. The second one continues its latent
@@ -81,7 +81,7 @@ describe('an own workflow with KSamplerAdvanced', () => {
     expect(lane['11'].inputs).not.toHaveProperty('seed')
   })
 
-  it('the list says "Set by LU: Seed" and a value kept for noise_seed does not beat the run', async () => {
+  it('the list says "Set by PNY: Seed" and a value kept for noise_seed does not beat the run', async () => {
     const wf = wan22()
     const stored: ParameterMap = { ...autoDetectParameterMap(wf), seed: { nodeId: '11', inputKey: 'seed' } }
     for (const map of [autoDetectParameterMap(wf), stored]) {

@@ -1,4 +1,4 @@
-//! Where the app meets the native layer of the phones (plugins/lu-native).
+//! Where the app meets the native layer of the phones (plugins/pny-native).
 //!
 //! The three functions are compiled for Android and iOS only (the file is
 //! part of every build so that its one pure helper is tested on the desktop).
@@ -18,12 +18,12 @@ use std::path::Path;
 #[cfg(mobile)]
 use tauri::AppHandle;
 #[cfg(mobile)]
-use tauri_plugin_lu_native::{events, temp, LuNative, LuNativeExt};
+use tauri_plugin_pny_native::{events, temp, PnyNative, PnyNativeExt};
 
 /// Runs once in the app's setup, after the plugin is registered.
 #[cfg(mobile)]
 pub fn setup(app: &AppHandle) {
-    let native = app.lu_native();
+    let native = app.pny_native();
     if let Ok(dir) = crate::commands::engine::builtin_models_dir() {
         native.set_models_dir(dir);
     }
@@ -42,9 +42,9 @@ pub fn setup(app: &AppHandle) {
 pub async fn vault<T, F>(app: AppHandle, op: F) -> Result<T, String>
 where
     T: Send + 'static,
-    F: FnOnce(&LuNative<tauri::Wry>) -> tauri_plugin_lu_native::Result<T> + Send + 'static,
+    F: FnOnce(&PnyNative<tauri::Wry>) -> tauri_plugin_pny_native::Result<T> + Send + 'static,
 {
-    tauri::async_runtime::spawn_blocking(move || op(app.lu_native()).map_err(String::from))
+    tauri::async_runtime::spawn_blocking(move || op(app.pny_native()).map_err(String::from))
         .await
         .map_err(|e| e.to_string())?
 }
@@ -79,7 +79,7 @@ where
     T: Send + 'static,
     W: FnOnce(&Path) -> Result<T, String> + Send + 'static,
 {
-    let native = app.lu_native();
+    let native = app.pny_native();
     let temp_dir = native.temp_dir().map_err(String::from)?;
     let file = temp::new_temp_path(&temp_dir, file_name)?;
     let target = file.clone();
@@ -98,7 +98,7 @@ where
     result
 }
 
-// ── Remote: the phone talks to a desktop LU ─────────────────────────────
+// ── Remote: the phone talks to a desktop PNY ─────────────────────────────
 
 /// Every error of `remote_client_request` starts with this, so the frontend
 /// can tell "the request failed" from "this build has no such command".
@@ -169,9 +169,9 @@ pub(crate) fn remote_headers(token: Option<&str>, has_body: bool) -> std::collec
     headers
 }
 
-/// One round trip to a desktop LU: status, body, and the two protocol
-/// headers as `refreshedToken` (x-lu-refreshed-token) and `memoryRevoked`
-/// (x-lu-remote-memory-revoked). A status that is not 2xx is an answer, not
+/// One round trip to a desktop PNY: status, body, and the two protocol
+/// headers as `refreshedToken` (x-pny-refreshed-token) and `memoryRevoked`
+/// (x-pny-remote-memory-revoked). A status that is not 2xx is an answer, not
 /// an error. `callId` makes the call cancellable with `remote_client_cancel`.
 #[cfg(mobile)]
 #[tauri::command]
@@ -185,10 +185,10 @@ pub async fn remote_client_request(
     body: Option<String>,
     timeoutMs: Option<u64>,
     callId: Option<String>,
-) -> Result<tauri_plugin_lu_native::remote::RemoteResponse, String> {
+) -> Result<tauri_plugin_pny_native::remote::RemoteResponse, String> {
     let url = remote_target(&baseUrl, &path)?;
     plain_route_allowed(&baseUrl, &path, method.as_deref(), token.as_deref())?;
-    let request = tauri_plugin_lu_native::remote::RemoteRequest {
+    let request = tauri_plugin_pny_native::remote::RemoteRequest {
         method,
         url,
         headers: remote_headers(token.as_deref(), body.is_some()),
@@ -196,7 +196,7 @@ pub async fn remote_client_request(
         cancel_id: callId,
         timeout_ms: timeoutMs,
     };
-    let answer = app.lu_native().remote_request(request).await.map_err(|e| format!("{REMOTE_ERROR_PREFIX}{e}"))?;
+    let answer = app.pny_native().remote_request(request).await.map_err(|e| format!("{REMOTE_ERROR_PREFIX}{e}"))?;
     if answer.cancelled {
         return Err(format!("{REMOTE_ERROR_PREFIX}cancelled"));
     }
@@ -209,7 +209,7 @@ pub async fn remote_client_request(
 #[tauri::command]
 #[allow(non_snake_case)]
 pub fn remote_client_cancel(app: AppHandle, callId: String) -> bool {
-    app.lu_native().remote_cancel(&callId)
+    app.pny_native().remote_cancel(&callId)
 }
 
 /// The page of this app in the system settings, where a refused permission
@@ -217,7 +217,7 @@ pub fn remote_client_cancel(app: AppHandle, callId: String) -> bool {
 #[cfg(mobile)]
 #[tauri::command]
 pub async fn open_system_settings(app: AppHandle) -> Result<(), String> {
-    app.lu_native().open_system_settings().await.map_err(String::from)
+    app.pny_native().open_system_settings().await.map_err(String::from)
 }
 
 #[cfg(test)]

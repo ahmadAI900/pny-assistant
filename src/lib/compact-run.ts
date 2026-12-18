@@ -46,7 +46,7 @@
  *
  * ── ON COST, AND WHY THIS IS NOT A "SILENT CALL" ───────────────────────────
  *
- * lib/silent-model-calls.ts gates hidden inference on lu-cloud behind an
+ * lib/silent-model-calls.ts gates hidden inference on pny-cloud behind an
  * opt-in, because "silent model calls are silent money". That policy is right
  * and this call is deliberately outside it, on both of its own terms:
  *

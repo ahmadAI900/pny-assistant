@@ -64,7 +64,7 @@ describe('workflows — pure functions', () => {
     })
   })
 
-it('injects LU dimensions into a legacy ImageResizeKJv2 workflow', async () => {
+it('injects PNY dimensions into a legacy ImageResizeKJv2 workflow', async () => {
   const wf = {
     '10': {
       class_type: 'LoadImage',
@@ -138,10 +138,10 @@ it('injects LU dimensions into a legacy ImageResizeKJv2 workflow', async () => {
       batchSize: 1,
       frames: 33,
       fps: 16,
-      inputImage: 'lu-selected-image.png',
+      inputImage: 'pny-selected-image.png',
     }
 
-    it('injects the LU image into the mapped LoadImage node', async () => {
+    it('injects the PNY image into the mapped LoadImage node', async () => {
       const workflow = {
         '12': {
           class_type: 'LoadImage',
@@ -161,7 +161,7 @@ it('injects LU dimensions into a legacy ImageResizeKJv2 workflow', async () => {
       )
 
       expect(result['12'].inputs?.image).toBe(
-        'lu-selected-image.png',
+        'pny-selected-image.png',
       )
 
       // Injection works on a cloned workflow.
@@ -188,7 +188,7 @@ it('injects LU dimensions into a legacy ImageResizeKJv2 workflow', async () => {
       )
 
       expect(result['27'].inputs?.image).toBe(
-        'lu-selected-image.png',
+        'pny-selected-image.png',
       )
     })
   })

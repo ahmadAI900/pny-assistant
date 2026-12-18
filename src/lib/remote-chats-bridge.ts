@@ -155,7 +155,7 @@ export interface ChatsBridgeDeps {
     subscribeAnswers: (fn: (convId: string, toolCallId: string, approved: boolean, by: 'desktop' | 'phone') => void) => () => void
     answer: (convId: string, toolCallId: string, approved: boolean) => boolean
     /** "Always for this chat": the tool's category runs without asking in it.
-     *  A sentence instead when it may not be done from the phone (314: LU's
+     *  A sentence instead when it may not be done from the phone (314: PNY's
      *  approval check is on); the call itself is then approved once. */
     allowForChat: (convId: string, toolName: string) => string | null | void
     categoryOf: (toolName: string) => string

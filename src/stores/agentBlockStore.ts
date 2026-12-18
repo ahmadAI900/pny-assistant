@@ -2,7 +2,7 @@
  * The stopped steps of this app session, by tool call id (3.1.8,
  * lib/agent-block.ts). The step card reads its block here.
  *
- * Written only by LU's gate code (lib/agent-block-live.ts), never from the
+ * Written only by PNY's gate code (lib/agent-block-live.ts), never from the
  * text of a result. Not persisted: after a restart the card keeps the result
  * text, and the buttons are gone, as with every other card of a past run.
  */

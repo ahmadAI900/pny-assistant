@@ -315,27 +315,27 @@ export function CreatePanel({ open, onOpenChange, activeId, onSelect, onEdit }: 
                         picked.has(g.id)
                           ? 'border-blue-500 dark:border-blue-400'
                           : (activeId ?? gallery[0]?.id) === g.id ? 'border-gray-900/60 dark:border-white/60' : 'border-transparent hover:border-white/20',
-                        itemHasAlpha(g) && 'lu-checker',
+                        itemHasAlpha(g) && 'pny-checker',
                       )}
                     >
                       <GalleryThumb g={g} />
                       {g.unavailable && (
                         <span
-                          className="lu-on-dark absolute inset-0 flex items-center justify-center bg-black/50 text-gray-500"
+                          className="pny-on-dark absolute inset-0 flex items-center justify-center bg-black/50 text-gray-500"
                           title={unavailableTitle(g.unavailableReason === 'gone', isMlxImageHost())}
                         >
                           <MonitorOff size={16} />
                         </span>
                       )}
                       {picked.has(g.id) && (
-                        <span className="lu-on-dark absolute top-1 left-1 w-5 h-5 rounded-full bg-blue-500 text-white flex items-center justify-center shadow-sm" aria-hidden>
+                        <span className="pny-on-dark absolute top-1 left-1 w-5 h-5 rounded-full bg-blue-500 text-white flex items-center justify-center shadow-sm" aria-hidden>
                           <Check size={12} />
                         </span>
                       )}
                     </button>
                     <button
                       onClick={() => removeFromGallery(g.id)}
-                      className="lu-on-dark absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-red-600/90 hover:bg-red-600 text-gray-100 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center shadow-sm"
+                      className="pny-on-dark absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-red-600/90 hover:bg-red-600 text-gray-100 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center shadow-sm"
                       title={deleteTitle(isMlxImageHost(), fateOf(g))}
                     >
                       <Trash2 size={12} />
@@ -343,7 +343,7 @@ export function CreatePanel({ open, onOpenChange, activeId, onSelect, onEdit }: 
                     {!picked.has(g.id) && (
                       <button
                         onClick={() => setHidden([g.id], !showHidden)}
-                        className="lu-on-dark absolute top-1 left-1 w-6 h-6 rounded-md bg-black/55 hover:bg-black/70 text-gray-100 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center shadow-sm"
+                        className="pny-on-dark absolute top-1 left-1 w-6 h-6 rounded-md bg-black/55 hover:bg-black/70 text-gray-100 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center shadow-sm"
                         title={showHidden ? 'Show again' : 'Hide from gallery. The file stays.'}
                         aria-label={showHidden ? 'Show again' : 'Hide from gallery'}
                       >
@@ -352,14 +352,14 @@ export function CreatePanel({ open, onOpenChange, activeId, onSelect, onEdit }: 
                     )}
                     <button
                       onClick={() => setMoving([g.id])}
-                      className="lu-on-dark absolute bottom-1 left-1 w-6 h-6 rounded-md bg-black/55 hover:bg-black/70 text-gray-100 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center shadow-sm"
+                      className="pny-on-dark absolute bottom-1 left-1 w-6 h-6 rounded-md bg-black/55 hover:bg-black/70 text-gray-100 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center shadow-sm"
                       title="Move to folder" aria-label="Move to folder"
                     >
                       <FolderInput size={12} />
                     </button>
                     <button
                       onClick={() => { void downloadGalleryItem(g) }}
-                      className="lu-on-dark absolute bottom-1 right-1 w-6 h-6 rounded-md bg-black/55 hover:bg-black/70 text-gray-100 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center shadow-sm"
+                      className="pny-on-dark absolute bottom-1 right-1 w-6 h-6 rounded-md bg-black/55 hover:bg-black/70 text-gray-100 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center shadow-sm"
                       title="Download"
                     >
                       <Download size={12} />

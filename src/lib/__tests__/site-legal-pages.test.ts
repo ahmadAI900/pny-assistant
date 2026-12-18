@@ -57,7 +57,7 @@ describe('no page goes out with an open question', () => {
       open,
       'A page still waits for a fact. Fill it in before the site goes out. ' +
         'For the retention period of the page view data, the two prepared wordings are in ' +
-        '~/Desktop/LU/lu-306-texte/seite/ (aufbewahrung-einsetzen.sh).',
+        '~/Desktop/PNY/pny-306-texte/seite/ (aufbewahrung-einsetzen.sh).',
     ).toEqual([])
   })
 })
@@ -117,7 +117,7 @@ describe('the date of the dated pages', () => {
     const entries = read('docs/sitemap.xml').match(/<url>[\s\S]*?<\/url>/g) ?? []
     expect(entries.length).toBeGreaterThan(100)
     for (const entry of entries) {
-      expect(entry, entry.slice(0, 120)).toMatch(/<loc>https:\/\/locallyuncensored\.com\/[^<]*<\/loc>\s*<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/)
+      expect(entry, entry.slice(0, 120)).toMatch(/<loc>https:\/\/pnyassistant\.com\/[^<]*<\/loc>\s*<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/)
     }
   })
 })

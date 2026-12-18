@@ -22,7 +22,7 @@ import { Transfer, useTransferKind } from '../models/parts/Transfer'
 import { installModelsWatch } from '../models/parts/watch'
 import { Steps } from './parts/Steps'
 
-/** The document model is 84 MB: every phone that runs LU carries it. */
+/** The document model is 84 MB: every phone that runs PNY carries it. */
 const SMALL: FitView = { level: 'fits', needBytes: 0, usableBytes: 0, contextLength: 0, maxContext: 0, short: '', long: '' }
 
 export default function SetupDocumentsPage() {

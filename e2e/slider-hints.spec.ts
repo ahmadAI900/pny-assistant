@@ -3,19 +3,19 @@ import { tauriMockInit, DEFAULT_ASSISTANT_REPLY, DEFAULT_MODEL_NAME } from './su
 import { seedOnboardingDone } from './support/cloud-mock'
 
 /**
- * B50 (Discord, 30.10.2026): a character trained in LU came out as noise with a
+ * B50 (Discord, 30.10.2026): a character trained in PNY came out as noise with a
  * checker pattern on Z-Image. Its workflow showed CFG 30 and the LoRA at 2.0.
  * Now a note stands next to each slider, with the range that works; the value
  * stays as set (David: a note, never a lock).
  *
  * A stand-in ComfyUI answers over proxy_localhost, as in
- * lora-stack-search-and-wide-strength.spec.ts. LU_SHOTS=<folder> writes the
+ * lora-stack-search-and-wide-strength.spec.ts. PNY_SHOTS=<folder> writes the
  * screenshots there.
  */
 
 const MODEL = 'z_image_bf16.safetensors'
 const CHAR = 'char_jolene_zimage.safetensors'
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 
 async function boot(page: Page) {
   await page.addInitScript(tauriMockInit, { assistantReply: DEFAULT_ASSISTANT_REPLY, modelName: DEFAULT_MODEL_NAME, platform: 'windows' as const })

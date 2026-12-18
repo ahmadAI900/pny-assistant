@@ -201,7 +201,7 @@ describe('during and after', () => {
     expect(screen.getByText('Installing PyTorch: downloading torch 2.14.1+cu130')).toBeTruthy()
     expect(screen.getByText('Running for 26 min')).toBeTruthy()
     // the bar has its share, not 0 % as in 3.0.8
-    const bar = screen.getByTestId('remove-refusals-running').querySelector('.bg-lu-accent') as HTMLElement
+    const bar = screen.getByTestId('remove-refusals-running').querySelector('.bg-pny-accent') as HTMLElement
     expect(bar.style.width).toBe('37%')
   })
 

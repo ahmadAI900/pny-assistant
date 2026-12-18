@@ -12,10 +12,10 @@ import { openCharacterTraining, openCharacterHub, openTrainMore } from './suppor
  * carries the picked base, and the base files the panel asks for are that
  * base's. A Windows desktop with a stand-in ComfyUI; nothing is downloaded.
  *
- * LU_SHOTS=<folder> writes the screens (dark and light) there.
+ * PNY_SHOTS=<folder> writes the screens (dark and light) there.
  */
 
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 const CHARACTERS = ['char_opa_zimage.safetensors', 'char_mia_flux2klein.safetensors', 'char_ben_krea2.safetensors']
 
 async function boot(page: Page, opts: { loras: string[]; cardMib: number }) {
@@ -53,7 +53,7 @@ async function boot(page: Page, opts: { loras: string[]; cardMib: number }) {
           envReady: true, basesReady: ready, dit: ready ? 'x' : null, textEncoder: 'x', vae: ready ? 'x' : null,
           missingBases: ready ? [] : [{ filename: 'krea2_raw_bf16.safetensors', subfolder: 'diffusion_models', bytes: 26_283_332_608 }, { filename: 'qwen_image_vae.safetensors', subfolder: 'vae', bytes: 253_806_246 }],
           root: 'C:\\test-trainer', customized: false, suggestedRoot: null, base,
-          baseRefusal: base === 'qwenimage21' ? 'Qwen-Image 2.1 cannot be trained locally: the trainer LU uses (musubi-tuner) has it only in its development branch, not in a release.' : null,
+          baseRefusal: base === 'qwenimage21' ? 'Qwen-Image 2.1 cannot be trained locally: the trainer PNY uses (musubi-tuner) has it only in its development branch, not in a release.' : null,
           install: { status: 'idle', logs: [] },
         })
       }
@@ -103,7 +103,7 @@ test('the Train page picks the base: greyed with the reason, the license said, t
   await expect(list).toContainText('FLUX.2 Klein 4B')
   await expect(list).toContainText('Krea 2 Community License')
   await expect(list).toContainText('Not in a trainer release')
-  await expect(list).toContainText('No Ideogram 4 image path in LU')
+  await expect(list).toContainText('No Ideogram 4 image path in PNY')
   await expect(page.getByRole('option', { name: /Qwen-Image 2\.1/ })).toHaveAttribute('title', /only in its development branch/)
   await expect(page.getByRole('option', { name: /Qwen-Image 2\.1/ })).toBeDisabled()
   await expect(page.getByRole('option', { name: /Ideogram 4/ })).toBeDisabled()

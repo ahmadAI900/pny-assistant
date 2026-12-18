@@ -3,9 +3,9 @@
  * 12:59 "Uhhh guys, has anyone lost their chats after a restart??",
  * 16:12 "My code chats are vaporised" (a coding chat around 230k tokens).
  * A user on the same build still had every chat, weeks old ones
- * included, so this is not a plain regression in how LU writes.
+ * included, so this is not a plain regression in how PNY writes.
  *
- * chat-conversations and locally-uncensored-memory live in IndexedDB (2.5.0,
+ * chat-conversations and pny-assistant-memory live in IndexedDB (2.5.0,
  * the 5 MB localStorage cap could not hold a real history). Everything else
  * lives in localStorage. Two storage layers, two lifetimes: a hard process
  * kill mid write, which is what a self update does, can leave Chromium
@@ -25,7 +25,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { idbKeysToRestore, mayReloadForIdbRestore, IDB_RESTORE_ONCE_KEY } from '../idb-restore'
 
 const CHATS = 'chat-conversations'
-const MEM = 'locally-uncensored-memory'
+const MEM = 'pny-assistant-memory'
 
 describe('deciding what to put back after an IndexedDB wipe', () => {
   it('names the store that is gone while the backup still has it', () => {
@@ -64,7 +64,7 @@ describe('deciding what to put back after an IndexedDB wipe', () => {
     // What AppShell decided on a user's boot: some localStorage store is
     // there and the restore sentinel is set, therefore nothing to restore.
     // Both true, and the chats were gone.
-    const localStorageStores = { 'chat-settings': '{}', 'lu-providers': '{}' }
+    const localStorageStores = { 'chat-settings': '{}', 'pny-providers': '{}' }
     const hasStores = Object.values(localStorageStores).some(Boolean)
     const restoreComplete = '1'
     expect(hasStores && !!restoreComplete).toBe(true)

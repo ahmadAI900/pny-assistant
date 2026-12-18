@@ -58,14 +58,14 @@ export function lanOrigins(server: LanOriginServer): string[] {
  */
 export function hostWarningMessage(server: LanOriginServer): string | null {
   if (!server.config.server.host) return null
-  return '[lu-dev-server] --host is active: /shell-execute and /execute-code ' +
+  return '[pny-dev-server] --host is active: /shell-execute and /execute-code ' +
     'are reachable from anyone on this LAN, not just this machine.'
 }
 
 export interface DevServerOptions {
   /**
    * Der Port, auf dem Vite bindet. Ein Parameter, damit der Server ein zweites
-   * Mal gestartet werden kann, ohne eine Datei zu ändern (`LU_DEV_PORT`).
+   * Mal gestartet werden kann, ohne eine Datei zu ändern (`PNY_DEV_PORT`).
    *
    * NICHT die Origin-Regel des Wächters (KF-13): die ist „zwei Tauri-Origins,
    * sonst Loopback auf jedem Port" und kennt keinen kanonischen Port. Hier
@@ -88,7 +88,7 @@ export function devServerPlugin({ port }: DevServerOptions): Plugin {
   const comfy = createComfyLauncher()
 
   return {
-    name: 'lu-dev-server',
+    name: 'pny-dev-server',
     configureServer(server) {
       const routes: RouteMount = {
         use: (path, handler) => { server.middlewares.use(path, handler) },

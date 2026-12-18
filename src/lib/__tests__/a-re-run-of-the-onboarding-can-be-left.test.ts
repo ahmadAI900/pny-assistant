@@ -1,6 +1,6 @@
 /**
  * Jaeger B, B6: Settings, General, Onboarding, "Re-run onboarding", then
- * closing the wizard window quit LU ("onboarding window closed before setup
+ * closing the wizard window quit PNY ("onboarding window closed before setup
  * finished") and every later start forced the wizard with no way back. The
  * button flipped settings.onboardingDone to false in the persisted store, so
  * the store backup said "not set up" as well and nothing could tell the

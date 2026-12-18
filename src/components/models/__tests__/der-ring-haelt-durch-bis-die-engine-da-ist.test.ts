@@ -23,7 +23,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const SRC = readFileSync(resolve(__dirname, '..', 'ModelSelector.tsx'), 'utf8')
-const LOCK = readFileSync(resolve(__dirname, '..', '..', '..', 'api', 'lu-engine-swap-lock.ts'), 'utf8')
+const LOCK = readFileSync(resolve(__dirname, '..', '..', '..', 'api', 'pny-engine-swap-lock.ts'), 'utf8')
 
 describe('der Ladehinweis am Waehlerknopf', () => {
   it('fragt den Riegel und nicht nur den eigenen Zustand', () => {
@@ -51,9 +51,9 @@ describe('der Ladehinweis am Waehlerknopf', () => {
   })
 })
 
-describe('useLuEngineSwapRunning', () => {
+describe('usePnyEngineSwapRunning', () => {
   it('tastet ab, weil der Riegel kein Abonnement kennt', () => {
-    expect(LOCK).toContain('export function useLuEngineSwapRunning')
+    expect(LOCK).toContain('export function usePnyEngineSwapRunning')
     expect(LOCK).toContain('setInterval')
     expect(LOCK).toContain('clearInterval')
   })

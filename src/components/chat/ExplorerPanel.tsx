@@ -304,7 +304,7 @@ export function ExplorerPanel({ onApprovePlan }: Props) {
             title="A plan is waiting for your approval"
             data-testid="explorer-plan-waiting"
             className={`mt-1 p-1 rounded transition-colors hover:bg-gray-100 dark:hover:bg-white/5 ${
-              planWaiting ? 'text-lu-accent' : 'text-gray-400 dark:text-gray-500'
+              planWaiting ? 'text-pny-accent' : 'text-gray-400 dark:text-gray-500'
             }`}
           >
             <ListTodo size={12} />
@@ -321,7 +321,7 @@ export function ExplorerPanel({ onApprovePlan }: Props) {
   const panel = (
     <aside
       style={{ width: `${width}px` }}
-      className={`${overlay ? 'absolute right-0 top-0 z-30 shadow-lg bg-gray-50 dark:bg-lu-panel' : 'relative shrink-0 bg-gray-50 dark:bg-white/[0.01]'} h-full flex flex-col border-l border-gray-200 dark:border-white/[0.04]`}
+      className={`${overlay ? 'absolute right-0 top-0 z-30 shadow-lg bg-gray-50 dark:bg-pny-panel' : 'relative shrink-0 bg-gray-50 dark:bg-white/[0.01]'} h-full flex flex-col border-l border-gray-200 dark:border-white/[0.04]`}
     >
       {/* Drag handle on the panel edge. */}
       <div

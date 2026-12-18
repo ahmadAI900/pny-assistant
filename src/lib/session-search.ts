@@ -1,7 +1,7 @@
 /**
  * session_search (C59 A8): find something in the user's earlier chats.
  *
- * Read only, local: it searches the conversations LU already keeps
+ * Read only, local: it searches the conversations PNY already keeps
  * (stores/chatStore.ts) and returns short excerpts with the chat's title and
  * date, never whole chats. The current conversation is left out (the model
  * has it), and so are chats the user shared from the phone only as
@@ -9,7 +9,7 @@
  *
  * Scoring is plain full text: each query word that appears counts, words in
  * the title count double, a phrase match counts extra, newer chats win ties.
- * Chats have no embeddings in LU today; memory has them and is retrieved on
+ * Chats have no embeddings in PNY today; memory has them and is retrieved on
  * its own path.
  */
 import type { MCPToolDefinition } from '../api/mcp/types'
@@ -18,7 +18,7 @@ export const SESSION_SEARCH = 'session_search'
 
 export const SESSION_SEARCH_DEF: MCPToolDefinition = {
   name: SESSION_SEARCH,
-  description: 'Search the user\'s earlier LU chats; returns short excerpts with title and date.',
+  description: 'Search the user\'s earlier PNY chats; returns short excerpts with title and date.',
   inputSchema: {
     type: 'object',
     properties: {

@@ -23,7 +23,7 @@ export interface LoopError {
 }
 
 export const SPEECH_FAILED_HINT = 'One answer could not be spoken. The session goes on.'
-export const HEARING_FAILED_HINT = 'LU could not make out what you said. Please say it again.'
+export const HEARING_FAILED_HINT = 'PNY could not make out what you said. Please say it again.'
 
 /**
  * Read the data of an RTVI error message. `clean` takes secrets out of the

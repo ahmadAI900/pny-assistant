@@ -102,14 +102,14 @@ describe('so steht es jetzt', () => {
   })
 
   it('der Wert steht wirklich an der Leinwand', () => {
-    // Die dunkle Haelfte heisst seit D-T06 `dark:bg-lu-canvas` statt
+    // Die dunkle Haelfte heisst seit D-T06 `dark:bg-pny-canvas` statt
     // `dark:bg-[#141414]`. Der WERT ist derselbe — das Token ist in
     // index.css auf #141414 definiert und wird dort gegengeprueft
     // (components/__tests__/zwei-akzente-und-eine-leinwand.test.ts). Die
     // helle Haelfte, um die es in diesem Befund geht, ist unangetastet.
-    expect(SHELL).toMatch(/className="h-screen w-screen overflow-hidden bg-gray-200 dark:bg-lu-canvas/)
+    expect(SHELL).toMatch(/className="h-screen w-screen overflow-hidden bg-gray-200 dark:bg-pny-canvas/)
     expect(DARK_CANVAS).toEqual(hex('#141414'))
-    expect(CSS).toMatch(/--color-lu-canvas:\s*#141414/)
+    expect(CSS).toMatch(/--color-pny-canvas:\s*#141414/)
   })
 
   it('die Pane und der Ring sind NICHT angefasst', () => {
@@ -123,17 +123,17 @@ describe('Kopfzeile und Fensterbalken gehoeren zur Leinwand, in beiden Modi', ()
   it('dunkel teilen sie sich seit jeher #141414 — jetzt unter einem Namen', () => {
     // Vorher stand die Zahl dreimal da und niemand konnte sagen, ob die drei
     // Vorkommen zusammengehoeren. Jetzt sagt der Name es.
-    expect(SHELL).toContain('dark:bg-lu-canvas')
-    expect(HEADER).toContain('dark:bg-lu-canvas')
-    expect(TITLEBAR).toContain('dark:bg-lu-canvas')
+    expect(SHELL).toContain('dark:bg-pny-canvas')
+    expect(HEADER).toContain('dark:bg-pny-canvas')
+    expect(TITLEBAR).toContain('dark:bg-pny-canvas')
     for (const src of [SHELL, HEADER, TITLEBAR]) expect(src).not.toContain('dark:bg-[#141414]')
   })
 
   it('hell tun sie es jetzt auch', () => {
     // Vorher: Leinwand gray-100, Kopfzeile gray-100 — gleich, aber beide zu
     // hell. Jetzt beide gray-200, also weiterhin eine Familie, nur tiefer.
-    expect(HEADER).toMatch(/bg-gray-200 dark:bg-lu-canvas/)
-    expect([...TITLEBAR.matchAll(/bg-gray-200 dark:bg-lu-canvas/g)]).toHaveLength(2)
+    expect(HEADER).toMatch(/bg-gray-200 dark:bg-pny-canvas/)
+    expect([...TITLEBAR.matchAll(/bg-gray-200 dark:bg-pny-canvas/g)]).toHaveLength(2)
   })
 
   it('und der aktive Reiter ist dadurch hell ueberhaupt erst eine Flaeche', () => {

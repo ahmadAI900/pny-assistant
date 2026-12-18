@@ -6,7 +6,7 @@
  * not send the fields is read as "payment failed", or the sentences drift away
  * from the ones the web account page shows for the very same account.
  *
- * Run: LU_WEB_REPO=/path/to/web npx vitest run src/lib/__tests__/past-due.test.ts
+ * Run: PNY_WEB_REPO=/path/to/web npx vitest run src/lib/__tests__/past-due.test.ts
  */
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'

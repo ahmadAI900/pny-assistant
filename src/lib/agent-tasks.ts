@@ -457,7 +457,7 @@ export function makeTaskId(seq: number): string {
  *    Verdichtungsnotiz hängt (context-compaction.ts).
  *  - Als `role:'tool'` ginge es auch nicht: die braucht eine `tool_call_id`,
  *    die zu einem WIRKLICH gestellten Aufruf gehört. Eine erfundene lässt
- *    openai, anthropic und lu-cloud mit 400/422 abbrechen — genau der Fehler,
+ *    openai, anthropic und pny-cloud mit 400/422 abbrechen — genau der Fehler,
  *    den sub-agent.ts sich beim Zuordnen doppelter Aufrufe schon einmal
  *    eingefangen hat.
  *

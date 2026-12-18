@@ -19,7 +19,7 @@
 import { useMemoryStore } from '../../stores/memoryStore'
 import { useSettingsStore } from '../../stores/settingsStore'
 
-export const MEMORY_DEFAULT_DECIDED_KEY = 'lu-mobile-memory-learning-decided'
+export const MEMORY_DEFAULT_DECIDED_KEY = 'pny-mobile-memory-learning-decided'
 
 /** Pure: what the start does with the switch. */
 export function memoryLearningAtStart(input: { onboardingDone: boolean; decided: boolean }): 'hold-off' | 'keep' {

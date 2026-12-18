@@ -182,7 +182,7 @@ export function VoiceButton({ ref, onTranscript, onInterim, onRecordingChange, d
       <div className="relative group/mic shrink-0">
         <button
           disabled
-          className="lu-control lu-control--icon"
+          className="pny-control pny-control--icon"
           aria-label="Microphone unavailable"
           title={hint}
         >
@@ -205,7 +205,7 @@ export function VoiceButton({ ref, onTranscript, onInterim, onRecordingChange, d
       <button
         disabled
         aria-busy="true"
-        className="lu-control lu-control--icon"
+        className="pny-control pny-control--icon"
         aria-label="Transcribing audio"
       >
         <Loader2 size={14} className="animate-spin" />
@@ -249,14 +249,14 @@ export function VoiceButton({ ref, onTranscript, onInterim, onRecordingChange, d
         // Pill. Jetzt dasselbe Rezept wie Paperclip, Think, Stop und Send —
         // der Ein-Zustand kommt aus `aria-pressed`, nicht aus einer zweiten
         // Klassenkette. composer-grammar.test.ts zaehlt diese Datei mit.
-        className="lu-control lu-control--icon"
+        className="pny-control pny-control--icon"
         aria-pressed={isRecording}
         aria-busy={starting || undefined}
         data-voice-button
         data-start-ms={startMs ?? undefined}
         aria-label={starting ? "Starting microphone" : isRecording ? "Stop recording" : "Start voice input"}
       >
-        {isRecording && !starting && <span className="lu-control__pulse" aria-hidden="true" />}
+        {isRecording && !starting && <span className="pny-control__pulse" aria-hidden="true" />}
         {starting ? <Loader2 size={14} className="animate-spin" /> : <Mic size={14} />}
       </button>
       {sttError && (

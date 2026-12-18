@@ -39,10 +39,10 @@ vi.mock('../../../api/backend', () => ({
 const { engineOffloadLine, announceEngineCpuFallback, __resetEngineCpuFallbackNote } = await import('../../../lib/engine-offload')
 const { fitActionsOf, tuningAfter } = await import('../../../lib/engine-fit')
 const { applyFitAction } = await import('../../../api/engine-fit-apply')
-const { useLuEngineSwitchStore } = await import('../../../stores/luEngineSwitchStore')
+const { usePnyEngineSwitchStore } = await import('../../../stores/pnyEngineSwitchStore')
 const { useSettingsStore } = await import('../../../stores/settingsStore')
 const { BuiltinEngineSettings } = await import('../BuiltinEngineSettings')
-const { LuEngineSwitchBar } = await import('../../chat/LuEngineSwitchBar')
+const { PnyEngineSwitchBar } = await import('../../chat/PnyEngineSwitchBar')
 
 const ADVICE = 'With 64K context, 24 of 60 layers fit on the graphics card; the rest run on the processor, which is slower. With 16K, 30 fit. With KV q8_0, 30 fit.'
 const ACTIONS: Array<{ label: string; ctx?: number; kv?: 'q8_0' | 'q4_0' }> = [
@@ -64,7 +64,7 @@ beforeEach(() => {
   backendCall.mockReset()
   backendCall.mockImplementation(async (cmd: string) => (cmd === 'bundled_engine_status' ? STATUS : { status: 'started', port: 8127 }))
   __resetEngineCpuFallbackNote()
-  useLuEngineSwitchStore.getState().dismiss()
+  usePnyEngineSwitchStore.getState().dismiss()
   useSettingsStore.getState().updateSettings({ builtinEngine: { ...DEFAULTS, ctx: 65536, ctxChosen: true } })
 })
 afterEach(() => { cleanup() })
@@ -74,7 +74,7 @@ function swaps(): Array<{ modelPath: string; tuning: Record<string, unknown> }> 
 }
 
 describe('the buttons Rust sends', () => {
-  it('are kept only when they are buttons LU knows', () => {
+  it('are kept only when they are buttons PNY knows', () => {
     expect(fitActionsOf(ACTIONS)).toHaveLength(2)
     expect(fitActionsOf(null)).toEqual([])
     expect(fitActionsOf([{ label: 'x' }, { label: '', ctx: 8192 }, { label: 'KV', kv: 'q2' }, { label: 'Huge', ctx: 1e9 }, 'Context 8K'])).toEqual([])
@@ -104,22 +104,22 @@ describe('the buttons Rust sends', () => {
 describe('the standing line', () => {
   it('carries the sentence with its buttons, and a click restarts with the change', async () => {
     announceEngineCpuFallback(STATUS)
-    expect(useLuEngineSwitchStore.getState().note).toBe(ADVICE)
-    expect(useLuEngineSwitchStore.getState().actions.map((a) => a.label)).toEqual(['Context 16K', 'KV q8_0'])
-    render(createElement(LuEngineSwitchBar))
-    const bar = screen.getByTestId('lu-engine-switch-note')
+    expect(usePnyEngineSwitchStore.getState().note).toBe(ADVICE)
+    expect(usePnyEngineSwitchStore.getState().actions.map((a) => a.label)).toEqual(['Context 16K', 'KV q8_0'])
+    render(createElement(PnyEngineSwitchBar))
+    const bar = screen.getByTestId('pny-engine-switch-note')
     expect(bar.textContent).toContain('24 of 60 layers fit')
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'KV q8_0' })) })
     await act(async () => { await Promise.resolve(); await Promise.resolve() })
     expect(swaps()).toHaveLength(1)
     expect(swaps()[0].tuning).toMatchObject({ cacheTypeK: 'q8_0', cacheTypeV: 'q8_0' })
     // Done: the line about the old settings goes.
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 
   it('has no buttons for a line that is not the fit sentence', () => {
-    useLuEngineSwitchStore.getState().announce('Switched your chat provider to the LU Engine for this model.')
-    render(createElement(LuEngineSwitchBar))
+    usePnyEngineSwitchStore.getState().announce('Switched your chat provider to the LU Engine for this model.')
+    render(createElement(PnyEngineSwitchBar))
     expect(screen.queryByTestId('fit-actions')).toBeNull()
   })
 })

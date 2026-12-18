@@ -277,7 +277,7 @@ export function MessageList({ isGenerating, isThisChatGenerating, isLoadingModel
           anchor included (G33).
 
           Die Breite kommt aus `composer-width.ts` und nicht mehr aus
-          `--lu-measure`. 05.09.2026: das Transkript stand exakt auf
+          `--pny-measure`. 05.09.2026: das Transkript stand exakt auf
           der Spaltenbreite und war damit sogar schmaler als die Promptbox
           darunter (759 gegen 792,3 gerenderte px am Windows-Bau). Es soll
           links und rechts um je rund 20 Prozent ueber die Box hinausragen,
@@ -285,7 +285,7 @@ export function MessageList({ isGenerating, isThisChatGenerating, isLoadingModel
           der Promptbox aus, damit hier keine zweite Zahl neben der einen
           steht; als `style`, weil Tailwind Klassennamen scannt und eine
           gerechnete Breite deshalb keine Regel bekaeme. */}
-      <div ref={contentRef} className="lu-chat-zoom mx-auto w-full" style={{ maxWidth: `calc(${TRANSCRIPT_MAX_PX}px * var(--lu-chat-width, 1))` }}>
+      <div ref={contentRef} className="pny-chat-zoom mx-auto w-full" style={{ maxWidth: `calc(${TRANSCRIPT_MAX_PX}px * var(--pny-chat-width, 1))` }}>
         {items
           .map((item, index) => {
             if (item.kind === 'line') return <CompactBlock key={item.cut.key} cut={item.cut} />

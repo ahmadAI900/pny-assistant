@@ -33,7 +33,7 @@ import {
 import { AGENT_WORKSPACE_DIR as WS } from '../app-identity'
 
 const HOME = '/Users/dev'
-const ROOT = '/Users/dev/projects/lu'
+const ROOT = '/Users/dev/projects/pny'
 
 describe('devWorkspaceRoot', () => {
   it('prefers the picked folder workspace', () => {
@@ -108,14 +108,14 @@ describe('the jail', () => {
   })
 
   it('handles a backslash climb (the dev server also runs on Windows)', () => {
-    expect(() => containWithin('C:/work/lu', '..\\..\\Windows\\System32\\config')).toThrow(
+    expect(() => containWithin('C:/work/pny', '..\\..\\Windows\\System32\\config')).toThrow(
       JailEscapeError,
     )
-    expect(containWithin('C:/work/lu', 'src\\main.ts')).toBe('C:/work/lu/src/main.ts')
+    expect(containWithin('C:/work/pny', 'src\\main.ts')).toBe('C:/work/pny/src/main.ts')
   })
 
   it('compares Windows roots case-insensitively', () => {
-    expect(containWithin('C:/Work/LU', 'c:/work/lu/src/a.ts')).toBe('c:/work/lu/src/a.ts')
+    expect(containWithin('C:/Work/PNY', 'c:/work/pny/src/a.ts')).toBe('c:/work/pny/src/a.ts')
   })
 
   it('strips a duplicated drive prefix before judging', () => {

@@ -455,7 +455,7 @@ export function CodexView() {
               )}
             </div>
           ) : (
-            <div ref={contentRef} className="lu-chat-zoom py-1">
+            <div ref={contentRef} className="pny-chat-zoom py-1">
               {shownItems.map((item) => {
                 if (item.kind === 'line') return <CompactBlock key={item.cut.key} cut={item.cut} />
                 const msg = item.message

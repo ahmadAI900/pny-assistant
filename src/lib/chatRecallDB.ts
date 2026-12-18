@@ -3,7 +3,7 @@
  * memoryEmbedDB.ts: the vectors are far too big for localStorage, and they
  * never leave this machine.
  *
- *   DB "locally-uncensored-chat-recall" (v1), store "vectors"
+ *   DB "pny-assistant-chat-recall" (v1), store "vectors"
  *   key `<conversation id>\u0000<message id>`, value RecallVectorRecord
  *
  * The conversation id leads the key so a deleted chat takes its vectors with
@@ -19,7 +19,7 @@ export interface RecallVectorRecord {
   contentHash: string
 }
 
-const DB_NAME = 'locally-uncensored-chat-recall'
+const DB_NAME = 'pny-assistant-chat-recall'
 const DB_VERSION = 1
 const STORE = 'vectors'
 const SEP = '\u0000'

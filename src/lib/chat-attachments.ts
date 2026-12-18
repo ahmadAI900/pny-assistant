@@ -13,7 +13,7 @@ import { log } from './logger'
 import type { ImageAttachment } from '../types/chat'
 import { prepareChatImage } from './chat-image-input'
 
-const PREFIX = 'lu-attachment:v1:'
+const PREFIX = 'pny-attachment:v1:'
 export function isAttachmentReference(data: string): boolean { return data.startsWith(PREFIX) }
 function attachmentId(data: string): string {
   const id = data.slice(PREFIX.length)
@@ -28,7 +28,7 @@ export function referenceId(data: string): string | null {
 let database: Promise<IDBDatabase> | undefined
 function db(): Promise<IDBDatabase> {
   return database ??= new Promise((resolve, reject) => {
-    const req = indexedDB.open('lu-chat-attachments', 1)
+    const req = indexedDB.open('pny-chat-attachments', 1)
     req.onupgradeneeded = () => req.result.createObjectStore('images')
     req.onsuccess = () => resolve(req.result)
     req.onerror = () => { database = undefined; reject(req.error) }

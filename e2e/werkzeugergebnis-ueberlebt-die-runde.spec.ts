@@ -44,7 +44,7 @@ async function boot(page: Page) {
   await seedOnboardingDone(page)
   await page.addInitScript(() => {
     window.localStorage.setItem(
-      'locally-uncensored-permissions',
+      'pny-assistant-permissions',
       JSON.stringify({
         state: {
           globalPermissions: {

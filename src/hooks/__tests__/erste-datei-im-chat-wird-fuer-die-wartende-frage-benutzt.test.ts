@@ -90,7 +90,7 @@ import { __resetModelSlotForTests, documentJobRunning } from '../../lib/model-sl
 import { DEFAULT_SETTINGS } from '../../lib/constants'
 import { NATIVE_HOST_KEY } from '../../lib/device-kind'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 const QUESTION = 'What is the cargo code of the ship Zephyr-12?'
 
 const host = (kind: string | null) => {
@@ -120,7 +120,7 @@ beforeEach(() => {
   useToolAuditStore.setState({ entries: {} })
   useModelStore.setState({ models: [], activeModel: MODEL })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
-  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
+  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } } }))
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
     if (!String(input).includes('/chat/completions')) return new Response('{}', { status: 200 })
     bodies.push(String((init as RequestInit | undefined)?.body ?? ''))

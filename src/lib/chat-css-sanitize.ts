@@ -4,11 +4,11 @@
  * SillyTavern pastes custom CSS into the page as typed. A shared theme can
  * therefore load fonts and pictures from any server (a tracking beacon on
  * every chat open), cover the whole window with a fake dialog, or restyle the
- * settings. LU never passes the user's text through. It is parsed here into
+ * settings. PNY never passes the user's text through. It is parsed here into
  * rules and declarations, every part is checked against an allow list, and a
  * NEW stylesheet is written from what passed:
  *
- *  - Every selector is put under the transcript's scope (`.lu-chat-custom`),
+ *  - Every selector is put under the transcript's scope (`.pny-chat-custom`),
  *    so nothing outside the chat can be matched. A selector may not start
  *    with a combinator (`~ div` would reach siblings of the scope) and may not
  *    name :root, html, body, :host or the nesting `&`.
@@ -30,7 +30,7 @@
 
 import { MAX_CSS } from './chat-look'
 
-export const CSS_SCOPE = '.lu-chat-custom'
+export const CSS_SCOPE = '.pny-chat-custom'
 const MAX_RULES = 400
 
 /** Value functions that cannot reach the network or the page. */
@@ -232,7 +232,7 @@ function styleRules(text: string, dropped: string[], count: { n: number }, depth
           frames.push(`${f.prelude} { ${declarations(f.body, dropped).join('; ')} }`)
         }
         count.n++
-        out.push(`@${name} lu-${cond} { ${frames.join(' ')} }`)
+        out.push(`@${name} pny-${cond} { ${frames.join(' ')} }`)
         continue
       }
       const inner = styleRules(b.body, dropped, count, depth + 1)
@@ -251,7 +251,7 @@ function styleRules(text: string, dropped: string[], count: { n: number }, depth
 
 /**
  * The user's CSS, rebuilt from what passed. Animation names get the prefix
- * `lu-` both where they are declared and where they are used, so a user
+ * `pny-` both where they are declared and where they are used, so a user
  * keyframe never replaces one of the app's.
  */
 export function sanitizeChatCss(input: string): SanitizedCss {
@@ -266,7 +266,7 @@ export function sanitizeChatCss(input: string): SanitizedCss {
   const rules = styleRules(text, dropped, { n: 0 }, 0)
   const css = rules.join('\n').replace(
     /(animation(?:-name)?\s*:\s*)([a-z_][a-z0-9_-]*)/gi,
-    (m, head: string, name: string) => (/^(none|initial|inherit|unset|revert|lu-.*)$/i.test(name) ? m : `${head}lu-${name}`),
+    (m, head: string, name: string) => (/^(none|initial|inherit|unset|revert|pny-.*)$/i.test(name) ? m : `${head}pny-${name}`),
   )
   return { css, dropped }
 }

@@ -27,7 +27,7 @@ const CUDA_STATS = {
 }
 
 describe('A85: is ComfyUI on the processor?', () => {
-  it('its own /system_stats says so for every ComfyUI, also one LU did not start', () => {
+  it('its own /system_stats says so for every ComfyUI, also one PNY did not start', () => {
     expect(statsSayCpu(CPU_STATS)).toBe(true)
     expect(statsRam(CPU_STATS)).toEqual({ totalBytes: 51539607552, freeBytes: 21608316928 })
   })
@@ -84,7 +84,7 @@ describe('A85: the line before the run', () => {
     expect(line).toBe('flux1-dev needs about 55 GB of memory on the processor, more than the 32 GB this computer has, so the run would fail. Pick sd_xl_base_1.0 (6.5 GB), or render on a graphics card. A larger Windows page file lets it start, but very slowly.')
   })
   it('tight: says what is free and that the chat model goes', () => {
-    expect(cpuFitLine(plan({ fit: 'tight', needBytes: 25 * GIB, isWindows: false }))).toBe('flux1-dev needs about 25 GB of memory on the processor, and 20 GB of 32 GB are free. LU unloads the chat model before the run. Close other programs too, or pick sd_xl_base_1.0 (6.5 GB).')
+    expect(cpuFitLine(plan({ fit: 'tight', needBytes: 25 * GIB, isWindows: false }))).toBe('flux1-dev needs about 25 GB of memory on the processor, and 20 GB of 32 GB are free. PNY unloads the chat model before the run. Close other programs too, or pick sd_xl_base_1.0 (6.5 GB).')
   })
   it('COUNTER-CHECK: a model that fits gets no line', () => {
     expect(cpuFitLine(plan({ fit: 'fits' }))).toBe('')

@@ -3,13 +3,13 @@
 # build's way in (src-tauri/src/test_login.rs, src/lib/test-login.ts). Pass
 # the web bundle and the built program(s); any trace of it fails the run.
 #
-#   scripts/check-no-test-login.sh dist src-tauri/target/release/locally-uncensored
+#   scripts/check-no-test-login.sh dist src-tauri/target/release/pny-assistant
 #
 # The three traces: the marker both halves carry, the command name and the
 # start argument. Binary files are searched as text (grep -a).
 set -euo pipefail
 [ "$#" -gt 0 ] || { echo "usage: $0 <file or dir>..." >&2; exit 2; }
-traces=(-e 'LU-TEST-LOGIN-ENTRANCE' -e 'test_login_take' -e '--test-login-stdin')
+traces=(-e 'PNY-TEST-LOGIN-ENTRANCE' -e 'test_login_take' -e '--test-login-stdin')
 found=0
 for p in "$@"; do
   if [ ! -e "$p" ]; then echo "check-no-test-login: $p does not exist" >&2; exit 2; fi

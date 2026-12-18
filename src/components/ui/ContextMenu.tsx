@@ -168,7 +168,7 @@ export function ContextMenu({ items, x, y, label, onClose }: ContextMenuProps) {
 
   return (
     <div
-      data-lu-dialog
+      data-pny-dialog
       className="fixed inset-0 z-[110]"
       onClick={onClose}
       onContextMenu={(e) => { e.preventDefault(); onClose() }}
@@ -177,7 +177,7 @@ export function ContextMenu({ items, x, y, label, onClose }: ContextMenuProps) {
         ref={menuRef}
         role="menu"
         aria-label={label}
-        className="absolute min-w-[9rem] py-1 rounded-md lu-elevated text-[0.7rem]"
+        className="absolute min-w-[9rem] py-1 rounded-md pny-elevated text-[0.7rem]"
         style={{ left: pos.left, top: pos.top }}
         onClick={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}

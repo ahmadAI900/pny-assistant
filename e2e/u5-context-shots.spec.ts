@@ -6,11 +6,11 @@ import { openNewChat } from './support/ui'
 /**
  * Pictures of the open context list in the Code tab for the CA review (U5):
  * what fills the window, and the small window note. Not a test of anything.
- * Runs only when LU_CA_SHOTS names a folder:
+ * Runs only when PNY_CA_SHOTS names a folder:
  *
- *   LU_CA_SHOTS=/path LU_E2E_PORT=5431 npx playwright test e2e/u5-context-shots.spec.ts --project=chromium
+ *   PNY_CA_SHOTS=/path PNY_E2E_PORT=5431 npx playwright test e2e/u5-context-shots.spec.ts --project=chromium
  */
-const OUT = process.env.LU_CA_SHOTS
+const OUT = process.env.PNY_CA_SHOTS
 
 const MATH = 'export function median(xs: number[]): number {\n  return 0 // TODO\n}\n'
 
@@ -72,7 +72,7 @@ async function openList(page: Page) {
 }
 
 test.describe('U5 context shots', () => {
-  test.skip(!OUT, 'set LU_CA_SHOTS to a folder')
+  test.skip(!OUT, 'set PNY_CA_SHOTS to a folder')
   for (const theme of ['dark', 'light'] as const) {
     for (const width of [1280, 375]) {
       test(`after a run ${theme} ${width}`, async ({ page }) => {

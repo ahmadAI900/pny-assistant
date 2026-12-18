@@ -32,7 +32,7 @@ import { mergeStoreJournal } from '../lib/store-journal'
 import type { TextChunk } from '../../types/rag'
 
 const STORE_KEYS_SET = new Set<string>(STORE_KEYS)
-const RESTORE_COMPLETE_KEY = 'lu-restore-complete'
+const RESTORE_COMPLETE_KEY = 'pny-restore-complete'
 /** Reserved key under which memory embeddings ride inside the RAG chunk backup. */
 const MEMORY_VECTORS_BACKUP_KEY = '__memory_vectors__'
 

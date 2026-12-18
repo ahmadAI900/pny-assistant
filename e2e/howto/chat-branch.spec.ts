@@ -41,7 +41,7 @@ const A2 = 'Fresh from the oven, every morning.'
 const A3 = 'Warm bread, early birds.'
 
 test('chat-branch', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   const rec = await Rec.boot(page, 'chat-branch', 'Branch and duplicate a chat', {
     mode: 'local',

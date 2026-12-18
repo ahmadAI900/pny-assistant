@@ -114,5 +114,5 @@ export const stageAnswers = createAnswerBook()
 if (typeof window !== 'undefined') {
   const forget = () => stageAnswers.clear()
   window.addEventListener('comfyui-model-downloaded', forget)
-  window.addEventListener('lu-models-refresh', forget)
+  window.addEventListener('pny-models-refresh', forget)
 }

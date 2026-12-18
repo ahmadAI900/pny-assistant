@@ -54,7 +54,7 @@ const LISTING = [
 
 async function storeModels() {
   vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ object: 'list', data: LISTING }))))
-  const provider = new OpenAIProvider({ id: 'lu-cloud', name: 'LU Cloud', enabled: true, isLocal: false, apiKey: '', baseUrl: 'https://lu-labs.ai/api/inference/v1' })
+  const provider = new OpenAIProvider({ id: 'pny-cloud', name: 'LU Cloud', enabled: true, isLocal: false, apiKey: '', baseUrl: 'https://lu-labs.ai/api/inference/v1' })
   return (await provider.listModels()).map(cloudModelRow)
 }
 
@@ -107,7 +107,7 @@ describe('open build', () => {
 
   it('names a model in the chat by its real name', async () => {
     setStorePresetForTests('open')
-    expect(chatModelLabel(await storeModels(), 'lu-cloud::direct/v-1.2')).toBe('Venice Uncensored 1.2')
+    expect(chatModelLabel(await storeModels(), 'pny-cloud::direct/v-1.2')).toBe('Venice Uncensored 1.2')
   })
 })
 
@@ -187,8 +187,8 @@ describe('play build', () => {
   it('names a model in the chat the way the catalogue route does', async () => {
     setStorePresetForTests('play')
     const models = await storeModels()
-    expect(chatModelLabel(models, 'lu-cloud::direct/v-1.2')).toBe('Instruct 1.2')
-    expect(chatModelLabel(models, 'lu-cloud::Qwen/Qwen3.6-27B')).toBe('Qwen 3.6 27B')
+    expect(chatModelLabel(models, 'pny-cloud::direct/v-1.2')).toBe('Instruct 1.2')
+    expect(chatModelLabel(models, 'pny-cloud::Qwen/Qwen3.6-27B')).toBe('Qwen 3.6 27B')
   })
 
   it('with the two lines back: does not change the rows of the store, the pick still names the same model', async () => {

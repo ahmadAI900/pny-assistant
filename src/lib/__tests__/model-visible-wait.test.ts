@@ -156,7 +156,7 @@ describe('the install path uses it, and says something honest when it runs out',
   it('the error names the two things that actually cause it', () => {
     expect(src).toContain('reading a different model folder')
     expect(src).toContain('started ')
-    expect(src).toContain('outside LU')
+    expect(src).toContain('outside PNY')
   })
 
   it('the probe asks the GGUF loader too, or the default lipsync bundle can never pass', () => {

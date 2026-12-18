@@ -348,7 +348,7 @@ async fn import_into(
     let Outcome::Saved { .. } = outcome else { return Ok((outcome, None)) };
     let Some(names) = tensor_names(&staging) else {
         let _ = fs::remove_file(&staging);
-        return Err("The downloaded file is not a LoRA LU can read. Nothing was added.".to_string());
+        return Err("The downloaded file is not a LoRA PNY can read. Nothing was added.".to_string());
     };
     let format = key_format(names.iter().map(String::as_str));
     // A file of that name may have come in meanwhile: it stays.
@@ -396,7 +396,7 @@ pub async fn import_cloud_character(
 ) -> Result<serde_json::Value, String> {
     token_may_go_to(&url)?;
     let Some(file) = local_character_file(&triggerWord, &name) else {
-        return Err("This character has no trigger word LU can use as a file name.".to_string());
+        return Err("This character has no trigger word PNY can use as a file name.".to_string());
     };
     let Some(loras) = local_loras_dir(state.inner()) else {
         return Ok(serde_json::json!({ "status": "no_comfy" }));
@@ -508,7 +508,7 @@ pub(crate) fn take_piece(loras: &Path, name: &str, offset: u64, bytes: &[u8], la
     }
     let Some(names) = tensor_names(&staging) else {
         let _ = fs::remove_file(&staging);
-        return Err("This file is not a LoRA LU can read. Nothing was added.".to_string());
+        return Err("This file is not a LoRA PNY can read. Nothing was added.".to_string());
     };
     let format = key_format(names.iter().map(String::as_str));
     if dest.exists() {

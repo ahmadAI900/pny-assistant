@@ -11,7 +11,7 @@
  * writes.
  *
  * Whether that commit is still the live one is what the opt-in guards with
- * LU_WEB_REPO answer (studio-contract, katalog-paritaet-web, video-duration),
+ * PNY_WEB_REPO answer (studio-contract, katalog-paritaet-web, video-duration),
  * and `node scripts/studio-snapshot.mjs --ref <commit> --check` in the
  * release checklist.
  */
@@ -63,7 +63,7 @@ describe('the offline lists of the gate pop-up are what the generator wrote', ()
 
   it('come from the public catalogue and have the hash recorded for them', () => {
     expect(source.gate?.file).toBe(GATE_SEED_FILE)
-    expect(source.gate?.from).toMatch(/^https:\/\/lu-labs\.ai\/api\/public\/cloud-catalog$/)
+    expect(source.gate?.from).toMatch(/^https:\/\/pny-labs\.ai\/api\/public\/cloud-catalog$/)
     expect(hashText(seedText), `${GATE_SEED_FILE} differs from what the generator wrote. Run scripts/studio-snapshot.mjs with --gate live or --gate kept instead of editing it.`)
       .toBe(source.gate?.sha256)
   })

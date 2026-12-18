@@ -63,7 +63,7 @@ describe('Picture first on the phone', () => {
     expect(threeDModelFacts(MESH_IMAGE, 'text').pictureFirst).toBe(true)
     expect(threeDModelFacts(MESH_IMAGE, 'image').pictureFirst).toBe(false)
     expect(threeDModelFacts(MESH_TEXT, 'text').pictureFirst).toBe(false)
-    expect(T.threeD.pictureFirst).toBe('LU paints a picture first, then builds the model from it.')
+    expect(T.threeD.pictureFirst).toBe('PNY paints a picture first, then builds the model from it.')
   })
 
   it('a store build that caps the content policy paints with a model that keeps its filter', () => {

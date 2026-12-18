@@ -13,7 +13,7 @@ import type { ProviderId } from '../api/providers/types'
  * Providers whose endpoints speak native OpenAI-style tool calling, so the
  * local name heuristics below must never gate them.
  *
- * `lu-cloud` used to be missing here, and the name heuristic then decided per
+ * `pny-cloud` used to be missing here, and the name heuristic then decided per
  * model: families that happen to be listed in AGENT_COMPATIBLE (qwen3-coder,
  * hermes, …) resolved to 'native', everything else — Kimi K2.6, MiniMax,
  * DeepSeek-V4 — fell through to 'hermes_xml'. The Hermes branch back then
@@ -25,7 +25,7 @@ import type { ProviderId } from '../api/providers/types'
  * (`supports_tools` from /api/inference/v1/models) and the proxy rejects them
  * with a clean 400, so 'native' is both correct and safe here.
  */
-const NATIVE_TOOL_PROVIDERS: readonly string[] = ['openai', 'anthropic', 'lu-cloud']
+const NATIVE_TOOL_PROVIDERS: readonly string[] = ['openai', 'anthropic', 'pny-cloud']
 
 export function isNativeToolProvider(providerId: string): boolean {
   // An extra OpenAI-compatible slot (`openai-<slug>`) is a hosted API with
@@ -93,10 +93,10 @@ function normalizeFamily(modelName: string): string {
   // slashes — the previous non-greedy strip left `trevorjs/...` behind and
   // the anchored dash-collapse below missed `gemma-4` entirely. Greedy fix
   // covers `hf.co/<user>/<repo>:<tag>`, `<user>/<repo>:<tag>`, and bare tags.
-  // Drop LU's `provider::` routing prefix first. Ollama models are stored bare
+  // Drop PNY's `provider::` routing prefix first. Ollama models are stored bare
   // so this never used to matter, but every other provider prefixes, and the
   // `:tag` strip below would otherwise cut at the FIRST colon and reduce
-  // `lu-cloud::qwen3-32b` to `lu-cloud` — every family check then silently
+  // `pny-cloud::qwen3-32b` to `pny-cloud` — every family check then silently
   // says no.
   let s = modelName.toLowerCase().replace(/^[a-z0-9_-]+(?::[a-z0-9-]+)?::/, '').replace(/^.*\//, '')
   // Suffix markers — drop wherever they appear

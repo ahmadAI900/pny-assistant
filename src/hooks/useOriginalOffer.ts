@@ -7,7 +7,7 @@ import { chatModelBudgetGb } from '../lib/shared-memory-wording'
 import { isMacOS } from '../lib/device-kind'
 import { isRepoId, parseCard, resolveOriginal, type ModelOrigin, type OriginIo, type OriginalOffer } from '../lib/model-origin'
 
-const CACHE_KEY = 'lu-model-original-cache'
+const CACHE_KEY = 'pny-model-original-cache'
 const CACHE_DAYS = 14
 const CACHE_MAX = 40
 const API = 'https://huggingface.co/api/models'

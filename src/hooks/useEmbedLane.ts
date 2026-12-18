@@ -12,7 +12,7 @@
  * `resumeEmbedServer` has the sidecar up, so the button was stuck in
  * needs-setup until the next app start. Two things fix that:
  *
- *  - `lu-models-refresh`, which is what a finished embed install already fires
+ *  - `pny-models-refresh`, which is what a finished embed install already fires
  *    (api/embed-install.ts) and what useModels listens to for the same reason.
  *  - ONE delayed retry after a negative answer, because the boot race resolves
  *    in seconds and nobody should have to restart the app to see it.
@@ -62,12 +62,12 @@ function anmelden(melden: () => void): () => void {
   subscribers.add(melden)
   if (!listenerArmed) {
     listenerArmed = true
-    window.addEventListener('lu-models-refresh', onRefresh)
+    window.addEventListener('pny-models-refresh', onRefresh)
   }
   // Never measured yet, or the cache holds a NO and this is a new mount: a
   // user who left Cloud mode, installed an engine and came back must not read
   // a stale refusal. A cached YES is kept; nothing about it goes stale in a
-  // way that hurts, and a real change fires lu-models-refresh anyway.
+  // way that hurts, and a real change fires pny-models-refresh anyway.
   if (current === null || (fresh && current.lane === 'none')) void measure()
   return () => {
     subscribers.delete(melden)
@@ -118,7 +118,7 @@ function teardown() {
   retryTimer = null
   retryUsed = false
   if (listenerArmed) {
-    window.removeEventListener('lu-models-refresh', onRefresh)
+    window.removeEventListener('pny-models-refresh', onRefresh)
     listenerArmed = false
   }
 }

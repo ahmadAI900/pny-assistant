@@ -13,7 +13,7 @@ interface Action {
 
 interface Props {
   icon: LucideIcon
-  /** When set, renders this image (e.g. the LU monogram) instead of the icon. */
+  /** When set, renders this image (e.g. the PNY monogram) instead of the icon. */
   logoSrc?: string
   /**
    * Zusatzklassen fuer das Bild aus `logoSrc`. Existiert, weil das Monogramm
@@ -50,13 +50,13 @@ export function EmptyState({ icon: Icon, logoSrc, logoClassName = '', title, des
           <div className="relative mx-auto w-16 h-16 flex items-center justify-center">
             <motion.span
               aria-hidden
-              className="absolute rounded-full bg-lu-accent blur-2xl"
+              className="absolute rounded-full bg-pny-accent blur-2xl"
               style={{ width: '3.5rem', height: '3.5rem' }}
               initial={{ opacity: 0.28, scale: 0.9 }}
               animate={{ opacity: [0.28, tone === 'accent' ? 0.6 : 0.42, 0.28], scale: [0.9, 1.06, 0.9] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
             />
-            <Icon size={36} strokeWidth={ICON_STROKE_MARK} className="relative text-lu-accent drop-shadow-[0_0_8px_var(--color-lu-accent-ring)]" />
+            <Icon size={36} strokeWidth={ICON_STROKE_MARK} className="relative text-pny-accent drop-shadow-[0_0_8px_var(--color-pny-accent-ring)]" />
           </div>
         )}
         <div className="space-y-1.5">

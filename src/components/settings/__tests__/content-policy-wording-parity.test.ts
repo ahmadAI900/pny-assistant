@@ -16,13 +16,13 @@
  *
  * B5 (review-w2ui.md, 18.09.2026): this used to read Web's source through a
  * fixed six-`..` `__dirname` path, which only resolves from
- * `lu-301-wt/<name>/`. Outside that (the main checkout, Windows, CI) the
+ * `pny-301-wt/<name>/`. Outside that (the main checkout, Windows, CI) the
  * `readFileSync` at module scope threw and took the whole file down. Same
- * fix as `katalog-paritaet-web.test.ts`: only LU_WEB_REPO says where the web
+ * fix as `katalog-paritaet-web.test.ts`: only PNY_WEB_REPO says where the web
  * checkout is (web-checkout.ts). Not set, the guard is skipped with a line on
  * stderr. Set to something that is not a web checkout, it fails.
  *
- * Run: LU_WEB_REPO=/path/to/web npx vitest run \
+ * Run: PNY_WEB_REPO=/path/to/web npx vitest run \
  *   src/components/settings/__tests__/content-policy-wording-parity.test.ts
  */
 import { describe, it, expect } from 'vitest'

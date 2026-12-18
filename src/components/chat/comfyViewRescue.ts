@@ -59,7 +59,7 @@ function viewFilename(url: string): string {
  * after the app starts asks before ComfyUI is up: the direct load and the first
  * proxy fetch both fail, and a single try left the picture or clip broken for
  * good although the file was on disk all along (3.0.8 A1, David's box run:
- * the clip came back as a broken "Generated image" after LU was restarted).
+ * the clip came back as a broken "Generated image" after PNY was restarted).
  * The same holds while ComfyUI restarts. A cold ComfyUI start takes up to a
  * minute or two, so the tries grow to 30 s and stop after about ten minutes.
  */

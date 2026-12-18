@@ -10,9 +10,9 @@ import { openCharacterAction, openCharacterTraining, openTrainMore } from './sup
  * it opens on Z-Image whatever image model is picked, and its list holds the
  * bases, not the image models. Use character gets the image picker back.
  * Since 3.1.3 the chip stands under More options of a trainer that is set up.
- * LU_SHOTS=<folder> writes the screenshot there.
+ * PNY_SHOTS=<folder> writes the screenshot there.
  */
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 
 test('Windows, Train new: the chip is the base picker on Z-Image, Use character keeps the image picker', async ({ page }) => {
   await page.addInitScript(tauriMockInit, { assistantReply: DEFAULT_ASSISTANT_REPLY, modelName: DEFAULT_MODEL_NAME, platform: 'windows' as const })

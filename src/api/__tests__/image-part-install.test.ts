@@ -105,14 +105,14 @@ describe('the one click', () => {
 
   it('refreshes the lists when the part has arrived, and leaves an engine alone that runs another model', async () => {
     const refreshed = vi.fn()
-    window.addEventListener('lu-models-refresh', refreshed)
+    window.addEventListener('pny-models-refresh', refreshed)
     bundledEngineStatus.mockResolvedValue({ running: true, model_path: '/models/other.gguf' })
     await addImagePart(`/models/${MODEL}`)
     useDownloadStore.getState().markComplete(PART)
     await vi.waitFor(() => expect(bundledEngineStatus).toHaveBeenCalled())
     expect(refreshed).toHaveBeenCalled()
     expect(swapBundledModel).not.toHaveBeenCalled()
-    window.removeEventListener('lu-models-refresh', refreshed)
+    window.removeEventListener('pny-models-refresh', refreshed)
   })
 
   it('loads the model again when it is the one that runs, so that it can see', async () => {

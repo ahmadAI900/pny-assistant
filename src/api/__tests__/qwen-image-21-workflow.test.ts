@@ -278,7 +278,7 @@ describe.each(QWEN21_WEIGHTS)('buildDynamicWorkflow, Qwen-Image 2.1 generate (no
   // against the schema rather than against a list typed out by hand.
   it('carries every input the node declares as required, on both paths', async () => {
     const required = Object.keys(QWEN_NODES.TextEncodeQwenImage21.input.required)
-    for (const params of [baseParams, { ...baseParams, inputImage: 'lu_source.png', denoise: 0.7 }]) {
+    for (const params of [baseParams, { ...baseParams, inputImage: 'pny_source.png', denoise: 0.7 }]) {
       const wf = await buildDynamicWorkflow({ ...params } as never)
       const enc = nodeOf(wf, 'TextEncodeQwenImage21')![1]
       for (const key of required) {
@@ -308,12 +308,12 @@ describe.each(QWEN21_WEIGHTS)('buildDynamicWorkflow, Qwen-Image 2.1 edit (one re
   // denoise 0.7 is what the Edit lane sends by default. On every other image
   // strategy that turns the picture into the sampler's starting latent; here
   // it must not, or an edit instruction silently becomes latent img2img.
-  const editParams = { ...baseParams, prompt: 'put a blue hat on the person', inputImage: 'lu_source.png', denoise: 0.7 }
+  const editParams = { ...baseParams, prompt: 'put a blue hat on the person', inputImage: 'pny_source.png', denoise: 0.7 }
 
   it('feeds the reference into the encode node under its dotted API id', async () => {
     const wf = await buildDynamicWorkflow({ ...editParams } as never)
     const [loadId, load] = nodeOf(wf, 'LoadImage')!
-    expect(load.inputs.image).toBe('lu_source.png')
+    expect(load.inputs.image).toBe('pny_source.png')
     const enc = nodeOf(wf, 'TextEncodeQwenImage21')![1]
     expect(enc.inputs['images.image_1']).toEqual([loadId, 0])
     expect(enc.inputs.prompt).toBe('put a blue hat on the person')
@@ -352,7 +352,7 @@ describe.each(QWEN21_WEIGHTS)('buildDynamicWorkflow, Qwen-Image 2.1 edit (one re
   // Not built in this cut: the node takes no mask, so the existing lock has to
   // keep holding rather than letting a painted mask fall on the floor.
   it('a painted mask is refused, not dropped', async () => {
-    await expect(buildDynamicWorkflow({ ...editParams, maskImage: 'lu_mask.png' } as never))
+    await expect(buildDynamicWorkflow({ ...editParams, maskImage: 'pny_mask.png' } as never))
       .rejects.toThrow(/Local image editing needs an SD 1.5 \/ SDXL checkpoint/)
   })
 })

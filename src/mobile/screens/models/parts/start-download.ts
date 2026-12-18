@@ -5,7 +5,7 @@
  * at the first download what the notification is for (parts/notify.ts).
  * Only then the files are started.
  */
-import { checkDownloadSpace, luEngineDownloadDir, type PlannedDownload } from '../../../../api/discover'
+import { checkDownloadSpace, pnyEngineDownloadDir, type PlannedDownload } from '../../../../api/discover'
 import { formatBytes } from '../../../../lib/formatters'
 import { nav } from '../../../nav'
 import { isOnline } from '../../../platform'
@@ -135,7 +135,7 @@ export async function startDownload(input: StartInput): Promise<StartOutcome> {
   }
   let destDir: string | null = null
   try {
-    destDir = await luEngineDownloadDir()
+    destDir = await pnyEngineDownloadDir()
   } catch {
     destDir = null
   }

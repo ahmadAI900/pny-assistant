@@ -39,7 +39,7 @@ import { INTERRUPTED_EMPTY_TEXT, INTERRUPTED_FINISH_REASON } from '../../lib/int
 import { log } from '../../lib/logger'
 import { QUESTION_WRITE_MAX_MS, flushChatPersist, useChatStore } from '../../stores/chatStore'
 
-export const FIRST_QUESTION_KEY = 'lu-mobile-first-question'
+export const FIRST_QUESTION_KEY = 'pny-mobile-first-question'
 
 export interface FirstQuestion {
   chatId: string

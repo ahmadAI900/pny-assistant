@@ -63,9 +63,9 @@ describe('D4: the input picture of an edit or a start image is read through the 
   })
 
   it('a staged chat attachment (input folder) is found after the 404 in the output folder', async () => {
-    io.files.set('input/lu-chat-1xc1.png', PIXELS)
-    const out = await resolveInputImage('lu-chat-1xc1.png')
-    expect(out.name).toBe('lu-chat-1xc1.png')
+    io.files.set('input/pny-chat-1xc1.png', PIXELS)
+    const out = await resolveInputImage('pny-chat-1xc1.png')
+    expect(out.name).toBe('pny-chat-1xc1.png')
     expect(io.proxied.map((u) => new URL(u, 'http://x').searchParams.get('type'))).toEqual(['output', 'input'])
     expect(io.uploads).toEqual([])
     expect(browserFetch).not.toHaveBeenCalled()

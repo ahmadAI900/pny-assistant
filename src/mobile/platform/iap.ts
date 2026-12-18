@@ -1,7 +1,7 @@
 /**
  * Credits as an in-app purchase: the door to the store of the system.
  *
- * iOS only (plugin lu-native, Iap.swift, StoreKit 2). Four calls and one
+ * iOS only (plugin pny-native, Iap.swift, StoreKit 2). Four calls and one
  * event, and nothing else: what is done with them, and in which order, is
  * lib/iap-flow.ts. Nothing is kept here.
  *

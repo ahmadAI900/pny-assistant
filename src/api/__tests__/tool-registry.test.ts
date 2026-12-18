@@ -45,19 +45,19 @@ describe('AGENT_TOOL_DEFS', () => {
     //
     // 3.1.0 (P-L): +1, web_research. Es ersetzt fuer kleine Modelle das Paar
     // web_search+web_fetch in einem Aufruf (lib/tool-selection.ts). Dazu die
-    // fuenf Werkzeuge des LU-Browsers, nur auf macOS und Windows registriert.
-    // 3.1.0 (C60): +5, set_settings, lu_models, lu_service, lu_download und
-    // lu_open_settings. LU bedient sich selbst; eine Aktion (Modell, Dienst,
+    // fuenf Werkzeuge des PNY-Browsers, nur auf macOS und Windows registriert.
+    // 3.1.0 (C60): +5, set_settings, pny_models, pny_service, pny_download und
+    // pny_open_settings. PNY bedient sich selbst; eine Aktion (Modell, Dienst,
     // Download) hat Nebenwirkungen und eine eigene Karte und passt deshalb
     // nicht in set_setting. Alle fuenf stehen hinter demselben Tor wie
-    // get_settings und fahren nur auf einer Nachricht ueber LU selbst mit.
+    // get_settings und fahren nur auf einer Nachricht ueber PNY selbst mit.
     // 3.1.0 (C60-S5): +4 (zusammen mit C60: 28, mit P-L 29 plus Browser), workflow_find/_inspect/_install/_assign. Kein
-    // vorhandenes Werkzeug passt: run_workflow startet LUs eigene Ablaeufe,
+    // vorhandenes Werkzeug passt: run_workflow startet PNYs eigene Ablaeufe,
     // set_setting aendert Werte, das hier holt fremde Dateien mit Ampel und
     // Karte. Sie fahren nur auf einer Nachricht ueber einen Workflow mit
     // (WORKFLOW_GATE_WORDS), nie im Plain Chat, nie im Unteragenten.
     // C59 A6–A8: +4, memory, skill_view, skill_save, session_search. Keines
-    // passt in ein vorhandenes: sie schreiben bzw. lesen LUs eigene Speicher
+    // passt in ein vorhandenes: sie schreiben bzw. lesen PNYs eigene Speicher
     // (Gedaechtnis, Skills, Chats), nicht den Arbeitsordner. Im Katalog fahren
     // sie nur mit, wenn sie gefragt sind: memory und session_search ueber ihre
     // Woerter (TOOL_GROUPS, GATE_KEYWORDS), die Skill-Werkzeuge ueber
@@ -128,14 +128,14 @@ describe('AGENT_TOOL_DEFS', () => {
     // 3.1.0 (P-L): web_research and the browser read only, like web_fetch.
     // 3.1.0 (C60): die fuenf Selbststeuerungswerkzeuge aus demselben Grund
     // wie set_setting: jede Aenderung fragt mit ihrer eigenen Karte.
-    // C59 A6–A8: memory schreibt nur LUs Gedaechtnis (sichtbarer Hinweis im
+    // C59 A6–A8: memory schreibt nur PNYs Gedaechtnis (sichtbarer Hinweis im
     // Lauf, Geheimnisse abgelehnt), skill_save legt nur einen Vorschlag ab,
     // den allein der Nutzer in den Einstellungen speichert, skill_view und
     // session_search lesen nur.
     expect(autoNames).toEqual([
       // C53: the four acting tools are Desktop Control ('confirm') and ask on their own card.
       ...(browserExistsHere() ? BROWSER_TOOL_NAMES.filter((n) => !isBrowserActTool(n)) : []),
-      'check_tasks', 'get_settings', 'lu_download', 'lu_models', 'lu_open_settings', 'lu_service', 'memory', 'message_agent',
+      'check_tasks', 'get_settings', 'pny_download', 'pny_models', 'pny_open_settings', 'pny_service', 'memory', 'message_agent',
       'session_search', 'set_setting', 'set_settings', 'skill_save', 'skill_view', 'todo_write', 'web_fetch', 'web_research', 'web_search',
       'watcher_create', 'watcher_delete', 'watcher_list', 'watcher_update',
       'workflow_assign', 'workflow_find', 'workflow_inspect', 'workflow_install',
@@ -155,7 +155,7 @@ describe('AGENT_TOOL_DEFS', () => {
       'file_write', 'image_generate', 'image_read', 'pr_resume',
       'run_workflow', 'screenshot', 'shell_execute',
       'video_generate',
-      // C53: acting in the LU browser is Desktop Control.
+      // C53: acting in the PNY browser is Desktop Control.
       // Only where the agent may act at all: macOS (C53, Windows reads only).
       ...(browserActsHere() ? BROWSER_TOOL_NAMES.filter((n) => isBrowserActTool(n)) : []),
     ].sort())

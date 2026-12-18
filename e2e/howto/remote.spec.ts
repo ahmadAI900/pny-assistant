@@ -28,7 +28,7 @@ import { qrPngBase64 } from './remote-fx'
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
 
 test('remote', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   // FIXTURE: the QR picture for remote_qr_code, put on window before the app
   // loads so the invoke wrapper below can hand it out.

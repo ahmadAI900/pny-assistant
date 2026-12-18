@@ -13,13 +13,13 @@
  *
  * Skipped unless a model is named:
  *
- *   LU_EXECUTOR_LIVE_MODEL=hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M \
+ *   PNY_EXECUTOR_LIVE_MODEL=hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M \
  *   npx vitest run src/api/__tests__/computer-task.live.test.ts
  *
- * LU_EXECUTOR_LIVE_URL   Ollama, default http://localhost:11434. With
- *                        LU_EXECUTOR_LIVE_API=openai an OpenAI-compatible
+ * PNY_EXECUTOR_LIVE_URL   Ollama, default http://localhost:11434. With
+ *                        PNY_EXECUTOR_LIVE_API=openai an OpenAI-compatible
  *                        server such as llama-server (base URL with /v1).
- * LU_EXECUTOR_LIVE_OUT   a file the numbers are written to as JSON.
+ * PNY_EXECUTOR_LIVE_OUT   a file the numbers are written to as JSON.
  */
 import { describe, it, expect } from 'vitest'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -31,10 +31,10 @@ import { useComputerStore } from '../../stores/computerStore'
 import type { ChatMessage } from '../providers/types'
 import type { AgentRunContext } from '../agent-context'
 
-const MODEL = process.env.LU_EXECUTOR_LIVE_MODEL ?? ''
-const URL_BASE = (process.env.LU_EXECUTOR_LIVE_URL ?? 'http://localhost:11434').replace(/\/+$/, '')
-const OPENAI = process.env.LU_EXECUTOR_LIVE_API === 'openai'
-const OUT = process.env.LU_EXECUTOR_LIVE_OUT
+const MODEL = process.env.PNY_EXECUTOR_LIVE_MODEL ?? ''
+const URL_BASE = (process.env.PNY_EXECUTOR_LIVE_URL ?? 'http://localhost:11434').replace(/\/+$/, '')
+const OPENAI = process.env.PNY_EXECUTOR_LIVE_API === 'openai'
+const OUT = process.env.PNY_EXECUTOR_LIVE_OUT
 const DIR = join(process.cwd(), 'e2e', 'fixtures', 'computer-task')
 
 interface Truth {

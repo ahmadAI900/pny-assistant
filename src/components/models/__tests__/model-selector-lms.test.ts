@@ -45,7 +45,7 @@ describe('lmsIdOf', () => {
     expect(lmsIdOf(m)).toBe('Qwen3')
   })
 
-  // Regression (live E2E 2026-06-01): real LM Studio models carry LU's routing
+  // Regression (live E2E 2026-06-01): real LM Studio models carry PNY's routing
   // prefix "openai::<key>". lmsIdOf MUST strip it so `lms load` gets the bare
   // key and the loaded-check compares like-for-like. Before the fix the prefixed
   // id reached `lms load` (matches nothing → hung pre-`-y`, exit 1 post-`-y`) and
@@ -108,7 +108,7 @@ describe('shouldAutoLoadForSelect', () => {
 // Root cause proven live 2026-06-12: `lms load` without `-c` pins the instance
 // at LM Studio's 4096 default, which overflows the moment tool schemas are in
 // play → opaque "LM Studio: Request failed" (a 4xx, so no retry). These lock in
-// that LU always asks for a usable window, capped by the model's real max.
+// that PNY always asks for a usable window, capped by the model's real max.
 describe('lmsAutoLoadContext', () => {
   it('caps a huge model max at the 16K auto-load window', () => {
     // gemma-3-4b reports max 131072 — we must NOT load it that big (KV-cache

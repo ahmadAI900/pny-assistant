@@ -1,5 +1,5 @@
 /**
- * Discord D2: the voice engine and LU's own Python can live on another
+ * Discord D2: the voice engine and PNY's own Python can live on another
  * drive. The sentences of the Settings row and the one rule the frontend
  * applies itself (not inside the model folder).
  *
@@ -17,7 +17,7 @@ import type { RuntimeEntry } from '../../api/runtime-folder'
 
 const entry = (over: Partial<RuntimeEntry>): RuntimeEntry => ({
   kind: 'voice',
-  path: 'D:\\LU Runtime\\voice',
+  path: 'D:\\PNY Runtime\\voice',
   installed: true,
   atTarget: true,
   bytes: 0,
@@ -28,25 +28,25 @@ describe('the folder must not be the model folder', () => {
   it('refuses the model folder itself and anything inside it, whatever the slashes and case', () => {
     expect(runtimeFolderClash('D:\\AI\\Models', 'D:\\AI\\Models')).toBe(true)
     expect(runtimeFolderClash('d:/ai/models/runtime', 'D:\\AI\\Models\\')).toBe(true)
-    expect(runtimeFolderClash('/Volumes/Data/models/LU', '/Volumes/Data/models')).toBe(true)
+    expect(runtimeFolderClash('/Volumes/Data/models/PNY', '/Volumes/Data/models')).toBe(true)
   })
 
   it('allows a sibling, a parent and a folder whose name only starts the same', () => {
     expect(runtimeFolderClash('D:\\AI\\Runtime', 'D:\\AI\\Models')).toBe(false)
     expect(runtimeFolderClash('D:\\AI', 'D:\\AI\\Models')).toBe(false)
     expect(runtimeFolderClash('D:\\AI\\Models 2', 'D:\\AI\\Models')).toBe(false)
-    expect(runtimeFolderClash('D:\\LU Runtime', '')).toBe(false)
+    expect(runtimeFolderClash('D:\\PNY Runtime', '')).toBe(false)
     expect(runtimeFolderClash('', 'D:\\AI')).toBe(false)
   })
 })
 
 describe('what each entry says', () => {
   it('names an empty place as where a new install goes', () => {
-    expect(runtimeEntryNote(entry({ installed: false }), 'D:\\LU Runtime')).toBe('Not installed. A new install goes here.')
+    expect(runtimeEntryNote(entry({ installed: false }), 'D:\\PNY Runtime')).toBe('Not installed. A new install goes here.')
   })
 
   it('says an install in the old folder keeps working there', () => {
-    const note = runtimeEntryNote(entry({ atTarget: false, bytes: 2 * 1024 ** 3 }), 'D:\\LU Runtime')
+    const note = runtimeEntryNote(entry({ atTarget: false, bytes: 2 * 1024 ** 3 }), 'D:\\PNY Runtime')
     expect(note).toBe('Installed in the old folder (2.0 GB). It keeps working there until you move it.')
   })
 
@@ -58,9 +58,9 @@ describe('what each entry says', () => {
 describe('moving', () => {
   it('is offered only with a chosen folder and something installed elsewhere', () => {
     const away = entry({ atTarget: false })
-    expect(canMoveRuntime([away], 'D:\\LU Runtime')).toBe(true)
+    expect(canMoveRuntime([away], 'D:\\PNY Runtime')).toBe(true)
     expect(canMoveRuntime([away], null)).toBe(false)
-    expect(canMoveRuntime([entry({}), entry({ kind: 'python', installed: false, atTarget: false })], 'D:\\LU Runtime')).toBe(false)
+    expect(canMoveRuntime([entry({}), entry({ kind: 'python', installed: false, atTarget: false })], 'D:\\PNY Runtime')).toBe(false)
   })
 
   it('promises the trash of the system and no deleting for good', () => {
@@ -74,10 +74,10 @@ describe('moving', () => {
   })
 
   it('reports each folder in one line', () => {
-    const base = { kind: 'python' as const, from: 'C:\\old\\python', to: 'D:\\LU Runtime\\python', detail: '' }
-    expect(moveOutcomeLine({ ...base, status: 'moved' })).toBe("LU's own Python: moved to D:\\LU Runtime\\python.")
+    const base = { kind: 'python' as const, from: 'C:\\old\\python', to: 'D:\\PNY Runtime\\python', detail: '' }
+    expect(moveOutcomeLine({ ...base, status: 'moved' })).toBe("PNY's own Python: moved to D:\\PNY Runtime\\python.")
     expect(moveOutcomeLine({ ...base, status: 'movedOldKept', detail: 'The old copy stays.' })).toBe(
-      "LU's own Python: moved to D:\\LU Runtime\\python. The old copy stays.",
+      "PNY's own Python: moved to D:\\PNY Runtime\\python. The old copy stays.",
     )
     expect(moveOutcomeLine({ ...base, kind: 'piperVoices', status: 'failed', detail: 'Disk full.' })).toBe(
       'Read-aloud voices: not moved. Disk full.',

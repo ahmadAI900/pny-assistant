@@ -6,7 +6,7 @@
  * `ChatView.tsx:348`, `PluginsDropdown.tsx:69`, `ModelSelector.tsx:711`).
  * Am Stand von 1dd8db52 waren es neun — die Zeile ist seit dem Audit um den
  * Cloud-Zustand und um Send gewachsen, das in f336b91e schon auf
- * `.lu-primary` gezogen wurde. Aus den Klassen gerechnet bei
+ * `.pny-primary` gezogen wurde. Aus den Klassen gerechnet bei
  * html-font-size 18,4px (NICHT im laufenden Fenster nachgemessen —
  * die Radien und Polsterungen sind exakt, die Hoehen bis auf die
  * Zeilenhoehe der 11,04px-Beschriftung):
@@ -20,7 +20,7 @@
  *   Plugins     px-2 py-0.5 rounded            Radius 4,6 · Dauer-Rand
  *   Modell      h-[26px] px-2 rounded-md       Radius 6,9 · Dauer-Rand
  *   Stop        rounded-md bg-red-500/15       Radius 6,9 · 26x26
- *   Send        .lu-primary                    Radius 6,9 · 26x26
+ *   Send        .pny-primary                    Radius 6,9 · 26x26
  *
  * Vier Hoehenformeln (fest 26px · Polster 6,9 · Polster 6,9 mit Rand ·
  * Polster 2,3), drei Radien (4,6 / 6,9 / 9,2), drei Schriftgroessen
@@ -28,7 +28,7 @@
  * Ein-Zustand, wachsen beim Umschalten also um 2px.
  *
  * Was dieser Test festhaelt: jedes CONTROL in der Leiste traegt jetzt
- * `.lu-control` (neutral) und hoechstens zusaetzlich `.lu-primary`
+ * `.pny-control` (neutral) und hoechstens zusaetzlich `.pny-primary`
  * (betont) — und KEINE eigene Formsprache mehr. Der Test liest die
  * Klassenketten aus dem echten Quelltext, nicht aus einer Liste, die
  * jemand pflegen muesste: wer einen achten Knopf mit eigenem
@@ -199,7 +199,7 @@ const FORM_LANGUAGE = [
  * `the-code-composer-is-one-quiet-row.test.ts` genau das seit 2026-08-22
  * festnagelt („beide fuellen den Slot, statt sich per Padding zu
  * bemessen"). Es ist keine Formsprache: der Slot ist 26x26 und
- * `.lu-control--icon` ist es auch, das Ergebnis ist identisch. Die
+ * `.pny-control--icon` ist es auch, das Ergebnis ist identisch. Die
  * Ausnahme steht deshalb hier namentlich statt als Loch in FORM_LANGUAGE.
  */
 const SLOT_FILL = /\bw-full h-full\b/
@@ -214,7 +214,7 @@ const DOCS_REGION = 'DocsButton, ein Control'
  *
  * Der Docs-Knopf dimmt sich auf 60 %, solange keine Einbettungs-Spur da
  * ist. Das ist keine zweite Formsprache: Geometrie, Farbe, Hover und der
- * Ein-Behaelter kommen vollstaendig aus `.lu-control`, gedimmt wird nur die
+ * Ein-Behaelter kommen vollstaendig aus `.pny-control`, gedimmt wird nur die
  * fertige Haut. Und der Knopf DARF dafuer nicht `disabled` werden, dessen
  * 40 % das Rezept schon kennt. Hinter ihm liegt die einzige Stelle, an der
  * die Engine ueberhaupt installiert werden kann (Review B1, gepinnt in
@@ -327,18 +327,18 @@ describe('die Abschnitte, die dieser Test liest, existieren ueberhaupt', () => {
 })
 
 describe('jedes Control der Leiste traegt eins der zwei Rezepte', () => {
-  it.each(REGIONS)('%s: alle Knoepfe tragen .lu-control', (name, region) => {
-    const missing = controlClassNames(region).filter((c) => !c.includes('lu-control'))
+  it.each(REGIONS)('%s: alle Knoepfe tragen .pny-control', (name, region) => {
+    const missing = controlClassNames(region).filter((c) => !c.includes('pny-control'))
     expect(missing, `${name}: Knopf ohne Rezept`).toEqual([])
   })
 
   it('genau ein Control ist betont, und das ist Send', () => {
     const emphasised = REGIONS.flatMap(([, region]) => controlClassNames(region)).filter((c) =>
-      c.includes('lu-primary'),
+      c.includes('pny-primary'),
     )
     expect(emphasised).toHaveLength(1)
     const send = INPUT.slice(INPUT.indexOf('aria-label="Send message"') - 400, INPUT.indexOf('aria-label="Send message"'))
-    expect(send).toContain('lu-primary')
+    expect(send).toContain('pny-primary')
   })
 
   it('Stop bleibt NEUTRAL — kein Rot, kein Primaer-Rezept', () => {
@@ -348,8 +348,8 @@ describe('jedes Control der Leiste traegt eins der zwei Rezepte', () => {
     const at = INPUT.indexOf('aria-label="Stop generation"')
     expect(at).toBeGreaterThan(-1)
     const stop = INPUT.slice(at - 500, at)
-    expect(stop).toContain('lu-control')
-    expect(stop).not.toContain('lu-primary')
+    expect(stop).toContain('pny-control')
+    expect(stop).not.toContain('pny-primary')
     expect(stop).not.toMatch(/red-\d/)
     // Und in der ganzen Datei kommt die Fehlerfarbe am Stop nicht zurueck.
     expect(INPUT).not.toContain('bg-red-500/15')
@@ -372,13 +372,13 @@ describe('keine achte Formsprache — die Mutationssonde greift hier', () => {
     expect(Object.keys(AUSNAHMEN)).toEqual([DOCS_REGION])
     expect(controlClassNames(DOCS).join(' ')).toMatch(AUSNAHMEN[DOCS_REGION])
     // Und sie deckt genau diese eine Utility, nicht „Deckung" allgemein.
-    expect(formLanguageIn('lu-control opacity-40', DOCS_REGION)).not.toEqual([])
+    expect(formLanguageIn('pny-control opacity-40', DOCS_REGION)).not.toEqual([])
   })
 
   it('die Leiste kennt nur noch eine Hoehe, einen Radius, eine Schriftgroesse', () => {
     // Nicht als Zahl abgeschrieben, sondern aus dem Rezept gelesen: es gibt
     // genau EINE Stelle, an der die Geometrie steht.
-    const base = CSS.match(/^\.lu-control\s*\{[^}]*\}/m)?.[0] ?? ''
+    const base = CSS.match(/^\.pny-control\s*\{[^}]*\}/m)?.[0] ?? ''
     expect(base).toMatch(/height:\s*var\(--control-h-sm\)/)
     expect(base).toMatch(/border-radius:\s*var\(--radius-control\)/)
     expect(base).toMatch(/font-size:\s*0\.6rem/)
@@ -389,24 +389,24 @@ describe('keine achte Formsprache — die Mutationssonde greift hier', () => {
 })
 
 describe('das neutrale Rezept ist genau einmal definiert', () => {
-  it('.lu-control hat genau eine Basisregel in index.css', () => {
-    expect(CSS.match(/^\.lu-control\s*\{/gm) ?? []).toHaveLength(1)
+  it('.pny-control hat genau eine Basisregel in index.css', () => {
+    expect(CSS.match(/^\.pny-control\s*\{/gm) ?? []).toHaveLength(1)
   })
 
   it('deckt Ruhe, Hover, aktiv, beschaeftigt, Fokus und disabled ab', () => {
     // `NP` = die Abgrenzung gegen das betonte Rezept, siehe unten.
-    const NP = String.raw`\.lu-control:not\(\.lu-primary\)`
+    const NP = String.raw`\.pny-control:not\(\.pny-primary\)`
     expect(CSS).toMatch(new RegExp(`${NP}:hover:not\\(:disabled\\)\\s*\\{`))
     expect(CSS).toMatch(new RegExp(`${NP}\\[aria-pressed='true'\\]`))
     expect(CSS).toMatch(new RegExp(`${NP}\\[aria-expanded='true'\\]`))
     expect(CSS).toMatch(new RegExp(`${NP}\\[data-active='true'\\]`))
     expect(CSS).toMatch(new RegExp(`${NP}\\[aria-busy='true'\\]\\s*\\{`))
-    expect(CSS).toMatch(/\.lu-control:disabled\s*\{/)
+    expect(CSS).toMatch(/\.pny-control:disabled\s*\{/)
   })
 
   it('der Fokus ist gedeckt — durch die Hausregel, nicht durch ein eigenes Rezept', () => {
-    // Bis Welle 3 stand hier `.lu-control:focus-visible` mit
-    // `--color-lu-accent-ring` (Akzent bei 55 % Deckung). Ueber der
+    // Bis Welle 3 stand hier `.pny-control:focus-visible` mit
+    // `--color-pny-accent-ring` (Akzent bei 55 % Deckung). Ueber der
     // Composer-Flaeche kam der auf 2.78:1 (dunkel) und 1.60:1 (hell) —
     // beides unter den 3:1 aus WCAG 1.4.11. Der Zustand ist also NICHT
     // weggefallen, er kommt jetzt aus der einen Hausregel, die 6.42:1 /
@@ -417,69 +417,69 @@ describe('das neutrale Rezept ist genau einmal definiert', () => {
     // Variablen bekommen (index.css). Der Knopf, um den es hier geht, setzt
     // keine davon und traegt damit unveraendert den 2px-Akzentring.
     expect(CSS).toMatch(
-      /^:focus-visible:not\(\[tabindex='-1'\]\):not\(\.lu-primary\)\s*\{/m,
+      /^:focus-visible:not\(\[tabindex='-1'\]\):not\(\.pny-primary\)\s*\{/m,
     )
-    expect(CSS).not.toMatch(/\.lu-control(?!--|__)[^{\n]*:focus-visible[^{\n]*\{/)
+    expect(CSS).not.toMatch(/\.pny-control(?!--|__)[^{\n]*:focus-visible[^{\n]*\{/)
   })
 
   it('der Rand ist im Ruhezustand durchsichtig, nicht abwesend', () => {
     // Sonst wuechse die Leiste um 2px, sobald ein Control aktiv wird —
     // genau der Sprung, den Think und Docs vorher hatten.
-    const base = CSS.match(/^\.lu-control\s*\{[^}]*\}/m)?.[0] ?? ''
+    const base = CSS.match(/^\.pny-control\s*\{[^}]*\}/m)?.[0] ?? ''
     expect(base).toMatch(/border:\s*1px solid transparent/)
   })
 
   it('deaktiviert liest sich als gedimmt, nicht als defekt', () => {
-    const dis = CSS.match(/\.lu-control:disabled\s*\{[^}]*\}/)?.[0] ?? ''
+    const dis = CSS.match(/\.pny-control:disabled\s*\{[^}]*\}/)?.[0] ?? ''
     expect(dis).toMatch(/opacity:\s*0\.4/)
   })
 
   it('beide Modi sind bedient, nicht nur der dunkle', () => {
-    expect(CSS).toMatch(/\.light \.lu-control:not\(\.lu-primary\)\s*\{[^}]*color/)
-    expect(CSS).toMatch(/\.light \.lu-control:not\(\.lu-primary\):hover:not\(:disabled\)\s*\{/)
-    expect(CSS).toMatch(/\.light \.lu-control:not\(\.lu-primary\)\[aria-pressed='true'\]/)
+    expect(CSS).toMatch(/\.light \.pny-control:not\(\.pny-primary\)\s*\{[^}]*color/)
+    expect(CSS).toMatch(/\.light \.pny-control:not\(\.pny-primary\):hover:not\(:disabled\)\s*\{/)
+    expect(CSS).toMatch(/\.light \.pny-control:not\(\.pny-primary\)\[aria-pressed='true'\]/)
   })
 
-  it('steht VOR .lu-primary, sonst gewaenne das neutrale Rezept gegen das betonte', () => {
+  it('steht VOR .pny-primary, sonst gewaenne das neutrale Rezept gegen das betonte', () => {
     // Beide sind ungeschichtet und einklassig — bei gleicher Spezifitaet
     // entscheidet die Reihenfolge. Send traegt beide Klassen.
-    expect(CSS.indexOf('\n.lu-control {')).toBeLessThan(CSS.indexOf('\n.lu-primary {'))
+    expect(CSS.indexOf('\n.pny-control {')).toBeLessThan(CSS.indexOf('\n.pny-primary {'))
   })
 
-  it('die neutrale HAUT tritt ueberall zurueck, wo .lu-primary daraufliegt', () => {
+  it('die neutrale HAUT tritt ueberall zurueck, wo .pny-primary daraufliegt', () => {
     // Reihenfolge allein reicht NICHT, und das ist beim Nachbauen im
-    // gebauten CSS aufgefallen: `.light .lu-control:hover:not(:disabled)`
-    // ist 0,4,0 und schlaegt `.lu-primary:hover:not(:disabled)` mit 0,3,0.
+    // gebauten CSS aufgefallen: `.light .pny-control:hover:not(:disabled)`
+    // ist 0,4,0 und schlaegt `.pny-primary:hover:not(:disabled)` mit 0,3,0.
     // Ohne diese Abgrenzung wuerde der Senden-Knopf im Hellmodus beim
     // Ueberfahren grau. Jede Regel, die Farbe/Flaeche setzt, traegt daher
-    // `:not(.lu-primary)`; die Geometrie-Regeln ausdruecklich nicht, die
+    // `:not(.pny-primary)`; die Geometrie-Regeln ausdruecklich nicht, die
     // sind ja der gemeinsame Teil.
     // `--` (Modifikator, gleiche Form) und `__` (Element IM Control, heute
-    // der Aufnahme-Ring) sind ausgenommen: `:not(.lu-primary)` grenzt das
+    // der Aufnahme-Ring) sind ausgenommen: `:not(.pny-primary)` grenzt das
     // neutrale Rezept gegen das betonte ab, und beide Fragen stellen sich
     // nur fuer Regeln, die auf DEM Control selbst landen. Ein Kindelement
     // erbt die Abgrenzung nicht und kann sie auch nicht tragen.
-    const skinRules = [...CSS.matchAll(/^(\.light )?\.lu-control(?!--|__)[^{\n]*\{([^}]*)\}/gm)]
+    const skinRules = [...CSS.matchAll(/^(\.light )?\.pny-control(?!--|__)[^{\n]*\{([^}]*)\}/gm)]
       .map((m) => ({ selector: m[0].slice(0, m[0].indexOf('{')).trim(), body: m[2] }))
       .filter(({ body }) => /(^|\s)(color|background-color|border-color)\s*:/.test(body))
 
     expect(skinRules.length).toBeGreaterThanOrEqual(5)
     const unguarded = skinRules
       // Die BASISREGEL darf ungeschuetzt bleiben: sie ist 0,1,0, genau wie
-      // `.lu-primary`, und steht davor — dort entscheidet die Reihenfolge,
+      // `.pny-primary`, und steht davor — dort entscheidet die Reihenfolge,
       // und die ist eine Zeile weiter oben festgenagelt. Jede spezifischere
       // Regel braucht die Abgrenzung.
-      .filter(({ selector }) => selector !== '.lu-control')
-      .filter(({ selector }) => !selector.includes(':not(.lu-primary)'))
+      .filter(({ selector }) => selector !== '.pny-control')
+      .filter(({ selector }) => !selector.includes(':not(.pny-primary)'))
       .map(({ selector }) => selector)
     expect(unguarded).toEqual([])
   })
 
   it('die Geometrie gilt dagegen fuer BEIDE — sonst haette Send keine Form', () => {
-    const base = CSS.match(/^\.lu-control\s*\{[^}]*\}/m)?.[0] ?? ''
-    expect(base).not.toContain(':not(.lu-primary)')
-    expect(CSS).toMatch(/^\.lu-control--icon\s*\{/m)
-    expect(CSS.match(/^\.lu-control--icon[^{\n]*\{/m)?.[0]).not.toContain(':not(')
+    const base = CSS.match(/^\.pny-control\s*\{[^}]*\}/m)?.[0] ?? ''
+    expect(base).not.toContain(':not(.pny-primary)')
+    expect(CSS).toMatch(/^\.pny-control--icon\s*\{/m)
+    expect(CSS.match(/^\.pny-control--icon[^{\n]*\{/m)?.[0]).not.toContain(':not(')
   })
 })
 
@@ -509,10 +509,10 @@ describe('die Farben des neutralen Rezepts sind gerechnet, nicht geschaetzt', ()
     expect(INPUT).toContain('bg-gray-50 dark:bg-white/[0.03]')
   })
 
-  const ruheDunkel = () => farbeVon(/^\.lu-control \{[^}]*\}/m)
-  const ruheHell = () => farbeVon(/^\.light \.lu-control:not\(\.lu-primary\) \{[^}]*\}/m)
-  const aktivDunkel = () => farbeVon(/^\.lu-control:not\(\.lu-primary\):hover:not\(:disabled\) \{[^}]*\}/m)
-  const aktivHell = () => farbeVon(/^\.light \.lu-control:not\(\.lu-primary\):hover:not\(:disabled\) \{[^}]*\}/m)
+  const ruheDunkel = () => farbeVon(/^\.pny-control \{[^}]*\}/m)
+  const ruheHell = () => farbeVon(/^\.light \.pny-control:not\(\.pny-primary\) \{[^}]*\}/m)
+  const aktivDunkel = () => farbeVon(/^\.pny-control:not\(\.pny-primary\):hover:not\(:disabled\) \{[^}]*\}/m)
+  const aktivHell = () => farbeVon(/^\.light \.pny-control:not\(\.pny-primary\):hover:not\(:disabled\) \{[^}]*\}/m)
 
   it('Ruhezustand erreicht AA in beiden Modi (11,04px zaehlt als Fliesstext)', () => {
     expect(contrast(ruheDunkel(), grundDunkel)).toBeGreaterThanOrEqual(4.5)
@@ -534,7 +534,7 @@ describe('die Farben des neutralen Rezepts sind gerechnet, nicht geschaetzt', ()
   it('die Zahlen im Kommentar stimmen mit der Rechnung ueberein', () => {
     // Sonst veraltet die Begruendung in index.css still, waehrend der Code
     // weiterlaeuft — der haeufigste Weg, auf dem eine Design-Notiz luegt.
-    const block = CSS.slice(CSS.indexOf('.lu-control — DAS neutrale'), CSS.indexOf('\n.lu-control {'))
+    const block = CSS.slice(CSS.indexOf('.pny-control — DAS neutrale'), CSS.indexOf('\n.pny-control {'))
     for (const [wert, gerechnet] of [
       ['6.57', contrast(ruheDunkel(), '#1e1e1e')],
       ['15.15', contrast(aktivDunkel(), '#1e1e1e')],
@@ -626,26 +626,26 @@ describe('der Zustand kommt aus ARIA, nicht aus einer zweiten Klassenkette', () 
     // (`animate={{ scale: [1, 1.15, 1] }}`, `repeat: Infinity`), die an
     // CSS vorbei animiert und deshalb von „Bewegung reduzieren" gar nicht
     // erreicht werden KONNTE.
-    expect(VOICE).toContain('lu-control__pulse')
+    expect(VOICE).toContain('pny-control__pulse')
     expect(VOICE).not.toContain('repeat: Infinity')
-    expect(CSS).toMatch(/^\.lu-control__pulse\s*\{/m)
-    expect(CSS).toMatch(/@keyframes lu-control-pulse/)
+    expect(CSS).toMatch(/^\.pny-control__pulse\s*\{/m)
+    expect(CSS).toMatch(/@keyframes pny-control-pulse/)
     // Dauer aus der Motion-Leiter gerechnet, nicht als fuenfte Zahl
     // danebengeschrieben.
-    const puls = CSS.match(/^\.lu-control__pulse\s*\{[^}]*\}/m)?.[0] ?? ''
-    expect(puls).toMatch(/animation:\s*lu-control-pulse calc\(var\(--motion-slow\) \* 4\)/)
+    const puls = CSS.match(/^\.pny-control__pulse\s*\{[^}]*\}/m)?.[0] ?? ''
+    expect(puls).toMatch(/animation:\s*pny-control-pulse calc\(var\(--motion-slow\) \* 4\)/)
     // Und „Bewegung reduzieren" haelt ihn an.
     const reduce = CSS.slice(CSS.indexOf('@media (prefers-reduced-motion: reduce)'))
-    expect(reduce).toContain('.lu-control__pulse')
+    expect(reduce).toContain('.pny-control__pulse')
   })
 
   it('der Puls braucht den Bezugsrahmen, den die Basisregel setzt', () => {
     // `inset: 0` haengt am naechsten positionierten Vorfahren. Faellt
-    // `position: relative` aus `.lu-control`, legt sich der Ring ueber die
+    // `position: relative` aus `.pny-control`, legt sich der Ring ueber die
     // ganze Composer-Zeile statt ueber den 26x26-Knopf.
-    const base = CSS.match(/^\.lu-control\s*\{[^}]*\}/m)?.[0] ?? ''
+    const base = CSS.match(/^\.pny-control\s*\{[^}]*\}/m)?.[0] ?? ''
     expect(base).toMatch(/position:\s*relative/)
-    const puls = CSS.match(/^\.lu-control__pulse\s*\{[^}]*\}/m)?.[0] ?? ''
+    const puls = CSS.match(/^\.pny-control__pulse\s*\{[^}]*\}/m)?.[0] ?? ''
     expect(puls).toMatch(/position:\s*absolute/)
     expect(puls).toMatch(/inset:\s*0/)
   })
@@ -668,30 +668,30 @@ describe('der Aufnahme-Ring ist gerechnet, nicht geschaetzt', () => {
   }
 
   it('er nimmt Tokens, keine Literale', () => {
-    const puls = CSS.match(/^\.lu-control__pulse\s*\{[^}]*\}/m)?.[0] ?? ''
-    expect(puls).toMatch(/border:\s*1px solid var\(--color-lu-accent\)/)
-    expect(CSS).toMatch(/^\.light \.lu-control__pulse \{ border-color: var\(--color-lu-accent-edge\); \}$/m)
+    const puls = CSS.match(/^\.pny-control__pulse\s*\{[^}]*\}/m)?.[0] ?? ''
+    expect(puls).toMatch(/border:\s*1px solid var\(--color-pny-accent\)/)
+    expect(CSS).toMatch(/^\.light \.pny-control__pulse \{ border-color: var\(--color-pny-accent-edge\); \}$/m)
     expect(puls).not.toMatch(/#[0-9a-fA-F]{6}/)
   })
 
   it('und beide Modi kommen auf der Flaeche ueber 3:1 (WCAG 1.4.11)', () => {
-    expect(contrast(token('color-lu-accent'), grundDunkel)).toBeGreaterThanOrEqual(3)
-    expect(contrast(token('color-lu-accent-edge'), grundHell)).toBeGreaterThanOrEqual(3)
+    expect(contrast(token('color-pny-accent'), grundDunkel)).toBeGreaterThanOrEqual(3)
+    expect(contrast(token('color-pny-accent-edge'), grundHell)).toBeGreaterThanOrEqual(3)
   })
 
   it('der halbdurchsichtige Ring-Token waere hier zu schwach gewesen', () => {
     // Festgehalten, damit niemand ihn „der Konsistenz halber" zurueckdreht:
-    // --color-lu-accent-ring ist rgba(...,0.55) und faellt auf dieser
+    // --color-pny-accent-ring ist rgba(...,0.55) und faellt auf dieser
     // Flaeche unter jede Schwelle, die es gibt.
-    const ring = over(token('color-lu-accent'), grundDunkel, 0.55)
+    const ring = over(token('color-pny-accent'), grundDunkel, 0.55)
     expect(contrast(ring, grundDunkel)).toBeLessThan(3)
   })
 
   it('auf dem aktiven Behaelter bleibt der dunkle Modus drueber', () => {
-    expect(contrast(token('color-lu-accent'), behaelterDunkel)).toBeGreaterThanOrEqual(3)
+    expect(contrast(token('color-pny-accent'), behaelterDunkel)).toBeGreaterThanOrEqual(3)
     // Der helle liegt knapp darunter (2.90:1) und ist deshalb bewusst nur
     // Zugabe — genau wie der aria-pressed-Rand, den index.css schon so
     // begruendet. Der Wert steht hier, damit er nicht unbemerkt weiter faellt.
-    expect(contrast(token('color-lu-accent-edge'), behaelterHell)).toBeGreaterThan(2.8)
+    expect(contrast(token('color-pny-accent-edge'), behaelterHell)).toBeGreaterThan(2.8)
   })
 })

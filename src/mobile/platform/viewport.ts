@@ -100,7 +100,7 @@ const SIDES = ['top', 'right', 'bottom', 'left'] as const
  * Measured in the iOS simulator: after rotating to landscape,
  * env(safe-area-inset-*) keeps the portrait values and the content ends up
  * under the Dynamic Island. The native layer therefore sends the real insets
- * with the event `lu:safe-area` (platform/contract.ts). A side that is
+ * with the event `pny:safe-area` (platform/contract.ts). A side that is
  * missing, or null for everything, falls back to env().
  */
 export function setSafeAreaInsets(insets: SafeAreaInsets | null): void {
@@ -117,7 +117,7 @@ export function setSafeAreaInsets(insets: SafeAreaInsets | null): void {
 
 let safeAreaInstalled = false
 
-/** Listen for `lu:safe-area` from the native layer. Safe to call more than once. */
+/** Listen for `pny:safe-area` from the native layer. Safe to call more than once. */
 export function installSafeAreaOverride(eventName: string): void {
   if (safeAreaInstalled || typeof window === 'undefined') return
   safeAreaInstalled = true

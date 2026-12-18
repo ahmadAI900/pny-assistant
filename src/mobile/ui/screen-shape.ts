@@ -73,13 +73,13 @@ export function useHeldScreenShape(height: () => number): ScreenShape {
     const viewport = window.visualViewport
     window.addEventListener('resize', update)
     window.addEventListener('orientationchange', update)
-    window.addEventListener('lu:font-scale', update)
+    window.addEventListener('pny:font-scale', update)
     viewport?.addEventListener('resize', update)
     const offZoom = onTextZoomChange(update)
     return () => {
       window.removeEventListener('resize', update)
       window.removeEventListener('orientationchange', update)
-      window.removeEventListener('lu:font-scale', update)
+      window.removeEventListener('pny:font-scale', update)
       viewport?.removeEventListener('resize', update)
       offZoom()
     }
@@ -167,7 +167,7 @@ function subscribeFoot(fn: () => void): () => void {
     measureFoot()
     window.addEventListener('resize', measureFoot)
     window.addEventListener('orientationchange', measureFoot)
-    window.addEventListener('lu:font-scale', measureFoot)
+    window.addEventListener('pny:font-scale', measureFoot)
     onTextZoomChange(measureFoot)
   }
   return () => {

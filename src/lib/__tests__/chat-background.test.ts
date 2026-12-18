@@ -9,7 +9,7 @@ import { generatedOk, readResultPicture, resultUrl } from '../chat-background'
 
 describe('reading the image_generate result for a scene background', () => {
   it('finds the address on the last line', () => {
-    const r = 'Image generated: LU_00012_.png (prompt: "harbour at dusk")\nhttp://127.0.0.1:8188/view?filename=LU_00012_.png&type=output'
+    const r = 'Image generated: PNY_00012_.png (prompt: "harbour at dusk")\nhttp://127.0.0.1:8188/view?filename=LU_00012_.png&type=output'
     expect(resultUrl(r)).toBe('http://127.0.0.1:8188/view?filename=LU_00012_.png&type=output')
     expect(generatedOk(r)).toBe(true)
   })

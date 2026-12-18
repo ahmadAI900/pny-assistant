@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * Discord #bug-reports, 30.10.2026 (LU 3.0.8, 16 GB card): Create → Edit,
+ * Discord #bug-reports, 30.10.2026 (PNY 3.0.8, 16 GB card): Create → Edit,
  * local model list, search "tur": "krea2TurboOfficialComfy krea2TurboInt8"
  * three times, every other Krea model once.
  *

@@ -18,7 +18,7 @@ import { appModules } from './support/ui'
  * What a real voice session does with all this is voice-screen-task-live.spec.ts.
  */
 
-const SHOTS = process.env.LU_VOICE_SHOTS
+const SHOTS = process.env.PNY_VOICE_SHOTS
 
 /** The modules of the app this spec calls into, loaded once per page (see appModules). */
 const COMPUTER_USE = '/src/api/computer-use.ts'
@@ -45,10 +45,10 @@ async function boot(page: Page, size: { width: number; height: number }, compute
   })
   await seedOnboardingDone(page)
   await page.addInitScript((notepadAllowed) => {
-    localStorage.setItem('locally-uncensored-voice', JSON.stringify({
+    localStorage.setItem('pny-assistant-voice', JSON.stringify({
       state: { loopAgent: true, loopScope: 'computer', loopComputerConfirmed: true }, version: 0,
     }))
-    localStorage.setItem('locally-uncensored-computer', JSON.stringify({
+    localStorage.setItem('pny-assistant-computer', JSON.stringify({
       state: { enabled: true, alwaysAllowed: notepadAllowed ? [{ key: 'notepad.exe', name: 'Notepad' }] : [], executorModel: null }, version: 1,
     }))
   }, allowed)
@@ -126,7 +126,7 @@ for (const size of [{ width: 900, height: 600 }, { width: 1280, height: 800 }]) 
       await screenCall(page, { action: 'screenshot' })
       await expect.poll(() => results(page)).toHaveLength(1)
       await screenCall(page, { action: 'click', x: 500, y: 500 })
-      const question = view.getByRole('group', { name: 'Allow LU to control Notepad?' })
+      const question = view.getByRole('group', { name: 'Allow PNY to control Notepad?' })
       await expect(question).toBeVisible()
       // One question, and it is in Voice: no dialog at the top, no second copy at the bottom edge.
       await expect(page.getByTestId('computer-question')).toHaveCount(1)
@@ -229,9 +229,9 @@ test('"stop" by voice pauses: the paused view covers Voice, shows a thought of t
   await expect.poll(() => results(page)).toHaveLength(1)
 
   await sayStop(page)
-  const paused = page.getByRole('alertdialog', { name: 'LU has paused' })
+  const paused = page.getByRole('alertdialog', { name: 'PNY has paused' })
   await expect(paused).toBeVisible()
-  await expect(paused).toContainText('You asked LU to wait. LU does nothing until you choose.')
+  await expect(paused).toContainText('You asked PNY to wait. PNY does nothing until you choose.')
   await expect(paused.getByRole('button', { name: 'Take over' })).toBeFocused()
   expect(await calls(page)).toContain('computer_pause')
   // Paused, not stopped.
@@ -271,11 +271,11 @@ test('"wait" by voice while a question is open: paused first, the question comes
   await screenCall(page, { action: 'screenshot' })
   await expect.poll(() => results(page)).toHaveLength(1)
   await screenCall(page, { action: 'click', x: 500, y: 500 })
-  const question = view.getByRole('group', { name: 'Allow LU to control Notepad?' })
+  const question = view.getByRole('group', { name: 'Allow PNY to control Notepad?' })
   await expect(question).toBeVisible()
 
   await sayStop(page)
-  const paused = page.getByRole('alertdialog', { name: 'LU has paused' })
+  const paused = page.getByRole('alertdialog', { name: 'PNY has paused' })
   await expect(paused).toBeVisible()
   // The paused view is inside the window and its buttons can be reached at this size.
   for (const name of ['Take over', 'Let it continue']) {
@@ -303,7 +303,7 @@ test('"wait" by voice while a question is open: paused first, the question comes
 })
 
 test('on a window that shrinks, the pause by voice is the paused view in the panel, and the window is back after "Take over"', async ({ page }) => {
-  // Notepad is always allowed and the session is autonomous: nothing is asked, LU is the panel at work.
+  // Notepad is always allowed and the session is autonomous: nothing is asked, PNY is the panel at work.
   await boot(page, { width: 1280, height: 800 }, { shrinks: true, actionMs: 1500 }, true)
   await page.evaluate((path) => {
     (window as unknown as { __APP__: App }).__APP__[path].useComputerStore.getState().setAutonomous(true)
@@ -317,8 +317,8 @@ test('on a window that shrinks, the pause by voice is the paused view in the pan
   const box = await surface.boundingBox()
 
   await sayStop(page)
-  const paused = page.getByRole('alertdialog', { name: 'LU has paused' })
-  await expect(paused).toContainText('You asked LU to wait.')
+  const paused = page.getByRole('alertdialog', { name: 'PNY has paused' })
+  await expect(paused).toContainText('You asked PNY to wait.')
   // The same panel, where and as large as it was.
   await expect(surface).toHaveAttribute('data-surface', 'panel')
   expect(await surface.boundingBox()).toEqual(box)

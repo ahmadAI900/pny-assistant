@@ -324,7 +324,7 @@ async fn exa_empty_falls_to_you_com() {
     assert_eq!(you.path, "/you?profile=free");
     let body: Value = serde_json::from_str(&you.body).unwrap();
     assert_eq!(body["params"]["name"], "you-search");
-    assert_eq!(you.header("x-client-info").map(|c| c.starts_with("plugin; client=locally-uncensored/")), Some(true));
+    assert_eq!(you.header("x-client-info").map(|c| c.starts_with("plugin; client=pny-assistant/")), Some(true));
     assert_eq!(you.headers.iter().filter(|(k, _)| k == "content-type").count(), 1, "one Content-Type, a second is a 415");
 }
 
@@ -530,7 +530,7 @@ async fn wikipedia_is_always_asked_with_a_user_agent() {
     assert_eq!(v["provider"], "wikipedia");
     let wiki = &s.hits("/wiki/")[0];
     assert_eq!(wiki.header("user-agent"), Some(APP_USER_AGENT.as_str()));
-    assert!(APP_USER_AGENT.starts_with("LocallyUncensored/") && APP_USER_AGENT.ends_with("(+https://lu-labs.ai)"));
+    assert!(APP_USER_AGENT.starts_with("PnyAssistant/") && APP_USER_AGENT.ends_with("(+https://lu-labs.ai)"));
     assert!(wiki.path.starts_with("/wiki/en/w/api.php?action=query&list=search&srsearch=rust+language"));
     assert_eq!(v["results"][0]["url"], "https://en.wikipedia.org/wiki/Treffer_en");
     assert_eq!(v["results"][0]["snippet"], "Ein Treffer & mehr");

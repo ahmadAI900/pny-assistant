@@ -1,8 +1,8 @@
-"""LU's own runner of Stable Fast 3D: one picture in, one textured GLB out.
+"""PNY's own runner of Stable Fast 3D: one picture in, one textured GLB out.
 
 The app starts this once per model (`src-tauri/src/commands/mesh3d_sf3d.rs`)
-with `python -I -u run_sf3d.py --lu-mesh3d-job <job.json>` and reads what it
-says on stdout: lines that begin with `LU-MESH3D `, each a JSON object with a
+with `python -I -u run_sf3d.py --pny-mesh3d-job <job.json>` and reads what it
+says on stdout: lines that begin with `PNY-MESH3D `, each a JSON object with a
 `phase` (load, shape, paint, save, done, error, note, beat), the same words the
 TripoSR runner uses, so the app reads both the same way.
 
@@ -10,10 +10,10 @@ What it changes against `run.py` of SF3D, and why (read at the pinned commit,
 see mesh3d_sf3d.rs):
 
 1. `rembg` is imported at module level by `sf3d/utils.py` and downloads a
-   model of its own on first use. LU cuts the object out with Apple's Vision
+   model of its own on first use. PNY cuts the object out with Apple's Vision
    before this runs, so a stand-in is put in its place that refuses to work.
 2. `gpytoolbox` and `pynanoinstantmeshes` are imported at module level by
-   `sf3d/models/mesh.py` and only used for the optional remesh, which LU does
+   `sf3d/models/mesh.py` and only used for the optional remesh, which PNY does
    not offer. Stand-ins that refuse to work take their place.
 3. The image encoder (`Dinov2Model.from_pretrained("facebook/dinov2-large")`)
    and the CLIP estimator (`open_clip.create_model_and_transforms(...,
@@ -24,13 +24,13 @@ see mesh3d_sf3d.rs):
    its `config.json` that the app downloads at a fixed revision, the CLIP one
    from open_clip's own config, and the file fills them. The run is offline
    (`HF_HUB_OFFLINE=1`).
-4. The two C++ extensions (`texture_baker`, `uv_unwrapper`) come as wheels LU
+4. The two C++ extensions (`texture_baker`, `uv_unwrapper`) come as wheels PNY
    built itself; the app installs them from its own bundle, never compiles.
 
 The weights are read with safetensors: a file that holds anything but tensors
 cannot run code.
 
-`--lu-mesh3d-selftest <out.glb>` runs the native parts without the model: a
+`--pny-mesh3d-selftest <out.glb>` runs the native parts without the model: a
 small sphere is unwrapped by `uv_unwrapper`, rasterised by `texture_baker` on
 the CPU (and on MPS when the Mac has it), and written as a textured GLB. With
 `--source <dir>` it also imports SF3D with the stand-ins. The install uses it
@@ -46,9 +46,9 @@ import time
 import traceback
 import types
 
-PREFIX = "LU-MESH3D "
-JOB_FLAG = "--lu-mesh3d-job"
-SELFTEST_FLAG = "--lu-mesh3d-selftest"
+PREFIX = "PNY-MESH3D "
+JOB_FLAG = "--pny-mesh3d-job"
+SELFTEST_FLAG = "--pny-mesh3d-selftest"
 
 DINO_REPO = "facebook/dinov2-large"
 
@@ -107,16 +107,16 @@ def start_heartbeat(every=BEAT_SECONDS):
             del frame
             say(phase="beat", step=STEP["name"], seconds=round(time.monotonic() - STEP["since"]), at=at)
 
-    threading.Thread(target=beat, name="lu-mesh3d-heartbeat", daemon=True).start()
+    threading.Thread(target=beat, name="pny-mesh3d-heartbeat", daemon=True).start()
     return done
 
 
-# ── Stand-ins for what LU does not use ──────────────────────────────────
+# ── Stand-ins for what PNY does not use ──────────────────────────────────
 
 
 def refusing_module(name, *functions):
     def refuse(*_args, **_kwargs):
-        raise RuntimeError(f"{name} is not part of LU's 3D engine")
+        raise RuntimeError(f"{name} is not part of PNY's 3D engine")
 
     module = types.ModuleType(name)
     for function in functions:
@@ -177,7 +177,7 @@ def unwrap_on_the_cpu():
     from uv_unwrapper import Unwrapper
 
     forward = Unwrapper.forward
-    if getattr(forward, "lu_cpu", False):
+    if getattr(forward, "pny_cpu", False):
         return
 
     def cpu_forward(self, vertex_positions, vertex_normals, triangle_idxs, island_padding):
@@ -185,7 +185,7 @@ def unwrap_on_the_cpu():
         uv, indices = forward(self, vertex_positions.cpu(), vertex_normals.cpu(), triangle_idxs.cpu(), island_padding)
         return uv.to(device), indices.to(device)
 
-    cpu_forward.lu_cpu = True
+    cpu_forward.pny_cpu = True
     Unwrapper.forward = cpu_forward
 
 

@@ -37,7 +37,7 @@ import { __resetModelSlotForTests } from '../../lib/model-slot'
 import { DEFAULT_SETTINGS } from '../../lib/constants'
 import { NATIVE_HOST_KEY } from '../../lib/device-kind'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 const SKY = 'Explain step by step why the sky is blue, in great detail.'
 
 const host = (kind: string | null) => {
@@ -59,7 +59,7 @@ beforeEach(() => {
   useAgentModeStore.setState({ agentModeActive: {}, workspaces: {}, workspaceSlugs: {} })
   useModelStore.setState({ models: [], activeModel: MODEL })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
-  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
+  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } } }))
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
     if (!String(input).includes('/chat/completions')) return new Response('{}', { status: 200 })
     bodies.push(String((init as RequestInit | undefined)?.body ?? ''))

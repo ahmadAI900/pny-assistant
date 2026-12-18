@@ -1,5 +1,5 @@
 /**
- * CA (14.11.2026), measured with LU's own engine: the reports were not where
+ * CA (14.11.2026), measured with PNY's own engine: the reports were not where
  * the model looked, and it sent the same `find` nine times in 26 calls. Every
  * shell call counted as a possible change and reset the read counter, so only
  * four identical calls in a row ended it. Inspection-only commands count as

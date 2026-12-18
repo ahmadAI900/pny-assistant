@@ -12,7 +12,7 @@ import { scriptModel, openCode } from './model'
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
 
 test('code-slash', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const rec = await Rec.boot(page, 'code-slash', 'How Code works: slash commands')
   await scriptModel(page, [{ text: 'Ran pytest: 2 of 5 tests still fail. Fixing the next one.\n\nLOOP_CONTINUE' }])

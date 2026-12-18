@@ -107,7 +107,7 @@ vi.mock('../../../hooks/useMlxMedia', () => {
   return { useMlxMedia: () => ({ loaded: true, image: lane, video: lane, music: lane, get: () => {}, setUpEngine: () => {}, remove: async () => {}, clearError: () => {}, refresh: async () => {} }) }
 })
 vi.mock('../DiscoverModels', () => ({ DiscoverModels: () => createElement('div', null, 'discover-panel') }))
-vi.mock('../../chat/LuEngineSwitchBar', () => ({ LuEngineSwitchBar: () => null }))
+vi.mock('../../chat/PnyEngineSwitchBar', () => ({ PnyEngineSwitchBar: () => null }))
 vi.mock('../../../hooks/useBuiltinEngineStatus', () => ({
   useBuiltinEngineStatus: () => null,
   engineIsIdle: () => false,

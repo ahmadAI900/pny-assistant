@@ -28,7 +28,7 @@ import { openCharacterTraining, openTrainMore } from './support/character-hub'
  * Run: npx playwright test e2e/trainer-reinstall-confirm.spec.ts
  */
 
-const SHOT_DIR = process.env.LU_TRAINERCONFIRM_SHOTS ?? resolve(process.cwd(), 'test-results/trainerconfirm')
+const SHOT_DIR = process.env.PNY_TRAINERCONFIRM_SHOTS ?? resolve(process.cwd(), 'test-results/trainerconfirm')
 
 function trainerStatusMock(overrides: Record<string, unknown> = {}) {
   return {

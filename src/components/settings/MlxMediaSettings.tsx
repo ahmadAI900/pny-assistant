@@ -108,7 +108,7 @@ export function MlxMediaSettings() {
           <Loader2 size={ICON_SM} className="animate-spin" /> Setting up…
         </span>
       ) : (
-        <button onClick={() => media.setUpEngine(kind)} className="lu-control shrink-0" disabled={!!lane.queuedId} aria-label={`Set up the ${kind} engine`}>
+        <button onClick={() => media.setUpEngine(kind)} className="pny-control shrink-0" disabled={!!lane.queuedId} aria-label={`Set up the ${kind} engine`}>
           <Download size={ICON_SM} /> Set up
         </button>
       )}
@@ -143,7 +143,7 @@ export function MlxMediaSettings() {
         </div>
         <button
           onClick={() => { setCategoryFilter('image'); setView('models') }}
-          className="lu-control shrink-0"
+          className="pny-control shrink-0"
         >
           Manage models
         </button>
@@ -162,7 +162,7 @@ export function MlxMediaSettings() {
               : 'No image model is held in memory right now.'}
           </p>
         </div>
-        <button onClick={() => { void freeMemory() }} className="lu-control shrink-0" disabled={!loadedRepo || freeing}>
+        <button onClick={() => { void freeMemory() }} className="pny-control shrink-0" disabled={!loadedRepo || freeing}>
           {freeing && <Loader2 size={ICON_SM} className="animate-spin" />} Free memory
         </button>
       </div>
@@ -201,7 +201,7 @@ export function MlxMediaSettings() {
         </div>
         <button
           onClick={() => { setFreeError(null); openMlxLoraFolder().catch((e) => setFreeError(e instanceof Error ? e.message : String(e))) }}
-          className="lu-control shrink-0"
+          className="pny-control shrink-0"
         >
           <FolderOpen size={ICON_SM} /> Open folder
         </button>

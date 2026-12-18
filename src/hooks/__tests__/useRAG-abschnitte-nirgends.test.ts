@@ -57,7 +57,7 @@ describe('a document whose passages are nowhere is not listed as read (D-VW)', (
   it('IndexedDB refuses and nothing else keeps them: the reading fails with the reason, no row says "1 passage"', async () => {
     const { result } = renderHook(() => useRAG(CONV))
     await act(async () => {
-      await expect(result.current.uploadDocument(file())).rejects.toThrow('LU could not save "notes.txt" on this phone')
+      await expect(result.current.uploadDocument(file())).rejects.toThrow('PNY could not save "notes.txt" on this phone')
     })
     expect(useRAGStore.getState().documents[CONV] ?? []).toEqual([])
     expect(useRAGStore.getState().pausedIndex[CONV]).toEqual([

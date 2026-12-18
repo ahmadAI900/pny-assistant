@@ -94,7 +94,7 @@ export function enqueueApproval(convId: string, entry: ApprovalEntry): void {
   entry.resolve = (approved: boolean) => {
     if (answered) return
     answered = true
-    // 314: a person said yes to this call; LU's approval guard in Rust may
+    // 314: a person said yes to this call; PNY's approval guard in Rust may
     // take that as the answer to its own ask (lib/agent-core/agent-approval).
     if (approved && !releasing) noteHumanApproval(entry.toolCall.id)
     original(approved)
@@ -159,7 +159,7 @@ let releasing = false
 /**
  * Bypass was switched on (3.1.7): every waiting card that no longer needs an
  * answer runs now, in the chat that is going on, without a new message. Not
- * a person's yes, so LU's approval guard in Rust is not told one was given.
+ * a person's yes, so PNY's approval guard in Rust is not told one was given.
  * Returns how many cards were answered.
  */
 export function releaseUnneededApprovals(): number {

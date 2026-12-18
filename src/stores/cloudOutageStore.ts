@@ -30,7 +30,7 @@ export const useCloudOutageStore = create<CloudOutageState>()(
       clear: () => set({ active: false, message: null }),
     }),
     {
-      name: 'lu-cloud-outage',
+      name: 'pny-cloud-outage',
       storage: safeJSONStorage(),
       partialize: (s) => ({ dismissedMessage: s.dismissedMessage }) as CloudOutageState,
     },

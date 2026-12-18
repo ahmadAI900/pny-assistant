@@ -1,11 +1,11 @@
 //! W69 (Discord, 23.11.2026): several computers share one model folder, on a
 //! network share or a drive they all reach.
 //!
-//! LU was built for one computer per folder. Three things went wrong the moment
-//! a second LU pointed at the same place (reproduced with two data folders on
+//! PNY was built for one computer per folder. Three things went wrong the moment
+//! a second PNY pointed at the same place (reproduced with two data folders on
 //! one folder, see the tests at the bottom and the report of 3.1.4):
 //!
-//! * The Storage folder put LU's own Python and the voice engine into
+//! * The Storage folder put PNY's own Python and the voice engine into
 //!   `<folder>/Runtime`. The second computer then found the first one's
 //!   install there (`runtime_root::found` takes the first folder that holds
 //!   one) and ran on it. ComfyUI's environment is built from that Python, so
@@ -23,11 +23,11 @@
 //! What this module adds, all of it plain files in the shared folder, so it
 //! works on SMB, NFS and a USB drive alike and needs no server:
 //!
-//! * A computer id per LU install ([`machine_id`]), kept in its own config
+//! * A computer id per PNY install ([`machine_id`]), kept in its own config
 //!   folder. Two data folders on one Mac are two computers, which is how the
 //!   real run of this change was done.
-//! * A note per computer in `<model folder>/.lu-computers/` ([`announce`]),
-//!   so each LU can say which other computers use the folder, and Storage
+//! * A note per computer in `<model folder>/.pny-computers/` ([`announce`]),
+//!   so each PNY can say which other computers use the folder, and Storage
 //!   keeps the Python, the voice engine and the gallery on this computer when
 //!   there are others ([`others`]).
 //! * A lock file beside a download in a shared folder ([`DownloadLock`]).
@@ -41,7 +41,7 @@ use serde::{Deserialize, Serialize};
 /// Folder of the computer notes, inside the model folder. A dot folder: the
 /// GGUF scan reads `.gguf` files only and ComfyUI is handed named model
 /// folders only, so neither ever sees it.
-pub const COMPUTERS_DIR: &str = ".lu-computers";
+pub const COMPUTERS_DIR: &str = ".pny-computers";
 
 /// A computer whose note is older than this is not counted as using the
 /// folder any more (a laptop that left the network a month ago).
@@ -69,7 +69,7 @@ pub fn takeover_in(note: &LockNote, now: u64) -> Option<u64> {
 /// The file name of this computer's id, beside `config.json`.
 const ID_FILE: &str = "computer-id";
 
-/// This LU install's id: random, made once, kept in `config_dir`.
+/// This PNY install's id: random, made once, kept in `config_dir`.
 pub fn machine_id_in(config_dir: &Path) -> String {
     let file = config_dir.join(ID_FILE);
     if let Ok(raw) = std::fs::read_to_string(&file) {
@@ -246,9 +246,9 @@ pub fn writer_still_runs(note: &LockNote, seen: &Seen) -> bool {
     true
 }
 
-const LOCK_SUFFIX: &str = ".lu-lock";
+const LOCK_SUFFIX: &str = ".pny-lock";
 
-/// The lock file beside `dest`: `<file name>.lu-lock`, so two files that
+/// The lock file beside `dest`: `<file name>.pny-lock`, so two files that
 /// differ only in their ending never share one.
 pub fn lock_path(dest: &Path) -> PathBuf {
     let name = dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
@@ -260,7 +260,7 @@ pub fn lock_path(dest: &Path) -> PathBuf {
 pub enum Holder {
     /// Nobody, or a lock that is ours or stale: this transfer may write.
     Free,
-    /// Another computer (or another LU on this one) is writing the file.
+    /// Another computer (or another PNY on this one) is writing the file.
     Other(LockNote),
 }
 
@@ -270,7 +270,7 @@ pub fn holder_at(dest: &Path, me: &str, now: u64) -> Holder {
 }
 
 /// [`holder_at`] with this process's number and the process table handed in,
-/// so the tests can be the second LU, the restarted one and the computer
+/// so the tests can be the second PNY, the restarted one and the computer
 /// whose old number went to another program, on every system.
 pub fn holder_with(dest: &Path, me: &str, now: u64, my_pid: u32, look: impl Fn(u32) -> Seen) -> Holder {
     let Ok(raw) = std::fs::read(lock_path(dest)) else { return Holder::Free };
@@ -287,7 +287,7 @@ pub fn holder_with(dest: &Path, me: &str, now: u64, my_pid: u32, look: impl Fn(u
     if note.id == me {
         // This computer's lock. Ours (or that of a dead run whose number this
         // process got), or one whose process is gone or is now another
-        // program: free at once, the part is continued. A second LU on this
+        // program: free at once, the part is continued. A second PNY on this
         // computer that is still writing keeps it.
         if note.pid == my_pid || !writer_still_runs(&note, &look(note.pid)) {
             return Holder::Free;
@@ -305,7 +305,7 @@ pub fn holder(dest: &Path) -> Holder {
 
 /// The computer that is writing the `.download` part `part` right now, if it
 /// is another one. The part does not name its file (`x.download` for
-/// `x.gguf`), the lock beside it does (`x.gguf.lu-lock`).
+/// `x.gguf`), the lock beside it does (`x.gguf.pny-lock`).
 pub fn part_writer_at(part: &Path, me: &str, now: u64) -> Option<LockNote> {
     let dir = part.parent()?;
     for entry in std::fs::read_dir(dir).ok()?.flatten() {
@@ -371,7 +371,7 @@ impl DownloadLock {
         self.last_beat = std::time::Instant::now();
         self.note.total = total;
         self.note.beat = now_secs();
-        let tmp = self.path.with_extension("lu-lock-tmp");
+        let tmp = self.path.with_extension("pny-lock-tmp");
         if std::fs::write(&tmp, serde_json::to_vec(&self.note).unwrap_or_default()).is_ok() {
             let _ = std::fs::rename(&tmp, &self.path);
         }
@@ -529,14 +529,14 @@ mod tests {
     fn a_restart_that_got_the_old_process_number_takes_its_lock_too() {
         let shared = tempfile::tempdir().unwrap();
         let dest = shared.path().join("model.gguf");
-        let old = LockNote { id: ME.into(), name: PURPLE.into(), pid: 4242, total: 1, beat: now_secs(), started: 1, prog: "lu".into() };
+        let old = LockNote { id: ME.into(), name: PURPLE.into(), pid: 4242, total: 1, beat: now_secs(), started: 1, prog: "pny".into() };
         std::fs::write(lock_path(&dest), serde_json::to_vec(&old).unwrap()).unwrap();
-        let table = |_: u32| -> Seen { Some((now_secs() - 3, "lu".into())) };
+        let table = |_: u32| -> Seen { Some((now_secs() - 3, "pny".into())) };
         assert_eq!(holder_with(&dest, ME, now_secs(), 4242, table), Holder::Free);
     }
 
     #[test]
-    fn a_second_lu_on_this_computer_that_still_writes_keeps_its_lock() {
+    fn a_second_pny_on_this_computer_that_still_writes_keeps_its_lock() {
         let shared = tempfile::tempdir().unwrap();
         let dest = shared.path().join("model.gguf");
         let mut second = a_process();
@@ -560,7 +560,7 @@ mod tests {
         let reused = LockNote { id: ME.into(), name: PURPLE.into(), pid: stranger.id(), total: 1, beat: now_secs(), started: started - 600, prog: prog.clone() };
         std::fs::write(lock_path(&dest), serde_json::to_vec(&reused).unwrap()).unwrap();
         assert_eq!(holder_at(&dest, ME, now_secs()), Holder::Free, "another start time");
-        let renamed = LockNote { started, prog: "locally-uncensored".into(), ..reused };
+        let renamed = LockNote { started, prog: "pny-assistant".into(), ..reused };
         std::fs::write(lock_path(&dest), serde_json::to_vec(&renamed).unwrap()).unwrap();
         assert_eq!(holder_at(&dest, ME, now_secs()), Holder::Free, "another program");
         stranger.kill().unwrap();
@@ -569,11 +569,11 @@ mod tests {
 
     #[test]
     fn the_judgement_on_a_process_on_every_system() {
-        let note = LockNote { id: ME.into(), pid: 77, started: 1_000, prog: "Locally Uncensored.exe".into(), ..Default::default() };
+        let note = LockNote { id: ME.into(), pid: 77, started: 1_000, prog: "PNY Assistant.exe".into(), ..Default::default() };
         assert!(!writer_still_runs(&note, &None), "gone");
-        assert!(writer_still_runs(&note, &Some((1_000, "Locally Uncensored.exe".into()))), "the same process");
-        assert!(writer_still_runs(&note, &Some((1_001, "Locally Uncensored.exe".into()))), "a second of rounding");
-        assert!(!writer_still_runs(&note, &Some((5_000, "Locally Uncensored.exe".into()))), "number reused, same program");
+        assert!(writer_still_runs(&note, &Some((1_000, "PNY Assistant.exe".into()))), "the same process");
+        assert!(writer_still_runs(&note, &Some((1_001, "PNY Assistant.exe".into()))), "a second of rounding");
+        assert!(!writer_still_runs(&note, &Some((5_000, "PNY Assistant.exe".into()))), "number reused, same program");
         assert!(!writer_still_runs(&note, &Some((1_000, "svchost.exe".into()))), "number reused by another program");
         // What nobody can tell is not held against the writer.
         assert!(writer_still_runs(&note, &Some((0, String::new()))));
@@ -589,7 +589,7 @@ mod tests {
         // Its process number means nothing here: no such process on this
         // computer, and still its fresh lock holds.
         let nobody = |_: u32| -> Seen { None };
-        let fresh = LockNote { id: "id-studio-2".into(), name: "STUDIO".into(), pid: 4242, total: 9, beat: now_secs(), started: 1, prog: "lu".into() };
+        let fresh = LockNote { id: "id-studio-2".into(), name: "STUDIO".into(), pid: 4242, total: 9, beat: now_secs(), started: 1, prog: "pny".into() };
         std::fs::write(lock_path(&dest), serde_json::to_vec(&fresh).unwrap()).unwrap();
         assert_eq!(holder_with(&dest, ME, now_secs(), 1, nobody), Holder::Other(fresh.clone()));
         assert_eq!(takeover_in(&fresh, now_secs()), None, "it writes: no countdown");
@@ -614,7 +614,7 @@ mod tests {
     #[test]
     fn the_lock_name_never_collides_with_a_sibling_of_another_ending() {
         let d = Path::new("/m/flux.safetensors");
-        assert_eq!(lock_path(d), Path::new("/m/flux.safetensors.lu-lock"));
+        assert_eq!(lock_path(d), Path::new("/m/flux.safetensors.pny-lock"));
         assert_ne!(lock_path(d), lock_path(Path::new("/m/flux.gguf")));
     }
 

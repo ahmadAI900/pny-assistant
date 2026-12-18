@@ -6,7 +6,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
 import { openNewChat, appModules, type AppWindow, expectWorkspaceAsk, answerWorkspaceAsk } from './support/ui'
 
 /**
- * LU while it works on the screen (the owner's roadmap of 08.10.2026): the main
+ * PNY while it works on the screen (the owner's roadmap of 08.10.2026): the main
  * window shrinks to one small panel in the corner. The panel shows what the
  * model does, asks the questions, carries Pause and Stop and becomes the
  * paused view once the user reaches for the mouse or the keyboard. It keeps
@@ -21,7 +21,7 @@ import { openNewChat, appModules, type AppWindow, expectWorkspaceAsk, answerWork
  * the glow, the pause on a real mouse) is not proven here.
  */
 
-const SHOTS = process.env.LU_COMPUTER_SHOTS
+const SHOTS = process.env.PNY_COMPUTER_SHOTS
 const MODEL = 'gemma-3-12b-it-q4_k_m'
 const screen = (name: string) => readFileSync(resolve(process.cwd(), 'e2e/fixtures/computer-task', name)).toString('base64')
 const SCREENS = ['01-editor.jpg', '02-save-dialog.jpg', '03-saved.jpg'].map(screen)
@@ -46,7 +46,7 @@ async function boot(page: Page, agentTurns: TauriMockOptions['agentTurns'], opts
   })
   await seedOnboardingDone(page)
   await page.addInitScript((allowed) => {
-    window.localStorage.setItem('locally-uncensored-permissions', JSON.stringify({
+    window.localStorage.setItem('pny-assistant-permissions', JSON.stringify({
       state: {
         globalPermissions: { filesystem: 'auto', terminal: 'auto', desktop: 'auto', web: 'auto', system: 'auto', image: 'auto', video: 'auto', workflow: 'auto' },
         conversationOverrides: {}, perToolOverrides: {}, modeScope: 'agent',
@@ -54,7 +54,7 @@ async function boot(page: Page, agentTurns: TauriMockOptions['agentTurns'], opts
       version: 2,
     }))
     // Computer control is on, and for the autonomous runs Notepad is always allowed.
-    window.localStorage.setItem('locally-uncensored-computer', JSON.stringify({
+    window.localStorage.setItem('pny-assistant-computer', JSON.stringify({
       state: { enabled: true, alwaysAllowed: allowed ? [{ key: 'notepad.exe', name: 'Notepad' }] : [], executorModel: null },
       version: 1,
     }))
@@ -106,10 +106,10 @@ test('one panel from the first question to the end of the task: same size, same 
   expect(await pageShown(page)).toBe(true)
   await send(page, 'Save my note.')
 
-  // Step 1 wants to click in Notepad. LU is shrunk, so the question stands in the panel.
+  // Step 1 wants to click in Notepad. PNY is shrunk, so the question stands in the panel.
   const surface = page.getByTestId('computer-surface')
   const panel = page.getByTestId('computer-panel')
-  const app = panel.getByRole('group', { name: 'Allow LU to control Notepad?' })
+  const app = panel.getByRole('group', { name: 'Allow PNY to control Notepad?' })
   await expect(app).toBeVisible({ timeout: 30_000 })
   await expect(surface).toHaveAttribute('data-surface', 'panel')
   // The window is the panel now: the page is not shown, and nothing is a dialog.
@@ -123,7 +123,7 @@ test('one panel from the first question to the end of the task: same size, same 
   expect(view.width - (box.x + box.width)).toBeLessThan(24)
   expect(box.y).toBeLessThan(24)
   // Same words and the same four answers as the dialog had. The way out has the first focus.
-  await expect(app).toContainText('Terminals, password managers, system dialogs and LU itself stay off limits')
+  await expect(app).toContainText('Terminals, password managers, system dialogs and PNY itself stay off limits')
   for (const name of ['Allow once', 'Allow for this session', 'Always allow', 'Deny']) await expect(app.getByRole('button', { name, exact: true })).toBeVisible()
   await expect(app.getByRole('button', { name: 'Deny', exact: true })).toBeFocused()
   // What the model does, and Pause and Stop, each with its shortcut.
@@ -133,7 +133,7 @@ test('one panel from the first question to the end of the task: same size, same 
   await expect(panel.getByTestId('computer-pause-button')).toHaveAttribute('aria-keyshortcuts', 'Ctrl+Alt+Space')
   // Nothing runs until the user answers, and the panel says so.
   await expect(surface).toHaveAttribute('data-waiting', '')
-  // The window takes no focus from the app LU works in.
+  // The window takes no focus from the app PNY works in.
   expect((await surfaces(page)).at(-1)).toMatchObject({ want: { mode: 'panel', active: true, focus: false }, applied: 'panel' })
   expect(await fired(page)).toEqual([])
   await shot(page, '01-question-in-the-panel.png')
@@ -213,7 +213,7 @@ test('one panel from the first question to the end of the task: same size, same 
   // The panel went to the display the task looked at.
   expect(log.some((entry) => entry.want.mode === 'panel' && entry.want.monitorId === 1)).toBe(true)
   // Nothing about the shape of the window is kept for the next start.
-  const stored = await page.evaluate(() => localStorage.getItem('locally-uncensored-computer') ?? '')
+  const stored = await page.evaluate(() => localStorage.getItem('pny-assistant-computer') ?? '')
   expect(stored).not.toMatch(/surface|panel|paused|monitorId/)
 })
 
@@ -229,13 +229,13 @@ test('moving the mouse pauses the agent: the paused view asks in the panel, take
   await moveTheMouse(page)
 
   // The question comes up while the agent is still in its step, not at the next one.
-  const paused = page.getByRole('alertdialog', { name: 'LU has paused' })
+  const paused = page.getByRole('alertdialog', { name: 'PNY has paused' })
   await expect(paused).toBeVisible({ timeout: 2000 })
   // In the panel, which stays where and as large as it is.
   await expect(surface).toHaveAttribute('data-surface', 'panel')
   await expect(surface).toHaveAttribute('data-waiting', '')
   expect(await surface.boundingBox()).toEqual(working)
-  await expect(paused).toContainText('You moved the mouse or pressed a key. LU does nothing until you choose.')
+  await expect(paused).toContainText('You moved the mouse or pressed a key. PNY does nothing until you choose.')
   await expect(paused.getByRole('button', { name: 'Take over' })).toBeFocused()
   await expect(paused.getByRole('button', { name: 'Let it continue' })).toBeVisible()
   // Now the panel takes the keyboard, so the instruction can be typed.
@@ -254,7 +254,7 @@ test('moving the mouse pauses the agent: the paused view asks in the panel, take
   expect((await calls(page)).filter((c) => c.cmd === 'computer_takeover_answer')).toEqual([])
   await shot(page, '05-paused-view.png')
 
-  await paused.getByLabel('Instruction for LU').fill('Save it as draft.txt')
+  await paused.getByLabel('Instruction for PNY').fill('Save it as draft.txt')
   await shot(page, '06-paused-view-with-instruction.png')
   await paused.getByRole('button', { name: 'Let it continue' }).click()
   await expect(paused).toHaveCount(0)
@@ -268,7 +268,7 @@ test('moving the mouse pauses the agent: the paused view asks in the panel, take
   // The model that looks at the screen got the instruction and a new look.
   const sent = await bodies(page)
   expect(sent.some((b) => b.includes('The user added while you worked: Save it as draft.txt'))).toBe(true)
-  expect(sent.some((b) => b.includes('the user used the mouse or the keyboard, so LU paused') || b.includes('so LU paused and this step did not run'))).toBe(true)
+  expect(sent.some((b) => b.includes('the user used the mouse or the keyboard, so PNY paused') || b.includes('so PNY paused and this step did not run'))).toBe(true)
 })
 
 test('"Take over" ends the task like Stop, and the window says why', async ({ page }) => {
@@ -278,7 +278,7 @@ test('"Take over" ends the task like Stop, and the window says why', async ({ pa
   await send(page, 'Save my note.')
   await expect(page.getByTestId('computer-now')).toContainText('Step 1: Click at 203, 235', { timeout: 30_000 })
   await moveTheMouse(page)
-  const paused = page.getByRole('alertdialog', { name: 'LU has paused' })
+  const paused = page.getByRole('alertdialog', { name: 'PNY has paused' })
   await expect(paused).toBeVisible({ timeout: 2000 })
   await paused.getByRole('button', { name: 'Take over' }).click()
 
@@ -300,9 +300,9 @@ test('Escape in the paused view takes over', async ({ page }) => {
   await send(page, 'Save my note.')
   await expect(page.getByTestId('computer-now')).toContainText('Step 1', { timeout: 30_000 })
   await moveTheMouse(page)
-  const paused = page.getByRole('alertdialog', { name: 'LU has paused' })
+  const paused = page.getByRole('alertdialog', { name: 'PNY has paused' })
   await expect(paused).toBeVisible({ timeout: 2000 })
-  await paused.getByLabel('Instruction for LU').fill('ignored')
+  await paused.getByLabel('Instruction for PNY').fill('ignored')
   await page.keyboard.press('Escape')
   await expect(paused).toHaveCount(0)
   await expect(page.getByTestId('computer-note')).toContainText('The user took over the mouse or keyboard')
@@ -320,7 +320,7 @@ test('where the window does not shrink, the paused view covers the window and is
   await expect(page.getByTestId('computer-panel')).toHaveCount(0)
   await moveTheMouse(page)
 
-  const paused = page.getByRole('alertdialog', { name: 'LU has paused' })
+  const paused = page.getByRole('alertdialog', { name: 'PNY has paused' })
   await expect(paused).toBeVisible({ timeout: 2000 })
   await expect(paused.getByRole('button', { name: 'Take over' })).toBeFocused()
   expect(await pageShown(page)).toBe(true)
@@ -342,7 +342,7 @@ test('Stop in the panel ends the task and brings the window back', async ({ page
   await startAgentChat(page)
   await send(page, 'Save my note.')
   const panel = page.getByTestId('computer-panel')
-  await expect(panel.getByRole('group', { name: 'Allow LU to control Notepad?' })).toBeVisible({ timeout: 30_000 })
+  await expect(panel.getByRole('group', { name: 'Allow PNY to control Notepad?' })).toBeVisible({ timeout: 30_000 })
   await panel.getByTestId('computer-stop').click()
   await expect(page.getByTestId('computer-surface')).toHaveCount(0)
   await expect(page.getByTestId('computer-note')).toContainText('Computer control stopped.')
@@ -380,9 +380,9 @@ test('Pause in the panel holds the agent while it works, and Stop ends it from t
 
   // The same hold as the pause shortcut, asked for with a click.
   await panel.getByTestId('computer-pause-button').click()
-  const paused = page.getByRole('alertdialog', { name: 'LU has paused' })
+  const paused = page.getByRole('alertdialog', { name: 'PNY has paused' })
   await expect(paused).toBeVisible()
-  await expect(paused).toContainText('You asked LU to wait. LU does nothing until you choose.')
+  await expect(paused).toContainText('You asked PNY to wait. PNY does nothing until you choose.')
   expect((await calls(page)).filter((c) => c.cmd === 'computer_pause')).toHaveLength(1)
   expect(await page.getByTestId('computer-surface').boundingBox()).toEqual(box)
   const before = (await fired(page)).length

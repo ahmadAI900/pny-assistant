@@ -3,7 +3,7 @@
 //! `fetch_external` nimmt jede öffentliche https-Adresse. Der Chat-Weg ist
 //! enger, und zwar hier in Rust, nicht nur im TypeScript:
 //!
-//! * Von sich aus sucht LU nur bei CivitAI, in der Comfy Registry und in den
+//! * Von sich aus sucht PNY nur bei CivitAI, in der Comfy Registry und in den
 //!   GitHub-Repos, die die Registry nennt (`api.github.com`,
 //!   `raw.githubusercontent.com`). Jede andere Adresse wird abgelehnt.
 //! * Eine Adresse, die der Nutzer selbst in seine Nachricht geschrieben hat
@@ -28,7 +28,7 @@ use super::proxy::{redact_url, ssrf_safe_fetch};
 /// Suchantwort von CivitAI mit 10 Treffern liegt weit darunter.
 pub(crate) const WORKFLOW_FETCH_MAX_BYTES: usize = 4 * 1024 * 1024;
 
-/// Hosts, die LU ohne Link des Nutzers fragt.
+/// Hosts, die PNY ohne Link des Nutzers fragt.
 const AUTO_HOSTS: &[&str] = &[
     "civitai.com",
     "civitai.red",
@@ -37,7 +37,7 @@ const AUTO_HOSTS: &[&str] = &[
     "raw.githubusercontent.com",
 ];
 
-/// Ob LU diese Adresse von sich aus abrufen darf (ohne Link des Nutzers).
+/// Ob PNY diese Adresse von sich aus abrufen darf (ohne Link des Nutzers).
 pub(crate) fn auto_fetch_allowed(raw: &str) -> Result<(), String> {
     let url = url::Url::parse(raw).map_err(|_| "That is not a valid address.".to_string())?;
     if url.scheme() != "https" {
@@ -54,7 +54,7 @@ pub(crate) fn auto_fetch_allowed(raw: &str) -> Result<(), String> {
         Ok(())
     } else {
         Err(format!(
-            "LU only searches CivitAI, the Comfy Registry and GitHub on its own, not {host}. A link from another site works when the user sends it."
+            "PNY only searches CivitAI, the Comfy Registry and GitHub on its own, not {host}. A link from another site works when the user sends it."
         ))
     }
 }

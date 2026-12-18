@@ -19,10 +19,10 @@ const USER_SENTENCES = [/^This device /, /^The document reader is not installed/
 const EXTRACT_FAILED = /^Failed to extract text from "(.*)": ([\s\S]*)$/
 
 /**
- * The file itself was gone when LU read it: the copy that iOS hands to the
+ * The file itself was gone when PNY read it: the copy that iOS hands to the
  * web view had been removed meanwhile ("The object can not be found here.",
  * WebKit's NotFoundError, iOS check of package 15, D1), or the system no
- * longer let LU read it. api/rag.ts marks it with the code file_gone; the
+ * longer let PNY read it. api/rag.ts marks it with the code file_gone; the
  * words are the fallback for an entry that was kept before that code.
  */
 const FILE_GONE = /can ?not be found|NotFoundError|NotReadableError|could not be read|not readable|permission/i
@@ -55,7 +55,7 @@ export function reasonForUser(message: string | undefined, code?: string): strin
   // then says what it says for any file it could not read.
   if (SCRIPT_ERROR.test(message)) return undefined
   // "Failed to extract text from ..." is the sentence of the desktop. On the phone the row already
-  // starts with "Failed.", so it said "Failed. Failed to extract text from "lu-test.txt": The object
+  // starts with "Failed.", so it said "Failed. Failed to extract text from "pny-test.txt": The object
   // can not be found here.", a sentence of WebKit (iOS check of package 15, D1).
   const extract = EXTRACT_FAILED.exec(message)
   if (extract) {
@@ -153,7 +153,7 @@ export function isPausedNow(entries: readonly PausedEntry[] | undefined, file: {
   return pausedOnly(entries).some((entry) => entry.name === file.name && entry.size === file.size)
 }
 
-/** The kind LU can read, from the file name, or null. */
+/** The kind PNY can read, from the file name, or null. */
 export function documentKind(name: string): 'pdf' | 'docx' | 'txt' | null {
   const ext = name.toLowerCase().split('.').pop() ?? ''
   if (ext === 'pdf' || ext === 'docx' || ext === 'txt') return ext

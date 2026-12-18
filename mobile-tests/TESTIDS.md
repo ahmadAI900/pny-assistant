@@ -63,7 +63,7 @@ Wer in der Shell eine Kennung umbenennt, laesst danach `npm run tabelle` und `np
 
 ## Testhaken
 
-Was sich von aussen nicht herstellen laesst, stellt die App im Abnahmebau selbst her: `window.__LU_TEST__`. Der Vertrag steht in der Shell, `src/mobile/dev/test-hook.ts` (Version 2, 08.10.2026). Es gibt das Objekt nur in einem Bau mit `VITE_LU_ABNAHME=1`, im Store-Paket fehlen Objekt und Datei. Der Rahmen spricht es ueber `lib/haken.mjs` an.
+Was sich von aussen nicht herstellen laesst, stellt die App im Abnahmebau selbst her: `window.__PNY_TEST__`. Der Vertrag steht in der Shell, `src/mobile/dev/test-hook.ts` (Version 2, 08.10.2026). Es gibt das Objekt nur in einem Bau mit `VITE_PNY_ABNAHME=1`, im Store-Paket fehlen Objekt und Datei. Der Rahmen spricht es ueber `lib/haken.mjs` an.
 
 | Haken | Wirkung | Der Rahmen nutzt es fuer |
 |---|---|---|
@@ -72,7 +72,7 @@ Was sich von aussen nicht herstellen laesst, stellt die App im Abnahmebau selbst
 | `openSheet(id, props?)`, `closeSheet()` | oeffnet oder schliesst ein Blatt | Sweep, Aufnahme |
 | `setSettings(patch)`, `onboardingDone(bool)` | Einstellungen setzen, Onboarding als erledigt oder offen | Ausgangslage |
 | `storePreset(preset, {reload})` | zeigt ein Store-Preset, bleibt ueber ein Neuladen | Altersabfrage je Preset |
-| `geraet({ramBytes, freeBytes})`, `geraet(null)` | taeuscht ein Geraet vor: der Arbeitsspeicher erreicht die Passrechnung auf jedem Weg, offene Seiten fragen neu (Ereignis `lu-test-device`). `null` nimmt es zurueck | "Modell zu gross" auf einem grossen Testgeraet |
+| `geraet({ramBytes, freeBytes})`, `geraet(null)` | taeuscht ein Geraet vor: der Arbeitsspeicher erreicht die Passrechnung auf jedem Weg, offene Seiten fragen neu (Ereignis `pny-test-device`). `null` nimmt es zurueck | "Modell zu gross" auf einem grossen Testgeraet |
 | `speicherVoll(bool)` | Die Geraeteauskunft meldet 0 Byte frei. Wirkt auf das, was die WebView fragt, NICHT auf die native Pruefung vor einem Download (die Antwort des Hakens nennt das in `nichtAuf`) | Fehlerfall 2 |
 | `guthabenLeer(bool)` | Zaehler auf 0, die App bekommt das Ereignis "bezahlter Aufruf abgelehnt". Braucht eine Anmeldung | Fehlerfall 6 |
 | `sitzungAblaufen()` | schreibt, was die Logik schreibt, wenn der Server das Token ablehnt. Braucht eine Anmeldung | Fehlerfall 7 |

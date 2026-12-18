@@ -4,7 +4,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
 import { openNewChat, oeffneSeitenleiste } from './support/ui'
 
 /**
- * 19.09.2026: "Ask LU anything" (der Leerzustand vor der ersten
+ * 19.09.2026: "Ask PNY anything" (der Leerzustand vor der ersten
  * Nachricht) sass zu tief statt mittig, und dieselbe Ursache traf zwei
  * weitere Leerzustaende in derselben Datei: den "New Chat"-Bildschirm mit
  * der Liste der letzten Chats (2026-09-02) und den Code-Reiter vor
@@ -19,7 +19,7 @@ import { openNewChat, oeffneSeitenleiste } from './support/ui'
  * dieser Flaeche, keine externe Referenz noetig. Bis zum 05.09.2026
  * (`b1ccb3a5c`) stand hier fuer den Chat-Zweig `justify-end`: der Block
  * sollte "wie ein Element mit dem Composer lesen". Gemessen (Playwright,
- * headless Chromium, `LU_DEV_PORT`, 19.09.2026):
+ * headless Chromium, `PNY_DEV_PORT`, 19.09.2026):
  *
  *   Lage                          1100x700   1100x1080   1440x1080
  *   Chat, lokal, Leiste zu          +26,0 %     +36,4 %     +36,4 %
@@ -129,7 +129,7 @@ test('New-Chat-Recents-Leerzustand sitzt mittig (Seitenleiste zu)', async ({ pag
   await expect(page.getByTestId('chat-session-strip')).toBeVisible()
   // F1-Fix (19.09.2026, box-gruen/n2/BERICHT.md): der Block fuer eine
   // aktive, leere Unterhaltung ist jetzt derselbe `chat-landing`-Block wie
-  // die Eingangsseite (Zeichen, "Ask LU anything", Modellname), nur MIT der
+  // die Eingangsseite (Zeichen, "Ask PNY anything", Modellname), nur MIT der
   // Recents-Liste darunter statt ohne sie. Dieselbe `measureLanding`-Funktion
   // wie fuer die anderen Faelle greift deshalb unveraendert.
   await expect(page.getByTestId('home-recent-chats')).toBeVisible()
@@ -196,7 +196,7 @@ test('F1: eine neue leere Unterhaltung bleibt sichtbar, auch aufgeklappt und nac
   await expect(page.getByTestId('chat-session-strip')).toBeVisible()
   // Sofort da, nicht erst nach einem Reiterwechsel.
   await expect(page.getByTestId('chat-landing')).toBeVisible()
-  await expect(page.getByText('Ask LU anything')).toBeVisible()
+  await expect(page.getByText('Ask PNY anything')).toBeVisible()
   // Bei aufgeklappter Seitenleiste keine zweite Chat-Liste im Hauptbereich
   // (die Liste lebt schon in der Seitenleiste, D-S06).
   await expect(page.getByTestId('home-recent-chats')).toHaveCount(0)
@@ -205,7 +205,7 @@ test('F1: eine neue leere Unterhaltung bleibt sichtbar, auch aufgeklappt und nac
   // Unterhaltung durfte den Block vorher zum Verschwinden bringen.
   await page.reload()
   await expect(page.getByTestId('chat-landing')).toBeVisible()
-  await expect(page.getByText('Ask LU anything')).toBeVisible()
+  await expect(page.getByText('Ask PNY anything')).toBeVisible()
 
   // NEGATIVKONTROLLE: sobald die erste Nachricht da ist, weicht der Block
   // dem echten Transkript (kein doppelter Leerzustand ueber einer Antwort).

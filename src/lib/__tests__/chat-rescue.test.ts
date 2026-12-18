@@ -36,7 +36,7 @@ function chat308(id: string, updatedAt: number, extra: Record<string, unknown> =
     ],
     model: 'llama3',
     systemPrompt: '',
-    mode: 'lu',
+    mode: 'pny',
     createdAt: 1,
     updatedAt,
     personaEnabled: false,

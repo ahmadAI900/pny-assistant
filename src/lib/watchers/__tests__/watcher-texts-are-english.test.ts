@@ -1,5 +1,5 @@
 // Watchers: every text a user or a model reads is English (David, 14.11.2026:
-// a notification read "LU-wächter"). The feature is "Watchers", one is a
+// a notification read "PNY-wächter"). The feature is "Watchers", one is a
 // "Watcher". German only lives in the lists that READ what a user typed
 // ("jeden Morgen", "um 18 Uhr"), and those are never shown.
 import { describe, expect, it } from 'vitest'

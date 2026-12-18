@@ -24,7 +24,7 @@ export type CharacterArea = 'left' | 'center' | 'right'
 export const CHARACTER_AREAS: readonly CharacterArea[] = ['left', 'center', 'right']
 
 /** The most characters one picture takes. More areas get too narrow for a
- *  face at the sizes LU renders, and every one costs a model pass. */
+ *  face at the sizes PNY renders, and every one costs a model pass. */
 export const MAX_CAST = 3
 
 export interface CharacterRegion {

@@ -137,7 +137,7 @@ describe('es gibt weiterhin GENAU EINEN Tastatur-Handler', () => {
   it('die Palette macht keinen zweiten auf — sie hört auf ihr Ereignis', () => {
     const palette = read('components', 'ui', 'CommandPalette.tsx')
     expect(palette).not.toMatch(/addEventListener\(\s*'keydown'/)
-    expect(palette).toContain("window.addEventListener('lu-command-palette'")
+    expect(palette).toContain("window.addEventListener('pny-command-palette'")
   })
 
   it('und der Handler ruft die Aktion über die Tabelle, nicht über eine if-Kette', () => {

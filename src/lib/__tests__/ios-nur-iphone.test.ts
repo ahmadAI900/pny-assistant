@@ -29,12 +29,12 @@ describe('nur iPhone: Quelle und eingechecktes Projekt', () => {
   })
 
   it('das eingecheckte Xcode-Projekt traegt sie in beiden Bauarten', () => {
-    const families = [...read(`${APPLE}/locally-uncensored.xcodeproj/project.pbxproj`).matchAll(/TARGETED_DEVICE_FAMILY = ([^;]+);/g)].map((m) => m[1])
+    const families = [...read(`${APPLE}/pny-assistant.xcodeproj/project.pbxproj`).matchAll(/TARGETED_DEVICE_FAMILY = ([^;]+);/g)].map((m) => m[1])
     expect(families).toEqual(['1', '1'])
   })
 
   it('keine Info.plist-Quelle setzt die Familie an der Einstellung vorbei', () => {
-    for (const p of ['src-tauri/Info.ios.plist', 'src-tauri/Info.ios.fernzugriff.plist', `${APPLE}/locally-uncensored_iOS/Info.plist`]) {
+    for (const p of ['src-tauri/Info.ios.plist', 'src-tauri/Info.ios.fernzugriff.plist', `${APPLE}/pny-assistant_iOS/Info.plist`]) {
       expect(read(p).replace(/<!--[\s\S]*?-->/g, ''), p).not.toContain('UIDeviceFamily')
     }
   })
@@ -61,11 +61,11 @@ describe.skipIf(process.platform !== 'darwin')('nur iPhone: die Paketpruefungen 
   const temps: string[] = []
   afterAll(() => temps.forEach((dir) => rmSync(dir, { recursive: true, force: true })))
   function app(families: number[] | null): string {
-    const dir = join(mkdtempSync(join(tmpdir(), 'lu-familie-')), 'LU.app')
+    const dir = join(mkdtempSync(join(tmpdir(), 'pny-familie-')), 'PNY.app')
     temps.push(dirname(dir))
     mkdirSync(dir)
     const family = families ? `\t<key>UIDeviceFamily</key>\n\t<array>\n${families.map((n) => `\t\t<integer>${n}</integer>`).join('\n')}\n\t</array>\n` : ''
-    writeFileSync(join(dir, 'Info.plist'), `<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0">\n<dict>\n\t<key>CFBundleExecutable</key>\n\t<string>LU</string>\n${family}</dict>\n</plist>\n`)
+    writeFileSync(join(dir, 'Info.plist'), `<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0">\n<dict>\n\t<key>CFBundleExecutable</key>\n\t<string>PNY</string>\n${family}</dict>\n</plist>\n`)
     return dir
   }
   const paket = (dir: string) => {
@@ -82,7 +82,7 @@ describe.skipIf(process.platform !== 'darwin')('nur iPhone: die Paketpruefungen 
 
   it('pruefe-ios-ipa.sh: 1 und 2 ist ein Fund, den das Skript englisch nennt', () => {
     const run = (dir: string) => {
-      const r = spawnSync('/bin/bash', [join(root, 'scripts/mobile/release/pruefe-ios-ipa.sh'), '3.0.7', '30007001', 'ABCDE12345', 'com.example.lu', dir], { encoding: 'utf8' })
+      const r = spawnSync('/bin/bash', [join(root, 'scripts/mobile/release/pruefe-ios-ipa.sh'), '3.0.7', '30007001', 'ABCDE12345', 'com.example.pny', dir], { encoding: 'utf8' })
       return { status: r.status, out: `${r.stdout}${r.stderr}` }
     }
     const both = run(app([1, 2]))

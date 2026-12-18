@@ -368,7 +368,7 @@ export async function buildSubAgentGates(run?: AgentRunContext): Promise<SubAgen
       perm.getEffectivePermissions(convId ?? undefined),
       {},
     )
-    // 314: LU's approval guard in Rust is folded in (lib/agent-core/agent-approval).
+    // 314: PNY's approval guard in Rust is folded in (lib/agent-core/agent-approval).
     const { guardLevel } = await import('../../lib/agent-core/agent-approval')
     const { ruleScope } = await import('../../stores/commandRulesStore')
     const { getActiveWorkspace } = await import('../agent-context')
@@ -524,7 +524,7 @@ export async function defaultSubAgentRunner(
   // (acceptance on Android with 8 GB, B6: no sub-agent ever ran).
   const wahl = chooseSubAgentModel(options.model, activeModel, store.models, {
     singleSlot: singleModelSlot(),
-    isCloud: (name) => getProviderIdFromModel(name) === 'lu-cloud',
+    isCloud: (name) => getProviderIdFromModel(name) === 'pny-cloud',
   })
   if (wahl.missing) {
     const da = store.models.slice(0, 6).map((m) => m.name).join(', ')
@@ -781,7 +781,7 @@ export async function defaultSubAgentRunner(
     // so zipping by index gives every tool message the correct tool_call_id,
     // even when the turn fired the same tool twice. The previous find-by-name
     // matched the FIRST call for both duplicates, leaving the second call's id
-    // with no result; strict OpenAI-compatible providers (lu-cloud,
+    // with no result; strict OpenAI-compatible providers (pny-cloud,
     // openai, anthropic) then 400/422'd on the next turn and delegate_task
     // aborted. The main loop already handles this the same way (useCodex.ts).
     results.forEach((r, i) => {
@@ -829,7 +829,7 @@ async function resolveSubAgentLane(model: string | undefined): Promise<RunLane> 
   // then reports it without sending anything.
   const subAgentModel = chooseSubAgentModel(model, modelStoreState.activeModel, modelStoreState.models, {
     singleSlot: singleModelSlot(),
-    isCloud: (name) => getProviderIdFromModel(name) === 'lu-cloud',
+    isCloud: (name) => getProviderIdFromModel(name) === 'pny-cloud',
   }).model ?? modelStoreState.activeModel
   return subAgentModel ? laneOf(subAgentModel, currentLaneFacts()) : 'cloud'
 }

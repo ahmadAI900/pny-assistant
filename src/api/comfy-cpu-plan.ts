@@ -19,10 +19,10 @@ const STATS_LIMIT_MS = 4_000
 const GIB = 1024 ** 3
 
 export interface ComfyCpuFacts {
-  /** ComfyUI renders on the processor: LU started it with --cpu, or ComfyUI
+  /** ComfyUI renders on the processor: PNY started it with --cpu, or ComfyUI
    *  itself reports the processor as its only device. */
   onCpu: boolean
-  /** The processor answer came from ComfyUI, not from LU's own start. */
+  /** The processor answer came from ComfyUI, not from PNY's own start. */
   reportedByComfy: boolean
   ram: Ram | null
 }
@@ -37,7 +37,7 @@ export async function readComfyStats(): Promise<unknown> {
   }
 }
 
-/** Pure: LU's own start record and ComfyUI's answer, together. */
+/** Pure: PNY's own start record and ComfyUI's answer, together. */
 export function combineCpuFacts(startedCpu: boolean, stats: unknown): ComfyCpuFacts {
   const reported = statsSayCpu(stats) === true
   return { onCpu: startedCpu || reported, reportedByComfy: reported && !startedCpu, ram: statsRam(stats) }

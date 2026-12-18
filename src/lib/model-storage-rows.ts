@@ -27,26 +27,26 @@ export interface LmStudioModelDir {
  *
  * A14 review 4: it is named for what it IS, not as an "auto" anything. There
  * is no detection going on and nothing is derived from the active provider;
- * an empty field simply means LU uses the folder it owns. Saying "auto" there
+ * an empty field simply means PNY uses the folder it owns. Saying "auto" there
  * next to a paragraph about four folder levels invited the reading that the
  * four levels apply to this folder, and they do not: the app folder is walked
  * two levels deep (MAX_SCAN_DEPTH), the folder the user names four
  * (MAX_CUSTOM_SCAN_DEPTH). The paragraph carries both depths now, so this one
  * only has to name the folder.
  */
-export function luEngineFolderPlaceholder(autoDir: string | null | undefined): string {
+export function pnyEngineFolderPlaceholder(autoDir: string | null | undefined): string {
   const dir = (autoDir ?? '').trim()
   // Only the folder, not the sentence: the paragraph above already says what
   // an empty field means, and printing that twice made the placeholder read
   // like a second, different rule (second review).
-  return dir ? `LU's own folder: ${dir}` : "LU's own folder"
+  return dir ? `PNY's own folder: ${dir}` : "PNY's own folder"
 }
 
 /** The role line under the LM Studio row. */
 export function lmStudioFolderNote(dir: LmStudioModelDir | null | undefined): string {
   if (!dir) return ''
   if (!dir.installed) return 'LM Studio is not installed.'
-  return 'LM Studio manages this folder. LU reads it through LM Studio when LM Studio is your chat provider.'
+  return 'LM Studio manages this folder. PNY reads it through LM Studio when LM Studio is your chat provider.'
 }
 
 /**
@@ -54,7 +54,7 @@ export function lmStudioFolderNote(dir: LmStudioModelDir | null | undefined): st
  *
  * Installed with no folder yet is a real state (LM Studio present, no model
  * downloaded), and it must not print an invented path: this row is read-only
- * precisely because LU does not own that folder.
+ * precisely because PNY does not own that folder.
  */
 export function lmStudioFolderPath(dir: LmStudioModelDir | null | undefined): string {
   return (dir?.path ?? '') || ''
@@ -62,7 +62,7 @@ export function lmStudioFolderPath(dir: LmStudioModelDir | null | undefined): st
 
 /**
  * Folders macOS gates behind a consent dialog. The user gets asked once, by
- * the system, the first time LU walks one of them. Nothing here prevents that
+ * the system, the first time PNY walks one of them. Nothing here prevents that
  * dialog, and nothing may: it is the operating system asking on the user's
  * behalf. The panel just stops it from arriving as a surprise.
  *

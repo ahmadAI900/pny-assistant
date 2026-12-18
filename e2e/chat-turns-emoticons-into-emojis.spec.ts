@@ -15,7 +15,7 @@ async function boot(page: Page) {
   await page.goto('/')
   await expect(page.getByRole('button', { name: 'Settings' })).toBeVisible()
   await openNewChat(page)
-  const field = page.locator('textarea[data-lu-composer]')
+  const field = page.locator('textarea[data-pny-composer]')
   await field.click()
   return field
 }

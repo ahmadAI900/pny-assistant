@@ -117,12 +117,12 @@ describe('die Karte vor einem Aufruf', () => {
   })
 
   it('Ask: python im Testordner draussen fragt', async () => {
-    const card = await reachCardFor('shell_execute', { command: 'python3 /Users/t/Desktop/lu-test/hello.py' }, run, ASK)
-    expect(card?.outside).toEqual(['/Users/t/Desktop/lu-test/hello.py'])
+    const card = await reachCardFor('shell_execute', { command: 'python3 /Users/t/Desktop/pny-test/hello.py' }, run, ASK)
+    expect(card?.outside).toEqual(['/Users/t/Desktop/pny-test/hello.py'])
   })
 
   it('Auto: harmloses draussen ohne Karte, Loeschen und Systemordner mit', async () => {
-    expect(await reachCardFor('shell_execute', { command: 'python3 /Users/t/Desktop/lu-test/hello.py' }, run, AUTO)).toBeNull()
+    expect(await reachCardFor('shell_execute', { command: 'python3 /Users/t/Desktop/pny-test/hello.py' }, run, AUTO)).toBeNull()
     expect((await reachCardFor('shell_execute', { command: 'rm -rf /Users/t/Desktop/old' }, run, AUTO))?.risks).toContain('outside-change')
     expect((await reachCardFor('file_write', { path: '/usr/local/x.conf', content: '' }, run, AUTO))?.risks).toContain('system')
     expect((await reachCardFor('file_write', { path: '/Users/t/Desktop/exists.txt', content: '' }, run, AUTO))?.risks).toContain('outside-change')

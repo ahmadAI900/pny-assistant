@@ -68,23 +68,23 @@ export interface DevSwitches {
   /**
    * Pretend to be this device in the fit calculation, in the text form of
    * parseDeviceOverride (lib/device-fit.ts): "ios:6", "android:8", "iPhone15,4".
-   * From ?device= or from localStorage `lu-mobile-device`. Only with devPages.
+   * From ?device= or from localStorage `pny-mobile-device`. Only with devPages.
    */
   device?: string | null
 }
 
-export const DEV_PAGES_KEY = 'lu-mobile-dev'
-export const DEV_DEVICE_KEY = 'lu-mobile-device'
+export const DEV_PAGES_KEY = 'pny-mobile-dev'
+export const DEV_DEVICE_KEY = 'pny-mobile-device'
 
 /**
  * May this build show the developer pages at all. True on the developer
- * server and in an acceptance build (VITE_LU_ABNAHME=1). In a store build it
+ * server and in an acceptance build (VITE_PNY_ABNAHME=1). In a store build it
  * is false, and then neither `?dev=1` nor the key in localStorage opens them
  * (review N11): what a customer installs has no door into /dev.
  */
 export function buildAllowsDevPages(): boolean {
   try {
-    return import.meta.env.DEV === true || import.meta.env.VITE_LU_ABNAHME === '1'
+    return import.meta.env.DEV === true || import.meta.env.VITE_PNY_ABNAHME === '1'
   } catch {
     return false
   }

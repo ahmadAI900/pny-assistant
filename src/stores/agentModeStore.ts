@@ -125,7 +125,7 @@ export const useAgentModeStore = create<AgentModeState>()(
       },
     }),
     {
-      name: 'locally-uncensored-agent-mode',
+      name: 'pny-assistant-agent-mode',
       storage: safeJSONStorage(),
     }
   )

@@ -132,7 +132,7 @@ function RateControl({ row, open, tabbable, popId, onToggle }: {
       <button
         ref={buttonRef}
         type="button"
-        className="lu-picker-rate-btn"
+        className="pny-picker-rate-btn"
         tabIndex={tabbable ? 0 : -1}
         data-model-rate
         // The row's name stays out of the label on purpose: the row already
@@ -153,7 +153,7 @@ function RateControl({ row, open, tabbable, popId, onToggle }: {
           role="tooltip"
           data-model-rate
           data-testid="model-rate-popover"
-          className="lu-picker-rate"
+          className="pny-picker-rate"
           style={lage.style}
         >
           {row.free ? (
@@ -294,7 +294,7 @@ export function CloudModelPicker({
         if (rate && !(e.target as HTMLElement).closest('[data-model-rate]')) setRate(null)
       }}
     >
-      <div className="lu-picker-search">
+      <div className="pny-picker-search">
         <Search size={13} aria-hidden="true" />
         <input
           ref={inputRef}
@@ -315,7 +315,7 @@ export function CloudModelPicker({
         {query && (
           <button
             type="button"
-            className="lu-picker-text-btn"
+            className="pny-picker-text-btn"
             onClick={() => { narrow({ query: '' }); inputRef.current?.focus() }}
           >
             Clear
@@ -326,15 +326,15 @@ export function CloudModelPicker({
       {notes.map((note) => (
         <div
           key={note.testId}
-          className={`lu-picker-note${note.tone === 'error' ? ' is-err' : ''}`}
+          className={`pny-picker-note${note.tone === 'error' ? ' is-err' : ''}`}
           data-tone={note.tone}
         >
-          <span className={`lu-picker-dot ${note.tone === 'error' ? 'is-err' : 'is-accent'}`} />
+          <span className={`pny-picker-dot ${note.tone === 'error' ? 'is-err' : 'is-accent'}`} />
           <span data-testid={note.testId}>{note.text}</span>
           {note.onDismiss && (
             <button
               type="button"
-              className="lu-picker-text-btn"
+              className="pny-picker-text-btn"
               onClick={note.onDismiss}
               aria-label="Dismiss"
               title="Dismiss"
@@ -346,14 +346,14 @@ export function CloudModelPicker({
       ))}
 
       {chips.length > 0 && (
-        <div className="lu-picker-chips" role="group" aria-label="Narrow the list">
+        <div className="pny-picker-chips" role="group" aria-label="Narrow the list">
           {chips.map((f) => {
             const Icon = FILTER_ICON[f]
             return (
               <button
                 key={f}
                 type="button"
-                className="lu-picker-chip"
+                className="pny-picker-chip"
                 aria-pressed={filters.has(f)}
                 data-chip={f}
                 onClick={() => toggleFilter(f)}
@@ -367,7 +367,7 @@ export function CloudModelPicker({
       )}
 
       {rows.some((r) => r.context !== null) && (
-        <div className="lu-picker-cap" aria-hidden="true">
+        <div className="pny-picker-cap" aria-hidden="true">
           <span>Model</span>
           <span>Context</span>
         </div>
@@ -378,12 +378,12 @@ export function CloudModelPicker({
         id={`${uid}-list`}
         role="listbox"
         aria-label="Models"
-        className="lu-picker-list"
+        className="pny-picker-list"
         onScroll={(e) => {
           // The rates follow their question mark while the list scrolls, and
           // go away once that row has left the list's window.
           if (!rate) return
-          const button = e.currentTarget.querySelector('.lu-picker-rate-btn[aria-expanded="true"]')
+          const button = e.currentTarget.querySelector('.pny-picker-rate-btn[aria-expanded="true"]')
           if (!button) return
           const list = e.currentTarget.getBoundingClientRect()
           const b = button.getBoundingClientRect()
@@ -393,7 +393,7 @@ export function CloudModelPicker({
         {loading && rows.length === 0 && <ModelPickerSkeleton />}
         {!loading && rows.length === 0 && empty}
         {rows.length > 0 && visible.length === 0 && (
-          <p className="lu-picker-empty" data-testid="model-picker-no-match">
+          <p className="pny-picker-empty" data-testid="model-picker-no-match">
             No models match. Clear the search or a tag.
           </p>
         )}
@@ -401,7 +401,7 @@ export function CloudModelPicker({
         {groups.map((group) => (
           <div key={group.family ?? 'all'} role="presentation">
             {group.family && (
-              <div className="lu-picker-head" role="presentation" data-family={group.family}>
+              <div className="pny-picker-head" role="presentation" data-family={group.family}>
                 <b>{group.family}</b>
                 {/* One mark for the whole group, none on its rows. */}
                 {group.family === STATEMENT_MARK_LABEL && <BetaMark feature="direct-models" />}
@@ -416,7 +416,7 @@ export function CloudModelPicker({
               const ctx = row.context
               const lead = (
                 <>
-                  <span className="lu-picker-name">
+                  <span className="pny-picker-name">
                     {highlightParts(row.label, tokens).map((part, i) =>
                       part.hit ? <mark key={i}>{part.text}</mark> : <span key={i}>{part.text}</span>)}
                   </span>
@@ -428,7 +428,7 @@ export function CloudModelPicker({
                   />
                   {row.chatOnly && (
                     <span
-                      className="t-micro lu-picker-tag"
+                      className="t-micro pny-picker-tag"
                       title="This model does not support tool calling, so Agent and Code mode cannot use it"
                       data-mark="chat-only"
                     >
@@ -450,14 +450,14 @@ export function CloudModelPicker({
                   role="option"
                   aria-selected={isActive}
                   data-cursor={at === cursor}
-                  className="lu-picker-row"
+                  className="pny-picker-row"
                   title={displayModelName(row.name)}
                   onMouseMove={() => { if (at !== cursor) setMoved(at) }}
                 >
                   <button
                     type="button"
                     tabIndex={-1}
-                    className="lu-picker-pick"
+                    className="pny-picker-pick"
                     aria-current={isActive ? 'true' : undefined}
                     onClick={() => onPick(row.model)}
                   >
@@ -466,20 +466,20 @@ export function CloudModelPicker({
                          on purpose no tag, because it is no mark. It stands
                          after the name where the row has the room and under
                          it where it has not, so neither is cut. */
-                      <span className="lu-picker-lead">
+                      <span className="pny-picker-lead">
                         {lead}
-                        <span className="lu-picker-quiet" title={LIMITED_CAPACITY_TITLE} data-note="limited-capacity">
+                        <span className="pny-picker-quiet" title={LIMITED_CAPACITY_TITLE} data-note="limited-capacity">
                           {LIMITED_CAPACITY_LABEL}
                         </span>
                       </span>
                     ) : row.quietNote ? (
-                      <span className="lu-picker-lead">
+                      <span className="pny-picker-lead">
                         {lead}
-                        <span className="lu-picker-quiet" data-note="quiet">{row.quietNote}</span>
+                        <span className="pny-picker-quiet" data-note="quiet">{row.quietNote}</span>
                       </span>
                     ) : lead}
-                    <span className="lu-picker-fill" />
-                    <span className="lu-picker-icons">
+                    <span className="pny-picker-fill" />
+                    <span className="pny-picker-icons">
                       <span title={row.vision ? 'Reads images' : undefined} data-icon={row.vision ? 'vision' : undefined}>
                         {row.vision && <Eye size={14} aria-label="Reads images" />}
                       </span>
@@ -493,7 +493,7 @@ export function CloudModelPicker({
                     </span>
                     {/* Only a context window the server stated is printed. A
                         model nobody stated one for keeps the cell empty. */}
-                    <span className="lu-picker-num" title={ctx === null ? undefined : contextTitle(ctx)} data-context>
+                    <span className="pny-picker-num" title={ctx === null ? undefined : contextTitle(ctx)} data-context>
                       {ctx === null ? '' : formatContextWindow(ctx)}
                     </span>
                   </button>
@@ -501,7 +501,7 @@ export function CloudModelPicker({
                   {/* No rates from the server and no free allowance: nothing
                       true to show, so no question mark. The slot keeps its
                       width, the context column stays in line. */}
-                  <span className="lu-picker-rate-anchor">
+                  <span className="pny-picker-rate-anchor">
                     {(row.rates || row.free) && (
                       <RateControl
                         row={row}
@@ -519,7 +519,7 @@ export function CloudModelPicker({
         ))}
       </div>
 
-      <div className="lu-picker-foot">
+      <div className="pny-picker-foot">
         <span data-testid="model-picker-count" title={CLOUD_MODE_LIST_NOTE}>
           {visible.length === rows.length
             ? `${rows.length} cloud ${rows.length === 1 ? 'model' : 'models'}`
@@ -535,7 +535,7 @@ export function CloudModelPicker({
             {hiddenForCode} hidden, no tool calling
           </span>
         )}
-        <span className="lu-picker-keys" aria-hidden="true">
+        <span className="pny-picker-keys" aria-hidden="true">
           <kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>Enter</kbd><kbd>Esc</kbd>
         </span>
       </div>

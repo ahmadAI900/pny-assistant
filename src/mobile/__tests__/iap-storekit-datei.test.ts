@@ -15,7 +15,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const APPLE = path.resolve(__dirname, '..', '..', '..', 'src-tauri', 'gen', 'apple')
-const FILE = path.join(APPLE, 'StoreKit', 'LU-Beispiel.storekit')
+const FILE = path.join(APPLE, 'StoreKit', 'PNY-Beispiel.storekit')
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -53,7 +53,7 @@ describe('the StoreKit configuration file', () => {
   it('no scheme and no project file names it: the release never runs against a played store', () => {
     const schemes = walk(APPLE).filter((file) => file.endsWith('.xcscheme'))
     expect(schemes.length).toBeGreaterThan(0)
-    for (const file of [...schemes, path.join(APPLE, 'locally-uncensored.xcodeproj', 'project.pbxproj'), path.join(APPLE, 'ExportOptions.plist')]) {
+    for (const file of [...schemes, path.join(APPLE, 'pny-assistant.xcodeproj', 'project.pbxproj'), path.join(APPLE, 'ExportOptions.plist')]) {
       const text = fs.readFileSync(file, 'utf8')
       expect(text, path.basename(file)).not.toMatch(/storekit/i)
       expect(text, path.basename(file)).not.toMatch(/StoreKitConfigurationFileReference/)

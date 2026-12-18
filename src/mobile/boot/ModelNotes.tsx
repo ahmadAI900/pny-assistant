@@ -2,7 +2,7 @@
  * Says it when the app changed the chat model by itself.
  *
  * The logic layer announces such a change into one store
- * (stores/luEngineSwitchStore.ts): the chosen model left the list and another
+ * (stores/pnyEngineSwitchStore.ts): the chosen model left the list and another
  * one took its place, or the engine could not start with it. On the desktop a
  * line in the model menu shows the sentence. The phone has no such line in
  * the frame, so the shell shows it as a toast, once per announcement, and
@@ -18,7 +18,7 @@
  * user comes to such a page.
  */
 import { useEffect } from 'react'
-import { useLuEngineSwitchStore } from '../../stores/luEngineSwitchStore'
+import { usePnyEngineSwitchStore } from '../../stores/pnyEngineSwitchStore'
 import { useNavStore } from '../nav/store'
 import { toast, useToastStore } from '../ui/Toast'
 
@@ -39,13 +39,13 @@ export function pageSaysTheFailure(root: ParentNode = document): boolean {
 }
 
 export function ModelNotes() {
-  const note = useLuEngineSwitchStore((s) => s.note)
-  const tone = useLuEngineSwitchStore((s) => s.tone)
-  const generation = useLuEngineSwitchStore((s) => s.generation)
+  const note = usePnyEngineSwitchStore((s) => s.note)
+  const tone = usePnyEngineSwitchStore((s) => s.tone)
+  const generation = usePnyEngineSwitchStore((s) => s.generation)
 
   useEffect(() => {
     if (!note) return
-    useLuEngineSwitchStore.getState().alsGesehenMarkieren()
+    usePnyEngineSwitchStore.getState().alsGesehenMarkieren()
     if (tone === 'error' && pageSaysTheFailure()) return
     toast(note, { tone: tone === 'error' ? 'error' : 'default', testid: NOTE_TOAST })
     // generation: the same sentence announced twice is two announcements.

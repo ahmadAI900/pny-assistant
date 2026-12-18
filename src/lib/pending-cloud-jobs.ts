@@ -33,7 +33,7 @@
 
 import { isMobile } from './device-kind'
 
-export const PENDING_CLOUD_JOBS_KEY = 'lu-pending-cloud-jobs'
+export const PENDING_CLOUD_JOBS_KEY = 'pny-pending-cloud-jobs'
 
 /** More entries than this are never kept, the oldest go first. */
 export const PENDING_CLOUD_JOBS_CAP = 40
@@ -66,7 +66,7 @@ export interface PendingCloudJob {
   item?: Record<string, unknown>
 }
 
-export const CLOUD_SUBMIT_INTENTS_KEY = 'lu-cloud-submit-intents'
+export const CLOUD_SUBMIT_INTENTS_KEY = 'pny-cloud-submit-intents'
 
 /** A submit that left the phone and whose answer has not been read yet. */
 export interface CloudSubmitIntent {

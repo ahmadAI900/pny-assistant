@@ -1,4 +1,4 @@
-"""Tests of LU's TripoSR runner on a small grid, without the model.
+"""Tests of PNY's TripoSR runner on a small grid, without the model.
 
 Run with the engine's venv (it has numpy, scikit-image, trimesh, Pillow):
 

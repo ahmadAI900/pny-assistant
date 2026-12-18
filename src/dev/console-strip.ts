@@ -1,7 +1,7 @@
 /**
  * §1.6 — `console.log/info/debug` aus dem PRODUKTIONS-Build entfernen,
  * `warn`/`error` behalten. Der Entscheidungs- und Rechenteil des
- * vite-Plugins `lu-strip-console`, ohne vite.
+ * vite-Plugins `pny-strip-console`, ohne vite.
  *
  * Warum von Hand statt per Minifier-Option: das vite 8 hier ist rolldown-basiert
  * und benutzt den oxc-Minifier — der alte `esbuild: { drop, pure }`-Block war

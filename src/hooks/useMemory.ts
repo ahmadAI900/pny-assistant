@@ -98,8 +98,8 @@ const RESOLUTION_TOP_K = 3
  * the write-decision resolution alike, so no hook, listener or background job
  * has to remember them. Adding a caller cannot add a silent cloud call.
  *
- * lu-cloud without the opt-in → null → no request leaves the app.
- * lu-cloud with the opt-in → the cheapest catalogue model, not the active one.
+ * pny-cloud without the opt-in → null → no request leaves the app.
+ * pny-cloud with the opt-in → the cheapest catalogue model, not the active one.
  * Local / BYOK → the active model, ungated, exactly as before.
  */
 function resolveSilentCall(
@@ -121,7 +121,7 @@ function resolveSilentCall(
  * below inherits it without a line of its own.
  *
  * Used by:
- *  - useMemory().extractAndSave (LU chat)
+ *  - useMemory().extractAndSave (PNY chat)
  *  - useAgentChat (agent loop)
  *  - useCodex (codex loop)
  *  - AppShell.tsx remote-chat-message listener (Remote chats)
@@ -211,7 +211,7 @@ export async function extractMemoriesFromPair(
     if (isCloud && !memState.settings.autoExtractInAllModes) return
 
     // Cost gate + cheapest suitable model (plan A7). Null = this call is not
-    // allowed to happen at all; on lu-cloud without the opt-in that is the
+    // allowed to happen at all; on pny-cloud without the opt-in that is the
     // default, and the turn ends here with no request on the wire.
     const call = resolveSilentCall(activeModel)
     if (!call) return
@@ -272,7 +272,7 @@ export async function extractMemoriesFromPair(
     // quit) reached a QUEUED extraction (pulls it out of the waiting room,
     // it never runs) but not a running one: the stream kept going to
     // completion after the user believed they had signed out, on a silent
-    // model call that still bills lu-cloud. A real `AbortController` closes
+    // model call that still bills pny-cloud. A real `AbortController` closes
     // that: `abort()` cancels the in-flight fetch, the `for await` loop below
     // sees its `AbortError`, and the outer `catch` already swallows every
     // extraction failure (silent by contract, always was).

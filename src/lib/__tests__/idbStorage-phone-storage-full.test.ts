@@ -154,11 +154,11 @@ describe('a full phone, writing', () => {
     const data: Record<string, string> = {}
     const { idb, idbStorage, retryFailedStorageWrites } = await load(data)
     idb.state.full = true
-    await idbStorage.setItem('lu-mobile-first-question', '{"chatId":"a"}')
+    await idbStorage.setItem('pny-mobile-first-question', '{"chatId":"a"}')
     idb.state.full = false
-    await idbStorage.removeItem('lu-mobile-first-question')
+    await idbStorage.removeItem('pny-mobile-first-question')
     await retryFailedStorageWrites()
-    expect('lu-mobile-first-question' in data).toBe(false)
+    expect('pny-mobile-first-question' in data).toBe(false)
   })
 
   // The e2e run of the whole chat suite found it: the record of a question failed to write on a full phone, was
@@ -167,9 +167,9 @@ describe('a full phone, writing', () => {
     const data: Record<string, string> = {}
     const { idb, idbStorage, health } = await load(data)
     idb.state.full = true
-    await idbStorage.setItem('lu-mobile-first-question', '{"chatId":"a"}')
-    expect(health.storageWriteFailures().map((f) => f.key)).toEqual(['lu-mobile-first-question'])
-    await idbStorage.removeItem('lu-mobile-first-question')
+    await idbStorage.setItem('pny-mobile-first-question', '{"chatId":"a"}')
+    expect(health.storageWriteFailures().map((f) => f.key)).toEqual(['pny-mobile-first-question'])
+    await idbStorage.removeItem('pny-mobile-first-question')
     expect(health.storageWriteFailures()).toEqual([])
   })
 
@@ -177,18 +177,18 @@ describe('a full phone, writing', () => {
     const data: Record<string, string> = {}
     const { idb, idbStorage, retryFailedStorageWrites, dropPendingStorageWrite, health } = await load(data)
     idb.state.full = true
-    await idbStorage.setItem('lu-mobile-first-question', '{"chatId":"a"}')
+    await idbStorage.setItem('pny-mobile-first-question', '{"chatId":"a"}')
     await idbStorage.setItem(KEY, WITH_NEW)
     // Another record than the one meant stays.
-    expect(dropPendingStorageWrite('lu-mobile-first-question', (value) => value.includes('"b"'))).toBe(false)
-    expect(health.storageWriteFailures().map((f) => f.key).sort()).toEqual([KEY, 'lu-mobile-first-question'].sort())
-    expect(dropPendingStorageWrite('lu-mobile-first-question', (value) => value.includes('"a"'))).toBe(true)
+    expect(dropPendingStorageWrite('pny-mobile-first-question', (value) => value.includes('"b"'))).toBe(false)
+    expect(health.storageWriteFailures().map((f) => f.key).sort()).toEqual([KEY, 'pny-mobile-first-question'].sort())
+    expect(dropPendingStorageWrite('pny-mobile-first-question', (value) => value.includes('"a"'))).toBe(true)
     expect(health.storageWriteFailures().map((f) => f.key)).toEqual([KEY])
     // Nothing waits under a key that never failed.
     expect(dropPendingStorageWrite('never-written')).toBe(false)
     idb.state.full = false
     await retryFailedStorageWrites()
-    expect('lu-mobile-first-question' in data).toBe(false)
+    expect('pny-mobile-first-question' in data).toBe(false)
     expect(data[KEY]).toBe(WITH_NEW)
     expect(health.storageWriteFailures()).toEqual([])
   })
@@ -381,7 +381,7 @@ describe('a full phone, room again: the notice goes when the write is confirmed 
     expect(await retryFailedStorageWrites()).toBe(0)
     expect(health.storageWriteFailures()).toEqual([])
     // The confirmation is a strict write behind the value, then the value read back.
-    expect(data['lu-flush-marker']).toBeDefined()
+    expect(data['pny-flush-marker']).toBeDefined()
   })
 
   // Check Android package 11, N6b rest: a kill 1 to 2 s after the room came back lost chat and message (5 of 7).
@@ -396,7 +396,7 @@ describe('a full phone, room again: the notice goes when the write is confirmed 
     idb.state.onPut = (k) => { order.push(k) }
     expect(await retryFailedStorageWrites()).toBe(1)
     // The chat, then right behind it the strict flush write, in the same run: no settle in between.
-    expect(order).toEqual([KEY, 'lu-flush-marker'])
+    expect(order).toEqual([KEY, 'pny-flush-marker'])
     // Honest all the same: not yet confirmed, the notice stays.
     expect(health.storageIsLosingData()).toBe(true)
     await sleep(80)
@@ -412,7 +412,7 @@ describe('a full phone, room again: the notice goes when the write is confirmed 
     idb.state.full = false
     // The row is changed behind our back between the commit and the read back (the engine did not keep it).
     idb.state.onPut = (k) => {
-      if (k === 'lu-flush-marker') { data[KEY] = OLD; idb.state.onPut = null }
+      if (k === 'pny-flush-marker') { data[KEY] = OLD; idb.state.onPut = null }
     }
     expect(await retryFailedStorageWrites()).toBe(1)
     expect(health.storageIsLosingData()).toBe(true)

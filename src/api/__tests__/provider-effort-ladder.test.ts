@@ -34,7 +34,7 @@ import type { ProviderConfig } from '../providers/types'
 
 function makeConfig(overrides: Partial<ProviderConfig> = {}): ProviderConfig {
   return {
-    id: 'lu-cloud',
+    id: 'pny-cloud',
     name: 'LU Cloud',
     enabled: true,
     baseUrl: 'https://lu-labs.ai/api/inference/v1',
@@ -298,7 +298,7 @@ describe('the catalogue carries the ladder from the server to the composer', () 
       new Response(JSON.stringify({
         object: 'list',
         data: [{
-          id: 'zai-org/GLM-5.3', object: 'model', owned_by: 'lu-labs', name: 'GLM 5.3',
+          id: 'zai-org/GLM-5.3', object: 'model', owned_by: 'pny-labs', name: 'GLM 5.3',
           context_length: 1_048_576, input_modalities: ['text'], think: 'always',
           supports_tools: true,
           reasoning_effort_levels: ['low', 'medium', 'high', 'max'],

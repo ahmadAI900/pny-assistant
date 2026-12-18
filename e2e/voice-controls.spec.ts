@@ -10,7 +10,7 @@ import { appModules, type AppWindow } from './support/ui'
  * is voice-session-live.spec.ts.
  */
 
-const SHOTS = process.env.LU_VOICE_SHOTS
+const SHOTS = process.env.PNY_VOICE_SHOTS
 
 type Calls = Array<{ cmd: string; on?: boolean }>
 
@@ -117,7 +117,7 @@ test('Where it may work: the narrowest level first, the sandbox locked with its 
   await expect(menu.getByRole('menuitemradio', { name: /Workspace only/ })).toHaveAttribute('aria-checked', 'true')
   const sandbox = menu.getByTestId('voice-scope-sandbox')
   await expect(sandbox).toHaveAttribute('aria-disabled', 'true')
-  await expect(sandbox).toContainText('LU cannot run commands in an isolated environment')
+  await expect(sandbox).toContainText('PNY cannot run commands in an isolated environment')
   if (SHOTS) await page.waitForTimeout(500)
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/n2-where-it-may-work.png` })
   await sandbox.click({ force: true })

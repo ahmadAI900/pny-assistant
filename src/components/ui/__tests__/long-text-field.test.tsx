@@ -22,7 +22,7 @@ function Harness({ initial }: { initial: string }) {
 
 describe('the long text field', () => {
   it('drags taller (resize-y) and opens with its kept height', () => {
-    localStorage.setItem('lu-long-text-height:t', '420')
+    localStorage.setItem('pny-long-text-height:t', '420')
     render(<Harness initial="x" />)
     const field = screen.getByTestId('f') as HTMLTextAreaElement
     expect(field.className).toMatch(/resize-y/)

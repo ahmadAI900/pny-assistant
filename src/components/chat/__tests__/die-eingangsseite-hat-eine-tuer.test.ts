@@ -82,7 +82,7 @@ describe('D-S02: die Eingangsseite sagt, wo man ist und was zu tun ist', () => {
   })
 
   it('und er traegt das eine Primaer-Rezept, nicht ein eigenes', () => {
-    expect(VIEW_CODE).toMatch(/onClick=\{landing\.cta\.run\}\s+className="lu-primary lu-control/)
+    expect(VIEW_CODE).toMatch(/onClick=\{landing\.cta\.run\}\s+className="pny-primary pny-control/)
   })
 
   it('im Cloud-Modus fuehrt er nirgendwohin und wird deshalb nicht gezeigt', () => {
@@ -99,7 +99,7 @@ describe('D-S02: die Eingangsseite sagt, wo man ist und was zu tun ist', () => {
 describe('D-S02/D-A9: das Zeichen ist da und ist sichtbar', () => {
   it('Vektorfassung, nicht das 512px-PNG', () => {
     expect(VIEW_CODE).toContain('src={MONOGRAM}')
-    expect(VIEW).not.toContain('LU-monogram-bw.png')
+    expect(VIEW).not.toContain('PNY-monogram-bw.png')
   })
 
   it('56px statt 46px, und nicht mehr auf opacity-20', () => {
@@ -130,10 +130,10 @@ describe('D-S05: der Block sitzt mittig, in jeder Lage (19.09.2026)', () => {
   })
 
   it('und liegt in derselben Spalte wie Transkript und Composer', () => {
-    // --lu-measure ist die EINE Messgroesse (D-A1). Ein eigener max-w-Wert
+    // --pny-measure ist die EINE Messgroesse (D-A1). Ein eigener max-w-Wert
     // hier waere die zweite Formel, die dieser Audit gerade beseitigt hat.
     const home = VIEW_CODE.slice(VIEW_CODE.indexOf('key="home"'), VIEW_CODE.indexOf('key="chat"'))
-    expect(home).toContain('max-w-[var(--lu-measure)]')
+    expect(home).toContain('max-w-[var(--pny-measure)]')
   })
 })
 

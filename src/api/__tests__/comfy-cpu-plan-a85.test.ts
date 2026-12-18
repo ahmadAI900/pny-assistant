@@ -13,11 +13,11 @@ const GIB = 1024 ** 3
 const CPU_STATS = { system: { ram_total: 32 * GIB, ram_free: 20 * GIB }, devices: [{ name: 'cpu', type: 'cpu' }] }
 const CUDA_STATS = { system: { ram_total: 32 * GIB, ram_free: 20 * GIB }, devices: [{ name: 'cuda:0 NVIDIA GeForce RTX 3060', type: 'cuda' }] }
 
-describe('A85: on the processor, also for a ComfyUI LU did not start', () => {
-  it('LU did not start it, ComfyUI says cpu: on the processor, said by ComfyUI (red before the fix: no banner)', () => {
+describe('A85: on the processor, also for a ComfyUI PNY did not start', () => {
+  it('PNY did not start it, ComfyUI says cpu: on the processor, said by ComfyUI (red before the fix: no banner)', () => {
     expect(combineCpuFacts(false, CPU_STATS)).toEqual({ onCpu: true, reportedByComfy: true, ram: { totalBytes: 32 * GIB, freeBytes: 20 * GIB } })
   })
-  it('LU started it with --cpu: on the processor, LU knows why', () => {
+  it('PNY started it with --cpu: on the processor, PNY knows why', () => {
     expect(combineCpuFacts(true, CPU_STATS).reportedByComfy).toBe(false)
     expect(combineCpuFacts(true, null).onCpu).toBe(true)
   })

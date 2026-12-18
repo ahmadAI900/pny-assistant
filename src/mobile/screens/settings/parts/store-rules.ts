@@ -57,7 +57,7 @@ export function listsWholeCloudCatalogue(policy: UnfilteredSwitches): boolean {
  *  - A build that leaves models out (App Store, apple 2.3.1): one line
  *    WITHOUT a number. The counts of lib/cloud-pitch.ts are counts of the
  *    whole catalogue; this build lists fewer, and how many is not counted
- *    anywhere (mobile-docs/plaene/LU-CLOUD-SEITE.md 3.5, D2). A number here
+ *    anywhere (mobile-docs/plaene/PNY-CLOUD-SEITE.md 3.5, D2). A number here
  *    would say more models than the user finds.
  */
 export function cloudBenefitLines(policy: UnfilteredSwitches & Pick<StorePolicy, 'unfilteredMarketing'>): string[] {

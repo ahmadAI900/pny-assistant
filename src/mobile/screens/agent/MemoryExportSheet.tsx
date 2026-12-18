@@ -29,7 +29,7 @@ export default function MemoryExportSheet() {
     setError(null)
     setSaved(null)
     const store = useMemoryStore.getState()
-    const name = kind === 'md' ? 'lu-memory.md' : 'lu-memory.json'
+    const name = kind === 'md' ? 'pny-memory.md' : 'pny-memory.json'
     let note: SaveNote
     try {
       note = saveNote(await saveBlobToPhone(name, kind === 'md' ? 'text/markdown' : 'application/json', kind === 'md' ? store.exportAsMarkdown() : store.exportAsJSON()), name)
@@ -48,8 +48,8 @@ export default function MemoryExportSheet() {
     const store = useMemoryStore.getState()
     const outcome =
       kind === 'md'
-        ? await saveOrShare({ filename: 'lu-memory.md', mime: 'text/markdown', text: store.exportAsMarkdown() }, { via: 'anchor' })
-        : await saveOrShare({ filename: 'lu-memory.json', mime: 'application/json', text: store.exportAsJSON() }, { via: 'anchor' })
+        ? await saveOrShare({ filename: 'pny-memory.md', mime: 'text/markdown', text: store.exportAsMarkdown() }, { via: 'anchor' })
+        : await saveOrShare({ filename: 'pny-memory.json', mime: 'application/json', text: store.exportAsJSON() }, { via: 'anchor' })
     setBusy(false)
     if (outcome.status === 'error') {
       setError(S.exportFailed(outcome.error))

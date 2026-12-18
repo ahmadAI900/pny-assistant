@@ -103,7 +103,7 @@ export function leseAndroidKnoten(xml) {
 }
 
 async function androidKnoten(d) {
-  const xml = await d.shell('rm -f /sdcard/lu-ui.xml; uiautomator dump /sdcard/lu-ui.xml >/dev/null 2>&1; cat /sdcard/lu-ui.xml 2>/dev/null || true', { timeoutMs: 30000 })
+  const xml = await d.shell('rm -f /sdcard/pny-ui.xml; uiautomator dump /sdcard/pny-ui.xml >/dev/null 2>&1; cat /sdcard/pny-ui.xml 2>/dev/null || true', { timeoutMs: 30000 })
   return leseAndroidKnoten(xml)
 }
 
@@ -139,7 +139,7 @@ export async function beantworteBerechtigung(d, { erlauben = true, timeoutMs = 6
 
 // Tippt im nativen Fenster auf das Element mit diesem Text. Wartet bis timeoutMs darauf.
 // iosTyp grenzt auf einen Elementtyp ein (zum Beispiel XCUIElementTypeCell fuer eine Datei in der
-// Auswahl). Ohne ihn trifft die Suche auch Knoepfe der WebView unter dem Fenster: "Remove lu-test.txt"
+// Auswahl). Ohne ihn trifft die Suche auch Knoepfe der WebView unter dem Fenster: "Remove pny-test.txt"
 // enthaelt den Dateinamen ebenfalls (gesehen am SE 3, 09.10.2026).
 export async function tippeNativ(d, text, { timeoutMs = 10000, genau = false, iosTyp = null } = {}) {
   const passt = (s) => (genau ? s === text : s.toLowerCase().includes(text.toLowerCase()))

@@ -32,7 +32,7 @@ mod shell_scope;
 // low integrity with a Job Object, 3.1.7).
 mod agent_sandbox;
 
-/// LU.exe started as the agent sandbox's launcher on Windows (3.1.7,
+/// PNY.exe started as the agent sandbox's launcher on Windows (3.1.7,
 /// agent_sandbox_win.rs): `Some(exit code)` after the one confined command,
 /// None for a normal start. `main` asks before anything else runs.
 #[cfg(windows)]
@@ -112,7 +112,7 @@ use tauri::{
 };
 
 /// The switch that turns every workaround in this section off.
-pub(crate) const WAYLAND_OPT_OUT: &str = "LU_NO_WAYLAND_WORKAROUND";
+pub(crate) const WAYLAND_OPT_OUT: &str = "PNY_NO_WAYLAND_WORKAROUND";
 
 /// The four libraries an AppImage must not carry, and the one this code looks
 /// for. linuxdeploy bundles the build host's `libwayland-client.so.0` next to
@@ -287,7 +287,7 @@ pub(crate) fn linux_no_window_hint(linux: bool, wayland: bool, in_appimage: bool
     );
     if wayland {
         msg.push_str(
-            "\n[Linux] This is a Wayland session. Start LU from a terminal and read the first \
+            "\n[Linux] This is a Wayland session. Start PNY from a terminal and read the first \
              error line:\n\
              [Linux]   \"Could not create default EGL display: EGL_BAD_PARAMETER\" means the \
              bundled wayland library is the cause.\n\
@@ -298,14 +298,14 @@ pub(crate) fn linux_no_window_hint(linux: bool, wayland: bool, in_appimage: bool
     if in_appimage {
         msg.push_str(
             "\n[Linux] Two things to try, each on its own:\n\
-             [Linux]   LD_PRELOAD=/usr/lib/libwayland-client.so.0 ./LU.AppImage\n\
-             [Linux]   GDK_BACKEND=x11 ./LU.AppImage",
+             [Linux]   LD_PRELOAD=/usr/lib/libwayland-client.so.0 ./PNY.AppImage\n\
+             [Linux]   GDK_BACKEND=x11 ./PNY.AppImage",
         );
     } else {
-        msg.push_str("\n[Linux] Try: GDK_BACKEND=x11 before starting LU.");
+        msg.push_str("\n[Linux] Try: GDK_BACKEND=x11 before starting PNY.");
     }
     msg.push_str(&format!(
-        "\n[Linux] To start with none of LU's own workarounds: {WAYLAND_OPT_OUT}=1"
+        "\n[Linux] To start with none of PNY's own workarounds: {WAYLAND_OPT_OUT}=1"
     ));
     Some(msg)
 }
@@ -338,7 +338,7 @@ fn should_offload_after_hide(visible_now: bool, hide_generation: u64, current_ge
 /// icon, or Cmd+Tab to the app, is the way every Mac user gets a window back,
 /// and macOS reports it as `RunEvent::Reopen`. Nobody handled it, so the app
 /// sat in the Dock without a window and looked hung; the only way back was the
-/// "Open LU" item of the menu bar icon.
+/// "Open PNY" item of the menu bar icon.
 ///
 /// With a window on screen macOS already does the right thing by itself
 /// (it activates the app and raises that window), so only the case without
@@ -415,14 +415,14 @@ fn file_log_writer() -> Option<(tracing_appender::non_blocking::NonBlocking, tra
     Some(tracing_appender::non_blocking(appender))
 }
 
-/// Initialise tracing-subscriber once on app start. `LU_LOG_FORMAT=json`
+/// Initialise tracing-subscriber once on app start. `PNY_LOG_FORMAT=json`
 /// switches to single-line JSON output (one object per event) for users
-/// who pipe LU's stdout into Loki / Vector / a log file consumed by
+/// who pipe PNY's stdout into Loki / Vector / a log file consumed by
 /// something machine-readable. Default is the compact text formatter
 /// because most desktop users just want a readable terminal.
 ///
 /// `RUST_LOG` is honored as the filter — common values are `info`,
-/// `locally_uncensored_lib=debug` (the library name, see Cargo.toml), or a per-module spec.
+/// `pny_assistant_lib=debug` (the library name, see Cargo.toml), or a per-module spec.
 ///
 /// Audit finding #01: until now this was the stdout layer and nothing else,
 /// and a shipped desktop app has no stdout. On Windows the release binary is
@@ -435,7 +435,7 @@ fn file_log_writer() -> Option<(tracing_appender::non_blocking::NonBlocking, tra
 /// now also a file to ask a user for.
 ///
 /// The file layer is always the plain text formatter, even under
-/// `LU_LOG_FORMAT=json`: that switch exists for someone piping stdout into a
+/// `PNY_LOG_FORMAT=json`: that switch exists for someone piping stdout into a
 /// log processor, whereas the file's reader is a human reading a support
 /// attachment. ANSI is off for the same reason — escape codes in a file the
 /// user opens in Notepad are noise.
@@ -447,7 +447,7 @@ fn init_tracing() -> Option<tracing_appender::non_blocking::WorkerGuard> {
     // `try_init` instead of `init` so we never panic if something else
     // (a test harness, a re-import) already set the global subscriber.
     let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"));
-    let json_mode = std::env::var("LU_LOG_FORMAT")
+    let json_mode = std::env::var("PNY_LOG_FORMAT")
         .map(|v| v.eq_ignore_ascii_case("json"))
         .unwrap_or(false);
     let (file_layer, guard) = match file_log_writer() {
@@ -488,7 +488,7 @@ fn init_tracing() -> Option<tracing_appender::non_blocking::WorkerGuard> {
 /// Tracing on a phone: no stdout.
 ///
 /// Android has no stdout at all, so the lines go to logcat under the tag
-/// `LU` (`adb logcat -s LU`). iOS gets the plain text layer on stderr, which
+/// `PNY` (`adb logcat -s PNY`). iOS gets the plain text layer on stderr, which
 /// is what Xcode and `xcrun simctl launch --console-pty` show.
 ///
 /// Both also write the same daily log files the desktop has, which is what
@@ -500,7 +500,7 @@ fn init_tracing() -> Option<tracing_appender::non_blocking::WorkerGuard> {
 fn init_mobile_tracing() {
     use tracing_subscriber::{fmt, prelude::*, EnvFilter};
     let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"));
-    // The file is what "Share log" hands out: its lines name `lu`, not the
+    // The file is what "Share log" hands out: its lines name `pny`, not the
     // module path of the crate (phone_log.rs, round 22, N12).
     let file_layer = fmt::layer()
         .with_writer(|| commands::logging::LateFile)
@@ -512,7 +512,7 @@ fn init_mobile_tracing() {
         // Without logcat the file is still worth having.
         let _ = tracing_subscriber::registry()
             .with(filter)
-            .with(tracing_android::layer("LU").ok())
+            .with(tracing_android::layer("PNY").ok())
             .with(file_layer)
             .try_init();
     }
@@ -555,7 +555,7 @@ impl tracing_subscriber::fmt::time::FormatTime for VersionedTime {
 /// The house rule is that our messages are English, and `os_error` keeps every
 /// call site of ours to it. A log line written INSIDE a dependency is out of
 /// that reach: hyper-util renders a failed `set_nodelay` itself, and on the
-/// German Windows box that landed in lu-app-exit.log as
+/// German Windows box that landed in pny-app-exit.log as
 /// `tcp set_nodelay error: Ein ungueltiges Argument wurde angegeben.
 /// (os error 10022)`. We cannot patch the crate, but every event passes
 /// through here on its way out, so this is where the wording gets repaired.
@@ -661,7 +661,7 @@ pub fn run() {
     // of its package (app_identity::APP_VERSION, round 22, N13).
     tracing::info!(
         version = app_identity::APP_VERSION,
-        "LU starting"
+        "PNY starting"
     );
 
     // Before any window: without the WebView2 Runtime for this Windows user
@@ -692,11 +692,11 @@ pub fn run() {
     // calling frame's origin for the ACL (linux_ipc.rs).
     #[cfg(target_os = "linux")]
     let builder = builder.plugin(linux_ipc::plugin());
-    // The native layer of the phones (plugins/lu-native).
+    // The native layer of the phones (plugins/pny-native).
     #[cfg(mobile)]
-    let builder = builder.plugin(tauri_plugin_lu_native::init());
-    // The links that open the app: lu://oauth/callback and lu://remote on a
-    // phone, locallyuncensored://open-model on the desktop (hf_link.rs).
+    let builder = builder.plugin(tauri_plugin_pny_native::init());
+    // The links that open the app: pny://oauth/callback and pny://remote on a
+    // phone, pnyassistant://open-model on the desktop (hf_link.rs).
     let builder = builder.plugin(tauri_plugin_deep_link::init());
     // Updates of a phone app come through the store.
     #[cfg(desktop)]
@@ -837,7 +837,7 @@ pub fn run() {
             commands::install::python_check,
             #[cfg(desktop)]
             commands::install::install_custom_node,
-            commands::install::install_lu_node_pack,
+            commands::install::install_pny_node_pack,
             #[cfg(desktop)]
             commands::install::list_custom_nodes,
             #[cfg(desktop)]
@@ -1000,7 +1000,7 @@ pub fn run() {
             commands::system::screenshot,
             commands::system::pick_folder,
             // Settings, Storage: the folder of the voice engine, the
-            // read-aloud voices and LU's own Python.
+            // read-aloud voices and PNY's own Python.
             commands::runtime_folder::runtime_folder_status,
             commands::runtime_folder::set_runtime_folder,
             commands::runtime_folder::move_runtime_folder,
@@ -1050,7 +1050,7 @@ pub fn run() {
             commands::system::restore_rag_chunks,
             commands::system::exit_app,
             commands::system::restart_after_update,
-            // Who owns this copy of LU (the updater plugin never asks)
+            // Who owns this copy of PNY (the updater plugin never asks)
             commands::install_method_cmd::install_method,
             #[cfg(desktop)]
             commands::self_migrate_cmd::self_migrate_stage,
@@ -1369,7 +1369,7 @@ pub fn run() {
             commands::search::web_search,
             commands::search::web_fetch,
             commands::search::web_research,
-            // A33: the spelling suggestions of LU's own right-click menu.
+            // A33: the spelling suggestions of PNY's own right-click menu.
             commands::spell::spell_suggestions,
             // A59: "Paste" of the same menu reads the system clipboard.
             commands::clipboard::read_clipboard_text,
@@ -1498,7 +1498,7 @@ pub fn run() {
             // Window management
             commands::process::show_window,
             onboarding_window::onboarding_window_open,
-            // The phone as a Remote client of a desktop LU, and the way to
+            // The phone as a Remote client of a desktop PNY, and the way to
             // the app's page in the system settings (commands/mobile_native.rs).
             #[cfg(mobile)]
             commands::mobile_native::remote_client_request,
@@ -1567,8 +1567,8 @@ pub fn run() {
                 dirs.extend(agent_sandbox::webview_dirs(&os_paths::home(), &app.config().identifier));
                 agent_sandbox::remember_app_dirs(dirs);
                 // Windows: a stage a crash left goes back, and with the
-                // sandbox on LU's saved keys are sealed again (they were
-                // opened when LU last quit).
+                // sandbox on PNY's saved keys are sealed again (they were
+                // opened when PNY last quit).
                 #[cfg(windows)]
                 std::thread::spawn(commands::secret::vault_seal::at_start);
             }
@@ -1590,7 +1590,7 @@ pub fn run() {
             #[cfg(desktop)]
             media_store::settle_at_start(&app.state::<AppState>());
 
-            // locallyuncensored://open-model: the link that started the app
+            // pnyassistant://open-model: the link that started the app
             // and every later one go to the inbox the page reads (hf_link.rs).
             #[cfg(desktop)]
             hf_link::setup(app.handle());
@@ -1652,7 +1652,7 @@ pub fn run() {
             // A16: a sidecar killed from outside (Task Manager, a crash, a
             // driver reset) was only noticed when something asked for its
             // status, and Settings asks once per mount. The watch asks on a
-            // timer and emits `lu-sidecar-gone`, so the panel can be right
+            // timer and emits `pny-sidecar-gone`, so the panel can be right
             // while it is standing open.
             commands::engine::spawn_sidecar_watch(app.handle().clone());
 
@@ -1666,8 +1666,8 @@ pub fn run() {
             // Desktop only, like the two sections after it: a phone has no
             // tray to hide in, and no Ollama or ComfyUI to start. Each
             // statement carries its own gate so the code keeps its place.
-            // T2: the menu is built in tray_menu.rs; it starts as "Open LU" /
-            // "Quit LU" and the frontend fills in the grey lines above them.
+            // T2: the menu is built in tray_menu.rs; it starts as "Open PNY" /
+            // "Quit PNY" and the frontend fills in the grey lines above them.
             #[cfg(desktop)]
             app.manage(tray_menu::TrayMenuState::<tauri::Wry>::default());
             #[cfg(desktop)]
@@ -1675,10 +1675,10 @@ pub fn run() {
 
             // GH #204: on Linux the tray needs libayatana-appindicator, and
             // building it without that library aborts the whole app. Without
-            // it LU starts with no tray, and the close button quits.
+            // it PNY starts with no tray, and the close button quits.
             // 3.1.7 Linux run: a tray that cannot be built (the icon folder
             // belongs to another user) ended setup with an error and the app
-            // never opened. Now LU starts without a tray and says so in the
+            // never opened. Now PNY starts without a tray and says so in the
             // log, and the close button quits like with no library.
             #[cfg(desktop)]
             let mut tray_present = system_tray::system_tray_available();
@@ -1700,7 +1700,7 @@ pub fn run() {
                 };
                 let tray = TrayIconBuilder::with_id(tray_menu::TRAY_ID)
                     .icon(tray_icon)
-                    .tooltip("LU");
+                    .tooltip("PNY Assistant");
                 #[cfg(target_os = "macos")]
                 let tray = tray.icon_as_template(true);
                 // Linux without a session folder: the icon file goes to this
@@ -1792,7 +1792,7 @@ pub fn run() {
                         let _ = w.hide();
 
                         // Gegenprobe 2026-08-30: the window vanished from the
-                        // taskbar but lu-llama-server kept the whole model in
+                        // taskbar but pny-llama-server kept the whole model in
                         // VRAM, with no visible sign anything was still
                         // running (the tray icon sits in the overflow). The
                         // user pressed the X, believes the app is gone, and
@@ -1904,11 +1904,11 @@ pub fn run() {
                 android_entry::leave_process(0);
             }
             // A click on the Dock icon while the window is hidden. Same call
-            // as the menu bar's "Open LU": the window is shown again, and that is
+            // as the menu bar's "Open PNY": the window is shown again, and that is
             // also what takes back the unload after the hide. Inside
             // HIDE_OFFLOAD_GRACE the timer finds the window visible and does
             // nothing (`should_offload_after_hide`); after it, the backends
-            // start again on first use, exactly as after "Open LU".
+            // start again on first use, exactly as after "Open PNY".
             #[cfg(target_os = "macos")]
             if let tauri::RunEvent::Reopen { has_visible_windows, .. } = event {
                 if reopen_needs_a_window(has_visible_windows) {
@@ -1931,7 +1931,7 @@ mod tests {
     }
 
     /// The rule above is worth nothing unless the run loop asks it, and the
-    /// way back is the one "Open LU" takes.
+    /// way back is the one "Open PNY" takes.
     #[test]
     fn the_run_loop_answers_the_dock_click_the_way_show_does() {
         let src = include_str!("lib.rs");
@@ -2025,7 +2025,7 @@ mod tests {
     fn the_escape_hatch_turns_everything_off() {
         // A user ran 2.6.7, which already set both WEBKIT_ variables, and had
         // no window. Without a way to start WITHOUT them, nobody can tell
-        // whether LU's own workaround is the thing in the way.
+        // whether PNY's own workaround is the thing in the way.
         let session = LinuxSession {
             opted_out: true,
             shadow_bundled_wayland: Some("/usr/lib/libwayland-client.so.0".to_string()),
@@ -2112,7 +2112,7 @@ mod tests {
     // ─── Close-to-tray releases the GPU (Gegenprobe 2026-08-30) ───
     //
     // The window cross hides the app instead of quitting it, and until this
-    // round lu-llama-server kept the model in VRAM behind a window that was
+    // round pny-llama-server kept the model in VRAM behind a window that was
     // gone from the taskbar. The offload now runs after a grace period; these
     // cover exactly when it may and may not fire.
 
@@ -2303,7 +2303,7 @@ mod log_english_tests {
     #[test]
     fn a_dependency_that_logs_an_os_error_still_reads_in_our_words() {
         // Exactly the hyper-util line that put German text into
-        // lu-app-exit.log on the Windows box.
+        // pny-app-exit.log on the Windows box.
         let e = std::io::Error::from_raw_os_error(REFUSED);
         let os_worded = e.to_string();
         let out = logged(|| tracing::warn!("tcp set_nodelay error: {}", e));
@@ -2339,8 +2339,8 @@ mod log_english_tests {
     // out byte for byte, fields and all.
     #[test]
     fn an_ordinary_line_is_logged_unchanged() {
-        let out = logged(|| tracing::info!(version = "2.6.8", "LU starting"));
-        assert!(out.contains("LU starting"), "got: {out}");
+        let out = logged(|| tracing::info!(version = "2.6.8", "PNY starting"));
+        assert!(out.contains("PNY starting"), "got: {out}");
         assert!(out.contains("version=\"2.6.8\""), "got: {out}");
     }
 }

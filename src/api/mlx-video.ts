@@ -1,7 +1,7 @@
 /**
  * MLX-video pipeline (Apple Silicon), running IN-PROCESS — Rust
  * (`commands::video`) spawns `python -m mlx_video.<family>.generate` as a
- * subprocess directly, no separate lu-bridge daemon. Ported from
+ * subprocess directly, no separate pny-bridge daemon. Ported from
  * the web app; the transport is a direct Tauri `invoke` via
  * `invokeMedia` (api/mlx-invoke) and progress is exposed for the frontend
  * to poll.
@@ -274,7 +274,7 @@ async function decodeBase64(b64: string): Promise<Uint8Array<ArrayBuffer>> {
  *  guarded to the app's own video output dir) and turn them into a `blob:`
  *  URL — the CSP's `media-src` allows `blob:` but not `data:`, so this is
  *  the only way to get `<video>` playback + Download working now that the
- *  old lu-bridge (:47711/videos/<file>) is gone.
+ *  old pny-bridge (:47711/videos/<file>) is gone.
  *
  *  The returned URL is owned by this module: it is revoked when the same path
  *  is read again, and when `releaseVideoBlobUrl` is called for it. */

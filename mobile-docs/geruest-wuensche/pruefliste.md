@@ -10,7 +10,7 @@ Nachgetragen am Stand `7f0d97f1` (`feat/mobile`). Der Text darunter ist unveraen
 
 | Abschnitt | Status |
 |---|---|
-| 1 Diagnose-Seite | gebaut (`452a034b`, Strang Settings): Settings, "Troubleshooting", Abschnitt "Diagnostics". Zeilen "Device", "System", "App version", "Memory", "Memory available to LU", "Storage free", "Storage used by LU", "Text size", "Accelerator", "Model loaded", "Last speed", "Engine self test", "Last unexpected end". Knoepfe "Run engine self test", "Copy report", "Share report", "Refresh" |
+| 1 Diagnose-Seite | gebaut (`452a034b`, Strang Settings): Settings, "Troubleshooting", Abschnitt "Diagnostics". Zeilen "Device", "System", "App version", "Memory", "Memory available to PNY", "Storage free", "Storage used by PNY", "Text size", "Accelerator", "Model loaded", "Last speed", "Engine self test", "Last unexpected end". Knoepfe "Run engine self test", "Copy report", "Share report", "Refresh" |
 | 1 Was davon fehlt | offen: der Knopf "Run speed test" (Ersatz ist der Benchmark im Reiter Models), die Zeilen "Thermal state", "Battery", "Higher memory limit", "Last memory warning", "Last background pause". Statt "Last exit" gibt es "Last unexpected end". Waermezustand und erhoehte Speichergrenze liefert das Plugin, die Seite zeigt sie nicht |
 | 2 Geschwindigkeit an der Antwort | nicht gebaut. "Last speed" in der Diagnose und der Benchmark zeigen sie |
 | 3 Sichtbare Zustaende | die Texte gibt es in `src/mobile/strings/`. `IPHONE-PRUEFLISTE.md` nennt seit dem 08.10. den Wortlaut der gebauten App |
@@ -29,7 +29,7 @@ Die Seite zeigt nur Werte, sie stellt nichts ein. Jede Zeile hat einen Namen in 
 | Device | Modellkennung und Klartext, zum Beispiel "iPhone16,2 (iPhone 15 Pro Max)", dazu die iOS-Version | `device_info` (`model`), `geruest-wuensche/rust.md` |
 | App version | "3.0.5 (30005001)" | Tauri `getVersion`, Baunummer aus der nativen Schicht |
 | Memory | Gesamt-RAM des Geraets in GB | `device_info.ramTotalBytes` |
-| Memory available to LU | der Wert von `os_proc_available_memory` in MB, mit Uhrzeit der Messung | `device_info.ramAvailableBytes` |
+| Memory available to PNY | der Wert von `os_proc_available_memory` in MB, mit Uhrzeit der Messung | `device_info.ramAvailableBytes` |
 | Higher memory limit | "Granted" oder "Not granted" | `device_info.increasedMemoryLimit` |
 | Storage free | freier Speicher in GB | `device_info.storageFreeBytes` |
 | Accelerator | "GPU (Metal)", "CPU" oder "CPU, graphics acceleration failed the self test" | `bundled_engine_status` (`accelerator`, `cpuOnly`, `sanityNote`) |
@@ -37,18 +37,18 @@ Die Seite zeigt nur Werte, sie stellt nichts ein. Jede Zeile hat einen Namen in 
 | Last speed | Tokens pro Sekunde der letzten lokalen Antwort, Zahl der Tokens, Zeit bis zum ersten Token, Uhrzeit | Messung der Shell am Strom, siehe 2 |
 | Thermal state | "Normal", "Fair", "Serious", "Critical" | `ProcessInfo.thermalState`, neuer Wunsch an die native Schicht |
 | Battery | Ladestand in Prozent und "Charging" oder "On battery" | `UIDevice.batteryLevel`, neuer Wunsch an die native Schicht |
-| Last memory warning | Uhrzeit der letzten Speicherwarnung oder "None since start" | Ereignis `lu:memory-warning` |
-| Last background pause | Uhrzeit und Dauer des letzten Aufenthalts im Hintergrund | Ereignisse `lu:background`, `lu:foreground` |
+| Last memory warning | Uhrzeit der letzten Speicherwarnung oder "None since start" | Ereignis `pny:memory-warning` |
+| Last background pause | Uhrzeit und Dauer des letzten Aufenthalts im Hintergrund | Ereignisse `pny:background`, `pny:foreground` |
 | Last exit | "Closed by you", "Closed by the system" oder "Unknown" | Merker der Shell beim Start (5.5 im Entwurf) |
 
 Knoepfe:
 
 1. **"Run engine self test"**: laedt das aktive Modell (falls keines geladen ist), stellt die feste Pruef-Frage der Engine und zeigt das Urteil in Worten: "Passed on GPU", "Passed on CPU after the GPU failed" oder "Failed", dazu die gemessenen Tokens pro Sekunde. Laeuft ein Chat, ist der Knopf gesperrt und nennt den Grund.
 2. **"Run speed test"**: erzeugt mit dem geladenen Modell eine feste Zahl Tokens (Vorschlag 128) aus einem festen Prompt bei Temperatur 0 und zeigt Tokens pro Sekunde und die Zeit bis zum ersten Token. Das ist die Zahl fuer die Pruefliste, je Modellgroesse einmal. Gekennzeichnet als "Measured on this phone".
-3. **"Copy report"**: legt alle Zeilen der Seite als Klartext in die Zwischenablage, ohne Kontodaten, ohne Chat-Inhalte, ohne Pfade mit Nutzernamen. Toast "Report copied" nur bei Erfolg. Erste Zeile des Berichts: "LU diagnostics report", dann Datum und Uhrzeit.
+3. **"Copy report"**: legt alle Zeilen der Seite als Klartext in die Zwischenablage, ohne Kontodaten, ohne Chat-Inhalte, ohne Pfade mit Nutzernamen. Toast "Report copied" nur bei Erfolg. Erste Zeile des Berichts: "PNY diagnostics report", dann Datum und Uhrzeit.
 4. **"Share report"**: derselbe Text ueber das Teilen-Blatt.
 
-Zustaende: kein Modell geladen (die Engine-Zeilen zeigen "No model loaded", der Selbsttest bietet "Load <Modell> and test" an), Messung laeuft (Fortschritt, "Keep LU open"), Messung gescheitert (Grund in einem Satz).
+Zustaende: kein Modell geladen (die Engine-Zeilen zeigen "No model loaded", der Selbsttest bietet "Load <Modell> and test" an), Messung laeuft (Fortschritt, "Keep PNY open"), Messung gescheitert (Grund in einem Satz).
 
 Warum das noetig ist: Die Schritte 1, 2, 3, 6, 7 und 22 der Pruefliste fragen genau diese Werte ab. Ohne die Seite muesste die Person einen Mac mit Xcode anschliessen und Logs lesen.
 
@@ -64,11 +64,11 @@ Diese Texte stehen im Entwurf. Die Pruefliste nennt sie im Wortlaut. Aendert die
 
 | Zustand | Text im Entwurf | Schritt der Pruefliste |
 |---|---|---|
-| Engine laeuft nach Ausfall der Karte auf dem Prozessor | "Graphics acceleration is not available. LU is running on the processor, which is slower." | 2, 22 |
+| Engine laeuft nach Ausfall der Karte auf dem Prozessor | "Graphics acceleration is not available. PNY is running on the processor, which is slower." | 2, 22 |
 | Modell zu gross | "Too large for this phone" | 4 |
 | Modell wurde nach Speicherwarnung entladen | "The model was unloaded to free memory." mit "Load again" | 7 |
-| Rueckkehr aus dem Hintergrund waehrend einer Antwort | "Paused while LU was in the background." mit "Continue" | 8, 9, 23 |
-| App wurde vom System beendet | "LU was closed while answering. Your phone needed the memory. The answer is saved up to this point and the model has been loaded again." | 5, 23 |
+| Rueckkehr aus dem Hintergrund waehrend einer Antwort | "Paused while PNY was in the background." mit "Continue" | 8, 9, 23 |
+| App wurde vom System beendet | "PNY was closed while answering. Your phone needed the memory. The answer is saved up to this point and the model has been loaded again." | 5, 23 |
 | Download nach Neustart | "Resumed after restart" | 10 |
 | Download wartet auf Netz | "Waiting for network" | 11 |
 

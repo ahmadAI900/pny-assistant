@@ -128,7 +128,7 @@ export function loadFromClient<T extends Record<string, unknown>>(
  *
  * Needed because the reasons in this repository name the things they replaced:
  * the note above `monogram()` in client.js and the one above the sprite in
- * index.html both spell out `/LU-monogram-white.png`, and a guard that greps
+ * index.html both spell out `/PNY-monogram-white.png`, and a guard that greps
  * for that string would fire on the explanation of why it is gone.
  *
  * The stripping is deliberately LINE-BASED and not the usual pair of regexes.

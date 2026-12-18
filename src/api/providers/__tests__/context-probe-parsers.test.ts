@@ -1,7 +1,7 @@
 /**
  * Was die Server ueber ihr Kontextfenster sagen, und ob wir es lesen koennen.
  *
- * GH #129: LU kannte zwei Auskunftswege (LM Studio und ein allgemeines
+ * GH #129: PNY kannte zwei Auskunftswege (LM Studio und ein allgemeines
  * /v1/models/<id>) und riet in jedem anderen Fall aus dem Modellnamen. Der
  * Melder betreibt llama.cpp mit einem 256k-Modell, also wurde geraten, und die
  * geratene Zahl landete im Zaehler UND als `max_tokens` auf der Leitung.

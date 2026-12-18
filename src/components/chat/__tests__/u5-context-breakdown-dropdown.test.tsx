@@ -134,15 +134,15 @@ describe('the small window note', () => {
     cleanup()
 
     use = 'agent'
-    ctx = { ...ollama(8192), provider: 'cloud', windowKey: 'lu-cloud|m', sendAdjustable: true, modelWindow: 8192 }
-    useModelStore.setState({ activeModel: 'lu-cloud::m' })
+    ctx = { ...ollama(8192), provider: 'cloud', windowKey: 'pny-cloud|m', sendAdjustable: true, modelWindow: 8192 }
+    useModelStore.setState({ activeModel: 'pny-cloud::m' })
     render(<ContextDropdown />)
     expect(screen.queryByTestId('context-small-window-mark')).toBeNull()
     open()
     expect(screen.queryByTestId('context-small-window')).toBeNull()
   })
 
-  it('a server LU does not start gets the note without the button', () => {
+  it('a server PNY does not start gets the note without the button', () => {
     ctx = { ...ollama(8192), provider: 'custom', windowKey: 'http://127.0.0.1:8131|m' }
     render(<ContextDropdown />)
     open()

@@ -11,7 +11,7 @@ let known: QrScanSupport | null = null
  * Inside the Android app the camera picture inside the page is never used:
  * it needs the CAMERA permission, which the app does not declare on purpose
  * (AndroidManifest.xml). The WebView still says it can read codes, and that
- * button led to "This phone cannot scan codes inside LU" (acceptance
+ * button led to "This phone cannot scan codes inside PNY" (acceptance
  * android-knoepfe, M11). Since round 57 the native layer scans there too,
  * with one photo of the system camera app (David: Android gets "Scan QR code
  * instead" like iOS). So in the app only 'native' counts, anything else is

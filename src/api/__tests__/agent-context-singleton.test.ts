@@ -8,7 +8,7 @@
  * eviction silently never ran (proven via live console capture + the `noid`
  * literal appearing in two dist chunks).
  *
- * The fix parks the mutable state on `globalThis.__LU_AGENT_CTX`. These tests
+ * The fix parks the mutable state on `globalThis.__PNY_AGENT_CTX`. These tests
  * simulate "two bundled copies" with vi.resetModules() + a fresh dynamic
  * import: a SECOND module instance must see state written by the FIRST.
  *
@@ -25,7 +25,7 @@ async function freshCopy(): Promise<AgentContextModule> {
 
 beforeEach(async () => {
   // Start every test from a clean carrier, whatever earlier tests did.
-  delete (globalThis as Record<string, unknown>).__LU_AGENT_CTX
+  delete (globalThis as Record<string, unknown>).__PNY_AGENT_CTX
 })
 
 describe('agent-context state survives module duplication', () => {

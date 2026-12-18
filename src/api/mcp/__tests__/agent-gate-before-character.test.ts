@@ -36,7 +36,7 @@ vi.mock('../../vram-handoff', async (orig) => ({
   ...(await orig<typeof import('../../vram-handoff')>()),
   vramHandoffGenerate: async (_kind: string, args: Record<string, unknown>) => {
     io.renders.push(args)
-    return 'Image generated: LU_00001_.png (prompt: "x")\nhttp://127.0.0.1:8188/view?filename=LU_00001_.png&subfolder=&type=output'
+    return 'Image generated: PNY_00001_.png (prompt: "x")\nhttp://127.0.0.1:8188/view?filename=LU_00001_.png&subfolder=&type=output'
   },
 }))
 

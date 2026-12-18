@@ -25,7 +25,7 @@ export const useCloudGateStore = create<CloudGateState>()(
       setCatalog: (catalog) => set({ catalog, fetchedAt: Date.now() }),
       setPick: (pick) => set({ pick }),
     }),
-    { name: 'lu-cloud-gate', storage: safeJSONStorage() },
+    { name: 'pny-cloud-gate', storage: safeJSONStorage() },
   ),
 )
 

@@ -73,7 +73,7 @@ describe('the two fields of R2', () => {
 
   it('puts every error under the field it is about', () => {
     expect(errorField(null)).toBeNull()
-    for (const code of ['invalid-address', 'unreachable', 'timeout', 'not-lu', 'protocol']) {
+    for (const code of ['invalid-address', 'unreachable', 'timeout', 'not-pny', 'protocol']) {
       expect(errorField({ code, message: 'x' } as never)).toBe('address')
     }
     for (const code of ['invalid-code', 'rate-limited', 'session-expired']) {
@@ -415,9 +415,9 @@ describe('scan support inside the Android app (acceptance android-knoepfe, M11)'
 
 describe('A17: the name of a desktop model on the screen', () => {
   it('shows a Windows file path as the file name without .gguf', () => {
-    expect(remoteModelLabel('C:\\Users\\someone\\AppData\\Local\\LU\\models\\Qwen3.5-9B-Q4_K_M.gguf')).toBe('Qwen3.5-9B-Q4_K_M')
+    expect(remoteModelLabel('C:\\Users\\someone\\AppData\\Local\\PNY\\models\\Qwen3.5-9B-Q4_K_M.gguf')).toBe('Qwen3.5-9B-Q4_K_M')
     expect(remoteModelLabel('/Users/someone/models/llama-3.2-3b.Q4.GGUF')).toBe('llama-3.2-3b.Q4')
-    expect(remoteModelLabel('lu-engine::D:\\m\\phi.gguf')).toBe('phi')
+    expect(remoteModelLabel('pny-engine::D:\\m\\phi.gguf')).toBe('phi')
   })
   it('leaves Ollama names as they are', () => {
     expect(remoteModelLabel('qwen3:8b')).toBe('qwen3:8b')

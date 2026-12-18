@@ -10,8 +10,8 @@
 //!
 //! Was daran gefährlich ist, hat sich am 2026-08-31 gezeigt: ein Build, der
 //! sich für eine andere App hielt, schrieb in
-//! `~/Library/Application Support/lu-labs/`, überschrieb dort
-//! `stores/store_backup.json` und setzte `lu-providers` auf den Zustand eines
+//! `~/Library/Application Support/pny-labs/`, überschrieb dort
+//! `stores/store_backup.json` und setzte `pny-providers` auf den Zustand eines
 //! fremden Laufs zurück. Dass 6,7 MB echter Chats überlebt haben, lag allein
 //! an der Merge-Rettung in `commands::system` (`keys_lost` / `merged_backup`)
 //! — ein Sicherheitsnetz, keine Trennung.
@@ -47,17 +47,17 @@
 /// * Windows: `%LOCALAPPDATA%\<APP_DIR>`
 /// * Linux:   `~/.local/share/<APP_DIR>`, `~/.cache/<APP_DIR>`,
 ///   `~/.config/<APP_DIR>`
-pub const APP_DIR: &str = "lu-labs";
+pub const APP_DIR: &str = "pny-assistant";
 
 /// Älterer Ordner unter `config_dir()` bzw. `data_local_dir()`: hält
 /// `config.json` (ComfyUI-Pfad/-Port, Ollama-Basis, Trainer-Root) und
 /// `bin/cloudflared`.
-pub const APP_CONFIG_DIR: &str = "locally-uncensored";
+pub const APP_CONFIG_DIR: &str = "pny-assistant-config";
 
 /// Die Anzeige-Schreibweise desselben Namens. Zwei Verwendungen:
 /// `%APPDATA%\<APP_DISPLAY_DIR>` (Store-Backups + Onboarding-Marker, Windows)
 /// und `<data_dir>/<APP_DISPLAY_DIR>/models` (Modelle der eingebauten Engine).
-pub const APP_DISPLAY_DIR: &str = "Locally Uncensored";
+pub const APP_DISPLAY_DIR: &str = "PNY Assistant";
 
 /// Sandkasten-Wurzel der Agenten unter `$HOME`. Pro Chat entsteht darin ein
 /// Unterordner; der Agent darf nichts außerhalb anfassen.
@@ -73,13 +73,13 @@ pub const AGENT_WORKSPACE_DIR: &str = "agent-workspace";
 // Only the Windows and macOS keychain paths read this; Linux has no keychain
 // backend yet, and its clippy gate runs with -D warnings.
 #[cfg_attr(not(any(target_os = "windows", target_os = "macos")), allow(dead_code))]
-pub const KEYCHAIN_SERVICE: &str = "com.locallyuncensored.providerkeys";
+pub const KEYCHAIN_SERVICE: &str = "com.pny.assistant.providerkeys";
 
 // ---------------------------------------------------------------------------
 // The product name in texts and in outgoing calls
 // ---------------------------------------------------------------------------
 //
-// The phone packages are called "LU" and nothing else (decision of
+// The phone packages are called "PNY" and nothing else (decision of
 // 10.10.2026). A text a phone can show, a file a phone can write and a
 // header a phone sends to a server must not carry the long name, and the
 // program must not contain it either: an automatic store check reads the
@@ -96,47 +96,47 @@ pub const KEYCHAIN_SERVICE: &str = "com.locallyuncensored.providerkeys";
 #[cfg(not(mobile))]
 mod desktop_wording {
     /// The name in sentences and in the header of files the app writes.
-    pub const PRODUCT_NAME: &str = "Locally Uncensored";
+    pub const PRODUCT_NAME: &str = "PNY Assistant";
 
     /// `User-Agent` of a plain outgoing call. The number is the one each call
     /// site has always sent; it is not the app version.
     macro_rules! outgoing_agent {
         ($sent_version:literal) => {
-            concat!("LocallyUncensored/", $sent_version)
+            concat!("PnyAssistant/", $sent_version)
         };
     }
     pub(crate) use outgoing_agent;
 
     /// `User-Agent` that carries the running app version.
     pub fn outgoing_agent_for(version: &str) -> String {
-        format!("LocallyUncensored/{version}")
+        format!("PnyAssistant/{version}")
     }
 
     /// How the app names itself in the client field of You.com's search
     /// (commands/search_tiers.rs, 3.0.8).
-    pub const CLIENT_SLUG: &str = "locally-uncensored";
+    pub const CLIENT_SLUG: &str = "pny-assistant";
 
     /// `User-Agent` of the page fetch the agent tools use.
-    pub const AGENT_FETCH_USER_AGENT: &str = "Mozilla/5.0 (compatible; LocallyUncensored-Agent/1.0)";
+    pub const AGENT_FETCH_USER_AGENT: &str = "Mozilla/5.0 (compatible; PnyAssistant-Agent/1.0)";
 
     /// Environment entry for the SearXNG container the desktop can install.
-    pub const SEARXNG_INSTANCE_ENV: &str = "INSTANCE_NAME=locally-uncensored";
+    pub const SEARXNG_INSTANCE_ENV: &str = "INSTANCE_NAME=pny-assistant";
 }
 
 // Compiled into every build. A desktop build uses none of it outside the tests.
 #[cfg_attr(not(mobile), allow(dead_code, unused_imports, unused_macros))]
 pub(crate) mod phone_wording {
-    pub const PRODUCT_NAME: &str = "LU";
+    pub const PRODUCT_NAME: &str = "PNY";
 
     /// The version of the phone package (3.0.7 while the crate says 3.0.5):
     /// read by `build.rs` from the config of the platform, where
     /// `scripts/mobile/release/version-setzen.sh` puts it (`phone_version.rs`).
     /// In a desktop build this is the version of the crate.
-    pub const APP_VERSION: &str = env!("LU_PHONE_VERSION");
+    pub const APP_VERSION: &str = env!("PNY_PHONE_VERSION");
 
     /// One agent for every plain call: the name and the version of the
     /// package. No repository address and no domain.
-    pub const OUTGOING_AGENT: &str = concat!("LU/", env!("LU_PHONE_VERSION"));
+    pub const OUTGOING_AGENT: &str = concat!("PNY/", env!("PNY_PHONE_VERSION"));
 
     macro_rules! outgoing_agent {
         ($sent_version:literal) => {
@@ -146,16 +146,16 @@ pub(crate) mod phone_wording {
     pub(crate) use outgoing_agent;
 
     pub fn outgoing_agent_for(version: &str) -> String {
-        format!("LU/{version}")
+        format!("PNY/{version}")
     }
 
-    pub const CLIENT_SLUG: &str = "lu";
+    pub const CLIENT_SLUG: &str = "pny";
 
-    pub const AGENT_FETCH_USER_AGENT: &str = "Mozilla/5.0 (compatible; LU-Agent/1.0)";
+    pub const AGENT_FETCH_USER_AGENT: &str = "Mozilla/5.0 (compatible; PNY-Agent/1.0)";
 
     /// No phone installs a container. The entry exists so that the shared
     /// code has one name on both sides.
-    pub const SEARXNG_INSTANCE_ENV: &str = "INSTANCE_NAME=lu";
+    pub const SEARXNG_INSTANCE_ENV: &str = "INSTANCE_NAME=pny";
 }
 
 /// The version this app calls itself in its log. The desktop: the version
@@ -194,9 +194,9 @@ mod tests {
     /// Konstanten oben abgeleitet: ein Test, der seine Erwartung aus dem holt,
     /// was er absichern soll, prüft nichts.
     const NAMEN_DER_ECHTEN_APP: [&str; 4] = [
-        "lu-labs",
-        "locally-uncensored",
-        "Locally Uncensored",
+        "pny-assistant",
+        "pny-assistant-config",
+        "PNY Assistant",
         "agent-workspace",
     ];
 
@@ -206,11 +206,11 @@ mod tests {
     /// deshalb doppelt: einmal als Auslieferungscode, einmal hier.
     #[test]
     fn die_namen_sind_die_der_echten_app() {
-        assert_eq!(APP_DIR, "lu-labs");
-        assert_eq!(APP_CONFIG_DIR, "locally-uncensored");
-        assert_eq!(APP_DISPLAY_DIR, "Locally Uncensored");
+        assert_eq!(APP_DIR, "pny-assistant");
+        assert_eq!(APP_CONFIG_DIR, "pny-assistant-config");
+        assert_eq!(APP_DISPLAY_DIR, "PNY Assistant");
         assert_eq!(AGENT_WORKSPACE_DIR, "agent-workspace");
-        assert_eq!(KEYCHAIN_SERVICE, "com.locallyuncensored.providerkeys");
+        assert_eq!(KEYCHAIN_SERVICE, "com.pny.assistant.providerkeys");
         // Und kein Name trägt einen Anhang: ein Build aus einem
         // Experimentierzweig darf nicht versehentlich ausgeliefert werden.
         for name in [APP_DIR, APP_CONFIG_DIR, APP_DISPLAY_DIR, AGENT_WORKSPACE_DIR] {
@@ -226,20 +226,20 @@ mod tests {
     #[cfg(not(mobile))]
     #[test]
     fn der_desktop_behaelt_jeden_wortlaut() {
-        assert_eq!(PRODUCT_NAME, "Locally Uncensored");
-        assert_eq!(outgoing_agent!("1.5"), "LocallyUncensored/1.5");
-        assert_eq!(outgoing_agent!("2.0"), "LocallyUncensored/2.0");
-        assert_eq!(outgoing_agent!("2.3"), "LocallyUncensored/2.3");
-        assert_eq!(outgoing_agent!("2.6"), "LocallyUncensored/2.6");
-        assert_eq!(outgoing_agent!("3.0"), "LocallyUncensored/3.0");
-        assert_eq!(outgoing_agent_for("3.0.5"), "LocallyUncensored/3.0.5");
-        assert_eq!(CLIENT_SLUG, "locally-uncensored");
-        assert_eq!(AGENT_FETCH_USER_AGENT, "Mozilla/5.0 (compatible; LocallyUncensored-Agent/1.0)");
-        assert_eq!(SEARXNG_INSTANCE_ENV, "INSTANCE_NAME=locally-uncensored");
+        assert_eq!(PRODUCT_NAME, "PNY Assistant");
+        assert_eq!(outgoing_agent!("1.5"), "PnyAssistant/1.5");
+        assert_eq!(outgoing_agent!("2.0"), "PnyAssistant/2.0");
+        assert_eq!(outgoing_agent!("2.3"), "PnyAssistant/2.3");
+        assert_eq!(outgoing_agent!("2.6"), "PnyAssistant/2.6");
+        assert_eq!(outgoing_agent!("3.0"), "PnyAssistant/3.0");
+        assert_eq!(outgoing_agent_for("3.0.5"), "PnyAssistant/3.0.5");
+        assert_eq!(CLIENT_SLUG, "pny-assistant");
+        assert_eq!(AGENT_FETCH_USER_AGENT, "Mozilla/5.0 (compatible; PnyAssistant-Agent/1.0)");
+        assert_eq!(SEARXNG_INSTANCE_ENV, "INSTANCE_NAME=pny-assistant");
         // The one sentence that takes the name from here, whole.
         assert_eq!(
             crate::commands::download::http_error_message(404, "m.gguf"),
-            "m.gguf is not at this address any more (HTTP 404). The repository was renamed, moved or taken down, so trying again cannot help. Look for a newer version of this model in the Model Manager, or update Locally Uncensored \u{2014} the address is part of the app's catalog."
+            "m.gguf is not at this address any more (HTTP 404). The repository was renamed, moved or taken down, so trying again cannot help. Look for a newer version of this model in the Model Manager, or update PNY Assistant \u{2014} the address is part of the app's catalog."
         );
     }
 
@@ -267,7 +267,7 @@ mod tests {
     fn das_handy_nennt_nur_lu() {
         // The version of the package, not of the crate (round 22, N13). In this
         // desktop test run the build script hands in the version of the crate.
-        let version = env!("LU_PHONE_VERSION");
+        let version = env!("PNY_PHONE_VERSION");
         assert_eq!(phone_wording::APP_VERSION, version);
         #[cfg(not(mobile))]
         assert_eq!(version, env!("CARGO_PKG_VERSION"), "a desktop build never reads a phone version");
@@ -282,12 +282,12 @@ mod tests {
             phone_wording::AGENT_FETCH_USER_AGENT.to_string(),
             phone_wording::SEARXNG_INSTANCE_ENV.to_string(),
         ];
-        assert_eq!(alle[0], "LU");
-        assert_eq!(alle[1], format!("LU/{version}"));
+        assert_eq!(alle[0], "PNY");
+        assert_eq!(alle[1], format!("PNY/{version}"));
         assert_eq!(alle[2], alle[1], "every plain call sends the same agent");
-        assert_eq!(alle[3], "LU/3.0.7");
-        assert_eq!(alle[4], "lu");
-        assert_eq!(alle[5], "Mozilla/5.0 (compatible; LU-Agent/1.0)");
+        assert_eq!(alle[3], "PNY/3.0.7");
+        assert_eq!(alle[4], "pny");
+        assert_eq!(alle[5], "Mozilla/5.0 (compatible; PNY-Agent/1.0)");
         for text in &alle {
             let klein = text.to_lowercase();
             for teil in ["uncensored", "github.com", "purpledoubled"] {

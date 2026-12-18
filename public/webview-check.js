@@ -44,8 +44,8 @@
   }
 
   function show(version) {
-    if (document.getElementById('lu-webview-too-old')) return
-    var light = /(?:^|\s)lu-first-light(?:\s|$)/.test(document.documentElement.className)
+    if (document.getElementById('pny-webview-too-old')) return
+    var light = /(?:^|\s)pny-first-light(?:\s|$)/.test(document.documentElement.className)
     var ground = light ? '#f3f4f6' : '#141414'
     var ink = light ? '#111827' : '#f3f4f6'
     var soft = light ? '#4b5563' : '#a3a3a3'
@@ -53,16 +53,16 @@
     if (root) root.style.display = 'none'
 
     var page = make('div', '', 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483647;overflow:auto;box-sizing:border-box;padding:48px 24px 32px;font-family:system-ui,sans-serif;background:' + ground + ';color:' + ink)
-    page.id = 'lu-webview-too-old'
+    page.id = 'pny-webview-too-old'
     page.setAttribute('role', 'alert')
     page.setAttribute('data-testid', 'm-webview-too-old')
 
     page.appendChild(make('h1', 'Update Android System WebView', 'font-size:22px;line-height:1.3;margin:0 0 16px;font-weight:600'))
     var has = version > 0 ? 'This phone has version ' + version + '.' : 'The version on this phone is too old.'
-    page.appendChild(make('p', 'LU is drawn by a part of Android called Android System WebView. ' + has + ' LU needs version ' + FLOOR + ' or newer.', 'font-size:16px;line-height:1.5;margin:0 0 16px;color:' + soft))
+    page.appendChild(make('p', 'PNY is drawn by a part of Android called Android System WebView. ' + has + ' PNY needs version ' + FLOOR + ' or newer.', 'font-size:16px;line-height:1.5;margin:0 0 16px;color:' + soft))
 
     var steps = make('ol', '', 'font-size:16px;line-height:1.5;margin:0 0 16px;padding-left:22px')
-    var lines = ['Open the Play Store.', 'Search for Android System WebView.', 'Tap Update.', 'Open LU again.']
+    var lines = ['Open the Play Store.', 'Search for Android System WebView.', 'Tap Update.', 'Open PNY again.']
     for (var i = 0; i < lines.length; i++) steps.appendChild(make('li', lines[i], 'margin:0 0 6px'))
     page.appendChild(steps)
     page.appendChild(make('p', 'If the Play Store shows no update there, update Chrome the same way. On some phones Chrome is the web view.', 'font-size:14px;line-height:1.5;margin:0 0 24px;color:' + soft))
@@ -79,8 +79,8 @@
           failed.textContent = 'The Play Store did not open. Open it from the home screen.'
         }
         try {
-          // The opener of the phone shell (plugin lu-native, an Intent of the system). Not the shell plugin: a phone starts no program.
-          var call = tauri.invoke('plugin:lu-native|open_external', { url: STORE_PAGE })
+          // The opener of the phone shell (plugin pny-native, an Intent of the system). Not the shell plugin: a phone starts no program.
+          var call = tauri.invoke('plugin:pny-native|open_external', { url: STORE_PAGE })
           if (call && typeof call.then === 'function') call.then(null, said)
         } catch (e) {
           said()
@@ -93,7 +93,7 @@
   }
 
   try {
-    var host = window.__LU_HOST__
+    var host = window.__PNY_HOST__
     var ua = (window.navigator && window.navigator.userAgent) || ''
     var android = host === 'android' || (!host && /Android/.test(ua))
     if (!android) return
@@ -103,7 +103,7 @@
     var tooOld = version > 0 ? version < FLOOR : !styleSheetWorks()
     if (!tooOld) return
     // src/main.tsx reads this and does not start the app under the notice.
-    window.__LU_WEBVIEW_TOO_OLD__ = true
+    window.__PNY_WEBVIEW_TOO_OLD__ = true
     var run = function () {
       show(version)
     }

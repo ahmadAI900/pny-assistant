@@ -27,7 +27,7 @@ export const useInstalledStore = create<InstalledState>((set) => ({
         const files = await listBundledModels()
         set({ ready: true, files })
       } catch {
-        // No native layer (plain browser), or the folder could not be read: nothing is installed as far as LU can tell.
+        // No native layer (plain browser), or the folder could not be read: nothing is installed as far as PNY can tell.
         set({ ready: true })
       } finally {
         running = null
@@ -43,7 +43,7 @@ function wire(): void {
   if (wired || typeof window === 'undefined') return
   wired = true
   // Everything that installs or removes a model says so with this event.
-  window.addEventListener('lu-models-refresh', () => void useInstalledStore.getState().refresh())
+  window.addEventListener('pny-models-refresh', () => void useInstalledStore.getState().refresh())
   void useInstalledStore.getState().refresh()
 }
 
@@ -55,7 +55,7 @@ export function useInstalled(): InstalledState {
 /** Ask again and tell the rest of the app (model list of the chat, pickers). */
 export async function refreshInstalled(): Promise<void> {
   await useInstalledStore.getState().refresh()
-  window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+  window.dispatchEvent(new CustomEvent('pny-models-refresh'))
 }
 
 /** File name without the ending: the name the engine and the chat use. */

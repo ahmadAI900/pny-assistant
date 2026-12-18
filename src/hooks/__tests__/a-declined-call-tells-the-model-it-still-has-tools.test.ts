@@ -38,7 +38,7 @@ import { __resetRunStopsForTests } from '../../lib/run-stop'
 import { REJECTED_CALL_FOR_MODEL } from '../../lib/rejected-call'
 import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 const sse = (...payloads: object[]) =>
   payloads.map((p) => `data: ${JSON.stringify(p)}\n\n`).join('') + 'data: [DONE]\n\n'
 
@@ -53,7 +53,7 @@ beforeEach(() => {
   useCodexStore.setState({ modeByConversation: {}, lastPickedMode: null, parkedModeByConversation: {} })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off', codexConfirmShell: true } })
   useProviderStore.setState((s) => ({
-    providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } },
+    providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } },
   }))
   useModelStore.setState({ models: [], activeModel: MODEL })
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {

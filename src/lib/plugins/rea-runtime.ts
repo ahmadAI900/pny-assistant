@@ -81,7 +81,7 @@ export async function startRea(): Promise<void> {
       REA_PLUGIN.serverId,
       offered,
       async (name, args) => {
-        // LU itself is not a target: refused before anything runs.
+        // PNY itself is not a target: refused before anything runs.
         const refusal = await reaGuard(args)
         if (refusal) return refusal
         return reaResultForModel(await next.callTool(name, reaArgsFromModel(schemas.get(name), args) as typeof args), name)

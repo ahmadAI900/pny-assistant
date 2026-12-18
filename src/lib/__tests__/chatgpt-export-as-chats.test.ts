@@ -217,7 +217,7 @@ describe('ChatGPT export: into the chat store as real chats', () => {
     expect(chat.title).toBe('Trip to Lisbon')
     expect(chat.createdAt).toBe(T0 * 1000)
     expect(chat.updatedAt).toBe((T0 + 600) * 1000)
-    expect(chat.mode).toBe('lu')
+    expect(chat.mode).toBe('pny')
     expect(chat.model).toBe('llama3.2:3b')
     expect(chat.messages).toHaveLength(5)
     expect(chat.messages[0]).toMatchObject({ id: 'import-chatgpt-6801-lisbon-uuid-m0', role: 'user' })
@@ -278,7 +278,7 @@ describe('ChatGPT export: into the chat store as real chats', () => {
   })
 })
 
-describe('ChatGPT export: a chat continued in LU is never replaced by a newer export', () => {
+describe('ChatGPT export: a chat continued in PNY is never replaced by a newer export', () => {
   beforeEach(() => {
     useChatStore.setState({ conversations: [], activeConversationId: null })
   })
@@ -292,8 +292,8 @@ describe('ChatGPT export: a chat continued in LU is never replaced by a newer ex
 
   /**
    * The same conversation, exported later after it went on in ChatGPT. Its
-   * update_time lies an hour in the FUTURE, i.e. after the LU message below:
-   * the user wrote in LU on one day, in ChatGPT the next, then exported. A
+   * update_time lies an hour in the FUTURE, i.e. after the PNY message below:
+   * the user wrote in PNY on one day, in ChatGPT the next, then exported. A
    * merge by updatedAt alone takes this copy as the newer one.
    */
   function laterExport(): NormalisedConversation {
@@ -312,13 +312,13 @@ describe('ChatGPT export: a chat continued in LU is never replaced by a newer ex
     const id = importedChatId(first)
     const s = useChatStore.getState()
     const chat = s.conversations.find(c => c.id === id)!
-    if (change === 'add') s.addMessage(id, { id: 'lu-1', role: 'user', content: 'Written in LU', timestamp: Date.now() })
-    if (change === 'edit') s.updateMessageContent(id, chat.messages[1].id, 'Edited in LU')
+    if (change === 'add') s.addMessage(id, { id: 'pny-1', role: 'user', content: 'Written in PNY', timestamp: Date.now() })
+    if (change === 'edit') s.updateMessageContent(id, chat.messages[1].id, 'Edited in PNY')
     if (change === 'delete') s.deleteMessage(id, chat.messages[1].id)
     return id
   }
 
-  it('keeps the LU continuation and adds the newer export as a separate chat', async () => {
+  it('keeps the PNY continuation and adds the newer export as a separate chat', async () => {
     const id = await importSecondAndContinueInLu('add')
     const newer = laterExport()
     const existing = new Map(useChatStore.getState().conversations.map(c => [c.id, c]))
@@ -326,10 +326,10 @@ describe('ChatGPT export: a chat continued in LU is never replaced by a newer ex
 
     const r = await importAsChats([newer], opts())
     const chats = useChatStore.getState().conversations
-    // First what the user wrote in LU, then the counts: the old merge
+    // First what the user wrote in PNY, then the counts: the old merge
     // replaced this chat with the export's copy and the line was gone.
     const mine = chats.find(c => c.id === id)!
-    expect(mine.messages.map(m => m.content)).toEqual(['Hello', 'Hi there', 'Written in LU'])
+    expect(mine.messages.map(m => m.content)).toEqual(['Hello', 'Hi there', 'Written in PNY'])
     expect(r).toEqual({ added: 0, skipped: 0, separate: 1 })
     expect(chats).toHaveLength(2)
     const copy = chats.find(c => c.id === separateChatId(newer))!
@@ -337,7 +337,7 @@ describe('ChatGPT export: a chat continued in LU is never replaced by a newer ex
     expect(copy.messages.map(m => m.content)).toEqual(['Hello', 'Hi there', 'Asked in ChatGPT later'])
   })
 
-  it.each(['edit', 'delete'] as const)('treats a message changed in LU (%s) the same way', async (change) => {
+  it.each(['edit', 'delete'] as const)('treats a message changed in PNY (%s) the same way', async (change) => {
     const id = await importSecondAndContinueInLu(change)
     const before = useChatStore.getState().conversations.find(c => c.id === id)!.messages.map(m => m.content)
     const r = await importAsChats([laterExport()], opts())
@@ -356,7 +356,7 @@ describe('ChatGPT export: a chat continued in LU is never replaced by a newer ex
     expect(useChatStore.getState().conversations).toHaveLength(2)
   })
 
-  it('a chat continued in LU and an export with nothing newer: skipped, no copy', async () => {
+  it('a chat continued in PNY and an export with nothing newer: skipped, no copy', async () => {
     await importSecondAndContinueInLu('add')
     const [same] = parseJsonText(JSON.stringify([second])).conversations
     const r = await importAsChats([same], opts())

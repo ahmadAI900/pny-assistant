@@ -15,7 +15,7 @@ import { postContentTypeAllowed, postContentTypeError } from '../src/lib/local-a
  * einzige Zahl, die eine Ablehnung sinnvoll nennen kann. Sie steht deshalb im
  * 403-Text und nirgends sonst. Der Parameter bleibt auch aus dem zweiten
  * Grund, aus dem er eingeführt wurde: ein fest verdrahteter Port lässt sich
- * kein zweites Mal starten (`LU_DEV_PORT`, siehe vite.config.ts).
+ * kein zweites Mal starten (`PNY_DEV_PORT`, siehe vite.config.ts).
  */
 /**
  * K8 (GH #134, `npm run dev --host`): a deliberate LAN-exposed dev
@@ -61,9 +61,9 @@ export function createLocalApiGuard(
     }
     
     // 2. Custom Header Requirement (CSRF Protection)
-    if (req.headers['x-locally-uncensored'] !== 'true') {
+    if (req.headers['x-pny-assistant'] !== 'true') {
        res.writeHead(403, { 'Content-Type': 'text/plain' });
-       res.end('Forbidden: Missing x-locally-uncensored header (CSRF Protection)');
+       res.end('Forbidden: Missing x-pny-assistant header (CSRF Protection)');
        return;
     }
 

@@ -45,7 +45,7 @@ beforeEach(() => {
   made = 0
   blobs.length = 0
   vi.stubGlobal('URL', Object.assign(URL, {
-    createObjectURL: (b: Blob) => { blobs.push(b); return `blob:lu/${++made}` },
+    createObjectURL: (b: Blob) => { blobs.push(b); return `blob:pny/${++made}` },
     revokeObjectURL: () => {},
   }))
 })
@@ -102,7 +102,7 @@ describe('a clip made in the chat plays in the chat', () => {
   })
 })
 
-// David's box run (3.0.8 A1, 20.10.2026): the clip showed, LU was closed and
+// David's box run (3.0.8 A1, 20.10.2026): the clip showed, PNY was closed and
 // started again, and the same chat showed a broken "Generated image". The chat
 // keeps only the /view address (filename, subfolder, type), which is right. But
 // on reopening, ComfyUI was not up yet: the direct load and the one proxy try

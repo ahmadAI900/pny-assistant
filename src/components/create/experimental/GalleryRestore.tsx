@@ -15,7 +15,7 @@ const NO_SKIP: string[] = []
 
 /** What the dialog says after a run. */
 export function restoreLine(r: RestoreResult): string {
-  if (!r.reachable) return 'LU cannot read the output folder of this ComfyUI. It is on another computer, or not set up yet.'
+  if (!r.reachable) return 'PNY cannot read the output folder of this ComfyUI. It is on another computer, or not set up yet.'
   if (r.found === 0) return `The output folder has no pictures or videos${r.leftOut > 0 ? ` outside the left-out folders. ${r.leftOut} from those ${r.leftOut === 1 ? 'is' : 'are'} out of the gallery` : ''}.`
   const found = `Found ${r.found} file${r.found === 1 ? '' : 's'}`
   const added = r.added === 0
@@ -58,7 +58,7 @@ export function RestoreFromOutputButton() {
       <Modal open={open} onClose={close} title="Restore from the output folder" maxWidth="max-w-md">
         <div className="flex flex-col gap-3" data-testid="gallery-restore">
           <p className="t-body text-gray-500">
-            LU looks through ComfyUI&apos;s output folder and adds every picture, video and sound the gallery does not list yet.
+            PNY looks through ComfyUI&apos;s output folder and adds every picture, video and sound the gallery does not list yet.
             Prompts and settings come back where the file carries them. Nothing on disk changes.
           </p>
           {skip.length > 0 && (

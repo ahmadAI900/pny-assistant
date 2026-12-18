@@ -76,8 +76,8 @@ describe('a plain coding turn does not carry the generators', () => {
     // 3.0.8 (A11): neun, get_settings und set_setting fahren nur auf einer
     // Nachricht ueber Einstellungen mit.
     // 3.1.0 (C60): vierzehn, die fuenf Selbststeuerungswerkzeuge hinter
-    // demselben Tor (set_settings, lu_models, lu_service, lu_download,
-    // lu_open_settings).
+    // demselben Tor (set_settings, pny_models, pny_service, pny_download,
+    // pny_open_settings).
     // C60-S5: dazu die vier Workflow-Werkzeuge, zusammen achtzehn.
     // C59 A6–A8: +4 (memory, session_search, skill_view, skill_save), on demand only.
     // Zusammen mit C60 und C60-S5: zweiundzwanzig.
@@ -267,7 +267,7 @@ describe('a run that discovers halfway through that it needs a picture', () => {
     // 3.0.8 (A11): dazu die zwei Einstellungswerkzeuge.
     // 3.1.0 (C60): dazu die fuenf Selbststeuerungswerkzeuge.
     const TOR = [...CREATE_TOOLS, 'pr_resume', 'delegate_task', 'check_tasks', 'message_agent', 'get_settings', 'set_setting',
-      'set_settings', 'lu_models', 'lu_service', 'lu_download', 'lu_open_settings',
+      'set_settings', 'pny_models', 'pny_service', 'pny_download', 'pny_open_settings',
       // C60-S5
       'workflow_find', 'workflow_inspect', 'workflow_install', 'workflow_assign',
       // C59 A6–A8

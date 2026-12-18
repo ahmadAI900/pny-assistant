@@ -40,9 +40,9 @@ vi.mock('../../../api/backend', () => ({
 const { engineOffloadLine, announceEngineCpuFallback, engineStandingNote, engineCpuFallbackKey, ENGINE_CPU_ONLY_NOTE, __resetEngineCpuFallbackNote } =
   await import('../../../lib/engine-offload')
 const { bundledEngineStatus } = await import('../../../api/engine')
-const { useLuEngineSwitchStore } = await import('../../../stores/luEngineSwitchStore')
+const { usePnyEngineSwitchStore } = await import('../../../stores/pnyEngineSwitchStore')
 const { BuiltinEngineSettings } = await import('../BuiltinEngineSettings')
-const { LuEngineSwitchBar } = await import('../../chat/LuEngineSwitchBar')
+const { PnyEngineSwitchBar } = await import('../../chat/PnyEngineSwitchBar')
 
 /** A running engine that took the whole model onto the card. The ordinary one. */
 const AUF_DER_KARTE = {
@@ -71,7 +71,7 @@ beforeEach(() => {
   backendCall.mockReset()
   backendCall.mockResolvedValue({})
   __resetEngineCpuFallbackNote()
-  useLuEngineSwitchStore.getState().dismiss()
+  usePnyEngineSwitchStore.getState().dismiss()
 })
 afterEach(() => { cleanup(); vi.useRealTimers() })
 
@@ -89,8 +89,8 @@ async function standingLine(status: unknown): Promise<HTMLElement | null> {
   backendCall.mockImplementation(async (cmd: string) =>
     cmd === 'bundled_engine_status' ? status : {})
   await act(async () => { await bundledEngineStatus() })
-  render(createElement(LuEngineSwitchBar))
-  return screen.queryByTestId('lu-engine-switch-note')
+  render(createElement(PnyEngineSwitchBar))
+  return screen.queryByTestId('pny-engine-switch-note')
 }
 
 describe('the line itself', () => {
@@ -175,31 +175,31 @@ describe('the standing line above the composer', () => {
 
   it('speaks again when the same engine moves from one rung to the next', async () => {
     await standingLine(OHNE_FLASH_ATTENTION)
-    useLuEngineSwitchStore.getState().dismiss()
+    usePnyEngineSwitchStore.getState().dismiss()
     backendCall.mockImplementation(async (cmd: string) =>
       cmd === 'bundled_engine_status' ? SALAT_AUF_DEM_PROZESSOR : {})
     await act(async () => { await bundledEngineStatus() })
-    expect(useLuEngineSwitchStore.getState().note).toBe(SALAT_AUF_DEM_PROZESSOR.sanityNote)
+    expect(usePnyEngineSwitchStore.getState().note).toBe(SALAT_AUF_DEM_PROZESSOR.sanityNote)
   })
 
   it('says it once per engine, not once per poll', async () => {
     await standingLine(AUF_DEM_PROZESSOR)
-    useLuEngineSwitchStore.getState().dismiss()
+    usePnyEngineSwitchStore.getState().dismiss()
     // Three more polls of the SAME process. A note the user has just closed
     // must not come back three seconds later.
     await act(async () => { await bundledEngineStatus() })
     await act(async () => { await bundledEngineStatus() })
     await act(async () => { await bundledEngineStatus() })
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 
   it('speaks again when a new engine falls back', async () => {
     await standingLine(AUF_DEM_PROZESSOR)
-    useLuEngineSwitchStore.getState().dismiss()
+    usePnyEngineSwitchStore.getState().dismiss()
     backendCall.mockImplementation(async (cmd: string) =>
       cmd === 'bundled_engine_status' ? { ...AUF_DEM_PROZESSOR, model_path: '/m/qwen.gguf' } : {})
     await act(async () => { await bundledEngineStatus() })
-    expect(useLuEngineSwitchStore.getState().note).toBe(ENGINE_CPU_ONLY_NOTE)
+    expect(usePnyEngineSwitchStore.getState().note).toBe(ENGINE_CPU_ONLY_NOTE)
   })
 
   it('holds the note back while no view can draw it', async () => {
@@ -210,11 +210,11 @@ describe('the standing line above the composer', () => {
     useUIStore.setState({ currentView: 'settings' })
     try {
       announceEngineCpuFallback(AUF_DEM_PROZESSOR)
-      expect(useLuEngineSwitchStore.getState().note).toBe(ENGINE_CPU_ONLY_NOTE)
+      expect(usePnyEngineSwitchStore.getState().note).toBe(ENGINE_CPU_ONLY_NOTE)
       // Still standing after the ordinary clock would have cleared it.
       vi.useFakeTimers()
       await act(async () => { await vi.advanceTimersByTimeAsync(30_000) })
-      expect(useLuEngineSwitchStore.getState().note).toBe(ENGINE_CPU_ONLY_NOTE)
+      expect(usePnyEngineSwitchStore.getState().note).toBe(ENGINE_CPU_ONLY_NOTE)
     } finally {
       useUIStore.setState({ currentView: 'chat' })
     }
@@ -227,7 +227,7 @@ const NO_ROOM = 'Loaded without image input: the graphics memory has no room for
 describe('a model that came up without its image part', () => {
   it('says so in the standing line, on a card that otherwise runs as usual', () => {
     announceEngineCpuFallback({ ...AUF_DER_KARTE, imageNote: NO_ROOM })
-    expect(useLuEngineSwitchStore.getState().note).toBe(NO_ROOM)
+    expect(usePnyEngineSwitchStore.getState().note).toBe(NO_ROOM)
   })
 
   it('stands beside the sentence about where the engine computes', () => {
@@ -236,7 +236,7 @@ describe('a model that came up without its image part', () => {
 
   it('asks the model lists to fetch again when the answer changes, and only then', () => {
     const refreshed = vi.fn()
-    window.addEventListener('lu-models-refresh', refreshed)
+    window.addEventListener('pny-models-refresh', refreshed)
     try {
       announceEngineCpuFallback(AUF_DER_KARTE)
       expect(refreshed).not.toHaveBeenCalled()
@@ -247,7 +247,7 @@ describe('a model that came up without its image part', () => {
       announceEngineCpuFallback(AUF_DER_KARTE)
       expect(refreshed).toHaveBeenCalledTimes(2)
     } finally {
-      window.removeEventListener('lu-models-refresh', refreshed)
+      window.removeEventListener('pny-models-refresh', refreshed)
     }
   })
 })
@@ -260,7 +260,7 @@ describe('a model that leaves the computer little RAM', () => {
 
   it('says so in the standing line, on a card that otherwise runs as usual', () => {
     announceEngineCpuFallback({ ...AUF_DER_KARTE, memoryNote: TIGHT })
-    expect(useLuEngineSwitchStore.getState().note).toBe(TIGHT)
+    expect(usePnyEngineSwitchStore.getState().note).toBe(TIGHT)
   })
 
   it('comes last, after where the engine computes and what the model sees', () => {

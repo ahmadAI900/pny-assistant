@@ -296,7 +296,7 @@ export async function sweep(d, opts) {
         const schaltVor = istNavReiter(jetzt) ? null : await d.evalFn(schaltZustand, jetzt.idx).catch(() => null)
         let treffer
         try {
-          treffer = await d.tap(`[data-lu-inv="${jetzt.idx}"]`, { nurWennFrei: true })
+          treffer = await d.tap(`[data-pny-inv="${jetzt.idx}"]`, { nurWennFrei: true })
         } catch (err) {
           const haengt = /kam in der Seite nicht an/.test(err.message)
           // Erst das Bild (es zeigt, was darueber liegt), dann entscheiden.
@@ -556,7 +556,7 @@ export async function stelleZurueck(d, element, vor, { sperrliste, freigaben = [
   const sperre = sperrGrund({ testid: ziel.testid, name: ziel.name, risiko: null }, sperrliste)
   if (sperre && !freigabeFuer(ziel, freigaben, routeName)) return { ok: false, grund: `nicht zurueckgestellt: Der Weg zurueck ist gesperrt (${sperre.grund})` }
   try {
-    await d.tap(`[data-lu-inv="${ziel.idx}"]`, { nurWennFrei: true })
+    await d.tap(`[data-pny-inv="${ziel.idx}"]`, { nurWennFrei: true })
   } catch (err) {
     // Die vorherige Wahl traegt die Marke des Inventars nicht mehr (die Gruppe wurde neu gebaut): ueber die Kennung.
     return await stelleWahlUeberKennung(d, vor, { sperrliste, freigaben, routeName, oeffne })

@@ -1,7 +1,7 @@
 /**
  * Where an installed model file came from (D1, a user on Discord,
  * 01.11.2026: "from an installed model or LoRA, jump to its CivitAI or Hugging
- * Face page"). LU writes the page down when it starts the download; a file
+ * Face page"). PNY writes the page down when it starts the download; a file
  * from before 3.0.9, or one put there by hand, has none, and the Details
  * dialog then shows no link.
  */

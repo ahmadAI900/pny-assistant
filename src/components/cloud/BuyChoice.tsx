@@ -23,7 +23,7 @@ export interface BuyChoiceProps {
   onPick: (order: CheckoutOrder) => void
   /** The gate is light and dark, the Create sheet is always dark. */
   tone?: 'gate' | 'sheet'
-  /** The sheets of the Character area: words only, the LU mark is their one picture. */
+  /** The sheets of the Character area: words only, the PNY mark is their one picture. */
   plain?: boolean
 }
 
@@ -87,7 +87,7 @@ export function BuyChoice({ onPick, tone = 'gate', plain = false }: BuyChoicePro
             className={
               sheet
                 ? 'mt-auto w-full flex items-center justify-center gap-1.5 h-8 rounded-lg bg-white text-black t-control font-semibold hover:bg-gray-200 transition-colors'
-                : 'mt-auto w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg t-control bg-lu-cloud text-white hover:opacity-90 transition-opacity'
+                : 'mt-auto w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg t-control bg-pny-cloud text-white hover:opacity-90 transition-opacity'
             }
           >
             {!plain && <ExternalLink size={12} />} {c.button}

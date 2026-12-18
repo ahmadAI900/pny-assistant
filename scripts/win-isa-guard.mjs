@@ -168,7 +168,7 @@ export function findVexEvexHits(lines) {
   return lines.filter(isVexEvexHit);
 }
 
-// R7 (lu-301/bau/isa-guard-apx.md): an Intel APX register in the decoded
+// R7 (pny-301/bau/isa-guard-apx.md): an Intel APX register in the decoded
 // operands means the disassembler decoded DATA, not code.
 //
 // R1's opcode-byte rule is exact about what 0xC4/0xC5/0x62 mean IF the byte
@@ -192,7 +192,7 @@ export function findVexEvexHits(lines) {
 //
 // What triggered this rule (sidecar-windows.yml run 35640770023, job
 // 106469248703, release/3.0.1-prep, log excerpt in
-// lu-301/bau/isa-guard-ci-auszug.txt), two hits with the same signature:
+// pny-301/bau/isa-guard-ci-auszug.txt), two hits with the same signature:
 //
 //   0000000180097301: vorps   zmm25{k4}{z},zmm15,zmmword ptr [r25]
 //                     fn=$LN4275  obj=clip.obj                 (mtmd.dll)
@@ -300,7 +300,7 @@ export function findIsaSymbolVAs(symbols) {
 // `__isa_enabled & (1 << __ISA_AVAILABLE_AVX2)`; wmemcmp's fast path is
 // gated on the separate _Avx2WmemEnabled flag instead (same file family).
 // Reviewed against MSVC 19.44.35222.0 / VS 2022 17.14, see
-// checkToolsetVersion below and lu-301/bau/review-k1-avx.md section 3.
+// checkToolsetVersion below and pny-301/bau/review-k1-avx.md section 3.
 //
 // review-waechter-windows.md BL3: the wmemcmp/memcmp part of this allowlist
 // used to be a bare case-insensitive \b...\b REGEX against the owning
@@ -399,7 +399,7 @@ function isCompareMnemonic(mnemonic) {
 }
 
 // Known false-red form A (see checkDominance's comment and
-// lu-301/bau/isa-review-1451.md): the MSVC scheduler is free to put
+// pny-301/bau/isa-review-1451.md): the MSVC scheduler is free to put
 // instructions between the guarding cmp/test and the conditional jump that
 // consumes its result, because those instructions do not touch EFLAGS. The
 // original "the jump must be the very next line" rule cannot tell that apart
@@ -426,7 +426,7 @@ const FLAG_PRESERVING_MNEMONICS = new Set([
 
 // How far past the compare the scan may run before giving up. The two real
 // shapes this exists for are short: one intervening mov in the llama.dll
-// llama-kv-cache.obj lambda (lu-301/bau/isa-review-1451.md section 2) and
+// llama-kv-cache.obj lambda (pny-301/bau/isa-review-1451.md section 2) and
 // three in wmemcmp (ggml.dll, form A as first written down). The cap is not
 // what makes this safe, the EFLAGS allowlist above is; it only keeps the
 // scan from wandering across half a function.
@@ -491,7 +491,7 @@ function firstOperandIsRegister(text, reg) {
 //         "cmp [isa],eax / mov rbx,rcx / mov r9,rcx / mov r10,rdx /
 //         je <past-the-hit>", and the same shape with one intervening mov
 //         found in llama.dll on MSVC 14.51 (llama-kv-cache.obj, the two
-//         vpmullq at 18007AA0D/18007AA28, lu-301/bau/isa-review-1451.md
+//         vpmullq at 18007AA0D/18007AA28, pny-301/bau/isa-review-1451.md
 //         section 2). The MSVC scheduler put unrelated movs between the cmp
 //         and the jump instead of emitting them back to back. Those movs
 //         cannot write EFLAGS, so the jump still evaluates that same cmp and
@@ -695,7 +695,7 @@ function main(argv) {
   // disassembler is sweeping over a lot of data, which is worth a look even
   // though it is not a K1 regression.
   if (result.decodeArtifactCount > 0) {
-    process.stdout.write(`[win-isa-guard] NOTE: ${result.moduleName}: ${result.decodeArtifactCount} hit(s) classified DECODE_ARTIFACT_APX (Intel APX register r16-r31 in the operands, i.e. data decoded as code) and therefore not judged as protected or unprotected; see hasApxRegisterOperand in win-isa-guard.mjs and lu-301/bau/isa-guard-apx.md\n`);
+    process.stdout.write(`[win-isa-guard] NOTE: ${result.moduleName}: ${result.decodeArtifactCount} hit(s) classified DECODE_ARTIFACT_APX (Intel APX register r16-r31 in the operands, i.e. data decoded as code) and therefore not judged as protected or unprotected; see hasApxRegisterOperand in win-isa-guard.mjs and pny-301/bau/isa-guard-apx.md\n`);
   }
 
   if (result.lineCount < minLines) {
@@ -741,7 +741,7 @@ function main(argv) {
 // never compare equal there, so main() silently never ran and every `node
 // win-isa-guard.mjs check ...` invocation exited 0 having done nothing at
 // all (found running this exact guard against the real box build:
-// lu-301/bau/waechter-windows.md). Comparing two REAL filesystem paths
+// pny-301/bau/waechter-windows.md). Comparing two REAL filesystem paths
 // (both resolved through fs, neither a URL) works the same way on every
 // platform.
 function isEntryScript() {

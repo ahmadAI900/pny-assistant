@@ -99,9 +99,9 @@ describe('the counts of the LU Cloud page', () => {
 
   it('signed in: the count of the lists this build really shows', () => {
     const chat = [
-      { name: 'lu-cloud::maker/a', displayName: 'A', provider: 'lu-cloud' },
-      { name: 'lu-cloud::maker/b', displayName: 'B', provider: 'lu-cloud', unfiltered: 'full' },
-      { name: 'lu-cloud::maker/c', displayName: 'C', provider: 'lu-cloud', unrestricted: true },
+      { name: 'pny-cloud::maker/a', displayName: 'A', provider: 'pny-cloud' },
+      { name: 'pny-cloud::maker/b', displayName: 'B', provider: 'pny-cloud', unfiltered: 'full' },
+      { name: 'pny-cloud::maker/c', displayName: 'C', provider: 'pny-cloud', unrestricted: true },
       { name: 'phone-model', displayName: 'On this phone', provider: 'builtin' },
     ]
     setStorePresetForTests('open')

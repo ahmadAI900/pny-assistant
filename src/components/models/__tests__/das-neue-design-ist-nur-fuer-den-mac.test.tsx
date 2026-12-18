@@ -81,7 +81,7 @@ const EXPECTED: Record<Platform, 'classic' | 'mac'> = { windows: 'classic', linu
 /** The build of the redesign: the measures and pieces only the Mac face has.
  *  The padded tile that fills its grid cell, the rail entry with the accent
  *  bar, the underlined tabs, the icon button of the house, the size as text. */
-const MAC_BUILD = /p-3\.5|h-full flex-col|border-l-2|border-b-2|lg:w-44|control-h-md|lu-control--icon|data-tile-size/
+const MAC_BUILD = /p-3\.5|h-full flex-col|border-l-2|border-b-2|lg:w-44|control-h-md|pny-control--icon|data-tile-size/
 /** The colours the classic face spelled by hand until 10.10.2026: a colour
  *  per type, the blue ring, the white and the black button, the red hover of Delete. The red of a
  *  failed bundle's Retry is not among them: it means broken on both faces. */
@@ -156,13 +156,13 @@ describe.each(['windows', 'linux'] as const)('%s draws the classic build in the 
     expect(container.innerHTML).not.toMatch(MAC_BUILD)
 
     // COLOURS. The selection is the accent pair, on the rail and on the switch.
-    expect(picked.className).toContain('bg-lu-accent-soft border-lu-accent-edge dark:border-lu-accent-ring')
-    expect(picked.querySelector('svg')!.getAttribute('class')).toContain('text-lu-accent-ink dark:text-lu-accent')
+    expect(picked.className).toContain('bg-pny-accent-soft border-pny-accent-edge dark:border-pny-accent-ring')
+    expect(picked.querySelector('svg')!.getAttribute('class')).toContain('text-pny-accent-ink dark:text-pny-accent')
     const [open, closed] = [...views.querySelectorAll('button')]
-    expect(open.className).toContain('bg-lu-accent-soft ring-1 ring-inset ring-lu-accent-edge')
-    expect(closed.className).not.toContain('lu-accent')
+    expect(open.className).toContain('bg-pny-accent-soft ring-1 ring-inset ring-pny-accent-edge')
+    expect(closed.className).not.toContain('pny-accent')
     // The rest of the rail has no accent and no fill of its own.
-    expect(aside.querySelector('button[aria-pressed="false"]')!.className).not.toContain('lu-accent')
+    expect(aside.querySelector('button[aria-pressed="false"]')!.className).not.toContain('pny-accent')
     expect(aside.className).not.toMatch(/(?<![\w:-])bg-/)
     expect(container.innerHTML).not.toMatch(OLD_COLOURS)
   })
@@ -172,10 +172,10 @@ describe.each(['windows', 'linux'] as const)('%s draws the classic build in the 
       variants: [MODEL], vramGb: 12, isInstalled: () => false, dlState: () => null,
       onDownload: () => {}, onInfo: () => {}, onOpenUrl: () => {},
     }))
-    expect(html).toContain('<div class="lu-tile relative p-3" data-model-tile')
+    expect(html).toContain('<div class="pny-tile relative p-3" data-model-tile')
     // The size is still the pill, in the one row with the verdict and Get.
     expect(html).toMatch(/<span class="t-micro px-1\.5 py-0\.5 rounded-md bg-gray-100[^"]*">7 GB<\/span>/)
-    expect(html).toContain('<button class="lu-tonal" title="Download 7 GB">')
+    expect(html).toContain('<button class="pny-tonal" title="Download 7 GB">')
     expect(html).not.toMatch(MAC_BUILD)
     expect(html).not.toMatch(OLD_COLOURS)
   })
@@ -185,12 +185,12 @@ describe.each(['windows', 'linux'] as const)('%s draws the classic build in the 
       model, isActive, onSelect: () => {}, onDelete: () => {}, onInfo: () => {},
     }))
     const html = row(ROW, true)
-    expect(html).toContain('lu-tile rounded-lg! flex items-center gap-2.5 px-3 py-1.5 cursor-pointer group lu-tile--active')
-    expect(html).toContain('shrink-0 text-lu-accent-ink dark:text-lu-accent')
+    expect(html).toContain('pny-tile rounded-lg! flex items-center gap-2.5 px-3 py-1.5 cursor-pointer group pny-tile--active')
+    expect(html).toContain('shrink-0 text-pny-accent-ink dark:text-pny-accent')
     expect(html).not.toMatch(MAC_BUILD)
     expect(html).not.toMatch(OLD_COLOURS)
     const resting = row(ROW, false)
-    expect(resting).not.toContain('lu-tile--active')
+    expect(resting).not.toContain('pny-tile--active')
     expect(resting).not.toMatch(OLD_COLOURS)
     // An image model wears the same glyph tone as a chat model.
     const image = row({ ...ROW, type: 'image' } as AIModel, false)
@@ -200,7 +200,7 @@ describe.each(['windows', 'linux'] as const)('%s draws the classic build in the 
 
   it('the loading skeleton: the measure of the classic tile on the house surface', () => {
     const html = renderToStaticMarkup(createElement(ModelGridSkeleton))
-    expect(html).toContain('class="lu-tile pointer-events-none p-3"')
+    expect(html).toContain('class="pny-tile pointer-events-none p-3"')
     expect(html).not.toMatch(MAC_BUILD)
   })
 })
@@ -220,7 +220,7 @@ describe('macOS draws the redesign', () => {
     expect(aside.textContent).toContain('Library')
     expect(aside.textContent).toContain('This Mac')
     expect(aside.querySelector('button[title="Back to chat"]')).not.toBeNull()
-    expect(aside.querySelector('button[aria-pressed="true"]')!.className).toContain('bg-lu-accent-soft')
+    expect(aside.querySelector('button[aria-pressed="true"]')!.className).toContain('bg-pny-accent-soft')
   })
 
   it('a chat tile: the house surface and the tinted Get', () => {
@@ -228,8 +228,8 @@ describe('macOS draws the redesign', () => {
       variants: [MODEL], vramGb: 12, isInstalled: () => false, dlState: () => null,
       onDownload: () => {}, onInfo: () => {}, onOpenUrl: () => {},
     }))
-    expect(html).toContain('class="lu-tile relative flex h-full flex-col p-3.5 ')
-    expect(html).toContain('<button class="lu-tonal" title="Download 7 GB">')
+    expect(html).toContain('class="pny-tile relative flex h-full flex-col p-3.5 ')
+    expect(html).toContain('<button class="pny-tonal" title="Download 7 GB">')
     expect(html).not.toContain('rounded-xl border')
   })
 
@@ -237,13 +237,13 @@ describe('macOS draws the redesign', () => {
     const html = renderToStaticMarkup(createElement(ModelCard, {
       model: ROW, isActive: true, onSelect: () => {}, onDelete: () => {}, onInfo: () => {},
     }))
-    expect(html).toContain('lu-tile flex items-center gap-3 px-3.5 py-2 cursor-pointer group lu-tile--active')
+    expect(html).toContain('pny-tile flex items-center gap-3 px-3.5 py-2 cursor-pointer group pny-tile--active')
     expect(html).not.toContain('blue-400')
   })
 
   it('the loading skeleton: the measure of the new tile', () => {
     const html = renderToStaticMarkup(createElement(ModelGridSkeleton))
-    expect(html).toContain('lu-tile pointer-events-none p-3.5')
+    expect(html).toContain('pny-tile pointer-events-none p-3.5')
     expect(html).not.toContain('rounded-xl border')
   })
 })
@@ -335,7 +335,7 @@ describe('one place decides, and nothing goes around it', () => {
       // A house recipe that brings a height of its own is used only where the
       // classic control already had that height: on the tile, never in the
       // frame or on a row.
-      if (face !== 'ClassicTiles.tsx') expect(code, face).not.toMatch(/lu-tonal|lu-control/)
+      if (face !== 'ClassicTiles.tsx') expect(code, face).not.toMatch(/pny-tonal|pny-control/)
     }
     // The classic tile keeps its pill for the size and its own measure.
     const tiles = FILES.find((f) => f.name === 'components/models/skin/ClassicTiles.tsx')!.code
@@ -351,10 +351,10 @@ describe('one place decides, and nothing goes around it', () => {
     const css = readFileSync(resolve(SRC, 'index.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
     const selectors = [...css.matchAll(/(^|\})\s*([^{}@]+)\{/g)].map((m) => m[2].trim())
       .flatMap((s) => s.split(',').map((x) => x.trim()))
-      .filter((s) => /lu-tile|lu-tonal|lu-control--outline/.test(s))
+      .filter((s) => /pny-tile|pny-tonal|pny-control--outline/.test(s))
     expect(selectors.length).toBeGreaterThanOrEqual(15)
     for (const s of selectors) {
-      expect(s, s).toMatch(/^(\.light )?\.(lu-tile|lu-tonal|lu-control--outline)(--[a-z]+)?(:[a-z()-]+)*$/)
+      expect(s, s).toMatch(/^(\.light )?\.(pny-tile|pny-tonal|pny-control--outline)(--[a-z]+)?(:[a-z()-]+)*$/)
     }
   })
 })

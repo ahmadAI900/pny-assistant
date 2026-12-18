@@ -72,7 +72,7 @@ vi.mock('../../api/engine', async () => {
 
 const { useModels } = await import('../useModels')
 const { useModelStore } = await import('../../stores/modelStore')
-const { useLuEngineSwitchStore } = await import('../../stores/luEngineSwitchStore')
+const { usePnyEngineSwitchStore } = await import('../../stores/pnyEngineSwitchStore')
 
 const LMS = 'openai::qwen2.5-0.5b-instruct'
 const OLLAMA = 'test-model:8b'
@@ -102,7 +102,7 @@ async function bestandHolen() {
 
 beforeEach(() => {
   providerRows = []
-  useLuEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
+  usePnyEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
   useModelStore.setState({ models: [], activeModel: LMS })
 })
 
@@ -112,12 +112,12 @@ describe('die App waehlt um, weil das Modell weg ist', () => {
     await bestandHolen()
 
     expect(useModelStore.getState().activeModel).toBe(OLLAMA)
-    const zeile = useLuEngineSwitchStore.getState().note ?? ''
+    const zeile = usePnyEngineSwitchStore.getState().note ?? ''
     expect(zeile, 'die Wahl sprang stumm auf den ersten Eintrag').not.toBe('')
     expect(zeile).toContain('qwen2.5-0.5b-instruct')
     expect(zeile).toContain(OLLAMA)
     // Kein Alarm: der Nutzer muss nichts reparieren, er muss es nur wissen.
-    expect(useLuEngineSwitchStore.getState().tone).toBe('info')
+    expect(usePnyEngineSwitchStore.getState().tone).toBe('info')
   })
 
   it('NEGATIVKONTROLLE: steht die Wahl noch in der Liste, gibt es nichts zu sagen', async () => {
@@ -128,7 +128,7 @@ describe('die App waehlt um, weil das Modell weg ist', () => {
     await bestandHolen()
 
     expect(useModelStore.getState().activeModel).toBe(LMS)
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 
   it('NEGATIVKONTROLLE: eine leere Antwort ist kein Tausch und keine Zeile', async () => {
@@ -138,7 +138,7 @@ describe('die App waehlt um, weil das Modell weg ist', () => {
     await bestandHolen()
 
     expect(useModelStore.getState().activeModel).toBe(LMS)
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 
   it('NEGATIVKONTROLLE: ohne vorherige Wahl wurde nichts ersetzt', async () => {
@@ -147,16 +147,16 @@ describe('die App waehlt um, weil das Modell weg ist', () => {
     await bestandHolen()
 
     expect(useModelStore.getState().activeModel).toBe(OLLAMA)
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 
   it('zweimal hintereinander sagt es nur einmal', async () => {
     nurNochOllama()
     await bestandHolen()
-    useLuEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
+    usePnyEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
     await bestandHolen()
 
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 })
 

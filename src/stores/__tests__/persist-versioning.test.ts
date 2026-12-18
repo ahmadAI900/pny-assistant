@@ -137,9 +137,9 @@ describe('every store that declares a version declares a migrate', () => {
     expect(orphans).toEqual([])
   })
 
-  it('lu-providers specifically — it declared version 1 with no migrate', async () => {
+  it('pny-providers specifically — it declared version 1 with no migrate', async () => {
     const all = await allPersistOptions()
-    const providers = all.find(({ opts }) => opts.name === 'lu-providers')
+    const providers = all.find(({ opts }) => opts.name === 'pny-providers')
     expect(providers).toBeTruthy()
     expect(typeof providers!.opts.migrate).toBe('function')
   })

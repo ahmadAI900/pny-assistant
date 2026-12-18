@@ -3,10 +3,10 @@
  * the WebView running full.
  *
  * Two signals from the logic layer end here:
- *  - `lu:storage-write-failed` (lib/storage-health.ts): a store could not be
+ *  - `pny:storage-write-failed` (lib/storage-health.ts): a store could not be
  *    written. `savedTo: 'nowhere'` means what is on screen is not on disk.
  *    A later write that works takes the key out of the list by itself.
- *  - `lu:storage-quota-exceeded` (lib/storage-quota.ts): localStorage is full.
+ *  - `pny:storage-quota-exceeded` (lib/storage-quota.ts): localStorage is full.
  *
  * The notice itself is G12 and belongs to strand 6 (resilience/StorageToast).
  * That component calls useStorageAlerts(). As long as nobody does, the shell
@@ -25,7 +25,7 @@ import {
   type StorageWriteFailure,
 } from '../../lib/storage-health'
 
-export const STORAGE_QUOTA_EVENT = 'lu:storage-quota-exceeded'
+export const STORAGE_QUOTA_EVENT = 'pny:storage-quota-exceeded'
 
 export interface StorageAlerts {
   /** Every key whose last write failed, newest state. Empty when all is well. */
@@ -69,7 +69,7 @@ interface Snapshot {
 }
 
 /** The key under which the copy of the settings reports (boot/settings-durable.ts, SETTINGS_COPY_KEY). */
-const SETTINGS_KEY = 'lu-mobile-settings-copy'
+const SETTINGS_KEY = 'pny-mobile-settings-copy'
 
 /** Pure: everything that is lost is a setting. */
 export function onlySettingsLost(failures: StorageWriteFailure[]): boolean {
@@ -261,7 +261,7 @@ export function installStorageAlerts(): void {
   installed = true
   // A failure that happened before this ran is already in the list.
   readFailures()
-  // The same failure also goes out as the window event `lu:storage-write-failed`; one door is enough.
+  // The same failure also goes out as the window event `pny:storage-write-failed`; one door is enough.
   onStorageWriteFailure(() => readFailures())
   // A store that could not be read at the start. Hydration may have failed before this ran.
   readUnreadable()

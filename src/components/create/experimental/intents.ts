@@ -106,7 +106,7 @@ export const INTENTS: IntentMeta[] = [
     examples: ['a wave breaking on rocks in slow motion, cinematic', 'timelapse of clouds over a mountain range'],
   },
   {
-    // Local lane restored 2026-07-17: the lu-labs port had marked
+    // Local lane restored 2026-07-17: the pny-labs port had marked
     // animate cloudOnly, which silently dropped the local I2V the old Create
     // tab always had. Local builds route through buildDynamicWorkflow's
     // family-specific I2V wiring (WAN/WAN2.2/Hunyuan/LTX/Cosmos/SVD/FramePack);

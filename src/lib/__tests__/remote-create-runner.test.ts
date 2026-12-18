@@ -87,7 +87,7 @@ describe('a job from the phone', () => {
     expect(r.progress.some((p) => p.stepText === 'Image 2 of 2' && p.index === 1)).toBe(true)
     expect(r.finished).toEqual([{
       id: 'job_1', ok: true, error: null,
-      outputs: [{ comfyFilename: 'lu_0001_.png', comfySubfolder: '', seed: 7 }, { comfyFilename: 'lu_0001_.png', comfySubfolder: '', seed: 8 }],
+      outputs: [{ comfyFilename: 'pny_0001_.png', comfySubfolder: '', seed: 7 }, { comfyFilename: 'pny_0001_.png', comfySubfolder: '', seed: 8 }],
     }])
     expect(r.gallery).toHaveLength(2)
   })
@@ -179,7 +179,7 @@ describe('A75 (GH #272): the gallery gets what the picture was made with', () =>
     await runner.handle({ action: 'run', job: job({ steps: 20 }) })
     expect(asked).toEqual(['remote-create:job_1'])
     expect(r.used[0]).toEqual({ seed: 7, steps: 28, cfg: 3.5 })
-    expect(r.finished[0].outputs).toEqual([{ comfyFilename: 'lu_0001_.png', comfySubfolder: '', seed: 7, steps: 28, cfg: 3.5 }])
+    expect(r.finished[0].outputs).toEqual([{ comfyFilename: 'pny_0001_.png', comfySubfolder: '', seed: 7, steps: 28, cfg: 3.5 }])
 
     const quiet = rig()
     quiet.deps.usedSampling = () => null

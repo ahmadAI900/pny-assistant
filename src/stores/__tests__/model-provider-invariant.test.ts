@@ -39,7 +39,7 @@ describe('which slot a model name routes to', () => {
     expect(getProviderIdFromModel('llama3:8b')).toBe('ollama')
     expect(getProviderIdFromModel('openai::qwen3-8b')).toBe('openai')
     expect(getProviderIdFromModel('anthropic::claude-x')).toBe('anthropic')
-    expect(getProviderIdFromModel('lu-cloud::something')).toBe('lu-cloud')
+    expect(getProviderIdFromModel('pny-cloud::something')).toBe('pny-cloud')
   })
 
   it('is answered in exactly one place in the app', () => {

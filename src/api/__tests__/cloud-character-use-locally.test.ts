@@ -90,7 +90,7 @@ describe('use a cloud character locally', () => {
     expect(h.unlisten).toHaveBeenCalledOnce()
   })
 
-  it('a key layout LU does not know is said, a known one is not', () => {
+  it('a key layout PNY does not know is said, a known one is not', () => {
     expect(keyFormatNote('unknown')).toMatch(/laid out differently/)
     expect(keyFormatNote('same')).toBeNull()
     expect(keyFormatNote('known')).toBeNull()

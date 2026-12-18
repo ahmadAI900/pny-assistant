@@ -99,7 +99,7 @@ describe('ModelManager delete path', () => {
   const body = src.slice(src.indexOf('const handleDelete'), src.indexOf('const filteredModels'))
 
   it('tells the backend which folder is the user\'s own', () => {
-    // ComfyUI lists files from that folder since GH #122, and LU does not
+    // ComfyUI lists files from that folder since GH #122, and PNY does not
     // delete out of it. Without the folder the backend can only answer "was
     // not found", which reads like a bug rather than a rule.
     expect(body).toMatch(/extraDirs: customModelDirs\(\)/)

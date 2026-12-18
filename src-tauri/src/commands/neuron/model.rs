@@ -164,7 +164,7 @@ pub fn is_chat_arch(arch: &str) -> bool {
     !crate::commands::vram_plan::NO_CACHE_ARCHS.contains(&arch)
 }
 
-/// Chat architectures whose graph in LU's engine takes no control vector.
+/// Chat architectures whose graph in PNY's engine takes no control vector.
 /// Every Neurons route ends in one (ready-made and own sliders, features,
 /// single neurons), so on these the vector tool aborts ("0 layer outputs")
 /// and a vector would do nothing even if it existed. Read from
@@ -179,13 +179,13 @@ pub fn takes_control_vectors(arch: &str) -> bool {
 
 pub fn facts(path: &str) -> Result<ModelFacts, String> {
     crate::commands::gguf::refuse_weight_tools(path)?;
-    let head = read_model_head(path).ok_or("LU cannot read this file as a GGUF model.")?;
+    let head = read_model_head(path).ok_or("PNY cannot read this file as a GGUF model.")?;
     let arch = head.arch().ok_or("The model file names no architecture.")?.to_string();
     if !is_chat_arch(&arch) {
         return Err(format!("This is not a chat model ({arch}: embeddings or diffusion). The Neuron tweaker works on chat models."));
     }
     if !takes_control_vectors(&arch) {
-        return Err(format!("The Neuron tweaker is not available for this model yet ({arch}). LU's engine cannot steer this kind of model so far."));
+        return Err(format!("The Neuron tweaker is not available for this model yet ({arch}). PNY's engine cannot steer this kind of model so far."));
     }
     let n_layer = head.arch_int("block_count").filter(|n| *n > 1).ok_or("The model file names no layer count.")? as usize;
     let n_embd = head.arch_int("embedding_length").filter(|n| *n > 0).ok_or("The model file names no width.")? as usize;

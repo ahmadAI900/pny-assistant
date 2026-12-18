@@ -9,7 +9,7 @@
  *
  * The four paths are `openai` (built-in engine, LM Studio, llama.cpp, vLLM,
  * KoboldCpp, Jan, LocalAI, TabbyAPI, LiteLLM, text-generation-webui), `ollama`,
- * `anthropic` and `lu-cloud`. Three of them forward `inputSchema` verbatim as
+ * `anthropic` and `pny-cloud`. Three of them forward `inputSchema` verbatim as
  * `parameters`; Anthropic renames it to `input_schema`. So a schema defect is
  * never a one-provider defect: it lands on all of them at once, and on the
  * Hermes prompt path on top, where the schema is JSON-stringified into the

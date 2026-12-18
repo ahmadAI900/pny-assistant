@@ -4,7 +4,7 @@
  * A82 (Discord model-recs-18, 24.11.2026): a MiniMax H3 derivative from the
  * CivitAI search did nothing on Download, no bar and no message.
  *
- * Cause: since 3.1.3 LU fetches MiniMax H3 and its derivatives on no path
+ * Cause: since 3.1.3 PNY fetches MiniMax H3 and its derivatives on no path
  * (lib/retired-models). The start answered with that reason, but the
  * CivitAI panel did not read the answer: no row, no line, the button stayed.
  * A download that stopped later (a key CivitAI asks for) showed nothing on
@@ -66,7 +66,7 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('A82: a CivitAI download that does not start says why', () => {
-  it('a MiniMax H3 derivative: the hit says LU does not fetch it, nothing is fetched (red before the fix)', async () => {
+  it('a MiniMax H3 derivative: the hit says PNY does not fetch it, nothing is fetched (red before the fix)', async () => {
     render(createElement(CivitaiSearchPanel, { modelType: 'Checkpoint', title: 'Search CivitAI for models', placeholder: 'x' }))
     const [first] = await search()
     fireEvent.click(within(first).getByRole('button', { name: 'Download' }))

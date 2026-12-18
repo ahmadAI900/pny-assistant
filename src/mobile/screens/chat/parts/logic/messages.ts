@@ -11,7 +11,7 @@ import { shownText } from './chat-list'
 import { CHAT_STRINGS } from '../../../../strings/chat'
 
 /**
- * "Continue" on an answer that was cut when LU was closed.
+ * "Continue" on an answer that was cut when PNY was closed.
  *
  * The send path knows one way to ask the model: a message of the user, then a
  * new answer. So "Continue" sends a fixed request, and the model goes on in a

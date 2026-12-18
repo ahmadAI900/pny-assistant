@@ -9,7 +9,7 @@ const media = vi.hoisted(() => ({
 }))
 vi.mock('../voice-media', () => {
   class VoiceMicError extends Error {}
-  class LuVoiceMediaManager {
+  class PnyVoiceMediaManager {
     updateMic = vi.fn(async () => {})
     selectedMic = {}
     readonly options: { micId?: string | null }
@@ -20,7 +20,7 @@ vi.mock('../voice-media', () => {
     enableMic() {}
     levels() { return { mic: 0, bot: 0 } }
   }
-  return { LuVoiceMediaManager, VoiceMicError }
+  return { PnyVoiceMediaManager, VoiceMicError }
 })
 
 import { startVoiceSession, stopVoiceSession } from '../voice-session'

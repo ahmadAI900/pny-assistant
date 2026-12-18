@@ -32,11 +32,11 @@ fn scale_min_k4(j: usize, q: &[u8]) -> (f32, f32) {
     }
 }
 
-/// The ggml type names LU can read a neuron from, for the message when a
+/// The ggml type names PNY can read a neuron from, for the message when a
 /// model uses another one.
 pub const READABLE: &str = "F32, F16, BF16, Q4_0, Q4_1, Q5_0, Q5_1, Q8_0, Q2_K, Q3_K, Q4_K, Q5_K, Q6_K";
 
-/// One block of a ggml type, dequantized. `None` for a type LU does not read.
+/// One block of a ggml type, dequantized. `None` for a type PNY does not read.
 pub fn dequantize_block(ggml_type: u32, b: &[u8]) -> Option<Vec<f32>> {
     let mut y = Vec::new();
     match ggml_type {
@@ -222,7 +222,7 @@ pub fn read_column(t: &TensorAt, col: u64) -> Result<Vec<f32>, String> {
         f.seek(SeekFrom::Start(pos)).map_err(|e| crate::os_error::english(&e))?;
         f.read_exact(&mut block).map_err(|e| crate::os_error::english(&e))?;
         let values = dequantize_block(t.info.ggml_type, &block)
-            .ok_or_else(|| format!("This model stores the layer in a format LU cannot read for single neurons (ggml type {}). It reads {READABLE}.", t.info.ggml_type))?;
+            .ok_or_else(|| format!("This model stores the layer in a format PNY cannot read for single neurons (ggml type {}). It reads {READABLE}.", t.info.ggml_type))?;
         out.push(values[(col % per_block) as usize]);
     }
     Ok(out)
@@ -296,18 +296,18 @@ mod tests {
     }
 
     #[test]
-    fn a_type_lu_does_not_read_is_named() {
+    fn a_type_pny_does_not_read_is_named() {
         assert!(dequantize_block(16, &[0u8; 66]).is_none());
     }
 
     /// Real files against gguf-py (llama.cpp's own Python reader): with
-    /// `LU_COLUMN_CHECK=model.gguf|layer|neuron|out.txt` (or a tensor name for the layer) it writes the column
-    /// LU reads; `scripts/neuron/column-check.py` dequantizes the whole
+    /// `PNY_COLUMN_CHECK=model.gguf|layer|neuron|out.txt` (or a tensor name for the layer) it writes the column
+    /// PNY reads; `scripts/neuron/column-check.py` dequantizes the whole
     /// tensor with gguf-py and compares. Without the variable it does nothing.
     #[test]
-    #[ignore = "needs a real model; run by hand with LU_COLUMN_CHECK"]
+    #[ignore = "needs a real model; run by hand with PNY_COLUMN_CHECK"]
     fn a_real_column_for_the_reference_check() {
-        let Ok(spec) = std::env::var("LU_COLUMN_CHECK") else { return };
+        let Ok(spec) = std::env::var("PNY_COLUMN_CHECK") else { return };
         let parts: Vec<&str> = spec.split('|').collect();
         // A layer number reads a neuron; a tensor name reads that tensor
         // (to reach types a model only uses outside the down projection).

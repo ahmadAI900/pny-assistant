@@ -29,7 +29,7 @@ export function lastSeenLabel(unixSeconds: number, nowMs: number = Date.now()): 
 /** The second line of a paired phone in the list: platform, app version,
  *  fingerprint, last seen. Pure + exported for tests. */
 export function deviceDetails(dev: { platform: string; app_version: string; fingerprint: string; last_seen: number }, nowMs: number = Date.now()): string {
-  return [dev.platform, dev.app_version && `LU ${dev.app_version}`, dev.fingerprint && `ID ${dev.fingerprint}`, `last seen ${lastSeenLabel(dev.last_seen, nowMs)}`].filter(Boolean).join(', ')
+  return [dev.platform, dev.app_version && `PNY ${dev.app_version}`, dev.fingerprint && `ID ${dev.fingerprint}`, `last seen ${lastSeenLabel(dev.last_seen, nowMs)}`].filter(Boolean).join(', ')
 }
 
 /** What the panel says about the address directory, or null for nothing.
@@ -196,7 +196,7 @@ export function RemoteAccessSettings() {
             </button>
           </div>
           <p className="t-micro text-gray-500 dark:text-gray-600">
-            When LU starts and a phone is paired, Remote and the encrypted internet tunnel come up by themselves, and the tunnel address is announced to lu-labs.ai so paired phones find this computer. Over the internet only paired phones get in. At home the browser page and older phones without pairing get in only while you allow it below.
+            When PNY starts and a phone is paired, Remote and the encrypted internet tunnel come up by themselves, and the tunnel address is announced to lu-labs.ai so paired phones find this computer. Over the internet only paired phones get in. At home the browser page and older phones without pairing get in only while you allow it below.
           </p>
           {announced && (
             <p
@@ -214,7 +214,7 @@ export function RemoteAccessSettings() {
                 <p className="t-micro text-gray-500 dark:text-gray-600">
                   {legacy.until
                     ? `Open until ${new Date(legacy.until * 1000).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}. The six-digit code still shows only while the QR panel is open.`
-                    : 'Closed while phones are paired. Open it for 30 minutes when you need the browser page or the code login of an older LU app.'}
+                    : 'Closed while phones are paired. Open it for 30 minutes when you need the browser page or the code login of an older PNY app.'}
                 </p>
               </div>
               <button
@@ -232,7 +232,7 @@ export function RemoteAccessSettings() {
           </div>
           {pairedDevices.length === 0 && (
             <p className="t-micro text-gray-500 dark:text-gray-600">
-              None yet. Start Remote and scan the QR with the LU app.
+              None yet. Start Remote and scan the QR with the PNY app.
             </p>
           )}
           {pairedDevices.map((dev) => (
@@ -240,7 +240,7 @@ export function RemoteAccessSettings() {
               <div className="flex items-center justify-between">
                 <div className="min-w-0">
                   <p className="t-micro text-gray-700 dark:text-gray-300 truncate"><bdi>{dev.name || 'Phone'}</bdi></p>
-                  <p className="t-micro text-gray-500 dark:text-gray-600 truncate" title="The same ID as in the pairing request on this computer and in the LU app.">
+                  <p className="t-micro text-gray-500 dark:text-gray-600 truncate" title="The same ID as in the pairing request on this computer and in the PNY app.">
                     {deviceDetails(dev)}
                   </p>
                 </div>

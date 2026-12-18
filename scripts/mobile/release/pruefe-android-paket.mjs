@@ -5,11 +5,11 @@
 //          <preset>   play oder open
 //          <version>  die Version, die das Paket tragen soll (3.0.7)
 //          <code>     der versionCode dazu (30007001)
-// Umgebung: LU_RELEASE_PROBE=1: das Paket stammt aus einem Probelauf (--probe). Ohne die
+// Umgebung: PNY_RELEASE_PROBE=1: das Paket stammt aus einem Probelauf (--probe). Ohne die
 //          Variable ist ein Paket mit `probe` im Baubeleg ein Fund.
-//          LU_ANDROID_CERT_SHA256 (freiwillig): der SHA-256-Fingerabdruck des
+//          PNY_ANDROID_CERT_SHA256 (freiwillig): der SHA-256-Fingerabdruck des
 //          echten Zertifikats. Ist er gesetzt, muss das Paket genau ihn tragen.
-//          LU_RELEASE_DIST (freiwillig): der Ordner der gebauten Seite, Standard dist.
+//          PNY_RELEASE_DIST (freiwillig): der Ordner der gebauten Seite, Standard dist.
 // Ende 0:  alles bestanden. Ende 1: mindestens ein Punkt nicht. Ende 2: falscher Aufruf.
 //
 // Die Grundpruefung (Signatur gueltig, Paketangaben, Icon, nicht debuggable,
@@ -35,7 +35,7 @@ if (!['play', 'open'].includes(preset) || !version || !/^\d+$/.test(code ?? '') 
 }
 
 /** Der Probelauf der Release-Skripte (--probe). Die Pruefungen sind dieselben, nur das Urteil am Ende heisst Probe. */
-const PROBE = process.env.LU_RELEASE_PROBE === '1'
+const PROBE = process.env.PNY_RELEASE_PROBE === '1'
 
 let fehler = 0
 const ok = (text) => console.log(`[package] ok    ${text}`)
@@ -79,10 +79,10 @@ if (!e.pruefungen[0]?.ok) {
 
 // 2. Die Signatur ist die echte.
 const dn = e.signatur?.dn ?? ''
-pruefe(!!dn && !PLATZHALTER_DN.test(dn), 'signed with a real certificate, not a placeholder', dn ? `throwaway signature: the package is signed with "${dn}". Point LU_ANDROID_KEY_PROPERTIES at the real key.properties and build again` : 'the package carries no signature')
-const pin = (process.env.LU_ANDROID_CERT_SHA256 ?? '').replace(/[^0-9a-f]/gi, '').toLowerCase()
-if (pin) pruefe((e.signatur?.sha256 ?? '').toLowerCase() === pin, 'certificate matches LU_ANDROID_CERT_SHA256', 'the certificate of the package is not the one named in LU_ANDROID_CERT_SHA256')
-else console.log('[package] note  LU_ANDROID_CERT_SHA256 is not set: the certificate is not compared with a known fingerprint')
+pruefe(!!dn && !PLATZHALTER_DN.test(dn), 'signed with a real certificate, not a placeholder', dn ? `throwaway signature: the package is signed with "${dn}". Point PNY_ANDROID_KEY_PROPERTIES at the real key.properties and build again` : 'the package carries no signature')
+const pin = (process.env.PNY_ANDROID_CERT_SHA256 ?? '').replace(/[^0-9a-f]/gi, '').toLowerCase()
+if (pin) pruefe((e.signatur?.sha256 ?? '').toLowerCase() === pin, 'certificate matches PNY_ANDROID_CERT_SHA256', 'the certificate of the package is not the one named in PNY_ANDROID_CERT_SHA256')
+else console.log('[package] note  PNY_ANDROID_CERT_SHA256 is not set: the certificate is not compared with a known fingerprint')
 
 // 3. Kennung, Version, Baunummer.
 const soll = stand(WURZEL).android
@@ -94,7 +94,7 @@ pruefe(e.paket?.versionCode === String(code), `versionCode ${code}`, `wrong vers
 pruefe(e.bau?.art === 'release', 'release build', `the build receipt says "${e.bau?.art ?? 'nothing'}", not release`)
 pruefe(e.bau?.preset === preset, `preset ${preset}`, `the package was built with preset "${e.bau?.preset ?? 'none'}", expected ${preset}`)
 pruefe((e.bau?.features ?? ['?']).length === 0, 'no cargo feature', `the package was built with cargo features "${(e.bau?.features ?? []).join(' ')}". Feature abnahme must never be in a package that is published`)
-if (preset === 'play') pruefe(e.bau?.meldedienst === true, PROBE ? 'an https address stood in for the report service (probe placeholder)' : 'report service address was set', 'VITE_LU_REPORT_URL was not set when this package was built')
+if (preset === 'play') pruefe(e.bau?.meldedienst === true, PROBE ? 'an https address stood in for the report service (probe placeholder)' : 'report service address was set', 'VITE_PNY_REPORT_URL was not set when this package was built')
 // Ein Probe-Paket (--probe: Platzhalter statt der Meldeadresse) besteht nur als Probe.
 if (PROBE) pruefe(e.bau?.probe === true, 'the build receipt says probe', 'this is a probe run, but the build receipt of the package does not say probe: the package is not from this run')
 else pruefe(e.bau?.probe !== true, 'not a probe package', 'this package comes from a probe run (--probe) and must never be published: a probe of a store preset carries a placeholder instead of the report service address')
@@ -103,12 +103,12 @@ else pruefe(e.bau?.probe !== true, 'not a probe package', 'this package comes fr
 const liste = sh('unzip', ['-Z1', apk]).aus.split('\n')
 const abis = [...new Set(liste.map((z) => /^lib\/([^/]+)\//.exec(z)?.[1]).filter(Boolean))]
 pruefe(abis.length === 1 && abis[0] === 'arm64-v8a', 'only arm64-v8a', `ABIs in the package: ${abis.join(' ') || 'none'}, expected only arm64-v8a`)
-const arbeit = mkdtempSync(join(tmpdir(), 'lu-paket-'))
+const arbeit = mkdtempSync(join(tmpdir(), 'pny-paket-'))
 try {
   sh('unzip', ['-o', '-q', apk, 'lib/arm64-v8a/*', '-d', arbeit])
   const libDir = join(arbeit, 'lib/arm64-v8a')
   const libs = existsSync(libDir) ? readdirSync(libDir).filter((n) => n.endsWith('.so')).map((n) => join(libDir, n)) : []
-  const dist = resolve(process.env.LU_RELEASE_DIST ?? join(WURZEL, 'dist'))
+  const dist = resolve(process.env.PNY_RELEASE_DIST ?? join(WURZEL, 'dist'))
   const r = sh(join(HIER, 'pruefe-testhaken.sh'), [dist, ...libs])
   process.stdout.write(r.aus)
   if (!r.ok) fehler += 1
@@ -146,7 +146,7 @@ for (const paket of [apk, aab].filter((p) => p && existsSync(p))) {
 
 // 6. Das AAB: da, signiert, mit demselben Zertifikat, nur arm64-v8a.
 if (aab) {
-  const arbeitAab = mkdtempSync(join(tmpdir(), 'lu-aab-'))
+  const arbeitAab = mkdtempSync(join(tmpdir(), 'pny-aab-'))
   if (!existsSync(aab)) fail(`no bundle at ${aab}`)
   else {
     const java = process.env.JAVA_HOME ? join(process.env.JAVA_HOME, 'bin') : null

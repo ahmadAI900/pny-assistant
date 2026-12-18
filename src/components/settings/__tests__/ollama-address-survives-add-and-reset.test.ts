@@ -68,7 +68,7 @@ function baseline(ollamaEnabled: boolean) {
       ollama: slot('ollama', 'Ollama', CUSTOM, { enabled: ollamaEnabled, isLocal: true }),
       openai: slot('openai', 'LM Studio', 'http://localhost:1234/v1', { enabled: true, isLocal: true, managed: false }),
       anthropic: slot('anthropic', 'Anthropic', 'https://api.anthropic.com'),
-      'lu-cloud': slot('lu-cloud', 'LU Cloud', 'https://lu-labs.ai/api/inference/v1'),
+      'pny-cloud': slot('pny-cloud', 'LU Cloud', 'https://lu-labs.ai/api/inference/v1'),
     },
     openaiEntries: [],
     engineOptedOut: true,

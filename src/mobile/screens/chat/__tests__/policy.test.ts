@@ -56,7 +56,7 @@ describe('reports', () => {
     expect(canReport('assistant', false)).toBe(false)
   })
   it('carry id, model, source and a cut excerpt', () => {
-    expect(reportForAnswer({ id: 'm1', modelId: 'lu-cloud::x' }, '  Hello  ', true)).toEqual({ kind: 'message', id: 'm1', model: 'lu-cloud::x', source: 'cloud', excerpt: 'Hello' })
+    expect(reportForAnswer({ id: 'm1', modelId: 'pny-cloud::x' }, '  Hello  ', true)).toEqual({ kind: 'message', id: 'm1', model: 'pny-cloud::x', source: 'cloud', excerpt: 'Hello' })
     const long = reportForAnswer({ id: 'm2', modelId: undefined }, 'a'.repeat(900), false, 'openai::qwen')
     expect(long).toMatchObject({ model: 'openai::qwen', source: 'local' })
     expect(long.excerpt).toHaveLength(REPORT_EXCERPT_MAX)

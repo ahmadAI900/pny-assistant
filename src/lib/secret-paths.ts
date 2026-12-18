@@ -200,7 +200,7 @@ export function externalSecretAccessOf(args: Record<string, unknown> | undefined
 
 /** What the model reads back. Starts with "Error:" so every caller counts it as a failed call. */
 export function secretRefusal(hit: SecretHit): string {
-  return `Error: Refused: ${hit.path} holds ${hit.why}. LU never lets an agent read, list, search or run commands on secret files, in any mode. Nothing was read. Do the task without it; if you really need a value from it, ask the user to give it to you.`
+  return `Error: Refused: ${hit.path} holds ${hit.why}. PNY never lets an agent read, list, search or run commands on secret files, in any mode. Nothing was read. Do the task without it; if you really need a value from it, ask the user to give it to you.`
 }
 
 /** The line the user sees in the run. */

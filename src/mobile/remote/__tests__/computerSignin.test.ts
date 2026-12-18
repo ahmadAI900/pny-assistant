@@ -117,7 +117,7 @@ describe('Sign in with my computer', () => {
     const r = await rig()
     const cases: Array<[number, Record<string, unknown>, string]> = [
       [403, { error: 'signin_denied' }, SIGNIN_TEXT.denied],
-      [409, { error: 'desktop_signed_out', message: 'LU on your computer is not signed in.' }, SIGNIN_TEXT.desktopSignedOut],
+      [409, { error: 'desktop_signed_out', message: 'PNY on your computer is not signed in.' }, SIGNIN_TEXT.desktopSignedOut],
       [409, { error: 'signin_pending' }, SIGNIN_TEXT.pending],
       [502, { error: 'signin_unavailable' }, SIGNIN_TEXT.unavailable],
     ]

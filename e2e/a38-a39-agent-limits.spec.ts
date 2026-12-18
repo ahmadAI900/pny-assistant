@@ -9,10 +9,10 @@ import { seedOnboardingDone } from './support/cloud-mock'
  * the credit limits, without a LU Cloud account, and the switch "Share date
  * and time with the model", on by default. Both land in the stored settings.
  *
- * LU_A38_SHOTS=<folder> saves a picture of the rows in light and dark.
+ * PNY_A38_SHOTS=<folder> saves a picture of the rows in light and dark.
  */
 
-const SHOTS = process.env.LU_A38_SHOTS
+const SHOTS = process.env.PNY_A38_SHOTS
 // The app's own module, loaded in the page: Vite serves one instance per URL.
 const CLOCK_SHARE_URL = '/src/lib/clock-share.ts'
 
@@ -83,7 +83,7 @@ test.describe('A38/A39: agent limits in Agent Permissions', () => {
 
   for (const theme of ['light', 'dark'] as const) {
     test(`picture of the rows (${theme})`, async ({ page }) => {
-      test.skip(!SHOTS, 'only with LU_A38_SHOTS')
+      test.skip(!SHOTS, 'only with PNY_A38_SHOTS')
       await boot(page)
       if (theme === 'light') await page.getByRole('button', { name: 'Light Mode' }).click()
       else if (await page.getByRole('button', { name: 'Dark Mode' }).isVisible().catch(() => false)) await page.getByRole('button', { name: 'Dark Mode' }).click()

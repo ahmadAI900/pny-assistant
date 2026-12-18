@@ -340,7 +340,7 @@ describe('storage-quota', () => {
       const memData = JSON.stringify({ state: { entries, settings: {}, lastSynced: 0 }, version: 3 })
 
       let firstWriteFailed = false
-      const store: Record<string, string> = { 'locally-uncensored-memory': memData }
+      const store: Record<string, string> = { 'pny-assistant-memory': memData }
       const mock: Storage = {
         getItem: vi.fn((key: string) => store[key] ?? null),
         setItem: vi.fn((key: string, value: string) => {
@@ -366,7 +366,7 @@ describe('storage-quota', () => {
 
       // Memory store was rewritten with <= 500 entries…
       const memWrites = (mock.setItem as ReturnType<typeof vi.fn>).mock.calls
-        .filter(([k]) => k === 'locally-uncensored-memory')
+        .filter(([k]) => k === 'pny-assistant-memory')
       expect(memWrites.length).toBeGreaterThan(0)
       const pruned = JSON.parse(memWrites[memWrites.length - 1][1])
       expect(pruned.state.entries.length).toBeLessThanOrEqual(500)
@@ -388,7 +388,7 @@ describe('storage-quota', () => {
         ...(i === 0 ? { stale: true } : {}),
       }))
       const memData = JSON.stringify({ state: { entries, settings: {}, lastSynced: 0 }, version: 3 })
-      const store: Record<string, string> = { 'locally-uncensored-memory': memData }
+      const store: Record<string, string> = { 'pny-assistant-memory': memData }
       let failed = false
       const mock: Storage = {
         getItem: vi.fn((key: string) => store[key] ?? null),
@@ -405,7 +405,7 @@ describe('storage-quota', () => {
       createSafeStorage().setItem('x', 'y')
 
       const memWrites = (mock.setItem as ReturnType<typeof vi.fn>).mock.calls
-        .filter(([k]) => k === 'locally-uncensored-memory')
+        .filter(([k]) => k === 'pny-assistant-memory')
       const pruned = JSON.parse(memWrites[memWrites.length - 1][1])
       const ids: string[] = idsOf(pruned.state.entries)
       // The stale newest entry is the one dropped to get to 500.
@@ -439,7 +439,7 @@ describe('storage-quota', () => {
       expect(at(propPath(readBack, 'state', 'conversations'), 0)).toMatchObject({ title: 'hi' })
     })
 
-    it('dispatches lu:storage-quota-exceeded once when pruning cannot free space', () => {
+    it('dispatches pny:storage-quota-exceeded once when pruning cannot free space', () => {
       // Nothing prunable (no chat-conversations, no memory store), so both
       // prune tiers no-op and the write is genuinely lost — must signal UI.
       // The vitest env is `node`, so there's no real `window`; install a
@@ -471,7 +471,7 @@ describe('storage-quota', () => {
         // Exactly one quota event, carrying the failed key.
         expect(fakeWindow.dispatchEvent).toHaveBeenCalledTimes(1)
         expect(dispatched).toHaveLength(1)
-        expect(dispatched[0].type).toBe('lu:storage-quota-exceeded')
+        expect(dispatched[0].type).toBe('pny:storage-quota-exceeded')
         expect(prop(dispatched[0], 'detail')).toEqual({ key: 'doomed' })
       } finally {
         warnSpy.mockRestore()

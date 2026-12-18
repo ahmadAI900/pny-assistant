@@ -3,7 +3,7 @@ import { HOWTO_OUT } from './rec'
 import { hideRigAlert, ASSETS } from './create-fx'
 import { bootNoPrice } from './no-price'
 
-// How Lipsync works. Facts: LU-HowTo/04-inhalte/04-INHALTE.md (Lipsync 1, 2, 3);
+// How Lipsync works. Facts: PNY-HowTo/04-inhalte/04-INHALTE.md (Lipsync 1, 2, 3);
 // SpecialIntentControls.tsx LipsyncControls ("Add portrait" / "Add video to
 // resync" by the model's lipsync_source) and VoiceChip ("Upload an audio file",
 // "Generate a voice (AI)", "Voice" / "Describe", "warm narrator, slight rasp…");
@@ -16,7 +16,7 @@ import { bootNoPrice } from './no-price'
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 test('lipsync', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const rec = await bootNoPrice(page, 'lipsync', 'How Lipsync works')
   await hideRigAlert(page)

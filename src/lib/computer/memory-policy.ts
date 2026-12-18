@@ -3,7 +3,7 @@
 // Memories are written from a conversation after it happened. A run that
 // used computer control has screen content in its answers: the assistant
 // says what an email said, what a page showed, which name stood in a field.
-// None of that was told to LU by the user, and some of it is other people's
+// None of that was told to PNY by the user, and some of it is other people's
 // data. So such a run is remembered by the user's own words only. The
 // assistant's side is replaced by one neutral line, and the memory is marked
 // with the source "screen" so the user can see where it came from.

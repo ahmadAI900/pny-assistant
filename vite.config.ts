@@ -39,10 +39,10 @@ config({ path: resolve(__dirname, '.env') })
 // degrades to "loopback regex only".
 //
 // 5273 bleibt die Voreinstellung: `src-tauri/tauri.conf.json` (devUrl) und
-// `playwright.config.ts` nennen sie beide. `LU_DEV_PORT` ist der Weg, den
+// `playwright.config.ts` nennen sie beide. `PNY_DEV_PORT` ist der Weg, den
 // Server ein ZWEITES Mal zu starten, ohne diese Datei zu ändern — genau das
 // braucht, wer neben einem laufenden e2e-Lauf etwas nachmessen will.
-const DEV_PORT = Number(process.env.LU_DEV_PORT) || 5273
+const DEV_PORT = Number(process.env.PNY_DEV_PORT) || 5273
 
 // §1.6 — Strip console.log/info/debug from PRODUCTION builds, keep warn/error.
 //
@@ -72,15 +72,15 @@ const DEV_PORT = Number(process.env.LU_DEV_PORT) || 5273
 // server and vitest never ask.
 function storeBuildCheckPlugin(): Plugin {
   return {
-    name: 'lu-store-build-check',
+    name: 'pny-store-build-check',
     apply: 'build',
     config(_config, { mode }) {
       // What the bundle will see: .env files of the mode, then the shell.
-      const env = { ...loadEnv(mode, __dirname, 'VITE_LU_'), ...process.env }
+      const env = { ...loadEnv(mode, __dirname, 'VITE_PNY_'), ...process.env }
       assertStoreBuild({
-        VITE_LU_STORE_PRESET: env.VITE_LU_STORE_PRESET,
-        VITE_LU_REPORT_URL: env.VITE_LU_REPORT_URL,
-        VITE_LU_BUILD_TARGET: env.VITE_LU_BUILD_TARGET,
+        VITE_PNY_STORE_PRESET: env.VITE_PNY_STORE_PRESET,
+        VITE_PNY_REPORT_URL: env.VITE_PNY_REPORT_URL,
+        VITE_PNY_BUILD_TARGET: env.VITE_PNY_BUILD_TARGET,
         TAURI_ENV_PLATFORM: env.TAURI_ENV_PLATFORM,
       })
     },
@@ -88,9 +88,9 @@ function storeBuildCheckPlugin(): Plugin {
 }
 
 // The phone bundle is the build that names itself: the phone build scripts and
-// the phone configuration of Tauri set VITE_LU_BUILD_TARGET=mobile. A build
+// the phone configuration of Tauri set VITE_PNY_BUILD_TARGET=mobile. A build
 // without the variable is the desktop package (src/main.tsx).
-const PHONE_BUNDLE = process.env.VITE_LU_BUILD_TARGET === 'mobile'
+const PHONE_BUNDLE = process.env.VITE_PNY_BUILD_TARGET === 'mobile'
 
 // The oldest web view the phone app is built for (src/dev/webview-target.ts).
 // The build target lowers syntax to it. A FUNCTION the web view does not have
@@ -101,7 +101,7 @@ const PHONE_BUNDLE = process.env.VITE_LU_BUILD_TARGET === 'mobile'
 // The desktop package is not asked: its web views are not the phone's.
 function webviewTargetPlugin(): Plugin {
   return {
-    name: 'lu-webview-target',
+    name: 'pny-webview-target',
     apply: 'build',
     generateBundle(_options, bundle) {
       if (!PHONE_BUNDLE) return
@@ -123,11 +123,11 @@ function webviewTargetPlugin(): Plugin {
 // CFBundleShortVersionString, and says it once more in index.html, so the
 // release scripts can check a finished page against the package it went into.
 // The desktop bundle gets neither: nothing is defined, nothing is added.
-const PHONE_DEFINE = phoneVersionDefine(__dirname, { VITE_LU_BUILD_TARGET: process.env.VITE_LU_BUILD_TARGET, TAURI_ENV_PLATFORM: process.env.TAURI_ENV_PLATFORM })
+const PHONE_DEFINE = phoneVersionDefine(__dirname, { VITE_PNY_BUILD_TARGET: process.env.VITE_PNY_BUILD_TARGET, TAURI_ENV_PLATFORM: process.env.TAURI_ENV_PLATFORM })
 
 function phoneVersionPlugin(): Plugin {
   return {
-    name: 'lu-phone-version',
+    name: 'pny-phone-version',
     transformIndexHtml(html) {
       const version = PHONE_DEFINE[PHONE_VERSION_CONSTANT]
       return version ? withPhoneVersionMeta(html, JSON.parse(version) as string) : html
@@ -137,7 +137,7 @@ function phoneVersionPlugin(): Plugin {
 
 function stripConsolePlugin(): Plugin {
   return {
-    name: 'lu-strip-console',
+    name: 'pny-strip-console',
     apply: 'build',
     transform(code, id) {
       if (!isStrippableModule(id, code)) return null
@@ -159,7 +159,7 @@ function stripConsolePlugin(): Plugin {
   }
 }
 
-// The app's own Content-Security-Policy on the dev server, opt-in (LU_E2E_CSP=1).
+// The app's own Content-Security-Policy on the dev server, opt-in (PNY_E2E_CSP=1).
 //
 // The policy lives in src-tauri/tauri.conf.json and only the packaged app
 // enforces it, so a browser run against the plain dev server proves nothing
@@ -172,11 +172,11 @@ function stripConsolePlugin(): Plugin {
 // treat such a page as coming from an unknown network and refuse its loopback
 // requests, which is not what happens in the app). Hot reload is off in that
 // mode because its inline preamble is itself something the policy refuses.
-const E2E_CSP = process.env.LU_E2E_CSP === '1'
+const E2E_CSP = process.env.PNY_E2E_CSP === '1'
 
 function appCspPlugin(): Plugin {
   return {
-    name: 'lu-app-csp',
+    name: 'pny-app-csp',
     apply: 'serve',
     transformIndexHtml(html) {
       const conf = JSON.parse(readFileSync(resolve(__dirname, 'src-tauri/tauri.conf.json'), 'utf8'))
@@ -193,7 +193,7 @@ export default defineConfig({
   // Vite 8's oxc minifier (the build warned about exactly that) — so
   // console.* used to ship. See the plugin definition above for why oxc's
   // own dropConsole can't be used (all-or-nothing, no warn/error carve-out).
-  // Packages a dependency imports and LU must not ship (the Daily call client
+  // Packages a dependency imports and PNY must not ship (the Daily call client
   // with Sentry). The same list is in vitest.config.ts.
   resolve: { alias: ABSENT_PACKAGES },
   plugins: [react(), tailwindcss(), storeBuildCheckPlugin(), stripConsolePlugin(), webviewTargetPlugin(), phoneVersionPlugin(), devServerPlugin({ port: DEV_PORT }), ...(E2E_CSP ? [appCspPlugin()] : [])],

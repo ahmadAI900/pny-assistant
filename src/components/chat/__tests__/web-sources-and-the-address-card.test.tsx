@@ -89,7 +89,7 @@ describe('the card in front of an address the model made up', () => {
   })
 })
 
-describe('the LU browser controls', () => {
+describe('the PNY browser controls', () => {
   it('show Take over and Close while the browser is open, and Take over tells the app', async () => {
     backendCall.mockImplementation(async (cmd: unknown, args?: unknown) => {
       if (cmd === 'browser_control') {

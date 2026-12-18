@@ -20,7 +20,7 @@ vi.mock('../CreateContext', () => ({
   }),
 }))
 vi.mock('../../../../api/providers', () => ({
-  getProviderIdFromModel: (m: string) => (m.startsWith('lu-cloud::') ? 'lu-cloud' : 'ollama'),
+  getProviderIdFromModel: (m: string) => (m.startsWith('pny-cloud::') ? 'pny-cloud' : 'ollama'),
   getProviderForModel: vi.fn(),
 }))
 
@@ -32,7 +32,7 @@ import { useModelStore } from '../../../../stores/modelStore'
 
 beforeEach(() => {
   useCreateStore.setState({ backend: 'cloud', isGenerating: false, improvePrompt: false, cloudStudioOptions: {} })
-  useModelStore.setState({ activeModel: 'lu-cloud::chat-model' })
+  useModelStore.setState({ activeModel: 'pny-cloud::chat-model' })
 })
 afterEach(() => { cleanup() })
 
@@ -75,7 +75,7 @@ describe('Schalter Improve my prompt (Desktop)', () => {
     fireEvent.mouseEnter(screen.getByRole('switch').parentElement as HTMLElement)
     await waitFor(() => expect(screen.getByRole('tooltip').textContent).toMatch(/your machine/i))
     unmount()
-    useModelStore.setState({ activeModel: 'lu-cloud::chat-model' })
+    useModelStore.setState({ activeModel: 'pny-cloud::chat-model' })
     render(<ImproveToggle />)
     fireEvent.mouseEnter(screen.getByRole('switch').parentElement as HTMLElement)
     await waitFor(() => expect(screen.getByRole('tooltip').textContent).toMatch(/billed like a short chat message/i))

@@ -104,7 +104,7 @@ describe('cloud mode is visible where the money is spent', () => {
     const input = src('components/chat/ChatInput.tsx')
     expect(input).toMatch(/data-testid="composer-cloud-state"/)
     // And the label names the cost, not just the mode.
-    expect(input).toMatch(/billed to your lu-labs\.ai credits/)
+    expect(input).toMatch(/billed to your pny-labs\.ai credits/)
   })
 
   it('NEGATIVE CONTROL: local mode draws none of it', () => {

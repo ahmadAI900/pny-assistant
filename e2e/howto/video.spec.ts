@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { HOWTO_OUT } from './rec'
 import { bootPublic, showAlerts } from './public-catalog'
 
-// How Video works. Facts: LU-HowTo/04-inhalte/04-INHALTE.md (Video 1, 3, 4);
+// How Video works. Facts: PNY-HowTo/04-inhalte/04-INHALTE.md (Video 1, 3, 4);
 // the prompt follows the app's own rewriter brief (src/lib/render/improve-prompt.ts:
 // "one flowing paragraph in the present tense ... the subject, what moves and
 // how, the camera, the light and the setting"); the lengths per model are
@@ -24,7 +24,7 @@ test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 const PROMPT = 'A red fox trots through a misty pine forest, leaves swirl up behind it. The camera tracks low beside it in soft morning light.'
 
 test('video', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const rec = await bootPublic(page, 'video', 'How Video works', { withTextToVideo: true, runningJob: true, comfyUp: true })
   await showAlerts(page)

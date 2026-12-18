@@ -4,7 +4,7 @@
  * GH #122 and the Discord thread "Read me first" are one
  * folder apart: a chat GGUF in a folder of your own, and a LoRA in one. The
  * GGUF side is ours: `list_bundled_models` scans the folder now. The LoRA
- * side is not: LU never reads image or video models off the disk, that
+ * side is not: PNY never reads image or video models off the disk, that
  * inventory comes out of ComfyUI's `/object_info` enums, and ComfyUI lists
  * only what sits under its own models tree.
  *
@@ -12,7 +12,7 @@
  * for the ComfyUI-shaped subfolders it finds and passes it at start; a
  * hand written `extra_model_paths.yaml` in the user's ComfyUI folder is never
  * touched. One limit is real and the Settings copy names it: only a ComfyUI
- * that LU starts is handed the folder. The subfolders are scanned again on
+ * that PNY starts is handed the folder. The subfolders are scanned again on
  * every one of those starts, so a subfolder added later arrives with the next
  * start.
  */

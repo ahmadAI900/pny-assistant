@@ -1,5 +1,5 @@
 /**
- * MiniMax H3 Image gets LU's own graph (3.1.3). Discord 17./18.11.2026
+ * MiniMax H3 Image gets PNY's own graph (3.1.3). Discord 17./18.11.2026
  * (.molot, thirdorbital): the official ComfyUI template, imported under
  * Workflows, ignored the batch, the size and the reference picture, and the
  * pictures had nothing to do with the prompt. The graph follows the official
@@ -205,19 +205,19 @@ describe('MiniMax H3 Image: what is missing is named', () => {
 })
 
 describe('MiniMax H3 Image: the imported official template is set aside', () => {
-  // The class types of image_minimax_h3_image_t2i after LU's import (subgraph
-  // unpacked), read from LU's own converter against ComfyUI 0.46.0 on 19.11.:
+  // The class types of image_minimax_h3_image_t2i after PNY's import (subgraph
+  // unpacked), read from PNY's own converter against ComfyUI 0.46.0 on 19.11.:
   // the prompt reached MiniMaxH3ImageConditioning only through the prompt
-  // writer, so LU found no prompt box and every run drew the sample prompt.
+  // writer, so PNY found no prompt box and every run drew the sample prompt.
   const TEMPLATE = ['SaveImage', 'ResolutionSelector', 'UNETLoader', 'CLIPLoader', 'VAELoader', 'MiniMaxH3ImageConditioning',
     'ConditioningZeroOut', 'TextGenerateV2', 'CLIPLoader', 'PrimitiveStringMultiline', 'PreviewAny', 'KSampler',
     'PrimitiveStringMultiline', 'StringReplace', 'ComfySwitchNode', 'VAEDecode', 'PrimitiveStringMultiline', 'JsonExtractString']
 
-  it('Create and the chat image tool run LU\'s graph, with a note that says why', async () => {
+  it('Create and the chat image tool run PNY\'s graph, with a note that says why', async () => {
     const { ownWorkflowMisfit, ownWorkflowMisfitNote } = await import('../../lib/own-workflow-fit')
     expect(ownWorkflowMisfit(TEMPLATE, 'minimaxh3image', 'diffusion_model')).toMatch(/template/)
     expect(ownWorkflowMisfitNote('MiniMax-H3-Image: Text to Image', TEMPLATE, 'minimaxh3image', 'diffusion_model'))
-      .toContain('LU runs MiniMax H3 Image with its own workflow now')
+      .toContain('PNY runs MiniMax H3 Image with its own workflow now')
   })
 
   it('a plain workflow of the user\'s own for the model is still used', async () => {

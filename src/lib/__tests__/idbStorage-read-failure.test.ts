@@ -155,17 +155,17 @@ describe('idbStorage tells a failed read apart from an empty one', () => {
   })
 
   it('holds back only the key that failed', async () => {
-    const data: Record<string, string> = { 'chat-conversations': HISTORY, 'locally-uncensored-memory': 'mem' }
+    const data: Record<string, string> = { 'chat-conversations': HISTORY, 'pny-assistant-memory': 'mem' }
     const idb = fakeIndexedDB(data)
     vi.stubGlobal('indexedDB', idb)
     const { idbStorage, hasFailedRead } = await import('../idbStorage')
 
     await idbStorage.getItem('chat-conversations')
-    expect(hasFailedRead('locally-uncensored-memory')).toBe(false)
+    expect(hasFailedRead('pny-assistant-memory')).toBe(false)
 
     idb.state.failReads = false
-    await idbStorage.setItem('locally-uncensored-memory', 'new-mem')
-    expect(data['locally-uncensored-memory']).toBe('new-mem')
+    await idbStorage.setItem('pny-assistant-memory', 'new-mem')
+    expect(data['pny-assistant-memory']).toBe('new-mem')
   })
 })
 

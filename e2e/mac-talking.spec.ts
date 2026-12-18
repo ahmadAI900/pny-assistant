@@ -101,7 +101,7 @@ test('mac local: a portrait and a voice go to the a2v run of LTX-2.3 4-bit, neve
   await expect(create).toBeEnabled()
   // What the voice says goes into the prompt, quoted: the lips follow it.
   await page.getByLabel('What the voice says').fill('Hello there, this is "me" talking.')
-  if (process.env.LU_SHOTS) await page.screenshot({ path: `${process.env.LU_SHOTS}/mac-talking-ready.png` })
+  if (process.env.PNY_SHOTS) await page.screenshot({ path: `${process.env.PNY_SHOTS}/mac-talking-ready.png` })
   await create.click()
 
   await expect
@@ -113,8 +113,8 @@ test('mac local: a portrait and a voice go to the a2v run of LTX-2.3 4-bit, neve
   const gen = requireCall(calls, 'video_generate')
   // The model that talks, not the one picked for Video.
   expect(gen.id).toBe('ltx-2.3-q4')
-  expect(gen.raw.audio).toBe('/tmp/lu-e2e/videos/voices/e2e-voice.wav')
-  expect(gen.raw.init_image).toBe('/tmp/lu-e2e/videos/start-images/e2e-start.png')
+  expect(gen.raw.audio).toBe('/tmp/pny-e2e/videos/voices/e2e-voice.wav')
+  expect(gen.raw.init_image).toBe('/tmp/pny-e2e/videos/start-images/e2e-start.png')
   // The clip is as long as the voice, which Rust reads: no length is sent.
   expect(gen.raw.seconds).toBeUndefined()
   expect(gen.raw.loras).toBeUndefined()

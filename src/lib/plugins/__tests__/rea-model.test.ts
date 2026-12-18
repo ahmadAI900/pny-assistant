@@ -2,7 +2,7 @@
  * What a local model sees of REA (lib/plugins/rea-model.ts). On the real run
  * with Qwen 3.8 27B (17.10.2026) the model copied complete Evidence records
  * into trace tools, which REA refused, and one result of 343,583 characters
- * had its endpoint far past what LU's cap keeps. The schema now takes earlier
+ * had its endpoint far past what PNY's cap keeps. The schema now takes earlier
  * records by reference only, and a result reaches the model as its facts.
  *
  * Run: npx vitest run src/lib/plugins/__tests__/rea-model.test.ts
@@ -170,7 +170,7 @@ describe('a REA result as the model sees it', () => {
   it('cuts what is still too long itself and says how to go on, by reference', () => {
     const out = reaResultForModel(JSON.stringify(evidence(2000)))
     expect(out.length).toBeLessThan(REA_RESULT_MAX + 600)
-    expect(out).toContain(`[LU cut this result at ${REA_RESULT_MAX} of`)
+    expect(out).toContain(`[PNY cut this result at ${REA_RESULT_MAX} of`)
     expect(out).toContain(`{"kind":"retained-evidence","evidence_id":"${EV}"}`)
     expect(out).toMatch(/detail "summary"/)
   })

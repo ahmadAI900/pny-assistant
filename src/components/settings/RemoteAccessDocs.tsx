@@ -60,14 +60,14 @@ export function RemoteAccessDocs() {
 
         <Step n={2} icon={<Wifi size={12} className="text-gray-500" />} title="Dispatch over LAN">
           Click <span className="text-gray-400 font-medium">Dispatch → LAN</span> and pick a working
-          folder. LU opens a new chat for the session and starts a local server on this machine. Your phone
+          folder. PNY opens a new chat for the session and starts a local server on this machine. Your phone
           reaches it directly over your home/office Wi-Fi, which is fastest, and the traffic never leaves
           your network. Both devices must be on the same network.
         </Step>
 
         <Step n={3} icon={<Globe size={12} className="text-gray-500" />} title="Dispatch over the internet">
           Choose <span className="text-gray-400 font-medium">Dispatch → Internet</span> instead to
-          reach LU from anywhere. LU starts a Cloudflare tunnel and gives you a public
+          reach PNY from anywhere. PNY starts a Cloudflare tunnel and gives you a public
           <span className="text-gray-400"> https://…trycloudflare.com</span> URL, with no router or
           port-forwarding setup. The tunnel only exists while the session is dispatched.
           Cloudflare relays the traffic. It is encrypted between each device and Cloudflare, not

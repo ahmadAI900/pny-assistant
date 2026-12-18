@@ -7,7 +7,7 @@
 
 // ── Provider Identity ──────────────────────────────────────────
 
-import { LU_ENGINE_NAME } from '../../lib/engine-name'
+import { PNY_ENGINE_NAME } from '../../lib/engine-name'
 import type { ResolvedContextWindow } from '../../lib/context-source'
 import type { WindowChoice } from '../../lib/context-window'
 
@@ -21,7 +21,7 @@ export { isCompatProviderId, compatProviderId, speaksOpenAIProtocol } from './co
  * name the four fixed slots; the extra ones are an index signature, so every
  * such table needs a spoken rule for them next to it.
  */
-export type FixedProviderId = 'ollama' | 'openai' | 'anthropic' | 'lu-cloud'
+export type FixedProviderId = 'ollama' | 'openai' | 'anthropic' | 'pny-cloud'
 export type ProviderId = FixedProviderId | CompatProviderId
 
 export interface ProviderConfig {
@@ -36,7 +36,7 @@ export interface ProviderConfig {
   // whose reasoners need it between tool calls. Undefined = not sent.
   replayReasoning?: boolean
   // Headers this client adds to every request of the slot, set in memory by
-  // LU Cloud only (lu-cloud-provider.ts), never stored. Undefined = none.
+  // LU Cloud only (pny-cloud-provider.ts), never stored. Undefined = none.
   clientHeaders?: Record<string, string>
   // Built-in engine (2.5.7): the app manages this OpenAI-compatible backend's
   // lifecycle itself (bundled llama-server on 127.0.0.1:8127). When true the UI
@@ -104,7 +104,7 @@ export interface ProviderPreset {
 export const PROVIDER_PRESETS: ProviderPreset[] = [
   // Built-in engine (2.5.7), bundled llama.cpp llama-server, OpenAI-compatible,
   // lifecycle owned by the app. Zero external install. Default backend.
-  { id: 'builtin', name: LU_ENGINE_NAME, providerId: 'openai', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true },
+  { id: 'builtin', name: PNY_ENGINE_NAME, providerId: 'openai', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true },
 
   // Ollama (dedicated provider)
   { id: 'ollama', name: 'Ollama', providerId: 'ollama', baseUrl: 'http://localhost:11434', isLocal: true },
@@ -171,7 +171,7 @@ export interface ProviderModel {
   contextLength?: number
   supportsTools?: boolean
   supportsVision?: boolean
-  /** May the two Create tools of the chat go to this model? Stated by the LU
+  /** May the two Create tools of the chat go to this model? Stated by the PNY
    *  Cloud models route (`create_in_chat`). Absent on every other endpoint. */
   createInChat?: boolean
   /** The server's `limited_capacity`: the model has little room for all
@@ -254,7 +254,7 @@ export interface ChatOptions {
   dryMultiplier?: number
   /** GH #198: custom sampling parameters, key → parsed value. OpenAI
    *  compatible providers put them at the top level of the body, Ollama in
-   *  `options`; a key LU sets from its own field is never taken from here
+   *  `options`; a key PNY sets from its own field is never taken from here
    *  (lib/custom-params.ts). */
   customParams?: Record<string, unknown>
   /**

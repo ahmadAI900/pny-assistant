@@ -512,7 +512,7 @@ export function ParamGroups() {
             min={1} max={8} step={1}
             value={s.batchPacket}
             onChange={s.setBatchPacket}
-            hint="How many of the images per run ComfyUI makes at once. Lower it when several images run out of graphics memory; LU then makes them batch after batch."
+            hint="How many of the images per run ComfyUI makes at once. Lower it when several images run out of graphics memory; PNY then makes them batch after batch."
           />
         )}
         {showShots && (

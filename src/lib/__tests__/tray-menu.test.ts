@@ -77,7 +77,7 @@ describe('tray menu lines (T2)', () => {
     expect(local.lines[1]).toEqual({ text: 'llama3 · loads on first chat', dot: 'grey' })
   })
 
-  it('local: no model, a stopped Ollama, a server LU does not ask', () => {
+  it('local: no model, a stopped Ollama, a server PNY does not ask', () => {
     expect(localTrayStatus({ engine: null, model: null, state: 'unknown', memory: null }).lines).toEqual([
       { text: 'Local' },
       { text: 'No model selected', dot: 'grey' },

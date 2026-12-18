@@ -64,17 +64,17 @@ describe('buildWithFixups', () => {
   })
 
   // GH #143: ComfyUI as a service on another machine. Its models folder is
-  // over there, so the files land here and the user copies them; LU cannot
+  // over there, so the files land here and the user copies them; PNY cannot
   // update that ComfyUI either.
   describe('a ComfyUI on another machine', () => {
-    const REMOTE = { host: '192.168.1.20', root: 'D:\\LU models' }
+    const REMOTE = { host: '192.168.1.20', root: 'D:\\PNY models' }
     const remoteDeps = (go = true) => ({ ...deps(go), remote: vi.fn(async () => REMOTE) })
 
     it('downloads to this computer after saying so, then says what to copy where', async () => {
       const build = vi.fn().mockRejectedValue(unavailable({ missing: [T5] }))
       const d = remoteDeps()
       await expect(buildWithFixups(build, d)).rejects.toThrow(
-        'Downloaded to D:\\LU models. Your ComfyUI runs on 192.168.1.20: copy text_encoders/t5.safetensors into the models folder of ComfyUI on that machine, then hit Create again.',
+        'Downloaded to D:\\PNY models. Your ComfyUI runs on 192.168.1.20: copy text_encoders/t5.safetensors into the models folder of ComfyUI on that machine, then hit Create again.',
       )
       expect(d.ask).toHaveBeenCalledWith(remoteDownloadPrompt([T5], REMOTE))
       expect(d.download).toHaveBeenCalledWith([T5])
@@ -85,7 +85,7 @@ describe('buildWithFixups', () => {
     it('the question names the machine and the folder, and promises no render', () => {
       const p = remoteDownloadPrompt([T5], REMOTE)
       expect(p.detail).toContain('Your ComfyUI runs on 192.168.1.20')
-      expect(p.detail).toContain('D:\\LU models')
+      expect(p.detail).toContain('D:\\PNY models')
       expect(p.confirm).toBe('Download 5.2 GB')
     })
 

@@ -69,12 +69,12 @@ mod tests {
 
     #[test]
     fn the_file_lands_in_a_private_directory_under_an_unguessable_name() {
-        let (dir_a, path_a) = write_private_temp("lu-test-", "payload.bin", b"a").expect("write");
-        let (dir_b, _path_b) = write_private_temp("lu-test-", "payload.bin", b"b").expect("write");
+        let (dir_a, path_a) = write_private_temp("pny-test-", "payload.bin", b"a").expect("write");
+        let (dir_b, _path_b) = write_private_temp("pny-test-", "payload.bin", b"b").expect("write");
         assert_eq!(std::fs::read(&path_a).unwrap(), b"a");
         assert_ne!(dir_a.path(), dir_b.path(), "two calls shared a directory");
         let name = dir_a.path().file_name().unwrap().to_string_lossy().to_string();
-        let suffix = name.trim_start_matches("lu-test-");
+        let suffix = name.trim_start_matches("pny-test-");
         assert!(suffix.len() >= 6, "name is too short to be unguessable: {name}");
         assert!(
             !suffix.chars().all(|c| c.is_ascii_digit()),
@@ -86,7 +86,7 @@ mod tests {
     #[test]
     fn nothing_outside_this_user_can_read_it() {
         use std::os::unix::fs::PermissionsExt;
-        let (dir, path) = write_private_temp("lu-test-", "secret.wav", b"voice").expect("write");
+        let (dir, path) = write_private_temp("pny-test-", "secret.wav", b"voice").expect("write");
         let dmode = std::fs::metadata(dir.path()).unwrap().permissions().mode() & 0o777;
         assert_eq!(dmode, 0o700, "temp dir is {dmode:o}, not 0700");
         let fmode = std::fs::metadata(&path).unwrap().permissions().mode() & 0o777;
@@ -95,7 +95,7 @@ mod tests {
 
     #[test]
     fn dropping_the_handle_removes_the_directory() {
-        let (dir, path) = write_private_temp("lu-test-", "x.txt", b"x").expect("write");
+        let (dir, path) = write_private_temp("pny-test-", "x.txt", b"x").expect("write");
         let dir_path = dir.path().to_path_buf();
         drop(dir);
         assert!(!path.exists());
@@ -104,7 +104,7 @@ mod tests {
 
     #[test]
     fn an_existing_name_is_an_error_and_not_a_target() {
-        let (dir, path) = write_private_temp("lu-test-", "once.txt", b"first").expect("write");
+        let (dir, path) = write_private_temp("pny-test-", "once.txt", b"first").expect("write");
         let mut opts = std::fs::OpenOptions::new();
         opts.write(true).create_new(true);
         assert!(opts.open(&path).is_err(), "create_new accepted an existing path");

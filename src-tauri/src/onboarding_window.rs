@@ -1,7 +1,7 @@
 //! Das Onboarding bekommt ein eigenes, kleines, mittiges Fenster.
 //!
 //! Der Wunsch des Eigentümers: „das onboarding ein separates kleines fenster,
-//! immer mittig vom betriebssystem gespawnt, und die eigentliche LU app soll
+//! immer mittig vom betriebssystem gespawnt, und die eigentliche PNY app soll
 //! dann das normale große fenster sein. mac und windows."
 //!
 //! ── Wer entscheidet ────────────────────────────────────────────────────────
@@ -111,10 +111,10 @@ pub const FORCE_SHOW_DELAY: Duration = Duration::from_secs(10);
 /// Wie lange nach dem Setzen des Markers das Hauptfenster Zeit hat, sich zu
 /// melden, bevor Rust die Übergabe selbst erzwingt. Länger als der Kaltstart
 /// des Frontends (Keychain bis 3 s + React-Mount), kürzer als ein Nutzer auf
-/// einen Knopf starrt, der „Opening LU…" sagt.
+/// einen Knopf starrt, der „Opening PNY…" sagt.
 pub const HANDOVER_GRACE: Duration = Duration::from_secs(15);
 /// A128 (Discussion #306): how long after the start a window may stay
-/// without its frontend before LU says so in a window of the system. Far
+/// without its frontend before PNY says so in a window of the system. Far
 /// beyond a slow cold start (a virus scan of the fresh install, a spinning
 /// disk), so a healthy start never sees it.
 pub const NO_FRONTEND_NOTICE_AFTER: Duration = Duration::from_secs(60);
@@ -168,14 +168,14 @@ pub fn no_frontend_notice_due(answered: bool, since_start: Duration) -> bool {
 #[cfg_attr(not(windows), allow(dead_code))]
 pub const NO_FRONTEND_NOTICE_TITLE: &str = crate::app_identity::PRODUCT_NAME;
 #[cfg_attr(not(windows), allow(dead_code))]
-pub const NO_FRONTEND_NOTICE_BODY: &str = "LU is running, but its window did not finish loading.\n\n\
+pub const NO_FRONTEND_NOTICE_BODY: &str = "PNY is running, but its window did not finish loading.\n\n\
 This usually means the Microsoft Edge WebView2 Runtime that draws the window is damaged, \
 or a graphics driver or security tool blocks it.\n\n\
 What helps most often:\n\
-1. Restart the computer and start LU again.\n\
+1. Restart the computer and start PNY again.\n\
 2. Repair WebView2: Settings, Apps, Installed apps, Microsoft Edge WebView2 Runtime, Modify, Repair.\n\
 3. Update the graphics driver.\n\n\
-If it keeps happening, please send the newest file from %LOCALAPPDATA%\\lu-labs\\logs with your report.";
+If it keeps happening, please send the newest file from %LOCALAPPDATA%\\pny-labs\\logs with your report.";
 
 /// Welches Fenster beim Start als erstes sichtbar wird.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -358,7 +358,7 @@ pub fn open(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     }
 
     let builder = WebviewWindowBuilder::new(app, ONBOARDING, WebviewUrl::default())
-        .title("LU")
+        .title("PNY Assistant")
         .inner_size(ONBOARDING_WIDTH, ONBOARDING_HEIGHT)
         .resizable(false)
         .maximizable(false)
@@ -707,7 +707,7 @@ mod tests {
     #[test]
     fn das_backup_wird_zweimal_geparst_weil_der_store_ein_string_im_string_ist() {
         let inner = r#"{"state":{"settings":{"theme":"dark","onboardingDone":true}},"version":7}"#;
-        let backup = serde_json::json!({ "chat-settings": inner, "lu-providers": "{}" }).to_string();
+        let backup = serde_json::json!({ "chat-settings": inner, "pny-providers": "{}" }).to_string();
         assert!(onboarding_done_in_backup(&backup));
     }
 
@@ -811,7 +811,7 @@ mod tests {
     fn die_uebergabefrist_ist_laenger_als_ein_kaltstart_und_kuerzer_als_geduld() {
         // Keychain-Hydration ist auf 3 s gedeckelt (main.tsx), der
         // React-Mount braucht 1-2 s: unter 5 s würde der Notweg gesunde
-        // Starts überholen. Über 60 s starrt der Nutzer auf „Opening LU…".
+        // Starts überholen. Über 60 s starrt der Nutzer auf „Opening PNY…".
         let secs = HANDOVER_GRACE.as_secs();
         assert!((5..=60).contains(&secs), "handover grace out of range: {secs}s");
         assert!(FORCE_SHOW_DELAY.as_secs() >= 5);
@@ -1060,7 +1060,7 @@ mod tests {
     fn der_hinweis_nennt_den_weg_und_das_log() {
         assert!(NO_FRONTEND_NOTICE_BODY.contains("WebView2"));
         assert!(NO_FRONTEND_NOTICE_BODY.contains("Repair"));
-        assert!(NO_FRONTEND_NOTICE_BODY.contains("%LOCALAPPDATA%\\lu-labs\\logs"));
+        assert!(NO_FRONTEND_NOTICE_BODY.contains("%LOCALAPPDATA%\\pny-labs\\logs"));
         // No dashes as punctuation in what the user reads.
         for dash in ['\u{2013}', '\u{2014}'] {
             assert!(!NO_FRONTEND_NOTICE_BODY.contains(dash));

@@ -56,7 +56,7 @@ export const useCloudCatalogStore = create<CloudCatalogState>()(
       },
     }),
     {
-      name: 'lu-cloud-catalog',
+      name: 'pny-cloud-catalog',
       storage: safeJSONStorage(),
       // A copy saved from an older server may still hold a model that is not
       // measured yet (studio-contract.ts, unmeasuredHidden): it stays out.

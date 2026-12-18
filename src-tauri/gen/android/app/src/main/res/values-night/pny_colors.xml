@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dunkelmodus des Geraets. Nur was sich gegen values/pny_colors.xml aendert. -->
+<resources>
+    <color name="pny_splash_background">@color/pny_canvas_dark</color>
+    <bool name="pny_light_bars">false</bool>
+</resources>

@@ -6,7 +6,7 @@
 //! revision, and one Python process per model that the app starts, reads and
 //! can end. A process that ends gives all its memory back.
 //!
-//! The process runs LU's own runner (`resources/mesh3d/run_triposr.py`) and
+//! The process runs PNY's own runner (`resources/mesh3d/run_triposr.py`) and
 //! not TripoSR's `run.py`. Three things of `run.py` cannot run on a
 //! customer's Mac, read at the pinned commit (13.11.2026):
 //!   - `torchmcubes` is a `git+https` requirement that is compiled on install
@@ -136,7 +136,7 @@ const GENERATE_TIMEOUT: Duration = Duration::from_secs(30 * 60);
 /// this ends only a process that stopped answering at all.
 const STALL_AFTER: Duration = Duration::from_secs(5 * 60);
 
-/// LU's runner, compiled in and written next to the engine before a run.
+/// PNY's runner, compiled in and written next to the engine before a run.
 const RUNNER: &str = include_str!("../../resources/mesh3d/run_triposr.py");
 
 // ── Where it lives ────────────────────────────────────────────────────
@@ -206,7 +206,7 @@ fn pip_args() -> Vec<String> {
 }
 
 fn stamp_file(venv: &Path) -> PathBuf {
-    venv.join(".lu-mesh3d-engine")
+    venv.join(".pny-mesh3d-engine")
 }
 
 fn stamp() -> String {
@@ -244,14 +244,14 @@ pub(crate) fn create_venv(slot: &InstallSlot, base: &str, venv: &Path) -> Result
 }
 
 /// The engine's interpreter, with the packages installed first when they are
-/// not. Built from LU's own Python (`private_python`), never one found on the
+/// not. Built from PNY's own Python (`private_python`), never one found on the
 /// Mac. `base` is for the tests.
 fn ensure_engine_at(slot: &InstallSlot, base: Option<String>, venv: &Path) -> Result<String, String> {
     let engine = Engine { pinned: &PINNED, wheels: &[], module: MODULE, stamp: stamp(), stamp_file: stamp_file(venv) };
     ensure_engine_with(slot, base, venv, &engine)
 }
 
-/// What a 3D engine's venv holds: the packages from PyPI, wheels LU ships
+/// What a 3D engine's venv holds: the packages from PyPI, wheels PNY ships
 /// itself (paths on disk, written and checked by the caller), the import
 /// that proves it, and the stamp that says it is this pin.
 pub(crate) struct Engine<'a> {
@@ -309,7 +309,7 @@ fn source_remote() -> RemoteFile {
     RemoteFile { url: format!("{SOURCE}/{SOURCE_COMMIT}.zip"), size: SOURCE_BYTES, sha256: SOURCE_SHA256.to_string() }
 }
 
-const SOURCE_MARKER: &str = ".lu-triposr-source";
+const SOURCE_MARKER: &str = ".pny-triposr-source";
 
 fn source_ready_at(root: &Path) -> bool {
     let dir = source_dir(root);
@@ -404,7 +404,7 @@ fn weight_files() -> [WeightFile; 3] {
 
 /// Written when every file was downloaded and checked. The sizes are held
 /// against it on every look; the digests were checked when the files came.
-const MANIFEST: &str = ".lu-mesh3d-weights.json";
+const MANIFEST: &str = ".pny-mesh3d-weights.json";
 
 #[derive(Serialize, Deserialize, Debug, PartialEq)]
 struct Manifest {
@@ -540,7 +540,7 @@ fn self_test(slot: &InstallSlot, python: &str, root: &Path) -> Result<(), String
     let out = work_dir(root).join("selftest.glb");
     std::fs::create_dir_all(work_dir(root)).map_err(|e| os_error::english(&e))?;
     let mut cmd = crate::python::python_command(python);
-    cmd.arg("-I").arg(&runner).arg("--lu-mesh3d-selftest").arg(&out).arg("--source").arg(source_dir(root));
+    cmd.arg("-I").arg(&runner).arg("--pny-mesh3d-selftest").arg(&out).arg("--source").arg(source_dir(root));
     cmd.current_dir(work_dir(root)).env("HF_HUB_OFFLINE", "1");
     crate::commands::video::run_streamed(slot, &mut cmd).map_err(|e| format!("The 3D engine did not pass its self test. {e}"))?;
     let _ = std::fs::remove_file(&out);
@@ -797,7 +797,7 @@ fn job_json(root: &Path, image: &Path, resolution: u32, job_dir: &Path, output: 
 
 /// The flag that names the job file. It is also how a run is recognised
 /// after a crash of the app.
-const JOB_FLAG: &str = "--lu-mesh3d-job";
+const JOB_FLAG: &str = "--pny-mesh3d-job";
 
 /// The command line and the environment of a run.
 fn run_command(root: &Path, runner: &Path, job_file: &Path) -> Command {
@@ -972,7 +972,7 @@ impl Runs {
     fn note(&self, line: &str) {
         self.heard_now();
         let mut view = self.view();
-        if let Some(said) = line.strip_prefix("LU-MESH3D ").and_then(|j| serde_json::from_str::<Value>(j).ok()) {
+        if let Some(said) = line.strip_prefix("PNY-MESH3D ").and_then(|j| serde_json::from_str::<Value>(j).ok()) {
             let mut at = |phase: &str, percent: u32| {
                 view.phase = phase.to_string();
                 view.percent = view.percent.max(percent);
@@ -1113,7 +1113,7 @@ fn ended_words(view: &View, stalled: bool) -> String {
     words
 }
 /// The words of Create for a picture without a clear object (plan 1.8).
-const NO_OBJECT: &str = "LU could not find a clear object in this picture. Try one with a plain background.";
+const NO_OBJECT: &str = "PNY could not find a clear object in this picture. Try one with a plain background.";
 
 fn start(runs: &Runs, mut cmd: Command, pid_file: Option<&Path>) -> Result<std::process::Child, String> {
     cmd.stdout(Stdio::piped()).stderr(Stdio::piped());
@@ -1652,8 +1652,8 @@ mod tests {
             "weights_only=True",
             "file_type=\"glb\"",
             "torch.backends.mps.is_available()",
-            "PREFIX = \"LU-MESH3D \"",
-            "JOB_FLAG = \"--lu-mesh3d-job\"",
+            "PREFIX = \"PNY-MESH3D \"",
+            "JOB_FLAG = \"--pny-mesh3d-job\"",
         ] {
             assert!(RUNNER.contains(needed), "{needed}");
         }
@@ -1716,18 +1716,18 @@ mod tests {
         assert_eq!(runs.view().run.as_deref(), Some("r1"));
         runs.set_phase("cutout", 2);
         assert_eq!(runs.view().phase, "cutout");
-        runs.note("LU-MESH3D {\"phase\": \"load\"}");
+        runs.note("PNY-MESH3D {\"phase\": \"load\"}");
         assert_eq!({ let v = runs.view(); (v.phase.clone(), v.percent) }, ("load".to_string(), 8));
-        runs.note("LU-MESH3D {\"phase\": \"note\", \"note\": \"device mps\", \"device\": \"mps\"}");
+        runs.note("PNY-MESH3D {\"phase\": \"note\", \"note\": \"device mps\", \"device\": \"mps\"}");
         assert_eq!(runs.view().device.as_deref(), Some("mps"));
-        runs.note("LU-MESH3D {\"phase\": \"shape\", \"fraction\": 0.5}");
+        runs.note("PNY-MESH3D {\"phase\": \"shape\", \"fraction\": 0.5}");
         assert_eq!(runs.view().percent, 48);
-        runs.note("LU-MESH3D {\"phase\": \"shape\", \"fraction\": 0.1}");
+        runs.note("PNY-MESH3D {\"phase\": \"shape\", \"fraction\": 0.1}");
         assert_eq!(runs.view().percent, 48, "never backwards");
-        runs.note("LU-MESH3D {\"phase\": \"paint\"}");
-        runs.note("LU-MESH3D {\"phase\": \"save\"}");
+        runs.note("PNY-MESH3D {\"phase\": \"paint\"}");
+        runs.note("PNY-MESH3D {\"phase\": \"save\"}");
         assert_eq!({ let v = runs.view(); (v.phase.clone(), v.percent) }, ("save".to_string(), 92));
-        runs.note("LU-MESH3D {\"phase\": \"done\", \"triangles\": 123, \"vertices\": 64, \"device\": \"mps\"}");
+        runs.note("PNY-MESH3D {\"phase\": \"done\", \"triangles\": 123, \"vertices\": 64, \"device\": \"mps\"}");
         assert_eq!({ let v = runs.view(); (v.triangles, v.vertices, v.percent) }, (Some(123), Some(64), 100));
         for i in 0..60 {
             runs.note(&format!("line {i}"));
@@ -1767,7 +1767,7 @@ mod tests {
         let runs = Runs::new();
         let _claim = runs.claim("r", "j1").unwrap();
         let script = format!(
-            "echo 'LU-MESH3D {{\"phase\": \"load\"}}'; echo glTF > '{}'; echo 'LU-MESH3D {{\"phase\": \"done\", \"triangles\": 9}}'",
+            "echo 'PNY-MESH3D {{\"phase\": \"load\"}}'; echo glTF > '{}'; echo 'PNY-MESH3D {{\"phase\": \"done\", \"triangles\": 9}}'",
             out.display()
         );
         let child = start(&runs, shell(&script), Some(&pid_file)).unwrap();
@@ -1785,7 +1785,7 @@ mod tests {
         let out = tmp.path().join("m.glb");
         let runs = Runs::new();
         let _claim = runs.claim("r", "j1").unwrap();
-        let script = format!("echo half > '{}'; echo 'LU-MESH3D {{\"phase\": \"error\", \"error\": \"no object\", \"code\": \"no_object\"}}'; exit 6", out.display());
+        let script = format!("echo half > '{}'; echo 'PNY-MESH3D {{\"phase\": \"error\", \"error\": \"no object\", \"code\": \"no_object\"}}'; exit 6", out.display());
         let child = start(&runs, shell(&script), None).unwrap();
         let verdict = finish(&runs, child, &out, None, Duration::from_secs(30), Duration::from_secs(30));
         assert_eq!(verdict.clone().unwrap_err(), NO_OBJECT);
@@ -1816,7 +1816,7 @@ mod tests {
         drop(claim);
 
         let _claim = runs.claim("r2", "j2").unwrap();
-        let script = "echo 'LU-MESH3D {\"phase\": \"shape\", \"fraction\": 0.0}'; echo 'loading weights' >&2; echo 'Warning: a long step' >&2; sleep 30";
+        let script = "echo 'PNY-MESH3D {\"phase\": \"shape\", \"fraction\": 0.0}'; echo 'loading weights' >&2; echo 'Warning: a long step' >&2; sleep 30";
         let child = start(&runs, shell(script), None).unwrap();
         let started = Instant::now();
         let why = finish(&runs, child, &out, None, Duration::from_secs(60), Duration::from_millis(400)).unwrap_err();
@@ -1866,7 +1866,7 @@ mod tests {
                      r = importlib.util.module_from_spec(spec); spec.loader.exec_module(r)\n\
                      def run(job):\n    r.say(phase='load'); r.say(phase='shape', fraction=0.0); time.sleep(2.0)\n    open(job['output'], 'w').write('glTF'); r.say(phase='done', triangles=1)\n\
                      r.run = run\n\
-                     r.main(['--lu-mesh3d-job', sys.argv[1]])\n"
+                     r.main(['--pny-mesh3d-job', sys.argv[1]])\n"
                 );
                 let mut cmd = Command::new("python3");
                 cmd.arg("-I").arg("-u").arg("-c").arg(script).arg(&job);
@@ -1913,7 +1913,7 @@ mod tests {
         assert!(is_orphaned_run(&row(Some(1), &ours), work));
         assert!(!is_orphaned_run(&row(Some(4242), &ours), work));
         assert!(!is_orphaned_run(&row(Some(1), &["python", JOB_FLAG, "/elsewhere/job.json"]), work));
-        assert!(!is_orphaned_run(&row(Some(1), &["python", "--lu-acestep-job", "/data/mesh3d/work/j.json"]), work));
+        assert!(!is_orphaned_run(&row(Some(1), &["python", "--pny-acestep-job", "/data/mesh3d/work/j.json"]), work));
     }
 
     #[test]

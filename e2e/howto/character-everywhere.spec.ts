@@ -38,7 +38,7 @@ import { Rec, HOWTO_OUT } from './rec'
 //     runs, no file exists, no run trained the character.
 //  3. ComfyUI runs: POST /prompt answers a prompt id; /history of the first
 //     prompt (the character image) stays empty, so the run stands at step 1,
-//     until the spec sets window.__luStep1Done; then it reports one finished
+//     until the spec sets window.__pnyStep1Done; then it reports one finished
 //     image. /history of the second prompt (the video) stays empty, so the
 //     run stands at step 2. The Tauri command comfy_upload_image (ComfyUI's
 //     /upload/image) answers with the file's name, as ComfyUI does. Not real:
@@ -46,7 +46,7 @@ import { Rec, HOWTO_OUT } from './rec'
 //  4. ComfyUI's /view: the finished "character image" is the example photo
 //     fox-1.jpg of the Cloud character film, not a render. The <img> asks
 //     127.0.0.1:8188 itself (page.route); the app's own fetch of it, which the
-//     rig refuses on every foreign loopback port, is sent to /__lu_fx/view on
+//     rig refuses on every foreign loopback port, is sent to /__pny_fx/view on
 //     the page's origin (initScript), which page.route answers the same way.
 //     The film never shows this image; it only lets step 2 start.
 //  5. detect_gpus and sniff_model_files: one 16 GB card, no header sniffing.
@@ -58,7 +58,7 @@ test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 const FOX = (n: number) => `${HOWTO_OUT}/character/assets/fox-${n}.jpg`
 
 test('character-everywhere', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   const foxView = readFileSync(FOX(1))
   const rec = await Rec.boot(page, 'character-everywhere', 'Use a character everywhere', {
@@ -67,7 +67,7 @@ test('character-everywhere', async ({ page }) => {
     initScript: () => {
       const SDXL = 'Juggernaut-XL_v9.safetensors'
       const WAN = 'wan2.2_ti2v_5B_fp16.safetensors'
-      const w = window as unknown as { __TAURI_INTERNALS__: { invoke: (c: string, a: { url?: string; method?: string }) => Promise<unknown> }; __luStep1Done?: boolean }
+      const w = window as unknown as { __TAURI_INTERNALS__: { invoke: (c: string, a: { url?: string; method?: string }) => Promise<unknown> }; __pnyStep1Done?: boolean }
       // Fixture 1: the state an earlier session leaves.
       if (!localStorage.getItem('create-store')) {
         localStorage.setItem('create-store', JSON.stringify({ state: { backend: 'local', imageModel: SDXL, videoModel: WAN }, version: 2 }))
@@ -98,7 +98,7 @@ test('character-everywhere', async ({ page }) => {
       const rigFetch = window.fetch.bind(window)
       window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
         const u = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
-        if (/^http:\/\/(127\.0\.0\.1|localhost):8188\/view/.test(u)) return rigFetch(`${location.origin}/__lu_fx/view`, init)
+        if (/^http:\/\/(127\.0\.0\.1|localhost):8188\/view/.test(u)) return rigFetch(`${location.origin}/__pny_fx/view`, init)
         return rigFetch(input, init)
       }
       let prompts = 0
@@ -121,7 +121,7 @@ test('character-everywhere', async ({ page }) => {
         }
         const hist = /\/history\/(p\d+)/.exec(url)
         if (hist) {
-          if (hist[1] === 'p1' && w.__luStep1Done) {
+          if (hist[1] === 'p1' && w.__pnyStep1Done) {
             return Promise.resolve(JSON.stringify({ p1: {
               status: { completed: true, status_str: 'success', messages: [] },
               outputs: { 9: { images: [{ filename: 'rustyfox_00001_.png', subfolder: '', type: 'output' }] } },
@@ -136,9 +136,9 @@ test('character-everywhere', async ({ page }) => {
     fixtures: async (page) => {
       // Fixture 4: the finished character image is an example photo.
       // The <img> of the result asks ComfyUI's /view itself; the app's own
-      // fetch of it arrives at /__lu_fx/view (see the initScript).
+      // fetch of it arrives at /__pny_fx/view (see the initScript).
       await page.route(/^http:\/\/(127\.0\.0\.1|localhost):8188\/view/, (route) => route.fulfill({ status: 200, contentType: 'image/jpeg', body: foxView }))
-      await page.route('**/__lu_fx/view', (route) => route.fulfill({ status: 200, contentType: 'image/jpeg', body: foxView }))
+      await page.route('**/__pny_fx/view', (route) => route.fulfill({ status: 200, contentType: 'image/jpeg', body: foxView }))
     },
   })
 
@@ -195,7 +195,7 @@ test('character-everywhere', async ({ page }) => {
   await rec.click(create, { dur: 0.6, settle: 400, after: 0.1, until: () => expect(page.getByText(/^Step 1 of 2: character image/)).toBeVisible({ timeout: 20_000 }) })
   rec.hold(1.2)
   // Fixture 3: the character image is finished now.
-  await page.evaluate(() => { (window as unknown as { __luStep1Done: boolean }).__luStep1Done = true })
+  await page.evaluate(() => { (window as unknown as { __pnyStep1Done: boolean }).__pnyStep1Done = true })
   await expect(page.getByText(/^Step 2 of 2: video/)).toBeVisible({ timeout: 30_000 })
   await rec.key(600)
   rec.hold(1.4)

@@ -52,7 +52,7 @@ export function useComfyMedia(item: GalleryItem | null) {
         // Proxy rescued a /view the direct load couldn't reach. On a LOCAL
         // host that means ComfyUI 0.19+ rejected the cross-origin load and
         // the --enable-cors-header hint is actionable. On a REMOTE host
-        // (#82, rx422) the block is LU's own CSP — expected, by design — and
+        // (#82, rx422) the block is PNY's own CSP — expected, by design — and
         // the CORS hint would be wrong (the flag can't unblock a CSP'd
         // <img>), so the proxy path is simply the normal mode: no banner.
         if (isComfyLocal()) useCreateStore.getState().setComfyCorsBlocked(true)

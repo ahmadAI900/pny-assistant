@@ -14,7 +14,7 @@
  * Hier reicht es nicht. Am selben Tag gemessen: ein 4B-Modell, dem gesagt
  * wurde „call delegate_task with background true", hat mit Prosa geantwortet —
  * „Task ID: t12345, Status: Background task initiated" — und nie ein Werkzeug
- * gerufen. LU fährt Modelle von 0,5B bis 9B. Eine ausdrückliche Anweisung des
+ * gerufen. PNY fährt Modelle von 0,5B bis 9B. Eine ausdrückliche Anweisung des
  * Nutzers darf nicht daran scheitern, dass ein kleines Modell sie zwar
  * versteht, aber nicht ausführen kann.
  *

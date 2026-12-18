@@ -15,7 +15,7 @@
  * screenshots:
  *
  *  1. Is ComfyUI on the processor? Its own `/system_stats` answers that for
- *     every ComfyUI, also one LU did not start (an orphan of an earlier session
+ *     every ComfyUI, also one PNY did not start (an orphan of an earlier session
  *     or the user's own), where `startedCpu` from `get_comfy_gpu_status` is
  *     None and the Create banner used to stay silent.
  *  2. What a run needs there. Measured with ComfyUI 0.44.2 `--cpu` on
@@ -153,7 +153,7 @@ export function cpuFitLine(plan: CpuPlan | null | undefined): string {
   const need = `${displayName(plan.model)} needs about ${gb(plan.needBytes)} of memory on the processor`
   const smaller = plan.smaller ?? 'a smaller model'
   if (plan.fit === 'tight') {
-    return `${need}, and ${gb(plan.ram.freeBytes)} of ${gb(plan.ram.totalBytes)} are free. LU unloads the chat model before the run. Close other programs too, or pick ${smaller}.`
+    return `${need}, and ${gb(plan.ram.freeBytes)} of ${gb(plan.ram.totalBytes)} are free. PNY unloads the chat model before the run. Close other programs too, or pick ${smaller}.`
   }
   const pageFile = plan.isWindows ? ' A larger Windows page file lets it start, but very slowly.' : ''
   return `${need}, more than the ${gb(plan.ram.totalBytes)} this computer has, so the run would fail. Pick ${smaller}, or render on a graphics card.${pageFile}`

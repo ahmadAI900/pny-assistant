@@ -49,12 +49,12 @@ import { DEFAULT_SETTINGS } from '../constants'
 import type { Message } from '../../types/chat'
 
 const WINDOW = 16384
-/** An MCP server's tools plus LU's own, in tokens. */
+/** An MCP server's tools plus PNY's own, in tokens. */
 const CATALOG = 3500
 /** Real tokens per estimated one, as a Qwen tokenizer counts this text. */
 const TOKENIZER_RATIO = 1.25
 const MODEL = 'qwen3:4b'
-const SYSTEM = 'You are LU in Agent mode. Use the tools when they help.'
+const SYSTEM = 'You are PNY in Agent mode. Use the tools when they help.'
 const TURNS = 30
 
 const summarise = vi.mocked(runCompactSummary)

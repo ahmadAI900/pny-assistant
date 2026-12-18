@@ -1,7 +1,7 @@
 // ─── A request the server's context could not hold ───
 //
 // GH #140 (Code Agent, /loop): long runs ended pass after pass on HTTP 400
-// "the request exceeds the available context size" and never compacted. LU
+// "the request exceeds the available context size" and never compacted. PNY
 // sizes each step against the window it resolved for the model, estimated at
 // four characters a token, and the tool catalogue rides on top of that. When
 // the server holds less (a model loaded with a smaller context than it was

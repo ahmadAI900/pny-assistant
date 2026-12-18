@@ -16,9 +16,9 @@ const SRC = resolve(__dirname, '../..')
 
 const PLACES: Record<BetaFeature, string[]> = {
   'computer-control': [
-    // The head of the small window while LU works on the screen.
+    // The head of the small window while PNY works on the screen.
     'components/computer/ComputerSurface.tsx',
-    // The bar where LU's window stays a window while it works (Linux, macOS).
+    // The bar where PNY's window stays a window while it works (Linux, macOS).
     'components/computer/ComputerControlHost.tsx',
     // The question of the first use in a chat.
     'components/computer/ComputerChatPermission.tsx',

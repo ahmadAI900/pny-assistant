@@ -45,7 +45,7 @@ vi.mock('../../../../api/trainer', async () => {
       // Harmless here (this gate never reaches the install-path field once
       // `envReady` is true), but kept in step so a future field added next
       // to these two does not silently skip this file too.
-      root: '/data/lu/musubi',
+      root: '/data/pny/musubi',
       customized: false,
       suggestedRoot: null,
       install: { status: 'done', step: '', percent: 100 },

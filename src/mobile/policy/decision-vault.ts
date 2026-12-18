@@ -19,8 +19,8 @@
 import { isTauri, secretParkGet, secretParkSet } from '../../api/backend'
 
 /** Names in the parked part of the secure storage. Must match [a-z0-9-]{1,64}. */
-export const CONSENT_VAULT_ID = 'lu-ai-consent'
-export const NOTIFY_OFFERED_VAULT_ID = 'lu-notify-offered'
+export const CONSENT_VAULT_ID = 'pny-ai-consent'
+export const NOTIFY_OFFERED_VAULT_ID = 'pny-notify-offered'
 
 /** How long the app waits for the native layer before it goes on without it. */
 export const DECISION_VAULT_TIMEOUT_MS = 3000

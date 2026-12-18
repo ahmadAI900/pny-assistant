@@ -37,7 +37,7 @@ import { isCompatProviderId } from '../api/providers/compat-id'
  * repeated here as a second list; it lives in lib/lan-openai-slot.ts, which is
  * the same answer the context window uses (GH #129).
  */
-export const PAID_PROVIDER_IDS: ReadonlySet<string> = new Set(['lu-cloud', 'openai', 'anthropic'])
+export const PAID_PROVIDER_IDS: ReadonlySet<string> = new Set(['pny-cloud', 'openai', 'anthropic'])
 
 /**
  * Default ceiling for one sent step, in tokens. Power users may raise it.
@@ -77,7 +77,7 @@ export function sendWindowFor(
 }
 
 export interface SendWindowInput {
-  /** Provider id of the active model ('lu-cloud', 'ollama', …). */
+  /** Provider id of the active model ('pny-cloud', 'ollama', …). */
   providerId: string
   /** The context window the loop resolved for this model (num_ctx). */
   modelWindow: number

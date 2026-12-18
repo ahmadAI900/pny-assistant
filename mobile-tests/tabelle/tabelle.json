@@ -575,7 +575,7 @@
   {
    "route": "/settings/about",
    "code": "E20",
-   "titel": "About LU",
+   "titel": "About PNY",
    "art": "page",
    "tab": "settings",
    "screen": "settings-about",

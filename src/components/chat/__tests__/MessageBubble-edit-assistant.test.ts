@@ -26,7 +26,7 @@ beforeEach(() => {
 describe('assistant edit, store half', () => {
   it('rewrites the answer in place and later context reads the edit', () => {
     const s = useChatStore.getState()
-    const convId = s.createConversation('gemma4:12b', '', 'lu')
+    const convId = s.createConversation('gemma4:12b', '', 'pny')
     const m = msg()
     s.addMessage(convId, m)
     s.updateMessageContent(convId, m.id, 'the corrected answer')

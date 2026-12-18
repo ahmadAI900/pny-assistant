@@ -266,11 +266,11 @@ export function ThreeDSetupCard({ setup }: { setup: ThreeDSetup }) {
               data-testid={`three-d-choice-${c.id}`}
               className={`w-full flex items-start gap-2 px-2 py-1.5 text-left rounded-md transition-colors ${c.id === selected ? 'bg-gray-500/10' : mac ? 'hover:bg-gray-500/5' : ''}`}
             >
-              <span aria-hidden className={`mt-1 w-2.5 h-2.5 shrink-0 rounded-full border ${c.id === selected ? 'border-lu-accent bg-lu-accent' : 'border-gray-500'}`} />
+              <span aria-hidden className={`mt-1 w-2.5 h-2.5 shrink-0 rounded-full border ${c.id === selected ? 'border-pny-accent bg-pny-accent' : 'border-gray-500'}`} />
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="t-control text-gray-200">{c.name}{c.recommended && <span className="ml-2 t-micro text-gray-500">{SETUP_TEXT.recommended}</span>}</span>
-                  <span className="t-micro text-gray-500 shrink-0 lu-hud-num">{c.sizeGB.toFixed(1)} GB</span>
+                  <span className="t-micro text-gray-500 shrink-0 pny-hud-num">{c.sizeGB.toFixed(1)} GB</span>
                 </span>
                 <span className={`block t-micro ${c.fit === 'tight' ? HINWEIS_TEXT.fehler : 'text-gray-500'}`}>{c.blocked ? SETUP_TEXT.needsToken : c.fitLine}</span>
               </span>

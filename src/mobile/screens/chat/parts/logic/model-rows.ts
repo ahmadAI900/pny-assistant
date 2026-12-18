@@ -4,7 +4,7 @@
  * price reads.
  */
 import type { AIModel } from '../../../../../types/models'
-import { isLuEngineName } from '../../../../../lib/engine-name'
+import { isPnyEngineName } from '../../../../../lib/engine-name'
 import type { PickerRow } from '../../../../../lib/model-picker'
 
 interface RowLike {
@@ -27,8 +27,8 @@ export function splitModels<T extends RowLike>(models: readonly T[]): SplitModel
   const out: SplitModels<T> = { device: [], providers: [], cloud: [] }
   for (const m of models) {
     if (m.type !== 'text') continue
-    if (m.provider === 'lu-cloud') out.cloud.push(m)
-    else if (m.provider === 'openai' && isLuEngineName(m.providerName)) out.device.push(m)
+    if (m.provider === 'pny-cloud') out.cloud.push(m)
+    else if (m.provider === 'openai' && isPnyEngineName(m.providerName)) out.device.push(m)
     else out.providers.push(m)
   }
   return out

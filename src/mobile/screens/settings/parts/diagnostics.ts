@@ -1,5 +1,5 @@
 /**
- * The diagnostics of "Troubleshooting" (E19): what LU knows about this phone
+ * The diagnostics of "Troubleshooting" (E19): what PNY knows about this phone
  * and the engine, as rows for the page and as a text for "Copy report".
  *
  * Device figures come from the platform seam (getDeviceInfo: `device_info`
@@ -38,7 +38,7 @@ export type Accelerator = 'gpu' | 'cpu' | 'cpu-fallback' | 'unknown'
 export interface DiagnosticsData {
   appVersion: string
   device: DeviceInfo
-  /** What the WebView holds for LU: chats, settings, documents. Never the model files. */
+  /** What the WebView holds for PNY: chats, settings, documents. Never the model files. */
   storage: StorageEstimateReport | null
   /**
    * Bytes of the installed model files, which lie outside the WebView and are
@@ -152,7 +152,7 @@ function textSize(d: DiagnosticsData): { value: string; note?: string } | null {
 }
 
 /**
- * Pure: "Storage used by LU" as ONE sum of what LU keeps on the phone, the
+ * Pure: "Storage used by PNY" as ONE sum of what PNY keeps on the phone, the
  * models included, with the parts on the second line. A part nobody could
  * read is named as missing instead of being counted as zero.
  */

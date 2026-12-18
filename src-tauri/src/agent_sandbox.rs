@@ -8,18 +8,18 @@
 //! * Linux: under bubblewrap (`bwrap`), when a probe run shows that it works
 //!   here (missing binary, AppArmor rules for unprivileged user namespaces on
 //!   Ubuntu 24.04 and later, a container without namespaces all fail it),
-//! * Windows: at Low integrity in a Job Object, started by LU's own
+//! * Windows: at Low integrity in a Job Object, started by PNY's own
 //!   executable (3.1.7, `agent_sandbox_win.rs`, which also says what Windows
 //!   cannot close this way).
 //!
 //! Inside the sandbox the command writes only in its workspace and in a temp
 //! and cache folder of its own, reads the rest of the disk except the places
-//! that hold keys, tokens and browser profiles (and LU's own stores), and keeps
+//! that hold keys, tokens and browser profiles (and PNY's own stores), and keeps
 //! the network unless the user blocked it. On Windows browser profiles stay
 //! readable and the network cannot be blocked.
 //!
 //! THE SETTING LIVES HERE, NOT IN THE CALL. No command parameter turns the
-//! sandbox off: `confine` reads [`current`], which comes from a file in LU's
+//! sandbox off: `confine` reads [`current`], which comes from a file in PNY's
 //! data folder and changes only through `agent_sandbox_set`. Loosening it
 //! (off, or the network back on) asks in a window of the system, which a
 //! script in the WebView cannot click.
@@ -102,7 +102,7 @@ pub fn current() -> Setting {
     slot.get_or_insert_with(|| load_from(&setting_path())).clone()
 }
 
-/// LU is quitting: the sandbox takes no new command (Windows, where the
+/// PNY is quitting: the sandbox takes no new command (Windows, where the
 /// vault opens at quit, commands/secret.rs `open_for_quit`).
 #[cfg_attr(not(windows), allow(dead_code))]
 static QUITTING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -112,7 +112,7 @@ pub fn begin_quit() {
     QUITTING.store(true, std::sync::atomic::Ordering::SeqCst);
 }
 
-/// An update that did not happen after all: LU goes on.
+/// An update that did not happen after all: PNY goes on.
 #[cfg_attr(not(windows), allow(dead_code))]
 pub fn cancel_quit() {
     QUITTING.store(false, std::sync::atomic::Ordering::SeqCst);
@@ -192,9 +192,9 @@ pub struct Fence {
     /// matter what TMPDIR says.
     #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
     pub extra_write: Vec<PathBuf>,
-    /// Never read, never written: keys, tokens, browser profiles, LU's stores.
+    /// Never read, never written: keys, tokens, browser profiles, PNY's stores.
     pub secrets: Vec<PathBuf>,
-    /// Never written even when inside the workspace: LU's own folders.
+    /// Never written even when inside the workspace: PNY's own folders.
     pub no_write: Vec<PathBuf>,
     pub block_network: bool,
 }
@@ -232,7 +232,7 @@ pub const HOME_SECRETS: &[&str] = &[
     ".config/BraveSoftware",
     ".config/microsoft-edge",
     ".config/vivaldi",
-    ".lu",
+    ".pny",
     "Library/Keychains",
     "Library/Cookies",
     "Library/Mail",
@@ -248,8 +248,8 @@ pub const HOME_SECRETS: &[&str] = &[
     "Library/Group Containers/2BUA8C4S2C.com.1password",
 ];
 
-/// LU's own places that carry keys, tokens and the remote seal. Filled at
-/// start from the app handle (`remember_app_dirs`); `lu_secret_dirs` adds the
+/// PNY's own places that carry keys, tokens and the remote seal. Filled at
+/// start from the app handle (`remember_app_dirs`); `pny_secret_dirs` adds the
 /// fixed ones from `os_paths`.
 static APP_DIRS: Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());
 
@@ -273,7 +273,7 @@ pub fn webview_dirs(home: &Path, identifier: &str) -> Vec<PathBuf> {
     out
 }
 
-pub(crate) fn lu_secret_dirs() -> Vec<PathBuf> {
+pub(crate) fn pny_secret_dirs() -> Vec<PathBuf> {
     let data = crate::os_paths::data_dir();
     let mut out = vec![
         data.join("stores"),
@@ -286,7 +286,7 @@ pub(crate) fn lu_secret_dirs() -> Vec<PathBuf> {
     out
 }
 
-pub(crate) fn lu_no_write_dirs() -> Vec<PathBuf> {
+pub(crate) fn pny_no_write_dirs() -> Vec<PathBuf> {
     let mut out = vec![
         crate::os_paths::data_dir(),
         crate::os_paths::config_root(),
@@ -327,7 +327,7 @@ fn sandbox_dirs() -> Result<(PathBuf, PathBuf), String> {
 /// The sentence a refused workspace gets.
 fn refusal(workspace: &Path, why: &str) -> String {
     format!(
-        "The agent sandbox cannot run this command in {} ({}). Pick a project folder in LU's folder picker, or turn the sandbox off in Settings > Agent > Agent Permissions.",
+        "The agent sandbox cannot run this command in {} ({}). Pick a project folder in PNY's folder picker, or turn the sandbox off in Settings > Agent > Agent Permissions.",
         workspace.display(),
         why
     )
@@ -347,7 +347,7 @@ fn fence_for(workspace: &Path, block_network: bool) -> Result<Fence, String> {
     }
     let (tmp, cache) = sandbox_dirs()?;
     let mut secrets: Vec<PathBuf> = HOME_SECRETS.iter().map(|r| home.join(r)).collect();
-    secrets.extend(lu_secret_dirs().iter().map(|p| real(p)));
+    secrets.extend(pny_secret_dirs().iter().map(|p| real(p)));
     Ok(Fence {
         home,
         workspace: ws,
@@ -355,7 +355,7 @@ fn fence_for(workspace: &Path, block_network: bool) -> Result<Fence, String> {
         cache,
         extra_write: system_temp(),
         secrets,
-        no_write: lu_no_write_dirs().iter().map(|p| real(p)).collect(),
+        no_write: pny_no_write_dirs().iter().map(|p| real(p)).collect(),
         block_network,
     })
 }
@@ -410,8 +410,8 @@ fn sb(p: &Path) -> String {
 /// 2. writing closed everywhere, opened again for the workspace, the
 ///    sandbox's own temp and cache folders and the terminal devices,
 /// 3. `.env` files closed outside the workspace,
-/// 4. keys, tokens, browser profiles and LU's stores closed for reading and
-///    writing, inside the workspace too, LU's folders closed for writing,
+/// 4. keys, tokens, browser profiles and PNY's stores closed for reading and
+///    writing, inside the workspace too, PNY's folders closed for writing,
 /// 5. the ways out of a sandbox on a Mac closed: Apple Events (`osascript`
 ///    telling Terminal to run something), LaunchServices (`open`), launchctl,
 ///    the clipboard, the keychain daemon and the ssh and gpg agents,
@@ -489,7 +489,7 @@ pub fn bwrap_args(f: &Fence, uid: u32, exists: &dyn Fn(&Path) -> Option<bool>, c
         // nothing else, a command cannot signal the user's other programs,
         // and when bwrap ends the kernel ends everything that was started in
         // there. Without it a server's detached child outlived the kill:
-        // `--new-session` takes it out of the group LU signals.
+        // `--new-session` takes it out of the group PNY signals.
         "--unshare-pid".into(),
         "--ro-bind".into(), "/".into(), "/".into(),
         "--dev".into(), "/dev".into(),
@@ -499,7 +499,7 @@ pub fn bwrap_args(f: &Fence, uid: u32, exists: &dyn Fn(&Path) -> Option<bool>, c
         "--bind".into(), s(&f.cache), s(&f.cache),
         "--bind".into(), s(&f.workspace), s(&f.workspace),
     ];
-    // LU's own folders stay closed for writing when the workspace holds them
+    // PNY's own folders stay closed for writing when the workspace holds them
     // (Seatbelt denies the same). Before the covers: a bind laid over a
     // covered secret would open it again.
     for dir in f.no_write.iter().filter(|d| d.starts_with(&f.workspace)) {
@@ -537,7 +537,7 @@ pub fn bwrap_args(f: &Fence, uid: u32, exists: &dyn Fn(&Path) -> Option<bool>, c
 }
 
 // Compiled into the Mac test build too, so the Linux path is at least type
-// checked where LU is developed (a cross check needs the GTK libraries).
+// checked where PNY is developed (a cross check needs the GTK libraries).
 #[cfg(any(target_os = "linux", all(test, unix)))]
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 mod linux {
@@ -560,9 +560,9 @@ mod linux {
         let mut cmd = crate::process_util::foreign_system_command(&bwrap);
         cmd.args(["--die-with-parent", "--new-session", "--unshare-pid", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc"]);
         cmd.args(extra);
-        cmd.args(["--", "/bin/sh", "-c", "echo lu-sandbox-ok"]);
+        cmd.args(["--", "/bin/sh", "-c", "echo pny-sandbox-ok"]);
         match crate::commands::shell::output_bounded(cmd, std::time::Duration::from_secs(5)) {
-            Some(out) if out.contains("lu-sandbox-ok") => Ok(()),
+            Some(out) if out.contains("pny-sandbox-ok") => Ok(()),
             _ => {
                 let restrict = std::fs::read_to_string(APPARMOR_USERNS_SWITCH).ok();
                 Err(cannot_start(&bwrap, restrict.as_deref()))
@@ -584,7 +584,7 @@ mod linux {
             );
         }
         format!(
-            "bubblewrap is installed at {} but cannot start a sandbox here (user namespaces are not available, or LU runs inside a container). Agent commands run without a sandbox.",
+            "bubblewrap is installed at {} but cannot start a sandbox here (user namespaces are not available, or PNY runs inside a container). Agent commands run without a sandbox.",
             bwrap.display()
         )
     }
@@ -661,7 +661,7 @@ mod linux {
 
     /// [`super::confine_in`] on Linux: the fence as given, the `reopen`
     /// folders bound writable after it. bwrap binds the whole disk read-only,
-    /// so LU's own folders need no rule of their own here.
+    /// so PNY's own folders need no rule of their own here.
     pub fn confine_fenced(cmd: Command, fence: &super::Fence, reopen: &[PathBuf]) -> Result<Confined, String> {
         if probe().is_err() {
             return Ok(Confined { cmd, active: false });
@@ -714,7 +714,7 @@ fn sandbox_env(cmd: &mut Command, f: &Fence) {
         .env("GOCACHE", c("go-build"))
         .env("GOMODCACHE", c("go-mod"))
         .env("XDG_CACHE_HOME", &f.cache)
-        .env("LU_AGENT_SANDBOX", "1")
+        .env("PNY_AGENT_SANDBOX", "1")
         .env_remove("SSH_AUTH_SOCK")
         .env_remove("GPG_AGENT_INFO")
         .env_remove("DBUS_SESSION_BUS_ADDRESS");
@@ -796,9 +796,9 @@ pub fn confine_with(cmd: Command, workspace: &Path, setting: &Setting) -> Result
 /// workspace, and no workspace check applies because no path in the fence
 /// comes from the WebView.
 ///
-/// `reopen` are folders inside LU's own folders (closed for writing in every
+/// `reopen` are folders inside PNY's own folders (closed for writing in every
 /// fence) that this command may write after all: an MCP server's folder lives
-/// in LU's data folder. None of them may hold a secret.
+/// in PNY's data folder. None of them may hold a secret.
 ///
 /// `active: false` means this machine has no sandbox; the caller decides
 /// what that means for it. `Err` is a sandbox that cannot do what the
@@ -812,7 +812,7 @@ pub fn confine_in(cmd: Command, fence: &Fence, reopen: &[PathBuf]) -> Result<Con
             return Ok(Confined { cmd, active: false });
         }
         // Seatbelt takes the last rule that matches: these come after the
-        // rule that closes LU's folders for writing.
+        // rule that closes PNY's folders for writing.
         let mut profile = seatbelt_profile(fence);
         for d in reopen {
             profile.push_str(&format!("\n(allow file-write* (subpath {}))", sb(d)));
@@ -874,11 +874,11 @@ pub(crate) fn looks_blocked(text: &str) -> bool {
     .any(|w| t.contains(w))
 }
 
-pub const BLOCK_NOTE: &str = "[LU sandbox] This command ran in the agent sandbox: it may write only in the agent's folder, and key, token and browser folders are closed. If the sandbox blocked it, the setting is in Settings > Agent > Agent Permissions > Agent works only in its folder (sandbox).";
+pub const BLOCK_NOTE: &str = "[PNY sandbox] This command ran in the agent sandbox: it may write only in the agent's folder, and key, token and browser folders are closed. If the sandbox blocked it, the setting is in Settings > Agent > Agent Permissions > Agent works only in its folder (sandbox).";
 
 /// The same for Windows, where browser profiles stay readable and the
 /// registry and the user's other programs are closed too.
-pub const WINDOWS_BLOCK_NOTE: &str = "[LU sandbox] This command ran in the agent sandbox at low integrity: it may write only in the agent's folder and the sandbox's temp folder, not in the registry or other folders of yours, and key and token folders are closed. If the sandbox blocked it, the setting is in Settings > Agent > Agent Permissions > Agent works only in its folder (sandbox).";
+pub const WINDOWS_BLOCK_NOTE: &str = "[PNY sandbox] This command ran in the agent sandbox at low integrity: it may write only in the agent's folder and the sandbox's temp folder, not in the registry or other folders of yours, and key and token folders are closed. If the sandbox blocked it, the setting is in Settings > Agent > Agent Permissions > Agent works only in its folder (sandbox).";
 
 /// The note for this system.
 pub fn this_block_note() -> &'static str {
@@ -923,7 +923,7 @@ pub async fn agent_sandbox_status() -> Status {
     })
 }
 
-/// An update is about to replace LU. On Windows the updater ends the process
+/// An update is about to replace PNY. On Windows the updater ends the process
 /// itself, past the quit path, so the vault opens here: every sandboxed
 /// process ends first (commands/secret.rs `open_for_quit`). Nothing to do
 /// on the other systems, whose vault is never sealed.
@@ -934,7 +934,7 @@ pub async fn agent_sandbox_before_update() {
     let _ = tokio::task::spawn_blocking(crate::commands::secret::vault_seal::open_for_quit).await;
 }
 
-/// The update did not happen after all: LU goes on, and with the sandbox on
+/// The update did not happen after all: PNY goes on, and with the sandbox on
 /// its vault is sealed again before the next sandboxed command.
 #[cfg(desktop)]
 #[tauri::command]
@@ -948,7 +948,7 @@ pub async fn agent_sandbox_update_failed() -> Result<(), String> {
 
 /// What the page shows when the system window cannot come up.
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
-pub const ASK_WINDOW_MISSING: &str = "LU asks this in a system window, and on Linux that window needs the program zenity, which is not installed here. Nothing was changed. Install zenity (Debian and Ubuntu: sudo apt install zenity, Fedora: sudo dnf install zenity), then try again.";
+pub const ASK_WINDOW_MISSING: &str = "PNY asks this in a system window, and on Linux that window needs the program zenity, which is not installed here. Nothing was changed. Install zenity (Debian and Ubuntu: sudo apt install zenity, Fedora: sudo dnf install zenity), then try again.";
 
 /// Whether `zenity` is in one of the folders of `path` (a PATH value).
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
@@ -956,7 +956,7 @@ fn zenity_on(path: Option<&std::ffi::OsStr>) -> bool {
     path.is_some_and(|p| std::env::split_paths(p).any(|d| d.join("zenity").is_file()))
 }
 
-/// Every question LU asks outside the WebView goes through `rfd`, and on
+/// Every question PNY asks outside the WebView goes through `rfd`, and on
 /// Linux rfd shows a message window through `zenity` (its portal backend has
 /// none). Without zenity the question counted as "no" in silence: nothing
 /// could be loosened and the page did not say why (Linux run 27.11.2026).
@@ -1005,7 +1005,7 @@ pub async fn agent_sandbox_set(mode: Mode, blockNetwork: bool) -> Result<Status,
     #[cfg(windows)]
     let off = next.mode == Mode::Off;
     store(next)?;
-    // Windows: LU's saved keys are sealed while the sandbox is on and plain
+    // Windows: PNY's saved keys are sealed while the sandbox is on and plain
     // again when it is off (commands/secret.rs, vault_seal). A failure here
     // is logged; the next sandboxed command seals again or refuses to run.
     #[cfg(windows)]
@@ -1035,13 +1035,13 @@ mod tests {
         Fence {
             home: PathBuf::from("/Users/u"),
             workspace: PathBuf::from("/Users/u/agent-workspace/chat1"),
-            tmp: PathBuf::from("/Users/u/Library/Caches/lu-x/agent-sandbox/tmp"),
-            cache: PathBuf::from("/Users/u/Library/Caches/lu-x/agent-sandbox/cache"),
+            tmp: PathBuf::from("/Users/u/Library/Caches/pny-x/agent-sandbox/tmp"),
+            cache: PathBuf::from("/Users/u/Library/Caches/pny-x/agent-sandbox/cache"),
             extra_write: vec![PathBuf::from("/private/var/folders/ab/cd/T")],
             secrets: HOME_SECRETS.iter().map(|r| PathBuf::from("/Users/u").join(r)).chain([
-                PathBuf::from("/Users/u/Library/Application Support/lu-x/stores"),
+                PathBuf::from("/Users/u/Library/Application Support/pny-x/stores"),
             ]).collect(),
-            no_write: vec![PathBuf::from("/Users/u/Library/Application Support/lu-x")],
+            no_write: vec![PathBuf::from("/Users/u/Library/Application Support/pny-x")],
             block_network,
         }
     }
@@ -1122,12 +1122,12 @@ mod tests {
         let ws = p.find("(allow file-read* file-write* (subpath \"/Users/u/agent-workspace/chat1\"))").unwrap();
         let secrets = p.find("(subpath \"/Users/u/.ssh\")").unwrap();
         assert!(ws < secrets, "a secret inside the workspace stays closed: the last match wins");
-        for s in [".aws", ".gnupg", "Library/Keychains", "Library/Application Support/Google/Chrome", "lu-x/stores"] {
+        for s in [".aws", ".gnupg", "Library/Keychains", "Library/Application Support/Google/Chrome", "pny-x/stores"] {
             assert!(p.contains(s), "{s} is not closed");
         }
         let env = p.find(r#"\.env("#).unwrap();
         assert!(env < ws, ".env must be open again inside the workspace");
-        assert!(p.rfind("(deny file-write* (subpath \"/Users/u/Library/Application Support/lu-x\"))").unwrap() > ws);
+        assert!(p.rfind("(deny file-write* (subpath \"/Users/u/Library/Application Support/pny-x\"))").unwrap() > ws);
     }
 
     #[test]
@@ -1169,7 +1169,7 @@ mod tests {
         let a = bwrap_args(&f, 1000, &exists, Cover::default()).join(" ");
         assert!(a.starts_with("--die-with-parent --new-session --unshare-pid --ro-bind / / --dev /dev --proc /proc"));
         assert!(a.contains("--bind /Users/u/agent-workspace/chat1 /Users/u/agent-workspace/chat1"));
-        assert!(a.contains("--bind /Users/u/Library/Caches/lu-x/agent-sandbox/tmp /tmp"));
+        assert!(a.contains("--bind /Users/u/Library/Caches/pny-x/agent-sandbox/tmp /tmp"));
         assert!(a.contains("--tmpfs /run/user/1000"));
         assert!(a.contains("--tmpfs /Users/u/.ssh"));
         assert!(a.contains("--ro-bind /dev/null /Users/u/.netrc"));
@@ -1190,11 +1190,11 @@ mod tests {
             else if s.ends_with(".netrc") { Some(false) }
             else { None }
         };
-        let closed = PathBuf::from("/Users/u/Library/Caches/lu-x/agent-sandbox/closed");
+        let closed = PathBuf::from("/Users/u/Library/Caches/pny-x/agent-sandbox/closed");
         let cover = Cover { closed_folders: true, closed_file: Some(&closed) };
         let a = bwrap_args(&f, 1000, &exists, cover).join(" ");
         assert!(a.contains("--perms 000 --tmpfs /Users/u/.ssh"), "{a}");
-        assert!(a.contains("--ro-bind /Users/u/Library/Caches/lu-x/agent-sandbox/closed /Users/u/.netrc"), "{a}");
+        assert!(a.contains("--ro-bind /Users/u/Library/Caches/pny-x/agent-sandbox/closed /Users/u/.netrc"), "{a}");
         assert!(!a.contains("/dev/null"), "{a}");
         // The runtime folder stays an open empty one: programs expect
         // XDG_RUNTIME_DIR to be there and theirs.
@@ -1232,8 +1232,8 @@ mod tests {
     }
 
     #[test]
-    fn the_models_folder_is_one_of_lu_s_own() {
-        let own = lu_no_write_dirs();
+    fn the_models_folder_is_one_of_pny_s_own() {
+        let own = pny_no_write_dirs();
         let models = crate::os_paths::builtin_models_dir();
         assert!(own.iter().any(|d| models.starts_with(d)), "{own:?} does not hold {}", models.display());
         assert!(own.contains(&crate::os_paths::data_dir()));
@@ -1257,29 +1257,29 @@ mod tests {
         assert_eq!(ask_window_missing(), None);
     }
 
-    /// Linux run 27.11.: bwrap never read `no_write`, so LU's own folders
+    /// Linux run 27.11.: bwrap never read `no_write`, so PNY's own folders
     /// were writable when the workspace held them.
     #[test]
-    fn bwrap_keeps_lu_s_folders_read_only_inside_the_workspace() {
+    fn bwrap_keeps_pny_s_folders_read_only_inside_the_workspace() {
         let mut f = fence(false);
         f.workspace = PathBuf::from("/Users/u/Library");
-        f.secrets = vec![PathBuf::from("/Users/u/Library/Application Support/lu-x/stores")];
+        f.secrets = vec![PathBuf::from("/Users/u/Library/Application Support/pny-x/stores")];
         let exists = |_: &Path| Some(true);
         let a = bwrap_args(&f, 1000, &exists, Cover::default());
         let text = a.join(" ");
-        let lu = "/Users/u/Library/Application Support/lu-x";
-        assert!(text.contains(&format!("--ro-bind {lu} {lu}")), "{text}");
+        let pny = "/Users/u/Library/Application Support/pny-x";
+        assert!(text.contains(&format!("--ro-bind {pny} {pny}")), "{text}");
         let at = |needle: &str| a.iter().position(|x| x == needle).unwrap();
-        assert!(at("/Users/u/Library") < at(lu), "after the workspace, or the workspace opens it again");
-        assert!(at(lu) < at("/Users/u/Library/Application Support/lu-x/stores"), "before the cover, or the bind opens the stores again");
+        assert!(at("/Users/u/Library") < at(pny), "after the workspace, or the workspace opens it again");
+        assert!(at(pny) < at("/Users/u/Library/Application Support/pny-x/stores"), "before the cover, or the bind opens the stores again");
         // Outside the workspace the read-only disk already holds; no mount.
         let outside = bwrap_args(&fence(false), 1000, &exists, Cover::default()).join(" ");
-        assert!(!outside.contains(&format!("--ro-bind {lu}")), "{outside}");
+        assert!(!outside.contains(&format!("--ro-bind {pny}")), "{outside}");
         // The sandbox's own folders below such a folder stay writable.
-        f.no_write = vec![PathBuf::from("/Users/u/Library/Caches/lu-x")];
+        f.no_write = vec![PathBuf::from("/Users/u/Library/Caches/pny-x")];
         let own = bwrap_args(&f, 1000, &exists, Cover::default()).join(" ");
-        let tmp = "/Users/u/Library/Caches/lu-x/agent-sandbox/tmp";
-        assert!(own.contains(&format!("--ro-bind /Users/u/Library/Caches/lu-x /Users/u/Library/Caches/lu-x --bind {tmp} {tmp}")), "{own}");
+        let tmp = "/Users/u/Library/Caches/pny-x/agent-sandbox/tmp";
+        assert!(own.contains(&format!("--ro-bind /Users/u/Library/Caches/pny-x /Users/u/Library/Caches/pny-x --bind {tmp} {tmp}")), "{own}");
     }
 
     #[test]
@@ -1424,22 +1424,22 @@ mod tests {
 
     /// Writes the real profile for a given workspace, for the manual matrix
     /// on a Mac (BERICHT 314). Run:
-    /// LU_SANDBOX_WS=<dir> LU_SANDBOX_OUT=<file> cargo test print_profile -- --ignored
+    /// PNY_SANDBOX_WS=<dir> PNY_SANDBOX_OUT=<file> cargo test print_profile -- --ignored
     #[test]
     #[ignore]
     fn print_profile() {
-        let ws = PathBuf::from(std::env::var("LU_SANDBOX_WS").unwrap());
-        let out = PathBuf::from(std::env::var("LU_SANDBOX_OUT").unwrap());
+        let ws = PathBuf::from(std::env::var("PNY_SANDBOX_WS").unwrap());
+        let out = PathBuf::from(std::env::var("PNY_SANDBOX_OUT").unwrap());
         let home = real(&crate::os_paths::home());
         let base = ws.parent().unwrap().join("sandbox-own");
         let (tmp, cache) = (base.join("tmp"), base.join("cache"));
         std::fs::create_dir_all(&tmp).unwrap();
         std::fs::create_dir_all(&cache).unwrap();
-        let lu_data = home.join("Library/Application Support").join(crate::app_identity::APP_DIR);
+        let pny_data = home.join("Library/Application Support").join(crate::app_identity::APP_DIR);
         let mut secrets: Vec<PathBuf> = HOME_SECRETS.iter().map(|r| home.join(r)).collect();
-        secrets.extend([lu_data.join("stores"), lu_data.join("secrets.json")]);
-        secrets.push(home.join("Library/Application Support/com.purpledoubled.locally-uncensored"));
-        secrets.extend(webview_dirs(&home, "com.purpledoubled.locally-uncensored"));
+        secrets.extend([pny_data.join("stores"), pny_data.join("secrets.json")]);
+        secrets.push(home.join("Library/Application Support/com.purpledoubled.pny-assistant"));
+        secrets.extend(webview_dirs(&home, "com.purpledoubled.pny-assistant"));
         let f = Fence {
             home: home.clone(),
             workspace: real(&ws),
@@ -1447,8 +1447,8 @@ mod tests {
             cache: real(&cache),
             extra_write: system_temp(),
             secrets,
-            no_write: vec![lu_data, home.join("Library/Application Support").join(crate::app_identity::APP_CONFIG_DIR)],
-            block_network: std::env::var("LU_SANDBOX_NONET").is_ok(),
+            no_write: vec![pny_data, home.join("Library/Application Support").join(crate::app_identity::APP_CONFIG_DIR)],
+            block_network: std::env::var("PNY_SANDBOX_NONET").is_ok(),
         };
         std::fs::write(out, seatbelt_profile(&f)).unwrap();
     }

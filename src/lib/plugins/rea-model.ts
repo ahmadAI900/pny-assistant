@@ -7,14 +7,14 @@
 //   Evidence record either complete or as a reference to the one REA keeps:
 //   {"kind":"retained-evidence","evidence_id":"ev_…"}. The schema puts the
 //   complete record first, some 7,000 characters of it, and the model copied
-//   records it had never seen whole, which REA refused each time. LU's
+//   records it had never seen whole, which REA refused each time. PNY's
 //   schema keeps only the reference, which is what REA's own guide
 //   recommends; a complete record never reaches a local model whole anyway.
 //   The model's call is held to that reference too (reaArgsFromModel).
 // - A result is Evidence JSON, and most of it is provenance: hashes, node
 //   identities, extractor names, the same limitations at every level.
 //   analyze_javascript_application on a four file app returned 343,583
-//   characters, the sync endpoint at character 230,308; LU's cap keeps the
+//   characters, the sync endpoint at character 230,308; PNY's cap keeps the
 //   first 40,000 and the last 20,000. The model gets the facts instead,
 //   about a tenth of the size, with the evidence_id that names the record.
 
@@ -57,7 +57,7 @@ function simplify(s: unknown): unknown {
   return out
 }
 
-/** A REA tool as LU offers it to the model: earlier records by reference. */
+/** A REA tool as PNY offers it to the model: earlier records by reference. */
 export function reaToolForModel(tool: MCPToolDefinition): MCPToolDefinition {
   return { ...tool, inputSchema: simplify(tool.inputSchema) as MCPToolDefinition['inputSchema'] }
 }
@@ -66,7 +66,7 @@ export function reaToolForModel(tool: MCPToolDefinition): MCPToolDefinition {
  * The model's arguments as REA takes them. Ollama does not hold a model to
  * a schema's `const`, and on the second real run Qwen 3.8 27B passed the
  * right evidence id as {"kind":"evidence", …}; REA refused it as invalid
- * input. Where LU's schema takes a reference, an object that names an
+ * input. Where PNY's schema takes a reference, an object that names an
  * evidence id is that reference, whatever kind the model wrote.
  */
 export function reaArgsFromModel(schema: unknown, args: unknown): unknown {
@@ -133,7 +133,7 @@ const CUT_LIST_ADVICE: Record<string, string> = {
 }
 
 /**
- * A REA result as LU hands it to the model: the facts of an Evidence record
+ * A REA result as PNY hands it to the model: the facts of an Evidence record
  * without its provenance. Anything that is not JSON (an error text, a short
  * answer) passes unchanged up to the same limit. `tool` names the REA tool
  * that answered, for advice that fits it when the result is cut.
@@ -151,10 +151,10 @@ export function reaResultForModel(text: string, tool?: string): string {
   const advice = tool ? CUT_LIST_ADVICE[tool] : undefined
   if (advice) {
     return out.slice(0, REA_RESULT_MAX)
-      + `\n\n[LU cut this result at ${REA_RESULT_MAX} of ${out.length} characters. ${advice}]`
+      + `\n\n[PNY cut this result at ${REA_RESULT_MAX} of ${out.length} characters. ${advice}]`
   }
   return out.slice(0, REA_RESULT_MAX)
-    + `\n\n[LU cut this result at ${REA_RESULT_MAX} of ${out.length} characters.`
+    + `\n\n[PNY cut this result at ${REA_RESULT_MAX} of ${out.length} characters.`
     + (id ? ` REA keeps the whole record as ${id}: pass {"kind":"retained-evidence","evidence_id":"${id}"} to a tool that takes it.` : '')
     + ' Call the tool again with detail "summary", or narrow it (source_paths, a seed, a page), for the rest.]'
 }

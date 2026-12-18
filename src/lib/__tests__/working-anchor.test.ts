@@ -53,9 +53,9 @@ describe('the anchor is wired on every surface', () => {
   const anchor = read('../../components/chat/WorkingAnchor.tsx')
 
   it('carries the SAME shimmer class as a live tool name', () => {
-    expect(read('../../components/status/StatusChip.tsx')).toContain('lu-tool-shimmer')
+    expect(read('../../components/status/StatusChip.tsx')).toContain('pny-tool-shimmer')
     // and that class really is the tool shimmer, not a lookalike
-    expect(read('../../index.css')).toContain('.lu-tool-shimmer')
+    expect(read('../../index.css')).toContain('.pny-tool-shimmer')
   })
 
   it('MessageList (Chat + Agent) renders it while the run lives', () => {

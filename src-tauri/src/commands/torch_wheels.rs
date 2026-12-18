@@ -17,7 +17,7 @@
 //! MI325X (gfx942): the first channel below installs,
 //! `torch.cuda.is_available()` answers True, and ComfyUI rendered an image, a
 //! video, a song, a 4x upscale and a cutout on the card. Details in
-//! ~/Desktop/LU/amd-beweise/00-BEFUND.md. The WINDOWS side is still researched
+//! ~/Desktop/PNY/amd-beweise/00-BEFUND.md. The WINDOWS side is still researched
 //! against AMD's own index and Comfy-Desktop, because no Windows box with an
 //! AMD card exists here.
 
@@ -87,7 +87,7 @@ pub(crate) const AMD_WINDOWS_TORCHAUDIO: &str = ">=2.11,<2.12";
 /// What pip installs when the index is a plain PyTorch channel.
 pub(crate) const TORCH_TRIO: &[&str] = &["torch", "torchvision", "torchaudio"];
 
-/// The gfx targets LU sends to AMD's Windows index: RDNA 3, 3.5 and 4, the
+/// The gfx targets PNY sends to AMD's Windows index: RDNA 3, 3.5 and 4, the
 /// families AMD builds the full stack for on Windows (TheRock RELEASES.md,
 /// "GFX target lookup table"). RDNA 2 has device packages there too, but
 /// 3.0.7 kept it on the processor build on purpose and nothing measured since
@@ -222,7 +222,7 @@ pub(crate) enum WheelPlan {
 // sentence to show is the fallback's. `resolve_plan` hands out the index and
 // the note together so the two can never drift apart.
 
-/// What is known about an AMD card LU can only see by the name the OS gives it.
+/// What is known about an AMD card PNY can only see by the name the OS gives it.
 ///
 /// Nothing here is a guess about silicon: the gfx targets behind these ranges
 /// were read out of the published wheels on 2026-08-30 (the code object list in
@@ -233,7 +233,7 @@ pub(crate) enum AmdCoverage {
     /// The wheels carry this family's gfx target and AMD supports it here.
     Supported,
     /// Wheels for this family exist on this OS, but AMD makes no support
-    /// promise for it, so LU will not send the user down that road.
+    /// promise for it, so PNY will not send the user down that road.
     NotPromised,
     /// No official wheel carries this family's gfx target at all. The install
     /// SUCCEEDS and the first kernel then dies.
@@ -560,7 +560,7 @@ pub(crate) fn comfy_wheel_plan_for(
             note: format!(
                 "Intel Arc GPU detected ({}). Installing the XPU build of PyTorch from \
                  download.pytorch.org/whl/xpu, the channel ComfyUI's README names for Arc \
-                 cards. Not proven on our hardware: LU owns no Arc card. Arc needs a current \
+                 cards. Not proven on our hardware: PNY owns no Arc card. Arc needs a current \
                  Intel graphics driver.",
                 arc.join(", "),
             ),
@@ -600,7 +600,7 @@ pub(crate) fn comfy_wheel_plan_for(
                     "AMD GPU detected ({}). Installing AMD's own ROCm build of PyTorch for \
                      Windows (torch 2.13, ROCm 10, about 1.5 GB), from the index ComfyUI's \
                      README names. It needs Windows 11 and a current AMD Software: Adrenalin \
-                     Edition driver. Researched, not proven: LU owns no AMD card, so this \
+                     Edition driver. Researched, not proven: PNY owns no AMD card, so this \
                      path has never run on our hardware. If the index does not answer, the \
                      processor build is installed instead and this stays exactly as slow as \
                      it was before.",
@@ -699,7 +699,7 @@ pub(crate) fn amd_rdna2_override_hint(names: &[&str], before_what: &str) -> Opti
     Some(format!(
         "If you want to try the card anyway, the community route is to set \
          HSA_OVERRIDE_GFX_VERSION=10.3.0 before starting {before_what}, which makes an \
-         RDNA 2 card use the gfx1030 kernels. LU does not do that for you, because \
+         RDNA 2 card use the gfx1030 kernels. PNY does not do that for you, because \
          AMD does not support it and we cannot test it."
     ))
 }
@@ -708,7 +708,7 @@ pub(crate) fn amd_rdna2_override_hint(names: &[&str], before_what: &str) -> Opti
 /// for it: the shared fact, then what the ComfyUI installer does about it.
 pub(crate) fn amd_uncovered_linux_note(names: &[&str]) -> String {
     let mut note = format!(
-        "{AMD_UNCOVERED_GFX_FACT} So LU is installing the processor build instead, \
+        "{AMD_UNCOVERED_GFX_FACT} So PNY is installing the processor build instead, \
          which is slow but works."
     );
     if let Some(hint) = amd_rdna2_override_hint(names, "ComfyUI") {
@@ -727,16 +727,16 @@ pub(crate) fn amd_without_rocm_note(os: &str) -> String {
         // The old version of this sentence said PyTorch has no Windows ROCm
         // wheels at all, full stop, and sent the reader to DirectML first. Both
         // halves were wrong by 2026-08-30: AMD publishes its own Windows ROCm
-        // wheels, LU installs them for the cards AMD supports, and torch-directml
+        // wheels, PNY installs them for the cards AMD supports, and torch-directml
         // has not seen a release since 2024-09-15, pins torch 2.4.1 and is in
         // Microsoft's declared maintenance mode. A customer who reads ComfyUI's
         // README finds the AMD channel in a minute, so claiming it does not
         // exist costs us the whole answer.
         format!(
-            "{head} AMD publishes its own Windows ROCm wheels, and LU installs those for \
+            "{head} AMD publishes its own Windows ROCm wheels, and PNY installs those for \
              the RDNA 3, 3.5 and 4 cards AMD publishes them for, but not for this card. \
              To drive it anyway you need a ComfyUI of your own on ZLUDA or DirectML, \
-             then point LU at it and set Settings > Hardware > ComfyUI GPU to force GPU. \
+             then point PNY at it and set Settings > Hardware > ComfyUI GPU to force GPU. \
              ZLUDA stands in for the CUDA runtime, it is not a CUDA PyTorch build, so it \
              only helps a ComfyUI that was set up for it, and DirectML has been frozen on \
              an old PyTorch since 2024."
@@ -845,7 +845,7 @@ pub(crate) fn plan_kind(plan: &WheelPlan) -> &'static str {
 }
 
 /// The plan for THIS machine, from the real probes, with no network call.
-/// What the settings show as "what LU installs here", and the same plan
+/// What the settings show as "what PNY installs here", and the same plan
 /// `plan_pytorch_install` resolves.
 pub(crate) fn comfy_wheel_plan_here() -> WheelPlan {
     let (has_nvidia, has_amd, amd_names) = gpu_vendor_facts();
@@ -877,7 +877,7 @@ pub(crate) fn with_probe_gap_hint(plan: WheelPlan, hint: Option<String>) -> Whee
 /// The point is the AMD Windows case: the ROCm build installs cleanly on any
 /// driver, and only answers "no GPU" when AMD Software is too old. That is a
 /// fix the user can make in five minutes, and without this line it looks
-/// exactly like LU ignoring the card.
+/// exactly like PNY ignoring the card.
 pub(crate) fn post_install_gpu_line(index: Option<&str>, sees_gpu: Option<bool>, os: &str) -> Option<String> {
     let index = index?;
     // The processor build (GH #266, Linux): it was never meant to see a card.
@@ -903,7 +903,7 @@ pub(crate) fn post_install_gpu_line(index: Option<&str>, sees_gpu: Option<bool>,
     ))
 }
 
-/// Does LU install the ROCm build for an AMD card on this machine? The fact
+/// Does PNY install the ROCm build for an AMD card on this machine? The fact
 /// the Force GPU warning and the CPU banner need to say "repair" instead of
 /// "use a ComfyUI of your own".
 pub(crate) fn amd_rocm_served(amd_names: &[&str], os: &str) -> bool {
@@ -914,7 +914,7 @@ pub(crate) fn amd_rocm_served(amd_names: &[&str], os: &str) -> bool {
     }
 }
 
-/// A Windows machine whose only candidate for rendering is an AMD card LU
+/// A Windows machine whose only candidate for rendering is an AMD card PNY
 /// installs no GPU build of PyTorch for, an RX 6800 for example. Repair lands on
 /// the same processor wheels there, so no message may offer it as the way out.
 /// NVIDIA and Intel Arc have their own builds, so a Radeon iGPU beside them
@@ -1131,7 +1131,7 @@ mod tests {
     // "PyTorch ships ROCm wheels for Linux only" was true about pytorch.org and
     // false about the world. AMD publishes win_amd64 ROCm wheels from its own
     // indexes, ComfyUI documents them in its README, and ComfyUI Desktop
-    // installs them. LU was the only one of the five products compared on
+    // installs them. PNY was the only one of the five products compared on
     // 2026-08-30 with no GPU path at all for Windows AMD.
     //
     // RESEARCHED, NOT PROVEN throughout: we own no AMD card.
@@ -1233,7 +1233,7 @@ mod tests {
         assert!(amd_uncovered_linux_note(&[RX_6700]).contains("HSA_OVERRIDE_GFX_VERSION=10.3.0"));
         assert!(!amd_uncovered_linux_note(&[RX_5700]).contains("HSA_OVERRIDE"));
         // and it is offered, never done for the user
-        assert!(amd_uncovered_linux_note(&[RX_6700]).contains("LU does not do that for you"));
+        assert!(amd_uncovered_linux_note(&[RX_6700]).contains("PNY does not do that for you"));
     }
 
     #[test]

@@ -89,7 +89,7 @@ describe('runBenchmark bucht die lokale Spur', () => {
     const { result } = renderHook(() => useBenchmark())
     let laufend: Promise<void> | undefined
     act(() => {
-      laufend = result.current.runBenchmark('lu-cloud::some/model')
+      laufend = result.current.runBenchmark('pny-cloud::some/model')
     })
     await Promise.resolve()
     await Promise.resolve()

@@ -4,7 +4,7 @@ import {
   gestureZoom, normalizeBackground, normalizeLook, parseHex, pickBackground, readableOn, scenePrompt, wheelZoom, widthFactor,
 } from '../chat-look'
 
-const ref = 'lu-attachment:v1:' + 'a'.repeat(64)
+const ref = 'pny-attachment:v1:' + 'a'.repeat(64)
 
 describe('readableOn: a picked colour never makes a chat unreadable', () => {
   it('keeps a colour that already reads', () => {
@@ -31,29 +31,29 @@ describe('readableOn: a picked colour never makes a chat unreadable', () => {
 describe('lookVars', () => {
   it('emits nothing for the default look, so the chat looks as before', () => {
     const vars = lookVars(DEFAULT_LOOK, 'dark')
-    expect(Object.keys(vars).filter((k) => k !== '--lu-look-leading')).toEqual([])
+    expect(Object.keys(vars).filter((k) => k !== '--pny-look-leading')).toEqual([])
   })
   it('every preset reads in both modes', () => {
     for (const p of LOOK_PRESETS) {
       const look = normalizeLook({ ...DEFAULT_LOOK, ...p.look })
       for (const mode of ['light', 'dark'] as const) {
         const vars = lookVars(look, mode)
-        const surfaces = [PANE[mode], vars['--lu-look-user-bubble'], vars['--lu-look-model-bubble']].filter(Boolean) as string[]
-        for (const name of ['--lu-look-quote', '--lu-look-action']) {
+        const surfaces = [PANE[mode], vars['--pny-look-user-bubble'], vars['--pny-look-model-bubble']].filter(Boolean) as string[]
+        for (const name of ['--pny-look-quote', '--pny-look-action']) {
           if (!vars[name]) continue
           for (const s of surfaces) {
             expect(contrast(parseHex(vars[name])!, parseHex(s)!), `${p.id} ${mode} ${name} on ${s}`).toBeGreaterThanOrEqual(MIN_CONTRAST)
           }
         }
-        if (vars['--lu-look-model-text']) {
-          expect(contrast(parseHex(vars['--lu-look-model-text'])!, parseHex(vars['--lu-look-model-bubble'] ?? PANE[mode])!)).toBeGreaterThanOrEqual(MIN_CONTRAST)
+        if (vars['--pny-look-model-text']) {
+          expect(contrast(parseHex(vars['--pny-look-model-text'])!, parseHex(vars['--pny-look-model-bubble'] ?? PANE[mode])!)).toBeGreaterThanOrEqual(MIN_CONTRAST)
         }
       }
     }
   })
   it('quotes and actions get a colour only when switched on', () => {
-    expect(lookVars({ ...DEFAULT_LOOK, quoteText: '#ff0000' }, 'light')['--lu-look-quote']).toBeUndefined()
-    expect(lookVars({ ...DEFAULT_LOOK, highlightQuotes: true }, 'light')['--lu-look-quote']).toBeDefined()
+    expect(lookVars({ ...DEFAULT_LOOK, quoteText: '#ff0000' }, 'light')['--pny-look-quote']).toBeUndefined()
+    expect(lookVars({ ...DEFAULT_LOOK, highlightQuotes: true }, 'light')['--pny-look-quote']).toBeDefined()
   })
 })
 

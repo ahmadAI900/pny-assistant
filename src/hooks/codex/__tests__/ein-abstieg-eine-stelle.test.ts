@@ -32,7 +32,7 @@
  *
  * Und er misst dabei die 422-Entscheidung mit: useChat.ts trug als einzige
  * Kopie zusaetzlich `status === 422`. Das ist des Upstreams Status hinter dem
- * LU-Cloud-Proxy und erreicht `provider.chatStream` — denselben Aufruf, den
+ * PNY-Cloud-Proxy und erreicht `provider.chatStream` — denselben Aufruf, den
  * auch `streamProviderTurn` fuer die Agenten- und Codex-Zweige macht. Also
  * keine Eigenheit dieses Transports, sondern eine Luecke in den anderen: der
  * 422 ist in die gemeinsame Fehlerform gewandert und gilt fuer alle. Die

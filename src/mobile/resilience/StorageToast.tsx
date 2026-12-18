@@ -16,7 +16,7 @@
  * Mounting this component makes the plain fallback of the scaffold
  * (boot/StorageFallback.tsx) step back, so nothing shows twice.
  *
- *   - **G12 Speicher der App voll** (Toast mit Aktion): "LU is running out of space for chats." mit
+ *   - **G12 Speicher der App voll** (Toast mit Aktion): "PNY is running out of space for chats." mit
  *     "Manage storage" (E14).
  */
 import { useEffect, useRef } from 'react'

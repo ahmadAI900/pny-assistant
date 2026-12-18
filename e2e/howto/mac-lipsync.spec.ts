@@ -52,7 +52,7 @@ import { Rec, HOWTO_OUT } from './rec'
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 test('mac-lipsync', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   const dir = `${HOWTO_OUT}/mac-lipsync/assets`
   const clip = readFileSync(`${dir}/result.webm`).toString('base64')
@@ -65,7 +65,7 @@ test('mac-lipsync', async ({ page }) => {
     },
     // Fixture 4.
     fixtures: async (p) => { await p.addInitScript((b64: string) => {
-      (window as unknown as { __E2E_MEDIA_FILES__: Record<string, string> }).__E2E_MEDIA_FILES__ = { '/tmp/lu-e2e/videos/e2e-vid.mp4': b64 }
+      (window as unknown as { __E2E_MEDIA_FILES__: Record<string, string> }).__E2E_MEDIA_FILES__ = { '/tmp/pny-e2e/videos/e2e-vid.mp4': b64 }
     }, clip) },
   })
   await rec.openCreate('Talking Character')

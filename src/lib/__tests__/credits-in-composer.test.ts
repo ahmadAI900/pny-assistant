@@ -28,8 +28,8 @@ const base = { signedIn: true, quota: quota(1_200_000), appMode: 'cloud' }
 
 describe('when the figure shows', () => {
   it('for an LU Cloud model, in Cloud mode and in Local mode alike', () => {
-    expect(composerCreditsShown({ ...base, activeModel: 'lu-cloud::kimi-k3' })).toBe(true)
-    expect(composerCreditsShown({ ...base, appMode: 'local', activeModel: 'lu-cloud::kimi-k3' })).toBe(true)
+    expect(composerCreditsShown({ ...base, activeModel: 'pny-cloud::kimi-k3' })).toBe(true)
+    expect(composerCreditsShown({ ...base, appMode: 'local', activeModel: 'pny-cloud::kimi-k3' })).toBe(true)
   })
 
   it('with the Cloud switch on and no model picked yet', () => {
@@ -48,8 +48,8 @@ describe('when the figure shows', () => {
   })
 
   it('never signed out, and never before the quota is known', () => {
-    expect(composerCreditsShown({ ...base, signedIn: false, activeModel: 'lu-cloud::kimi-k3' })).toBe(false)
-    expect(composerCreditsShown({ ...base, quota: null, activeModel: 'lu-cloud::kimi-k3' })).toBe(false)
+    expect(composerCreditsShown({ ...base, signedIn: false, activeModel: 'pny-cloud::kimi-k3' })).toBe(false)
+    expect(composerCreditsShown({ ...base, quota: null, activeModel: 'pny-cloud::kimi-k3' })).toBe(false)
   })
 })
 

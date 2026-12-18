@@ -269,12 +269,12 @@ describe('transition-all darf nur schrumpfen', () => {
   //     (die drei Fortschrittsbalken) bzw. `transition-[width,height]`
   //     (der Vorschau-Rahmen, dessen Kasten sich beim Umschalten aendert)
   // Ausdruecklich NICHT migriert: Stellen mit ring-Wechsel (box-shadow),
-  // mit Randbreite 0→1 und `.lu-primary`, dessen :disabled-Zustand
+  // mit Randbreite 0→1 und `.pny-primary`, dessen :disabled-Zustand
   // `filter` und `opacity` animiert. In chat/ models/ ui/ agents/ import/
   // bleibt KEINE stehen. Die letzte war die installierte Zeile des Model
   // Managers in der klassischen Fassung (Windows, Linux), die `ring-1`
   // wechselte. Seit dem 10.10.2026 traegt auch sie die Farben des Mac und
-  // steht auf `.lu-tile`, das seine Uebergaenge als benannte Liste mitbringt.
+  // steht auf `.pny-tile`, das seine Uebergaenge als benannte Liste mitbringt.
   const SCHRANKE = 32
 
   it(`hoechstens ${SCHRANKE} Fundstellen`, () => {
@@ -483,14 +483,14 @@ describe('das Schwebeblatt kommt aus einem Rezept, nicht aus einer Kette', () =>
     }
   })
 
-  it('`.lu-elevated` ist wirklich in Gebrauch und bringt Flaeche, Kante UND Schatten mit', () => {
-    const regel = CSS_CODE.match(/\.lu-elevated\s*\{([^}]*)\}/)?.[1] ?? ''
-    expect(regel, 'es gibt keine .lu-elevated-Regel').not.toBe('')
-    expect(regel).toContain('var(--color-lu-sheet)')
+  it('`.pny-elevated` ist wirklich in Gebrauch und bringt Flaeche, Kante UND Schatten mit', () => {
+    const regel = CSS_CODE.match(/\.pny-elevated\s*\{([^}]*)\}/)?.[1] ?? ''
+    expect(regel, 'es gibt keine .pny-elevated-Regel').not.toBe('')
+    expect(regel).toContain('var(--color-pny-sheet)')
     expect(regel).toContain('border:')
     expect(regel).toContain('var(--shadow-xl)')
-    expect(CSS_CODE).toMatch(/\.light\s+\.lu-elevated/)
-    const n = (CODE.match(/(?<![\w-])lu-elevated(?![\w-])/g) ?? []).length
+    expect(CSS_CODE).toMatch(/\.light\s+\.pny-elevated/)
+    const n = (CODE.match(/(?<![\w-])pny-elevated(?![\w-])/g) ?? []).length
     expect(n).toBeGreaterThanOrEqual(15)
   })
 
@@ -510,14 +510,14 @@ describe('das Schwebeblatt kommt aus einem Rezept, nicht aus einer Kette', () =>
   })
 
   it('und keine Call-Site laesst neben dem Rezept eine wirkungslose Klasse stehen', () => {
-    // `.lu-elevated` ist ungeschichtet und schlaegt jede Utility. Ein
+    // `.pny-elevated` ist ungeschichtet und schlaegt jede Utility. Ein
     // `bg-white` oder `shadow-xl` daneben waere eine Klasse ohne Wirkung —
     // und beim naechsten Leser eine Falschaussage darueber, was die
     // Flaeche traegt.
     const tot: string[] = []
     for (const [name, src] of DATEIEN) {
       for (const zeile of nurCode(src).split('\n')) {
-        if (!/(?<![\w-])lu-elevated(?![\w-])/.test(zeile)) continue
+        if (!/(?<![\w-])pny-elevated(?![\w-])/.test(zeile)) continue
         for (const m of zeile.matchAll(/(?<![\w-])(?:dark:)?(bg-white(?![\w/-])|shadow-(?:sm|md|lg|xl|2xl))(?![\w-])/g)) {
           tot.push(`${name}: ${m[0]}`)
         }

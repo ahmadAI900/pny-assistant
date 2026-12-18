@@ -15,11 +15,11 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const PLUGIN = resolve(__dirname, '../../../../src-tauri/plugins/lu-native')
+const PLUGIN = resolve(__dirname, '../../../../src-tauri/plugins/pny-native')
 const read = (path: string) => readFileSync(resolve(PLUGIN, path), 'utf8')
 
 describe('Android: the end of the restart loop', () => {
-  const guard = read('android/src/main/java/com/purpledoubled/lunative/RenderGuard.kt')
+  const guard = read('android/src/main/java/com/purpledoubled/pnynative/RenderGuard.kt')
 
   it('is noted on the disk before the process is ended', () => {
     const gone = guard.slice(guard.indexOf('private fun gone('), guard.indexOf('fun sayIfEnded('))
@@ -40,12 +40,12 @@ describe('Android: the end of the restart loop', () => {
     expect(say).toContain('AlertDialog.Builder(activity)')
     const take = guard.slice(guard.indexOf('fun takeEnded('))
     expect(take).toContain('remove(ENDED_KEY)')
-    const plugin = read('android/src/main/java/com/purpledoubled/lunative/LuNativePlugin.kt')
+    const plugin = read('android/src/main/java/com/purpledoubled/pnynative/PnyNativePlugin.kt')
     expect(plugin).toContain('renderGuard.sayIfEnded()')
   })
 
   it('says why, and that the chats are saved', () => {
-    expect(guard).toContain('const val ENDED_TEXT = "LU closed because the page kept failing. Your chats are saved."')
+    expect(guard).toContain('const val ENDED_TEXT = "PNY closed because the page kept failing. Your chats are saved."')
   })
 })
 
@@ -73,7 +73,7 @@ describe('iOS: the page is not loaded again', () => {
   })
 
   it('says that the chats are saved, and the button says what it does', () => {
-    expect(rule).toContain('static let gaveUpText = "LU ran into a problem. Your chats are saved."')
+    expect(rule).toContain('static let gaveUpText = "PNY ran into a problem. Your chats are saved."')
     expect(rule).toContain('static let gaveUpButton = "Reload"')
   })
 })
@@ -81,7 +81,7 @@ describe('iOS: the page is not loaded again', () => {
 describe('both sentences', () => {
   it('are plain English without a long dash', () => {
     const texts = [
-      /ENDED_TEXT = "([^"]+)"/.exec(read('android/src/main/java/com/purpledoubled/lunative/RenderGuard.kt'))?.[1] ?? '',
+      /ENDED_TEXT = "([^"]+)"/.exec(read('android/src/main/java/com/purpledoubled/pnynative/RenderGuard.kt'))?.[1] ?? '',
       /gaveUpText = "([^"]+)"/.exec(read('ios/Sources/ContentGuardRule.swift'))?.[1] ?? '',
     ]
     for (const text of texts) {

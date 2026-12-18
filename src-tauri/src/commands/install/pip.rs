@@ -647,7 +647,7 @@ pub(crate) fn pip_failure_hint(kind: PipFailureKind, text: &str) -> String {
     match kind {
         PipFailureKind::ExternallyManaged =>
             "Your Python is PEP 668 protected (Arch Linux, Debian 12+, Fedora 38+, \
-             Ubuntu 23.04+ block system-wide pip installs by default). LU should have \
+             Ubuntu 23.04+ block system-wide pip installs by default). PNY should have \
              created a venv inside the ComfyUI folder automatically. If you see this \
              error, the venv module is missing. Install it and retry:\n\
              • Arch:   sudo pacman -S python-virtualenv\n\
@@ -675,7 +675,7 @@ pub(crate) fn pip_failure_hint(kind: PipFailureKind, text: &str) -> String {
              the Python was built without ssl support, or that something else (an \
              inherited library path from another program) is stopping its ssl \
              extension from loading. Check with  python3 -c \"import ssl\"  in a plain \
-             terminal, outside this app. If that succeeds, restart LU and retry, the \
+             terminal, outside this app. If that succeeds, restart PNY and retry, the \
              environment the check just ran in was poisoned. If it fails there too, \
              reinstall python3 via your package manager (pyenv builds need the \
              OpenSSL headers installed first, e.g. libssl-dev / openssl-devel), \
@@ -735,18 +735,18 @@ pub(crate) fn pip_failure_hint(kind: PipFailureKind, text: &str) -> String {
             "Python install is missing pip or is broken. Reinstall Python 3.10+ \
              from python.org with 'Add to PATH' checked.".to_string(),
         // Discord 14.10.2026: "Reinstall a supported Python version" sent a
-        // customer with only Python 3.15 off to do by hand what LU does
-        // itself. Repair environment picks a Python PyTorch serves, and LU's
+        // customer with only Python 3.15 off to do by hand what PNY does
+        // itself. Repair environment picks a Python PyTorch serves, and PNY's
         // own 3.12 when the machine has none.
         PipFailureKind::NoMatchingWheel =>
             "There is no matching wheel for the Python version this environment runs on. \
-             Press Repair environment in Settings: LU rebuilds ComfyUI's environment with a \
-             Python that has the wheels, one already on this machine or LU's own Python 3.12 \
+             Press Repair environment in Settings: PNY rebuilds ComfyUI's environment with a \
+             Python that has the wheels, one already on this machine or PNY's own Python 3.12 \
              (downloaded once, no administrator rights needed).".to_string(),
         PipFailureKind::UnsupportedPython =>
             "A package refused the Python version it was asked to install into. Press Repair \
-             environment in Settings: LU rebuilds ComfyUI's environment with a Python that \
-             package supports, one already on this machine or LU's own Python 3.12 \
+             environment in Settings: PNY rebuilds ComfyUI's environment with a Python that \
+             package supports, one already on this machine or PNY's own Python 3.12 \
              (downloaded once, no administrator rights needed).".to_string(),
         PipFailureKind::Unknown => String::new(),
     }
@@ -775,7 +775,7 @@ pub(crate) enum SslDiagnosis {
 
 /// Actually ask the interpreter, through the SAME sanitized spawn every
 /// other foreign program uses (`foreign_system_command`: a venv's own
-/// Python, like the system Python it was built from, is never something LU
+/// Python, like the system Python it was built from, is never something PNY
 /// bundles). A clean run here proves the interpreter itself is fine and the
 /// ORIGINAL pip failure's environment was the poisoned one, not the Python.
 pub(crate) fn diagnose_python_ssl(python_bin: &str) -> SslDiagnosis {
@@ -805,7 +805,7 @@ pub(crate) fn python_without_ssl_hint(diagnosis: &SslDiagnosis) -> String {
             "pip could not reach pypi.org because Python's ssl module failed to load, \
              but re-checked in a cleaned environment, the SAME interpreter imports ssl \
              just fine. This is an environment problem, not a broken Python install, and \
-             LU already retried the step automatically once the environment checked out \
+             PNY already retried the step automatically once the environment checked out \
              clean; it failed the same way again. Tell us which Linux distro and \
              packaging (AppImage, deb, ...) you're running so we can find what keeps \
              poisoning the ssl module on your machine.".to_string(),
@@ -817,10 +817,10 @@ pub(crate) fn python_without_ssl_hint(diagnosis: &SslDiagnosis) -> String {
                  OpenSSL headers installed first, e.g. libssl-dev / openssl-devel), then retry."
             ),
         SslDiagnosis::Unknown =>
-            "pip could not reach pypi.org because Python's ssl module failed to load, and LU \
+            "pip could not reach pypi.org because Python's ssl module failed to load, and PNY \
              could not re-run the interpreter to tell whether that is a real gap in this \
              Python or an environment problem. Check with  python3 -c \"import ssl\"  in a \
-             plain terminal, outside this app. If that works, restart LU and retry; if it \
+             plain terminal, outside this app. If that works, restart PNY and retry; if it \
              fails too, reinstall python3 via your package manager (pyenv builds need the \
              OpenSSL headers installed first, e.g. libssl-dev / openssl-devel).".to_string(),
     }
@@ -1120,7 +1120,7 @@ fn pip_install_streaming_with_retry_using(
             .unwrap_or_default();
 
         if !is_transient_pip_error(&last_stderr) {
-            // Review Runde 2, Punkt 11: "Restart LU and press Repair
+            // Review Runde 2, Punkt 11: "Restart PNY and press Repair
             // environment again" was dead advice: python_command already
             // cleans every spawn's environment, this run's own included, so
             // a python_without_ssl_hint::EnvironmentCollision verdict means
@@ -1164,7 +1164,7 @@ fn pip_install_streaming_with_retry_using(
 ///
 /// A15, Windows Nachlauf 02.09.: a requirements.txt whose first line named a
 /// package that does not exist made `pip install -r` fail, the run went on with
-/// the packages LU knows about, and it ended on "Environment repaired" with
+/// the packages PNY knows about, and it ended on "Environment repaired" with
 /// nothing said. The fallback itself is right, because a core whose file will
 /// not resolve must not block a rebuild. The silence is not: the user is left
 /// with a ComfyUI missing whatever that file asked for on top of our list.
@@ -1249,8 +1249,8 @@ pub(super) fn is_permission_denied_pip_error(output: &str) -> bool {
 /// Text, deshalb steht er einmal hier und nicht zweimal.
 #[cfg(test)]
 pub(super) const INVENTED_PACKAGE: &str = "ERROR: Could not find a version that satisfies the \
-    requirement lu-gegenprobe-gibt-es-nicht-4711==9.9.9 (from versions: none)\n\
-    ERROR: No matching distribution found for lu-gegenprobe-gibt-es-nicht-4711==9.9.9";
+    requirement pny-gegenprobe-gibt-es-nicht-4711==9.9.9 (from versions: none)\n\
+    ERROR: No matching distribution found for pny-gegenprobe-gibt-es-nicht-4711==9.9.9";
 
 #[cfg(test)]
 mod tests {
@@ -1529,11 +1529,11 @@ mod tests {
         // a user's exact pip wording (Discord 2026-08-02): the interpreter
         // itself has no _ssl, so the antivirus/clock hint is the wrong trail.
         //
-        // K14: without an interpreter path, LU cannot actually check, so the
+        // K14: without an interpreter path, PNY cannot actually check, so the
         // message stays neutral between "built without ssl" and "environment
         // problem" instead of asserting the one it never verified, see
         // a_verified_ssl_collision_and_a_verified_genuine_gap_read_differently
-        // for the two cases where LU DOES know which it is.
+        // for the two cases where PNY DOES know which it is.
         let msg = diagnose_pip_error(
             "WARNING: pip is configured with locations that require TLS/SSL, \
              however the ssl module in Python is not available.",
@@ -1623,7 +1623,7 @@ mod tests {
         // Negative control against diagnose_python_ssl inventing a verdict:
         // a path that does not exist must come back Unknown, neither
         // EnvironmentCollision nor GenuinelyMissing.
-        match diagnose_python_ssl("/no/such/interpreter/on/this/machine-lu-test") {
+        match diagnose_python_ssl("/no/such/interpreter/on/this/machine-pny-test") {
             SslDiagnosis::Unknown => {}
             other => panic!("a nonexistent interpreter must read as Unknown, got {other:?}"),
         }
@@ -1673,7 +1673,7 @@ mod tests {
     fn a_ssl_collision_is_retried_once_instead_of_just_telling_the_customer_to_restart() {
         let _guard = crate::commands::install::installer_children_test_lock();
         // Review Runde 2, Punkt 11: the OLD behaviour returned the collision
-        // diagnosis straight to the caller with "Restart LU and press Repair
+        // diagnosis straight to the caller with "Restart PNY and press Repair
         // environment again", advice that cannot possibly help since the
         // failed run was already clean. This proves the self-heal actually
         // runs the step again and that a second, successful attempt is
@@ -1811,14 +1811,14 @@ mod tests {
     }
 
     /// Discord 14.10.2026: only Python 3.15 on the machine, and the sentence
-    /// asked for a reinstall LU can do itself. Both version failures now name
+    /// asked for a reinstall PNY can do itself. Both version failures now name
     /// the button that does it.
     #[test]
     fn a_version_failure_points_at_the_repair_not_at_a_python_reinstall() {
         for kind in [PipFailureKind::NoMatchingWheel, PipFailureKind::UnsupportedPython] {
             let hint = pip_failure_hint(kind, "");
             assert!(hint.contains("Repair environment"), "{hint}");
-            assert!(hint.contains("LU's own Python 3.12"), "{hint}");
+            assert!(hint.contains("PNY's own Python 3.12"), "{hint}");
             assert!(!hint.to_lowercase().contains("reinstall"), "{hint}");
         }
     }
@@ -1827,12 +1827,12 @@ mod tests {
     /// or 3.12" while a stray 3.8 sat first in PATH. Naming the interpreter we
     /// actually used is the difference between a riddle and an instruction.
     #[test]
-    fn a_version_failure_names_the_interpreter_lu_used() {
+    fn a_version_failure_names_the_interpreter_pny_used() {
         let msg = diagnose_pip_error_for(
             "ERROR: Could not find a version that satisfies the requirement torch (from versions: none)",
             Some("/definitely/not/a/real/python-zzz"),
         );
-        assert!(msg.contains("LU used"), "got: {msg}");
+        assert!(msg.contains("PNY used"), "got: {msg}");
         assert!(msg.contains("/definitely/not/a/real/python-zzz"), "got: {msg}");
     }
 
@@ -1842,7 +1842,7 @@ mod tests {
             "ModuleNotFoundError: No module named 'encodings'",
             Some("/definitely/not/a/real/python-zzz"),
         );
-        assert!(msg.contains("LU used"), "got: {msg}");
+        assert!(msg.contains("PNY used"), "got: {msg}");
     }
 
     #[test]
@@ -1852,7 +1852,7 @@ mod tests {
             "OSError: [Errno 28] No space left on device",
             Some("/definitely/not/a/real/python-zzz"),
         );
-        assert!(!msg.contains("LU used"), "got: {msg}");
+        assert!(!msg.contains("PNY used"), "got: {msg}");
     }
 
     #[test]
@@ -2210,7 +2210,7 @@ mod tests {
         let line = requirements_fallback_log("C:\\Users\\alice\\ComfyUI", reason);
         assert!(line.starts_with("requirements.txt in C:\\Users\\alice\\ComfyUI could not be used ("), "got: {line}");
         assert!(
-            line.ends_with("checking the packages LU knows about and installing the ones that are missing."),
+            line.ends_with("checking the packages PNY knows about and installing the ones that are missing."),
             "got: {line}",
         );
         assert!(line.contains(reason), "got: {line}");

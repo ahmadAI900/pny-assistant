@@ -10,7 +10,7 @@ import { gradientPng } from './support/png'
  * its own pixels, because the engine's edit follows its first image. The
  * default stays: the picture goes in as it is.
  *
- * LU_SHOTS=<folder> writes the screenshot there.
+ * PNY_SHOTS=<folder> writes the screenshot there.
  */
 
 const QWEN_MAC: TauriMockOptions = {
@@ -57,9 +57,9 @@ test('C75 Mac: "Custom size" in 9:16 hands the engine the whole 3:2 picture and 
   await drawer.getByRole('button', { name: '9:16', exact: true }).click()
   await expect(shape).toContainText('nothing of it is cut off')
   await shape.scrollIntoViewIfNeeded()
-  if (process.env.LU_SHOTS) {
+  if (process.env.PNY_SHOTS) {
     await page.waitForTimeout(600)
-    await page.screenshot({ path: `${process.env.LU_SHOTS}/c75-mac-edit-seitenverhaeltnis.png` })
+    await page.screenshot({ path: `${process.env.PNY_SHOTS}/c75-mac-edit-seitenverhaeltnis.png` })
   }
   await page.keyboard.press('Escape')
 
@@ -69,7 +69,7 @@ test('C75 Mac: "Custom size" in 9:16 hands the engine the whole 3:2 picture and 
   expect(staged).toHaveLength(1)
   expect(await stagedSize(page, String(staged[0].raw.data))).toEqual([768, 512])
   const gen = calls.find((c) => c.cmd === 'mlx_generate')!
-  expect(gen.raw.images).toEqual(['/tmp/lu-e2e/videos/start-images/e2e-start.png'])
+  expect(gen.raw.images).toEqual(['/tmp/pny-e2e/videos/start-images/e2e-start.png'])
   expect(Math.abs(Number(gen.raw.width) / Number(gen.raw.height) - 9 / 16)).toBeLessThan(0.03)
 })
 

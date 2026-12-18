@@ -11,7 +11,7 @@ import { appModules, type AppWindow } from './support/ui'
  * voice-session-live.spec.ts.
  */
 
-const SHOTS = process.env.LU_VOICE_SHOTS
+const SHOTS = process.env.PNY_VOICE_SHOTS
 
 async function boot(page: Page, opts: { micError?: string; micNeverAnswers?: boolean; width?: number; wholeComputerUnanswered?: boolean } = {}) {
   if (opts.width) await page.setViewportSize({ width: opts.width, height: 600 })
@@ -35,7 +35,7 @@ async function boot(page: Page, opts: { micError?: string; micNeverAnswers?: boo
   if (opts.wholeComputerUnanswered) {
     // "Where it may work" stands on "Whole computer" from an earlier run of the app.
     await page.addInitScript(() => {
-      localStorage.setItem('locally-uncensored-voice', JSON.stringify({ state: { loopAgent: true, loopScope: 'computer', loopComputerConfirmed: true }, version: 0 }))
+      localStorage.setItem('pny-assistant-voice', JSON.stringify({ state: { loopAgent: true, loopScope: 'computer', loopComputerConfirmed: true }, version: 0 }))
     })
   }
   await page.goto('/')
@@ -54,8 +54,8 @@ test('a blocked microphone is explained in plain words, with the way to fix it',
   await view.getByRole('button', { name: 'Start voice' }).click()
   await expect(view.getByTestId('voice-session')).toHaveAttribute('data-phase', 'error')
   const alert = view.getByRole('alert')
-  await expect(alert).toContainText('LU is not allowed to use the microphone.')
-  await expect(alert).toContainText('Open System Settings, Privacy & Security, Microphone, and switch it on for LU.')
+  await expect(alert).toContainText('PNY is not allowed to use the microphone.')
+  await expect(alert).toContainText('Open System Settings, Privacy & Security, Microphone, and switch it on for PNY.')
   await expect(view.getByRole('button', { name: 'Start again' })).toBeVisible()
   // The voice engine was never started for a session that cannot hear.
   const started = await page.evaluate(() => ((window as unknown as { __E2E_VOICE_LOOP_CALLS__?: Array<{ cmd: string }> }).__E2E_VOICE_LOOP_CALLS__ ?? []).filter((c) => c.cmd === 'voice_loop_start'))

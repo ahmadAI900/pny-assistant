@@ -1,10 +1,10 @@
 /**
- * ComfyUI node packs from inside LU (GitHub wish #14, Discussion #72): the
+ * ComfyUI node packs from inside PNY (GitHub wish #14, Discussion #72): the
  * list of what sits in ComfyUI/custom_nodes, installing a pack from its Git
  * link, updating and removing one, and the answer to "which pack brings this
  * node type" for a workflow import.
  *
- * Every install and update runs through the backend command LU already uses
+ * Every install and update runs through the backend command PNY already uses
  * for its own packs (`install_custom_node`: git, then requirements.txt into
  * ComfyUI's Python). The link check here only gives early feedback; the
  * backend checks the same rule again (custom_node_packs.rs) and is the one
@@ -58,12 +58,12 @@ export function parseNodeRepoLink(raw: string): ParsedNodeRepo {
   }
   if (!url.startsWith('https://')) return { ok: false, reason: `Only https links are accepted. ${ASK}` }
   let rest = url.slice('https://'.length)
-  if (/[?#@\\%]/.test(rest)) return { ok: false, reason: `That link carries extra parts LU does not accept. ${ASK}` }
+  if (/[?#@\\%]/.test(rest)) return { ok: false, reason: `That link carries extra parts PNY does not accept. ${ASK}` }
   rest = rest.replace(/\/+$/, '')
   const [rawHost, ...path] = rest.split('/')
   const host = rawHost.toLowerCase().replace(/^www\./, '')
   if (!(NODE_REPO_HOSTS as readonly string[]).includes(host)) {
-    return { ok: false, reason: `LU installs node packs from github.com, gitlab.com and codeberg.org only. ${ASK}` }
+    return { ok: false, reason: `PNY installs node packs from github.com, gitlab.com and codeberg.org only. ${ASK}` }
   }
   if (path.length > 0) path[path.length - 1] = path[path.length - 1].replace(/\.git$/, '')
   const maxDepth = host === 'gitlab.com' ? 4 : 2
@@ -91,12 +91,12 @@ export function registryEntryForOrigin(origin: string | null): CustomNodeEntry |
 
 /** Why a listed pack has no Update button, or null when it has one. */
 export function whyNoUpdate(pack: NodePack): string | null {
-  if (pack.kind === 'file') return 'A single file has no source LU can update it from.'
-  if (pack.kind === 'folder') return 'This folder is not a git checkout, so LU cannot update it.'
+  if (pack.kind === 'file') return 'A single file has no source PNY can update it from.'
+  if (pack.kind === 'folder') return 'This folder is not a git checkout, so PNY cannot update it.'
   if (!pack.enabled) return 'This pack is disabled.'
   if (!pack.origin) return 'This checkout has no origin to update from.'
   if (!parseNodeRepoLink(pack.origin).ok) {
-    return 'LU updates packs from https links on github.com, gitlab.com and codeberg.org only. Update this one with git yourself.'
+    return 'PNY updates packs from https links on github.com, gitlab.com and codeberg.org only. Update this one with git yourself.'
   }
   return null
 }
@@ -162,7 +162,7 @@ export interface PackForTypes {
 }
 
 /**
- * Which known pack brings each of `types`. Only LU's own registry counts
+ * Which known pack brings each of `types`. Only PNY's own registry counts
  * (model-bundles.ts, CUSTOM_NODE_REGISTRY): a type is matched by the exact
  * names an entry lists or by a prefix that pack owns. Nothing is fetched from
  * the network, so no list from elsewhere decides what gets installed.

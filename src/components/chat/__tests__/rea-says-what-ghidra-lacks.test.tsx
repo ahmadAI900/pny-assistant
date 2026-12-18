@@ -3,10 +3,10 @@
  *
  * B11: REA on Apple Silicon. The official Ghidra download carries its native
  * decompiler only for Windows and Linux x86-64; on a Mac every decompile ended
- * in `executable_missing … os/mac_arm_64/decompile`, and nothing in LU said
+ * in `executable_missing … os/mac_arm_64/decompile`, and nothing in PNY said
  * why. The row now names the Ghidra it found and, where the decompiler for
  * this machine is missing, the one build step Ghidra's own guide gives. And a
- * Ghidra LU found in a folder reaches REA, which a Finder start would not.
+ * Ghidra PNY found in a folder reaches REA, which a Finder start would not.
  *
  * Run: npx vitest run src/components/chat/__tests__/rea-says-what-ghidra-lacks.test.tsx
  */
@@ -68,7 +68,7 @@ describe('what the REA row says about Ghidra', () => {
   })
 })
 
-describe('the Ghidra LU found reaches REA', () => {
+describe('the Ghidra PNY found reaches REA', () => {
   it('found in a folder: handed over as GHIDRA_INSTALL_DIR', () => {
     expect(reaServerConfig(ready).env?.GHIDRA_INSTALL_DIR).toBe('/Users/x/ghidra_12.1.4_PUBLIC')
   })

@@ -26,10 +26,10 @@ describe('parseLooseToolCalls — function-call syntax', () => {
   })
 
   it('parses video_generate with inputImage for image→video chaining', () => {
-    const r = parseLooseToolCalls('video_generate(inputImage="locally_uncensored_00084_.png", prompt="gentle zoom")', KNOWN)
+    const r = parseLooseToolCalls('video_generate(inputImage="pny_assistant_00084_.png", prompt="gentle zoom")', KNOWN)
     expect(r.calls[0]).toEqual({
       name: 'video_generate',
-      arguments: { inputImage: 'locally_uncensored_00084_.png', prompt: 'gentle zoom' },
+      arguments: { inputImage: 'pny_assistant_00084_.png', prompt: 'gentle zoom' },
     })
   })
 
@@ -234,7 +234,7 @@ describe('parseLooseToolCalls — bracket / space-brace form (Phi-4 live)', () =
     expect(parseLooseToolCalls('use file_list {the current folder}', KN).calls).toEqual([])
   })
 
-  it('ignores an unknown tool in bracket form ([calculate {…}] — LU has no calculate)', () => {
+  it('ignores an unknown tool in bracket form ([calculate {…}] — PNY has no calculate)', () => {
     expect(parseLooseToolCalls('[calculate {"a": 1}]', KN).calls).toEqual([])
   })
 })

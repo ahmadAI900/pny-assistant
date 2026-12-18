@@ -13,7 +13,7 @@
 import { classifyHost, displayAddress, normalizeRemoteBase, type RemoteRoute } from '../../../remote/pairingLink'
 import { cleanHostName } from '../../../remote/remoteClient'
 
-export const KNOWN_DESKTOPS_KEY = 'lu-mobile-remote-desktops'
+export const KNOWN_DESKTOPS_KEY = 'pny-mobile-remote-desktops'
 export const KNOWN_DESKTOPS_MAX = 5
 
 export interface KnownDesktop {

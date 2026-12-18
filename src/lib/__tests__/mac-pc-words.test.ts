@@ -35,7 +35,7 @@ describe('on the Mac', () => {
   })
 
   it('computer control names what the macOS blocklist holds', () => {
-    expect(computerOffLimitsLine(true)).toBe('Always off limits, and not a setting: LU itself, terminals and shells, password managers, sign-in and permission dialogs, Spotlight and other launchers, and System Settings.')
+    expect(computerOffLimitsLine(true)).toBe('Always off limits, and not a setting: PNY itself, terminals and shells, password managers, sign-in and permission dialogs, Spotlight and other launchers, and System Settings.')
     const blocklist = readFileSync(resolve(__dirname, '../../../src-tauri/src/commands/computer/desk/blocklist.rs'), 'utf-8')
     for (const bundle of ['com.apple.Terminal', 'com.apple.SecurityAgent', 'com.apple.loginwindow', 'com.apple.Spotlight', 'com.apple.systempreferences']) {
       expect(blocklist, bundle).toContain(bundle)
@@ -56,7 +56,7 @@ describe('on the Mac', () => {
 
 describe('COUNTER-CHECK: Windows and Linux read every sentence as before', () => {
   it('letter for letter', () => {
-    expect(computerOffLimitsLine(false)).toBe('Always off limits, and not a setting: LU itself, terminals and shells, password managers, sign-in and permission dialogs, the Run dialog and system launchers, security settings and windows with administrator rights.')
+    expect(computerOffLimitsLine(false)).toBe('Always off limits, and not a setting: PNY itself, terminals and shells, password managers, sign-in and permission dialogs, the Run dialog and system launchers, security settings and windows with administrator rights.')
     expect(gpuLayersLabel(false)).toBe('GPU layers')
     // GH #156: -1 is auto on a PC, as many layers as fit, and says so.
     expect(gpuLayersTitle(false)).toBe('-1 = as many layers on the GPU as fit (default). 0 = CPU only. N = offload the first N layers, for when the model and its KV cache do not fit your VRAM.')

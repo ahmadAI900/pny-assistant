@@ -106,9 +106,9 @@ describe('the two the sweep turned up', () => {
     expect(hardware).not.toMatch(/top-right/)
   })
 
-  it('it names the ComfyUI restart control instead, and LU itself for Ollama', () => {
+  it('it names the ComfyUI restart control instead, and PNY itself for Ollama', () => {
     expect(hardware).toMatch(
-      /Restart ComfyUI under AI Backends, ComfyUI \(Image &amp; Video\), or close LU to apply it to both/,
+      /Restart ComfyUI under AI Backends, ComfyUI \(Image &amp; Video\), or close PNY to apply it to both/,
     )
     // The Restart button beside Start is the one meant here.
     expect(settingsPage).toMatch(/await handleStop\(\); setTimeout\(handleStart, 2000\)[\s\S]{0,300}Restart/)
@@ -121,7 +121,7 @@ describe('the two the sweep turned up', () => {
     expect(remoteRs).not.toMatch(/gear icon/)
     expect(remoteRs).not.toMatch(/turn it on under Remote Permissions/)
     expect(remoteRs).toMatch(
-      /Turn it on in the LU desktop app under Settings, Voice & Remote, Remote Access, Permissions\./,
+      /Turn it on in the PNY desktop app under Settings, Voice & Remote, Remote Access, Permissions\./,
     )
   })
 

@@ -60,7 +60,7 @@ export interface CloudModel {
    *  `supportsVision` false this is a model loaded without its part; absent
    *  or false with a known source, the part can be added (lib/image-part). */
   imagePartInstalled?: boolean
-  /** LU Engine rows only: LU's refusal-removal tool made this file. */
+  /** LU Engine rows only: PNY's refusal-removal tool made this file. */
   refusalsRemoved?: boolean
   /** LU Engine rows only: the Hugging Face repo of the original weights,
    *  when the file names one. The refusal-removal button needs it. */

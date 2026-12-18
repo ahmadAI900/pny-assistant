@@ -792,13 +792,13 @@ fn is_numeric_host_form(h: &str) -> bool {
 }
 
 /// True for a public hostname a user can legitimately host an OpenAI-compatible
-/// backend on (their own domain, or a cloud vendor LU has no preset for). These
+/// backend on (their own domain, or a cloud vendor PNY has no preset for). These
 /// need the proxy too: the pinned webview CSP only permits a DIRECT fetch to the
 /// handful of hosts listed in tauri.conf.json, so anything else is blocked
 /// before it leaves the webview (GH #87 family).
 ///
 /// Deliberately narrow: FQDNs only. IP literals are refused — a bare public IP
-/// backend is not a case LU needs to serve, and IP/numeric host forms are the
+/// backend is not a case PNY needs to serve, and IP/numeric host forms are the
 /// classic SSRF-bypass surface (decimal `2852039166`, hex `0xA9FEA9FE`).
 fn is_registerable_public_host(host: &str) -> bool {
     let h = host.trim_matches(|c| c == '[' || c == ']').to_lowercase();
@@ -863,7 +863,7 @@ impl ProxyAllowList {
     /// backend hosts.
     ///
     /// SSRF policy: the proxy only forwards to hosts the user explicitly pointed
-    /// LU at. A JS-level compromise still cannot reach arbitrary intranet
+    /// PNY at. A JS-level compromise still cannot reach arbitrary intranet
     /// services; it can only reach the host the user already wanted to reach.
     fn check(&self, raw: &str) -> Result<(), String> {
         let parsed = url::Url::parse(raw)
@@ -952,7 +952,7 @@ fn proxy_client(timeout: Duration, allow: ProxyAllowList) -> Result<reqwest::Cli
 /// webview CSP + the backend's CORS block a direct LAN fetch, so these requests
 /// are proxied through Rust instead.
 ///
-/// SSRF policy: only the host the user explicitly pointed LU at is added, and
+/// SSRF policy: only the host the user explicitly pointed PNY at is added, and
 /// metadata/link-local addresses are refused outright (defense-in-depth on top
 /// of validate_proxy_url's hard block). Accepts a bare host or a full URL.
 #[tauri::command]
@@ -2168,7 +2168,7 @@ mod tests {
     /// Live proof over a real socket against the strict aiohttp parser, the
     /// one that rejected every 2.6.0 Create submit. Start the stub first
     /// (scratchpad/strict-comfy-stub.py, AIOHTTP_NO_EXTENSIONS=1), then:
-    ///   cargo test --bin locally-uncensored live_strict -- --ignored --nocapture
+    ///   cargo test --bin pny-assistant live_strict -- --ignored --nocapture
     #[test]
     #[ignore]
     fn live_strict_aiohttp_takes_the_fixed_request_and_refuses_the_old_one() {
@@ -3207,7 +3207,7 @@ mod builtin_model_guard_tests {
     use super::*;
 
     const PORT: u16 = 8127;
-    const GEMMA: &str = "C:\\Users\\alice\\AppData\\Roaming\\lu\\models\\mlabonne_gemma-3-4b-it-abliterated-Q4_K_M.gguf";
+    const GEMMA: &str = "C:\\Users\\alice\\AppData\\Roaming\\pny\\models\\mlabonne_gemma-3-4b-it-abliterated-Q4_K_M.gguf";
     const CHAT: &str = "http://127.0.0.1:8127/v1/chat/completions";
 
     fn body(model: &str) -> String {

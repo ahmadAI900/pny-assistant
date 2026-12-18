@@ -132,7 +132,7 @@ export function autoDetectParameterMap(workflow: ComfyApiGraph): ParameterMap {
         break
       case 'LoadImage':
         // A custom I2I/I2V workflow may contain more than one image
-        // loader. Use the first one as its primary LU source image.
+        // loader. Use the first one as its primary PNY source image.
         if (!map.inputImage) {
           map.inputImage = {
             nodeId,
@@ -220,7 +220,7 @@ export async function injectParameters(
   }
 
   // The prompt boxes are read again from the graph: a map saved by an older
-  // LU may name the negative box as the positive one (GitHub #196). So is
+  // PNY may name the negative box as the positive one (GitHub #196). So is
   // the seed input, which such a map names wrongly for a KSamplerAdvanced.
   const paramMap = withDetectedSeed(wf, withDetectedPrompts(wf, storedMap))
 
@@ -266,7 +266,7 @@ export async function injectParameters(
 
   // No width and height to write, but a ResolutionSelector (aspect ratio
   // plus megapixels, as in the LTX 2.5 templates): pick the aspect ratio
-  // closest to LU's size and keep the workflow's megapixels (GitHub #196).
+  // closest to PNY's size and keep the workflow's megapixels (GitHub #196).
   if (!widthMapping && !heightMapping) {
     const aspect = closestAspectRatio(params.width, params.height)
     if (aspect) {
@@ -316,13 +316,13 @@ export async function injectParameters(
   }
 
   // C72: the LoRA stack picked in Create, chained behind the model loader
-  // the way LU's own builder does it. Before 3.1.0 it was dropped here.
+  // the way PNY's own builder does it. Before 3.1.0 it was dropped here.
   const loraNames = normalizeLoraList(params.lora)
   if (loraNames.length > 0) {
     const lora = injectLoraStack(wf, paramMap, loraNames, params.loraStrength, await getLoraModels())
     if (lora.added.length === 0 && lora.alreadyThere.length === 0) {
       throw new Error(
-        'This workflow has no model loader LU can put a LoRA behind. Add a LoraLoader to the workflow in ComfyUI, or clear the LoRA stack.',
+        'This workflow has no model loader PNY can put a LoRA behind. Add a LoraLoader to the workflow in ComfyUI, or clear the LoRA stack.',
       )
     }
     log.info('[workflows] LoRA stack', { added: lora.added, alreadyThere: lora.alreadyThere })
@@ -373,7 +373,7 @@ export async function injectParameters(
     }
   }
 
-  // Last, so a VAE or text encoder the user picked replaces LU's own pick.
+  // Last, so a VAE or text encoder the user picked replaces PNY's own pick.
   const out = applyParamOverrides(wf, paramMap, overrides)
   // W74: Animate's further pictures go into the further LoadImage nodes, in
   // order. A picture given in Animate wins over a file picked under Workflow
@@ -444,7 +444,7 @@ export function injectLaneParameters(
   // The result goes to the gallery, not to ComfyUI's temp folder.
   forceSavedOutput(wf)
   // Values the user changed for this workflow in Advanced settings. Only the
-  // fields set above are LU's here (LANE_SET_FIELDS): steps, CFG, sampler,
+  // fields set above are PNY's here (LANE_SET_FIELDS): steps, CFG, sampler,
   // size and the rest are the workflow's, and a value changed in the list
   // for them arrives.
   return applyParamOverrides(wf, paramMap, overrides, 'lane')

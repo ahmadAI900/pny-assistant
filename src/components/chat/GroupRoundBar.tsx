@@ -48,7 +48,7 @@ export function GroupRoundBar({ onStop }: { onStop: () => void }) {
         <Users size={10} className="shrink-0 text-purple-400" />
         <span className="flex items-center gap-1 min-w-0" data-testid="group-round-speaker">
           {/* The place first: a long model name is cut, the place never. */}
-          <span className="lu-hud-num shrink-0">{live.index + 1}/{live.total}</span>
+          <span className="pny-hud-num shrink-0">{live.index + 1}/{live.total}</span>
           <span className="truncate">{memberLabel(live.speaker, speakers)}</span>
         </span>
         <button
@@ -105,7 +105,7 @@ export function GroupRoundBar({ onStop }: { onStop: () => void }) {
                   : 'border-purple-400/40 text-purple-600 dark:text-purple-300 hover:border-purple-400'
               } disabled:cursor-default`}
             >
-              <span className="lu-hud-num">{i + 1}</span>
+              <span className="pny-hud-num">{i + 1}</span>
               <span className="truncate max-w-[9rem]">{memberLabel(model, speakers)}</span>
             </button>
           )

@@ -31,7 +31,7 @@
 
 import { useUIStore } from '../stores/uiStore'
 import { platformText } from './platform-text'
-import { useLuEngineSwitchStore } from '../stores/luEngineSwitchStore'
+import { usePnyEngineSwitchStore } from '../stores/pnyEngineSwitchStore'
 import { fitActionsOf, type FitAction } from './engine-fit'
 
 /** What a `bundled_engine_status` answer says about offload. */
@@ -143,7 +143,7 @@ export function engineStandingNote(status: EngineOffloadStatus): string {
  * Die Ansicht, die die stehende Zeile OHNE Zutun als Satz zeigt.
  *
  * Bis zum 21.09.2026 waren es zwei, `chat` und `models`, und beide zeichneten
- * dieselbe `LuEngineSwitchBar`. Im Chat haengt die Zeile seither im
+ * dieselbe `PnyEngineSwitchBar`. Im Chat haengt die Zeile seither im
  * Modellmenue, und ohne Klick ist dort nur der Punkt am Waehlerknopf zu sehen.
  * Die Models-Seite zeichnet die Leiste unveraendert.
  */
@@ -159,12 +159,12 @@ export const VIEW_WITH_THE_ENGINE_NOTE = 'models'
  * lesen gibt, er ist nicht das Gelesene.
  *
  * Lives here, in the leaf, because two callers need it and one of them
- * (api/lu-engine-switch) cannot be imported from the status path without a
+ * (api/pny-engine-switch) cannot be imported from the status path without a
  * cycle. It is the same answer either way and must not become two.
  */
 export function dieZeileIstZuSehen(): boolean {
   if (useUIStore.getState().currentView === VIEW_WITH_THE_ENGINE_NOTE) return true
-  return useLuEngineSwitchStore.getState().gesehen
+  return usePnyEngineSwitchStore.getState().gesehen
 }
 
 /**
@@ -202,7 +202,7 @@ function noteWhatTheModelSees(status: EngineOffloadStatus | null | undefined): v
   const now = status?.running ? status.imageNote ?? null : null
   if (now === lastImageNote) return
   lastImageNote = now
-  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('pny-models-refresh'))
 }
 
 /**
@@ -227,7 +227,7 @@ export function announceEngineCpuFallback(status: EngineOffloadStatus | null | u
   // The buttons belong to the memory sentence, so they come along only
   // when that sentence is in the line.
   const actions = status?.memoryNote ? fitActionsOf(status.fitActions) : []
-  useLuEngineSwitchStore.getState().announce(
+  usePnyEngineSwitchStore.getState().announce(
     engineStandingNote(status as EngineOffloadStatus),
     'info',
     () => Date.now() < ende && !dieZeileIstZuSehen(),

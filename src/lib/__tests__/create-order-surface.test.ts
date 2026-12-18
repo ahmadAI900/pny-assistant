@@ -24,7 +24,7 @@ const ROOT = resolve(__dirname, '../../..')
 const read = (rel: string): string => readFileSync(resolve(ROOT, rel), 'utf8')
 
 /** Arguments with which the mirrored rule says yes: switch on, live, window large enough, model released. */
-const YES = [{ createEnabled: true }, 'lu-cloud::big', true, 128_000, true] as const
+const YES = [{ createEnabled: true }, 'pny-cloud::big', true, 128_000, true] as const
 
 beforeEach(() => { device.mobile = false })
 afterEach(() => { device.mobile = false })

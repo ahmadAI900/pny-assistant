@@ -36,7 +36,7 @@ describe('setApk', () => {
     const { sums, versions } = readApkLines(next)
     expect(versions).toEqual(['9.9.9'])
     expect(sums).toEqual([SHA_A, SHA_A])
-    expect(next).toContain('releases/download/v9.9.9/LU-9.9.9-Android.apk')
+    expect(next).toContain('releases/download/v9.9.9/PNY-9.9.9-Android.apk')
     expect(next).toContain('[9.9.9 release](https://github.com/PurpleDoubleD/locally-uncensored/releases/tag/v9.9.9)')
     expect(next).toContain('The current APK comes from the 9.9.9 release.')
   })

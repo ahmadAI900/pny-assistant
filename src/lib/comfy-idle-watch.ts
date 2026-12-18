@@ -25,8 +25,8 @@
  *
  * Jede Zeile darf nur behaupten, was in ihrer Lage auch stimmt. Der Satz "It
  * will restart with your next render" gilt genau dann, wenn der Render-Pfad das
- * wirklich tun wird, also bei einem ComfyUI, das LU verwalten darf. Bei einem
- * fremden oder entfernten sagt LU stattdessen, dass es nicht seine Sache ist,
+ * wirklich tun wird, also bei einem ComfyUI, das PNY verwalten darf. Bei einem
+ * fremden oder entfernten sagt PNY stattdessen, dass es nicht seine Sache ist,
  * statt eine Rettung zu versprechen, die nicht kommt.
  */
 
@@ -41,16 +41,16 @@ import { comfyIsManaged, type ComfyGuardStatus } from './comfy-restart-guard'
  */
 export const IDLE_WATCH_INTERVAL_MS = 30_000
 
-/** Der Satz fuer ein ComfyUI, das LU beim naechsten Render selbst hochholt. */
+/** Der Satz fuer ein ComfyUI, das PNY beim naechsten Render selbst hochholt. */
 export const IDLE_STOPPED_MANAGED = 'ComfyUI stopped. It will restart with your next render.'
 
-/** Ein ComfyUI auf einer anderen Maschine. LU kann es von hier nicht starten. */
+/** Ein ComfyUI auf einer anderen Maschine. PNY kann es von hier nicht starten. */
 export const IDLE_STOPPED_REMOTE =
   'ComfyUI is not answering. It runs on another machine, so it has to be started there.'
 
 /** Lokal, aber es gibt keine brauchbare Installation zum Starten (GH #98). */
 export const IDLE_STOPPED_UNUSABLE =
-  'ComfyUI is not running, and LU found no working install to start. See Settings, AI Backends.'
+  'ComfyUI is not running, and PNY found no working install to start. See Settings, AI Backends.'
 
 /** Es kommt gerade hoch. Kein Alarm, nur die Lage. */
 export const IDLE_STARTING = 'ComfyUI is starting up.'
@@ -65,23 +65,23 @@ export const IDLE_STARTING = 'ComfyUI is starting up.'
  * `isGenerating` waehrend eines Renders erzaehlt der Fortschritt die Lage, und
  *                der Render-Pfad heilt sie ohnehin. Der Leerlaufwaechter hat
  *                dort nichts zu suchen und wuerde nur doppelt reden.
- * `luIsRestarting` LU itself is stopping and starting ComfyUI right now (a
+ * `pnyIsRestarting` PNY itself is stopping and starting ComfyUI right now (a
  *                node pack install from Create, a ComfyUI update, the CORS
  *                fix). The setup that does it tells its own story, and "ComfyUI
  *                stopped. It will restart with your next render." above
  *                "Waiting for ComfyUI to come back" is two voices saying
  *                opposite things (the box, 04.10.2026).
  */
-export function shouldWatchComfyIdle(local: boolean, isMac: boolean, isGenerating: boolean, luIsRestarting: boolean): boolean {
-  return local && !isMac && !isGenerating && !luIsRestarting
+export function shouldWatchComfyIdle(local: boolean, isMac: boolean, isGenerating: boolean, pnyIsRestarting: boolean): boolean {
+  return local && !isMac && !isGenerating && !pnyIsRestarting
 }
 
 /**
  * Der Satz zur Lage, oder '' wenn es nichts zu sagen gibt.
  *
  * `null` ist ausdruecklich still: das Kommando kann fehlen (Web-Build) oder das
- * Backend gerade nicht antworten. Ueber einen Zustand, den LU nicht kennt, sagt
- * LU nichts.
+ * Backend gerade nicht antworten. Ueber einen Zustand, den PNY nicht kennt, sagt
+ * PNY nichts.
  */
 export function comfyIdleNotice(status: ComfyGuardStatus | null): string {
   if (!status) return ''

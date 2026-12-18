@@ -7,7 +7,7 @@
 // It does one thing: hand the microphone signal to the page in blocks of
 // 20 ms. Resampling and encoding happen in the page, where they are tested.
 
-class LuVoiceCapture extends AudioWorkletProcessor {
+class PnyVoiceCapture extends AudioWorkletProcessor {
   constructor() {
     super()
     // `sampleRate` is a global of the worklet scope: the rate of the context.
@@ -35,4 +35,4 @@ class LuVoiceCapture extends AudioWorkletProcessor {
   }
 }
 
-registerProcessor('lu-voice-capture', LuVoiceCapture)
+registerProcessor('pny-voice-capture', PnyVoiceCapture)

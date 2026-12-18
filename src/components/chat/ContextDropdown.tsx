@@ -227,7 +227,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
     const current = useSettingsStore.getState().settings.contextWindowByModel
     updateSettings({ contextWindowByModel: withStoredWindow(current, ctx.modelWindowKey, value) })
     setTick((t) => t + 1)
-    window.dispatchEvent(new Event('lu-context-reloaded'))
+    window.dispatchEvent(new Event('pny-context-reloaded'))
   }
 
   const apply = async (value: number) => {
@@ -243,13 +243,13 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
       if (value > 0) next[ctx.windowKey] = value
       else delete next[ctx.windowKey]
       updateSettings({ cloudSendWindowByModel: next })
-      window.dispatchEvent(new Event('lu-context-reloaded'))
+      window.dispatchEvent(new Event('pny-context-reloaded'))
       return
     }
     /*
      * Eigener OpenAI-kompatibler Server: die Zahl ist eine Angabe DARUEBER,
      * was der Server geladen hat, kein Befehl AN ihn. Sein `-c` steht in
-     * seiner eigenen Kommandozeile, LU kann es nicht setzen, also wird hier
+     * seiner eigenen Kommandozeile, PNY kann es nicht setzen, also wird hier
      * auch nichts neu geladen. Gespeichert wird je Endpunkt und Modell; 0
      * loescht den Eintrag und die Abfrage entscheidet wieder.
      */
@@ -258,7 +258,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
       const current = useSettingsStore.getState().settings.contextWindowByModel
       updateSettings({ contextWindowByModel: withStoredWindow(current, ctx.windowKey, value) })
       setTick((t) => t + 1)
-      window.dispatchEvent(new Event('lu-context-reloaded'))
+      window.dispatchEvent(new Event('pny-context-reloaded'))
       return
     }
     // Built-in engine: ctx lives in the expert tuning, NOT contextWindowOverride
@@ -285,7 +285,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
       } finally {
         setBusy(false)
         setTick((t) => t + 1)
-        window.dispatchEvent(new Event('lu-context-reloaded'))
+        window.dispatchEvent(new Event('pny-context-reloaded'))
       }
       return
     }
@@ -293,7 +293,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
     setBusy(true)
     setApplyError(null)
     if (ctx.provider === 'lmstudio') {
-      // Saved for this model only (GH #168): the next load LU starts on its
+      // Saved for this model only (GH #168): the next load PNY starts on its
       // own, after a switch away and back, asks for the same size.
       const current = useSettingsStore.getState().settings.contextWindowByModel
       updateSettings({ contextWindowByModel: withLmStudioPick(current, activeModel, value) })
@@ -317,7 +317,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
       setBusy(false)
       setTick((t) => t + 1) // re-read the model's real loaded context
       // Tell the token counter (and any other consumer) to re-read too.
-      window.dispatchEvent(new Event('lu-context-reloaded'))
+      window.dispatchEvent(new Event('pny-context-reloaded'))
     }
   }
 
@@ -365,7 +365,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
         aria-labelledby={`${labelId} ${valueId}`}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex items-center gap-1 px-1.5 py-0.5 rounded border border-gray-200 dark:border-white/[0.06] hover:border-gray-400 dark:hover:border-white/15 text-gray-500 transition-colors text-[0.55rem] lu-hud-num disabled:opacity-60"
+        className="flex items-center gap-1 px-1.5 py-0.5 rounded border border-gray-200 dark:border-white/[0.06] hover:border-gray-400 dark:hover:border-white/15 text-gray-500 transition-colors text-[0.55rem] pny-hud-num disabled:opacity-60"
       >
         <span id={labelId} className="sr-only">Context window</span>
         {busy ? <Loader2 size={9} className="animate-spin" /> : null}
@@ -385,7 +385,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
         <div
           onClick={() => setApplyError(null)}
           title="Click to dismiss"
-          className="absolute right-0 top-full mt-1 z-50 w-64 p-2 rounded-md border border-red-500/25 bg-white dark:bg-lu-sheet shadow-xl cursor-pointer"
+          className="absolute right-0 top-full mt-1 z-50 w-64 p-2 rounded-md border border-red-500/25 bg-white dark:bg-pny-sheet shadow-xl cursor-pointer"
         >
           <div className="flex items-start gap-1.5 text-red-500 dark:text-red-300">
             <AlertTriangle size={10} className="mt-0.5 shrink-0" />
@@ -405,7 +405,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
           <div
             ref={listeRef}
             style={platz.style}
-            className={`absolute right-0 z-50 min-w-[140px] rounded-lg lu-elevated p-1 flex flex-col gap-0.5 overflow-y-auto scrollbar-thin ${
+            className={`absolute right-0 z-50 min-w-[140px] rounded-lg pny-elevated p-1 flex flex-col gap-0.5 overflow-y-auto scrollbar-thin ${
               platz.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'
             }`}
           >
@@ -467,7 +467,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
                   </button>
                 ))}
                 <div className="px-2 pt-0.5 t-micro text-gray-400 leading-snug max-w-[220px]">
-                  {`Now ${formatContextWindow(ctx.modelWindow ?? 0)}, ${SOURCE_LABEL[ctx.modelWindowSource ?? 'guess']}. This API does not report the model's context window, so LU cannot check it. Pick the window its documentation names. Saved for this model.`}
+                  {`Now ${formatContextWindow(ctx.modelWindow ?? 0)}, ${SOURCE_LABEL[ctx.modelWindowSource ?? 'guess']}. This API does not report the model's context window, so PNY cannot check it. Pick the window its documentation names. Saved for this model.`}
                 </div>
               </div>
             )}
@@ -486,7 +486,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
                 : cloud
                 ? `How much of the chat each message sends. Saved for this model.${ctx.modelWindow && !ctx.modelWindowSettable ? ` Model window ${formatContextWindow(ctx.modelWindow)}, ${SOURCE_LABEL[ctx.modelWindowSource ?? ctx.source]}.` : ''}`
                 : unknownMax
-                ? "This server did not report the model's context length, so LU cannot check these sizes. Pick the size the server runs with. Reloads the model on change."
+                ? "This server did not report the model's context length, so PNY cannot check these sizes. Pick the size the server runs with. Reloads the model on change."
                 : ctx.provider !== 'custom'
                 ? 'Reloads the model on change.'
                 : (ctx.clampedFrom ?? 0) > 0

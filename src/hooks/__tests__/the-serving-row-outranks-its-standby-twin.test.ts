@@ -3,7 +3,7 @@
  *
  * A16 counter-check 02.09., the regression the standby listing brought with
  * it: the rows LM Studio reports while it waits beside the slot were pushed
- * into the same array that is then handed to `dropDuplicateLuEngineRows` as
+ * into the same array that is then handed to `dropDuplicatePnyEngineRows` as
  * "already listed". So a GGUF in the LU Engine folder was measured against a
  * backend that is not serving anything, and lost. The measured pair was
  * bundled `Qwen2.5-0.5B-Instruct-Q4_K_M` against standby
@@ -14,7 +14,7 @@
  * which is the opposite of what someone clicking the model he is already
  * talking to expects.
  *
- * The rule in lib/lu-engine-rows has always been "precedence to the provider
+ * The rule in lib/pny-engine-rows has always been "precedence to the provider
  * that holds the slot". This pins it in the direction the standby listing
  * introduced.
  *
@@ -60,8 +60,8 @@ vi.mock('../../api/engine', async () => {
     resumeEmbedServer: vi.fn(async () => undefined),
   }
 })
-vi.mock('../../api/lu-engine-switch', async () => {
-  const actual = await vi.importActual<typeof import('../../api/lu-engine-switch')>('../../api/lu-engine-switch')
+vi.mock('../../api/pny-engine-switch', async () => {
+  const actual = await vi.importActual<typeof import('../../api/pny-engine-switch')>('../../api/pny-engine-switch')
   return { ...actual, listStandbyBackendModels: (...a: unknown[]) => listStandbyBackendModels(...(a as [])) }
 })
 
@@ -70,8 +70,8 @@ const { useModelStore } = await import('../../stores/modelStore')
 const { useProviderStore } = await import('../../stores/providerStore')
 
 /** Exactly the pair the counter-check measured. */
-const LU_FILE = 'Qwen2.5-0.5B-Instruct-Q4_K_M'
-const LU_ROW = `openai::${LU_FILE}`
+const PNY_FILE = 'Qwen2.5-0.5B-Instruct-Q4_K_M'
+const PNY_ROW = `openai::${PNY_FILE}`
 const STANDBY_TWIN = 'openai::qwen2.5-0.5b-instruct@q4_k_m'
 /** A second LM Studio model with no counterpart on disk. It has to survive. */
 const STANDBY_OTHER = 'openai::phi-4-mini-instruct@q8_0'
@@ -83,7 +83,7 @@ function rows() {
 beforeEach(() => {
   listBundledModels.mockReset()
   listBundledModels.mockResolvedValue([
-    { name: LU_FILE, path: 'C:\\lu-e2e-models\\Qwen2.5-0.5B-Instruct-Q4_K_M.gguf', size: 400_000_000, loaded: true },
+    { name: PNY_FILE, path: 'C:\\pny-e2e-models\\Qwen2.5-0.5B-Instruct-Q4_K_M.gguf', size: 400_000_000, loaded: true },
   ])
   listStandbyBackendModels.mockReset()
   listStandbyBackendModels.mockResolvedValue([
@@ -98,7 +98,7 @@ beforeEach(() => {
     isLocal: true,
     displaced: { name: 'LM Studio', baseUrl: 'http://localhost:1234/v1', isLocal: true },
   })
-  useModelStore.setState({ models: [] as never, activeModel: LU_ROW })
+  useModelStore.setState({ models: [] as never, activeModel: PNY_ROW })
 })
 afterEach(() => { vi.clearAllMocks() })
 
@@ -107,16 +107,16 @@ describe('one GGUF known to the LU Engine and to the backend on standby', () => 
     const { result } = renderHook(() => useModels())
     await act(async () => { await result.current.fetchModels() })
 
-    const lu = rows().find((m) => m.name === LU_ROW)
-    expect(lu, 'the row that is actually answering was dropped').toBeTruthy()
-    expect(lu?.providerName).toBe('LU Engine')
+    const pny = rows().find((m) => m.name === PNY_ROW)
+    expect(pny, 'the row that is actually answering was dropped').toBeTruthy()
+    expect(pny?.providerName).toBe('LU Engine')
     expect(
       rows().some((m) => m.name === STANDBY_TWIN),
       'the standby twin stayed, so the model stands twice',
     ).toBe(false)
     // And the model is not gone altogether, which is what the counter-check
     // measured: one file, two sources, zero rows.
-    expect(rows().filter((m) => m.name === LU_ROW || m.name === STANDBY_TWIN)).toHaveLength(1)
+    expect(rows().filter((m) => m.name === PNY_ROW || m.name === STANDBY_TWIN)).toHaveLength(1)
   })
 
   // NEGATIVE CONTROL: the de-duplication is about ONE file, not about the

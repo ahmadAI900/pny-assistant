@@ -17,7 +17,7 @@ export function ChatReplyTimeoutSettings() {
   return (
     <>
       <div className="text-[0.6rem] text-gray-500 dark:text-gray-500 leading-relaxed pb-1.5">
-        Seconds a chat waits for the first word of an answer from a local backend before LU gives up. Loading a large model or reading a very long prompt can take longer than the default of 10 minutes. Off waits as long as the connection stays open. Stop always ends the wait.
+        Seconds a chat waits for the first word of an answer from a local backend before PNY gives up. Loading a large model or reading a very long prompt can take longer than the default of 10 minutes. Off waits as long as the connection stays open. Stop always ends the wait.
       </div>
       <div className="flex items-center justify-between">
         <span className="text-[0.7rem] text-gray-700 dark:text-gray-400">Chat reply timeout (s)</span>

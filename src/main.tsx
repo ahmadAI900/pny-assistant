@@ -53,21 +53,21 @@ async function treeForThisWindow(): Promise<ReactNode> {
   //
   // The first half of the condition is a constant of the build and has to
   // stand here literally. Only a build that names the phone
-  // (VITE_LU_BUILD_TARGET=mobile: the Android and iOS builds, the dev server
+  // (VITE_PNY_BUILD_TARGET=mobile: the Android and iOS builds, the dev server
   // of `npm run dev:mobile`, the Playwright project `mobile`) keeps the
   // branch. In every other build, and that is every desktop build because
   // none of them sets the variable, it is `false`, the branch is dead, and
   // the bundler leaves the whole mobile shell out of the package. Routed
   // through a named constant from another module the bundler keeps the
   // import (measured). The same variable is the lock in lib/mobile-host.ts.
-  if (import.meta.env.VITE_LU_BUILD_TARGET === 'mobile' && mobileHost) {
+  if (import.meta.env.VITE_PNY_BUILD_TARGET === 'mobile' && mobileHost) {
     const { bootMobile } = await import('./mobile/boot')
     return bootMobile()
   }
   // A developer who asks for the mobile shell on a server that does not carry
   // it gets told why the desktop loads instead.
-  if (import.meta.env.DEV && import.meta.env.VITE_LU_BUILD_TARGET !== 'mobile' && new URLSearchParams(window.location.search).get('mobile') === '1') {
-    console.warn('[lu] ?mobile=1 needs a server that carries the mobile shell. Start it with: npm run dev:mobile')
+  if (import.meta.env.DEV && import.meta.env.VITE_PNY_BUILD_TARGET !== 'mobile' && new URLSearchParams(window.location.search).get('mobile') === '1') {
+    console.warn('[pny] ?mobile=1 needs a server that carries the mobile shell. Start it with: npm run dev:mobile')
   }
 
   const { hostWindow, awaitOnboardingHandover } = await import('./lib/host-window')
@@ -122,7 +122,7 @@ async function boot() {
   // ICON_STROKE_PX = 1 CSS-Pixel: ein Geraetepixel bei 1x, zwei bei 2x.
   //
   // Warum hier und nicht an 668 Call-Sites: es ist dieselbe Entscheidung wie
-  // bei `.lu-control` und beim Fokusring — ein Rezept an der Wurzel, das die
+  // bei `.pny-control` und beim Fokusring — ein Rezept an der Wurzel, das die
   // Call-Sites nichts dazuschreiben laesst. Und warum ueber der Verzweigung:
   // sonst truege ausgerechnet der erste Bildschirm der App (der Assistent im
   // kleinen Fenster) die Korrektur nicht.
@@ -148,6 +148,6 @@ async function boot() {
 // An Android web view below the floor the app is built for shows its own
 // notice ("Update Android System WebView", public/webview-check.js, which runs
 // before this file). The app does not start under it. Never set on a desktop.
-if (!(window as unknown as { __LU_WEBVIEW_TOO_OLD__?: boolean }).__LU_WEBVIEW_TOO_OLD__) {
+if (!(window as unknown as { __PNY_WEBVIEW_TOO_OLD__?: boolean }).__PNY_WEBVIEW_TOO_OLD__) {
   void boot().catch((err) => mountFatalError(rootEl, err))
 }

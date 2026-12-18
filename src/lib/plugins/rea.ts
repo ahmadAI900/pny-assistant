@@ -1,6 +1,6 @@
 // REA, "Reverse Engineer Anything" (github.com/morluto/rea, MIT), as a
 // plugin of the agents (3.0.7). It is a local MCP server: switched on under
-// Plugins, LU starts it the way it starts every external MCP server
+// Plugins, PNY starts it the way it starts every external MCP server
 // (api/mcp/external-client), and its tools reach Agent and Code next to the
 // built-in ones, each behind the same confirmation as any external tool.
 //
@@ -27,7 +27,7 @@ export const REA_PLUGIN = {
 
 /**
  * The newest publish date npm may pick for anything REA pulls in. REA 6.5.0
- * came out on 14.10.2026, LU checked it on 17.10.2026. A new REA version moves
+ * came out on 14.10.2026, PNY checked it on 17.10.2026. A new REA version moves
  * this together with REA_VERSION and REA_INTEGRITY (commands/plugin_rea.rs).
  */
 export const REA_RESOLVE_BEFORE = '2026-10-17T00:00:00.000Z'
@@ -48,12 +48,12 @@ export const REA_FIRST_START_TIMEOUT_MS = 10 * 60_000
  *  (17.10.2026); Qwen 3.5 9B at 32K ran out of context before one. */
 export const REA_TOOLS_NOTE =
   'Reads JavaScript and Electron apps, .NET, Go and Rust programs, Flutter, SQLite and WebAssembly as it is. '
-  + 'Ghidra, Hopper, JADX and Frida are used where you have them installed; LU installs none of them. '
+  + 'Ghidra, Hopper, JADX and Frida are used where you have them installed; PNY installs none of them. '
   + 'It works best with a model of about 27B and a context window of 64K or more; smaller ones often stop before an answer. '
   + 'Use it on software you own or are allowed to examine.'
 
 /**
- * What LU found of Ghidra (commands/plugin_rea.rs, `ghidra_status_in`).
+ * What PNY found of Ghidra (commands/plugin_rea.rs, `ghidra_status_in`).
  *
  * REA uses a Ghidra the user installed. On a Mac the official download has no
  * decompiler for the machine (B11): Ghidra ships it for Windows and Linux
@@ -62,7 +62,7 @@ export const REA_TOOLS_NOTE =
 export interface ReaGhidra {
   found: boolean
   installDir?: string
-  /** env: GHIDRA_INSTALL_DIR, path: a launcher on the PATH, folder: LU's search. */
+  /** env: GHIDRA_INSTALL_DIR, path: a launcher on the PATH, folder: PNY's search. */
   foundBy?: 'env' | 'path' | 'folder'
   version?: string | null
   /** The Ghidra version REA is validated against. */
@@ -135,9 +135,9 @@ export function reaArgStrings(args: unknown, out: string[] = []): string[] {
 }
 
 /**
- * REA does not analyze LU itself (David, 27.10.2026): its app, its helper
+ * REA does not analyze PNY itself (David, 27.10.2026): its app, its helper
  * programs, lu-labs.ai or LU Cloud. The Rust process decides by name, folder,
- * bundle id and the hash of LU's own programs (commands/plugin_rea.rs) and
+ * bundle id and the hash of PNY's own programs (commands/plugin_rea.rs) and
  * answers with the one sentence the model gets instead of a result, or null.
  * A hurdle and no more: the desktop app is open source.
  */
@@ -147,17 +147,17 @@ export function reaGuard(args: unknown): Promise<string | null> {
 
 /** Why REA cannot start with this status, or null when it can. */
 export function reaNotStartable(status: ReaStatus): string | null {
-  // Where LU looked, so "node -v works in my terminal" has an answer (A37):
+  // Where PNY looked, so "node -v works in my terminal" has an answer (A37):
   // a Linux app started from the menu does not read ~/.bashrc, where nvm and
   // fnm put their lines.
-  if (!status.node) return `REA needs Node.js (${status.nodeRange}), and none was found: not on the PATH LU was started with, not in the folders of nvm, fnm, Volta, asdf, mise or nodenv, and not in your login shell. If node -v works in a terminal, start LU from that terminal once, or install Node.js from nodejs.org. Then switch REA on again.`
+  if (!status.node) return `REA needs Node.js (${status.nodeRange}), and none was found: not on the PATH PNY was started with, not in the folders of nvm, fnm, Volta, asdf, mise or nodenv, and not in your login shell. If node -v works in a terminal, start PNY from that terminal once, or install Node.js from nodejs.org. Then switch REA on again.`
   if (!status.nodeOk) return `REA needs Node.js ${status.nodeRange}; this computer has ${status.node}. Update Node.js, then switch REA on again.`
   if (!status.ready || !status.tarball) return 'The REA package is not on this computer yet, or it was changed. Switch REA on again to fetch the official one.'
   return null
 }
 
 /**
- * The server LU starts for REA, from a status that can start it.
+ * The server PNY starts for REA, from a status that can start it.
  *
  * `--package=<file>` hands npx the checked tarball; the dependencies it
  * names are pinned to exact versions in its package.json. Install scripts
@@ -172,8 +172,8 @@ export function reaServerConfig(status: ReaStatus): MCPServerConfig {
     npm_config_ignore_scripts: 'true',
     // The tarball pins REA's own dependencies exactly; theirs are ranges, and
     // npm resolved them on each user's first start (marky_7777, 07.11.2026:
-    // the start of 27.10. pulled four packages newer than LU's check). With a
-    // cutoff every range resolves to what existed when LU checked REA.
+    // the start of 27.10. pulled four packages newer than PNY's check). With a
+    // cutoff every range resolves to what existed when PNY checked REA.
     npm_config_before: REA_RESOLVE_BEFORE,
     // npm's own warnings (prebuild-install is deprecated, it comes with Frida's
     // optional package and never runs here) are no errors of REA's.
@@ -181,11 +181,11 @@ export function reaServerConfig(status: ReaStatus): MCPServerConfig {
     npm_config_update_notifier: 'false',
     npm_config_fund: 'false',
     npm_config_audit: 'false',
-    // Its log goes to stderr; warnings and errors are what LU keeps.
+    // Its log goes to stderr; warnings and errors are what PNY keeps.
     REA_LOG_LEVEL: 'warn',
   }
   if (status.path) env.PATH = status.path
-  // A Ghidra LU found in a folder is one REA would not find on its own: a
+  // A Ghidra PNY found in a folder is one REA would not find on its own: a
   // Finder start has no GHIDRA_INSTALL_DIR and no terminal PATH (B11).
   if (status.ghidra?.found && status.ghidra.installDir && status.ghidra.foundBy === 'folder') {
     env.GHIDRA_INSTALL_DIR = status.ghidra.installDir

@@ -51,7 +51,7 @@ import { __resetRunLanesForTests, localLaneHolder, queuedRunIds } from '../../li
 import { DEFAULT_SETTINGS } from '../../lib/constants'
 
 const LOCAL_MODEL = 'openai::local-builtin-model'
-const CLOUD_MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const CLOUD_MODEL = 'pny-cloud::zai-org/GLM-5.3'
 
 function controllableSSE() {
   let controller!: ReadableStreamDefaultController<Uint8Array>
@@ -261,7 +261,7 @@ describe('die lokale Spur: die volle Verhaltensmatrix aus Schritt 6', () => {
       settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' },
     })
     useProviderStore.setState((s) => ({
-      providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } },
+      providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } },
     }))
     useModelStore.setState({ models: [], activeModel: CLOUD_MODEL })
 

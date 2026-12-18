@@ -9,8 +9,8 @@
 // role, a focus trap that returns focus on close, Escape, and the app's own
 // prefers-reduced-motion cascade, instead of a second hand-rolled copy of
 // all four. The surface moves off the undocumented literal `#232323` onto
-// the app's own near-black tokens (`lu-base`, `lu-canvas`), and the one
-// accent colour is `lu-accent`, the house's own, not a plain Tailwind violet.
+// the app's own near-black tokens (`pny-base`, `pny-canvas`), and the one
+// accent colour is `pny-accent`, the house's own, not a plain Tailwind violet.
 //
 // Redesign, Runde 2 (Bauer, 19.09.2026): the frame above was fine, the prose
 // inside it was not. Every line was a 40 to 90 word paragraph in developer
@@ -199,7 +199,7 @@ export function ReleaseNoteBody({ note, onClose, onTurnOnCloud }: ReleaseNoteBod
         {expandableKeys.length > 0 && (
           <button
             onClick={toggleAll}
-            className="-mx-1.5 rounded-md px-1.5 py-0.5 text-[0.62rem] text-purple-700 hover:text-purple-900 dark:text-lu-accent dark:hover:text-lu-accent-hover transition-colors"
+            className="-mx-1.5 rounded-md px-1.5 py-0.5 text-[0.62rem] text-purple-700 hover:text-purple-900 dark:text-pny-accent dark:hover:text-pny-accent-hover transition-colors"
           >
             {allExpanded ? 'Collapse all' : 'Expand all'}
           </button>
@@ -224,24 +224,24 @@ export function ReleaseNoteBody({ note, onClose, onTurnOnCloud }: ReleaseNoteBod
             {note.details.map((section) => (
               <div key={section.title} className="space-y-1.5">
                 {/* Auflage 2 (Bauer, 19.09.2026): war 0.6rem auf text-gray-500,
-                    das ist 3,37:1 auf #202020 (bg-lu-base) und faellt unter
+                    das ist 3,37:1 auf #202020 (bg-pny-base) und faellt unter
                     4,5:1. text-gray-300 auf derselben Flaeche misst 11,05:1,
                     die Groesse ist jetzt die vom Eigner verlangte Untergrenze
                     von 0.75rem.
                     Auflage 3 (Bauer, 21.09.2026): die Rubrik-Ueberschrift
                     hervorgehoben, der Inhaber wollte sie in Lila sehen. Derselbe
                     Hausakzent wie die Cloud-Pille und der primaere
-                    Create-Knopf (`text-lu-accent`, schon zwei Zeilen weiter
+                    Create-Knopf (`text-pny-accent`, schon zwei Zeilen weiter
                     oben in diesem Blatt am "Expand all"-Knopf im Einsatz),
                     kein neuer Farbwert. Diese Flaeche traegt bewusst kein
                     `.light`-Gegenstueck (siehe index.css, "Diese Leiter ist
-                    DUNKEL"): `bg-lu-base` bleibt #202020 in beiden
+                    DUNKEL"): `bg-pny-base` bleibt #202020 in beiden
                     App-Themes, also bleibt auch der Kontrast gleich, 6,27:1
                     gegen #a094f8, ueber der AA-Schwelle von 4,5:1 fuer
                     Fliesstext. Die Punkt-Titel darunter (ReleaseNoteRow)
                     bleiben unveraendert grau, nur die Rubrik selbst faerbt
                     um. */}
-                <p className="text-xs font-semibold uppercase tracking-wide text-purple-700 dark:text-lu-accent">
+                <p className="text-xs font-semibold uppercase tracking-wide text-purple-700 dark:text-pny-accent">
                   {section.title}
                 </p>
                 <ul className="space-y-1.5">
@@ -349,7 +349,7 @@ function ReleaseNoteRow({ item, expanded, onToggle }: ReleaseNoteRowProps) {
         <span>{title}</span>
       </button>
       {/* Auflage 2 (Bauer, 19.09.2026): war 0.62rem auf text-gray-500, das
-          ist 3,37:1 auf #202020 (bg-lu-base), unter 4,5:1 und unter der vom
+          ist 3,37:1 auf #202020 (bg-pny-base), unter 4,5:1 und unter der vom
           Eigner verlangten Untergrenze von 0.75rem. text-gray-300 auf
           derselben Flaeche misst 11,05:1. */}
       {expanded && (

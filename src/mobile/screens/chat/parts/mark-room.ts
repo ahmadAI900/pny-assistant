@@ -15,7 +15,7 @@
  *
  * The same for the words of the greeting (check of package 17 on Android,
  * A1): on its side at 511x272 with the text zoom 2.0 and a notice above,
- * "Ask LU anything" stood half under the composer. A greeting without
+ * "Ask PNY anything" stood half under the composer. A greeting without
  * buttons now shows only what fits whole: `data-m-greeting="title"` keeps the
  * heading and hides the line under it, `"none"` hides the greeting. Hidden
  * keeps its place (visibility), so the measure does not change with it.
@@ -116,7 +116,7 @@ export function useMarkRoom(box: RefObject<HTMLElement | null>, active: boolean)
     const swaps = typeof MutationObserver === 'function' ? new MutationObserver(queue) : null
     swaps?.observe(el, { childList: true })
     window.addEventListener('resize', queue)
-    window.addEventListener('lu:font-scale', queue)
+    window.addEventListener('pny:font-scale', queue)
     // The mark of little room comes and goes with the keyboard and the text size (ui/room.ts).
     const mutations = typeof MutationObserver === 'function' ? new MutationObserver(queue) : null
     mutations?.observe(document.documentElement, { attributes: true, attributeFilter: ['data-m-room', 'class'] })
@@ -126,7 +126,7 @@ export function useMarkRoom(box: RefObject<HTMLElement | null>, active: boolean)
       mutations?.disconnect()
       swaps?.disconnect()
       window.removeEventListener('resize', queue)
-      window.removeEventListener('lu:font-scale', queue)
+      window.removeEventListener('pny:font-scale', queue)
     }
   }, [box, active])
 }

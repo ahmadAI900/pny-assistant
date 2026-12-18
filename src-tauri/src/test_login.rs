@@ -17,23 +17,23 @@
 //!    straight in.
 //!  * the page takes it once (`test_login_take`) and signs in only when the
 //!    account behind it is on the allow list compiled into this build from
-//!    `LU_TEST_LOGIN_ALLOW` (comma separated e-mail addresses). Without that
+//!    `PNY_TEST_LOGIN_ALLOW` (comma separated e-mail addresses). Without that
 //!    variable the feature does not build at all, so no test build accepts
 //!    an account nobody named.
 //!
-//! The token is never logged, printed or written anywhere by LU.
+//! The token is never logged, printed or written anywhere by PNY.
 
 use std::io::Read;
 use std::sync::Mutex;
 
 /// The string the release check looks for. It must stay in this file (and in
 /// src/lib/test-login.ts), so a build that carries the way in shows it.
-pub const MARKER: &str = "LU-TEST-LOGIN-ENTRANCE";
+pub const MARKER: &str = "PNY-TEST-LOGIN-ENTRANCE";
 
 /// The accounts this build lets in, set when the build was made.
 const ALLOW: &str = env!(
-    "LU_TEST_LOGIN_ALLOW",
-    "the test-login feature needs LU_TEST_LOGIN_ALLOW (the test account's e-mail) at build time"
+    "PNY_TEST_LOGIN_ALLOW",
+    "the test-login feature needs PNY_TEST_LOGIN_ALLOW (the test account's e-mail) at build time"
 );
 
 /// The argument that makes the app read the token from standard input.

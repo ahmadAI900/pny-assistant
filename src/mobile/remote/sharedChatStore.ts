@@ -152,11 +152,11 @@ export interface SharedDeps {
   lost?: () => void
 }
 
-export const OUTBOX_KEY = 'lu-remote-outbox'
+export const OUTBOX_KEY = 'pny-remote-outbox'
 const OUTBOX_CAP = 50
 
 export const SHARED_STRINGS = {
-  filesLost: 'The files of this message were not kept when LU closed. Add them again and send.',
+  filesLost: 'The files of this message were not kept when PNY closed. Add them again and send.',
   sendFailed: 'This message could not be sent.',
 } as const
 

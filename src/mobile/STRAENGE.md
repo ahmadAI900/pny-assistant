@@ -115,12 +115,12 @@ Die Waechter liegen unter `src/mobile/__tests__/` und laufen mit `npx vitest run
 
 ## 8. Ansehen und pruefen
 
-- Shell im Browser: `npm run dev:mobile` (setzt `VITE_LU_BUILD_TARGET=mobile`), dann `/?mobile=1&dev=1&onboarding=skip`. Mit dem gewoehnlichen `npm run dev` ist die Handy-Oberflaeche nicht im Paket, `?mobile=1` zeigt dann den Desktop.
-- Weitere Schalter: `route=/dev/ui` (Katalog aller Komponenten), `route=/dev/routes` (alle Seiten und Blaetter), `theme=dark|light`, `fs=200` (Schrift in Prozent), `os=ios|android`. Dazu `device=ios:6` oder `device=iPhone15,4` (Geraet fuer die Passt-Rechnung, auch als `localStorage` `lu-mobile-device`) und `store=play|appstore` (Store-Preset, nur am Vite-Server).
+- Shell im Browser: `npm run dev:mobile` (setzt `VITE_PNY_BUILD_TARGET=mobile`), dann `/?mobile=1&dev=1&onboarding=skip`. Mit dem gewoehnlichen `npm run dev` ist die Handy-Oberflaeche nicht im Paket, `?mobile=1` zeigt dann den Desktop.
+- Weitere Schalter: `route=/dev/ui` (Katalog aller Komponenten), `route=/dev/routes` (alle Seiten und Blaetter), `theme=dark|light`, `fs=200` (Schrift in Prozent), `os=ios|android`. Dazu `device=ios:6` oder `device=iPhone15,4` (Geraet fuer die Passt-Rechnung, auch als `localStorage` `pny-mobile-device`) und `store=play|appstore` (Store-Preset, nur am Vite-Server).
 - Rauchtest: `npx playwright test --project=mobile`.
-- Nur einzelne Dateien: `LU_E2E_ONLY=shell,agent npx playwright test --project=mobile` (Namen ohne `.mobile.ts`, Regel in `e2e/mobile/filter.ts`). Der Filter haengt nicht mehr am Namen des Worktrees. Eigener Port neben anderen Laeufen: `LU_E2E_PORT=5612`.
+- Nur einzelne Dateien: `PNY_E2E_ONLY=shell,agent npx playwright test --project=mobile` (Namen ohne `.mobile.ts`, Regel in `e2e/mobile/filter.ts`). Der Filter haengt nicht mehr am Namen des Worktrees. Eigener Port neben anderen Laeufen: `PNY_E2E_PORT=5612`.
 - Entwicklerseiten fuer das Kit: `route=/dev/frame` (langer Titel, hoher Fuss, Toast), `route=/dev/composer` (Composer mit Liste, auch quer), `route=/dev/viewer` (Betrachter mit langem Dateinamen).
-- Aufnahmen: `LU_MOBILE_SHOTS=1 npx playwright test --project=mobile shots`, Ablage `mobile-docs/design/shell-shots/`.
+- Aufnahmen: `PNY_MOBILE_SHOTS=1 npx playwright test --project=mobile shots`, Ablage `mobile-docs/design/shell-shots/`.
 - Abnahme eines Strangs: alle Elementnummern als `data-el` vorhanden und im Projekt `mobile` ausgeloest, Zustaende leer, laedt und Fehler belegt, Waechter gruen, `npm run cycles` ohne Kreis, Desktop gruen.
 
 ## 9. Was das Geruest jetzt bereitstellt
@@ -134,7 +134,7 @@ Stand 08.10.2026, nach dem ersten Geraetelauf. Alles hier ist verdrahtet und get
 - Links: Startlink und spaetere Links gehen durch `reportIncomingUrl` (`nav/deeplink.ts`). Die Rueckkehr vom Anmelden kommt von selbst an, alles andere wird als Angebot G14 gezeigt.
 - Fertige Cloud-Auftraege nach der Rueckkehr: Guthaben wird neu gelesen, ein Toast "Your result is in the gallery" mit "Open" fuehrt nach `/create/gallery`.
 - Teilen und Sichern der Logik (`setMobileShareHandler`), Kontextgrenze und Passung des Dokument-Modells (`setMobileContextCap`, `setEmbedderFitCheck`), Schluesselbund (`setMobileKeychainAvailable`), dauerhafter Speicher (`requestPersistentStorage` beim ersten Start).
-- `lu:credits-exhausted` oeffnet das Blatt `credits` (Strang 5 fuellt es, die Angaben stehen in `useSheet().props`).
+- `pny:credits-exhausted` oeffnet das Blatt `credits` (Strang 5 fuellt es, die Angaben stehen in `useSheet().props`).
 - Das Modell wurde ohne Zutun des Nutzers ersetzt: ein Toast sagt es (`boot/ModelNotes.tsx`).
 - Geht eine Seite zurueck, gleitet sie kurz hinaus (320 ms, bei reduzierter Bewegung ein kurzes Ausblenden). Kein Screen animiert das selbst.
 - Liegt ein Blatt oder eine Rueckfrage offen, steht der Toast oben statt ueber deren Knoepfen.
@@ -146,7 +146,7 @@ Stand 08.10.2026, nach dem ersten Geraetelauf. Alles hier ist verdrahtet und get
 useStorageAlerts(): {
   writeFailures: StorageWriteFailure[]   // was gerade nicht gespeichert werden konnte
   losingData: boolean                    // true: etwas geht beim Schliessen verloren
-  quotaExceeded: boolean                 // lu:storage-quota-exceeded kam an
+  quotaExceeded: boolean                 // pny:storage-quota-exceeded kam an
   quotaKey: string | null
   dismissQuota(): void
 }
@@ -169,7 +169,7 @@ lastGenerationSpeed(): GenerationSpeed | null
 
 ### 9.4 Plattform (`platform/`, alles ueber `platform/index.ts`)
 
-Jede Funktion fragt zuerst die Bruecke `src/lib/lu-native.ts` (sobald sie im Bau liegt), dann das alte Kommando, dann den Web-Ersatz. Keine meldet einen stillen Erfolg.
+Jede Funktion fragt zuerst die Bruecke `src/lib/pny-native.ts` (sobald sie im Bau liegt), dann das alte Kommando, dann den Web-Ersatz. Keine meldet einen stillen Erfolg.
 
 ```ts
 shareFile({ name, mime, data, title? }): Promise<ShareResult>          // { completed, via }
@@ -180,16 +180,16 @@ canShareUrl(): Promise<boolean>
 openExternal(url): Promise<{ opened: true } | { opened: false; reason: 'blocked' | 'unavailable' | 'failed' }>
 getDeviceInfo(): Promise<DeviceInfo>      getFitDevice(): Promise<{ info, resolved }>      getFreeStorageBytes(): Promise<number | null>
 qrScanSupport(): Promise<'native' | 'web' | 'none'>      scanQr(): Promise<string | null>      detectQr(source): Promise<string | null>
-currentFontScale(): number      onFontScaleChange(fn: (scale: number) => void): () => void      // dazu das Fensterereignis lu:font-scale
+currentFontScale(): number      onFontScaleChange(fn: (scale: number) => void): () => void      // dazu das Fensterereignis pny:font-scale
 exitApp(): Promise<boolean>
-nativeBridge(): Promise<LuNativeBridge | null>      tryBridge(call): Promise<{ ok: true; value } | { ok: false }>      onBridgeEvent(event, handler)
+nativeBridge(): Promise<PnyNativeBridge | null>      tryBridge(call): Promise<{ ok: true; value } | { ok: false }>      onBridgeEvent(event, handler)
 ```
 
 Schriftgroesse: die Shell misst, was am Bildschirm steht, und deckelt bei 200 Prozent. `html[data-font-scale]` traegt die Zahl in Prozent. Ein Screen rechnet nie selbst einen Faktor ein, er nimmt rem.
 
 ### 9.5 Geraet fuer die Passt-Rechnung
 
-Im Simulator meldet iOS 0 und Android den RAM des Rechners. `lib/device-fit.ts` nimmt dann den Nennwert des simulierten Modells. Zum Ansehen eines anderen Geraets: `?device=ios:6` oder `localStorage` `lu-mobile-device` (nur mit dem Entwicklerschalter).
+Im Simulator meldet iOS 0 und Android den RAM des Rechners. `lib/device-fit.ts` nimmt dann den Nennwert des simulierten Modells. Zum Ansehen eines anderen Geraets: `?device=ios:6` oder `localStorage` `pny-mobile-device` (nur mit dem Entwicklerschalter).
 
 ### 9.6 Store-Bausteine (`policy/`, erklaert in `mobile-docs/STORE-BAUSTEINE.md`)
 
@@ -258,9 +258,9 @@ Was sich ohne Zutun aendert:
 
 Hilfen fuer Tests in `e2e/mobile/support.ts`: `CLEAN_LAYOUT`, `topPage(page)`, `textLines(page, selector)` (Zeilenzahl und zerrissene Woerter).
 
-### 9.8 Testhaken `window.__LU_TEST__`, Vertrag Version 2 (`dev/test-hook.ts`)
+### 9.8 Testhaken `window.__PNY_TEST__`, Vertrag Version 2 (`dev/test-hook.ts`)
 
-Nur im Abnahmebau (`VITE_LU_ABNAHME=1`). Neu gegenueber Version 1:
+Nur im Abnahmebau (`VITE_PNY_ABNAHME=1`). Neu gegenueber Version 1:
 
 | Haken | Wirkung |
 |---|---|
@@ -269,5 +269,5 @@ Nur im Abnahmebau (`VITE_LU_ABNAHME=1`). Neu gegenueber Version 1:
 | `geraet({ ramBytes?, freeBytes? })` | Taeuscht ein Geraet vor. `ramBytes` wirkt auf die Passt-Rechnung auf jedem Weg (ueber die Antwort des Geraets und als Geraet von `lib/device-fit.ts`, das auch die Simulator-Regel schlaegt). Die Modell-Schirme fragen danach neu. `geraet(null)` ist wieder das echte Geraet. |
 | `speicherVoll(bool)`, `freeBytes` | Wirken auf das, was die WebView fragt (`getDeviceInfo`, `getFreeStorageBytes`: Diagnose, Speicherzeile ohne nativen Ordner). Sie wirken NICHT auf die Frage vor einem Download: die beantwortet die native Pruefung hinter `checkDownloadSpace` (`src/api/discover.ts`). "Speicher voll vor dem Download" ist nur nativ pruefbar, mit einem wirklich vollen Speicher. Die Antwort des Hakens nennt das in `nichtAuf`. |
 
-Ereignis `lu-test-device` am Fenster nach jeder Aenderung des vorgetaeuschten Geraets.
+Ereignis `pny-test-device` am Fenster nach jeder Aenderung des vorgetaeuschten Geraets.
 

@@ -80,7 +80,7 @@ fn kill_on_close_job() -> isize {
 
 /// The app-wide job handle, for the Windows tests that have to prove a child
 /// really joined it — `bg_tasks.rs` asserts that a background task's shell AND
-/// the process it starts are both inside this job, which is what makes LU's
+/// the process it starts are both inside this job, which is what makes PNY's
 /// death take them along. Test-only: production never needs the raw handle, it
 /// only ever adds pids to it.
 #[cfg(all(target_os = "windows", test))]
@@ -130,7 +130,7 @@ pub(crate) fn assign_pid_to_kill_on_close_job(pid: u32) {
 /// covered, so an app that died without running its shutdown path left a
 /// llama-server behind holding the whole model in VRAM. Proved on the Windows
 /// box on 2026-08-29: the app was terminated at 09:48:19, both ComfyUI
-/// processes went with it, and lu-llama-server stayed up on 3633 MiB.
+/// processes went with it, and pny-llama-server stayed up on 3633 MiB.
 ///
 /// Cross platform on purpose (no `#[cfg]` at the call sites) so the call is
 /// visible and testable on every platform, not only the one that needs it.
@@ -331,7 +331,7 @@ pub fn comfy_startup_failure(
 
 /// What a start has to say when the venv is there and its interpreter is not.
 ///
-/// P3: the tester renamed `venv\Scripts\python.exe`, LU quietly started
+/// P3: the tester renamed `venv\Scripts\python.exe`, PNY quietly started
 /// `C:\Program Files\Python311\python.exe` instead, and what reached him was a
 /// torch traceback out of a stranger's site-packages plus a generic sentence
 /// about a broken Python environment. Neither named the file that was
@@ -393,7 +393,7 @@ pub(crate) struct ComfyCrashVerdict {
 /// 1114 bedeutet, sie wurden auf diesem Weg nur nie gefragt.
 ///
 /// a user (Ticket 007, 01.09. bis 02.09.): sein torch starb an einem
-/// c10.dll im venv, LU nannte das eine kaputte Umgebung und baute das venv
+/// c10.dll im venv, PNY nannte das eine kaputte Umgebung und baute das venv
 /// automatisch neu. Ein nativer Ladefehler hat seine Ursache AUSSERHALB des
 /// venv, in der Visual-C++-Laufzeit oder im Grafiktreiber, also endet der
 /// Neubau nach Minuten auf derselben Meldung. Genau diese Schleife hat er
@@ -468,7 +468,7 @@ pub fn decide_comfy_cpu_flag(
     }
 }
 
-/// Force GPU is a promise LU keeps, not a claim LU checks: the flag drops
+/// Force GPU is a promise PNY keeps, not a claim PNY checks: the flag drops
 /// `--cpu` and ComfyUI then asks torch for a device. On a venv holding
 /// CUDA-only wheels and an AMD card that ends in
 /// "Torch not compiled with CUDA enabled" and nothing else, which is what
@@ -490,10 +490,10 @@ pub(crate) fn force_gpu_warning(
     force_gpu_warning_for(mode, torch_gpu, has_amd, false, os)
 }
 
-/// `force_gpu_warning`, knowing whether LU installs the ROCm build for the AMD
+/// `force_gpu_warning`, knowing whether PNY installs the ROCm build for the AMD
 /// card on this machine (`amd_rocm_served`, torch_wheels). Where it does, the
 /// way out is Repair environment, and saying "use a ComfyUI of your own" there
-/// sends the user away from the fix LU has. That was kinghebes' case in 3.0.7:
+/// sends the user away from the fix PNY has. That was kinghebes' case in 3.0.7:
 /// an RX 9070 XT, an environment with processor wheels, and a warning that told
 /// him no rebuild would help.
 pub(crate) fn force_gpu_warning_for(
@@ -513,9 +513,9 @@ pub(crate) fn force_gpu_warning_for(
                 will stop with \"Torch not compiled with CUDA enabled\" instead of rendering.";
     let fix = match (has_amd, os) {
         (true, "windows") if amd_rocm_served => {
-            "Your card is AMD, and LU installs AMD's own ROCm build of PyTorch for it on \
+            "Your card is AMD, and PNY installs AMD's own ROCm build of PyTorch for it on \
              Windows, but this ComfyUI environment holds processor wheels: it was built \
-             before LU could do that, or AMD's index did not answer then. Press Repair \
+             before PNY could do that, or AMD's index did not answer then. Press Repair \
              environment in Settings > ComfyUI. It rebuilds the environment with the ROCm \
              build for your card (about 1.5 GB) and leaves models, outputs and custom nodes \
              alone. Keep a current AMD Software: Adrenalin Edition driver, the ROCm build \
@@ -523,11 +523,11 @@ pub(crate) fn force_gpu_warning_for(
         }
         (true, "linux") => {
             "Your card is AMD and this environment holds CUDA-only wheels. Reinstall the \
-             ComfyUI environment from Settings > ComfyUI: LU now installs the ROCm build \
+             ComfyUI environment from Settings > ComfyUI: PNY now installs the ROCm build \
              of PyTorch when it sees an AMD card."
         }
         (true, "windows") => {
-            // Since Runde 12 LU does install AMD's own Windows ROCm wheels for
+            // Since Runde 12 PNY does install AMD's own Windows ROCm wheels for
             // the RDNA 3, 3.5 and 4 cards AMD supports, so the old absolute
             // "PyTorch ships no ROCm wheels for Windows" is no longer true.
             // What IS true whenever this branch fires is that the environment
@@ -545,12 +545,12 @@ pub(crate) fn force_gpu_warning_for(
         }
         _ => {
             "Reinstall the ComfyUI environment from Settings > ComfyUI (Repair environment) \
-             so PyTorch is rebuilt for the card LU detects, or set ComfyUI GPU back to Auto. For an Intel Arc card LU now \
+             so PyTorch is rebuilt for the card PNY detects, or set ComfyUI GPU back to Auto. For an Intel Arc card PNY now \
              installs the XPU build of PyTorch (download.pytorch.org/whl/xpu) when it \
              builds the environment."
         }
     };
-    Some(format!("[LU] {head} {fix}"))
+    Some(format!("[PNY] {head} {fix}"))
 }
 
 /// Warum laeuft ComfyUI gleich auf dem Prozessor? Ein Satz, oder None, wenn es
@@ -579,7 +579,7 @@ pub(crate) fn cpu_flag_reason(
     cpu_flag_reason_for(mode, baseline_needs_cpu, torch_gpu, || false)
 }
 
-/// `cpu_flag_reason`, told whether this is a Windows AMD card LU has no GPU
+/// `cpu_flag_reason`, told whether this is a Windows AMD card PNY has no GPU
 /// build for. A closure, so the hardware probe only runs on the one path whose
 /// sentence depends on it: Auto, and a torch that reports no card.
 pub(crate) fn cpu_flag_reason_for(
@@ -593,10 +593,10 @@ pub(crate) fn cpu_flag_reason_for(
     }
     if mode == ComfyGpuMode::Auto && torch_gpu == Some(false) && amd_left_on_processor() {
         return Some(
-            "LU has no GPU build of PyTorch for this AMD card on Windows, so ComfyUI starts \
+            "PNY has no GPU build of PyTorch for this AMD card on Windows, so ComfyUI starts \
              with --cpu. Repair environment would install the same processor build. A ZLUDA \
              custom node inside this environment cannot change that. To use the card, point \
-             LU at a ComfyUI of your own that is set up for ZLUDA and set Settings > Hardware \
+             PNY at a ComfyUI of your own that is set up for ZLUDA and set Settings > Hardware \
              > ComfyUI GPU to Force GPU."
                 .to_string(),
         );
@@ -611,7 +611,7 @@ pub(crate) fn cpu_flag_reason_for(
         ComfyGpuMode::Auto => match torch_gpu {
             Some(false) => "The PyTorch in this ComfyUI environment reports no usable GPU, \
                  so ComfyUI starts with --cpu. Reinstall the ComfyUI environment from \
-                 Settings > ComfyUI to rebuild PyTorch for the card LU detects."
+                 Settings > ComfyUI to rebuild PyTorch for the card PNY detects."
                 .to_string(),
             None => "The GPU probe in this ComfyUI environment did not answer, so ComfyUI \
                  starts with --cpu for this start and the probe runs again next time."
@@ -715,12 +715,12 @@ fn scan_for_comfyui_within(dir: &Path, depth: u32, walk: &mut ScanWalk) -> Optio
 /// i.e. one that will actually start when we run `python main.py`?
 ///
 /// "Complete" here means: torch is reachable. Three environments qualify,
-/// and the order below is the order LU itself creates them in:
+/// and the order below is the order PNY itself creates them in:
 ///
-/// 1. ComfyUI's OWN venv — `ComfyUI/venv` (what LU's PEP 668 installer and
+/// 1. ComfyUI's OWN venv — `ComfyUI/venv` (what PNY's PEP 668 installer and
 ///    `repair_comfyui_env` build) or `ComfyUI/.venv` (uv, modern
 ///    `python -m venv .venv`). This is where torch lives for every install
-///    LU has made since Bug E, and for every install that has ever been
+///    PNY has made since Bug E, and for every install that has ever been
 ///    through a repair.
 /// 2. Portable variants ship a `python_embeded/` directory with the
 ///    matching torch wheel pre-baked.
@@ -758,7 +758,7 @@ fn is_comfyui_install_complete_with(comfy_path: &Path, candidate_pythons: &[Stri
         return false;
     }
 
-    // 1. ComfyUI's own venv — the environment LU builds itself.
+    // 1. ComfyUI's own venv — the environment PNY builds itself.
     for venv_name in ["venv", ".venv"] {
         if prefix_has_torch(&comfy_path.join(venv_name)) {
             return true;
@@ -787,7 +787,7 @@ fn is_comfyui_install_complete_with(comfy_path: &Path, candidate_pythons: &[Stri
 /// Does the environment rooted at `prefix` hold a `torch` package?
 ///
 /// `prefix` is a Python *prefix*: a venv root, a `python_embeded` dir, or the
-/// `sys.prefix` of a system install. Both layouts are probed because LU has
+/// `sys.prefix` of a system install. Both layouts are probed because PNY has
 /// to answer for boxes it is not running on:
 ///
 /// * Windows: `<prefix>/Lib/site-packages/torch`
@@ -797,7 +797,7 @@ fn is_comfyui_install_complete_with(comfy_path: &Path, candidate_pythons: &[Stri
 /// An empty prefix is refused up front. That is not defensive noise: it is
 /// exactly the OI-1 bug. `Path::new("python3").parent()` is `Some("")`, and
 /// joining onto `""` yields a RELATIVE path — `Lib/site-packages/torch` —
-/// which `exists()` resolves against LU's working directory. So the Windows
+/// which `exists()` resolves against PNY's working directory. So the Windows
 /// probe silently asked about a path on the user's desktop, and the Unix
 /// probe below it was never reached at all, because `Path::new("").parent()`
 /// is `None`.
@@ -894,7 +894,7 @@ fn same_interpreter(a: &str, b: &str) -> bool {
 }
 
 /// The pure half of [`bound_comfy_python`]: which interpreter holds this
-/// ComfyUI's torch. The remembered one first, then LU's default, then every
+/// ComfyUI's torch. The remembered one first, then PNY's default, then every
 /// other one on the machine (`others` is only asked when the first two have
 /// no torch on disk, it starts a scan). Two rounds: torch in the
 /// interpreter's own prefix (a file check, no process), and only when no
@@ -932,7 +932,7 @@ pub(crate) fn pick_torch_python(
 /// The Python a ComfyUI WITHOUT a venv of its own starts and installs with.
 ///
 /// Discord 14.10.2026: such a ComfyUI used to take `state.python_bin`, the
-/// interpreter LU resolves as its default at app start. A machine that got a
+/// interpreter PNY resolves as its default at app start. A machine that got a
 /// Python 3.15 next to the 3.12 that holds torch could resolve the new one,
 /// and ComfyUI died at `import torch` after an update of nothing but the
 /// app. The interpreter that holds torch is the one this install belongs to,
@@ -964,12 +964,12 @@ pub(crate) fn bound_comfy_python(comfy_dir: &Path, default: &str) -> Option<Stri
 
 /// A ComfyUI without a venv, and no Python on this machine has torch. Not a
 /// reinstall-Python sentence: Repair environment builds ComfyUI a venv of its
-/// own, from a Python of the machine that PyTorch serves or from LU's own.
+/// own, from a Python of the machine that PyTorch serves or from PNY's own.
 pub(crate) fn comfy_no_torch_python_message(comfy_dir: &Path) -> String {
     format!(
         "ComfyUI at {} has no environment of its own, and none of the Python installations \
-         LU found on this machine has PyTorch. Press \"Repair environment\" in Settings, \
-         AI Backends: LU builds ComfyUI its own environment (with LU's own Python 3.12 if no \
+         PNY found on this machine has PyTorch. Press \"Repair environment\" in Settings, \
+         AI Backends: PNY builds ComfyUI its own environment (with PNY's own Python 3.12 if no \
          Python here fits) and leaves models and custom nodes untouched.",
         comfy_dir.display()
     )
@@ -1141,7 +1141,7 @@ fn nested_comfyui_dir(dir: &Path) -> Option<PathBuf> {
 /// A folder ComfyUI starts from: `main.py` beside the `comfy` package.
 ///
 /// `main.py` alone proved nothing (Discord 25.10.2026, Comfy Desktop): the
-/// Python that Comfy Desktop bundles carries `Lib\_pyrepl\main.py`, LU took
+/// Python that Comfy Desktop bundles carries `Lib\_pyrepl\main.py`, PNY took
 /// that folder for ComfyUI, and every start "exited early" with code 0 while
 /// downloads and the trainer looked in `_pyrepl\models`.
 pub(crate) fn is_comfyui_dir(dir: &Path) -> bool {
@@ -1252,7 +1252,7 @@ fn find_comfyui_path_without_disk_search() -> Option<String> {
     // only, see auto_start_comfyui), so on a Mac the search ends with the
     // explicit sources above. Walking the disk there is not only wasted
     // time: the deep home walk below crosses ~/Desktop and ~/Music, and
-    // macOS answers the first touch of each with a permission dialog ("LU
+    // macOS answers the first touch of each with a permission dialog ("PNY
     // wants to access Apple Music" / "the Desktop folder"). Seen on the
     // 2.6.8 test bundle at launch, while the window still said LOADING,
     // because check_model_sizes and find_comfyui both land here.
@@ -1314,7 +1314,7 @@ pub fn find_comfyui_path_now() -> Option<String> {
 // Without a ComfyUI in the config or at a fixed place, finding one meant
 // walking the user's home seven levels deep and C:, D: and E: five levels
 // deep. `tts_status` reached that walk on the main thread at every start
-// (through resolve_lu_python), and a miss was never remembered, so the
+// (through resolve_pny_python), and a miss was never remembered, so the
 // window froze at every start for as long as the disk took. Three rules now:
 //
 // 1. The result is kept, a miss as well, for DISK_SEARCH_FRESH_FOR. A hit is
@@ -1481,7 +1481,7 @@ fn search_disk_roots(home: &Path, walk: &mut ScanWalk) -> Option<PathBuf> {
     // 3b. Deep scan of the user home (finds ComfyUI in non-standard paths like
     // Desktop/bs/IMage Gen/ComfyUI). Runs AFTER config + fixed locations: as a
     // FIRST candidate its directory-walk order could pick a stale second copy
-    // over the standard install — LU then downloads/checks models in a folder
+    // over the standard install — PNY then downloads/checks models in a folder
     // the running ComfyUI never scans ("installed but not recognized",
     // Discord 2026-07-27). Same lesson as d9146e3 ("deep home scan
     // last").
@@ -1526,7 +1526,7 @@ fn search_disk_roots(home: &Path, walk: &mut ScanWalk) -> Option<PathBuf> {
     None
 }
 
-/// The ComfyUI path LU already knows, or the one the search finds, which is
+/// The ComfyUI path PNY already knows, or the one the search finds, which is
 /// then kept in the slot. The slot is not held while the search runs: every
 /// other command that only reads the path would wait for the whole disk walk
 /// behind it (A139).
@@ -1545,7 +1545,7 @@ pub fn comfy_path_or_search(slot: &Mutex<Option<String>>) -> Option<String> {
 /// Background (Bug #3 — v2.4.3): a user with both a manual
 /// `C:\Users\admin\ComfyUI` install (complete, with its own python_embeded)
 /// AND an empty `C:\ComfyUI-ai` directory hit `find_comfyui_path()` which
-/// returned only the first hit (their manual install). LU then tried to
+/// returned only the first hit (their manual install). PNY then tried to
 /// drive that install using the system Python — incompatible with the
 /// dir's bundled python_embeded — and ComfyUI loaded indefinitely. The
 /// "complete + has_embedded_python" fields let the onboarding UI explain
@@ -1771,7 +1771,7 @@ pub(crate) fn is_comfyui_running_on_port(port: u16) -> bool {
 
 /// Kill whatever process listens on `port` (2026-07-17, "Let me do it
 /// for you" CORS-fix button). Only ever called with the user-configured
-/// ComfyUI port, on an explicit button press — LU is about to relaunch that
+/// ComfyUI port, on an explicit button press — PNY is about to relaunch that
 /// ComfyUI under its own management with the CORS flag. Best effort: a port
 /// nobody listens on is a no-op.
 fn kill_port_owner(port: u16) {
@@ -1827,10 +1827,10 @@ fn comfy_port_may_be_freed(answers_as_comfyui: bool, test_build: bool) -> bool {
 
 /// One-click fix for the ComfyUI 0.19+ cross-origin block banner (#75/#82
 /// follow-up, 2026-07-17): stop the user-managed ComfyUI on the
-/// configured port and relaunch it under LU's management — LU-started
+/// configured port and relaunch it under PNY's management — PNY-started
 /// ComfyUI always carries `--enable-cors-header`, so direct media loads and
 /// the native progress feed work again. Requires a known install path; on a
-/// remote host LU can't manage the process at all.
+/// remote host PNY can't manage the process at all.
 // ASYNC + spawn_blocking: a SYNCHRONOUS Tauri command runs on the MAIN thread.
 // The State borrow cannot cross into the blocking pool, so the handle is
 // re-resolved there from the AppHandle (same pattern as engine.rs/whisper.rs).
@@ -1848,7 +1848,7 @@ fn fix_comfyui_cors_blocking(state: &AppState) -> Result<serde_json::Value, Stri
     let host = state.comfy_host.lock().unwrap().clone();
     if !is_local_host(&host) {
         return Err(
-            format!("ComfyUI runs on a remote host, so LU can't restart it from here. Add --enable-cors-header {} to the launch command on that machine instead.", comfy_cors_origin()),
+            format!("ComfyUI runs on a remote host, so PNY can't restart it from here. Add --enable-cors-header {} to the launch command on that machine instead.", comfy_cors_origin()),
         );
     }
     let path_known = state
@@ -1860,7 +1860,7 @@ fn fix_comfyui_cors_blocking(state: &AppState) -> Result<serde_json::Value, Stri
         .is_some();
     if !path_known {
         return Err(
-            format!("LU doesn't know this ComfyUI's folder yet. Set it under Settings → AI Backends → ComfyUI → Path, then press the button again. Or add --enable-cors-header {} to your own launch script.", comfy_cors_origin()),
+            format!("PNY doesn't know this ComfyUI's folder yet. Set it under Settings → AI Backends → ComfyUI → Path, then press the button again. Or add --enable-cors-header {} to your own launch script.", comfy_cors_origin()),
         );
     }
     let port = *state.comfy_port.lock().unwrap();
@@ -1879,12 +1879,12 @@ fn fix_comfyui_cors_blocking(state: &AppState) -> Result<serde_json::Value, Stri
             }
             #[cfg(not(target_os = "windows"))]
             let _ = child.kill();
-            info!(pid = pid, "cors fix: stopped LU-managed comfyui");
+            info!(pid = pid, "cors fix: stopped PNY-managed comfyui");
             *proc = None;
         }
     }
     // Only a ComfyUI. The button exists for the ComfyUI behind the CORS
-    // banner; whatever else listens on the port (another app, a second LU's
+    // banner; whatever else listens on the port (another app, a second PNY's
     // ComfyUI that stopped answering) is not this click's to end (N3, 3.1.0).
     if comfy_port_may_be_freed(is_comfyui_running_on_port(port), cfg!(test)) {
         kill_port_owner(port);
@@ -2009,7 +2009,7 @@ fn start_ollama_blocking(state: &AppState) -> Result<serde_json::Value, String> 
     }
 
     println!("[Ollama] Starting...");
-    // K14: a foreign program, never something LU bundles.
+    // K14: a foreign program, never something PNY bundles.
     let mut cmd = crate::process_util::foreign_system_command(ollama_program());
     cmd.arg("serve")
         .stdin(Stdio::null())
@@ -2323,7 +2323,7 @@ pub async fn start_comfyui(app: tauri::AppHandle) -> Result<serde_json::Value, S
 
 pub(crate) fn start_comfyui_blocking(state: &AppState) -> Result<serde_json::Value, String> {
     let gate = start_gate(&COMFY_START);
-    // If user pointed LU at a remote ComfyUI, we have no local process to spawn.
+    // If user pointed PNY at a remote ComfyUI, we have no local process to spawn.
     // Just report status — the remote side is responsible for running ComfyUI.
     {
         let host = state.comfy_host.lock().unwrap().clone();
@@ -2453,7 +2453,7 @@ pub(crate) fn start_comfyui_blocking(state: &AppState) -> Result<serde_json::Val
     // also Windows boxes without an NVIDIA card), ComfyUI's main.py calls
     // get_torch_device() → torch.cuda.current_device() → which raises
     // `RuntimeError: Found no NVIDIA driver on your system` before
-    // main.py ever binds the port. The user sees LU stuck on "ComfyUI
+    // main.py ever binds the port. The user sees PNY stuck on "ComfyUI
     // loading..." (which Bug B's 60-s panel now correctly surfaces, but
     // the underlying spawn-then-crash loop wastes the user's time on every
     // start). Detect NVIDIA via `nvidia-smi` and pass --cpu when absent,
@@ -2549,8 +2549,8 @@ pub(crate) fn start_comfyui_blocking(state: &AppState) -> Result<serde_json::Val
         println!("[ComfyUI] Extra model paths: {}", file);
     }
     // GH #183: what the user's own start script hands ComfyUI (more model
-    // path configs, input and output folders). LU starts `main.py` directly,
-    // so without this a ComfyUI that LU starts ignored all of it.
+    // path configs, input and output folders). PNY starts `main.py` directly,
+    // so without this a ComfyUI that PNY starts ignored all of it.
     let user_args = crate::commands::comfy_user_paths::UserComfyPaths::discover(Path::new(&comfy_path)).launch_args();
     if !user_args.is_empty() {
         println!("[ComfyUI] From the start script: {}", user_args.join(" "));
@@ -2887,19 +2887,19 @@ pub async fn stop_comfyui(app: tauri::AppHandle) -> Result<serde_json::Value, St
 //
 // `tie_child_to_app_lifetime` prevents orphans on Windows (kill-on-close job
 // object) and the graceful shutdown path covers the normal quit. Neither
-// covers the case in the finding: LU is SIGKILLed (or the box loses power on
+// covers the case in the finding: PNY is SIGKILLed (or the box loses power on
 // the app, or a dev session is hard-stopped), the ComfyUI child is reparented
 // to init and keeps the GPU. On the next launch `state.comfy_process` is
 // `None`, so the port probe reports "Already running", the status panel says
 // running — and Stop returned `{"status":"not_running"}` and did nothing, for
 // as long as that install lived. That is the read-only adoption the audit
-// names: LU could see the orphan and not touch it.
+// names: PNY could see the orphan and not touch it.
 //
 // The missing half is a way back to control. `find_orphaned_comfyui` looks for
-// a ComfyUI process that LU itself started, on LU's own configured port, and
+// a ComfyUI process that PNY itself started, on PNY's own configured port, and
 // `stop_comfyui` kills that tree instead of lying.
 
-/// The one origin a ComfyUI started by LU answers to: the app's own page.
+/// The one origin a ComfyUI started by PNY answers to: the app's own page.
 ///
 /// Until 3.0.6 the flag carried `*`. ComfyUI has no login, and with the flag
 /// set it also drops its own check that a request comes from its own page
@@ -2929,23 +2929,23 @@ fn app_page_origin(dev: bool, http_scheme: bool) -> &'static str {
     }
 }
 
-/// Is this command line a ComfyUI that LU started on `port`?
+/// Is this command line a ComfyUI that PNY started on `port`?
 ///
 /// Three conditions, all of them required:
 ///
-/// * it is a ComfyUI (`main.py`, the only entry point LU ever launches),
-/// * it carries `--enable-cors-header`, which LU passes on EVERY start and a
+/// * it is a ComfyUI (`main.py`, the only entry point PNY ever launches),
+/// * it carries `--enable-cors-header`, which PNY passes on EVERY start and a
 ///   user-managed ComfyUI does not — the "Fix CORS" button in Settings exists
 ///   precisely because a hand-started ComfyUI lacks it,
 /// * it serves exactly `port`, not a port whose number merely starts the same
 ///   way (`--port 8188` must not match a ComfyUI on 81880).
 ///
-/// Narrow on purpose: this decides whether LU may kill a process it did not
+/// Narrow on purpose: this decides whether PNY may kill a process it did not
 /// spawn in this run. A ComfyUI the user started themselves fails the CORS
 /// test and is left alone, and Stop says so instead of killing it.
 ///
 /// Pure, so the rule is testable without a process table.
-pub(crate) fn is_lu_started_comfyui(cmd: &[String], port: u16) -> bool {
+pub(crate) fn is_pny_started_comfyui(cmd: &[String], port: u16) -> bool {
     let joined = cmd.join(" ");
     let lower = joined.to_ascii_lowercase();
     if !lower.contains("main.py") || !lower.contains("--enable-cors-header") {
@@ -2976,7 +2976,7 @@ fn cmdline_names_port(lower: &str, port: u16) -> bool {
     false
 }
 
-/// The pid of an LU-started ComfyUI on `port` that this process has no handle
+/// The pid of an PNY-started ComfyUI on `port` that this process has no handle
 /// for. `None` when nothing matches — including when the ComfyUI on that port
 /// belongs to the user.
 pub(crate) fn find_orphaned_comfyui(port: u16) -> Option<u32> {
@@ -3000,7 +3000,7 @@ pub(crate) fn find_orphaned_comfyui_in(sys: &sysinfo::System, port: u16) -> Opti
         if pid == own {
             continue;
         }
-        if is_lu_started_comfyui(&crate::process_util::cmdline_of(process), port) {
+        if is_pny_started_comfyui(&crate::process_util::cmdline_of(process), port) {
             return Some(pid);
         }
     }
@@ -3013,9 +3013,9 @@ pub(crate) fn find_orphaned_comfyui_in(sys: &sysinfo::System, port: u16) -> Opti
 ///
 /// box-gruen/n9 punkt 87, final review 19.09.2026 (B2): Update's confirmation
 /// dialog used to ask only whether THIS run's child handle is alive, so a
-/// ComfyUI LU started in an EARLIER run and never lost track of (T-68's
-/// orphan, exactly what a live ComfyUI looks like after every LU restart)
-/// read as foreign, the status line lied ("started outside LU" about LU's
+/// ComfyUI PNY started in an EARLIER run and never lost track of (T-68's
+/// orphan, exactly what a live ComfyUI looks like after every PNY restart)
+/// read as foreign, the status line lied ("started outside PNY" about PNY's
 /// own process), and the customer could no longer reach Update at all. Both
 /// `comfyui_status`'s `ownedByApp` field and `update_comfyui`'s running-
 /// instance guard now ask this one function the same three questions, so
@@ -3033,7 +3033,7 @@ pub(crate) enum ComfyOwnership {
 
 /// Pure decision over three inputs: is the port occupied at all, does this
 /// run hold a live child handle for it, and did a scan of the process table
-/// find an LU-started orphan on it. Kept free of any I/O of its own so both
+/// find an PNY-started orphan on it. Kept free of any I/O of its own so both
 /// directions (a ComfyUI that counts as ours, and one that does not) are
 /// cheap to prove without a real process table or a real HTTP probe.
 pub(crate) fn classify_comfyui_ownership(
@@ -3068,7 +3068,7 @@ pub(crate) fn classify_comfyui_ownership(
 /// Only a process inside THIS app's own subtree. The pid is an argument from
 /// the frontend, and a command that kills any pid it is handed is a much
 /// bigger hole than the orphan it was meant to close — the caller could stop
-/// the user's editor, or LU itself.
+/// the user's editor, or PNY itself.
 ///
 /// Pure so the rule is testable without a process table.
 pub(crate) fn may_kill_pid(pid: u32, own: u32, own_descendants: &[u32]) -> Result<(), String> {
@@ -3161,7 +3161,7 @@ pub(crate) fn stop_comfyui_blocking(state: &AppState) -> Result<serde_json::Valu
     }
 
     // Something IS serving ComfyUI on our port and it is not a child of this
-    // run. Adopt it only if LU started it (see `is_lu_started_comfyui`).
+    // run. Adopt it only if PNY started it (see `is_pny_started_comfyui`).
     match find_orphaned_comfyui(port) {
         Some(pid) => {
             println!("[ComfyUI] Adopting orphan pid {pid} on port {port} and stopping it");
@@ -3171,7 +3171,7 @@ pub(crate) fn stop_comfyui_blocking(state: &AppState) -> Result<serde_json::Valu
             Ok(serde_json::json!({"status": "stopped", "adopted": true, "pid": pid}))
         }
         None => {
-            // A ComfyUI the user runs themselves. Killing it would be LU
+            // A ComfyUI the user runs themselves. Killing it would be PNY
             // reaching outside its own process tree; saying "not_running"
             // would be false. Say what is actually true.
             println!("[ComfyUI] Port {port} is served by a ComfyUI this app did not start");
@@ -3217,7 +3217,7 @@ pub fn comfyui_last_output(state: State<'_, AppState>) -> Result<serde_json::Val
 
 #[tauri::command]
 pub async fn comfyui_status(state: State<'_, AppState>) -> Result<serde_json::Value, String> {
-    // B9: a Comfy Desktop that came up after LU is found on the panel's next
+    // B9: a Comfy Desktop that came up after PNY is found on the panel's next
     // poll, not only at the next launch.
     let port = follow_comfy_port_async(&state).await;
     let host = state.comfy_host.lock().unwrap().clone();
@@ -3333,16 +3333,16 @@ pub async fn comfyui_status(state: State<'_, AppState>) -> Result<serde_json::Va
         "isLocal": is_local,
         "processAlive": process_alive,
         // The one field the panel and Update's confirm dialog both read to
-        // tell an LU-owned ComfyUI (this run's, or an earlier run's orphan)
+        // tell an PNY-owned ComfyUI (this run's, or an earlier run's orphan)
         // from one this app never started -- see `classify_comfyui_ownership`.
         "ownedByApp": owned_by_app,
-        // The "Start ComfyUI when LU starts" switch (comfy_boot_plan).
+        // The "Start ComfyUI when PNY starts" switch (comfy_boot_plan).
         "autostart": comfy_autostart_enabled(),
     }))
 }
 
 /// Returns true when `host` refers to the local machine.
-/// Anything else = remote and LU won't try to manage the process.
+/// Anything else = remote and PNY won't try to manage the process.
 pub fn is_local_host(host: &str) -> bool {
     let h = host.trim().to_ascii_lowercase();
     matches!(h.as_str(), "localhost" | "127.0.0.1" | "::1" | "0.0.0.0" | "")
@@ -3395,7 +3395,7 @@ pub fn set_comfy_gpu_mode(mode: String, state: State<'_, AppState>) -> Result<se
 /// A user (Discord 2026-07-03, RX 7900 XTX): a forced-CPU ComfyUI showed
 /// "Ready to generate" and then died with "timed out after 20 minutes" — no
 /// hint it never used the GPU. Lets the Create tab render an honest warning.
-/// `startedCpu` is None until LU itself has (re)started ComfyUI this session
+/// `startedCpu` is None until PNY itself has (re)started ComfyUI this session
 /// (an externally started ComfyUI is the user's own device choice).
 ///
 /// A139: async plus `spawn_blocking`. amd_status_facts runs detect_gpus,
@@ -3420,7 +3420,7 @@ fn get_comfy_gpu_status_blocking(state: &AppState) -> Result<serde_json::Value, 
     Ok(serde_json::json!({ "mode": mode, "startedCpu": started_cpu, "hasAmd": has_amd, "amdRocmServed": amd_rocm, "amdNoGpuBuild": amd_no_gpu_build }))
 }
 
-/// What LU installs into a ComfyUI environment on THIS machine, for the line
+/// What PNY installs into a ComfyUI environment on THIS machine, for the line
 /// under Settings > Hardware > ComfyUI GPU. No network: the plan as decided
 /// from the cards, before any index is asked. `kind` is cuda, rocm, xpu or
 /// cpu; `summary` is the plan's own sentence, the one the install prints.
@@ -3460,14 +3460,14 @@ pub fn set_comfyui_path(path: String, state: State<'_, AppState>) -> Result<serd
         .ok_or_else(|| {
             if Path::new(&path).join("main.py").is_file() {
                 // Discord 25.10.2026: Comfy Desktop's bundled Python has a
-                // main.py of its own (Lib\_pyrepl), and LU took it.
+                // main.py of its own (Lib\_pyrepl), and PNY took it.
                 format!(
                     "{} has a main.py, but it is not ComfyUI (there is no comfy folder next to it). Pick the folder that holds ComfyUI's main.py together with its comfy and models folders. With Comfy Desktop that is %LOCALAPPDATA%\\Comfy-Desktop\\ComfyUI-Installs\\<name>\\ComfyUI.",
                     path
                 )
             } else if Path::new(&path).join("ComfyUI.exe").exists() {
                 format!(
-                    "Looks like the ComfyUI Desktop App binary folder ({}). LU needs the ComfyUI Working Directory (with main.py, models/, custom_nodes/) — by default `~\\Documents\\ComfyUI` or wherever you picked during install. Open the Desktop App once, check Settings → ComfyUI Working Directory, and paste that path here.",
+                    "Looks like the ComfyUI Desktop App binary folder ({}). PNY needs the ComfyUI Working Directory (with main.py, models/, custom_nodes/) — by default `~\\Documents\\ComfyUI` or wherever you picked during install. Open the Desktop App once, check Settings → ComfyUI Working Directory, and paste that path here.",
                     path
                 )
             } else {
@@ -3687,7 +3687,7 @@ pub fn auto_start_ollama(state: &AppState) {
     }
 
     println!("[Ollama] Starting...");
-    // K14: a foreign program, never something LU bundles.
+    // K14: a foreign program, never something PNY bundles.
     let mut cmd = crate::process_util::foreign_system_command(ollama_program());
     cmd.arg("serve")
         .stdin(Stdio::null())
@@ -3712,18 +3712,18 @@ pub fn auto_start_ollama(state: &AppState) {
 ///
 /// Until 3.0.9 the boot path started whatever ComfyUI the disk search found,
 /// unasked. The search finds the user's own installs too (`~/ComfyUI`, Comfy
-/// Desktop, Stability Matrix), and on the box click-through of 27.10.2026 LU
+/// Desktop, Stability Matrix), and on the box click-through of 27.10.2026 PNY
 /// brought up the owner's own ComfyUI from his home folder unasked. A
 /// ComfyUI that already answers is used as it is; one that does not is only
 /// started when the user said so (`comfyui_autostart` in config.json, the
-/// "Start ComfyUI when LU starts" switch, which LU's own installer turns on).
+/// "Start ComfyUI when PNY starts" switch, which PNY's own installer turns on).
 /// Everything else waits for a click: Start in Settings, or the first job in
 /// Create, which starts it on demand.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum ComfyBootPlan {
     /// Something answers on the port: connect, start nothing.
     Connect,
-    /// Installed, not running, and the user wants it started with LU.
+    /// Installed, not running, and the user wants it started with PNY.
     Start,
     /// Installed and not running, and nobody asked for a start.
     LeaveStopped,
@@ -3743,8 +3743,8 @@ pub(crate) fn comfy_boot_plan(running: bool, install_found: bool, autostart: boo
     }
 }
 
-/// The user's "Start ComfyUI when LU starts" switch. Off unless set: a missing
-/// key is an install nobody has told LU anything about.
+/// The user's "Start ComfyUI when PNY starts" switch. Off unless set: a missing
+/// key is an install nobody has told PNY anything about.
 pub(crate) fn comfy_autostart_enabled() -> bool {
     read_app_config()
         .and_then(|c| c.get("comfyui_autostart").and_then(|v| v.as_bool()))
@@ -3789,7 +3789,7 @@ pub(crate) fn pick_comfy_port(current: u16, user_set: bool, answers: impl Fn(u16
             return candidate;
         }
     }
-    // Neither answers: back to the default, so a start LU makes itself does
+    // Neither answers: back to the default, so a start PNY makes itself does
     // not land on Desktop's port after Desktop was closed.
     COMFY_DEFAULT_PORT
 }
@@ -3876,11 +3876,11 @@ async fn follow_comfy_port_async(state: &AppState) -> u16 {
     picked
 }
 
-/// The "Start ComfyUI when LU starts" switch in Settings.
+/// The "Start ComfyUI when PNY starts" switch in Settings.
 #[tauri::command]
 pub fn set_comfyui_autostart(enabled: bool) -> Result<serde_json::Value, String> {
     write_app_config_key("comfyui_autostart", serde_json::json!(enabled));
-    println!("[ComfyUI] Start with LU: {}", if enabled { "on" } else { "off" });
+    println!("[ComfyUI] Start with PNY: {}", if enabled { "on" } else { "off" });
     Ok(serde_json::json!({"status": "saved", "autostart": enabled}))
 }
 
@@ -3932,7 +3932,7 @@ pub fn auto_start_comfyui(state: &AppState) {
     }
     if plan == ComfyBootPlan::LeaveStopped {
         println!(
-            "[ComfyUI] Found at {}, not running — not started (Start ComfyUI when LU starts is off)",
+            "[ComfyUI] Found at {}, not running — not started (Start ComfyUI when PNY starts is off)",
             found.as_deref().unwrap_or("?")
         );
         return;
@@ -3994,7 +3994,7 @@ pub fn auto_start_comfyui(state: &AppState) {
             // Mirror of start_comfyui: expose the real launch mode to the UI.
             *state.comfy_started_cpu.lock().unwrap() = Some(auto_needs_cpu);
             // Wie im manuellen Start, und bis P3 fehlte das hier ganz: auf einer
-            // Maschine, auf der LU ComfyUI beim Programmstart selbst hochzieht,
+            // Maschine, auf der PNY ComfyUI beim Programmstart selbst hochzieht,
             // erreichte der Model-Storage-Ordner ComfyUI nie, auch bei
             // brandaktueller Datei. Vor comfy_args, damit der Autostart dieselbe
             // Form hat wie der Startpfad und wie port_str weiter oben.
@@ -4079,7 +4079,7 @@ pub fn auto_start_comfyui(state: &AppState) {
                 .stderr(Stdio::piped());
             // 3.1.0: the card, like the manual start. Until now this path
             // applied none, so "Card per task" (3.0.8) never reached a
-            // ComfyUI started with LU, and LU's own ComfyUI install turns this
+            // ComfyUI started with PNY, and PNY's own ComfyUI install turns this
             // start on. The pick comes from config.json (AppState::new).
             if let Some(split) = crate::commands::gpu_roles::apply_role_env(state, crate::commands::gpu_roles::GpuRole::Comfy, &mut cmd) {
                 println!("[ComfyUI] Auto-start: {}", crate::commands::gpu_roles::split_note(&split));
@@ -4147,7 +4147,7 @@ mod comfy_boot_tests {
     use super::*;
 
     /// Box click-through 27.10.2026: David's own ComfyUI, found by the disk
-    /// search and not running, was started by LU at launch. Found but not
+    /// search and not running, was started by PNY at launch. Found but not
     /// asked for is LeaveStopped now.
     #[test]
     fn a_found_comfyui_is_not_started_unasked() {
@@ -4388,7 +4388,7 @@ mod tests {
 
     // ── Discord 25.10.2026: Comfy Desktop ────────────────────────────────
     //
-    // LU ran "ComfyUI" from Comfy Desktop's bundled Python
+    // PNY ran "ComfyUI" from Comfy Desktop's bundled Python
     // (`resources\bootstrap-python\Lib\_pyrepl`, which has a main.py), the
     // start ended at once with exit 0, and the trainer looked for its base
     // files in `_pyrepl\models`.
@@ -4564,7 +4564,7 @@ mod tests {
     fn a_bare_interpreter_name_can_never_answer_yes() {
         // The mechanism of the bug, pinned. `Path::new("python3").parent()`
         // is `Some("")`; joining onto it makes a RELATIVE path that resolves
-        // against LU's working directory, and `"".parent()` is `None`, which
+        // against PNY's working directory, and `"".parent()` is `None`, which
         // is what made the Unix arm unreachable.
         assert_eq!(Path::new("python3").parent(), Some(Path::new("")));
         assert_eq!(Path::new("").parent(), None);
@@ -4638,7 +4638,7 @@ mod tests {
         // And the one sentence that explains why it happened on THIS install.
         assert!(msg.contains("no python_embeded and no venv"), "{msg}");
         // P3: that sentence used to end on "Settings, ComfyUI, Install builds
-        // one". Install is not offered for an install LU just launched, and it
+        // one". Install is not offered for an install PNY just launched, and it
         // is not what builds a venv. Repair environment is both.
         assert!(msg.contains("Repair environment"), "{msg}");
         assert!(!msg.contains("Install builds one"), "{msg}");
@@ -5040,7 +5040,7 @@ mod tests {
         assert!(served.contains("ROCm build"), "{served}");
         assert!(served.contains("driver"), "{served}");
         assert!(!served.contains("ZLUDA"), "{served}");
-        // NEGATIVE CONTROL: a card LU does not serve keeps the 3.0.7 answer.
+        // NEGATIVE CONTROL: a card PNY does not serve keeps the 3.0.7 answer.
         let unserved = force_gpu_warning_for(ComfyGpuMode::ForceGpu, Some(false), true, false, "windows").unwrap();
         assert_eq!(Some(unserved.clone()), force_gpu_warning(ComfyGpuMode::ForceGpu, Some(false), true, "windows"));
         assert!(unserved.contains("ZLUDA"), "{unserved}");
@@ -5262,11 +5262,11 @@ pub(crate) fn holders_to_leave(include_comfyui: Option<bool>, lmstudio: Option<b
 // the app reads them. These now do too.
 //
 // The second half of the finding is the return type. `bool` made "the backend
-// let nothing go" and "LU asked an address it does not own" the same answer,
+// let nothing go" and "PNY asked an address it does not own" the same answer,
 // `false` — so a user on a custom port got the exact silence a user with an
 // idle backend got. Fixing the address without fixing that would only move the
 // silence one case further out: a ComfyUI on another machine still holds VRAM
-// that freeing cannot help with, and that has to READ as "not LU's to free",
+// that freeing cannot help with, and that has to READ as "not PNY's to free",
 // not as "nothing found".
 
 /// The outcome of asking one backend to let go of its memory.
@@ -5276,9 +5276,9 @@ pub(crate) enum VramRelease {
     Released,
     /// The backend answered; it was holding nothing to release.
     NothingLoaded,
-    /// LU did not release anything and this memory is not LU's to free —
+    /// PNY did not release anything and this memory is not PNY's to free —
     /// the backend is configured on another machine, or nothing answered at
-    /// the address LU owns.
+    /// the address PNY owns.
     NotResponsible {
         /// The address that was asked (or would have been), for the log.
         target: String,
@@ -5293,7 +5293,7 @@ impl VramRelease {
         matches!(self, VramRelease::Released)
     }
 
-    /// Short reason for the log / the command result. `None` when LU was
+    /// Short reason for the log / the command result. `None` when PNY was
     /// responsible and did its part.
     pub(crate) fn not_responsible(&self) -> Option<(&str, &str)> {
         match self {
@@ -5395,7 +5395,7 @@ pub(crate) fn offload_ollama_loaded_models_at(base: &str) -> VramRelease {
         Some(v) => v,
         None => return unreachable("nothing answered /api/ps there"),
     };
-    // Ollama answered — from here on LU IS responsible, so "no models" is
+    // Ollama answered — from here on PNY IS responsible, so "no models" is
     // NothingLoaded and not a shrug.
     let models = match ps.get("models").and_then(|m| m.as_array()) {
         Some(a) => a,
@@ -5610,7 +5610,7 @@ mod ollama_probe_tests {
 ///
 /// The evidence these tests were written from, Windows box 2026-08-29: the app
 /// was terminated at 09:48:19, both ComfyUI processes went with it because
-/// ComfyUI was in the kill-on-close job, and lu-llama-server survived holding
+/// ComfyUI was in the kill-on-close job, and pny-llama-server survived holding
 /// 3633 MiB of VRAM because the engine spawn was not.
 #[cfg(test)]
 mod orphan_safety_tests {
@@ -5794,7 +5794,7 @@ mod vram_release_tests {
     #[test]
     fn offload_leaves_the_holders_its_caller_needs() {
         use crate::commands::vram_room::Holder;
-        // The switch into the cloud: everything of LU's goes, LM Studio is
+        // The switch into the cloud: everything of PNY's goes, LM Studio is
         // unloaded by the frontend.
         assert_eq!(holders_to_leave(None, None, &[]), vec![Holder::LmStudio]);
         // A render: ComfyUI keeps its checkpoint, LM Studio goes too.
@@ -5830,7 +5830,7 @@ mod vram_release_tests {
     }
 
     /// The half of the finding the address fix alone does not close: a backend
-    /// that answered and held nothing must NOT read the same as a backend LU
+    /// that answered and held nothing must NOT read the same as a backend PNY
     /// could not ask.
     #[test]
     fn nothing_loaded_and_not_ours_are_different_answers() {
@@ -5926,11 +5926,11 @@ mod vram_release_tests {
 /// ComfyUI the user runs themselves.
 ///
 /// VERIFICATION LIMIT, stated here and not only in a report: the failure this
-/// closes needs a SIGKILLed LU on Linux with a live ComfyUI child. That cannot
+/// closes needs a SIGKILLed PNY on Linux with a live ComfyUI child. That cannot
 /// be produced on the Mac this branch is developed on — macOS never
 /// auto-starts ComfyUI (local media is MLX-only) and there is no ComfyUI
 /// install here at all. What IS tested is every part that does not need one:
-/// the classifier that decides whether LU may kill a process it did not spawn,
+/// the classifier that decides whether PNY may kill a process it did not spawn,
 /// and the process-table scan against a REAL process this test starts and then
 /// finds by its command line. The kill escalation itself and the end-to-end
 /// hard-kill sequence are unproven here.
@@ -5943,7 +5943,7 @@ mod comfy_adoption_tests {
     }
 
     /// Exactly what `start_comfyui_blocking` spawns, in argv order.
-    fn lu_argv(port: u16) -> Vec<String> {
+    fn pny_argv(port: u16) -> Vec<String> {
         argv(&format!(
             "/usr/bin/python3 main.py --listen 127.0.0.1 --port {port} --enable-cors-header *"
         ))
@@ -5964,7 +5964,7 @@ mod comfy_adoption_tests {
         let source = include_str!("process.rs");
         let wildcard = ["\"--enable-cors-header\", ", "\"*\""].concat();
         assert!(!source.contains(&wildcard), "a ComfyUI start passes the wildcard origin again");
-        assert!(is_lu_started_comfyui(
+        assert!(is_pny_started_comfyui(
             &argv(&format!("python main.py --listen 127.0.0.1 --port 8188 --enable-cors-header {}", comfy_cors_origin())),
             8188
         ));
@@ -5972,37 +5972,37 @@ mod comfy_adoption_tests {
 
     #[test]
     fn the_argv_this_app_actually_spawns_is_recognised() {
-        assert!(is_lu_started_comfyui(&lu_argv(8188), 8188));
-        assert!(is_lu_started_comfyui(&lu_argv(9001), 9001));
+        assert!(is_pny_started_comfyui(&pny_argv(8188), 8188));
+        assert!(is_pny_started_comfyui(&pny_argv(9001), 9001));
         // …and the CPU-fallback / flash-attention variants of the same start.
-        assert!(is_lu_started_comfyui(
+        assert!(is_pny_started_comfyui(
             &argv("python main.py --listen 127.0.0.1 --port 8188 --enable-cors-header * --cpu"),
             8188
         ));
-        assert!(is_lu_started_comfyui(
+        assert!(is_pny_started_comfyui(
             &argv("python main.py --listen 127.0.0.1 --port 8188 --enable-cors-header * --use-flash-attention"),
             8188
         ));
     }
 
-    /// The whole reason the classifier is narrow: this decides whether LU
+    /// The whole reason the classifier is narrow: this decides whether PNY
     /// kills a process it did not spawn.
     #[test]
     fn a_comfyui_the_user_started_is_never_adopted() {
         // No --enable-cors-header: this is the shape the "Fix CORS" button in
         // Settings exists for, i.e. a hand-started ComfyUI.
-        assert!(!is_lu_started_comfyui(
+        assert!(!is_pny_started_comfyui(
             &argv("python main.py --listen 0.0.0.0 --port 8188"),
             8188
         ));
         // ComfyUI Desktop / a launcher script — not main.py.
-        assert!(!is_lu_started_comfyui(
+        assert!(!is_pny_started_comfyui(
             &argv("/Applications/ComfyUI.app/Contents/MacOS/ComfyUI --port 8188"),
             8188
         ));
         // Not a ComfyUI at all.
-        assert!(!is_lu_started_comfyui(&argv("node server.js --port 8188"), 8188));
-        assert!(!is_lu_started_comfyui(&[], 8188));
+        assert!(!is_pny_started_comfyui(&argv("node server.js --port 8188"), 8188));
+        assert!(!is_pny_started_comfyui(&[], 8188));
     }
 
     /// A second ComfyUI, on a port that merely starts with our digits, is a
@@ -6012,18 +6012,18 @@ mod comfy_adoption_tests {
         // 61880 starts with the digits of 6188 — a substring test would
         // have called this ours and killed it.
         let neighbour = argv("python main.py --port 61880 --enable-cors-header *");
-        assert!(!is_lu_started_comfyui(&neighbour, 6188));
-        assert!(is_lu_started_comfyui(&neighbour, 61880));
+        assert!(!is_pny_started_comfyui(&neighbour, 6188));
+        assert!(is_pny_started_comfyui(&neighbour, 61880));
 
         let shorter = argv("python main.py --port 618 --enable-cors-header *");
-        assert!(!is_lu_started_comfyui(&shorter, 6188));
+        assert!(!is_pny_started_comfyui(&shorter, 6188));
 
         // Both spellings of the flag resolve to the same port.
-        assert!(is_lu_started_comfyui(
+        assert!(is_pny_started_comfyui(
             &argv("python main.py --port=8188 --enable-cors-header *"),
             8188
         ));
-        assert!(!is_lu_started_comfyui(
+        assert!(!is_pny_started_comfyui(
             &argv("python main.py --port=61880 --enable-cors-header *"),
             6188
         ));
@@ -6103,7 +6103,7 @@ mod comfy_adoption_tests {
     /// snapshot are what stop the OTHER two ways it could rot.
     #[cfg(unix)]
     #[test]
-    fn the_scan_finds_a_real_process_by_the_argv_lu_would_have_used() {
+    fn the_scan_finds_a_real_process_by_the_argv_pny_would_have_used() {
         use crate::test_support::{checked_table, reserved_port};
 
         // Held to the end of the test: while these sockets are bound, no other
@@ -6131,7 +6131,7 @@ mod comfy_adoption_tests {
         let argv = crate::process_util::cmdline_of(entry);
         assert!(
             argv.iter().any(|a| a == "main.py"),
-            "the stand-in is not carrying LU's argv at all: {argv:?}",
+            "the stand-in is not carrying PNY's argv at all: {argv:?}",
         );
 
         assert_eq!(
@@ -6149,7 +6149,7 @@ mod comfy_adoption_tests {
     /// Beide ComfyUI-Starts muessen den Model-Storage-Ordner uebergeben.
     ///
     /// P3: der Boot-Autostart hat --extra-model-paths-config nie angehaengt,
-    /// also erreichte der Ordner ComfyUI auf einer Maschine, auf der LU es
+    /// also erreichte der Ordner ComfyUI auf einer Maschine, auf der PNY es
     /// selbst hochzieht, ueberhaupt nicht. Der Tester konnte das nicht sehen,
     /// weil auf seiner Box schon ein ComfyUI auf dem Port lief und der
     /// Autostart deshalb vorher aussteigt. Ein Quelltexttest, weil kein Test
@@ -6310,11 +6310,11 @@ mod comfy_adoption_tests {
         assert_eq!(got.as_deref(), Ok("/py312"));
         let err = launch_python(None, &crate::python::ComfyVenv::Absent, Path::new("/c/ComfyUI"), || None).unwrap_err();
         assert!(err.contains("Repair environment"), "{err}");
-        assert!(err.contains("LU's own Python 3.12"), "{err}");
+        assert!(err.contains("PNY's own Python 3.12"), "{err}");
         assert!(!err.to_lowercase().contains("reinstall"), "{err}");
     }
 
-    /// The Discord case itself: no venv, torch in 3.12, LU's default is now
+    /// The Discord case itself: no venv, torch in 3.12, PNY's default is now
     /// 3.15. The 3.12 is found, and only after the default had no torch.
     #[test]
     fn default_3_15_without_torch_binds_the_3_12_that_has_it() {
@@ -6401,7 +6401,7 @@ mod comfy_adoption_tests {
     #[test]
     fn an_orphan_from_an_earlier_run_is_ours_too() {
         // box-gruen/n9 punkt 87 B2: this is exactly what a live ComfyUI looks
-        // like after an LU restart, own_child_alive is false, but the orphan
+        // like after an PNY restart, own_child_alive is false, but the orphan
         // scan still finds it.
         assert_eq!(classify_comfyui_ownership(true, false, Some(4242)), ComfyOwnership::Own);
     }
@@ -6521,7 +6521,7 @@ mod process_tree_kill_tests {
 #[cfg(test)]
 mod boot_start_gpu_tests {
     /// 3.1.0: the boot starts of ComfyUI and Ollama applied no card at all
-    /// since 3.0.8, so "Card per task" never reached a ComfyUI or Ollama LU
+    /// since 3.0.8, so "Card per task" never reached a ComfyUI or Ollama PNY
     /// started together with itself. Every start, manual and boot, now goes
     /// through the one helper with its service's role. Read as source, like
     /// the extra-model-paths guard above, because the property is "what does
@@ -6732,7 +6732,7 @@ mod a139_tests {
     // command starts is fine, so each body is read up to its first spawn.
 
     const SLOW: &[&str] = &[
-        "resolve_lu_python(",
+        "resolve_pny_python(",
         "find_comfyui_path(",
         "comfy_path_or_search(",
         "active_comfy_dir(",

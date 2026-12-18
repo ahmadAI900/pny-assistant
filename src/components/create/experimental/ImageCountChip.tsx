@@ -63,7 +63,7 @@ export function ImageCountChip() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: panel.nachOben ? 4 : -4 }}
             transition={{ duration: 0.12 }}
-            className={cn('lu-elevated absolute right-0 z-50 rounded-lg p-2 space-y-1.5', panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5')}
+            className={cn('pny-elevated absolute right-0 z-50 rounded-lg p-2 space-y-1.5', panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5')}
           >
             <span className="block t-label text-gray-500">Images per run</span>
             <Segmented

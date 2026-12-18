@@ -8,7 +8,7 @@
  * From mobile-docs/design/DESIGN.md:
  *
  *   **R1 Remote desktop** (Segment in `/chats`)
- *   Zweck: Das Handy als Client eines Desktop-LU.
+ *   Zweck: Das Handy als Client eines Desktop-PNY.
  *   Elemente:
  *   - R1.1 "Scan QR code": oeffnet R3.
  *   - R1.2 "Enter address and passcode": oeffnet R2.
@@ -17,7 +17,7 @@
  *   - R1.5 (verbunden) Remote-Chat-Zeile: oeffnet R4.
  *   - R1.6 (verbunden) "New remote chat": oeffnet R4 leer.
  *   Zustaende: Nicht verbunden: Erklaerung und R1.1 bis R1.3. Verbinden: "Connecting to <Adresse>". Desktop
- *   nicht erreichbar: "Could not reach your desktop. Is LU open there, and are both devices on the same
+ *   nicht erreichbar: "Could not reach your desktop. Is PNY open there, and are both devices on the same
  *   network?" mit "Try again" und "Enter address and passcode". Passcode abgelehnt: "That passcode did not
  *   match." Sitzung beendet (Desktop hat neu gestartet): "The desktop ended the session. Scan the new code."
  *   Die Remote-Chats bleiben lesbar.
@@ -217,7 +217,7 @@ function Intro() {
         <p>{S.home.introText}</p>
         <ol className="m-remote-steps" aria-label={S.home.stepsLabel}>
           {S.home.steps.map((step, index) => {
-            // A phone that cannot scan inside LU is not told to scan.
+            // A phone that cannot scan inside PNY is not told to scan.
             const text = index === 1 && scan === 'none' ? S.home.stepTypeAddress : step
             return <li key={step}>{text}</li>
           })}

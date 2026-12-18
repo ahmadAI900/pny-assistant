@@ -1,11 +1,11 @@
 //! Where a model lives, asked of the engine that has to find it.
 //!
-//! A user (Discord help-chat, 2026-09-02, Windows 11, LU 2.6.7): FramePack
+//! A user (Discord help-chat, 2026-09-02, Windows 11, PNY 2.6.7): FramePack
 //! F1 and Wan 2.1 installed through our own Get button and never appeared in
 //! the Create picker. Moving the files into a different ComfyUI folder by hand
 //! fixed it.
 //!
-//! Both halves of that sentence are the bug. LU decided where the file goes on
+//! Both halves of that sentence are the bug. PNY decided where the file goes on
 //! its own: `<the folder we resolved>/models/<subfolder>`, built from a path we
 //! found by looking for `main.py`. The picker asks something else entirely,
 //! the RUNNING ComfyUI, through its `/object_info` enums. Two answers to one
@@ -18,7 +18,7 @@
 //!     starts the server with `--base-directory`.
 //!   * `--base-directory` does the same for anybody starting ComfyUI by hand.
 //!   * An `extra_model_paths.yaml` adds roots that are nowhere near `main.py`.
-//!     LU writes one itself for the Storage folder (see custom_models.rs).
+//!     PNY writes one itself for the Storage folder (see custom_models.rs).
 //!   * A second install on the box is the classic one (2026-07-27).
 //!
 //! In every one of those the download lands in a tree nothing scans, the picker
@@ -75,7 +75,7 @@ fn looks_absolute(raw: &str) -> bool {
     // A POSIX root. This is the half `is_absolute` got wrong in the other
     // direction: on Windows it calls `/srv/ai/vae` relative, and ComfyUI hands
     // us exactly that whenever the engine runs on Linux, in WSL or in a
-    // container while LU runs on Windows. Also covers the `//server/share`
+    // container while PNY runs on Windows. Also covers the `//server/share`
     // spelling of a share.
     if b.first() == Some(&b'/') {
         return true;

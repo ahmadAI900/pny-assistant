@@ -5,7 +5,7 @@
  *
  * Nothing here may stop a render. Every failure, a missing node, a ComfyUI
  * that sees one card, an unreachable /system_stats, ends in "send the
- * workflow as it is", which is exactly what LU did before 3.1.0.
+ * workflow as it is", which is exactly what PNY did before 3.1.0.
  */
 
 import { comfyuiUrl, localFetch } from './backend'

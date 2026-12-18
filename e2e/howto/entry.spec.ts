@@ -6,13 +6,13 @@ import { openCode, openChat } from './model'
 // Checks the "How it works" entries in the real interface: the line on an
 // empty Create stage, the mark in the Code header and next to the Agent
 // switch, the card with its one line, and the list it falls back to without
-// the film. Fixture: the films are answered from LU_HOWTO_FILMS.
-const FILMS = process.env.LU_HOWTO_FILMS ?? ''
-const SHOTS = process.env.LU_HOWTO_SHOTS ?? ''
+// the film. Fixture: the films are answered from PNY_HOWTO_FILMS.
+const FILMS = process.env.PNY_HOWTO_FILMS ?? ''
+const SHOTS = process.env.PNY_HOWTO_SHOTS ?? ''
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
 
 test('entries', async ({ page }) => {
-  test.skip(!FILMS || !SHOTS, 'set LU_HOWTO_FILMS and LU_HOWTO_SHOTS')
+  test.skip(!FILMS || !SHOTS, 'set PNY_HOWTO_FILMS and PNY_HOWTO_SHOTS')
   test.setTimeout(120_000)
   let online = true
   const rec = await Rec.boot(page, '_entry', 'entry', {

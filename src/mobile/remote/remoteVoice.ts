@@ -1,5 +1,5 @@
 /**
- * Voice over remote (GitHub #212): talk to LU on the computer and hear the answer.
+ * Voice over remote (GitHub #212): talk to PNY on the computer and hear the answer.
  *
  * The phone records one take at a time, the computer writes it down with its
  * own speech recognition (src-tauri/src/commands/remote_voice.rs), and the text
@@ -32,7 +32,7 @@ export const VOICE_TEXT = {
   tooLong: 'That was too long. Keep a message under two minutes.',
   noListen: 'Speech recognition is not set up on the computer.',
   failed: 'The computer could not write down what you said.',
-  tooOld: 'LU on the computer is too old for voice. Update it to 3.1.0 or newer.',
+  tooOld: 'PNY on the computer is too old for voice. Update it to 3.1.0 or newer.',
 } as const
 
 export interface ComputerVoice {

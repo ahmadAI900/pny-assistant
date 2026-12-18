@@ -88,7 +88,7 @@ describe('memory markdown round trip: the whole data-loss class (Opus-Review Nac
     ['CRLF (Windows paste)', 'Erste Zeile.\r\nZweite Zeile.\r\nDritte Zeile.'],
     ['bare CR (old Mac paste)', 'Erste Zeile.\rZweite Zeile.'],
     ['tabs', 'Spalte1\tSpalte2\tSpalte3'],
-    ['backslashes', 'C:\\Users\\alice\\Desktop\\LU'],
+    ['backslashes', 'C:\\Users\\alice\\Desktop\\PNY'],
     ['an escape sequence already spelled out', 'the literal text is \\n not a newline'],
     ['a markdown list marker at line start', '- this looks like another item\n- and this too'],
     ['U+2028 LINE SEPARATOR', 'Erste Zeile.\u2028Zweite Zeile.'],
@@ -186,7 +186,7 @@ describe('memory markdown import: Rueckwaertskompatibilitaet (Opus-Review Nachbe
 
   it('an old export (no format marker) is read back without mutating a literal backslash-n', () => {
     // Handwritten to look exactly like a PRE-fix export: no
-    // `<!-- lu-memory-format: 2 -->` marker, and the content below was never
+    // `<!-- pny-memory-format: 2 -->` marker, and the content below was never
     // escaped because escapeMdContent did not exist yet when it was written.
     const altesExport =
       '# Memory\n\n## User\n\n'
@@ -207,7 +207,7 @@ describe('memory markdown import: Rueckwaertskompatibilitaet (Opus-Review Nachbe
       type: 'user', title: 'x', description: 'y', content: 'y', tags: [], source: 'unit-test',
     })
     const md = useMemoryStore.getState().exportAsMarkdown()
-    expect(md).toContain('<!-- lu-memory-format: 2 -->')
+    expect(md).toContain('<!-- pny-memory-format: 2 -->')
   })
 
   it('a marked export still unescapes a real multi-line entry (the marker does not just suppress escaping)', () => {

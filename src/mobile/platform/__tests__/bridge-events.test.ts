@@ -6,13 +6,13 @@
  * still one departure.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { LuNativeBridge } from '../bridge'
+import type { PnyNativeBridge } from '../bridge'
 
 type Handler = (payload: unknown) => void
 
 function eventBridge() {
   const handlers = new Map<string, Handler[]>()
-  const bridge: LuNativeBridge = {
+  const bridge: PnyNativeBridge = {
     on: async (event, handler) => {
       handlers.set(event, [...(handlers.get(event) ?? []), handler])
       return () => {}
@@ -66,8 +66,8 @@ describe('lifecycle through the bridge', () => {
     const { onLifecycle } = await import('../lifecycle')
     const seen: string[] = []
     onLifecycle({ onBackground: () => seen.push('bg'), onForeground: () => seen.push('fg') })
-    window.dispatchEvent(new CustomEvent('lu:background'))
-    window.dispatchEvent(new CustomEvent('lu:foreground'))
+    window.dispatchEvent(new CustomEvent('pny:background'))
+    window.dispatchEvent(new CustomEvent('pny:foreground'))
     expect(seen).toEqual(['bg', 'fg'])
     __setBridgeForTests(undefined)
   })
@@ -116,13 +116,13 @@ describe('the Android back key through the bridge', () => {
     __setBridgeForTests(undefined)
   })
 
-  it('the DOM event lu:back stays a door: it reports whether something closed', async () => {
+  it('the DOM event pny:back stays a door: it reports whether something closed', async () => {
     const { __setBridgeForTests } = await import('../bridge')
     __setBridgeForTests(null)
     const { setNativeBackHandler } = await import('../back')
     setNativeBackHandler(() => true)
     const detail: { handled?: boolean } = {}
-    window.dispatchEvent(new CustomEvent('lu:back', { detail }))
+    window.dispatchEvent(new CustomEvent('pny:back', { detail }))
     expect(detail.handled).toBe(true)
     __setBridgeForTests(undefined)
   })

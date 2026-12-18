@@ -47,14 +47,14 @@ describe('Verzeichnisnamen dieses Builds', () => {
     // Experimentierzweig trägt hier einen Suffix und fällt damit durch, bevor
     // er beim Nutzer die falschen Ordner anlegt.
     expect(AGENT_WORKSPACE_DIR).toBe('agent-workspace')
-    expect(APP_CONFIG_DIR).toBe('locally-uncensored')
-    expect(APP_DIR).toBe('lu-labs')
-    expect(APP_DISPLAY_DIR).toBe('Locally Uncensored')
+    expect(APP_CONFIG_DIR).toBe('pny-assistant-config')
+    expect(APP_DIR).toBe('pny-assistant')
+    expect(APP_DISPLAY_DIR).toBe('PNY Assistant')
   })
 
   it('werden im vite-Dev-Server nicht von Hand zusammengebaut', () => {
-    // Die Präfix-/Literal-Falle auf der TS-Seite: `lu-labs-experiment` fängt
-    // mit `lu-labs` an, und ein neu hingeschriebenes Literal wandert an
+    // Die Präfix-/Literal-Falle auf der TS-Seite: `pny-labs-experiment` fängt
+    // mit `pny-labs` an, und ein neu hingeschriebenes Literal wandert an
     // app-identity.ts vorbei. vite.config.ts bedient den `npm run dev`-Pfad
     // und schreibt mit echten Node-fs-Aufrufen auf die Platte.
     //
@@ -63,7 +63,7 @@ describe('Verzeichnisnamen dieses Builds', () => {
     // vite.config.ts genannt, hätte das Verschieben das Loch nur umgezogen —
     // deshalb wird das Verzeichnis gelesen, nicht eine Dateiliste gepflegt.
     for (const [name, text] of devServerSources()) {
-      for (const echt of ['lu-labs', 'locally-uncensored', 'Locally Uncensored', 'agent-workspace']) {
+      for (const echt of ['pny-assistant', 'pny-assistant-config', 'PNY Assistant', 'agent-workspace']) {
         expect(text, `${name}: '${echt}' als Pfadbestandteil hartkodiert`)
           .not.toContain(`'${echt}'`)
         expect(text, `${name}: '${echt}/' als Pfadbestandteil hartkodiert`)

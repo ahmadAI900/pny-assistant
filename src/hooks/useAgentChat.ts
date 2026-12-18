@@ -80,7 +80,7 @@ import { summarizeTurn } from '../lib/turn-summary'
 import { buildVisionFeedback, dropOlderScreenFrames, modelCanSee } from '../api/vision-feedback'
 import { MAX_READ_PICTURES_PER_ROUND, onceAsked, pictureNotAttachedText } from '../lib/agent-read-image'
 import { COMPUTER_TASK_TOOL_NAME, COMPUTER_USE_TOOL_NAME, onlyTheTaskForTheScreen, withComputerUsePrompt } from '../lib/computer/prompt'
-import { browserStepsAside, isLuBrowserTool, isScreenControlTool, screenStepsAside, withScreenTools } from '../lib/computer/screen-or-browser'
+import { browserStepsAside, isPnyBrowserTool, isScreenControlTool, screenStepsAside, withScreenTools } from '../lib/computer/screen-or-browser'
 import { memoryPairForRun } from '../lib/computer/memory-policy'
 import { getModelMaxTokens, estimateTokens } from '../lib/context-compaction'
 import { buildRequestMessages, trimWorkingHistory } from '../lib/context-decay'
@@ -202,8 +202,8 @@ import { CREDITS_EXHAUSTED_MESSAGE } from '../lib/credits-exhausted'
 import { buildChatSystemPrompt } from '../lib/system-prompt'
 import { agentProfileFor, resultCharsFor, COMPACT_MAX_TOOLS, COMPACT_PREFER } from '../lib/agent-profile'
 import { loadProjectFile, renderProjectFileSection } from '../lib/project-instructions'
-import { loadLurules, renderRulesSection } from '../lib/lurules'
-import { makeLurulesReader } from './codex/workspace-fs'
+import { loadPnyrules, renderRulesSection } from '../lib/pnyrules'
+import { makePnyrulesReader } from './codex/workspace-fs'
 import { secretNotice } from '../lib/secret-paths'
 import { takeRunNotices } from '../lib/run-notices'
 import { MEMORY_SKILL_PROMPT_LINE, renderSkillsSection, withSkillTools } from '../lib/skill-tools'
@@ -441,7 +441,7 @@ export function useAgentChat() {
        *  system prompt gets the Create paragraph, and the loop lets one order
        *  through per reply (lib/create/chat-control.ts). */
       createTools?: boolean
-      /** A11: the message is about LU's settings. get_settings and set_setting
+      /** A11: the message is about PNY's settings. get_settings and set_setting
        *  go along; every change waits for the user's yes on the card. */
       settingsTools?: boolean
       /** Watchers: the message names a later time or a repeat. The four
@@ -581,7 +581,7 @@ export function useAgentChat() {
           id: progressMessageId, role: 'assistant', content: `Running workflow: **${workflow.name}**`, timestamp: Date.now(),
         })
 
-        // B1 (lu-301/bau/klaerung-n7.md): a workflow that ends in
+        // B1 (pny-301/bau/klaerung-n7.md): a workflow that ends in
         // `memory_save` (every built-in one does) used to show only that
         // step's own receipt ("Saved to memory: ...") at the end, because
         // the old `onComplete` picked `results.filter(r => r.output).pop()`,
@@ -1234,14 +1234,14 @@ export function useAgentChat() {
     // 09.10.2026). A cloud model keeps both.
     const screenByTaskOnly = onlyTheTaskForTheScreen(providerId, (name) => !!toolRegistry.getToolByName(name), activeModel)
     // Computer Control on: "use my browser" means the user's screen, not a
-    // window of LU's own (lib/computer/screen-or-browser.ts).
+    // window of PNY's own (lib/computer/screen-or-browser.ts).
     const screenToolHere = [COMPUTER_TASK_TOOL_NAME, COMPUTER_USE_TOOL_NAME].some((name) => {
       const tool = toolRegistry.getToolByName(name)
       return !!tool && permissions[tool.category] !== 'blocked' && (!curated || curated.includes(name))
         && !(opts?.readOnly && !allowedInReadOnlyTurn(name))
     })
     const browserAside = browserStepsAside(userContent, screenToolHere)
-    // And the other way: "Use the LU browser" keeps the screen tools out.
+    // And the other way: "Use the PNY browser" keeps the screen tools out.
     const screenAside = screenStepsAside(userContent)
     // Cloud mode makes pictures and clips through Create, never through this
     // computer's pipeline: plain chat already strips the local pair (useChat),
@@ -1251,7 +1251,7 @@ export function useAgentChat() {
     // The settings pair rides only on a turn about settings (A11).
     const toolMatchesCurated = (name: string) =>
       (!curated || curated.includes(name)) && !(opts?.readOnly && !allowedInReadOnlyTurn(name)) && !(screenByTaskOnly && name === COMPUTER_USE_TOOL_NAME)
-      && !(browserAside && isLuBrowserTool(name))
+      && !(browserAside && isPnyBrowserTool(name))
       && !(screenAside && isScreenControlTool(name))
       && !(localMediaOff && isMediaTool(name))
       && (isWatcherToolName(name) ? opts?.watcherTools === true : (opts?.settingsTools === true || !isSelfControlToolName(name)))
@@ -1431,12 +1431,12 @@ export function useAgentChat() {
         agentSystemPrompt += renderWorkspaceSection(ws)
       }
       // C59 A6: a folder workspace brings its project files, like the Code
-      // tab: AGENTS.md (or CLAUDE.md without one) and .lurules. Best effort.
+      // tab: AGENTS.md (or CLAUDE.md without one) and .pnyrules. Best effort.
       if (ws?.kind === 'folder' && ws.path && convId) {
         try {
-          const reader = makeLurulesReader(convId, ws.path)
+          const reader = makePnyrulesReader(convId, ws.path)
           agentSystemPrompt += renderProjectFileSection(await loadProjectFile(ws.path, reader))
-          agentSystemPrompt += renderRulesSection(await loadLurules(ws.path, reader))
+          agentSystemPrompt += renderRulesSection(await loadPnyrules(ws.path, reader))
         } catch { /* no project files */ }
       }
     }
@@ -1807,7 +1807,7 @@ export function useAgentChat() {
       // 3.1.2 (A38, GitHub #256): the token limit per run from Settings, 0 = none;
       // the halt names credits only where LU Cloud bills them.
       runHaltTokens: useSettingsStore.getState().settings.agentRunHaltTokens,
-      luCloud: providerId === 'lu-cloud',
+      pnyCloud: providerId === 'pny-cloud',
     })
     // Steps LU Cloud cut for repeating (lib/agent-core/server-loop-cut.ts).
     let serverLoopCuts = 0
@@ -2263,7 +2263,7 @@ export function useAgentChat() {
           ), planAllowed), toolRegistry.getAll())
           // C59 A2: on the compact profile the cut tools stay reachable
           // through tool_search, and whatever a search unlocked rides along.
-          // C60: on a turn about LU itself the self-control tools come back
+          // C60: on a turn about PNY itself the self-control tools come back
           // past the cap, before C59's skills and tool_search are added.
           const withSkills = withSkillTools(withSelfControlTools(selectedDefs, offeredTools, lastUserMsg), offeredTools, skillToolOpts)
           // 3.1.7: the list stays what this chat was offered before, new
@@ -3227,7 +3227,7 @@ export function useAgentChat() {
           const perm = usePermissionStore.getState()
           const overrides = perm.perToolOverrides
           const livePermissions = perm.getEffectivePermissions(convId!)
-          // 314: with LU's approval guard on, what Rust will block counts too.
+          // 314: with PNY's approval guard on, what Rust will block counts too.
           const guardCtx = { conversationId: convId, scope: ruleScope(getActiveWorkspace(run), convId) }
           const isBlocked = (tc: ToolCall) => guardLevel(resolveApprovalLevel(tc.function.name, {
             categoryLevel: toolRegistry.getPermissionLevelWithOverrides(tc.function.name, livePermissions, {}),
@@ -3351,7 +3351,7 @@ export function useAgentChat() {
         // synthesized by the media fallback had none, so the next turn pushed
         // an assistant `tool_calls` entry with no id AND a tool result with
         // `tool_call_id: undefined`. A strict OpenAI-compatible provider
-        // (lu-cloud) rejects the whole conversation for that — and
+        // (pny-cloud) rejects the whole conversation for that — and
         // the prose fallback exists precisely for the weak models that can
         // least afford to lose the run.
         toolCalls = toolCalls.map((tc) => (tc.id ? tc : { ...tc, id: uuid() }))
@@ -3377,7 +3377,7 @@ export function useAgentChat() {
           // Was sich sichtbar aendert: delegate_task oeffnet keinen Dialog
           // mehr. Drei Unteragenten waren vorher drei Unterbrechungen, weil
           // die Kategorie 'workflow' auf 'confirm' steht.
-          // 314: LU's approval guard in Rust. A call Rust will ask about gets
+          // 314: PNY's approval guard in Rust. A call Rust will ask about gets
           // the card in position "on" and none in position "system", where a
           // system dialog asks (lib/agent-core/agent-approval.ts).
           const guardCtx = { conversationId: convId, scope: ruleScope(getActiveWorkspace(run), convId) }
@@ -3461,7 +3461,7 @@ export function useAgentChat() {
             timestamp: Date.now(),
           })
           // 3.1.7: Bypass switched on while this card waits answers it. A card
-          // that LU's approval guard in Rust or the cloud opt-in asks for
+          // that PNY's approval guard in Rust or the cloud opt-in asks for
           // stays: Bypass lifts only the permission level.
           const stillAsks = () => !usePermissionStore.getState().agentBypass || guardAsks || cloudShellConfirm
           batch.push({ tc, ac, blockId, stillAsks })
@@ -3726,7 +3726,7 @@ export function useAgentChat() {
           return ''
         }
 
-        // lu-cloud is OpenAI-compatible and STRICTLY validates the
+        // pny-cloud is OpenAI-compatible and STRICTLY validates the
         // OpenAI tool shape: assistant tool_calls carry ids and every tool-result
         // message needs a matching tool_call_id. Route it through the id-based
         // branch (not the id-less `native` one below) — otherwise the upstream 422s
@@ -4023,7 +4023,7 @@ export function useAgentChat() {
           // provider. Only LU Cloud is terminal here: the server already does
           // its own prompt translation, so its `false` means never.
           markToolsUnsupported(modelToUse)
-          const hasPromptFallback = getProviderIdFromModel(activeModel) !== 'lu-cloud'
+          const hasPromptFallback = getProviderIdFromModel(activeModel) !== 'pny-cloud'
           useChatStore.getState().updateMessageContent(
             convId!, assistantMessage.id,
             hasPromptFallback
@@ -4052,7 +4052,7 @@ export function useAgentChat() {
             (runState.content ? runState.content + '\n\n' : '') + CREDITS_EXHAUSTED_MESSAGE + planLine
           )
         } else if ((err as { code?: string })?.code === 'signed_out'
-          || (httpStatusOf(err) === 401 && (err as { provider?: string })?.provider === 'lu-cloud')) {
+          || (httpStatusOf(err) === 401 && (err as { provider?: string })?.provider === 'pny-cloud')) {
           // The retries above already re-minted the token twice, so reaching
           // here means the session is really gone, not merely aged out. Before
           // this branch existed the run ended on "Agent error: unauthenticated"
@@ -4078,7 +4078,7 @@ export function useAgentChat() {
           // No loopHalt on purpose: a throttle passes, unlike an empty wallet,
           // and killing a long /loop over one busy minute would be worse than
           // letting its next round wait its turn.
-          const limitText = requestLimitMessageOf(err, { nothingCharged: getProviderIdFromModel(activeModel) === 'lu-cloud' })
+          const limitText = requestLimitMessageOf(err, { nothingCharged: getProviderIdFromModel(activeModel) === 'pny-cloud' })
           useChatStore.getState().updateMessageContent(
             convId!, assistantMessage.id,
             (runState.content ? runState.content + '\n\n' : '') + limitText
@@ -4241,7 +4241,7 @@ export function useAgentChat() {
       }
 
       // Auto-extract memories (fire-and-forget). The shared extractor carries
-      // the A7 cost policy: no silent lu-cloud call without the opt-in, then
+      // the A7 cost policy: no silent pny-cloud call without the opt-in, then
       // the cheapest catalogue model, plus the every-3rd-turn rate limit the
       // agent loop never had.
       // Not for the hidden report after a Create run: that "question" is the
@@ -4495,14 +4495,14 @@ export function extractMediaPrompt(text: string): string {
 export function buildAgentSystemPrompt(basePrompt: string, roster: string, pathsLine: string = reachPromptLine('computer', 'ask')): string {
   // A phone gets its own text: no computer, no shell, no media tools.
   if (isMobile()) return buildMobileAgentSystemPrompt(basePrompt, roster)
-  const agentInstructions = `You are an autonomous AI agent inside LU with full access to this computer. You execute tasks end-to-end by using tools, you do NOT just describe what to do.
+  const agentInstructions = `You are an autonomous AI agent inside PNY with full access to this computer. You execute tasks end-to-end by using tools, you do NOT just describe what to do.
 
 ${platformPromptLine()}
 
 Available tools:
 ${roster}
 
-That list is what LU can do. Your request carries the subset that fits the task at hand, and on a local model it is a subset. Only ever call a tool that is in your tool list. Calling one that is not there fails as an unknown tool and wastes a step. If you need one that is missing, name it in your answer and carry on with what you have.
+That list is what PNY can do. Your request carries the subset that fits the task at hand, and on a local model it is a subset. Only ever call a tool that is in your tool list. Calling one that is not there fails as an unknown tool and wastes a step. If you need one that is missing, name it in your answer and carry on with what you have.
 
 WORK IN BATCHES (every step resends the whole conversation and costs the user money):
 - Put independent tool calls into ONE response: several reads, searches or edits at once.
@@ -4551,7 +4551,7 @@ ${pathsLine}
 // needs to ACT — same tool names + native call format as the full prompt.
 export function buildAgentSystemPromptLean(basePrompt: string, alwaysThere: string, pathsLine: string = reachPromptLine('computer', 'ask', true)): string {
   if (isMobile()) return buildMobileAgentSystemPromptLean(basePrompt, alwaysThere)
-  const lean = `You are an autonomous agent in LU with tools on this computer. Do tasks by CALLING tools, do not just describe them.
+  const lean = `You are an autonomous agent in PNY with tools on this computer. Do tasks by CALLING tools, do not just describe them.
 
 ${platformPromptLine()}
 
@@ -4585,7 +4585,7 @@ export function buildChatToolsSystemPrompt(
   opts: { media?: boolean; tools?: boolean } = {},
 ): string {
   if (opts.tools === false) {
-    const plain = 'You are a helpful chat assistant in LU, having a normal conversation. Reply in the user\'s language.'
+    const plain = 'You are a helpful chat assistant in PNY, having a normal conversation. Reply in the user\'s language.'
     return basePrompt ? `${plain}\n\n${basePrompt}` : plain
   }
   // A phone has its own wording and never carries the two local media tools
@@ -4595,7 +4595,7 @@ export function buildChatToolsSystemPrompt(
 - image_generate, create an image when the user asks for a picture/drawing/logo
 - video_generate, create a short video/animation when the user asks for one (to animate an image you just made, pass its filename as inputImage)`
   const example = opts.media === false ? 'web_search("…")' : 'image_generate("…")'
-  const p = `You are a helpful chat assistant in LU, having a normal conversation. You also have a few tools for things you cannot do from memory, use one ONLY when the user's request actually needs it, otherwise just reply normally:
+  const p = `You are a helpful chat assistant in PNY, having a normal conversation. You also have a few tools for things you cannot do from memory, use one ONLY when the user's request actually needs it, otherwise just reply normally:
 - web_research, look up current/real-world facts: searches and reads the best pages in one call, cite its sources as [1], [2]
 - web_fetch, read a specific web page or URL (when the user gives a link, or for more detail)
 - file_write, save text to a file when the user asks you to write/create/save a file${media}

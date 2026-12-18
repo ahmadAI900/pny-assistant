@@ -26,7 +26,7 @@ import { formatBytes } from '../../../../lib/formatters'
 import { claimSlotForChatLoad } from '../../../../lib/model-slot'
 import { useBuiltinEngineStatus } from '../../../../hooks/useBuiltinEngineStatus'
 import { useDownloadStore } from '../../../../stores/downloadStore'
-import { useLuEngineSwitchStore } from '../../../../stores/luEngineSwitchStore'
+import { usePnyEngineSwitchStore } from '../../../../stores/pnyEngineSwitchStore'
 import { useModelStore } from '../../../../stores/modelStore'
 import { nav } from '../../../nav'
 import { haptic } from '../../../platform'
@@ -52,7 +52,7 @@ interface EngineUiState {
   /** A load, unload or restart this strand started and that has not answered yet. */
   busy: { name: string; kind: 'loading' | 'unloading' } | null
   failure: EngineFailure | null
-  /** The model LU unloaded by itself (memory warning, background). "Load again" brings it back. */
+  /** The model PNY unloaded by itself (memory warning, background). "Load again" brings it back. */
   unloaded: { name: string; path: string } | null
   /**
    * What the last start said about the engine settings: the model runs, but
@@ -194,7 +194,7 @@ export async function loadModel(file: Pick<BundledModel, 'name' | 'path'>): Prom
     const before = await refreshEngineStatus()
     const answer = before?.running && before.model_path !== file.path ? await swapBundledModel(file.path) : await startBundledEngine(file.path)
     useEngineUi.getState().setTuningNote(tuningNoteOf(answer))
-    useLuEngineSwitchStore.getState().dismiss()
+    usePnyEngineSwitchStore.getState().dismiss()
     await refreshEngineStatus()
     refreshDevice()
     return true
@@ -307,7 +307,7 @@ export async function restartEngine(shownName = '', { fresh = true }: { fresh?: 
 }
 
 /**
- * Free the model because the system asked for memory or LU went to the
+ * Free the model because the system asked for memory or PNY went to the
  * background. Remembered, so "Load again" can bring the same one back.
  */
 export async function unloadToFreeMemory(): Promise<void> {
@@ -342,7 +342,7 @@ export function isChatModel(name: string): boolean {
 }
 
 /**
- * Pure: can LU get this file again? It can when the catalogue knows the
+ * Pure: can PNY get this file again? It can when the catalogue knows the
  * model, or when the file came through a download whose address is on
  * record. A file the user brought in from the phone has neither, and the
  * question before deleting it must not promise "You can download it again

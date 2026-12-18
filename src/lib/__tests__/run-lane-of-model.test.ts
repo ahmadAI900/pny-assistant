@@ -32,11 +32,11 @@ const NICHTS: LaneFacts = { openaiSlotIsLocal: false, ollamaBaseIsLocal: false }
 const ALLES: LaneFacts = { openaiSlotIsLocal: true, ollamaBaseIsLocal: true }
 
 describe('die Regel, ohne Store', () => {
-  it('lu-cloud und anthropic sind immer cloud, egal was daneben lokal laeuft', () => {
+  it('pny-cloud und anthropic sind immer cloud, egal was daneben lokal laeuft', () => {
     for (const facts of [NICHTS, ALLES]) {
-      expect(laneOfProvider('lu-cloud', facts)).toBe('cloud')
+      expect(laneOfProvider('pny-cloud', facts)).toBe('cloud')
       expect(laneOfProvider('anthropic', facts)).toBe('cloud')
-      expect(laneOf('lu-cloud::glm-5.3', facts)).toBe('cloud')
+      expect(laneOf('pny-cloud::glm-5.3', facts)).toBe('cloud')
       expect(laneOf('anthropic::claude-sonnet-4-20250514', facts)).toBe('cloud')
     }
   })

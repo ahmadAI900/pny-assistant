@@ -30,7 +30,7 @@ test('Save closes the Rename and note dialog of a LoRA, from the right click and
   await page.getByTestId('lora-edit-save').click()
   await expect(dialog).toHaveCount(0, { timeout: 2000 })
   await expect(page.getByText('Detail Tweaker', { exact: true }).first()).toBeVisible()
-  if (process.env.LU_SHOTS) await page.screenshot({ path: `${process.env.LU_SHOTS}/w33-after-save-${test.info().project.name}.png` })
+  if (process.env.PNY_SHOTS) await page.screenshot({ path: `${process.env.PNY_SHOTS}/w33-after-save-${test.info().project.name}.png` })
 
   // The pencil opens it again with the stored name; Save closes it again.
   await page.getByRole('button', { name: `Rename ${FILE}` }).first().click()

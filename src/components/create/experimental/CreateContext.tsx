@@ -102,7 +102,7 @@ interface CreateExpValue {
   /** macOS: which local lanes still have no MLX model. `null` off-Mac and until
    *  the first probe answers, so the setup card never flashes during startup. */
   mlxMissing: { image: boolean; video: boolean } | null
-  /** True while the ComfyUI that LU launched runs with --cpu (a user,
+  /** True while the ComfyUI that PNY launched runs with --cpu (a user,
    *  RX 7900 XTX): surfaces the honest slow-mode warning instead of a silent
    *  20-minute timeout. */
   comfyOnCpu: boolean
@@ -161,7 +161,7 @@ export function CreateExpProvider({ children }: { children: ReactNode }) {
   const [loraAlpha, setLoraAlpha] = useState<Readonly<Record<string, MlxLoraAlpha>>>({})
   const [vaeList, setVaeList] = useState<string[]>(['auto'])
   const [comfyCpu, setComfyCpu] = useState<ComfyCpuBannerFacts | null>(null)
-  // A85: also a ComfyUI LU did not start this session (an orphan of an
+  // A85: also a ComfyUI PNY did not start this session (an orphan of an
   // earlier one, or the user's own) when it reports the processor itself.
   const comfyOnCpu = comfyCpu?.startedCpu === true || comfyCpu?.reportedByComfy === true
   const comfyCpuBanner = comfyCpuBannerText(comfyCpu)
@@ -655,8 +655,8 @@ export function CreateExpProvider({ children }: { children: ReactNode }) {
         throw new Error(
           restartSaid ||
           `The files downloaded fine, but ComfyUI still does not list ${missing.join(', ')}. ` +
-          'Either it is reading a different model folder than LU writes to, or it was started ' +
-          'outside LU and cannot be restarted from here. The Model Manager shows where the ' +
+          'Either it is reading a different model folder than PNY writes to, or it was started ' +
+          'outside PNY and cannot be restarted from here. The Model Manager shows where the ' +
           'files landed.',
         )
       }

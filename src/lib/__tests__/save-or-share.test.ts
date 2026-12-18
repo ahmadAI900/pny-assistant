@@ -113,7 +113,7 @@ describe('on a phone', () => {
     expect(await exportConversation(CONV, 'json')).toEqual({ status: 'saved' })
     expect((await exportAllConversations([CONV])).status).toBe('saved')
     expect(share.mock.calls.map((c) => c[0].files![0].name)).toEqual([
-      'My_chat.md', 'My_chat.json', 'locally-uncensored-chats-1.json',
+      'My_chat.md', 'My_chat.json', 'pny-assistant-chats-1.json',
     ])
     expect(JSON.parse(await share.mock.calls[1][0].files![0].text()).id).toBe('c1')
     expect(backend.backendCall).not.toHaveBeenCalled()
@@ -131,7 +131,7 @@ describe('on a phone', () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(new Uint8Array([9, 8, 7]), { status: 200, headers: { 'content-type': 'image/png' } })))
     await downloadGalleryItem({ id: 'g1', type: 'image', filename: '', jobId: 'job-1', remoteUrl: 'https://cdn.test/old.png' } as unknown as GalleryItem)
     const request = native.mock.calls[0][0]
-    expect(request.filename).toBe('lu-g1.png')
+    expect(request.filename).toBe('pny-g1.png')
     expect(request.mime).toBe('image/png')
     expect(request.bytes).toBeInstanceOf(Uint8Array)
     expect([...request.bytes!]).toEqual([9, 8, 7])
@@ -146,7 +146,7 @@ describe('on a phone', () => {
     const fetchSpy = vi.fn()
     vi.stubGlobal('fetch', fetchSpy)
     await downloadGalleryItem({ id: 'v1', type: 'video', filename: '', jobId: 'job-2', remoteUrl: 'https://cdn.test/old.mp4' } as unknown as GalleryItem)
-    expect(native.mock.calls[0][0]).toMatchObject({ url: 'https://cdn.test/fresh.png', filename: 'lu-v1.mp4', mime: 'video/mp4' })
+    expect(native.mock.calls[0][0]).toMatchObject({ url: 'https://cdn.test/fresh.png', filename: 'pny-v1.mp4', mime: 'video/mp4' })
     expect(native.mock.calls[0][0].bytes).toBeUndefined()
     expect(fetchSpy).not.toHaveBeenCalled()
   })
@@ -233,7 +233,7 @@ describe('on a desktop, the packaged app', () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(new Uint8Array([4, 5]), { status: 200, headers: { 'content-type': 'image/png' } })))
     await downloadGalleryItem({ id: 'g1', type: 'image', filename: '', remoteUrl: 'https://cdn.test/a.png' } as unknown as GalleryItem)
     expect(backend.backendCall).toHaveBeenCalledWith('save_binary_file_dialog', {
-      bytes: [4, 5], defaultName: 'lu-g1.png', extension: 'png', extLabel: 'PNG',
+      bytes: [4, 5], defaultName: 'pny-g1.png', extension: 'png', extLabel: 'PNG',
     })
   })
 })

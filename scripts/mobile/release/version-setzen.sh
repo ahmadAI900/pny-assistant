@@ -22,7 +22,7 @@
 #   src-tauri/tauri.android.conf.json                         version, bundle.android.versionCode
 #   src-tauri/tauri.ios.conf.json                             version, bundle.iOS.bundleVersion
 #   src-tauri/gen/apple/project.yml                           CFBundleShortVersionString, CFBundleVersion
-#   src-tauri/gen/apple/locally-uncensored_iOS/Info.plist     CFBundleShortVersionString, CFBundleVersion
+#   src-tauri/gen/apple/pny-assistant_iOS/Info.plist     CFBundleShortVersionString, CFBundleVersion
 #
 # Nie angefasst: die Desktop-Version (src-tauri/tauri.conf.json, package.json,
 # src-tauri/Cargo.toml). Sie muss der Handy-Version nicht gleichen: ein

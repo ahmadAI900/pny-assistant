@@ -98,7 +98,7 @@ function revokeRemoteMemory(): Promise<void> {
  *
  * Desktop model names are provider-prefixed: `openai::<name>` for the
  * OpenAI-compatible slot (built-in engine, LM Studio, Lemonade, llama.cpp,
- * vLLM), `anthropic::<name>` / `lu-cloud::<name>` for cloud, and a bare name
+ * vLLM), `anthropic::<name>` / `pny-cloud::<name>` for cloud, and a bare name
  * for Ollama. We map the `openai` slot to backendKind:'openai' + its base URL
  * so the Rust proxy translates the mobile's Ollama-shaped calls to /v1. Cloud
  * and Anthropic aren't reachable as a local backend over remote yet, so they
@@ -271,7 +271,7 @@ export interface PairedDevice {
   fingerprint: string
 }
 
-/** "Allow '<name>' to use LU on this computer?", waiting for an answer. */
+/** "Allow '<name>' to use PNY on this computer?", waiting for an answer. */
 export interface PairRequest {
   requestId: string
   name: string
@@ -318,7 +318,7 @@ export interface AnnounceInfo {
   nextTryAt: number | null
 }
 
-/** "Sign this phone in to your LU account?", waiting for an answer. */
+/** "Sign this phone in to your PNY account?", waiting for an answer. */
 export interface SigninRequest {
   requestId: string
   name: string
@@ -407,9 +407,9 @@ export function normalizePairedDevices(raw: unknown): { info: SealedInfo; device
   }
 }
 
-/** #232: the internet way takes only the LU app. The tunnel address has no
+/** #232: the internet way takes only the PNY app. The tunnel address has no
  *  browser page, so the panel says so and keeps showing the Wi-Fi address. */
-export const INTERNET_APP_ONLY_HINT = 'Internet works only with the LU app. A browser on your phone needs the same Wi-Fi.'
+export const INTERNET_APP_ONLY_HINT = 'Internet works only with the PNY app. A browser on your phone needs the same Wi-Fi.'
 
 /** The address the panel shows and copies: always the browser page in the
  *  home network, never the tunnel, plus the hint while the internet way runs. */
@@ -435,7 +435,7 @@ interface RemoteState {
   mobileUrl: string
   qrPngBase64: string
   /** Set by `remote_qr_code` while the tunnel runs: the browser QR names the
-   *  Wi-Fi page, the internet takes only the LU app (#232). */
+   *  Wi-Fi page, the internet takes only the PNY app (#232). */
   internetAppOnly: boolean
   connectedDevices: ConnectedDevice[]
   permissions: RemotePermissions
@@ -458,7 +458,7 @@ interface RemoteState {
   // Dispatch / Restart resets this to `true` and refreshes the passcode.
   qrVisible: boolean
   // Sealed channel (REMOTE-PROTOKOLL v2)
-  /** QR v2 for the LU app: desktop key plus a ticket for five minutes, once. */
+  /** QR v2 for the PNY app: desktop key plus a ticket for five minutes, once. */
   appQrPngBase64: string
   appQrExpiresAt: number
   pairedDevices: PairedDevice[]

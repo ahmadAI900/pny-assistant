@@ -229,7 +229,7 @@ function ExpandedEditor({
               placeholder="Find (Ctrl+F)"
               aria-label="Find in text"
               data-testid="long-text-find"
-              className="lu-fokus-am-kasten min-w-0 flex-1 bg-transparent text-xs text-gray-200 placeholder-gray-500 focus:outline-none"
+              className="pny-fokus-am-kasten min-w-0 flex-1 bg-transparent text-xs text-gray-200 placeholder-gray-500 focus:outline-none"
             />
             <span className="shrink-0 tabular-nums t-micro text-gray-500" data-testid="long-text-find-count">
               {query ? (matches.length ? `${shown + 1} / ${matches.length}` : 'no match') : ''}
@@ -254,7 +254,7 @@ function ExpandedEditor({
               style={{ paddingRight: scrollbarGap }}
             >
               {value.slice(0, hit.start)}
-              <mark data-testid="long-text-current-hit" className="rounded-sm bg-lu-accent/50 text-transparent">{value.slice(hit.start, hit.end)}</mark>
+              <mark data-testid="long-text-current-hit" className="rounded-sm bg-pny-accent/50 text-transparent">{value.slice(hit.start, hit.end)}</mark>
             </div>
           )}
           <textarea
@@ -266,7 +266,7 @@ function ExpandedEditor({
             placeholder={placeholder}
             spellCheck={false}
             data-testid="long-text-area"
-            className="lu-fokus-am-kasten relative block h-[70vh] min-h-[12rem] w-full resize-y bg-transparent px-3 py-2 font-mono text-xs leading-relaxed text-gray-100 placeholder-gray-600 focus:outline-none scrollbar-thin"
+            className="pny-fokus-am-kasten relative block h-[70vh] min-h-[12rem] w-full resize-y bg-transparent px-3 py-2 font-mono text-xs leading-relaxed text-gray-100 placeholder-gray-600 focus:outline-none scrollbar-thin"
           />
         </div>
         <div className="flex items-center justify-between gap-2 t-micro text-gray-500">

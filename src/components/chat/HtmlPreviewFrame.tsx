@@ -89,7 +89,7 @@ function ViewportBtn({ icon: Icon, active, onClick, label, compact }: ViewportBt
       onClick={onClick}
       className={
         // D-T07: der normale Knopf stand auf `w-7 h-7` (28px) — zwei Pixel neben
-        // `--control-h-sm`, der Hoehe, auf der `.lu-control` und der
+        // `--control-h-sm`, der Hoehe, auf der `.pny-control` und der
         // Modellwaehler schon stehen. Die kompakte Variante bleibt bei 20px:
         // sie sitzt in einer Leiste, die selbst nur 26px hoch ist, und hat
         // unterhalb der kleinsten Stufe bewusst keine Sprosse.

@@ -14,13 +14,13 @@ import { seedOnboardingDone, cloudSwitch } from '../e2e/support/cloud-mock'
  * Run: node scripts/create-chat-stack-probe.mjs <web repo>
  */
 /** The web server of the stack, as this process reaches it. */
-const WEB = process.env.LU_STACK_WEB ?? ''
+const WEB = process.env.PNY_STACK_WEB ?? ''
 /** The same server under the name the app knows it by (playwright.stack.config.ts). */
-const CLOUD = process.env.LU_STACK_CLOUD ?? ''
-const PROOF = process.env.LU_CREATE_CHAT_PROOF
+const CLOUD = process.env.PNY_STACK_CLOUD ?? ''
+const PROOF = process.env.PNY_CREATE_CHAT_PROOF
 type Account = { email: string; password: string }
-const RELEASED = JSON.parse(process.env.LU_STACK_RELEASED ?? '{}') as Account
-const UNRELEASED = JSON.parse(process.env.LU_STACK_UNRELEASED ?? '{}') as Account
+const RELEASED = JSON.parse(process.env.PNY_STACK_RELEASED ?? '{}') as Account
+const UNRELEASED = JSON.parse(process.env.PNY_STACK_UNRELEASED ?? '{}') as Account
 /** The catalogue of the stack: one model that gets Create in chat, one that does not. */
 const FIT = /Mistral Small 3\.2 24B/
 const UNFIT = /Qwen 3\.5 9B/

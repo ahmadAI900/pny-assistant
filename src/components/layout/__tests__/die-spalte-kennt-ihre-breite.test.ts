@@ -197,7 +197,7 @@ describe('D-S17: die Hoehen kommen aus der Leiter, nicht aus dem Padding', () =>
 
   it('keine rohe Hoehe mehr an den sieben Controls', () => {
     // `sm` (26) kommt in dieser Spalte NICHT vor: das ist das Mass der
-    // Composer-Werkzeugleiste (`.lu-control`). Dass der Remote-Reiter
+    // Composer-Werkzeugleiste (`.pny-control`). Dass der Remote-Reiter
     // zufaellig schon auf 26 stand, war kein Argument — ihm fehlte nur der
     // Textspan.
     expect(SIDEBAR).not.toMatch(/--control-h-sm/)

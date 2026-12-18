@@ -3,7 +3,7 @@
  * them. A name of one's own, a note (trigger words, the strength that works),
  * and hiding the ones that are not wanted in the LoRA stack right now.
  *
- * Kept by LU beside the file, never in it: the file keeps its name, so a
+ * Kept by PNY beside the file, never in it: the file keeps its name, so a
  * saved Create setting, a workflow and ComfyUI itself still find it, and a
  * LoRA of the user's own folder is never touched. Keyed by the name ComfyUI
  * lists (with its subfolder), which is what Create sends.
@@ -13,7 +13,7 @@ import { persist } from 'zustand/middleware'
 import { safeJSONStorage } from '../lib/storage-quota'
 
 export interface LoraNote {
-  /** The name LU shows. Empty or absent: the file name. */
+  /** The name PNY shows. Empty or absent: the file name. */
   label?: string
   note?: string
   hidden?: boolean
@@ -54,7 +54,7 @@ export const useLoraNotesStore = create<LoraNotesState>()(
       }),
     }),
     {
-      name: 'lu-lora-notes',
+      name: 'pny-lora-notes',
       storage: safeJSONStorage(),
       version: 1,
       partialize: (s) => ({ notes: s.notes }) as LoraNotesState,

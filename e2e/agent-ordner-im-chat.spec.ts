@@ -10,9 +10,9 @@ import { openNewChat } from './support/ui'
  * Verlauf unter der Karte "Where should I work?" mit Sandbox und Folder…,
  * und nach der Wahl geht genau diese Nachricht an das Modell, einmal.
  *
- * LU_SHOTS_OUT=<Ordner> legt dabei die Bilder fuer die Uebergabe ab.
+ * PNY_SHOTS_OUT=<Ordner> legt dabei die Bilder fuer die Uebergabe ab.
  */
-const OUT = process.env.LU_SHOTS_OUT ?? ''
+const OUT = process.env.PNY_SHOTS_OUT ?? ''
 const FIRST = 'make a small todo app in html'
 
 type W = { __E2E_CHAT_BODIES__?: string[]; __E2E_INVOKE_OVERRIDES__?: Record<string, unknown> }
@@ -114,7 +114,7 @@ test('Folder… oeffnet den Ordnerwaehler, Abbrechen laesst die Frage offen, die
 
 for (const theme of ['light', 'dark'] as const) {
   test(`Bilder ${theme}`, async ({ page }) => {
-    test.skip(!OUT, 'set LU_SHOTS_OUT')
+    test.skip(!OUT, 'set PNY_SHOTS_OUT')
     await boot(page, theme)
     await turnOn(page)
     await shot(page, `nachher-${theme}-1440-1-eingeschaltet`)

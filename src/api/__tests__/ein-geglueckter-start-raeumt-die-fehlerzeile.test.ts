@@ -11,31 +11,31 @@
  * Lauf: npx vitest run src/api/__tests__/ein-geglueckter-start-raeumt-die-fehlerzeile.test.ts
  */
 import { describe, it, expect, beforeEach } from 'vitest'
-import { clearEngineErrorAfterSuccess } from '../lu-engine-switch'
-import { useLuEngineSwitchStore } from '../../stores/luEngineSwitchStore'
+import { clearEngineErrorAfterSuccess } from '../pny-engine-switch'
+import { usePnyEngineSwitchStore } from '../../stores/pnyEngineSwitchStore'
 
 beforeEach(() => {
-  useLuEngineSwitchStore.setState({ note: null, tone: 'info' })
+  usePnyEngineSwitchStore.setState({ note: null, tone: 'info' })
 })
 
 describe('clearEngineErrorAfterSuccess', () => {
   it('raeumt die Fehlerzeile weg, an der der Nutzer vorbeigekommen ist', () => {
-    useLuEngineSwitchStore.getState().announce('Couldn\'t start "kaputt.gguf". The file is damaged.', 'error')
-    expect(useLuEngineSwitchStore.getState().note).not.toBeNull()
+    usePnyEngineSwitchStore.getState().announce('Couldn\'t start "kaputt.gguf". The file is damaged.', 'error')
+    expect(usePnyEngineSwitchStore.getState().note).not.toBeNull()
     clearEngineErrorAfterSuccess()
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 
   it('laesst eine Info-Zeile in Ruhe, die hat ihre eigene Uhr', () => {
-    useLuEngineSwitchStore.getState().announce('Switched your chat provider to the LU Engine for this model.', 'info')
+    usePnyEngineSwitchStore.getState().announce('Switched your chat provider to the LU Engine for this model.', 'info')
     clearEngineErrorAfterSuccess()
-    expect(useLuEngineSwitchStore.getState().note)
+    expect(usePnyEngineSwitchStore.getState().note)
       .toBe('Switched your chat provider to the LU Engine for this model.')
   })
 
   it('tut nichts, wenn gar nichts steht', () => {
     clearEngineErrorAfterSuccess()
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 })
 

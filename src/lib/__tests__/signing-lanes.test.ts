@@ -23,7 +23,7 @@
  *   2. Structure. The workflow conditions every Windows signing step on that
  *      script's answer. The macOS build is not switched by detected secrets:
  *      since the merge of the Mac branch for 3.0.6 it has one lane,
- *      build-tauri-macos, behind the repository variable LU_MAC_RELEASE, and
+ *      build-tauri-macos, behind the repository variable PNY_MAC_RELEASE, and
  *      mac-release-lane.test.ts holds that lane. That lane calls
  *      macos-release-signing.sh for everything that touches an Apple
  *      credential. The macOS half of signing-config.sh stays in the
@@ -248,7 +248,7 @@ describe('the notarization key, written by execution', () => {
   /** Runs `notary-key` in an empty RUNNER_TEMP; returns what it left there. */
   function notaryKey(secret: string): { log: string; key: string | null; mode: number | null } {
     const dir = mkdtempSync(join(tmpdir(), 'notary-key-'))
-    const keyPath = join(dir, 'lu-signing', 'AuthKey.p8')
+    const keyPath = join(dir, 'pny-signing', 'AuthKey.p8')
     try {
       let log: string
       try {
@@ -380,7 +380,7 @@ describe('stapler, retried by execution', () => {
   // that connection five times in a row; a stand-in xcrun plays it here.
   const SCRIPT = resolve(root, 'scripts/macos-release-signing.sh')
   function run(failures: number, message: string, tries = 3): { ok: boolean; out: string; calls: number } {
-    const dir = mkdtempSync(join(tmpdir(), 'lu-stapler-'))
+    const dir = mkdtempSync(join(tmpdir(), 'pny-stapler-'))
     try {
       writeFileSync(
         join(dir, 'xcrun'),
@@ -395,7 +395,7 @@ describe('stapler, retried by execution', () => {
       const env = { PATH: `${dir}:${process.env.PATH ?? ''}`, STAPLER_TRIES: String(tries), STAPLER_PAUSE: '0' }
       const calls = () => Number(existsSync(join(dir, 'calls')) ? readFileSync(join(dir, 'calls'), 'utf8') : 0)
       try {
-        const out = execFileSync(BASH, [SCRIPT, 'stapler', 'staple', join(dir, 'LU.dmg')], {
+        const out = execFileSync(BASH, [SCRIPT, 'stapler', 'staple', join(dir, 'PNY.dmg')], {
           encoding: 'utf8',
           stdio: ['ignore', 'pipe', 'pipe'],
           env,
@@ -427,7 +427,7 @@ describe('stapler, retried by execution', () => {
   })
 
   it('a file without a ticket is not tried again', () => {
-    const got = run(5, 'LU.dmg does not have a ticket stapled to it.')
+    const got = run(5, 'PNY.dmg does not have a ticket stapled to it.')
     expect(got.ok).toBe(false)
     expect(got.calls).toBe(1)
   })
@@ -448,7 +448,7 @@ describe('release.yml signs only where signing-config.sh said yes', () => {
     // The switch for a release; a dry run is the one other way in
     // (mac-release-lane.test.ts holds the whole condition).
     const condition = withoutComments(mac).match(/^ {4}if:.*$/m)?.[0] ?? ''
-    expect(condition).toContain("vars.LU_MAC_RELEASE == '1'")
+    expect(condition).toContain("vars.PNY_MAC_RELEASE == '1'")
     expect(condition).not.toMatch(/secrets\./)
     expect(withoutComments(RELEASE_YML)).not.toContain('signing-config.sh macos')
   })

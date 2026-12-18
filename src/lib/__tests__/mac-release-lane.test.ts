@@ -3,7 +3,7 @@
  *
  * `.github/workflows/release.yml` carries a job `build-tauri-macos` that
  * builds, signs (Developer ID), notarizes and attaches the Apple Silicon app.
- * In a release it is skipped unless the repository variable `LU_MAC_RELEASE`
+ * In a release it is skipped unless the repository variable `PNY_MAC_RELEASE`
  * is `1`, because an ad hoc signed Mac build that arrives through a browser
  * is refused by Gatekeeper. The one other way in is a dry run: the Mac dry
  * run (`workflow_dispatch` with `mac_dry_run`), which runs this job alone,
@@ -148,7 +148,7 @@ describe('release.yml, the Mac lane can be skipped as a whole', () => {
     // it has to rule the full dry run out: build-tauri is green there too.
     const condition = lane.match(/^ {4}if:\s*(.*?)\s*$/m)?.[1] ?? ''
     expect(condition).toBe(
-      "${{ !cancelled() && (inputs.mac_dry_run || (inputs.dry_run && inputs.dry_run_mac) || (!inputs.dry_run && vars.LU_MAC_RELEASE == '1' && (needs.build-tauri.result == 'success' || (inputs.mac_only && needs.build-tauri.result == 'skipped')))) }}",
+      "${{ !cancelled() && (inputs.mac_dry_run || (inputs.dry_run && inputs.dry_run_mac) || (!inputs.dry_run && vars.PNY_MAC_RELEASE == '1' && (needs.build-tauri.result == 'success' || (inputs.mac_only && needs.build-tauri.result == 'skipped')))) }}",
     )
     // `secrets` is not available in a job level `if:`; a condition that names
     // one is always false or a syntax error, depending on the day.
@@ -233,8 +233,8 @@ describe('release.yml, switched on means fully signed or red', () => {
     expect(build).toContain('APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}')
     expect(build).toContain('APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}')
     // The file notary-key wrote, by the same path the script uses.
-    expect(build).toMatch(/^\s*APPLE_API_KEY_PATH:\s*\$\{\{ runner\.temp \}\}\/lu-signing\/AuthKey\.p8\s*$/m)
-    expect(SIGNING_SH).toContain('printf \'%s\' "$RUNNER_TEMP/lu-signing"')
+    expect(build).toMatch(/^\s*APPLE_API_KEY_PATH:\s*\$\{\{ runner\.temp \}\}\/pny-signing\/AuthKey\.p8\s*$/m)
+    expect(SIGNING_SH).toContain('printf \'%s\' "$RUNNER_TEMP/pny-signing"')
     expect(SIGNING_SH).toContain('"$(signing_dir)/AuthKey.p8"')
     // With APPLE_CERTIFICATE the bundler imports the .p12 a second time, into
     // a keychain without the intermediate. With the three Apple ID variables
@@ -345,7 +345,7 @@ describe('release.yml, nothing is attached before it was judged', () => {
   const bundle = stepIndex(laneSteps, (s) => s.includes('scripts/verify-mac-bundle.sh'))
   const signature = stepIndex(laneSteps, (s) => s.includes('spctl --assess'))
   const dmg = stepIndex(laneSteps, (s) => s.includes('macos-release-signing.sh notarize-dmg'))
-  const archive = stepIndex(laneSteps, (s) => s.includes('LU.app.tar.gz') && s.includes('CDHash'))
+  const archive = stepIndex(laneSteps, (s) => s.includes('PNY.app.tar.gz') && s.includes('CDHash'))
   const cleanup = stepIndex(laneSteps, (s) => s.includes('macos-release-signing.sh cleanup'))
   const artifact = stepIndex(laneSteps, (s) => s.includes('actions/upload-artifact@'))
   const upload = stepIndex(laneSteps, isUpload)
@@ -502,7 +502,7 @@ describe('release.yml, a Mac dry run reaches no release and no other platform', 
   it('keeps the judged files as a short lived artifact instead, and only then', () => {
     const step = laneSteps[artifact]
     expect(stepIf(step)).toBe(DRY)
-    for (const file of ['bundle/dmg/*.dmg', 'bundle/macos/LU.app.tar.gz', 'bundle/macos/LU.app.tar.gz.sig']) {
+    for (const file of ['bundle/dmg/*.dmg', 'bundle/macos/PNY.app.tar.gz', 'bundle/macos/PNY.app.tar.gz.sig']) {
       expect(step, file).toMatch(new RegExp(`^\\s*src-tauri/target/release/${file.replace(/[.*]/g, '\\$&')}\\s*$`, 'm'))
     }
     expect(step).toMatch(/^\s*if-no-files-found:\s*error\s*$/m)
@@ -677,7 +677,7 @@ describe('release.yml, a dry run signs its updater archive with a key of its own
     expect(step.split('\n').filter((l) => /\becho "[^"]*\$key\b/.test(l))).toHaveLength(2)
     expect(step).not.toMatch(/set -[a-z]*x/)
     // It lives where the cleanup step removes it.
-    expect(step).toContain('"$RUNNER_TEMP/lu-signing/dry-run-updater.key"')
+    expect(step).toContain('"$RUNNER_TEMP/pny-signing/dry-run-updater.key"')
     expect(cleanup).toBeGreaterThan(build)
   })
 
@@ -687,7 +687,7 @@ describe('release.yml, a dry run signs its updater archive with a key of its own
     expect(step).toContain("TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ env.MAC_DRY_RUN != 'true' && secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}")
     // `a && b || c` falls through to c when b is empty. The step itself
     // therefore compares what it got with the key file of this job.
-    const guard = step.indexOf('[ "$TAURI_SIGNING_PRIVATE_KEY" = "$(cat "$RUNNER_TEMP/lu-signing/dry-run-updater.key")" ]')
+    const guard = step.indexOf('[ "$TAURI_SIGNING_PRIVATE_KEY" = "$(cat "$RUNNER_TEMP/pny-signing/dry-run-updater.key")" ]')
     expect(guard).toBeGreaterThan(0)
     expect(step.lastIndexOf('if [ "$MAC_DRY_RUN" = true ]; then', guard)).toBeGreaterThan(0)
     expect(guard).toBeLessThan(step.indexOf('npm run tauri build'))
@@ -711,7 +711,7 @@ describe('release.yml, a dry run signs its updater archive with a key of its own
     expect(stepIf(step)).toBe(DRY)
     expect(step).toContain('NOT FOR RELEASE')
     expect(step).toMatch(/THROWAWAY updater key/)
-    expect(step).toContain('LU.app.tar.gz.sig')
+    expect(step).toContain('PNY.app.tar.gz.sig')
     expect(step).toContain('latest.json')
     // The public half may be shown, the private one is gone by then.
     expect(step).toContain('dry-run-updater.key.pub')
@@ -755,7 +755,7 @@ describe('release.yml, the release text names the Mac only behind the switch', (
   })()
 
   const SWITCHED =
-    /\$\{\{ vars\.LU_MAC_RELEASE == '1' && format\('\{0\}\{0\}([^']+)', fromJSON\('"\\n"'\)\) \|\| '' \}\}/
+    /\$\{\{ vars\.PNY_MAC_RELEASE == '1' && format\('\{0\}\{0\}([^']+)', fromJSON\('"\\n"'\)\) \|\| '' \}\}/
 
   it('has one expression, and it is the switch', () => {
     expect(body.match(/\$\{\{/g) ?? []).toHaveLength(1)
@@ -788,7 +788,7 @@ describe('release.yml, the release text names the Mac only behind the switch', (
 
   it('is the only place outside the Mac job that reads the switch', () => {
     const outside = withoutComments(RELEASE_YML.replace(jobBlock(RELEASE_YML, 'build-tauri-macos'), ''))
-    expect(outside.match(/LU_MAC_RELEASE/g) ?? []).toHaveLength(1)
+    expect(outside.match(/PNY_MAC_RELEASE/g) ?? []).toHaveLength(1)
   })
 })
 
@@ -823,8 +823,8 @@ describe('ci.yml, a Mac release is held to a keyless gate', () => {
 
   it('is on whenever the release lane is on', () => {
     const condition = gate.match(/^ {4}if:.*$/m)?.[0] ?? ''
-    expect(condition).toContain("vars.LU_MAC_RELEASE == '1'")
-    expect(condition).toContain("vars.LU_MAC_CI == '1'")
+    expect(condition).toContain("vars.PNY_MAC_RELEASE == '1'")
+    expect(condition).toContain("vars.PNY_MAC_CI == '1'")
     expect(condition).toContain('||')
   })
 
@@ -875,7 +875,7 @@ describe('the bundle check and the plist agree on what macOS asks the user', () 
 })
 
 describe('the bundle check judges every sidecar the Mac bundles', () => {
-  // 3.0.8: lu-llama-quantize (A14) joined lu-llama-server. The check read only
+  // 3.0.8: pny-llama-quantize (A14) joined pny-llama-server. The check read only
   // the first, so a release with an empty quantizer passed it.
   const script = read('scripts/verify-mac-bundle.sh')
   const conf = JSON.parse(read('src-tauri/tauri.macos.conf.json'))
@@ -886,7 +886,7 @@ describe('the bundle check judges every sidecar the Mac bundles', () => {
   })
 
   it('the list it reads holds both programs', () => {
-    expect(conf.bundle.externalBin).toEqual(expect.arrayContaining(['bin/lu-llama-server', 'bin/lu-llama-quantize']))
+    expect(conf.bundle.externalBin).toEqual(expect.arrayContaining(['bin/pny-llama-server', 'bin/pny-llama-quantize']))
   })
 })
 
@@ -906,7 +906,7 @@ describe('negative controls', () => {
   it('a secret in the job condition is recognised as one', () => {
     const wrong = "    if: secrets.APPLE_CERTIFICATE != ''"
     expect(wrong).toMatch(/secrets\./)
-    expect(wrong).not.toMatch(/^ {4}if:\s*vars\.LU_MAC_RELEASE == '1'\s*$/m)
+    expect(wrong).not.toMatch(/^ {4}if:\s*vars\.PNY_MAC_RELEASE == '1'\s*$/m)
   })
 
   it('a job without the switch is not found to have it', () => {

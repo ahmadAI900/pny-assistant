@@ -6,10 +6,10 @@ import { previewAttachment } from '../../../lib/chat-attachments'
 
 vi.mock('../../../lib/chat-attachments', () => ({
   previewAttachment: vi.fn(), originalAttachment: vi.fn(), attachmentBlob: () => new Blob(['image']),
-  referenceId: (data: string) => data.startsWith('lu-attachment:v1:') ? data.slice(17) : null,
+  referenceId: (data: string) => data.startsWith('pny-attachment:v1:') ? data.slice(17) : null,
 }))
 let observe: (entries: { isIntersecting: boolean }[]) => void
-const image = { data:'lu-attachment:v1:test', mimeType:'image/png', name:'test.png' }
+const image = { data:'pny-attachment:v1:test', mimeType:'image/png', name:'test.png' }
 beforeEach(() => {
   vi.stubGlobal('IntersectionObserver', class {
     constructor(callback: typeof observe) { observe = callback }

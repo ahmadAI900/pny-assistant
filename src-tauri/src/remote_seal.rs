@@ -1,4 +1,4 @@
-//! Sealed remote channel between the LU phone app and the LU desktop app.
+//! Sealed remote channel between the PNY phone app and the PNY desktop app.
 //!
 //! The wire format is specified in `mobile-docs/remote/PROTOKOLL.md`
 //! (REMOTE-PROTOKOLL v2, channel version 1). This module is the one
@@ -55,25 +55,25 @@ const NOISE_IK: &str = "Noise_IK_25519_ChaChaPoly_SHA256";
 // the desktop can tell a wrong ticket before it answers or asks its user.
 // With psk2 a wrong ticket would only show at the phone, after the answer.
 const NOISE_IKPSK1: &str = "Noise_IKpsk1_25519_ChaChaPoly_SHA256";
-const PROLOGUE: &[u8] = b"lu-remote-v1/prologue";
+const PROLOGUE: &[u8] = b"pny-remote-v1/prologue";
 
 // Domain separation labels. Every hash, derivation and signature carries one,
 // so a value made for one purpose is never valid for another.
-const L_SEED_SALT: &[u8] = b"lu-remote-v1/seed";
-const L_X25519: &[u8] = b"lu-remote-v1/x25519";
-const L_ED25519: &[u8] = b"lu-remote-v1/ed25519";
-const L_DESKTOP_ID: &[u8] = b"lu-remote-v1/desktop-id\n";
-const L_DEVICE_ID: &[u8] = b"lu-remote-v1/device-id\n";
-const L_TICKET_ID: &[u8] = b"lu-remote-v1/ticket-id\n";
-const L_TICKET_PSK: &[u8] = b"lu-remote-v1/ticket-psk";
-const L_CODE_PSK: &[u8] = b"lu-remote-v1/code-psk";
-const L_SID: &[u8] = b"lu-remote-v1/sid\n";
-const L_SAS: &[u8] = b"lu-remote-v1/sas\n";
-const L_SAS_QR: &[u8] = b"lu-remote-v1/sas-qr\n";
-const L_SAS_COMMIT: &[u8] = b"lu-remote-v1/sas-commit\n";
-const L_ANNOUNCE: &str = "lu-remote-v1/announce";
-const L_SIGNIN: &str = "lu-remote-v1/signin";
-const L_BIND: &str = "lu-remote-v1/bind";
+const L_SEED_SALT: &[u8] = b"pny-remote-v1/seed";
+const L_X25519: &[u8] = b"pny-remote-v1/x25519";
+const L_ED25519: &[u8] = b"pny-remote-v1/ed25519";
+const L_DESKTOP_ID: &[u8] = b"pny-remote-v1/desktop-id\n";
+const L_DEVICE_ID: &[u8] = b"pny-remote-v1/device-id\n";
+const L_TICKET_ID: &[u8] = b"pny-remote-v1/ticket-id\n";
+const L_TICKET_PSK: &[u8] = b"pny-remote-v1/ticket-psk";
+const L_CODE_PSK: &[u8] = b"pny-remote-v1/code-psk";
+const L_SID: &[u8] = b"pny-remote-v1/sid\n";
+const L_SAS: &[u8] = b"pny-remote-v1/sas\n";
+const L_SAS_QR: &[u8] = b"pny-remote-v1/sas-qr\n";
+const L_SAS_COMMIT: &[u8] = b"pny-remote-v1/sas-commit\n";
+const L_ANNOUNCE: &str = "pny-remote-v1/announce";
+const L_SIGNIN: &str = "pny-remote-v1/signin";
+const L_BIND: &str = "pny-remote-v1/bind";
 
 /// Frame kinds (second byte of every frame).
 pub const KIND_HS_INIT: u8 = 0x01;
@@ -112,12 +112,12 @@ pub const TICKET_TTL_SECS: u64 = 5 * 60;
 pub const MAX_CLOCK_SKEW_SECS: u64 = 5 * 60;
 
 /// Request headers the desktop passes from an inner request to its router.
-/// Every other header is dropped; `x-lu-device` is set by the desktop itself.
-pub const INNER_HEADER_ALLOWLIST: &[&str] = &["accept", "content-type", "x-lu-app-version", "x-lu-filename"];
+/// Every other header is dropped; `x-pny-device` is set by the desktop itself.
+pub const INNER_HEADER_ALLOWLIST: &[&str] = &["accept", "content-type", "x-lu-app-version", "x-pny-filename"];
 /// Header the desktop sets on every inner request: the paired device's id.
-pub const DEVICE_HEADER: &str = "x-lu-device";
+pub const DEVICE_HEADER: &str = "x-pny-device";
 /// Response header on a `202` that says "not done yet, poll this token".
-pub const PENDING_HEADER: &str = "x-lu-pending";
+pub const PENDING_HEADER: &str = "x-pny-pending";
 /// Path prefix the phone polls a pending answer under.
 pub const PENDING_PATH_PREFIX: &str = "/remote-api/pending/";
 /// Inner paths that must never be reached through the channel (no nesting,
@@ -429,13 +429,13 @@ impl DeviceSecret {
         desktop_id_from_ed25519(&self.ed25519_public())
     }
 
-    /// Id of this device in its phone role (paired device list, `x-lu-device`).
+    /// Id of this device in its phone role (paired device list, `x-pny-device`).
     pub fn device_id(&self) -> String {
         device_id_from_x25519(&self.x25519_public())
     }
 }
 
-/// `desktop_id` = base64url(SHA-256("lu-remote-v1/desktop-id\n" || ed25519_pub)[0..16]),
+/// `desktop_id` = base64url(SHA-256("pny-remote-v1/desktop-id\n" || ed25519_pub)[0..16]),
 /// 22 characters. Anyone holding the public key can check the id, so the
 /// lookup service never has to trust a first registration blindly.
 pub fn desktop_id_from_ed25519(ed25519_pub: &[u8; 32]) -> String {
@@ -503,7 +503,7 @@ pub struct Announce {
 }
 
 /// The exact signed bytes: UTF-8 of
-/// `lu-remote-v1/announce\n<desktop_id>\n<ed25519_pub>\n<address>\n<time>`,
+/// `pny-remote-v1/announce\n<desktop_id>\n<ed25519_pub>\n<address>\n<time>`,
 /// no trailing newline, time in decimal unix seconds. All fields are
 /// validated first, so none can carry a newline.
 pub fn announce_message(desktop_id: &str, ed25519_pub: &str, address: &str, time: u64) -> SealResult<Vec<u8>> {
@@ -554,7 +554,7 @@ pub fn check_signin_code(code: &str) -> SealResult<()> {
 }
 
 /// Signed bytes for redeeming a sign-in code:
-/// `lu-remote-v1/signin\n<code>\n<time>`.
+/// `pny-remote-v1/signin\n<code>\n<time>`.
 pub fn signin_message(code: &str, time: u64) -> SealResult<Vec<u8>> {
     check_signin_code(code)?;
     Ok(format!("{L_SIGNIN}\n{code}\n{time}").into_bytes())
@@ -574,7 +574,7 @@ pub fn verify_signin(ed25519_pub: &str, code: &str, time: u64, signature: &str, 
 }
 
 /// Signed bytes that tie a phone's Ed25519 key to its X25519 key:
-/// `lu-remote-v1/bind\n<x25519_pub>`.
+/// `pny-remote-v1/bind\n<x25519_pub>`.
 pub fn bind_message(x25519_pub: &[u8; 32]) -> Vec<u8> {
     format!("{L_BIND}\n{}", b64(x25519_pub)).into_bytes()
 }
@@ -615,7 +615,7 @@ impl Ticket {
     }
 
     /// Public handle in the pairing frame header, so the desktop knows which
-    /// pre-shared key to use. SHA-256("lu-remote-v1/ticket-id\n" || ticket)[0..8].
+    /// pre-shared key to use. SHA-256("pny-remote-v1/ticket-id\n" || ticket)[0..8].
     pub fn id(&self) -> [u8; 8] {
         let h = sha256(&[L_TICKET_ID, &self.0[..]]);
         let mut out = [0u8; 8];
@@ -623,8 +623,8 @@ impl Ticket {
         out
     }
 
-    /// Noise psk: HKDF-SHA256(ikm = ticket, salt = "lu-remote-v1/seed",
-    /// info = "lu-remote-v1/ticket-psk").
+    /// Noise psk: HKDF-SHA256(ikm = ticket, salt = "pny-remote-v1/seed",
+    /// info = "pny-remote-v1/ticket-psk").
     pub fn psk(&self) -> Zeroizing<[u8; 32]> {
         hkdf32(&self.0[..], L_SEED_SALT, L_TICKET_PSK)
     }
@@ -678,7 +678,7 @@ impl PairingSecret {
     }
 }
 
-/// Content of the QR code, `lu://remote?v=2&id=..&k=..&t=..&n=..&lan=..&net=..`.
+/// Content of the QR code, `pny://remote?v=2&id=..&k=..&t=..&n=..&lan=..&net=..`.
 #[derive(Clone)]
 pub struct PairingLink {
     pub desktop_id: String,
@@ -792,11 +792,11 @@ impl PairingLink {
         if self.lan.is_none() && self.tunnel.is_none() {
             return Err(SealError::BadLink);
         }
-        Ok(format!("lu://remote?{}", q.finish()))
+        Ok(format!("pny://remote?{}", q.finish()))
     }
 
     pub fn parse(uri: &str) -> SealResult<Self> {
-        let query = uri.strip_prefix("lu://remote?").ok_or(SealError::BadLink)?;
+        let query = uri.strip_prefix("pny://remote?").ok_or(SealError::BadLink)?;
         let mut v = None;
         let mut id = None;
         let mut k = None;
@@ -867,7 +867,7 @@ pub struct PhoneHello {
     /// Ed25519 signature over [`bind_message`] of the phone's X25519 key.
     pub bind: String,
     /// Code pairing only: commitment to the phone's comparison code nonce,
-    /// base64url(SHA-256("lu-remote-v1/sas-commit\n" || nonce)). Set by
+    /// base64url(SHA-256("pny-remote-v1/sas-commit\n" || nonce)). Set by
     /// [`PhoneHandshake::start`]; whatever the caller puts here is replaced.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sas_commit: Option<String>,
@@ -1322,13 +1322,13 @@ fn sas_commitment(nonce: &[u8; 32]) -> [u8; 32] {
     sha256(&[L_SAS_COMMIT, nonce])
 }
 
-/// Code path: `BE-u32(SHA-256("lu-remote-v1/sas\n" || h || nonce)[0..4]) mod 1000000`,
+/// Code path: `BE-u32(SHA-256("pny-remote-v1/sas\n" || h || nonce)[0..4]) mod 1000000`,
 /// six digits with leading zeros.
 fn sas_digits(h: &[u8; 32], nonce: &[u8; 32]) -> String {
     digits6(&sha256(&[L_SAS, h, nonce]))
 }
 
-/// QR path: `BE-u32(SHA-256("lu-remote-v1/sas-qr\n" || h)[0..4]) mod 1000000`.
+/// QR path: `BE-u32(SHA-256("pny-remote-v1/sas-qr\n" || h)[0..4]) mod 1000000`.
 fn sas_digits_qr(h: &[u8; 32]) -> String {
     digits6(&sha256(&[L_SAS_QR, h]))
 }
@@ -1780,7 +1780,7 @@ impl InnerRequest {
     }
 
     /// What the desktop hands to its router: only allow-listed headers, and
-    /// `x-lu-device` set from the authenticated session, never from the phone.
+    /// `x-pny-device` set from the authenticated session, never from the phone.
     pub fn for_router(&self, device_id: &str) -> SealResult<Self> {
         self.validate()?;
         check_id(device_id)?;

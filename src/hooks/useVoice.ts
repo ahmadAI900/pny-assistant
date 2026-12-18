@@ -167,7 +167,7 @@ export async function transcribeTake(blob: Blob, cloudVoice: boolean): Promise<s
       }
     }
     const ext = externalStt(store);
-    // Parakeet (#233) is LU's own engine like faster-whisper, run by the
+    // Parakeet (#233) is PNY's own engine like faster-whisper, run by the
     // desktop; it has no route and goes first.
     const transcript = cloudVoice
       ? await transcribeAudioCloud(blob)
@@ -489,7 +489,7 @@ let speakGen = 0;
 let speakAbort: AbortController | null = null;
 
 // #77: the boot probe (App.tsx) can lose a cold-start race against
-// resolve_lu_python and leave store.ttsAvailable stuck false, so read-aloud
+// resolve_pny_python and leave store.ttsAvailable stuck false, so read-aloud
 // silently used the Windows SAPI voice and Piper never spoke. When we're about
 // to concede to SAPI in local Piper mode, re-probe availability a bounded
 // number of times per session (module-scoped so the whole app shares the
@@ -956,7 +956,7 @@ export function useVoice() {
         let pocketMissed = false;
         // The build constant stands here literally, as in main.tsx: in the
         // phone bundle the branch is dead and the voice loop code stays out.
-        if (import.meta.env.VITE_LU_BUILD_TARGET !== "mobile" && pocketMode) {
+        if (import.meta.env.VITE_PNY_BUILD_TARGET !== "mobile" && pocketMode) {
           const asked = performance.now();
           // Loaded here, on the desktop only: it reaches the voice loop and
           // the session code behind it, which a phone bundle must not carry.

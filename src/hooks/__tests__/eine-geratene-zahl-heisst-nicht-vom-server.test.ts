@@ -31,16 +31,16 @@ describe('woher die Zahl im Zaehler kommt', () => {
   it('NEGATIVKONTROLLE: an answer from the provider keeps whatever it said', () => {
     for (const said of ['probe', 'trained', 'user'] as const) {
       expect(remoteWindowSource('anthropic', said, 128_000)).toBe(said)
-      expect(remoteWindowSource('lu-cloud', said, 128_000)).toBe(said)
+      expect(remoteWindowSource('pny-cloud', said, 128_000)).toBe(said)
     }
   })
 
   it('NEGATIVKONTROLLE: the own catalogue stays an answer, not a guess', () => {
-    expect(remoteWindowSource('lu-cloud', undefined, 128_000)).toBe('probe')
-    expect(SOURCE_LABEL[remoteWindowSource('lu-cloud', undefined, 128_000)]).toBe('from server')
+    expect(remoteWindowSource('pny-cloud', undefined, 128_000)).toBe('probe')
+    expect(SOURCE_LABEL[remoteWindowSource('pny-cloud', undefined, 128_000)]).toBe('from server')
   })
 
   it('a catalogue that names no window promises nothing either', () => {
-    expect(remoteWindowSource('lu-cloud', undefined, 0)).toBe('guess')
+    expect(remoteWindowSource('pny-cloud', undefined, 0)).toBe('guess')
   })
 })

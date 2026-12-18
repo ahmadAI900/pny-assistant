@@ -50,7 +50,7 @@ vi.mock('../../../api/backend', () => ({
 const { HfDownloadPathSetting, LmStudioFolderSetting, ImportLocalModels } = await import('../SettingsPage')
 const { useSettingsStore } = await import('../../../stores/settingsStore')
 
-const APP_DIR = '/Users/dev/Library/Application Support/lu/models'
+const APP_DIR = '/Users/dev/Library/Application Support/pny/models'
 
 async function settle() {
   await act(async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve() })
@@ -81,7 +81,7 @@ describe('row 1: the folder the user sets belongs to the LU Engine and says so',
     render(createElement(HfDownloadPathSetting))
     await settle()
     const field = screen.getByLabelText('LU Engine folder') as HTMLInputElement
-    expect(field.placeholder).toBe(`LU's own folder: ${APP_DIR}`)
+    expect(field.placeholder).toBe(`PNY's own folder: ${APP_DIR}`)
   })
 
   // A14 review 4: the two folders are walked to different depths, the app's
@@ -104,7 +104,7 @@ describe('row 1: the folder the user sets belongs to the LU Engine and says so',
     render(createElement(HfDownloadPathSetting))
     await settle()
     const field = screen.getByLabelText('LU Engine folder') as HTMLInputElement
-    expect(field.placeholder).toBe("LU's own folder")
+    expect(field.placeholder).toBe("PNY's own folder")
     expect(field.placeholder).not.toContain(':')
   })
 
@@ -127,7 +127,7 @@ describe('row 2: LM Studio owns its folder and the row is read-only', () => {
     expect(screen.getByText('LM Studio folder')).toBeTruthy()
     expect(screen.getByTestId('lmstudio-folder-path').textContent).toBe('/Users/dev/.lmstudio/models')
     expect(screen.getByTestId('lmstudio-folder-note').textContent).toBe(
-      'LM Studio manages this folder. LU reads it through LM Studio when LM Studio is your chat provider.',
+      'LM Studio manages this folder. PNY reads it through LM Studio when LM Studio is your chat provider.',
     )
   })
 
@@ -148,7 +148,7 @@ describe('row 2: LM Studio owns its folder and the row is read-only', () => {
     expect(screen.getByTestId('lmstudio-folder-note').textContent).toContain('LM Studio manages this folder')
   })
 
-  // NEGATIVE CONTROL: no input, no Browse. LU does not own this folder and a
+  // NEGATIVE CONTROL: no input, no Browse. PNY does not own this folder and a
   // field here would be a promise it cannot keep.
   it('offers nothing to edit', async () => {
     lmstudio = { installed: true, path: '/Users/dev/.lmstudio/models' }
@@ -165,7 +165,7 @@ describe('row 3: Ollama has no folder, and the row says why', () => {
     await settle()
     expect(screen.getByText('Ollama')).toBeTruthy()
     expect(screen.getByTestId('ollama-store-note').textContent).toBe(
-      'Ollama keeps its own model store. LU pulls Ollama models with ollama pull; a folder cannot be set here.',
+      'Ollama keeps its own model store. PNY pulls Ollama models with ollama pull; a folder cannot be set here.',
     )
     expect(screen.getByText('Scan for local models')).toBeTruthy()
   })
@@ -184,7 +184,7 @@ describe('row 3: Ollama has no folder, and the row says why', () => {
 describe('the panel warns before macOS asks', () => {
   it('says so under the field for a folder on the Desktop', async () => {
     onMac = true
-    useSettingsStore.getState().updateSettings({ hfDownloadPathOverride: '/Users/alice/Desktop/LU/models' })
+    useSettingsStore.getState().updateSettings({ hfDownloadPathOverride: '/Users/alice/Desktop/PNY/models' })
     render(createElement(HfDownloadPathSetting))
     await settle()
     expect(screen.getByTestId('macos-folder-access-note').textContent)
@@ -204,7 +204,7 @@ describe('the panel warns before macOS asks', () => {
   // NEGATIVE CONTROL: the same folder on Windows. Nothing asks there.
   it('stays quiet off the Mac', async () => {
     onMac = false
-    useSettingsStore.getState().updateSettings({ hfDownloadPathOverride: '/Users/alice/Desktop/LU/models' })
+    useSettingsStore.getState().updateSettings({ hfDownloadPathOverride: '/Users/alice/Desktop/PNY/models' })
     render(createElement(HfDownloadPathSetting))
     await settle()
     expect(screen.queryByTestId('macos-folder-access-note')).toBeNull()

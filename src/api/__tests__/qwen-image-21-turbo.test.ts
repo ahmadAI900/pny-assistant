@@ -1,8 +1,8 @@
 /**
  * Qwen-Image 2.1 Turbo on ComfyUI (Discord, 28.10.2026: Turbo looks bad in
- * LU, the full 2.1 model is fine).
+ * PNY, the full 2.1 model is fine).
  *
- * Turbo is distilled to eight steps on its own sigma schedule. LU built the
+ * Turbo is distilled to eight steps on its own sigma schedule. PNY built the
  * same KSampler graph for both files, at the sliders' 25 steps and the simple
  * scheduler. The official templates run Turbo through SamplerCustomAdvanced
  * with ManualSigmas instead, and put QwenImage21Cache in front of the sampler
@@ -210,7 +210,7 @@ describe('Qwen-Image 2.1 Turbo builds the official Turbo chain', () => {
   }
 
   it('Edit runs the same chain, on the latent of the encode node', async () => {
-    const wf = await build(TURBO, { inputImage: 'lu_source.png', denoise: 0.7 })
+    const wf = await build(TURBO, { inputImage: 'pny_source.png', denoise: 0.7 })
     const [encId] = nodeOf(wf, 'TextEncodeQwenImage21')!
     const [, custom] = nodeOf(wf, 'SamplerCustomAdvanced')!
     expect(custom.inputs.latent_image).toEqual([encId, 2])

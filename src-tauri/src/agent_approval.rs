@@ -298,7 +298,7 @@ fn store(s: Setting) -> Result<(), String> {
 // src/lib/agent-core/__tests__/command-rules-fixture.json is read by vitest
 // AND by the tests below, so the two cannot drift apart unnoticed. The
 // two-word program list of the TypeScript side is not here: it only shapes
-// the rule LU suggests, and Rust never suggests one.
+// the rule PNY suggests, and Rust never suggests one.
 
 const EXACT_ONLY_PROGRAMS: &[&str] = &[
     "rm", "rmdir", "sudo", "su", "doas", "chmod", "chown", "dd", "mkfs", "curl", "wget", "sh", "bash", "zsh", "fish",
@@ -721,8 +721,8 @@ struct Grant {
     at: Instant,
 }
 
-pub const NO_APPROVAL: &str = "Not run: LU's approval guard is on, and this call carried no approval. The command runs only after it was approved for exactly this call. Tell the user it was not run.";
-pub const UNKNOWN_APPROVAL: &str = "Not run: the approval this call carried is unknown to LU. Tell the user it was not run.";
+pub const NO_APPROVAL: &str = "Not run: PNY's approval guard is on, and this call carried no approval. The command runs only after it was approved for exactly this call. Tell the user it was not run.";
+pub const UNKNOWN_APPROVAL: &str = "Not run: the approval this call carried is unknown to PNY. Tell the user it was not run.";
 pub const USED_APPROVAL: &str = "Not run: this approval was already used. Each approval runs one command once. Tell the user it was not run.";
 pub const EXPIRED_APPROVAL: &str = "Not run: the approval for this command is older than 10 minutes and has expired. Tell the user it was not run.";
 pub const NOT_GRANTED: &str = "Not run: this command was not approved. Tell the user it was not run.";
@@ -888,7 +888,7 @@ pub fn dialog_text(r: &ApprovalRequest) -> (String, String) {
         Some(Kind::Task) => ("a background command", r.command.clone().unwrap_or_default()),
         _ => ("a terminal command", r.command.clone().unwrap_or_default()),
     };
-    let mut body = format!("The agent in LU wants to run {what}:\n\n{}", shorten(&text, 600));
+    let mut body = format!("The agent in PNY wants to run {what}:\n\n{}", shorten(&text, 600));
     if let Some(args) = r.args.as_ref().filter(|a| !a.is_empty()) {
         body.push_str(&format!("\n\nArguments: {}", shorten(&args.join(" "), 200)));
     }
@@ -912,7 +912,7 @@ pub fn dialog_text(r: &ApprovalRequest) -> (String, String) {
     ("Run this agent command?".to_string(), body)
 }
 
-pub const ONLY_MAIN_WINDOW: &str = "Only LU's main window may ask for or change approvals of agent commands.";
+pub const ONLY_MAIN_WINDOW: &str = "Only PNY's main window may ask for or change approvals of agent commands.";
 
 /// Approvals belong to the main window alone. The onboarding window and any
 /// later window (a preview, a pop-out) have nothing to ask or change here,
@@ -978,7 +978,7 @@ pub async fn agent_approval_set_mode(window: tauri::WebviewWindow, mode: Mode, s
     }
     if mode.rank() < now.mode.rank() {
         let body = match mode {
-            Mode::Off => "Agent commands will run without an approval from LU's Rust side. The app window alone decides again whether you are asked.",
+            Mode::Off => "Agent commands will run without an approval from PNY's Rust side. The app window alone decides again whether you are asked.",
             _ => "The Approve button in the chat answers approvals again, instead of a system dialog. A script in a taken-over app window could then answer them too.",
         };
         if !system_yes("Loosen the approval guard?", body, "Loosen", "Cancel").await {

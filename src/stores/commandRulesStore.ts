@@ -49,7 +49,7 @@ export const useCommandRulesStore = create<CommandRulesState>()(
         }),
     }),
     {
-      name: 'locally-uncensored-command-rules',
+      name: 'pny-assistant-command-rules',
       storage: safeJSONStorage(),
       version: 1,
       // First version: nothing older to carry over.

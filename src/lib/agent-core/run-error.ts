@@ -12,8 +12,8 @@ import type { MessageErrorKind } from '../../types/chat'
 export function networkHint(opts: { providerId: string; name?: string; baseUrl?: string; local: boolean }): string {
   const name = opts.name?.trim() || (opts.providerId === 'ollama' ? 'Ollama' : opts.providerId)
   const where = opts.baseUrl?.replace(/^https?:\/\//, '').replace(/\/v1\/?$/, '')
-  if (opts.providerId === 'lu-cloud') return 'No connection to LU Cloud. Check your internet connection, then try again.'
-  if (opts.local) return `LU can't reach ${name}${where ? ` at ${where}` : ''}. Is it running?`
+  if (opts.providerId === 'pny-cloud') return 'No connection to LU Cloud. Check your internet connection, then try again.'
+  if (opts.local) return `PNY can't reach ${name}${where ? ` at ${where}` : ''}. Is it running?`
   return `No connection to ${name}. Check your internet connection, then try again.`
 }
 

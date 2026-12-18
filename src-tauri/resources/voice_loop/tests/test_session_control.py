@@ -4,8 +4,8 @@ a new key for the model, and a context that does not grow without end."""
 import asyncio
 
 from conftest import text_reply
-from lu_voice_loop.pipeline import HOLD_SENTENCE, MAX_SAY_CHARS, summarization_params
-from lu_voice_loop.config import SessionConfig
+from pny_voice_loop.pipeline import HOLD_SENTENCE, MAX_SAY_CHARS, summarization_params
+from pny_voice_loop.config import SessionConfig
 from wire import client_message, message_frame, rtvi
 
 

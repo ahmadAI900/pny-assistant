@@ -192,7 +192,7 @@ describe('Video bundles → strategy pipeline', () => {
 // ── Chat mode system ────────────────────────────────────────────────────
 
 describe('Chat mode system', () => {
-  const validModes = ['lu', 'codex', 'openclaw', 'remote'] as const
+  const validModes = ['pny', 'codex', 'openclaw', 'remote'] as const
 
   it('all modes are strings (not undefined)', () => {
     for (const mode of validModes) {

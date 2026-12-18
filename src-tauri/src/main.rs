@@ -9,8 +9,8 @@ fn main() {
     // executable (agent_sandbox_win.rs). That start runs one command and
     // ends; it never builds the app.
     #[cfg(windows)]
-    if let Some(code) = locally_uncensored_lib::agent_sandbox_launcher() {
+    if let Some(code) = pny_assistant_lib::agent_sandbox_launcher() {
         std::process::exit(code);
     }
-    locally_uncensored_lib::run()
+    pny_assistant_lib::run()
 }

@@ -1,6 +1,6 @@
 /**
  * Discord help chat, thread "I can't launch Wan2.2" (15.10.2026, Windows 10,
- * RTX 4060 Ti 16 GB, LU 3.0.6, ComfyUI Desktop).
+ * RTX 4060 Ti 16 GB, PNY 3.0.6, ComfyUI Desktop).
  *
  * He installed "Wan 2.2 Animate Q4 (Motion Control, GGUF)" from Models, Get
  * new. The card said Installed, the file lay in models\diffusion_models under

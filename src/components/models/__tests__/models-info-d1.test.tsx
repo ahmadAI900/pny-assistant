@@ -8,7 +8,7 @@
  *
  * Gemessen an der gerenderten Seite in beiden Fassungen: der Klick oeffnet
  * Details mit Datei, Typ, Groesse und Ordner; ein Fehler steht im Dialog; die
- * Quellseite steht nur da, wenn LU sie beim Download notiert hat.
+ * Quellseite steht nur da, wenn PNY sie beim Download notiert hat.
  *
  * Run: npx vitest run src/components/models/__tests__/models-info-d1.test.tsx
  */
@@ -105,7 +105,7 @@ vi.mock('../../../hooks/useMlxMedia', () => {
   return { useMlxMedia: () => ({ loaded: true, image: lane, video: lane, music: lane, get: () => {}, setUpEngine: () => {}, remove: async () => {}, clearError: () => {}, refresh: async () => {} }) }
 })
 vi.mock('../DiscoverModels', () => ({ DiscoverModels: () => createElement('div', null, 'discover-panel') }))
-vi.mock('../../chat/LuEngineSwitchBar', () => ({ LuEngineSwitchBar: () => null }))
+vi.mock('../../chat/PnyEngineSwitchBar', () => ({ PnyEngineSwitchBar: () => null }))
 vi.mock('../../../hooks/useBuiltinEngineStatus', () => ({
   useBuiltinEngineStatus: () => null,
   engineIsIdle: () => false,
@@ -170,7 +170,7 @@ function openImageInstalled() {
 
 function detailsButtonOf(text: string): HTMLElement {
   // Der Knopf der Zeile, in der der Name steht.
-  const row = screen.getAllByText(text)[0].closest('[data-testid="model-card"], [data-testid="lora-row"], .lu-tile') as HTMLElement
+  const row = screen.getAllByText(text)[0].closest('[data-testid="model-card"], [data-testid="lora-row"], .pny-tile') as HTMLElement
   return within(row).getByRole('button', { name: /Details/ })
 }
 

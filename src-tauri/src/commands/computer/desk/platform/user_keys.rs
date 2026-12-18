@@ -24,7 +24,7 @@ const IDLE_CHECK_MS: u32 = 5_000;
 static PRESSED: AtomicU64 = AtomicU64::new(0);
 static ASKED_AT: AtomicU64 = AtomicU64::new(0);
 static WATCHING: AtomicBool = AtomicBool::new(false);
-/// Windows refused the hook once. Do not try again in this run of LU.
+/// Windows refused the hook once. Do not try again in this run of PNY.
 static REFUSED: AtomicBool = AtomicBool::new(false);
 
 fn now_ms() -> u64 {
@@ -32,7 +32,7 @@ fn now_ms() -> u64 {
     START.get_or_init(Instant::now).elapsed().as_millis() as u64
 }
 
-/// Keys pressed by hand since LU started watching. `None` when the hook
+/// Keys pressed by hand since PNY started watching. `None` when the hook
 /// cannot be installed.
 pub fn pressed() -> Option<u64> {
     if REFUSED.load(Ordering::Relaxed) {
@@ -40,7 +40,7 @@ pub fn pressed() -> Option<u64> {
     }
     ASKED_AT.store(now_ms(), Ordering::Relaxed);
     if !WATCHING.swap(true, Ordering::SeqCst) {
-        let started = std::thread::Builder::new().name("lu-computer-keys".into()).spawn(watch);
+        let started = std::thread::Builder::new().name("pny-computer-keys".into()).spawn(watch);
         if started.is_err() {
             WATCHING.store(false, Ordering::SeqCst);
             return None;

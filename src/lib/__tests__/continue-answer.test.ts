@@ -40,7 +40,7 @@ describe('who can go on inside a cut answer', () => {
   })
 
   it('not LU Cloud, not a provider with an own key', () => {
-    for (const model of ['lu-cloud::zai-org/GLM-5.3', 'anthropic::claude-sonnet', 'openai-groq::llama-3.3-70b', 'ollama::llama3.1:8b', 'llama3.1:8b']) {
+    for (const model of ['pny-cloud::zai-org/GLM-5.3', 'anthropic::claude-sonnet', 'openai-groq::llama-3.3-70b', 'ollama::llama3.1:8b', 'llama3.1:8b']) {
       expect(continuesInPlace({ model, ...plain }), model).toBe(false)
     }
   })

@@ -186,7 +186,7 @@ function useSurface(busy: boolean): void {
     let gone = false
     let called = false
     const send = () => {
-      // Asked each time: the user can change the setting of the system while LU works.
+      // Asked each time: the user can change the setting of the system while PNY works.
       const still = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
       void setComputerSurface({ mode, active, focus, monitorId, still })
         .then((applied) => {
@@ -236,9 +236,9 @@ function useHandWatch(busy: boolean): void {
  * Everything computer control shows the user, mounted once for the whole
  * app.
  *
- * While it works, LU is not a window to work in: it is the small panel in
+ * While it works, PNY is not a window to work in: it is the small panel in
  * the corner of the display (ComputerSurface). Where the
- * window does not shrink, a bar in the main panel says that LU is
+ * window does not shrink, a bar in the main panel says that PNY is
  * controlling the computer and carries Stop.
  *
  * A question never stands at the top of the window any more. It stands
@@ -286,7 +286,7 @@ export function ComputerControlHost() {
   useSurface(busy)
   useHandWatch(busy)
   const lingering = useBarShown(!!session)
-  // The bar is for a system whose window stays a window while LU works: it
+  // The bar is for a system whose window stays a window while PNY works: it
   // carries Stop there. Where the window becomes the panel, the panel does.
   // A stop is told by the note above the input field (ComputerNote), everywhere.
   const keepsWindow = useComputerStore((s) => s.shrinks === false)
@@ -306,8 +306,8 @@ export function ComputerControlHost() {
           role="status"
           // Above every dialog (z-50) and not made inert by one (ui/Modal.tsx):
           // Stop must stay in reach whatever else is open.
-          data-lu-above-dialogs
-          className={`fixed ${placement.className} z-[60] rounded-lg lu-elevated px-3 py-2`}
+          data-pny-above-dialogs
+          className={`fixed ${placement.className} z-[60] rounded-lg pny-elevated px-3 py-2`}
           style={placement.style}
         >
           <div className="flex items-center gap-3">
@@ -317,7 +317,7 @@ export function ComputerControlHost() {
             </span>
             <MousePointerClick size={13} className="text-gray-500 shrink-0" />
             <p className="t-body text-gray-800 dark:text-gray-200 min-w-0 truncate">
-              LU is controlling this computer{currentApp ? <span className="text-gray-500 dark:text-gray-400"> in {currentApp}</span> : null}
+              PNY is controlling this computer{currentApp ? <span className="text-gray-500 dark:text-gray-400"> in {currentApp}</span> : null}
             </p>
             <BetaMark feature="computer-control" className="shrink-0" />
             <ToggleSwitch
@@ -332,7 +332,7 @@ export function ComputerControlHost() {
           {!prompt && (
             <p className={`${hintCls} mt-1`}>
               {autonomous
-                ? 'Autonomous for this session: LU asks only before sending, buying, deleting or changing permissions.'
+                ? 'Autonomous for this session: PNY asks only before sending, buying, deleting or changing permissions.'
                 : 'Supervised: you confirm every action.'}
               {stopShortcut ? ` Press ${stopShortcut} anywhere to stop` : ' Use Stop to end it'}
               {stopShortcut && pauseShortcut ? `, ${pauseShortcut} to pause.` : '.'}
@@ -357,7 +357,7 @@ export function ComputerControlHost() {
       {/* The view the user is in has no input field to put the question
           above (Settings, Models): it stands above the bottom edge instead. */}
       {prompt && surface === 'window' && noSlot && (
-        <div className="fixed z-[60] bottom-4 left-1/2 -translate-x-1/2 w-[min(92%,34rem)]" data-lu-above-dialogs data-testid="computer-question-fallback">
+        <div className="fixed z-[60] bottom-4 left-1/2 -translate-x-1/2 w-[min(92%,34rem)]" data-pny-above-dialogs data-testid="computer-question-fallback">
           <ComputerQuestion prompt={prompt} />
         </div>
       )}

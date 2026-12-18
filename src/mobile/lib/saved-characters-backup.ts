@@ -5,7 +5,7 @@
  * On Android a full phone can make the WebView drop all of IndexedDB at the
  * next start (mobile-docs/r35/n6b.md: "Creating DB ... since it was missing",
  * 24 of 25 runs). Chats, memories and documents come back from the native
- * backup. The saved characters (`lu-saved-characters`, photos) had none.
+ * backup. The saved characters (`pny-saved-characters`, photos) had none.
  *
  * What this does, on the phone only:
  *  - After every save and delete (lib/saved-characters.ts, mirror) the photos

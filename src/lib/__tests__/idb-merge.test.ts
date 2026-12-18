@@ -29,9 +29,9 @@ describe('mergeIdbStoreValue', () => {
 
   it('merges the Remote chats and memories by record and keeps the rest of the live state', () => {
     const live = wrap('chats', [rec('r1', 10)])
-    const out = JSON.parse(mergeIdbStoreValue('lu-mobile-remote', live, wrap('chats', [rec('r1', 20, 'newer')])))
+    const out = JSON.parse(mergeIdbStoreValue('pny-mobile-remote', live, wrap('chats', [rec('r1', 20, 'newer')])))
     expect(out.state).toEqual({ chats: [rec('r1', 20, 'newer')], other: 'live' })
-    const mem = JSON.parse(mergeIdbStoreValue('locally-uncensored-memory', wrap('entries', [rec('m', 1)]), wrap('entries', [rec('n', 2)])))
+    const mem = JSON.parse(mergeIdbStoreValue('pny-assistant-memory', wrap('entries', [rec('m', 1)]), wrap('entries', [rec('n', 2)])))
     expect(mem.state.entries.map((r: { id: string }) => r.id)).toEqual(['m', 'n'])
   })
 

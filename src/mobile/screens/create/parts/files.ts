@@ -48,8 +48,8 @@ export function saveName(kind: ResultKind, blobType: string, createdAt: number, 
   const stamp = Number.isFinite(d.getTime())
     ? `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`
     : 'result'
-  const tail = id.replace(/[^a-z0-9]/gi, '').slice(-6) || 'lu'
-  return { name: `lu-${stamp}-${tail}.${ext}`, mime }
+  const tail = id.replace(/[^a-z0-9]/gi, '').slice(-6) || 'pny'
+  return { name: `pny-${stamp}-${tail}.${ext}`, mime }
 }
 
 /** Where a result is saved: pictures and clips to Photos, sound and 3D models to Files. */

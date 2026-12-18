@@ -2,7 +2,7 @@
  * Check on the iPhone, round 22, N5: "Continue with Google" and "Continue
  * with GitHub" opened no browser. The provider page went through
  * `plugin:shell|open`, which starts a program, and an iPhone has none to
- * start. Now it goes through the plugin lu-native, two ways:
+ * start. Now it goes through the plugin pny-native, two ways:
  * the sign-in sheet of the system on iOS, the browser on Android.
  *
  * Run: npx vitest run src/lib/__tests__/phone-oauth-page.test.ts
@@ -17,15 +17,15 @@ const PAGE = 'https://auth.example.org/authorize?provider=google'
 
 describe('the provider page on a phone', () => {
   it('the scheme the sheet waits for is the one of the redirect, and the redirect did not move', () => {
-    expect(MOBILE_OAUTH_REDIRECT).toBe('lu://oauth/callback')
-    expect(OAUTH_CALLBACK_SCHEME).toBe('lu')
+    expect(MOBILE_OAUTH_REDIRECT).toBe('pny://oauth/callback')
+    expect(OAUTH_CALLBACK_SCHEME).toBe('pny')
   })
 
   it('iPhone: the sheet of the system, and the link it hands back', async () => {
-    const webAuth = vi.fn(async () => 'lu://oauth/callback?code=abc')
+    const webAuth = vi.fn(async () => 'pny://oauth/callback?code=abc')
     const openExternal = vi.fn(async () => {})
-    expect(await showPhoneOAuthPage(PAGE, { webAuth, openExternal })).toEqual({ kind: 'returned', url: 'lu://oauth/callback?code=abc' })
-    expect(webAuth).toHaveBeenCalledWith(PAGE, 'lu')
+    expect(await showPhoneOAuthPage(PAGE, { webAuth, openExternal })).toEqual({ kind: 'returned', url: 'pny://oauth/callback?code=abc' })
+    expect(webAuth).toHaveBeenCalledWith(PAGE, 'pny')
     // The app is not left: no browser on top of the sheet.
     expect(openExternal).not.toHaveBeenCalled()
   })
@@ -45,7 +45,7 @@ describe('the provider page on a phone', () => {
 
   it('an iOS app older than the command takes the browser of the system', async () => {
     const openExternal = vi.fn(async () => {})
-    for (const refusal of ['Command plugin:lu-native|web_auth not found', 'lu-native.web_auth not allowed. Command not allowed by ACL', 'unknown command web_auth']) {
+    for (const refusal of ['Command plugin:pny-native|web_auth not found', 'pny-native.web_auth not allowed. Command not allowed by ACL', 'unknown command web_auth']) {
       const webAuth = vi.fn(async () => { throw new Error(refusal) })
       expect(await showPhoneOAuthPage(PAGE, { webAuth, openExternal }), refusal).toEqual({ kind: 'opened' })
     }
@@ -64,10 +64,10 @@ describe('the provider page on a phone', () => {
     await expect(showPhoneOAuthPage(PAGE, { openExternal })).rejects.toThrow('No app on this phone can open this link.')
   })
 
-  it('the real bridge is what it takes when nobody hands one in: both doors are the ones of lu-native', () => {
+  it('the real bridge is what it takes when nobody hands one in: both doors are the ones of pny-native', () => {
     const code = readFileSync(join(__dirname, '..', 'phone-oauth-page.ts'), 'utf8')
-    expect(code).toContain("await import('./lu-native')")
-    const bridge = readFileSync(join(__dirname, '..', 'lu-native.ts'), 'utf8')
+    expect(code).toContain("await import('./pny-native')")
+    const bridge = readFileSync(join(__dirname, '..', 'pny-native.ts'), 'utf8')
     expect(bridge).toContain("call<{ cancelled?: boolean; url?: string } | null>('web_auth', { url, callbackScheme })")
     expect(bridge).toContain("await call('open_external', { url })")
   })

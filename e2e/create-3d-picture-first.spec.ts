@@ -116,7 +116,7 @@ async function bootInto3dText(page: Page, meshStatus: 'succeeded' | 'failed' = '
 
 test('Picture first is the default on the Text way, priced as picture plus model', async ({ page }) => {
   await bootInto3dText(page)
-  await expect(page.getByTestId('three-d-picture-first')).toHaveText('LU paints a picture first, then builds the model from it.')
+  await expect(page.getByTestId('three-d-picture-first')).toHaveText('PNY paints a picture first, then builds the model from it.')
   await page.screenshot({ path: test.info().outputPath('picture-first-ready.png') })
   const chip = page.locator('button[aria-haspopup="listbox"]').last()
   await expect(chip).toContainText('Picture first')

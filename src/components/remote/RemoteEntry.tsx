@@ -24,15 +24,15 @@ export function RemoteEntry() {
 
   return (
     <div data-testid="remote-entry" className="flex-1 flex flex-col items-center justify-center min-h-0 px-3 pb-4">
-      <div className="w-full max-w-[var(--lu-measure)] flex flex-col items-center text-center gap-2">
+      <div className="w-full max-w-[var(--pny-measure)] flex flex-col items-center text-center gap-2">
         <Radio size={20} className="text-gray-400" />
-        <h1 className="t-display text-gray-900 dark:text-gray-100">Use LU from your phone</h1>
+        <h1 className="t-display text-gray-900 dark:text-gray-100">Use PNY from your phone</h1>
         <p className="t-body text-gray-500 max-w-[44ch]">
           Your chats keep running on this computer. Start Remote, then scan the QR code with your phone.
         </p>
         {error && <p role="alert" className="t-micro text-red-500 max-w-[44ch] break-words">{error}</p>}
         {live ? (
-          <button onClick={() => useChatStore.getState().setActiveConversation(liveId)} className="lu-primary lu-control mt-1">
+          <button onClick={() => useChatStore.getState().setActiveConversation(liveId)} className="pny-primary pny-control mt-1">
             Open the live chat
           </button>
         ) : !activeModel ? (
@@ -41,17 +41,17 @@ export function RemoteEntry() {
             {cloud ? (
               <ModelSelector />
             ) : (
-              <button onClick={() => useUIStore.getState().setView('models')} className="lu-primary lu-control mt-1">
+              <button onClick={() => useUIStore.getState().setView('models')} className="pny-primary pny-control mt-1">
                 Pick a model
               </button>
             )}
           </>
         ) : (
           <div className="flex items-center gap-2 mt-1">
-            <button disabled={loading} onClick={() => start('lan')} title="Phone and computer on the same network" className="lu-primary lu-control inline-flex items-center gap-1.5">
+            <button disabled={loading} onClick={() => start('lan')} title="Phone and computer on the same network" className="pny-primary pny-control inline-flex items-center gap-1.5">
               <Wifi size={12} /> Same Wi-Fi
             </button>
-            <button disabled={loading} onClick={() => start('internet')} title="From anywhere, through an encrypted tunnel" className="lu-control inline-flex items-center gap-1.5">
+            <button disabled={loading} onClick={() => start('internet')} title="From anywhere, through an encrypted tunnel" className="pny-control inline-flex items-center gap-1.5">
               <Globe size={12} /> Over the internet
             </button>
           </div>

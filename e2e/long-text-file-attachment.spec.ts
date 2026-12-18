@@ -16,7 +16,7 @@ import { openNewChat } from './support/ui'
  *
  * Measured at the payload as well as on the screen.
  *
- * Run: CI=1 LU_E2E_PORT=5297 npx playwright test e2e/long-text-file-attachment.spec.ts
+ * Run: CI=1 PNY_E2E_PORT=5297 npx playwright test e2e/long-text-file-attachment.spec.ts
  */
 
 async function lastUserMessage(page: Page): Promise<string> {

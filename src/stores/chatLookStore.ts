@@ -8,11 +8,11 @@ import {
 
 /**
  * The chat look (lib/chat-look.ts), the reading zoom and the background
- * pictures per chat and per persona. Persisted as `lu-chat-look` and carried
+ * pictures per chat and per persona. Persisted as `pny-chat-look` and carried
  * by the store backup (lib/store-backup.ts STORE_KEYS).
  *
  * The pictures themselves are NOT in here: a background is a reference
- * (`lu-attachment:v1:<sha256>`) into the attachment store (native files on
+ * (`pny-attachment:v1:<sha256>`) into the attachment store (native files on
  * the desktop, IndexedDB in a browser), so a 400 kB JPEG never lands in
  * localStorage. Because the backup holds this store, the attachment garbage
  * collector (chat_attachments.rs) sees the reference and keeps the file.
@@ -60,7 +60,7 @@ export const useChatLookStore = create<ChatLookState>()(
       },
     }),
     {
-      name: 'lu-chat-look',
+      name: 'pny-chat-look',
       storage: safeJSONStorage(),
       partialize: (s) => ({ look: s.look, zoom: s.zoom, backgrounds: s.backgrounds }) as ChatLookState,
       merge: (persisted, current) => {

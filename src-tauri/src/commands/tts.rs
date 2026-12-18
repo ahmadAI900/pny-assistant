@@ -1,6 +1,6 @@
 //! Local neural Text-to-Speech via Piper (rhasspy/piper, `piper-tts` on PyPI).
 //!
-//! 100% local — no cloud. We shell out to the same Python LU installs
+//! 100% local — no cloud. We shell out to the same Python PNY installs
 //! faster-whisper into (ComfyUI venv → system Python) running the Piper CLI
 //! one-shot per utterance: `python -m piper -m voice.onnx -c voice.onnx.json
 //! -f out.wav` with the text on stdin. One-shot (vs a persistent server) costs
@@ -18,7 +18,7 @@ use tauri::{Manager, State};
 
 use crate::state::AppState;
 
-/// The default Piper voice LU downloads + speaks with. Medium-quality English,
+/// The default Piper voice PNY downloads + speaks with. Medium-quality English,
 /// ~63 MB. Files land in `<app_data>/piper_voices/`.
 pub const PIPER_VOICE: &str = "en_US-lessac-medium";
 
@@ -74,7 +74,7 @@ pub(crate) fn voice_is_complete_in(dir: &std::path::Path, voice: &str) -> bool {
 /// A139 (GitHub #321, Discussion #306): async plus `spawn_blocking`. As a
 /// plain command this ran on the main thread at every start (App.tsx asks
 /// once at boot), and without a Piper environment it went on to
-/// resolve_lu_python, which looked for ComfyUI on the whole disk and then
+/// resolve_pny_python, which looked for ComfyUI on the whole disk and then
 /// started Python. For that whole time the window took no input and the
 /// tray did not answer.
 #[tauri::command]
@@ -94,7 +94,7 @@ fn tts_status_blocking(
 ) -> Result<serde_json::Value, String> {
     let started = std::time::Instant::now();
     // A34: Piper's own environment first (install/piper_env.rs).
-    let python = crate::commands::install::piper_env::piper_python(|| crate::commands::install::resolve_lu_python(state));
+    let python = crate::commands::install::piper_env::piper_python(|| crate::commands::install::resolve_pny_python(state));
 
     let mut piper_importable = false;
     if !python.is_empty() && crate::python::is_real_python(&python) {
@@ -190,7 +190,7 @@ pub async fn download_voice(
     // the network and used to run on the Tauri MAIN thread, so the window was
     // frozen for the whole transfer.
     // A34: Piper's own environment first (install/piper_env.rs).
-    let python = crate::commands::install::piper_env::piper_python(|| crate::commands::install::resolve_lu_python(state.inner()));
+    let python = crate::commands::install::piper_env::piper_python(|| crate::commands::install::resolve_pny_python(state.inner()));
     if python.is_empty() || !crate::python::is_real_python(&python) {
         return Err("no_python: install Python first.".to_string());
     }
@@ -279,7 +279,7 @@ fn synthesize_blocking(
     };
 
     // A34: Piper's own environment first (install/piper_env.rs).
-    let python = crate::commands::install::piper_env::piper_python(|| crate::commands::install::resolve_lu_python(state.inner()));
+    let python = crate::commands::install::piper_env::piper_python(|| crate::commands::install::resolve_pny_python(state.inner()));
     if python.is_empty() || !crate::python::is_real_python(&python) {
         return Err("no_python: install Python first.".to_string());
     }
@@ -296,7 +296,7 @@ fn synthesize_blocking(
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_millis())
         .unwrap_or(0);
-    let out_wav = std::env::temp_dir().join(format!("lu-tts-{}.wav", stamp));
+    let out_wav = std::env::temp_dir().join(format!("pny-tts-{}.wav", stamp));
 
     let mut cmd = crate::python::python_command(&python);
     cmd.args([
@@ -457,7 +457,7 @@ pub async fn transcribe_external(
 /// localhost/private-IP block. The endpoint comes from the Settings UI (the
 /// user's own voice config), never from model output or chat content, so there
 /// is no attacker-controlled-URL vector — and pointing at a LOCAL engine
-/// (localhost:8880) is the entire point, exactly like LU's local Ollama /
+/// (localhost:8880) is the entire point, exactly like PNY's local Ollama /
 /// ComfyUI / LM Studio connections.
 #[tauri::command]
 pub async fn synthesize_external(
@@ -522,7 +522,7 @@ mod voice_completeness_tests {
     use std::fs;
 
     fn voices_dir(tag: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("lu-tts-test-{}-{}", tag, std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-tts-test-{}-{}", tag, std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).expect("mkdir");
         dir

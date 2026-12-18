@@ -1163,7 +1163,7 @@ function VoiceChip({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: panel.nachOben ? 4 : -4 }}
             transition={{ duration: 0.12 }}
-            className={cn('lu-elevated absolute left-0 z-50 w-72 rounded-lg p-1.5 space-y-1 overflow-y-auto scrollbar-thin', panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5')}
+            className={cn('pny-elevated absolute left-0 z-50 w-72 rounded-lg p-1.5 space-y-1 overflow-y-auto scrollbar-thin', panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5')}
           >
             {!makerOpen ? (
               <>
@@ -1412,7 +1412,7 @@ function MusicControls() {
             <Info size={12} /> How to
           </button>
           {!musicHowtoSeen && (
-            <span aria-hidden className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-lu-accent pointer-events-none" />
+            <span aria-hidden className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-pny-accent pointer-events-none" />
           )}
         </div>
       </div>
@@ -1591,7 +1591,7 @@ function LocalExtendControls() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: panel.nachOben ? 4 : -4 }}
               transition={{ duration: 0.12 }}
-              className={cn('lu-elevated absolute left-1/2 -translate-x-1/2 z-50 w-72 rounded-lg p-1 overflow-y-auto scrollbar-thin', panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5')}
+              className={cn('pny-elevated absolute left-1/2 -translate-x-1/2 z-50 w-72 rounded-lg p-1 overflow-y-auto scrollbar-thin', panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5')}
             >
               <button
                 onClick={() => inputRef.current?.click()}
@@ -1659,7 +1659,7 @@ function CloudExtendControls() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: panel.nachOben ? 4 : -4 }}
               transition={{ duration: 0.12 }}
-              className={cn('lu-elevated absolute left-1/2 -translate-x-1/2 z-50 w-72 rounded-lg p-1 overflow-y-auto scrollbar-thin', panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5')}
+              className={cn('pny-elevated absolute left-1/2 -translate-x-1/2 z-50 w-72 rounded-lg p-1 overflow-y-auto scrollbar-thin', panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5')}
             >
               {clips.length === 0 && (
                 <div className="t-control text-gray-500 px-2.5 py-2">
@@ -2113,7 +2113,7 @@ export function SwapControls({ oneClick, local }: {
             checked={consent}
             disabled={isGenerating}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-px h-3 w-3 shrink-0 accent-[var(--color-lu-accent)]"
+            className="mt-px h-3 w-3 shrink-0 accent-[var(--color-pny-accent)]"
           />
           <span>{SWAP_CONSENT_TEXT}</span>
         </label>

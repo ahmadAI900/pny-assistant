@@ -122,7 +122,7 @@ describe('remote line', () => {
       }
     }
     const offline = remoteLine('offline', '192.168.1.20:11435')
-    expect(remoteBoxText(offline, 'offline', null)).toBe('Check that the computer is on, that LU is open there and that both are on the same Wi-Fi. Then tap Try again.')
+    expect(remoteBoxText(offline, 'offline', null)).toBe('Check that the computer is on, that PNY is open there and that both are on the same Wi-Fi. Then tap Try again.')
     expect(remoteBoxText(offline, 'offline', '10/8/2026')).toMatch(/Then tap Try again\. Last reached 10\/8\/2026\.$/)
     // While it connects the box shows the address, without a stale "last reached".
     expect(remoteBoxText(remoteLine('connecting', 'studio.local'), 'connecting', 'yesterday')).toBe('studio.local')
@@ -311,6 +311,6 @@ describe('the price sheet names the model as the chat does (small iPhone, K11)',
     expect(chatModelLabel([], 'openai::Qwen3.5-2B-Q4_K_M')).toBe('Qwen 3.5 2B')
     const sheet = readFileSync(resolve(__dirname, '..', 'cloud', 'PriceSheet.tsx'), 'utf8')
     expect(sheet).toContain('{chatModelLabel(models, model.name)}')
-    expect(sheet).not.toContain("model.name.replace(/^lu-cloud::/, '')")
+    expect(sheet).not.toContain("model.name.replace(/^pny-cloud::/, '')")
   })
 })

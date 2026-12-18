@@ -1,6 +1,6 @@
 //! The plan against a real engine on a real card (3.0.8, A25).
 //!
-//! Ignored by default: it starts lu-llama-server once per case and needs the
+//! Ignored by default: it starts pny-llama-server once per case and needs the
 //! engine binary and models on disk. It works the plan out exactly as a start
 //! of the app does (`model_shape`, `plan_request`, `decide`, `server_args`),
 //! starts the engine with that argv, and puts three readings side by side:
@@ -12,10 +12,10 @@
 //!
 //! Run (Windows box, PowerShell):
 //!
-//!   $env:LU_LIVE_ENGINE = "C:\Program Files\Locally Uncensored\lu-llama-server.exe"
-//!   $env:LU_LIVE_MODELS = "C:\...\a.gguf;C:\...\b.gguf"
-//!   $env:LU_LIVE_CASES  = "8192:f16,16384:f16,65536:f16,8192:q8_0,65536:q8_0"
-//!   $env:LU_LIVE_OUT    = "C:\lu-work\a25\live.jsonl"
+//!   $env:PNY_LIVE_ENGINE = "C:\Program Files\PNY Assistant\pny-llama-server.exe"
+//!   $env:PNY_LIVE_MODELS = "C:\...\a.gguf;C:\...\b.gguf"
+//!   $env:PNY_LIVE_CASES  = "8192:f16,16384:f16,65536:f16,8192:q8_0,65536:q8_0"
+//!   $env:PNY_LIVE_OUT    = "C:\pny-work\a25\live.jsonl"
 //!   cargo test --release live_plan_against_the_real_engine -- --ignored --nocapture --test-threads 1
 
 use crate::commands::engine::{model_shape, plan_request, server_args, EngineTuning};
@@ -51,16 +51,16 @@ fn working_set(pid: u32) -> u64 {
 }
 
 #[test]
-#[ignore = "starts the real engine; set LU_LIVE_ENGINE and LU_LIVE_MODELS"]
+#[ignore = "starts the real engine; set PNY_LIVE_ENGINE and PNY_LIVE_MODELS"]
 fn live_plan_against_the_real_engine() {
-    let (Ok(engine), Ok(models)) = (std::env::var("LU_LIVE_ENGINE"), std::env::var("LU_LIVE_MODELS")) else {
-        eprintln!("LU_LIVE_ENGINE / LU_LIVE_MODELS not set, nothing to run");
+    let (Ok(engine), Ok(models)) = (std::env::var("PNY_LIVE_ENGINE"), std::env::var("PNY_LIVE_MODELS")) else {
+        eprintln!("PNY_LIVE_ENGINE / PNY_LIVE_MODELS not set, nothing to run");
         return;
     };
-    let cases = std::env::var("LU_LIVE_CASES").unwrap_or_else(|_| "8192:f16,16384:f16,65536:f16,8192:q8_0,65536:q8_0".into());
-    let out_path = std::env::var("LU_LIVE_OUT").ok();
+    let cases = std::env::var("PNY_LIVE_CASES").unwrap_or_else(|_| "8192:f16,16384:f16,65536:f16,8192:q8_0,65536:q8_0".into());
+    let out_path = std::env::var("PNY_LIVE_OUT").ok();
     let mut out = out_path.as_ref().map(|p| std::fs::OpenOptions::new().create(true).append(true).open(p).expect("output file"));
-    let port: u16 = std::env::var("LU_LIVE_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(18127);
+    let port: u16 = std::env::var("PNY_LIVE_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(18127);
     let windows = cfg!(target_os = "windows");
     let mac = cfg!(target_os = "macos");
     let engine_dir = std::path::Path::new(&engine).parent().map(|p| p.to_path_buf());

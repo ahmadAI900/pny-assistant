@@ -1,8 +1,8 @@
 /**
- * MiniMax H3 and FastH3 leave LU's offer (David, 21.11.2026). Their licenses
+ * MiniMax H3 and FastH3 leave PNY's offer (David, 21.11.2026). Their licenses
  * exclude the EU, the UK, South Korea and the USA, derivatives included.
  *
- * Two guards. LU fetches these files on no path: no catalog entry, no
+ * Two guards. PNY fetches these files on no path: no catalog entry, no
  * completion path, no search hit, no address a workflow declares. And a user
  * who already has them loses nothing: the files are recognised, named and run
  * through the same graphs.
@@ -63,7 +63,7 @@ function sourcesUnder(dir: string): string[] {
   })
 }
 
-describe('LU offers MiniMax H3 nowhere', () => {
+describe('PNY offers MiniMax H3 nowhere', () => {
   it('no bundle a list can show holds an H3 name, file or address', () => {
     for (const b of offered()) {
       expect(`${b.name} ${b.url ?? ''} ${b.workflow}`, b.name).not.toMatch(H3_TEXT)
@@ -132,7 +132,7 @@ describe('LU offers MiniMax H3 nowhere', () => {
       bytes: 10, format: 'api', nodes: [{ id: '1', type: 'UNETLoader', values: [FL2VA], note: false, off: false }],
       models: [{ name: FL2VA, directory: 'diffusion_models', hash: 'a'.repeat(64), hashType: 'sha256',
         url: `https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/${FL2VA}` }],
-      installed: { UNETLoader: { module: 'nodes', options: { unet_name: [] } } }, luPacks: [], registry: {},
+      installed: { UNETLoader: { module: 'nodes', options: { unet_name: [] } } }, pnyPacks: [], registry: {},
       catalog: () => null, source: { kind: 'civitai', host: 'civitai.com' },
     })
     const model = report.models.find((m) => m.name === FL2VA)!

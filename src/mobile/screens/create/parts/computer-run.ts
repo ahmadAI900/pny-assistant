@@ -1,6 +1,6 @@
 /**
  * "My computer" in Create: a job on the user's own computer, from the tap to
- * the result in the gallery (LU 3.0.7, PROTOKOLL 9).
+ * the result in the gallery (PNY 3.0.7, PROTOKOLL 9).
  *
  * What lives here, outside any page (a render takes minutes, the page may
  * be gone meanwhile):
@@ -64,7 +64,7 @@ export function checkComputerPrompt(text: string): PromptVerdict {
 
 // ── the job book ─────────────────────────────────────────────────
 
-export const COMPUTER_JOBS_KEY = 'lu-computer-create-jobs'
+export const COMPUTER_JOBS_KEY = 'pny-computer-create-jobs'
 const BOOK_CAP = 12
 
 export interface ComputerBookEntry {
@@ -166,7 +166,7 @@ let landedHook: ((info: { media: ComputerMedia; ids: string[]; prompt: string })
 export interface ComputerRunDeps {
   channel: () => DesktopChannel | null
   notify?: (text: string, tone?: 'error') => void
-  /** A17: every finished job whose results are on the phone (for "Render ready" while LU is away). */
+  /** A17: every finished job whose results are on the phone (for "Render ready" while PNY is away). */
   landed?: (info: { media: ComputerMedia; ids: string[]; prompt: string }) => void
   pollMs?: number
 }

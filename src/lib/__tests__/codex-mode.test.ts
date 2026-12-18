@@ -100,29 +100,29 @@ describe('switch point 3: the read-only chain', () => {
 })
 
 // 2026-08-22, replacing G15a: the cloud arm is the user's opt-in, not a
-// fourth mode. Off by default, so lu-cloud goes through the same three modes a
+// fourth mode. Off by default, so pny-cloud goes through the same three modes a
 // local provider does.
 describe('the cloud shell gate is an opt-in, not a fourth mode', () => {
   it('THE DECISION: Bypass on a cloud model runs unattended, like Bypass on a local one', () => {
-    expect(knobs('bypass', { codexConfirmShell: false }, 'lu-cloud').confirmExec).toBe(false)
-    expect(knobs('bypass', { codexConfirmShell: true }, 'lu-cloud').confirmExec).toBe(false)
+    expect(knobs('bypass', { codexConfirmShell: false }, 'pny-cloud').confirmExec).toBe(false)
+    expect(knobs('bypass', { codexConfirmShell: true }, 'pny-cloud').confirmExec).toBe(false)
   })
-  it.each(CODEX_MODES)('%s treats lu-cloud exactly like ollama while the opt-in is off', (mode) => {
-    expect(knobs(mode, { codexConfirmShell: false }, 'lu-cloud').confirmExec)
+  it.each(CODEX_MODES)('%s treats pny-cloud exactly like ollama while the opt-in is off', (mode) => {
+    expect(knobs(mode, { codexConfirmShell: false }, 'pny-cloud').confirmExec)
       .toBe(knobs(mode, { codexConfirmShell: false }, 'ollama').confirmExec)
   })
   it('negative control: Ask still asks on a cloud model, because Ask means ask', () => {
-    expect(knobs('ask', { codexConfirmShell: false }, 'lu-cloud').confirmExec).toBe(true)
+    expect(knobs('ask', { codexConfirmShell: false }, 'pny-cloud').confirmExec).toBe(true)
   })
-  it.each(CODEX_MODES)('%s confirms on lu-cloud once the user opts in, Bypass included', (mode) => {
-    expect(knobs(mode, { codexConfirmShell: false, codexCloudConfirmOptIn: true }, 'lu-cloud').confirmExec).toBe(true)
+  it.each(CODEX_MODES)('%s confirms on pny-cloud once the user opts in, Bypass included', (mode) => {
+    expect(knobs(mode, { codexConfirmShell: false, codexCloudConfirmOptIn: true }, 'pny-cloud').confirmExec).toBe(true)
   })
   it('negative control: opting in never gates a local provider', () => {
     expect(knobs('bypass', { codexConfirmShell: false, codexCloudConfirmOptIn: true }, 'ollama').confirmExec).toBe(false)
     expect(knobs('plan', { codexConfirmShell: false, codexCloudConfirmOptIn: true }, 'ollama').confirmExec).toBe(false)
   })
   it('an undefined value from an older profile counts as not opted in', () => {
-    expect(codexModeKnobs({ mode: 'bypass', settings: {}, providerId: 'lu-cloud' }).confirmExec).toBe(false)
+    expect(codexModeKnobs({ mode: 'bypass', settings: {}, providerId: 'pny-cloud' }).confirmExec).toBe(false)
   })
 })
 
@@ -131,7 +131,7 @@ describe('the preset never writes anything', () => {
     const settings = { ...SETTINGS, codexConfirmShell: true, codexReviewMode: false }
     const before = JSON.stringify(settings)
     for (const mode of CODEX_MODES) {
-      codexModeKnobs({ mode, settings, providerId: 'lu-cloud', readOnlyTurn: false })
+      codexModeKnobs({ mode, settings, providerId: 'pny-cloud', readOnlyTurn: false })
     }
     expect(JSON.stringify(settings)).toBe(before)
   })

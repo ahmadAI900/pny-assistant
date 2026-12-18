@@ -66,11 +66,11 @@ mod tests {
     fn only_the_fields_of_the_hint_leave_this_file() {
         let v = slim(&serde_json::json!({
             "tag_name": "v3.1.3", "draft": false, "prerelease": false, "body": "the notes", "author": { "login": "x" },
-            "assets": [{ "name": "LU-3.1.3-Android.apk", "digest": "sha256:ab", "browser_download_url": "https://github.com/a", "uploader": {} }],
+            "assets": [{ "name": "PNY-3.1.3-Android.apk", "digest": "sha256:ab", "browser_download_url": "https://github.com/a", "uploader": {} }],
         }));
         assert_eq!(v["tag"], "v3.1.3");
         assert!(v.get("body").is_none() && v.get("author").is_none());
-        assert_eq!(v["assets"][0], serde_json::json!({ "name": "LU-3.1.3-Android.apk", "digest": "sha256:ab", "url": "https://github.com/a" }));
+        assert_eq!(v["assets"][0], serde_json::json!({ "name": "PNY-3.1.3-Android.apk", "digest": "sha256:ab", "url": "https://github.com/a" }));
     }
 
     #[test]

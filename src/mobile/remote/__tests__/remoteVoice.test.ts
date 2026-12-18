@@ -154,6 +154,6 @@ describe('the page in the phone browser keeps to the same', () => {
 
   it('says why the microphone does not open over the plain Wi-Fi address', () => {
     expect(client).toMatch(/window\.isSecureContext/)
-    expect(client).toMatch(/insecure: '[^']*secure page[^']*LU app[^']*'/)
+    expect(client).toMatch(/insecure: '[^']*secure page[^']*PNY app[^']*'/)
   })
 })

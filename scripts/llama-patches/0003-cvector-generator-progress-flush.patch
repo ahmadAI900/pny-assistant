@@ -4,7 +4,7 @@
              tokens_to_str(ctx, t.tokens_pos.cbegin(), t.tokens_pos.cend()).c_str(),
              tokens_to_str(ctx, t.tokens_neg.cbegin(), t.tokens_neg.cend()).c_str(),
              (int) t.max_seq_len);
-+        // LU: the app reads this line for progress and time left; over a
++        // PNY: the app reads this line for progress and time left; over a
 +        // pipe stdout is fully buffered and the lines came only in batches.
 +        fflush(stdout);
  

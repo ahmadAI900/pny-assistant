@@ -4,7 +4,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
 import { openNewChat } from './support/ui'
 
 /**
- * 3.1.8 A/B/C, the pictures for the handover (LU_SHOTS_OUT=<folder>).
+ * 3.1.8 A/B/C, the pictures for the handover (PNY_SHOTS_OUT=<folder>).
  *
  * A: the pill "Only in this folder" / "Whole computer", a click flips it.
  * B: a stopped step with its line and the two buttons, each clicked once with
@@ -16,7 +16,7 @@ import { openNewChat } from './support/ui'
  * chat's folders, and the system windows of Rust are not there (a grant is
  * answered yes). The real Rust gates are tested in Rust and on the machines.
  */
-const OUT = process.env.LU_SHOTS_OUT ?? ''
+const OUT = process.env.PNY_SHOTS_OUT ?? ''
 const OUTSIDE = '/Users/e2e/Documents/notes.txt'
 const STEP = `echo hello > ${OUTSIDE}`
 
@@ -50,7 +50,7 @@ function backendInit(init: { mode: 'off' | 'workspace'; support: string }) {
         ;(w.__E2E_TOOL_CALLS__ ??= []).push({ cmd, command: args?.command })
         return Promise.resolve({
           stdout: '',
-          stderr: "PermissionError: [Errno 1] Operation not permitted: '/Users/e2e/Desktop/report.txt'\n[LU sandbox] This command ran in the agent sandbox: it may write only in the agent's folder, and key, token and browser folders are closed. If the sandbox blocked it, the setting is in Settings > Agent > Agent Permissions > Agent works only in its folder (sandbox).",
+          stderr: "PermissionError: [Errno 1] Operation not permitted: '/Users/e2e/Desktop/report.txt'\n[PNY sandbox] This command ran in the agent sandbox: it may write only in the agent's folder, and key, token and browser folders are closed. If the sandbox blocked it, the setting is in Settings > Agent > Agent Permissions > Agent works only in its folder (sandbox).",
           exitCode: 1, timedOut: false, sandboxBlocked: true,
         })
       }
@@ -81,7 +81,7 @@ async function boot(page: Page, opts: { mode: 'off' | 'workspace'; support?: str
   await page.addInitScript(backendInit, { mode: opts.mode, support: opts.support ?? 'seatbelt' })
   await seedOnboardingDone(page)
   await page.addInitScript(() => {
-    window.localStorage.setItem('locally-uncensored-permissions', JSON.stringify({
+    window.localStorage.setItem('pny-assistant-permissions', JSON.stringify({
       state: {
         globalPermissions: { filesystem: 'auto', terminal: 'auto', desktop: 'auto', web: 'auto', system: 'auto', image: 'auto', video: 'auto', workflow: 'auto' },
         conversationOverrides: {}, perToolOverrides: {}, modeScope: 'agent',

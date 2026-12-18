@@ -21,7 +21,7 @@ function composer(onSend: (text: string) => void = () => {}) {
   const view = render(
     <ChatInput onSend={(text) => onSend(text)} onStop={() => {}} isGenerating={false} modelReady={() => true} />,
   )
-  return view.container.querySelector('textarea[data-lu-composer]') as HTMLTextAreaElement
+  return view.container.querySelector('textarea[data-pny-composer]') as HTMLTextAreaElement
 }
 
 /** Type one character at a time at the end of the field, as a keyboard does. */

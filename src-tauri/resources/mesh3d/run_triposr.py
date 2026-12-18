@@ -1,8 +1,8 @@
-"""LU's own runner of TripoSR: one picture in, one GLB with vertex colours out.
+"""PNY's own runner of TripoSR: one picture in, one GLB with vertex colours out.
 
 The app starts this once per model (`src-tauri/src/commands/mesh3d.rs`) with
-`python -I -u run_triposr.py --lu-mesh3d-job <job.json>` and reads what it says
-on stdout: lines that begin with `LU-MESH3D `, each a JSON object with a
+`python -I -u run_triposr.py --pny-mesh3d-job <job.json>` and reads what it says
+on stdout: lines that begin with `PNY-MESH3D `, each a JSON object with a
 `phase` (load, shape, paint, save, done, error, note, beat) and, for shape, a
 `fraction` from 0 to 1.
 
@@ -15,7 +15,7 @@ commit, see mesh3d.rs):
    `skimage.measure.marching_cubes`. The surface itself is extracted below
    with scikit-image directly, so the progress can be told.
 2. `rembg` is imported at module level by `tsr/utils.py` and downloads a model
-   of its own on first use. LU cuts the object out with Apple's Vision before
+   of its own on first use. PNY cuts the object out with Apple's Vision before
    this runs, so a stand-in is put in its place that refuses to work.
 3. The DINO image encoder reads its `config.json` from the hub at start
    (`tsr/models/tokenizers/image.py`). The app downloads that file at a fixed
@@ -27,7 +27,7 @@ commit, see mesh3d.rs):
 The weights are read with `torch.load(..., weights_only=True)`: a checkpoint
 that holds anything but tensors is refused instead of run.
 
-`--lu-mesh3d-selftest <out.glb>` runs the same surface, colour and GLB code on
+`--pny-mesh3d-selftest <out.glb>` runs the same surface, colour and GLB code on
 a small sphere without the model, and imports TripoSR with the stand-ins. The
 install uses it to prove the venv.
 """
@@ -41,9 +41,9 @@ import time
 import traceback
 import types
 
-PREFIX = "LU-MESH3D "
-JOB_FLAG = "--lu-mesh3d-job"
-SELFTEST_FLAG = "--lu-mesh3d-selftest"
+PREFIX = "PNY-MESH3D "
+JOB_FLAG = "--pny-mesh3d-job"
+SELFTEST_FLAG = "--pny-mesh3d-selftest"
 
 DINO_REPO = "facebook/dino-vitb16"
 
@@ -103,7 +103,7 @@ def start_heartbeat(every=BEAT_SECONDS):
             del frame
             say(phase="beat", step=STEP["name"], seconds=round(time.monotonic() - STEP["since"]), at=at)
 
-    threading.Thread(target=beat, name="lu-mesh3d-heartbeat", daemon=True).start()
+    threading.Thread(target=beat, name="pny-mesh3d-heartbeat", daemon=True).start()
     return done
 
 
@@ -156,7 +156,7 @@ def install_stand_ins():
     sys.modules["torchmcubes"] = mc
 
     def no_rembg(*_args, **_kwargs):
-        raise RuntimeError("LU cuts the object out with Vision before the run; rembg is not used")
+        raise RuntimeError("PNY cuts the object out with Vision before the run; rembg is not used")
 
     rembg = types.ModuleType("rembg")
     rembg.remove = no_rembg

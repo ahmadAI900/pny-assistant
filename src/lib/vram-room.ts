@@ -13,10 +13,10 @@
  *   - `makeRoomForChat`: before a chat with an Ollama or LM Studio model that
  *     is not loaded yet. Those two load by themselves, and what does not fit
  *     next to ComfyUI's cached checkpoint or an idle LU Engine went to the
- *     processor without a word. LU frees the others first, but only when the
+ *     processor without a word. PNY frees the others first, but only when the
  *     model would not fit beside them.
  *
- * Nothing here ends a program that is not LU's.
+ * Nothing here ends a program that is not PNY's.
  */
 import { backendCall, isTauri } from '../api/backend'
 import { useSettingsStore } from '../stores/settingsStore'
@@ -149,14 +149,14 @@ function list(names: string[]): string {
 }
 
 /**
- * The sentence that goes with "it does not fit": what LU already freed and
+ * The sentence that goes with "it does not fit": what PNY already freed and
  * what other programs still hold. Null when there is nothing to say. The same
  * words as the engine's own advice (vram_room.rs, `room_sentence`).
  *
  * `keptAnswering`: the chat model that is answering was kept on purpose (the
  * agent's "free the graphics memory"). What is still in use then is that
  * model and the other programs together, and saying "other programs hold
- * 13 GB, close a browser" would blame the browser for LU's own model (found on
+ * 13 GB, close a browser" would blame the browser for PNY's own model (found on
  * the RTX 5080, 28.11.2026).
  */
 export function roomSentence(room: RoomReply | null, unified = false, keptAnswering = false): string | null {
@@ -165,7 +165,7 @@ export function roomSentence(room: RoomReply | null, unified = false, keptAnswer
   const names = room.offloaded.map((k) => LABEL[k]).filter((n): n is string => !!n)
   if (names.length > 0) {
     const gained = room.freeBeforeMib != null && room.freeAfterMib != null ? room.freeAfterMib - room.freeBeforeMib : 0
-    parts.push(`LU already unloaded ${list(names)}${gained >= 100 ? `, which freed ${vramGb(gained)}` : ''}.`)
+    parts.push(`PNY already unloaded ${list(names)}${gained >= 100 ? `, which freed ${vramGb(gained)}` : ''}.`)
   }
   const others = room.heldByOthersMib ?? 0
   if (others >= ORDINARY_DESKTOP_MIB) {
@@ -191,7 +191,7 @@ export function chatModelNeedMib(sizeBytes: number): number {
 }
 
 export interface ChatRoomDeps {
-  /** False where LU cannot free anything (the web, a phone, a remote backend). */
+  /** False where PNY cannot free anything (the web, a phone, a remote backend). */
   canFree: () => boolean
   /** Names of the models the backend has loaded; a throw means "unknown". */
   loaded: () => Promise<string[]>
@@ -203,7 +203,7 @@ export interface ChatRoomDeps {
 }
 
 /** What the last chat that had to make room was told, by backend. Read by the
- *  first-wait hint, so "partly on the CPU" can say what LU already did. */
+ *  first-wait hint, so "partly on the CPU" can say what PNY already did. */
 const lastRoom = new Map<string, { model: string; sentence: string | null; unified: boolean }>()
 
 export function lastChatRoomSentence(backend: 'ollama' | 'lmstudio', model: string): string | null {
@@ -259,7 +259,7 @@ export async function makeRoomForChat(
   }
 }
 
-/** `exclusiveVramMode: 'never'`: the person opted out of LU moving models. */
+/** `exclusiveVramMode: 'never'`: the person opted out of PNY moving models. */
 export function vramJugglingOff(): boolean {
   try {
     return useSettingsStore.getState().settings.exclusiveVramMode === 'never'

@@ -39,7 +39,7 @@ export function httpStatusOf(err: unknown): number {
  * 401 depends on WHOSE credential it is. For a provider the user configured
  * with an API key, a refusal is final until they fix the key. LU Cloud does
  * not work that way: its bearer is a Supabase access token that lives about an
- * hour and is re-minted per call by LuCloudProvider.delegate(), so a 401 in
+ * hour and is re-minted per call by PnyCloudProvider.delegate(), so a 401 in
  * the middle of a long agent run usually means nothing worse than "that token
  * just aged out". The retry calls delegate() again, getSession() hands back a
  * fresh token, and the user never learns it happened. Treating it as terminal
@@ -128,6 +128,6 @@ export function isTerminalModelError(err: unknown): boolean {
   if (e?.code === FIRST_REPLY_TIMEOUT) return true
   const status = httpStatusOf(err)
   if (status === 429 || status === 408) return false
-  if (status === 401 && e?.provider === 'lu-cloud') return false
+  if (status === 401 && e?.provider === 'pny-cloud') return false
   return status >= 400 && status < 500
 }

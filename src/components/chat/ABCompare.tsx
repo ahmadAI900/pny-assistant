@@ -17,7 +17,7 @@ export function ABCompare() {
     setModelA, setModelB, setComparing, reset,
   } = useCompareStore()
   // appMode-filtered view (useModels choke point) — the raw store keeps the
-  // full list, which leaked paid lu-cloud models into Local mode (and local
+  // full list, which leaked paid pny-cloud models into Local mode (and local
   // models into Cloud mode) in the Compare pickers.
   const { models } = useModels()
   const textModels = models.filter(m => m.type === 'text')
@@ -110,7 +110,7 @@ export function ABCompare() {
           <div className="px-3 py-1.5 border-b border-white/5 flex items-center justify-between">
             <span className="t-micro font-medium text-red-400">{modelA ? displayModelName(modelA) : 'Select Model A'}</span>
             {statsA && (
-              <div className="flex items-center gap-2 text-[0.5rem] text-gray-500 lu-hud-num">
+              <div className="flex items-center gap-2 text-[0.5rem] text-gray-500 pny-hud-num">
                 <span className="flex items-center gap-0.5"><Zap size={8} />{statsA.tokensPerSec.toFixed(1)} t/s</span>
                 <span className="flex items-center gap-0.5"><Clock size={8} />{(statsA.timeMs / 1000).toFixed(1)}s</span>
                 <span className="flex items-center gap-0.5"><Hash size={8} />{statsA.tokens}</span>
@@ -142,7 +142,7 @@ export function ABCompare() {
           <div className="px-3 py-1.5 border-b border-white/5 flex items-center justify-between">
             <span className="t-micro font-medium text-blue-400">{modelB ? displayModelName(modelB) : 'Select Model B'}</span>
             {statsB && (
-              <div className="flex items-center gap-2 text-[0.5rem] text-gray-500 lu-hud-num">
+              <div className="flex items-center gap-2 text-[0.5rem] text-gray-500 pny-hud-num">
                 <span className="flex items-center gap-0.5"><Zap size={8} />{statsB.tokensPerSec.toFixed(1)} t/s</span>
                 <span className="flex items-center gap-0.5"><Clock size={8} />{(statsB.timeMs / 1000).toFixed(1)}s</span>
                 <span className="flex items-center gap-0.5"><Hash size={8} />{statsB.tokens}</span>

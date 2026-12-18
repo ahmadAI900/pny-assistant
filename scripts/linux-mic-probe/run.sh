@@ -32,7 +32,7 @@ pactl set-default-source sine
 echo "pulse default source: $(pactl info | sed -n 's/^Default Source: //p')"
 export WEBKIT_DISABLE_COMPOSITING_MODE=1
 
-for c in "stock lu" "settings lu" "lu lu" "lu foreign"; do
+for c in "stock pny" "settings pny" "pny pny" "pny foreign"; do
   set -- $c
   out=$(dbus-run-session -- timeout 60 "$BIN" "$1" "$2" 2>/tmp/probe-err.log | grep '^RESULT' || true)
   echo "CASE mode=$1 page=$2 -> ${out:-no RESULT line}"

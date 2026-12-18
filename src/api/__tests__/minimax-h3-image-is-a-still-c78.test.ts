@@ -60,9 +60,9 @@ describe('MiniMax H3 Image is a still model', () => {
     expect(models[0].type).toBe('minimaxh3')
   })
 
-  // 3.1.3: LU builds the graph itself (minimax-h3-image-builtin.test.ts). An
+  // 3.1.3: PNY builds the graph itself (minimax-h3-image-builtin.test.ts). An
   // older ComfyUI without the node gets the update sentence.
-  it('LU\'s own builder runs it from ComfyUI 0.45.0 and asks an older one to update', () => {
+  it('PNY\'s own builder runs it from ComfyUI 0.45.0 and asks an older one to update', () => {
     const base = { loaders: ['UNETLoader', 'CLIPLoader', 'VAELoader', 'CheckpointLoaderSimple'], samplers: ['KSampler'], latentInit: [] as string[], textEncoders: [], decoders: [], savers: [], motion: [], other: [] }
     const old = determineStrategy('minimaxh3image', false, base as never, {} as never)
     expect(old).toEqual({ strategy: 'unavailable', reason: MINIMAX_H3_IMAGE_NEEDS_UPDATE })

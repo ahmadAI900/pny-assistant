@@ -4,7 +4,7 @@ Plays recorded speech into the sidecar over the same wire the webview uses
 (protobuf frames on the WebSocket, RTVI messages inside), answers tool calls
 like the app's bridge does, and prints the latency of every stage.
 
-    python tests/e2e_client.py --port 47731 --token-env LU_VOICE_TOKEN \
+    python tests/e2e_client.py --port 47731 --token-env PNY_VOICE_TOKEN \
         --llm-base-url http://127.0.0.1:11434/v1 --llm-model <model> \
         --wav question_with_tool.wav --wav plain_question.wav --barge-in interrupt.wav
 
@@ -166,7 +166,7 @@ def report_turn(c: Client, label: str, end: float) -> dict:
 async def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--port", type=int, required=True)
-    p.add_argument("--token-env", default="LU_VOICE_TOKEN")
+    p.add_argument("--token-env", default="PNY_VOICE_TOKEN")
     p.add_argument("--llm-base-url", required=True)
     p.add_argument("--llm-model", required=True)
     p.add_argument("--llm-extra", default="{}")

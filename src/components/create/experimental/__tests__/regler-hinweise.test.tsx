@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 /**
- * B50 (Discord, 30.10.2026): a character trained in LU came out as noise with
+ * B50 (Discord, 30.10.2026): a character trained in PNY came out as noise with
  * a checker pattern. The picture's own workflow said why: CFG 30 and the LoRA
- * at 2.0, both turned up by hand. Nothing in LU said that this breaks Z-Image.
+ * at 2.0, both turned up by hand. Nothing in PNY said that this breaks Z-Image.
  * Now a short note stands next to the slider, with the range that works. It
  * never blocks (David, 30.10.2026).
  *

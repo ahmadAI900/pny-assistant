@@ -9,7 +9,7 @@ function conv(id: string, over: Partial<Conversation> = {}): Conversation {
     messages: [],
     model: 'llama3',
     systemPrompt: '',
-    mode: 'lu',
+    mode: 'pny',
     createdAt: 1,
     updatedAt: 1,
     personaEnabled: false,
@@ -58,7 +58,7 @@ describe('chat backup parse', () => {
 
   it('serializeAllConversations stamps a versioned bundle', () => {
     const bundle = JSON.parse(serializeAllConversations([conv('a')]))
-    expect(bundle.app).toBe('locally-uncensored')
+    expect(bundle.app).toBe('pny-assistant')
     expect(bundle.kind).toBe('chat-export')
     expect(bundle.version).toBe(1)
     expect(bundle.count).toBe(1)

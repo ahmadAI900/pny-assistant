@@ -1,7 +1,7 @@
 ; Guard rail for a Windows productName change, dormant today.
 ;
-; tauri.windows.conf.json deliberately pins productName to "Locally Uncensored"
-; (only the window title says "LU") because the stock NSIS template discovers a
+; tauri.windows.conf.json deliberately pins productName to "PNY Assistant"
+; (only the window title says "PNY") because the stock NSIS template discovers a
 ; previous install ONLY under the CURRENT product name's registry key. If a
 ; future release ever ships a different Windows productName without migration,
 ; every updating user ends up with TWO entries in Apps & Features and stale
@@ -13,13 +13,13 @@
 ; install and removes it silently before the new files land. The old
 ; uninstaller only deletes app data when its confirm-page checkbox is ticked -
 ; that page never shows in silent mode - so chats, settings, and models under
-; the com.purpledoubled.locally-uncensored app-data folders survive untouched
+; the com.purpledoubled.pny-assistant app-data folders survive untouched
 ; (the bundle identifier must never change).
 
-!macro LU_REMOVE_OLD_NSIS ROOT
+!macro PNY_REMOVE_OLD_NSIS ROOT
   ClearErrors
-  ReadRegStr $R7 ${ROOT} "Software\Microsoft\Windows\CurrentVersion\Uninstall\Locally Uncensored" "UninstallString"
-  ReadRegStr $R8 ${ROOT} "Software\Microsoft\Windows\CurrentVersion\Uninstall\Locally Uncensored" "InstallLocation"
+  ReadRegStr $R7 ${ROOT} "Software\Microsoft\Windows\CurrentVersion\Uninstall\PNY Assistant" "UninstallString"
+  ReadRegStr $R8 ${ROOT} "Software\Microsoft\Windows\CurrentVersion\Uninstall\PNY Assistant" "InstallLocation"
   ${If} $R7 != ""
     ; both values are written quoted by the old installer - strip the quotes
     StrCpy $R9 $R7 1
@@ -43,9 +43,9 @@
     ; stop it and its children (sidecars) so no file stays locked. Older
     ; releases shipped the exe under the cargo name, newer ones under the
     ; product name - kill both spellings.
-    nsExec::Exec '"$SYSDIR\taskkill.exe" /F /T /IM "locally-uncensored.exe"'
+    nsExec::Exec '"$SYSDIR\taskkill.exe" /F /T /IM "pny-assistant.exe"'
     Pop $R9
-    nsExec::Exec '"$SYSDIR\taskkill.exe" /F /T /IM "Locally Uncensored.exe"'
+    nsExec::Exec '"$SYSDIR\taskkill.exe" /F /T /IM "PNY Assistant.exe"'
     Pop $R9
 
     ${If} ${FileExists} "$R7"
@@ -56,7 +56,7 @@
         Delete "$R7"
         ; only remove the folder when it really is the old install dir
         StrCpy $R9 $R8 "" -18
-        ${If} $R9 == "Locally Uncensored"
+        ${If} $R9 == "PNY Assistant"
           RMDir /r "$R8"
         ${EndIf}
       ${Else}
@@ -67,8 +67,8 @@
     ${EndIf}
 
     ; belt and braces - harmless when the uninstaller already cleaned these
-    DeleteRegKey ${ROOT} "Software\Microsoft\Windows\CurrentVersion\Uninstall\Locally Uncensored"
-    DeleteRegKey ${ROOT} "Software\PurpleDoubleD\Locally Uncensored"
+    DeleteRegKey ${ROOT} "Software\Microsoft\Windows\CurrentVersion\Uninstall\PNY Assistant"
+    DeleteRegKey ${ROOT} "Software\PurpleDoubleD\PNY Assistant"
     DeleteRegKey /ifempty ${ROOT} "Software\PurpleDoubleD"
   ${EndIf}
 !macroend
@@ -76,7 +76,7 @@
 ; Free the bundled engine before the new files land. Live in EVERY build.
 ;
 ; A user, 2026-08-10: the update stopped at "Error opening file for
-; writing: D:\Locally Uncensored\llama-server.exe" with Abort, Retry, Ignore.
+; writing: D:\PNY Assistant\llama-server.exe" with Abort, Retry, Ignore.
 ; The sidecar is our own (externalBin), and Windows locks a running
 ; image against writes, so the copy cannot succeed while it lives. Rust kills it
 ; on every orderly exit (state.rs shutdown_subprocesses), which is exactly why
@@ -109,10 +109,10 @@
 ; and Ignore leaves the new app running last release's engine. The leftover is
 ; swept at the start of the next install.
 ; The file name is a parameter since GitHub #120 renamed the sidecar to
-; lu-llama-server.exe. An update coming from 2.6.6 or older still finds the old
+; pny-llama-server.exe. An update coming from 2.6.6 or older still finds the old
 ; llama-server.exe in the install folder, possibly with a live process on it,
 ; so both names get freed and the one we no longer ship gets swept away.
-!macro LU_FREE_SIDECAR EXE
+!macro PNY_FREE_SIDECAR EXE
   Push $R3
   Push $R4
   Push $R9
@@ -147,8 +147,8 @@
 ; What 2.6.6 and older left behind. We do not ship this file any more, so it is
 ; freed for the same reason (a live orphan would keep answering on our port)
 ; and then removed rather than left as a 3 GB stranger in the install folder.
-!macro LU_SWEEP_OLD_SIDECAR
-  !insertmacro LU_FREE_SIDECAR "llama-server.exe"
+!macro PNY_SWEEP_OLD_SIDECAR
+  !insertmacro PNY_FREE_SIDECAR "llama-server.exe"
   Delete "$INSTDIR\llama-server.exe"
   Delete "$INSTDIR\llama-server.exe.old"
 !macroend
@@ -181,7 +181,7 @@
 ; A file that is still locked is skipped by RMDir without an error, which is
 ; the right outcome: one leftover chunk is harmless, and the next install
 ; sweeps it.
-!macro LU_SWEEP_OLD_FRONTEND
+!macro PNY_SWEEP_OLD_FRONTEND
   ${If} ${FileExists} "$INSTDIR\_up_\dist\index.html"
     RMDir /r "$INSTDIR\_up_\dist"
   ${EndIf}
@@ -194,17 +194,17 @@
 ; ggml-vulkan.dll of 3.1.2 stopped on every model with GPU layers. Between the
 ; two llama.cpp pins ggml renumbered its operations, so the halves misread each
 ; other. An update copies over the old install file by file (Tauri's template
-; skips the uninstall in update mode) and frees nothing but lu-llama-server.exe
+; skips the uninstall in update mode) and frees nothing but pny-llama-server.exe
 ; first. Whatever still holds a library at that moment keeps the old copy in
 ; place without a word.
 ;
 ; So after our own processes are gone, a library that still does not open for
-; writing is moved aside the same way LU_FREE_SIDECAR moves the exe: Windows
+; writing is moved aside the same way PNY_FREE_SIDECAR moves the exe: Windows
 ; refuses to write a mapped image but lets it be renamed. The new copy then
 ; lands under the real name, and the engine never mixes two releases. The
 ; leftovers are swept here at the next install and by the uninstaller. Only the
 ; names llama.cpp gives its libraries, never *.dll.
-!macro LU_SET_ASIDE_LOCKED PATTERN
+!macro PNY_SET_ASIDE_LOCKED PATTERN
   Push $R3
   Push $R5
   Push $R6
@@ -228,53 +228,53 @@
   Pop $R3
 !macroend
 
-!macro LU_FREE_ENGINE_LIBRARIES
-  !insertmacro LU_SET_ASIDE_LOCKED "ggml*.dll"
-  !insertmacro LU_SET_ASIDE_LOCKED "llama*.dll"
-  !insertmacro LU_SET_ASIDE_LOCKED "mtmd*.dll"
+!macro PNY_FREE_ENGINE_LIBRARIES
+  !insertmacro PNY_SET_ASIDE_LOCKED "ggml*.dll"
+  !insertmacro PNY_SET_ASIDE_LOCKED "llama*.dll"
+  !insertmacro PNY_SET_ASIDE_LOCKED "mtmd*.dll"
 !macroend
 
 !macro NSIS_HOOK_PREINSTALL
-  !insertmacro LU_FREE_SIDECAR "lu-llama-server.exe"
+  !insertmacro PNY_FREE_SIDECAR "pny-llama-server.exe"
   ; Our second engine tool maps the same libraries.
-  !insertmacro LU_FREE_SIDECAR "lu-llama-cvector-generator.exe"
-  !insertmacro LU_FREE_ENGINE_LIBRARIES
-  !insertmacro LU_SWEEP_OLD_SIDECAR
-  !insertmacro LU_SWEEP_OLD_FRONTEND
+  !insertmacro PNY_FREE_SIDECAR "pny-llama-cvector-generator.exe"
+  !insertmacro PNY_FREE_ENGINE_LIBRARIES
+  !insertmacro PNY_SWEEP_OLD_SIDECAR
+  !insertmacro PNY_SWEEP_OLD_FRONTEND
 
-!if "${PRODUCTNAME}" != "Locally Uncensored"
-  !insertmacro LU_REMOVE_OLD_NSIS HKCU
-  !insertmacro LU_REMOVE_OLD_NSIS HKLM
+!if "${PRODUCTNAME}" != "PNY Assistant"
+  !insertmacro PNY_REMOVE_OLD_NSIS HKCU
+  !insertmacro PNY_REMOVE_OLD_NSIS HKLM
 
   ; orphaned shortcuts of the old name in the active shell context (the old
   ; uninstaller removes its own; this only catches leftovers)
-  Delete "$DESKTOP\Locally Uncensored.lnk"
-  Delete "$SMPROGRAMS\Locally Uncensored.lnk"
+  Delete "$DESKTOP\PNY Assistant.lnk"
+  Delete "$SMPROGRAMS\PNY Assistant.lnk"
 
   ; an old per-machine MSI (WiX) install lives under a {GUID} key; match it by
   ; display name + publisher and remove it quietly. Best effort: without
   ; elevation msiexec fails and we are simply no worse off than before.
   StrCpy $R5 0
-  lu_wix_scan:
+  pny_wix_scan:
     EnumRegKey $R6 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall" $R5
-    StrCmp $R6 "" lu_wix_done
+    StrCmp $R6 "" pny_wix_done
     IntOp $R5 $R5 + 1
     StrCpy $R9 $R6 1
-    StrCmp $R9 "{" 0 lu_wix_scan
+    StrCmp $R9 "{" 0 pny_wix_scan
     ReadRegStr $R7 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\$R6" "DisplayName"
     ReadRegStr $R8 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\$R6" "Publisher"
-    StrCmp "$R7$R8" "Locally UncensoredPurpleDoubleD" 0 lu_wix_scan
+    StrCmp "$R7$R8" "PNY AssistantPurpleDoubleD" 0 pny_wix_scan
     nsExec::Exec '"$SYSDIR\msiexec.exe" /x $R6 /qn'
     Pop $R9
-    Goto lu_wix_scan
-  lu_wix_done:
+    Goto pny_wix_scan
+  pny_wix_done:
 !endif
 !macroend
 
 ; The window needs the Microsoft Edge WebView2 Runtime, and it has to be there
-; for the Windows user who starts LU, not just somewhere on the machine.
+; for the Windows user who starts PNY, not just somewhere on the machine.
 ;
-; 2026-11-03, a fresh Windows install: right after setup LU opened only
+; 2026-11-03, a fresh Windows install: right after setup PNY opened only
 ; Tauri's "Could not find the WebView2 Runtime ... You may have it installed
 ; on another user account, but it is not available for this one". The stock
 ; WebView2 section (tauri-bundler 2.11, installer.nsi) has the gaps that let
@@ -296,7 +296,7 @@
 ; start (webview2_check.rs) for a Windows user who has no runtime even though
 ; the install went fine, the "another user account" case. NSIS stores the
 ; identical file once, so the copy costs no installer size.
-!macro LU_READ_WEBVIEW2 ROOT KEY
+!macro PNY_READ_WEBVIEW2 ROOT KEY
   ${If} $R1 == ""
     ReadRegStr $R1 ${ROOT} "${KEY}\Microsoft\EdgeUpdate\Clients\${WEBVIEW2APPGUID}" "pv"
     ${If} $R1 == "0.0.0.0"
@@ -305,12 +305,12 @@
   ${EndIf}
 !macroend
 
-!macro LU_ENSURE_WEBVIEW2
+!macro PNY_ENSURE_WEBVIEW2
   Push $R1
   Push $R2
   StrCpy $R1 ""
-  !insertmacro LU_READ_WEBVIEW2 HKLM "SOFTWARE\WOW6432Node"
-  !insertmacro LU_READ_WEBVIEW2 HKLM "SOFTWARE"
+  !insertmacro PNY_READ_WEBVIEW2 HKLM "SOFTWARE\WOW6432Node"
+  !insertmacro PNY_READ_WEBVIEW2 HKLM "SOFTWARE"
   ; A per-user runtime counts only for a per-user install, the one case where
   ; this HKCU belongs to the person who starts the app.
   StrCpy $R2 "CurrentUser"
@@ -320,7 +320,7 @@
     StrCpy $R2 $MultiUser.InstallMode
   !endif
   ${If} $R2 != "AllUsers"
-    !insertmacro LU_READ_WEBVIEW2 HKCU "SOFTWARE"
+    !insertmacro PNY_READ_WEBVIEW2 HKCU "SOFTWARE"
   ${EndIf}
 
   !if "${INSTALLWEBVIEW2MODE}" == "embedBootstrapper"
@@ -332,11 +332,11 @@
         DetailPrint "$(webview2InstallSuccess)"
       ${Else}
         DetailPrint "$(webview2InstallError)"
-        ; Not an abort: LU itself is installed fine, and at its start it
+        ; Not an abort: PNY itself is installed fine, and at its start it
         ; offers the runtime again with Microsoft's download page as the
         ; fallback. Silent updates show nothing here.
         ${IfNot} ${Silent}
-          MessageBox MB_OK|MB_ICONEXCLAMATION "LU is installed, but the Microsoft Edge WebView2 Runtime it needs for its window could not be installed (code $R2).$\r$\n$\r$\nLU offers it again when it starts. You can also get it from Microsoft:$\r$\nhttps://developer.microsoft.com/microsoft-edge/webview2/"
+          MessageBox MB_OK|MB_ICONEXCLAMATION "PNY is installed, but the Microsoft Edge WebView2 Runtime it needs for its window could not be installed (code $R2).$\r$\n$\r$\nLU offers it again when it starts. You can also get it from Microsoft:$\r$\nhttps://developer.microsoft.com/microsoft-edge/webview2/"
         ${EndIf}
       ${EndIf}
     ${EndIf}
@@ -346,7 +346,7 @@
 !macroend
 
 !macro NSIS_HOOK_POSTINSTALL
-  !insertmacro LU_ENSURE_WEBVIEW2
+  !insertmacro PNY_ENSURE_WEBVIEW2
 !macroend
 
 ; C67 (3.1.0): the uninstaller left the llama.cpp libraries behind.
@@ -359,38 +359,38 @@
 ;     companion set is whatever cmake built (build-llama.sh,
 ;     stage_dynamic_isa_companions), so names come and go between llama.cpp
 ;     versions, and an update only ever copies, it never removes;
-;   - a library still loaded by an orphaned lu-llama-server.exe (a crash, a
+;   - a library still loaded by an orphaned pny-llama-server.exe (a crash, a
 ;     hard kill): Windows refuses to delete a mapped image, Delete fails
 ;     without a word, and CheckIfAppIsRunning only looks for the main exe;
-;   - the `.old` copies LU_FREE_SIDECAR renames aside when a lock outlives it.
+;   - the `.old` copies PNY_FREE_SIDECAR renames aside when a lock outlives it.
 ; Then `RMDir "$INSTDIR"` finds the folder not empty and leaves it.
 ;
 ; Only our own folder is swept: the families below are deleted only when the
 ; main exe was there at the start of the uninstall (the same caution as the
-; index.html check in LU_SWEEP_OLD_FRONTEND), and only by the names llama.cpp
+; index.html check in PNY_SWEEP_OLD_FRONTEND), and only by the names llama.cpp
 ; gives its libraries, never *.dll. The sweep runs AFTER the stock section, so
 ; an uninstall that is cancelled at "the app is running" never loses a file.
-Var LuOwnInstall
+Var PnyOwnInstall
 
 !macro NSIS_HOOK_PREUNINSTALL
   ; The stock uninstaller removes only the files it copied itself and then the
   ; folder if it is empty, so the bootstrapper copy above would keep it alive.
   Delete "$INSTDIR\MicrosoftEdgeWebview2Setup.exe"
-  StrCpy $LuOwnInstall 0
+  StrCpy $PnyOwnInstall 0
   ${If} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
-    StrCpy $LuOwnInstall 1
+    StrCpy $PnyOwnInstall 1
   ${EndIf}
 !macroend
 
-!macro LU_SWEEP_ENGINE_LIBRARIES
-  ${If} $LuOwnInstall = 1
+!macro PNY_SWEEP_ENGINE_LIBRARIES
+  ${If} $PnyOwnInstall = 1
     ; An orphaned engine still maps the libraries; end it by its exact path.
-    !insertmacro LU_FREE_SIDECAR "lu-llama-server.exe"
-    Delete "$INSTDIR\lu-llama-server.exe"
-    Delete "$INSTDIR\lu-llama-cvector-generator.exe"
-    Delete /REBOOTOK "$INSTDIR\lu-llama-server.exe.old"
+    !insertmacro PNY_FREE_SIDECAR "pny-llama-server.exe"
+    Delete "$INSTDIR\pny-llama-server.exe"
+    Delete "$INSTDIR\pny-llama-cvector-generator.exe"
+    Delete /REBOOTOK "$INSTDIR\pny-llama-server.exe.old"
     Delete /REBOOTOK "$INSTDIR\llama-server.exe.old"
-    Delete /REBOOTOK "$INSTDIR\lu-llama-cvector-generator.exe.old"
+    Delete /REBOOTOK "$INSTDIR\pny-llama-cvector-generator.exe.old"
     Delete /REBOOTOK "$INSTDIR\ggml*.dll.old"
     Delete /REBOOTOK "$INSTDIR\llama*.dll.old"
     Delete /REBOOTOK "$INSTDIR\mtmd*.dll.old"
@@ -404,5 +404,5 @@ Var LuOwnInstall
 !macroend
 
 !macro NSIS_HOOK_POSTUNINSTALL
-  !insertmacro LU_SWEEP_ENGINE_LIBRARIES
+  !insertmacro PNY_SWEEP_ENGINE_LIBRARIES
 !macroend

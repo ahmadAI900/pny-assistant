@@ -1,12 +1,12 @@
-# Locally Uncensored - Developer Setup (PowerShell)
-# Runs LU in dev-mode (Vite at localhost:5273). For the desktop app,
+# PNY Assistant - Developer Setup (PowerShell)
+# Runs PNY in dev-mode (Vite at localhost:5273). For the desktop app,
 # use the installer: https://github.com/PurpleDoubleD/locally-uncensored/releases
 
-$Host.UI.RawUI.WindowTitle = "Locally Uncensored - Dev Setup"
+$Host.UI.RawUI.WindowTitle = "PNY Assistant - Dev Setup"
 
 Write-Host ""
 Write-Host "   +---------------------------------------------------------------+" -ForegroundColor Yellow
-Write-Host "   | This script starts Locally Uncensored in DEVELOPER mode.     |" -ForegroundColor Yellow
+Write-Host "   | This script starts PNY Assistant in DEVELOPER mode.     |" -ForegroundColor Yellow
 Write-Host "   | It runs via Vite at http://localhost:5273 in your browser,   |" -ForegroundColor Yellow
 Write-Host "   | which has fewer features than the installed desktop app.     |" -ForegroundColor Yellow
 Write-Host "   |                                                               |" -ForegroundColor Yellow
@@ -107,10 +107,10 @@ if ($models -match "abliterated|llama|qwen|mistral|deepseek|gemma|phi") {
 
 # Create desktop shortcut
 $ws = New-Object -ComObject WScript.Shell
-$shortcut = $ws.CreateShortcut([System.IO.Path]::Combine([Environment]::GetFolderPath('Desktop'), 'Locally Uncensored.lnk'))
+$shortcut = $ws.CreateShortcut([System.IO.Path]::Combine([Environment]::GetFolderPath('Desktop'), 'PNY Assistant.lnk'))
 $shortcut.TargetPath = Join-Path $PSScriptRoot "start.bat"
 $shortcut.WorkingDirectory = $PSScriptRoot
-$shortcut.Description = "Locally Uncensored - Private AI Chat"
+$shortcut.Description = "PNY Assistant - Private AI Chat"
 $shortcut.WindowStyle = 7
 $shortcut.Save()
 

@@ -87,7 +87,7 @@ export function SchemaControl({ name, schema, value, onChange, disabled, classNa
           </div>
         ))}
         {rows.length < (schema.maxItems ?? 3) && (
-          <button disabled={disabled} className="t-control text-lu-accent"
+          <button disabled={disabled} className="t-control text-pny-accent"
             onClick={() => onChange([...rows, { path: String(choices.find((v) => !rows.some((r) => r.path === v)) ?? choices[0]), scale: 1 }])}>
             + Add style LoRA
           </button>
@@ -115,7 +115,7 @@ export function SchemaControl({ name, schema, value, onChange, disabled, classNa
       <label title={schema.description}
         className="flex h-[var(--control-h-md)] cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-control)] border border-white/[0.08] bg-white/[0.04] px-2.5">
         <Feldname text={titel} />
-        <input disabled={disabled} type="checkbox" checked={!!current} onChange={(e) => onChange(e.target.checked)} className="accent-lu-accent" />
+        <input disabled={disabled} type="checkbox" checked={!!current} onChange={(e) => onChange(e.target.checked)} className="accent-pny-accent" />
       </label>
     )
   }
@@ -133,7 +133,7 @@ export function SchemaControl({ name, schema, value, onChange, disabled, classNa
         </select>
       ) : (
         <div className="flex items-center gap-1.5">
-          <input disabled={disabled} className={cn(fieldClass, zahl && 'lu-hud-num')}
+          <input disabled={disabled} className={cn(fieldClass, zahl && 'pny-hud-num')}
             type={zahl ? 'number' : 'text'} min={schema.minimum} max={schema.maximum} step={schema.type === 'integer' ? 1 : 'any'}
             value={String(current)} onChange={(e) => onChange(lesen(e.target.value))} />
           {name === 'seed' && (

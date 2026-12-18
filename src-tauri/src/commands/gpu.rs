@@ -1,5 +1,5 @@
 // Bug BB v2.5.0 — Discord 2026-05-26. has AMD RX 6800XT 16GB +
-// Intel Arc Pro B60 24GB and wants to pin the Arc Pro for inference. LU
+// Intel Arc Pro B60 24GB and wants to pin the Arc Pro for inference. PNY
 // previously had no GPU picker — Ollama and ComfyUI just used whatever the
 // driver picked first, which on multi-vendor / multi-GPU systems is often
 // not what the user wants. This module adds:
@@ -48,7 +48,7 @@ pub struct DetectedGpu {
     /// the picker did not list at all, and spent days breaking his install
     /// trying to fix what looked like a driver problem.
     pub note: Option<String>,
-    /// How the note should read to a user: "warn" for something LU could not
+    /// How the note should read to a user: "warn" for something PNY could not
     /// verify and the user may have to act on, "info" for a healthy state we
     /// are only naming. A correctly installed ROCm painted in the warning
     /// colour is a support ticket waiting to happen.
@@ -85,7 +85,7 @@ pub struct DetectedGpu {
 
 fn run_cmd(program: &str, args: &[&str]) -> Option<String> {
     // K14: nvidia-smi / rocm-smi / lspci, every program this reaches, are all
-    // foreign vendor CLIs, never something LU bundles, the same category
+    // foreign vendor CLIs, never something PNY bundles, the same category
     // `foreign_system_command` was written for K11's git bug.
     let mut cmd = crate::process_util::foreign_system_command(program);
     cmd.args(args);
@@ -364,7 +364,7 @@ fn parse_rocm_smi_csv(raw: &str) -> Vec<DetectedGpu> {
 fn note_for(vendor: &str) -> Option<String> {
     if vendor == "amd" {
         Some(
-            "Found without ROCm tools, so LU cannot confirm the compute backend. Ollama and ComfyUI can still use the card if their ROCm or ZLUDA build is installed."
+            "Found without ROCm tools, so PNY cannot confirm the compute backend. Ollama and ComfyUI can still use the card if their ROCm or ZLUDA build is installed."
                 .to_string(),
         )
     } else {
@@ -414,7 +414,7 @@ fn detect_other_via_lspci(have_rocm: bool, have_nvidia: bool) -> Vec<DetectedGpu
 /// dazu, nachdem eine MI325X am 03.09.2026 in tor1 gemessen wurde: eine
 /// Instinct hat keinen Bildausgang und meldet deshalb Klasse 1200,
 /// "Processing accelerators", nicht 0300. Der alte Filter kannte nur die
-/// Grafikklassen, also war die Karte fuer LU schlicht nicht vorhanden, und
+/// Grafikklassen, also war die Karte fuer PNY schlicht nicht vorhanden, und
 /// zwar auf jeder Maschine ohne rocm-smi, weil erst danach der Rueckfall
 /// greift. Kein Testrechner hier hat so eine Karte, deswegen fiel es nie auf.
 ///
@@ -775,7 +775,7 @@ fn read_sysfs_drm_cards() -> Vec<SysfsDrmCard> {
 // ----------------------------------------------------------------------
 // C74 (3.1.0): Linux ganz ohne lspci
 //
-// c1rrus, help-chat 10.11.2026: Bazzite, RX 6900 XT, LU in einer Distrobox.
+// c1rrus, help-chat 10.11.2026: Bazzite, RX 6900 XT, PNY in einer Distrobox.
 // Dort fehlen pciutils und rocm-smi, die Liste der Karten blieb leer, und der
 // ComfyUI-Installer hat ohne ein Wort die Prozessor-Wheels genommen. Der
 // Kernel kennt die Karte trotzdem: /sys/class/drm/card<N>/device traegt
@@ -888,7 +888,7 @@ fn sysfs_card_note(vendor: &str, named: bool) -> String {
     match vendor {
         "amd" => parts.push(note_for("amd").unwrap_or_default()),
         "nvidia" => parts.push(
-            "Found without nvidia-smi, so LU cannot confirm the NVIDIA driver here. Inside a \
+            "Found without nvidia-smi, so PNY cannot confirm the NVIDIA driver here. Inside a \
              container (Distrobox, Toolbox) the driver has to be passed through for ComfyUI \
              and Ollama to use the card."
                 .to_string(),
@@ -980,7 +980,7 @@ fn pciutils_hint_for(os: &str, gpus_found: usize, lspci_available: bool) -> Opti
         return None;
     }
     Some(
-        "No graphics card found, and the lspci tool is missing on this system, so LU may simply \
+        "No graphics card found, and the lspci tool is missing on this system, so PNY may simply \
          not see your card. Install pciutils (Fedora/Bazzite: sudo dnf install pciutils, \
          Debian/Ubuntu: sudo apt install pciutils, Arch: sudo pacman -S pciutils). Inside a \
          container (Distrobox, Toolbox) install it there, and make sure the GPU is passed \
@@ -1379,7 +1379,7 @@ fn parse_reg_hex(value: &str) -> Option<u64> {
 // ── ROCm on Windows: the HIP SDK, not rocm-smi ────────────────────────
 //
 // GitHub #123 (2026-09-01, Windows 11, RX 9070 XT, HIP SDK 7.1.1):
-// the SDK was installed correctly, `hipinfo.exe` reported gfx1201, and LU still
+// the SDK was installed correctly, `hipinfo.exe` reported gfx1201, and PNY still
 // told him "Found without ROCm tools". `detect_amd()` above is the only thing
 // that ever set that verdict and it runs one command, `rocm-smi`, which the
 // Windows HIP SDK does not ship at all. On Windows the SDK installs
@@ -2476,7 +2476,7 @@ card0,AMD Instinct Mi325X VF,0x74b9,0x00,0x74a5,43855,274542362624,299687936,AMD
     #[test]
     fn a_compute_card_is_a_gpu_even_though_pci_calls_it_something_else() {
         // NEGATIVE CONTROL: die alte Regel. Sie sucht drei Woerter, und keins
-        // davon steht in der Zeile, also war die Karte fuer LU nicht da.
+        // davon steht in der Zeile, also war die Karte fuer PNY nicht da.
         let lower = LSPCI_INSTINCT.to_lowercase();
         assert!(!lower.contains("vga"));
         assert!(!lower.contains("3d controller"));
@@ -2550,7 +2550,7 @@ GPU[0] : Memory: 16368 MiB
     // ZLUDA, a user asking before buying a 9060 XT) ────────────────
     //
     // a user's RX 9070 XT was reported correctly by his system and did not
-    // appear in LU's picker at all, so he spent days rebuilding his install
+    // appear in PNY's picker at all, so he spent days rebuilding his install
     // chasing a driver problem that was not there. rocm-smi is not part of the
     // AMD driver; it ships with the ROCm dev packages, which nobody running a
     // prebuilt ROCm Ollama or a ZLUDA ComfyUI has a reason to install.
@@ -2607,7 +2607,7 @@ GPU[0] : Memory: 16368 MiB
         let raw = format!("{LSPCI_NVIDIA}\n{LSPCI_AMD}\n{LSPCI_INTEL}\n");
 
         // No rocm-smi: the AMD card MUST show up, or the picker is empty and
-        // the customer concludes LU cannot see his hardware.
+        // the customer concludes PNY cannot see his hardware.
         let found = detect_other_via_lspci_from(&raw, false, &[]);
         let amd: Vec<_> = found.iter().filter(|g| g.vendor == "amd").collect();
         assert_eq!(amd.len(), 1);
@@ -2827,7 +2827,7 @@ End of search: 2 match(es) found.
         assert_eq!(args[at + 1], "https://stable.repo.amd.com/rocm/whl-next/");
         assert!(!args.iter().any(|a| a.contains("device-all")), "{args:?}");
 
-        // The warnings know LU serves this card, so they point at Repair.
+        // The warnings know PNY serves this card, so they point at Repair.
         assert!(amd_rocm_served(&amd, "windows"));
         let warn = crate::commands::process::force_gpu_warning_for(
             crate::commands::process::ComfyGpuMode::ForceGpu,
@@ -2838,7 +2838,7 @@ End of search: 2 match(es) found.
         )
         .expect("Force GPU on a processor torch is worth a word");
         assert!(warn.contains("Repair environment"), "{warn}");
-        assert!(!warn.contains("ZLUDA"), "the wrong door for a card LU serves: {warn}");
+        assert!(!warn.contains("ZLUDA"), "the wrong door for a card PNY serves: {warn}");
 
         // NEGATIVE CONTROL: AMD's index down, so the processor build and the
         // sentence that says so, never a dead channel.
@@ -2855,7 +2855,7 @@ End of search: 2 match(es) found.
 
     // ── A5: the Windows HIP SDK, GitHub #123 (RX 9070 XT, 7.1.1) ──
     //
-    // A user had a correct HIP SDK 7.1.1 install and LU said "Found without
+    // A user had a correct HIP SDK 7.1.1 install and PNY said "Found without
     // ROCm tools" anyway, because the only ROCm probe in this file ran
     // `rocm-smi`, which the Windows SDK does not ship. The output below is the
     // shape hipinfo really prints: labels padded to 34 columns, `device#`

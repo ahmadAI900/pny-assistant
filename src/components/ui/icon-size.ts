@@ -46,7 +46,7 @@
  * absoluteStrokeWidth strokeWidth={ICON_STROKE_PX}>` um den Baum. lucide
  * rechnet daraus pro Icon `strokeWidth * 24 / size` und trifft damit exakt
  * die konstante gesehene Staerke. Ein Rezept an der Wurzel, kein Prop an
- * jedem Icon — dasselbe Muster wie `.lu-control` fuer die Controls.
+ * jedem Icon — dasselbe Muster wie `.pny-control` fuer die Controls.
  *
  * Diese Datei ist deshalb bewusst klein: sie ist die LEITER (drei Zahlen,
  * die Call-Sites benutzen) plus die eine Zahl, aus der die Korrektur

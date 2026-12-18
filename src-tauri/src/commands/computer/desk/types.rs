@@ -77,7 +77,7 @@ pub struct WindowInfo {
     pub class_name: Option<String>,
     pub rect: Rect,
     pub minimized: bool,
-    /// Runs with more rights than LU (administrator, root). `None` when the
+    /// Runs with more rights than PNY (administrator, root). `None` when the
     /// platform cannot tell.
     pub elevated: Option<bool>,
     /// A window of this very process.
@@ -86,9 +86,9 @@ pub struct WindowInfo {
     #[serde(default)]
     pub launcher: bool,
     /// The system keeps this window out of every screen capture: a picture
-    /// of the display shows what lies behind it. Only LU's own panel and its
+    /// of the display shows what lies behind it. Only PNY's own panel and its
     /// glow can be that, and only where the system can do it (Windows 10
-    /// 2004 and later). Everywhere else LU's own windows are painted black.
+    /// 2004 and later). Everywhere else PNY's own windows are painted black.
     #[serde(default)]
     pub capture_excluded: bool,
 }
@@ -163,13 +163,13 @@ pub struct Refusal {
     /// grant it instead of only this sentence.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub permission: Option<Permission>,
-    /// A pointer action aimed at a spot under a window of LU itself. Not for
+    /// A pointer action aimed at a spot under a window of PNY itself. Not for
     /// the interface: whoever owns that window may move it out of the way.
     #[serde(skip)]
     pub own_window: Option<OwnWindow>,
 }
 
-/// Where a pointer action aimed when a window of LU itself was in its way.
+/// Where a pointer action aimed when a window of PNY itself was in its way.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OwnWindow {
     /// Every point of the action, in the input space.
@@ -178,7 +178,7 @@ pub struct OwnWindow {
     /// the screenshot the model chose from.
     pub there_now: bool,
     /// The window was in the screenshot the model chose from, as a black
-    /// area. False where the system keeps LU's windows out of the capture:
+    /// area. False where the system keeps PNY's windows out of the capture:
     /// the model saw the spot itself, so the step is good as it is.
     pub in_picture: bool,
 }
@@ -223,7 +223,7 @@ pub mod code {
     /// The user has the mouse or the keyboard and has not answered yet.
     pub const PAUSED: &str = "paused";
     pub const BLOCKED: &str = "blocked";
-    /// The panel of LU was over the spot and has moved away, or is gone: the
+    /// The panel of PNY was over the spot and has moved away, or is gone: the
     /// step did not run, and the model looks again.
     pub const COVERED: &str = "covered";
     pub const NEEDS_APPROVAL: &str = "needs_approval";
@@ -256,7 +256,7 @@ impl PlatformError {
     pub fn unavailable(message: impl Into<String>) -> Self {
         Self { unavailable: true, message: message.into(), permission: None }
     }
-    /// Not available until the user grants `permission` to LU.
+    /// Not available until the user grants `permission` to PNY.
     pub fn needs(permission: Permission, message: impl Into<String>) -> Self {
         Self { unavailable: true, message: message.into(), permission: Some(permission) }
     }

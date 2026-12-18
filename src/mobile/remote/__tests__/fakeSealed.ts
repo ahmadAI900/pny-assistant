@@ -10,9 +10,9 @@
  *   - dieselben Fehlertexte `remote_sealed: <code>[: detail]`,
  *   - derselbe Ablauf: Handschlag, Rueckfrage am Desktop, Aufdecken beim
  *     Code-Weg, ein stiller neuer Handschlag nach `session_unknown`, 202 mit
- *     `x-lu-pending` und Nachfragen, Pfadsperre, nur eine Route im Netz.
+ *     `x-pny-pending` und Nachfragen, Pfadsperre, nur eine Route im Netz.
  * Der "Rahmen" ist KEINE Verschluesselung, nur ein Umschlag
- * (`LUFAKE1` + base64 JSON), damit der Nachbau des Desktops ihn lesen kann.
+ * (`PNYFAKE1` + base64 JSON), damit der Nachbau des Desktops ihn lesen kann.
  *
  * `desktopSealed` ist die Seite des Desktops und wird von fakeDesktop.ts
  * benutzt; `createFakeSealedInvoke` ist die Seite des Handys.
@@ -20,7 +20,7 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { classifyHost, parsePairingInput } from '../pairingLink'
 
-export const FAKE_FRAME_PREFIX = 'LUFAKE1'
+export const FAKE_FRAME_PREFIX = 'PNYFAKE1'
 
 export function encodeFrame(value: unknown): Uint8Array {
   return new TextEncoder().encode(FAKE_FRAME_PREFIX + Buffer.from(JSON.stringify(value)).toString('base64'))
@@ -134,7 +134,7 @@ export function createDesktopSealedState(name = 'Studio PC'): DesktopSealedState
       const q = new URLSearchParams({ v: '2', id: state.desktopId, k: state.x25519, t: ticket, n: state.name })
       if (lan) q.set('lan', lan)
       if (net) q.set('net', net)
-      return `lu://remote?${q.toString()}`
+      return `pny://remote?${q.toString()}`
     },
   }
   return state
@@ -170,7 +170,7 @@ function jsonAnswer(status: number, value: unknown, headers: Record<string, stri
 
 /**
  * `POST /remote-api/sealed` am Desktop. `route` bekommt eine angemeldete
- * innere Anfrage (mit `x-lu-device`) und gibt die Antwort des Routers.
+ * innere Anfrage (mit `x-pny-device`) und gibt die Antwort des Routers.
  */
 export async function desktopSealed(
   state: DesktopSealedState,
@@ -231,12 +231,12 @@ export async function desktopSealed(
   const id = String(f.id)
   const path = String(f.p)
   const method = String(f.m)
-  // Am Desktop vor dem Router: nur drei Kopfzeilen bleiben, x-lu-device setzt der Desktop.
+  // Am Desktop vor dem Router: nur drei Kopfzeilen bleiben, x-pny-device setzt der Desktop.
   const headers: Record<string, string> = {}
   for (const [k, v] of Object.entries((f.h as Record<string, string>) ?? {})) {
-    if (['accept', 'content-type', 'x-lu-app-version', 'x-lu-filename'].includes(k)) headers[k] = v
+    if (['accept', 'content-type', 'x-lu-app-version', 'x-pny-filename'].includes(k)) headers[k] = v
   }
-  headers['x-lu-device'] = session.device
+  headers['x-pny-device'] = session.device
   const reqBody = Buffer.from(String(f.b ?? ''), 'base64')
   state.routed.push({ device: session.device, method, path, headers })
   const answer = await innerRoute(state, session, { device: session.device, method, path, headers, body: reqBody }, route)
@@ -299,7 +299,7 @@ async function innerRoute(
     }
     if (d.polls > 0) {
       d.polls -= 1
-      return { status: 202, headers: { 'x-lu-pending': token }, body: new Uint8Array() }
+      return { status: 202, headers: { 'x-pny-pending': token }, body: new Uint8Array() }
     }
     deferred.delete(token)
     return d.result
@@ -317,7 +317,7 @@ async function innerRoute(
     state.deferSignin = 0
     const token = b64url(randomBytes(16))
     deferred.set(token, { result: route(call), polls: polls - 1, device })
-    return { status: 202, headers: { 'x-lu-pending': token }, body: new Uint8Array() }
+    return { status: 202, headers: { 'x-pny-pending': token }, body: new Uint8Array() }
   }
   if (path === '/remote-api/agent-tool') {
     const tool = String((JSON.parse(Buffer.from(call.body).toString('utf8') || '{}') as { tool?: string }).tool ?? '')
@@ -328,7 +328,7 @@ async function innerRoute(
     state.deferChats -= 1
     const token = b64url(randomBytes(16))
     deferred.set(token, { result: route(call), polls: state.deferPolls, device })
-    return { status: 202, headers: { 'x-lu-pending': token }, body: new Uint8Array() }
+    return { status: 202, headers: { 'x-pny-pending': token }, body: new Uint8Array() }
   }
   return route(call)
 }
@@ -456,7 +456,7 @@ export function createFakeSealedPhone(post: (url: string, body: Uint8Array) => P
     const h: Record<string, string> = {}
     for (const [k, v] of Object.entries(headers)) {
       const name = k.toLowerCase()
-      if (['accept', 'content-type', 'x-lu-app-version', 'x-lu-filename'].includes(name)) h[name] = v
+      if (['accept', 'content-type', 'x-lu-app-version', 'x-pny-filename'].includes(name)) h[name] = v
     }
     if (body !== null && bodyBase64 !== null) throw fail('bad_inner')
     const b = bodyBase64 !== null ? Buffer.from(bodyBase64, 'base64').toString('base64') : Buffer.from(body ?? '', 'utf8').toString('base64')
@@ -540,8 +540,8 @@ export function createFakeSealedPhone(post: (url: string, body: Uint8Array) => P
         for (;;) {
           check()
           const h = (r.h as Record<string, string>) ?? {}
-          if (Number(r.s) !== 202 || !h['x-lu-pending']) break
-          const token = h['x-lu-pending']
+          if (Number(r.s) !== 202 || !h['x-pny-pending']) break
+          const token = h['x-pny-pending']
           r = await roundTrip(baseUrl, desktopId, x25519, innerReq('GET', `/remote-api/pending/${token}`, {}, null))
         }
         return { status: Number(r.s), headers: r.h ?? {}, bodyBase64: String(r.b ?? '') }
@@ -568,7 +568,7 @@ export function createFakeSealedPhone(post: (url: string, body: Uint8Array) => P
           const status = Number(r.s)
           if (status !== 200) throw fail(`http_${status}`)
           const h = (r.h as Record<string, string>) ?? {}
-          if (h['x-lu-offset'] !== String(have) || h['x-lu-total-bytes'] !== String(size) || (h['x-lu-sha256'] ?? '').toLowerCase() !== want) throw fail('result_corrupt')
+          if (h['x-pny-offset'] !== String(have) || h['x-pny-total-bytes'] !== String(size) || (h['x-pny-sha256'] ?? '').toLowerCase() !== want) throw fail('result_corrupt')
           const piece = Buffer.from(String(r.b ?? ''), 'base64')
           if (piece.length === 0 || piece.length > length) throw fail('result_corrupt')
           parts.push(piece)
@@ -585,8 +585,8 @@ export function createFakeSealedPhone(post: (url: string, body: Uint8Array) => P
         let r = await roundTrip(baseUrl, desktopId, x25519, innerReq('POST', '/remote-api/signin/request', { 'content-type': 'application/json' }, '{}'))
         for (;;) {
           const h = (r.h as Record<string, string>) ?? {}
-          if (Number(r.s) !== 202 || !h['x-lu-pending']) break
-          r = await roundTrip(baseUrl, desktopId, x25519, innerReq('GET', `/remote-api/pending/${h['x-lu-pending']}`, {}, null))
+          if (Number(r.s) !== 202 || !h['x-pny-pending']) break
+          r = await roundTrip(baseUrl, desktopId, x25519, innerReq('GET', `/remote-api/pending/${h['x-pny-pending']}`, {}, null))
         }
         const status = Number(r.s)
         const answer = { status, headers: r.h ?? {}, bodyBase64: String(r.b ?? '') }

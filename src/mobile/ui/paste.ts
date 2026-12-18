@@ -5,7 +5,7 @@
  * text in the field and no word about it (acceptance android-knoepfe, H1:
  * five pages with a dead button). Now it ends in one of three ways: the text
  * is in the field, or a sentence says that the clipboard is empty, or a
- * sentence says that LU could not read it and how to paste by hand, with the
+ * sentence says that PNY could not read it and how to paste by hand, with the
  * cursor already in the field so that the system menu is one long press away.
  */
 import { tryBridge } from '../platform/bridge'
@@ -28,7 +28,7 @@ export type ClipboardRead = { status: 'text'; text: string } | { status: 'empty'
 export interface ClipboardWays {
   /** platform/clipboard.readClipboard() once it exists: it asks the system first and says nothing itself. */
   full?: () => Promise<ClipboardRead>
-  /** The command of the native layer (plugin lu-native, clipboard_read_text). undefined: the command is not there. */
+  /** The command of the native layer (plugin pny-native, clipboard_read_text). undefined: the command is not there. */
   native?: () => Promise<string | null | undefined>
   /** The way that was there before: text, or null when it could not be read. */
   web: () => Promise<string | null>

@@ -187,7 +187,7 @@ export function startWatcherRunner(): Promise<() => void> {
       createChat: (w) => {
         const store = useChatStore.getState()
         const model = w.model || useModelStore.getState().activeModel || ''
-        const id = store.createConversation(model, '', 'lu')
+        const id = store.createConversation(model, '', 'pny')
         useAgentModeStore.getState().setAgentModeActive(id, true)
         store.renameConversation(id, `Watcher · ${w.name}`)
         return id
@@ -217,7 +217,7 @@ export function startWatcherRunner(): Promise<() => void> {
         }
       },
       focus: (convId) => {
-        useCodexStore.getState().setChatMode('lu')
+        useCodexStore.getState().setChatMode('pny')
         useChatStore.getState().setActiveConversation(convId)
         useUIStore.getState().setView('chat')
       },

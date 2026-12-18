@@ -6,7 +6,7 @@
  * settings. The run reads none of them (injectLaneParameters takes the
  * workflow's own). With such a workflow the sliders give way to a line that
  * points to Workflow parameters, where the KSampler's steps and CFG are
- * editable (the lane path, not the "Set by LU" of a normal run).
+ * editable (the lane path, not the "Set by PNY" of a normal run).
  *
  * Run: npx vitest run src/components/create/experimental/__tests__/motion-own-workflow-hides-dead-sliders.test.tsx
  */
@@ -85,10 +85,10 @@ describe('Motion Control with an own workflow', () => {
     await waitFor(() => expect(screen.getByText('Workflow parameters')).toBeTruthy())
     fireEvent.click(screen.getByRole('button', { name: /KSampler/ }))
     expect((screen.getByLabelText('Steps') as HTMLInputElement).value).toBe('6')
-    expect(screen.getByText('Set by LU: Seed')).toBeTruthy()
+    expect(screen.getByText('Set by PNY: Seed')).toBeTruthy()
   })
 
-  it('without an own workflow the sliders stay, LU\'s graph reads them', () => {
+  it('without an own workflow the sliders stay, PNY\'s graph reads them', () => {
     setup(false)
     render(createElement(Composer, { onOpenAdvanced: () => {}, onOpenWorkflows: () => {} }))
     expect(screen.getByText('Quality (steps)')).toBeTruthy()

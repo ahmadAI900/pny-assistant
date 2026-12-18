@@ -132,7 +132,7 @@ describe('C83: the cost brake', () => {
 
   it('the incident (420-447k per call) warns on the first call and halts within 8 calls', () => {
     // Billed in credits: the stop speaks of credits (A38, 3.1.2).
-    const b = new AgentCostBrake({ paid: true, luCloud: true })
+    const b = new AgentCostBrake({ paid: true, pnyCloud: true })
     const verdicts = Array.from({ length: 233 }, (_, i) => {
       b.record(incidentInput(i))
       return b.take()

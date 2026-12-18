@@ -158,7 +158,7 @@ mod tests {
     use std::path::PathBuf;
 
     fn ws() -> PathBuf {
-        std::env::temp_dir().join("lu-scope-ws")
+        std::env::temp_dir().join("pny-scope-ws")
     }
 
     #[test]

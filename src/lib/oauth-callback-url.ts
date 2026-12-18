@@ -4,7 +4,7 @@
 // The desktop listens on a 127.0.0.1 port while the browser is in front. A
 // phone cannot: the system freezes the app the moment the browser opens, and
 // nothing leads back into it. So the provider redirects to a link the system
-// hands to this app, `lu://oauth/callback?code=...`, and the app reads the
+// hands to this app, `pny://oauth/callback?code=...`, and the app reads the
 // PKCE code from it. That works on a running app and on a cold start alike,
 // because the verifier for the code lives in the session store, not in memory.
 //
@@ -14,7 +14,7 @@
 
 /** Registered in the Supabase redirect allow list (work for David, see
  *  MOBILE-ZIEL.md section 4) and as the app's URL scheme on both platforms. */
-export const MOBILE_OAUTH_REDIRECT = 'lu://oauth/callback'
+export const MOBILE_OAUTH_REDIRECT = 'pny://oauth/callback'
 
 export type OAuthCallback =
   /** Not ours: some other link, or no link at all. */
@@ -25,7 +25,7 @@ export type OAuthCallback =
    *  redirect said, for the caller to turn into a sentence. */
   | { kind: 'error'; params: URLSearchParams }
 
-const CALLBACK_RE = /^lu:\/\/oauth\/callback\/?(?=[?#]|$)/i
+const CALLBACK_RE = /^pny:\/\/oauth\/callback\/?(?=[?#]|$)/i
 
 /** Is this the sign-in link, whatever it carries? */
 export function isOAuthCallbackUrl(url: unknown): url is string {
@@ -35,7 +35,7 @@ export function isOAuthCallbackUrl(url: unknown): url is string {
 /**
  * Read a link the system handed to the app. Pure: no network, no state.
  *
- * Parsed by hand instead of with `new URL`: `lu:` is not a scheme the URL
+ * Parsed by hand instead of with `new URL`: `pny:` is not a scheme the URL
  * parser knows, and what it makes of host and path for an unknown scheme
  * differs between WebKit, the Android WebView and Node.
  *

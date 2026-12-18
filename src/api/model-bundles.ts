@@ -39,7 +39,7 @@ export interface DiscoverModel {
   /** Exact byte count, when the catalog knows it to the byte. A file of the same name
    *  and another size is NOT this file (a mirror's repack), so it never counts as installed. */
   sizeBytes?: number
-  /** D7 (GitHub #215): a search hit whose quant LU only guessed (the repo
+  /** D7 (GitHub #215): a search hit whose quant PNY only guessed (the repo
    *  name named none, so Q4_K_M was assumed). Its download picks the quant
    *  from the repository's file list by the graphics memory instead. */
   quantGuessed?: boolean
@@ -323,7 +323,7 @@ export function getImageBundles(): ModelBundle[] {
         },
       ],
     },
-    // K9 nachbessert Runde 3 (GH #136): Krea 2 checkpoints come from LU's
+    // K9 nachbessert Runde 3 (GH #136): Krea 2 checkpoints come from PNY's
     // built-in CivitAI search, not this catalog, so there is no "Krea 2"
     // checkpoint bundle here to attach these to. Without an entry the
     // "Download X from the Model Manager" text findMatchingVAE/findMatchingCLIP
@@ -815,13 +815,13 @@ export interface CustomNodeEntry {
    * day, requirements included. Move a pin forward by hand, with the date
    * and the reason next to it. Deleting the field releases the pin: the next
    * install goes back to the default branch and pulls (custom_nodes.rs,
-   * return_to_default_branch), and a test in lu_node_packs.rs turns red.
+   * return_to_default_branch), and a test in pny_node_packs.rs turns red.
    */
   commit?: string
   /**
    * More node types this pack registers, beyond `requiredNodes`. Read only
    * when a workflow import names node types ComfyUI does not know
-   * (custom-node-packs.ts, packsForMissingTypes): it is how LU knows which
+   * (custom-node-packs.ts, packsForMissingTypes): it is how PNY knows which
    * pack to offer. Not part of the "is it loaded" check.
    */
   alsoProvides?: string[]
@@ -832,7 +832,7 @@ export interface CustomNodeEntry {
 // The six video packs below were pinned on 26.11.2026 (314-PINS) to the head
 // of their repository that day, with the commit date next to each. That is a
 // supply chain pin, not a render test: it keeps a later push to a foreign
-// repository from reaching LU users unseen.
+// repository from reaching PNY users unseen.
 export const CUSTOM_NODE_REGISTRY: Record<string, CustomNodeEntry> = {
   'animatediff-evolved': {
     repo: 'https://github.com/Kosinkadink/ComfyUI-AnimateDiff-Evolved',
@@ -1280,7 +1280,7 @@ export function getVideoBundles(): ModelBundle[] {
         WAN_UMT5_FILE,
       ],
     },
-    // Speed LoRAs for the Wan 2.1 14B models LU already offers (B18, 3.0.9).
+    // Speed LoRAs for the Wan 2.1 14B models PNY already offers (B18, 3.0.9).
     // Same lightx2v distill as the A14B pair; Fast mode in Create uses them.
     {
       name: 'Wan 2.1 14B Speed LoRAs · 4 Steps',

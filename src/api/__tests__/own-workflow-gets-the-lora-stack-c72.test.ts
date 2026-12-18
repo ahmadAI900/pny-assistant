@@ -74,7 +74,7 @@ describe('the LoRA stack in a workflow of the user\'s own', () => {
     const out = await injectParameters(wf, autoDetectParameterMap(wf), params({
       model: 'qwen_image.safetensors', lora: ['detail_slider', 'su542e_character'], loraStrength: 0.9,
     }), 'qwenimage')
-    const added = Object.entries(out).filter(([, n]) => n._meta?.title?.startsWith('LoRA (LU)'))
+    const added = Object.entries(out).filter(([, n]) => n._meta?.title?.startsWith('LoRA (PNY)'))
     expect(added).toHaveLength(1)
     const [[id, node]] = added
     expect(node.class_type).toBe('LoraLoader')
@@ -107,14 +107,14 @@ describe('the LoRA stack in a workflow of the user\'s own', () => {
     expect(Object.keys(out).sort()).toEqual(Object.keys(wf).sort())
   })
 
-  it('a LoRA ComfyUI does not have is said by name, as in LU\'s own builder', async () => {
+  it('a LoRA ComfyUI does not have is said by name, as in PNY\'s own builder', async () => {
     const wf = sdxl()
     await expect(injectParameters(wf, autoDetectParameterMap(wf), params({ lora: 'gone' }), 'sdxl'))
       .rejects.toThrow(/LoRA "gone" is not installed in ComfyUI/)
   })
 
-  it('a graph with no model loader LU knows says so instead of dropping the stack', async () => {
+  it('a graph with no model loader PNY knows says so instead of dropping the stack', async () => {
     const wf: ComfyApiGraph = { '1': { class_type: 'SomeCustomLoader', inputs: {} }, '2': { class_type: 'SaveImage', inputs: { images: ['1', 0] } } }
-    await expect(injectParameters(wf, {}, params({ lora: 'detail_slider' }), 'sdxl')).rejects.toThrow(/no model loader LU can put a LoRA behind/)
+    await expect(injectParameters(wf, {}, params({ lora: 'detail_slider' }), 'sdxl')).rejects.toThrow(/no model loader PNY can put a LoRA behind/)
   })
 })

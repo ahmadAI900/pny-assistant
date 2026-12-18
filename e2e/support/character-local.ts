@@ -22,7 +22,7 @@ export const PNG = gradientPng(512, 768)
 export type Graph = Record<string, { class_type: string; inputs: Record<string, unknown> }>
 
 /** The app's own object_info fixture, and every node the builders name (a
- *  recent ComfyUI with the packs LU installs for these lanes). */
+ *  recent ComfyUI with the packs PNY installs for these lanes). */
 const OBJECT_INFO = {
   ...Object.fromEntries(['ADE_ApplyAnimateDiffModelSimple','ADE_LoadAnimateDiffModel','ADE_UseEvolvedSampling','ApplyTextureToMesh','AudioEncoderEncode','AudioEncoderLoader','BakeAmbientOcclusion','BakeNormalMapFromMesh','BakeTextureFromVoxel','BasicGuider','BasicScheduler','BlockSparseAttention','CFGGuider','CFGNorm','CFGOverride','CLIPLoader','CLIPSetLastLayer','CLIPTextEncode','CLIPVisionEncode','CLIPVisionLoader','CheckpointLoaderSimple','ConditioningZeroOut','CreateVideo','DWPreprocessor','DecimateMesh','DualCFGGuider','DualCLIPLoader','EmptyImage','EmptyLTXVLatentVideo','EmptyLatentImage','EmptyTrellis2LatentStructure','EmptyYuE2LatentAudio','FluxKontextImageScale','FluxKontextMultiReferenceLatentMethod','FramePackSampler','GetVideoComponents','GrowMask','ImageCompositeMasked','ImageCropToMask','ImageOnlyCheckpointLoader','ImageScale','ImageScaleBy','ImageScaleToTotalPixels','ImageToMask','ImageUpscaleWithModel','InpaintModelConditioning','KSampler','KSamplerAdvanced','KSamplerSelect','LoadAudio','LoadBackgroundRemovalModel','LoadFramePackModel','LoadImage','LoadImageMask','LoadVideo','LoraLoader','LoraLoaderModelOnly','ManualSigmas','MaskComposite','MeshSmoothNormals','MiniMaxH3SigmaShift','ModelSamplingAuraFlow','ModelSamplingFlux','ModelSamplingSD3','QuadrupleCLIPLoader','QwenImage21Cache','RMBG','RandomNoise','ReferenceLatent','RemeshMesh','RemoveBackground','RescaleCFG','SVD_img2vid_Conditioning','SamplerCustomAdvanced','SaveAudioMP3','SaveGLB','SaveImage','SaveVideo','TextEncodeQwenImage21','TextEncodeQwenImageEditPlus','ThresholdMask','Trellis2Conditioning','Trellis2ShapeStage','Trellis2TextureStage','Trellis2UpsampleStage','TrimVideoLatent','TripleCLIPLoader','UNETLoader','UnetLoaderGGUF','UnwrapMesh','UpscaleModelLoader','VAEDecode','VAEDecodeAudio','VAEEncode','VAEEncodeForInpaint','VAELoader','VHS_LoadVideo','VaeDecodeShapeTrellis','VaeDecodeStructureTrellis2','VaeDecodeTextureTrellis','VideoLinearCFGGuidance','Wan22ImageToVideoLatent','WanAnimateToVideo','WanSoundImageToVideo','WanVaceToVideo','YuE2GenerateMusic'].map((n) => [n, { input: { required: {} } }])),
   ...JSON.parse(readFileSync(join(process.cwd(), 'src/api/__tests__/fixtures/comfy-ui/object-info.json'), 'utf8')),
@@ -73,7 +73,7 @@ export async function bootLocal(page: Page, { trainer = 'ready', videoModels = t
         return Promise.resolve({
           envReady: trainer !== 'none', basesReady: trainer === 'ready', dit: trainer === 'ready' ? 'z_image_bf16.safetensors' : null,
           textEncoder: 'qwen_3_4b.safetensors', vae: 'ae.safetensors', missingBases: missing,
-          root: 'C:\\LU\\trainer', customized: false, suggestedRoot: null, install: { status: 'idle', logs: [] },
+          root: 'C:\\PNY\\trainer', customized: false, suggestedRoot: null, install: { status: 'idle', logs: [] },
         })
       }
       if (command === 'detect_gpus') return Promise.resolve([{ index: 0, vendor: 'nvidia', name: 'RTX 3060', memory_mib: 12288, source: 'e2e' }])

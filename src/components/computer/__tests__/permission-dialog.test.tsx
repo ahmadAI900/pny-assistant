@@ -9,7 +9,7 @@
  * granted, and lets the waiting call go on.
  *
  * What the owner's Mac really held that day (privacy database, read on 08.10.):
- * LU stood in both lists, with entries of two builds from August. macOS ties
+ * PNY stood in both lists, with entries of two builds from August. macOS ties
  * an entry to the code hash of a build without a fixed signature, so the
  * build of 07.10. was a stranger: Accessibility switched off, Screen
  * Recording switched on and worthless. A row that is missing therefore offers
@@ -91,7 +91,7 @@ describe('the permission question', () => {
     const dialog = view.getByRole('group', { name: 'macOS has to allow this first' })
     const rows = within(dialog).getByTestId('computer-permissions')
     expect([...rows.querySelectorAll('li')].map((row) => `${row.getAttribute('data-permission')}:${row.getAttribute('data-granted')}`)).toEqual(['accessibility:false', 'screen_recording:false'])
-    expect(dialog.textContent).toContain('LU notices by itself and carries on.')
+    expect(dialog.textContent).toContain('PNY notices by itself and carries on.')
     expect(dialog.textContent).not.toMatch(/[–—]/)
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Open System Settings for Accessibility' }))
@@ -99,11 +99,11 @@ describe('the permission question', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Open System Settings for Screen Recording' }))
     expect(mac.requested).toEqual(['accessibility', 'screen_recording'])
     // Screen Recording says what macOS does with it.
-    expect(rows.querySelector('[data-permission="screen_recording"]')?.textContent).toContain('after LU was quit and opened again')
+    expect(rows.querySelector('[data-permission="screen_recording"]')?.textContent).toContain('after PNY was quit and opened again')
     expect(answer).toBeNull()
   })
 
-  it('goes on by itself once both are granted, without a click in LU', async () => {
+  it('goes on by itself once both are granted, without a click in PNY', async () => {
     const view = render(createElement(ComputerControlHost))
     let answer: boolean | null = null
     act(() => { void askPermission('accessibility').then((value) => { answer = value }) })
@@ -131,11 +131,11 @@ describe('the permission question', () => {
     const dialog = view.getByRole('group', { name: 'macOS has to allow this first' })
     expect(dialog.textContent).toContain('Click Reset and ask again.')
     // The hint names the link, so it is there from the start: after a restart
-    // of LU nothing was asked in this view, and the old entry is still in the
+    // of PNY nothing was asked in this view, and the old entry is still in the
     // way (owner's Mac, 12.10.2026).
     expect(within(dialog).getByRole('button', { name: 'Reset and ask again for Accessibility' })).toBeTruthy()
     fireEvent.click(within(dialog).getByRole('button', { name: 'Open System Settings for Accessibility' }))
-    // The user switched LU on, macOS still says no: the row stays open.
+    // The user switched PNY on, macOS still says no: the row stays open.
     await tick()
     // Screen Recording is missing too and offers its own reset; the click
     // below resets Accessibility alone.
@@ -152,7 +152,7 @@ describe('the permission question', () => {
   })
 
   it('a reset macOS turns down says what to do by hand, in the row it belongs to', async () => {
-    mac.resetAnswer = { ok: false, refusal: { code: 'failed', message: 'macOS did not remove the old entry of LU. Remove LU from the list in System Settings with the minus button, then try again.' } }
+    mac.resetAnswer = { ok: false, refusal: { code: 'failed', message: 'macOS did not remove the old entry of PNY. Remove PNY from the list in System Settings with the minus button, then try again.' } }
     const view = render(createElement(ComputerControlHost))
     act(() => { void askPermission('screen_recording') })
     await tick(10)

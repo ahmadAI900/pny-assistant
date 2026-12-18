@@ -21,8 +21,8 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   announceChatProviderSwitch, chatProviderSwitchNote, CHAT_PROVIDER_SWITCH_HOLD_MS,
-} from '../lu-engine-switch'
-import { useLuEngineSwitchStore, LU_ENGINE_SWITCH_NOTE_MS } from '../../stores/luEngineSwitchStore'
+} from '../pny-engine-switch'
+import { usePnyEngineSwitchStore, PNY_ENGINE_SWITCH_NOTE_MS } from '../../stores/pnyEngineSwitchStore'
 import { useModelStore } from '../../stores/modelStore'
 
 const ZIEL = 'qwen2.5-0.5b'
@@ -31,20 +31,20 @@ const VORHER = 'Phi-4-mini-instruct-Q4_K_M'
 describe('die Wechselzeile', () => {
   beforeEach(() => {
     vi.useFakeTimers()
-    useLuEngineSwitchStore.getState().dismiss()
+    usePnyEngineSwitchStore.getState().dismiss()
     useModelStore.setState({ activeModel: VORHER })
   })
   afterEach(() => { vi.useRealTimers() })
 
   it('steht sofort da, denn der Steckplatz ist sofort umgehaengt', () => {
     announceChatProviderSwitch('LM Studio', ZIEL)
-    expect(useLuEngineSwitchStore.getState().note).toBe(chatProviderSwitchNote('LM Studio'))
+    expect(usePnyEngineSwitchStore.getState().note).toBe(chatProviderSwitchNote('LM Studio'))
   })
 
   it('steht bei 12,44 s noch, wo sie frueher weg war', () => {
     announceChatProviderSwitch('LM Studio', ZIEL)
     vi.advanceTimersByTime(12_440)
-    expect(useLuEngineSwitchStore.getState().note).not.toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).not.toBeNull()
   })
 
   it('und laeuft erst ab, nachdem die Wahl angekommen ist', () => {
@@ -57,22 +57,22 @@ describe('die Wechselzeile', () => {
     // hier 11,56 s, in denen die Zeile zutrifft und zu lesen ist. Frueher
     // waren es null.
     vi.advanceTimersByTime(10_000)
-    expect(useLuEngineSwitchStore.getState().note).not.toBeNull()
-    vi.advanceTimersByTime(2 * LU_ENGINE_SWITCH_NOTE_MS)
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).not.toBeNull()
+    vi.advanceTimersByTime(2 * PNY_ENGINE_SWITCH_NOTE_MS)
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 
   it('bleibt nicht ewig stehen, wenn die Wahl nie ankommt', () => {
     announceChatProviderSwitch('LM Studio', ZIEL)
-    vi.advanceTimersByTime(CHAT_PROVIDER_SWITCH_HOLD_MS + 3 * LU_ENGINE_SWITCH_NOTE_MS)
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    vi.advanceTimersByTime(CHAT_PROVIDER_SWITCH_HOLD_MS + 3 * PNY_ENGINE_SWITCH_NOTE_MS)
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 
   // Negativkontrolle: genau die alte Ansage, an genau diesem Ablauf.
   it('die alte Ansage ohne Halt waere bei 12,44 s weg gewesen', () => {
-    useLuEngineSwitchStore.getState().announce(chatProviderSwitchNote('LM Studio'))
+    usePnyEngineSwitchStore.getState().announce(chatProviderSwitchNote('LM Studio'))
     vi.advanceTimersByTime(12_440)
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 })
 

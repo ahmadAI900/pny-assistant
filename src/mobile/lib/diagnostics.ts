@@ -46,7 +46,7 @@ export interface GenerationSpeed {
   at: number
 }
 
-export const LAST_SPEED_KEY = 'lu-mobile-last-speed'
+export const LAST_SPEED_KEY = 'pny-mobile-last-speed'
 
 let lastSpeed: GenerationSpeed | null | undefined
 const speedListeners = new Set<() => void>()
@@ -261,7 +261,7 @@ function sourceWords(source: DeviceInfo['source']): string {
 export function formatDiagnosticsReport(d: Diagnostics): string {
   const simulated = d.fit.simulator || d.device.simulator === true
   const lines: string[] = [
-    'LU diagnostics',
+    'PNY diagnostics',
     `Time: ${new Date(d.at).toISOString()}`,
     `App version: ${d.device.appVersion ?? 'unknown'}`,
     `Platform: ${d.device.platform}${d.device.systemVersion ? ` ${d.device.systemVersion}` : ''}`,
@@ -294,7 +294,7 @@ export function buildDiagnosticsReport(): string {
   if (lastRead) return formatDiagnosticsReport({ ...lastRead, speed: lastGenerationSpeed() })
   const speed = lastGenerationSpeed()
   return [
-    'LU diagnostics',
+    'PNY diagnostics',
     `Time: ${new Date().toISOString()}`,
     'Device figures: not read yet',
     speed ? `Last speed: ${speed.tokensPerSecond} tokens per second (${bareModelName(speed.model)})` : 'Last speed: not measured yet',

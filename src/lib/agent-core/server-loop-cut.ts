@@ -7,7 +7,7 @@
  * cost brake never saw that step. One more attempt can heal a one-off; a model
  * that loops twice in one task is stuck on this context.
  *
- * Case 15.11.2026 (LU-Admin Wecker, metadata only): a desktop agent ran 70
+ * Case 15.11.2026 (PNY-Admin Wecker, metadata only): a desktop agent ran 70
  * minutes on direct/deepseek-v4.1-flash, 535 requests, 524 of them tool
  * calls, 8 finished answers, ~125k input per request, ~729k credits. The
  * server cut two steps for repeating, and the work went on after both.

@@ -8,7 +8,7 @@
  * Run: npx vitest run src/mobile/platform/__tests__/pick-documents.dom.test.ts
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { __setBridgeForTests, type LuNativeBridge } from '../bridge'
+import { __setBridgeForTests, type PnyNativeBridge } from '../bridge'
 import { pickDocuments } from '../files'
 
 afterEach(() => {
@@ -17,7 +17,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-const doc = (name: string, bytes: number, mime = 'text/plain') => ({ path: `/tmp/lu-native-tmp/${name}/file.txt`, name, bytes, mime })
+const doc = (name: string, bytes: number, mime = 'text/plain') => ({ path: `/tmp/pny-native-tmp/${name}/file.txt`, name, bytes, mime })
 
 /** The file field the fallback puts into the page, if it did. */
 const field = () => document.querySelector<HTMLInputElement>('input[type="file"]')
@@ -27,20 +27,20 @@ describe('pickDocuments on an iPhone (the bridge has the picker)', () => {
     const readTempFile = vi.fn(async (path: string, mime?: string) => new Blob([`text of ${path}`], { type: mime }))
     const deleteTempFile = vi.fn(async () => true)
     const pick = vi.fn(async () => [doc('notes.txt', 30), doc('code.ts', 31, '')])
-    __setBridgeForTests({ pickDocuments: pick, readTempFile, deleteTempFile } satisfies LuNativeBridge)
+    __setBridgeForTests({ pickDocuments: pick, readTempFile, deleteTempFile } satisfies PnyNativeBridge)
 
     const picked = await pickDocuments({ multiple: true, maxFiles: 4, accept: '.txt' })
     expect(pick).toHaveBeenCalledWith({ maxFiles: 4 })
     expect(field()).toBeNull()
     expect(picked.map((p) => p.name)).toEqual(['notes.txt', 'code.ts'])
     expect(picked[0].mime).toBe('text/plain')
-    expect(await picked[0].file.text()).toBe('text of /tmp/lu-native-tmp/notes.txt/file.txt')
+    expect(await picked[0].file.text()).toBe('text of /tmp/pny-native-tmp/notes.txt/file.txt')
     expect(picked[0].file.name).toBe('notes.txt')
     expect(picked[0].size).toBe(picked[0].file.size)
     // A TypeScript file is a file like any other here (the file field took it for a video).
     expect(picked[1].file.name).toBe('code.ts')
     await vi.waitFor(() => expect(deleteTempFile).toHaveBeenCalledTimes(2))
-    expect(deleteTempFile).toHaveBeenCalledWith('/tmp/lu-native-tmp/notes.txt/file.txt')
+    expect(deleteTempFile).toHaveBeenCalledWith('/tmp/pny-native-tmp/notes.txt/file.txt')
   })
 
   it('one file unless many are asked for', async () => {
@@ -66,7 +66,7 @@ describe('pickDocuments on an iPhone (the bridge has the picker)', () => {
     expect(big.size).toBe(5_000_000_000)
     expect(big.name).toBe('film.bin')
     expect(readTempFile).not.toHaveBeenCalled()
-    await vi.waitFor(() => expect(deleteTempFile).toHaveBeenCalledWith('/tmp/lu-native-tmp/film.bin/file.txt'))
+    await vi.waitFor(() => expect(deleteTempFile).toHaveBeenCalledWith('/tmp/pny-native-tmp/film.bin/file.txt'))
   })
 
   it('a file that cannot be read is a failure the sheet can show, and its copy is removed all the same', async () => {
@@ -84,7 +84,7 @@ describe('pickDocuments on an iPhone (the bridge has the picker)', () => {
 })
 
 describe('pickDocuments everywhere else (Android, a browser, an app older than the command)', () => {
-  const viaField = async (bridge: LuNativeBridge | null) => {
+  const viaField = async (bridge: PnyNativeBridge | null) => {
     __setBridgeForTests(bridge)
     const click = vi.spyOn(HTMLInputElement.prototype, 'click').mockImplementation(function (this: HTMLInputElement) {
       queueMicrotask(() => this.dispatchEvent(new Event('cancel')))
@@ -100,5 +100,5 @@ describe('pickDocuments everywhere else (Android, a browser, an app older than t
   it('no bridge: the file field, with accept and multiple as given', () => viaField(null))
   it('a bridge without the picker (Android): the file field', () => viaField({}))
   it('a bridge whose command is missing (an older app): the file field', () =>
-    viaField({ pickDocuments: () => Promise.reject(new Error('Command plugin:lu-native|pick_documents not found')) }))
+    viaField({ pickDocuments: () => Promise.reject(new Error('Command plugin:pny-native|pick_documents not found')) }))
 })

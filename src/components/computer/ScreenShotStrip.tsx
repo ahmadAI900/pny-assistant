@@ -12,7 +12,7 @@ interface Props {
 }
 
 /**
- * What LU saw during one call of computer control: a small picture per look,
+ * What PNY saw during one call of computer control: a small picture per look,
  * in order. A click opens it large. A look that was withheld because a
  * password field had the focus shows a line instead of a picture.
  *

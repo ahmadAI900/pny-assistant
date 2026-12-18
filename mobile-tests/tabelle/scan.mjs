@@ -2,7 +2,7 @@
 // schreibt tabelle/tabelle.json. Reiner Lesezugriff auf die anderen Worktrees.
 //
 // Aufruf:  node tabelle/scan.mjs
-//   LU_WT=<ordner mit den Worktrees>   Standard: zwei Ebenen ueber mobile-tests
+//   PNY_WT=<ordner mit den Worktrees>   Standard: zwei Ebenen ueber mobile-tests
 //   QUELLEN=shell,s-create             Reihenfolge = Vorrang. Standard siehe unten.
 //
 // Die Tabelle ist die Grundlage fuer TABELLE.md, ABWEICHUNGEN.md, die Routen in
@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
 
 const HIER = dirname(fileURLToPath(import.meta.url))
-const WT = resolve(process.env.LU_WT ?? join(HIER, '..', '..', '..'))
+const WT = resolve(process.env.PNY_WT ?? join(HIER, '..', '..', '..'))
 
 // Wem welcher Ordner gehoert (src/mobile/STRAENGE.md, Abschnitt 2).
 const RESILIENCE = {

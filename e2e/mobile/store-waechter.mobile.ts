@@ -21,7 +21,7 @@
  * LU Cloud is mocked at the network (e2e/support/cloud-mock.ts). Nothing is
  * signed in for real, nothing leaves the machine, no link is opened.
  *
- *   LU_E2E_PORT=5391 LU_E2E_ONLY=store-waechter npx playwright test --project=mobile
+ *   PNY_E2E_PORT=5391 PNY_E2E_ONLY=store-waechter npx playwright test --project=mobile
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -111,7 +111,7 @@ async function mockCloud(page: Page, account: Account): Promise<void> {
   await page.route('https://lu-labs.ai/api/inference/v1/models', (route) => {
     if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors })
     const answer = mockModelsAnswer()
-    const worded = WORDED_CHAT.map(({ shown: _shown, direct: _direct, ...entry }) => ({ object: 'model', owned_by: 'lu-labs', context_length: 131072, max_output_length: 8192, input_modalities: ['text'], think: 'never', ...entry }))
+    const worded = WORDED_CHAT.map(({ shown: _shown, direct: _direct, ...entry }) => ({ object: 'model', owned_by: 'pny-labs', context_length: 131072, max_output_length: 8192, input_modalities: ['text'], think: 'never', ...entry }))
     return route.fulfill({ status: 200, headers: { ...cors, 'content-type': 'application/json' }, body: JSON.stringify({ ...answer, data: [...answer.data, ...worded] }) })
   })
   await page.route('https://lu-labs.ai/api/account/content-policy', (route) => {
@@ -145,7 +145,7 @@ async function open(page: Page, preset: GuardedPreset, account: Account): Promis
       const { probeAccount } = await import(/* @vite-ignore */ `${location.origin}/src/hooks/useCloudAuth.ts`)
       await supabaseCloud().auth.signInWithPassword({ email: 'qa@lu-labs.ai', password: 'e2e-password' })
       await probeAccount()
-      window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+      window.dispatchEvent(new CustomEvent('pny-models-refresh'))
     })
   }
   // Several runs share this machine. A server of another working copy on the same port would answer too, without the switches.
@@ -340,7 +340,7 @@ async function cloudOn(): Promise<void> {
   const { refreshCatalog } = await import(/* @vite-ignore */ `${origin}/src/stores/cloudCatalogStore.ts`)
   useSettingsStore.getState().updateSettings({ appMode: 'cloud' })
   await refreshCatalog().catch(() => {})
-  window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+  window.dispatchEvent(new CustomEvent('pny-models-refresh'))
 }
 
 /** Runs in the page: the tool of Create, which decides what the model sheet of Create lists. */
@@ -385,9 +385,9 @@ async function visitAll(page: Page, cloud = false): Promise<{ seen: Seen[]; rout
   return { seen, routes, sheets }
 }
 
-/** LU_STORE_GUARD_DUMP=<folder> writes what every page showed, to read a run by hand. */
+/** PNY_STORE_GUARD_DUMP=<folder> writes what every page showed, to read a run by hand. */
 function dump(name: string, seen: Seen[], findings: string[]): void {
-  const dir = process.env.LU_STORE_GUARD_DUMP
+  const dir = process.env.PNY_STORE_GUARD_DUMP
   if (!dir) return
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(path.join(dir, `${name}.json`), JSON.stringify({ findings, seen }, null, 2))
@@ -481,9 +481,9 @@ test('the support address is allowed in the contact row of About, and nowhere el
   const aboutPage = (text: string, contact: string[]): Seen => ({ where: CONTACT_PLACE.where, text, links: [], contact })
   for (const preset of ['appstore', 'play'] as const) {
     // As the page reads: the row inside the page text, and the row once more as its own piece.
-    expect(judge([aboutPage(`About LU\nVersion 3.0.7\n${row}\nCopy address`, [row])], preset)).toEqual([])
+    expect(judge([aboutPage(`About PNY\nVersion 3.0.7\n${row}\nCopy address`, [row])], preset)).toEqual([])
     // The same with a name for screen readers on the row.
-    expect(judge([aboutPage(`About LU\n${row}\nContact support ${SUPPORT_EMAIL}`, [`Contact support ${SUPPORT_EMAIL}`, row])], preset)).toEqual([])
+    expect(judge([aboutPage(`About PNY\n${row}\nContact support ${SUPPORT_EMAIL}`, [`Contact support ${SUPPORT_EMAIL}`, row])], preset)).toEqual([])
     // A second mention on About, outside the row.
     expect(judge([aboutPage(`${row}\nQuestions? Write to ${SUPPORT_EMAIL}.`, [row])], preset)).toHaveLength(1)
     // The address on About without the row showing it.
@@ -689,7 +689,7 @@ test.describe('the imagined build with in-app purchase', () => {
     expect(elsewhere.filter((s) => (s.iap ?? []).length === 0 && /add credits|purchas|restore purchase/i.test(s.text)).map((s) => s.where), 'pages that speak of buying without the button').toEqual([])
     expect(elsewhere.filter((s) => s.text.includes(PLAYED_PRICE)).map((s) => s.where), 'pages that show a price').toEqual([])
     // The buttons of a build that links to plans are in none of it.
-    expect(seen.filter((s) => /See plans|View plans|Manage plan|lu-labs\.ai\/pricing/i.test(s.text)).map((s) => s.where)).toEqual([])
+    expect(seen.filter((s) => /See plans|View plans|Manage plan|pny-labs\.ai\/pricing/i.test(s.text)).map((s) => s.where)).toEqual([])
     // No link outside the four legal ones on any page, and nothing opened a browser tab by being drawn.
     expect(seen.flatMap((s) => s.links).filter((href) => !linkAllowed(href))).toEqual([])
     expect(await page.evaluate(() => (window as unknown as { __opened: string[] }).__opened)).toEqual([])
@@ -863,7 +863,7 @@ for (const preset of ['appstore', 'play'] as const) {
         await screensLoaded(page)
         await page.waitForTimeout(350)
         const shown = { where: `route /models/:id hf:${hit.id}`, ...(await page.evaluate(readScreen, CONTACT_PLACE.testid)) }
-        expect(shown.text, hit.id).toContain('This model is not available in this version of LU.')
+        expect(shown.text, hit.id).toContain('This model is not available in this version of PNY.')
         expect(shown.text, hit.id).not.toMatch(/lorablated|Hermes/i)
         expect(judge([shown], preset), hit.id).toEqual([])
       }

@@ -1,9 +1,9 @@
 /**
  * 3.0.8, kinghebes (Windows 11, RX 9070 XT, ComfyUI on the processor).
  *
- * The card is one LU builds AMD's ROCm environment for, his environment
+ * The card is one PNY builds AMD's ROCm environment for, his environment
  * simply predates that. Both places that explain a CPU render used to send a
- * Windows AMD user to a ZLUDA ComfyUI of his own. When the backend says LU
+ * Windows AMD user to a ZLUDA ComfyUI of his own. When the backend says PNY
  * serves the card (`amdRocmServed`), they point at Repair environment.
  *
  * Run: npx vitest run src/lib/__tests__/amd-rocm-served-points-at-repair.test.ts
@@ -36,13 +36,13 @@ describe('NEGATIVE CONTROL: everything else reads as before', () => {
 
   it('Linux and Force CPU ignore the flag', () => {
     expect(comfyCpuBannerText({ startedCpu: true, mode: 'auto', hasAmd: true, isLinux: true, amdRocmServed: true }))
-      .toMatch(/LU installs the ROCm build of PyTorch for AMD cards now/)
+      .toMatch(/PNY installs the ROCm build of PyTorch for AMD cards now/)
     expect(comfyCpuBannerText({ startedCpu: true, mode: 'cpu', hasAmd: true, isLinux: false, amdRocmServed: true }))
       .not.toMatch(/Repair environment/)
   })
 })
 
-describe('an AMD card LU has no GPU build for on Windows (RX 6800)', () => {
+describe('an AMD card PNY has no GPU build for on Windows (RX 6800)', () => {
   const facts = { startedCpu: true, mode: 'auto' as const, hasAmd: true, isLinux: false, amdRocmServed: false, amdNoGpuBuild: true }
 
   it('says why, and does not send the user to Repair', () => {

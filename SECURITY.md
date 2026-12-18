@@ -19,7 +19,7 @@ Please include what is affected (version, platform, feature), the steps to repro
 | Fix released for a critical or high issue | within 14 days of accepting it |
 | Fix released for a medium or low issue | in one of the next regular releases |
 
-Locally Uncensored is maintained by a small team, so these are targets, not a contract; when one slips we say so in the report thread. We disclose in coordination with you: the advisory is published once the fix is out, at the latest 90 days after the report, and you are credited unless you ask us not to.
+PNY Assistant is maintained by a small team, so these are targets, not a contract; when one slips we say so in the report thread. We disclose in coordination with you: the advisory is published once the fix is out, at the latest 90 days after the report, and you are credited unless you ask us not to.
 
 ## Supported versions
 
@@ -71,7 +71,7 @@ Some antivirus engines and browser SmartScreen prompts flag the Windows installe
 ### Why it happens
 
 1. **The installer is not yet Authenticode-signed.** We sign the auto-update channel with a Tauri / minisign key (see below), but the NSIS `.exe` you download from GitHub Releases does not yet carry a Microsoft code-signing certificate. Without that certificate, every reputation-based heuristic starts at zero trust.
-2. **The app pattern looks suspicious to behavioural scanners.** Locally Uncensored is a Tauri app (small Rust binary + WebView), packaged with NSIS, that on first run downloads and executes other binaries (Ollama, ComfyUI, model files, Python). That combination overlaps with the behavioural fingerprint of certain droppers, even though every download path is open-source and visible in the code (`src-tauri/src/commands/install.rs`, `src-tauri/src/commands/ollama.rs`).
+2. **The app pattern looks suspicious to behavioural scanners.** PNY Assistant is a Tauri app (small Rust binary + WebView), packaged with NSIS, that on first run downloads and executes other binaries (Ollama, ComfyUI, model files, Python). That combination overlaps with the behavioural fingerprint of certain droppers, even though every download path is open-source and visible in the code (`src-tauri/src/commands/install.rs`, `src-tauri/src/commands/ollama.rs`).
 3. **NSIS itself is a frequently-flagged installer format**, since some malware families have used NSIS in the past.
 
 ### What you can do as a user

@@ -1,8 +1,8 @@
 /**
- * Waechter: jeder iOS-Bau traegt das Schema lu://.
+ * Waechter: jeder iOS-Bau traegt das Schema pny://.
  *
  * iOS-Abnahme 09.10.2026: im Abnahmepaket fehlte CFBundleURLTypes, `simctl
- * openurl "lu://remote?..."` scheiterte mit Fehler 115. Das Deep-Link-Plugin
+ * openurl "pny://remote?..."` scheiterte mit Fehler 115. Das Deep-Link-Plugin
  * schreibt den Schluessel nur, wenn cargo sein Bauskript neu ausfuehrt; nach
  * einem Zuruecksetzen von gen/apple war er weg. Seitdem steht er in der Quelle
  * der Wahrheit (src-tauri/Info.ios.plist, die CLI mischt sie bei jedem Bau
@@ -35,7 +35,7 @@ function urlSchemes(plist: string): string[] {
   return [...new Set(urlSchemeEntries(plist))]
 }
 
-describe('iOS: das Schema lu:// steht in jedem Bau', () => {
+describe('iOS: das Schema pny:// steht in jedem Bau', () => {
   const conf = JSON.parse(read('src-tauri/tauri.ios.conf.json'))
   const wanted: string[] = [...new Set((conf.plugins['deep-link'].mobile as Array<{ scheme: string[] }>).flatMap((m) => m.scheme))]
 
@@ -43,11 +43,11 @@ describe('iOS: das Schema lu:// steht in jedem Bau', () => {
   // Konfiguration einen Eintrag in CFBundleURLTypes. Mit einem Eintrag je Host
   // (oauth, remote) stand das Schema zweimal im Paket. iOS kennt bei einem
   // eigenen Schema keinen Host, also nennt die iOS-Konfiguration es einmal.
-  it('die Konfiguration des Deep-Link-Plugins nennt lu genau einmal und ohne Host', () => {
+  it('die Konfiguration des Deep-Link-Plugins nennt pny genau einmal und ohne Host', () => {
     const mobile = conf.plugins['deep-link'].mobile as Array<{ scheme: string[]; host?: string; appLink?: boolean }>
-    expect(wanted).toEqual(['lu'])
+    expect(wanted).toEqual(['pny'])
     expect(mobile).toHaveLength(1)
-    expect(mobile[0].scheme).toEqual(['lu'])
+    expect(mobile[0].scheme).toEqual(['pny'])
     expect(mobile[0].host).toBeUndefined()
     expect(mobile[0].appLink).toBe(false)
   })
@@ -56,14 +56,14 @@ describe('iOS: das Schema lu:// steht in jedem Bau', () => {
     const android = JSON.parse(read('src-tauri/tauri.android.conf.json'))
     const mobile = android.plugins['deep-link'].mobile as Array<{ scheme: string[]; host?: string }>
     expect(mobile.map((m) => m.host).sort()).toEqual(['oauth', 'remote'])
-    expect(mobile.every((m) => m.scheme.length === 1 && m.scheme[0] === 'lu')).toBe(true)
+    expect(mobile.every((m) => m.scheme.length === 1 && m.scheme[0] === 'pny')).toBe(true)
   })
 
   it('das Schema steht in Quelle und eingecheckter Info.plist genau einmal, wie das Plugin es aus der Konfiguration schreibt', () => {
     const fromConf = (conf.plugins['deep-link'].mobile as Array<{ scheme: string[] }>).flatMap((m) => m.scheme)
-    expect(fromConf).toEqual(['lu'])
+    expect(fromConf).toEqual(['pny'])
     expect(urlSchemeEntries(read('src-tauri/Info.ios.plist'))).toEqual(fromConf)
-    expect(urlSchemeEntries(read('src-tauri/gen/apple/locally-uncensored_iOS/Info.plist'))).toEqual(fromConf)
+    expect(urlSchemeEntries(read('src-tauri/gen/apple/pny-assistant_iOS/Info.plist'))).toEqual(fromConf)
   })
 
   it('die Seite nimmt weiter nur oauth und remote an, was immer das Schema sonst oeffnet', () => {
@@ -78,12 +78,12 @@ describe('iOS: das Schema lu:// steht in jedem Bau', () => {
   })
 
   it('die eingecheckte Info.plist des Xcode-Projekts meldet es ebenfalls an', () => {
-    expect(urlSchemes(read('src-tauri/gen/apple/locally-uncensored_iOS/Info.plist'))).toContain('lu')
+    expect(urlSchemes(read('src-tauri/gen/apple/pny-assistant_iOS/Info.plist'))).toContain('pny')
   })
 
   it('die eingecheckte Info.plist traegt die Berechtigungstexte der Quelle', () => {
     const source = active(read('src-tauri/Info.ios.plist'))
-    const built = read('src-tauri/gen/apple/locally-uncensored_iOS/Info.plist')
+    const built = read('src-tauri/gen/apple/pny-assistant_iOS/Info.plist')
     // Ohne NSLocalNetworkUsageDescription: der Schluessel steht nur in einem Bau mit Fernzugriff
     // und nie im eingecheckten Projekt (ios-berechtigungstexte-je-preset.test.ts).
     for (const key of ['NSMicrophoneUsageDescription', 'NSCameraUsageDescription', 'NSPhotoLibraryAddUsageDescription']) {
@@ -103,7 +103,7 @@ describe('iOS: das Schema lu:// steht in jedem Bau', () => {
     expect(check).toContain('CFBundleURLTypes')
     // Genau einmal: ein doppeltes Schema bricht den Bau ab, nicht nur ein fehlendes.
     expect(check).toMatch(/"\$ANZAHL" -eq 1/)
-    expect(check).toMatch(/fehler "CFBundleURLTypes traegt das Schema lu \$ANZAHL mal/)
+    expect(check).toMatch(/fehler "CFBundleURLTypes traegt das Schema pny \$ANZAHL mal/)
     expect(check).toContain('PrivacyInfo.xcprivacy')
     expect(check).toContain('exit 1')
   })

@@ -5,12 +5,12 @@ import { openNewChat } from './support/ui'
 
 /**
  * Pictures of the per hunk review (U3), not a test of anything. A Code tab
- * Ask run stages one file_write with two hunks. Runs only when LU_CA_SHOTS
+ * Ask run stages one file_write with two hunks. Runs only when PNY_CA_SHOTS
  * names a folder:
  *
- *   LU_CA_SHOTS=/path LU_E2E_PORT=5431 npx playwright test e2e/u3-review-shots.spec.ts --project=chromium
+ *   PNY_CA_SHOTS=/path PNY_E2E_PORT=5431 npx playwright test e2e/u3-review-shots.spec.ts --project=chromium
  */
-const OUT = process.env.LU_CA_SHOTS
+const OUT = process.env.PNY_CA_SHOTS
 
 const BEFORE = [
   'export function mean(xs: number[]): number {',
@@ -73,7 +73,7 @@ async function shot(page: Page, name: string) {
 }
 
 test.describe('U3 review shots', () => {
-  test.skip(!OUT, 'set LU_CA_SHOTS to a folder')
+  test.skip(!OUT, 'set PNY_CA_SHOTS to a folder')
   for (const theme of ['light', 'dark'] as const) {
     for (const width of [1280, 375]) {
       test(`review ${theme} ${width}`, async ({ page }) => {

@@ -1,5 +1,5 @@
 /**
- * Nebenbefund der Nachpruefung G3, 04.09.2026: unter der abgeschalteten LU
+ * Nebenbefund der Nachpruefung G3, 04.09.2026: unter der abgeschalteten PNY
  * Engine stand "its models are not offered in the chat model picker", und der
  * Waehler bot weiter alle fuenf an.
  *

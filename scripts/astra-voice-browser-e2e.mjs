@@ -11,7 +11,7 @@
  * recorder and the SDK's own events for a tool call.
  *
  * Usage:
- *   LU_VOICE_PYTHON=<venv python> LU_VOICE_MODELS_DIR=<models> \
+ *   PNY_VOICE_PYTHON=<venv python> PNY_VOICE_MODELS_DIR=<models> \
  *   node scripts/astra-voice-browser-e2e.mjs --wav <question.wav> \
  *     --llm-base-url http://127.0.0.1:11434/v1 --llm-model <model> [--llm-extra '{"k":"v"}'] [--browser webkit] [--csp] [--csp-script-src 'blob:']
  *
@@ -59,8 +59,8 @@ function args() {
     else if (a === '--csp') out.csp = true
     else if (a === '--csp-script-src') { out.csp = true; out.cspScriptSrc = argv[++i] }
   }
-  if (!out.wav || !out.llmBaseUrl || !out.llmModel || !env.LU_VOICE_PYTHON || !env.LU_VOICE_MODELS_DIR) {
-    console.error('Usage: LU_VOICE_PYTHON=<python> LU_VOICE_MODELS_DIR=<dir> node scripts/astra-voice-browser-e2e.mjs --wav <file> --llm-base-url <url> --llm-model <model> [--llm-extra <json>]')
+  if (!out.wav || !out.llmBaseUrl || !out.llmModel || !env.PNY_VOICE_PYTHON || !env.PNY_VOICE_MODELS_DIR) {
+    console.error('Usage: PNY_VOICE_PYTHON=<python> PNY_VOICE_MODELS_DIR=<dir> node scripts/astra-voice-browser-e2e.mjs --wav <file> --llm-base-url <url> --llm-model <model> [--llm-extra <json>]')
     exit(2)
   }
   return out
@@ -79,9 +79,9 @@ function freePort() {
 
 // Resolves with the port once the sidecar reports its models loaded.
 function startSidecar(token, origin) {
-  const child = spawn(env.LU_VOICE_PYTHON, ['-m', 'lu_voice_loop', '--port', '0', '--models-dir', env.LU_VOICE_MODELS_DIR], {
+  const child = spawn(env.PNY_VOICE_PYTHON, ['-m', 'pny_voice_loop', '--port', '0', '--models-dir', env.PNY_VOICE_MODELS_DIR], {
     cwd: join(root, 'src-tauri/resources/voice_loop'),
-    env: { ...env, LU_VOICE_TOKEN: token, LU_VOICE_ALLOWED_ORIGINS: origin },
+    env: { ...env, PNY_VOICE_TOKEN: token, PNY_VOICE_ALLOWED_ORIGINS: origin },
     stdio: ['pipe', 'pipe', 'inherit'],
   })
   const ready = new Promise((done, fail) => {

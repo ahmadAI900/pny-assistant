@@ -305,7 +305,7 @@ fn relink(link: &Path, target: &Path) -> Result<(), String> {
     // Beside the old link first and then over it, so there is no moment in
     // which a failure has left no link at all.
     let mut name = link.file_name().unwrap_or_default().to_os_string();
-    name.push(".lu-relink");
+    name.push(".pny-relink");
     let fresh = link.with_file_name(name);
     let _ = std::fs::remove_file(&fresh);
     std::os::unix::fs::symlink(target, &fresh).map_err(|e| crate::os_error::english(&e))?;
@@ -338,7 +338,7 @@ fn named_by_a_process(dir: &Path) -> bool {
 
 /// Written into a folder once it has been kept out of backups, so it is done
 /// once. A user who takes the exclusion off again keeps it off.
-const BACKUP_MARKER: &str = ".lu-backup-excluded";
+const BACKUP_MARKER: &str = ".pny-backup-excluded";
 
 /// Keep a folder of models out of Time Machine: they are tens of gigabytes
 /// that the Model Manager fetches again, and a backup disk fills up on them.
@@ -540,12 +540,12 @@ mod tests {
     fn owners_mac(bases: &Bases) -> Vec<(Store, &'static str)> {
         let files = vec![
             (Store::Video, "wan21-t2v-1.3b/mlx/model.safetensors"),
-            (Store::Video, "wan21-t2v-1.3b/.lu-converted"),
-            (Store::Video, "ltx-2.3-q4/.lu-installing"),
+            (Store::Video, "wan21-t2v-1.3b/.pny-converted"),
+            (Store::Video, "ltx-2.3-q4/.pny-installing"),
             (Store::Video, "ltx-2.3-q4/connector.safetensors"),
             (Store::Video, "ltx-2.3-q4/.cache/huggingface/download/transformer.safetensors.incomplete"),
             (Store::Mflux, "qwen-image-2.1-4bit/transformer/0.safetensors"),
-            (Store::Mflux, "qwen-image-2.1-4bit/.lu-pack.json"),
+            (Store::Mflux, "qwen-image-2.1-4bit/.pny-pack.json"),
         ];
         for (store, file) in &files {
             put(bases.scratch_root(*store).join(file));
@@ -641,7 +641,7 @@ mod tests {
         assert!(!named_by_a_process(&old));
         let mut child = std::process::Command::new("/bin/sh")
             // Two commands, so the shell stays and does not become `sleep`.
-            .args(["-c", "sleep 30; true", "lu-store-test"])
+            .args(["-c", "sleep 30; true", "pny-store-test"])
             .arg(old.join("some-model"))
             .spawn()
             .unwrap();
@@ -769,7 +769,7 @@ mod tests {
         }
         assert!(new.join("pack").join("blobs-link").join("abc").is_file());
         assert!(new.join("pack").join("ffmpeg").is_file());
-        assert!(!walkdir::WalkDir::new(&new).into_iter().flatten().any(|e| e.file_name().to_string_lossy().ends_with(".lu-relink")));
+        assert!(!walkdir::WalkDir::new(&new).into_iter().flatten().any(|e| e.file_name().to_string_lossy().ends_with(".pny-relink")));
     }
 
     // ── Time Machine ──────────────────────────────────────────────────

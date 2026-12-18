@@ -20,7 +20,7 @@ function StatusMark({ status }: { status: OrderItemStatus }) {
   if (status === 'done') return <Check size={12} className="text-emerald-600 dark:text-emerald-400" aria-label="Done" />
   if (status === 'failed') return <X size={12} className="text-red-600 dark:text-red-400" aria-label="Failed" />
   if (status === 'running' || status === 'queued') {
-    return <Loader2 size={12} className="animate-spin text-lu-accent" aria-label="Running" />
+    return <Loader2 size={12} className="animate-spin text-pny-accent" aria-label="Running" />
   }
   return null
 }
@@ -72,7 +72,7 @@ function ItemRow({ item }: { item: OrderItemView }) {
           {running && (
             <div className="mt-1.5 h-[2px] overflow-hidden rounded-full bg-white/[0.08]">
               <div
-                className={`h-full rounded-full bg-lu-accent ${item.expected ? '' : 'w-1/3 animate-pulse'}`}
+                className={`h-full rounded-full bg-pny-accent ${item.expected ? '' : 'w-1/3 animate-pulse'}`}
                 style={item.expected ? { width: `${Math.max(4, share * 100)}%`, transition: 'width 1s linear' } : undefined}
               />
             </div>
@@ -90,7 +90,7 @@ function ItemRow({ item }: { item: OrderItemView }) {
                 step.status === 'done'
                   ? 'border-emerald-500/40 text-emerald-600 dark:text-emerald-400'
                   : step.status === 'running' || step.status === 'queued'
-                    ? 'border-lu-accent/60 text-lu-accent'
+                    ? 'border-pny-accent/60 text-pny-accent'
                     : 'border-white/10 text-gray-500'
               }`}>
                 {step.status === 'done' ? <Check size={9} /> : i + 1}
@@ -128,16 +128,16 @@ export function CreateOrder({ order, onStart, onDecline, onStop }: CreateOrderPr
   return (
     <section
       aria-label="Create order"
-      className="w-full max-w-[440px] overflow-hidden rounded-xl border border-white/[0.08] bg-white dark:bg-lu-panel"
+      className="w-full max-w-[440px] overflow-hidden rounded-xl border border-white/[0.08] bg-white dark:bg-pny-panel"
     >
       <header className="flex items-center gap-2 border-b border-white/[0.06] px-3 py-2">
-        <Sparkles size={12} className="text-lu-accent" />
+        <Sparkles size={12} className="text-pny-accent" />
         <span className="text-xs font-medium text-gray-800 dark:text-gray-200">
           {order.items.length === 1 ? '1 item' : `${order.items.length} items`}
         </span>
         <span className={`ml-auto rounded-full px-2 py-0.5 t-micro ${
           awaiting
-            ? 'bg-lu-accent-soft text-lu-accent'
+            ? 'bg-pny-accent-soft text-pny-accent'
             : order.state === 'running'
               ? 'bg-white/[0.06] text-gray-300'
               : order.state === 'done'
@@ -181,7 +181,7 @@ export function CreateOrder({ order, onStart, onDecline, onStop }: CreateOrderPr
           <button
             type="button"
             onClick={onStart}
-            className="flex h-[var(--control-h-md)] items-center gap-1.5 rounded-lg bg-lu-accent px-3.5 text-xs font-medium text-gray-950 transition-colors hover:bg-lu-accent-hover"
+            className="flex h-[var(--control-h-md)] items-center gap-1.5 rounded-lg bg-pny-accent px-3.5 text-xs font-medium text-gray-950 transition-colors hover:bg-pny-accent-hover"
           >
             Start
             <span className="font-normal opacity-70">· {totalLabel}</span>

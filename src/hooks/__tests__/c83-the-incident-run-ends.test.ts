@@ -51,7 +51,7 @@ import { DEFAULT_SETTINGS } from '../../lib/constants'
 import { __resetRunStopsForTests } from '../../lib/run-stop'
 import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 
-const MODEL = 'lu-cloud::direct/deepseek-v4.1-flash'
+const MODEL = 'pny-cloud::direct/deepseek-v4.1-flash'
 
 /** One call of the incident's shape: ~490 characters, a detail wobbling, and
  *  never twice the same (a poll that moves its time stamp on), so the exact
@@ -93,7 +93,7 @@ beforeEach(() => {
   useTodoStore.setState({ byConversation: {}, updatedAt: {} })
   useToolAuditStore.setState({ entries: {} })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off', webStrictUrls: false } })
-  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
+  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } } }))
   useModelStore.setState({ models: [], activeModel: MODEL })
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
     const url = String(input)

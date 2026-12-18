@@ -111,5 +111,5 @@ export async function characterVideoArgs(query: string, args: MediaArgs, deps: C
 /** The `character` property of both media tools. */
 export const CHARACTER_ARG_SCHEMA = {
   type: 'string',
-  description: 'Optional. Name or trigger word of a trained character. LU sets its model, LoRA and trigger word. An unknown name returns the list.',
+  description: 'Optional. Name or trigger word of a trained character. PNY sets its model, LoRA and trigger word. An unknown name returns the list.',
 } as const

@@ -25,14 +25,14 @@ export interface DownloadProgress {
   error?: string
   /** W69: the name of the computer that writes the file, while `waiting`. */
   waitingFor?: string
-  /** W69, 3.1.4: the writer is another LU on this computer, not another computer. */
+  /** W69, 3.1.4: the writer is another PNY on this computer, not another computer. */
   waitingHere?: boolean
-  /** W69, 3.1.4: the writer stopped refreshing its lock; LU continues the part
+  /** W69, 3.1.4: the writer stopped refreshing its lock; PNY continues the part
    *  itself in this many seconds unless it writes again. */
   takeoverIn?: number
   /** A84: the bytes an earlier, stopped transfer left and this one continues. */
   resumedFrom?: number
-  /** A84: the line dropped, LU tries again by itself from the part. */
+  /** A84: the line dropped, PNY tries again by itself from the part. */
   reconnecting?: boolean
 }
 

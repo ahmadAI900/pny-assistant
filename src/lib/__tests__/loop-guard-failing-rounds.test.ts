@@ -6,9 +6,9 @@
  * ownership" and the model then fired 18 shell_execute calls in a row trying
  * to repair file permissions, alternating between two spellings:
  *
- *   icacls "…\lu-matrix-sandbox" /grant Everyone=RX
- *   icacls "…\lu-matrix-sandbox" /grant Everyone=R,X
- *   icacls "…\lu-matrix-sandbox" /grant Everyone=(RX)
+ *   icacls "…\pny-matrix-sandbox" /grant Everyone=RX
+ *   icacls "…\pny-matrix-sandbox" /grant Everyone=R,X
+ *   icacls "…\pny-matrix-sandbox" /grant Everyone=(RX)
  *   …
  *
  * Six minutes of a nine-minute run, and the plan never got past step 19.
@@ -40,12 +40,12 @@ describe('the icacls run from the R26 measurement', () => {
   // The real argument sequence, so the test fails if someone ever makes the
   // detector depend on the arguments again.
   const REAL_ARGS = [
-    'icacls C:\\\\…\\\\lu-matrix-sandbox /grant Everyone=F',
-    'icacls C:\\\\…\\\\lu-matrix-sandbox /grant Everyone=(RX)',
-    'icacls "C:\\\\…\\\\lu-matrix-sandbox" /grant Everyone=RX',
-    'icacls "C:\\\\…\\\\lu-matrix-sandbox" /grant Everyone=R,X',
-    'icacls "C:\\\\…\\\\lu-matrix-sandbox" /grant Everyone=(RX)',
-    'icacls "C:\\\\…\\\\lu-matrix-sandbox" /grant Everyone=R,X',
+    'icacls C:\\\\…\\\\pny-matrix-sandbox /grant Everyone=F',
+    'icacls C:\\\\…\\\\pny-matrix-sandbox /grant Everyone=(RX)',
+    'icacls "C:\\\\…\\\\pny-matrix-sandbox" /grant Everyone=RX',
+    'icacls "C:\\\\…\\\\pny-matrix-sandbox" /grant Everyone=R,X',
+    'icacls "C:\\\\…\\\\pny-matrix-sandbox" /grant Everyone=(RX)',
+    'icacls "C:\\\\…\\\\pny-matrix-sandbox" /grant Everyone=R,X',
   ]
 
   it('NEGATIVE CONTROL: the call-shape detectors stay out of the first four rounds', () => {

@@ -48,7 +48,7 @@ function status(overrides: Record<string, unknown>) {
     dit: null,
     textEncoder: '/c/models/text_encoders/qwen_3_4b.safetensors',
     vae: '/c/models/vae/ae.safetensors',
-    root: '/data/lu/musubi',
+    root: '/data/pny/musubi',
     customized: false,
     suggestedRoot: null,
     install: { status: 'idle', logs: [] },

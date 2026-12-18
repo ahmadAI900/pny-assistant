@@ -83,7 +83,7 @@ export const useAgentWorkflowStore = create<AgentWorkflowState>()(
       getWorkflow: (id) => get().workflows.find(w => w.id === id),
     }),
     {
-      name: 'locally-uncensored-agent-workflows',
+      name: 'pny-assistant-agent-workflows',
       storage: safeJSONStorage(),
       version: 1,
       migrate: (persistedState, version) => {

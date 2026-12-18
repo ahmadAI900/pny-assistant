@@ -28,7 +28,7 @@ describe('flash metadata through the real provider adapter', () => {
   })
   it('never labels a personal API-key connection as free', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ data: [entry] }))))
-    expect((await provider('lu_test_fixture').listModels())[0].flash).toBeUndefined()
+    expect((await provider('pny_test_fixture').listModels())[0].flash).toBeUndefined()
   })
   it('leaves older catalog responses unmarked', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ data: [{ id: model }] }))))

@@ -100,13 +100,13 @@ describe('the certificate table of a PE file', () => {
 describe('the v1 updater archive', () => {
   it('is a ZIP with the one file in it, stored, under its own name', () => {
     const data = Buffer.from('installer bytes '.repeat(100))
-    const zip = zipOfOneFile('Locally Uncensored_3.0.5_x64-setup.exe', data)
+    const zip = zipOfOneFile('PNY Assistant_3.0.5_x64-setup.exe', data)
     // Local header, then the name, then the data unchanged.
     expect(zip.readUInt32LE(0)).toBe(0x04034b50)
     expect(zip.readUInt16LE(8)).toBe(0)
     expect(zip.readUInt32LE(14)).toBe(crc32(data))
     const nameLength = zip.readUInt16LE(26)
-    expect(zip.toString('utf8', 30, 30 + nameLength)).toBe('Locally Uncensored_3.0.5_x64-setup.exe')
+    expect(zip.toString('utf8', 30, 30 + nameLength)).toBe('PNY Assistant_3.0.5_x64-setup.exe')
     expect(zip.subarray(30 + nameLength, 30 + nameLength + data.length).equals(data)).toBe(true)
     // End record: one entry, and the central directory sits where it says.
     const end = zip.length - 22
@@ -118,8 +118,8 @@ describe('the v1 updater archive', () => {
 
 describe('latest.json', () => {
   const files = [
-    'Locally.Uncensored_3.0.5_x64-setup.exe', 'Locally.Uncensored_3.0.5_x64-setup.nsis.zip',
-    'Locally.Uncensored_3.0.5_x64_en-US.msi', 'Locally.Uncensored_3.0.5_x64_en-US.msi.zip',
+    'PNY.Assistant_3.0.5_x64-setup.exe', 'PNY.Assistant_3.0.5_x64-setup.nsis.zip',
+    'PNY.Assistant_3.0.5_x64_en-US.msi', 'PNY.Assistant_3.0.5_x64_en-US.msi.zip',
   ]
   const base = 'https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.0.5'
   const platforms = windowsPlatforms(files, (f) => `sig-of-${f}`, `${base}/`)
@@ -165,7 +165,7 @@ describe('latest.json', () => {
   })
 
   it('asset names are the ones GitHub would make of them', () => {
-    expect(releaseAssetName('Locally Uncensored_3.0.5_x64-setup.exe')).toBe('Locally.Uncensored_3.0.5_x64-setup.exe')
+    expect(releaseAssetName('PNY Assistant_3.0.5_x64-setup.exe')).toBe('PNY.Assistant_3.0.5_x64-setup.exe')
   })
 })
 

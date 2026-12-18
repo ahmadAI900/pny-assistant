@@ -21,7 +21,7 @@ vi.mock('../../api/comfyui', async (importOriginal) => {
 const wsListeners: Array<(e: unknown) => void> = []
 const wsConnect = vi.fn()
 vi.mock('../../api/comfyui-ws', () => ({
-  CLIENT_ID: 'lu-test',
+  CLIENT_ID: 'pny-test',
   comfyWS: {
     connect: (...a: unknown[]) => wsConnect(...a),
     mark: () => 0,
@@ -42,7 +42,7 @@ import { TRELLIS2_FILES } from '../../api/model-bundles'
 
 const ALL = Object.fromEntries([...THREE_D_NODES, ...THREE_D_CUTOUT_NODES].map((n) => [n, {}]))
 const graph = buildThreeDWorkflow({ image: 'chair.png', detail: 'standard', cutout: true, seed: 7 }, ALL)
-const GLB = { filename: 'locally_uncensored_3d_x_00001_.glb', subfolder: '3d', type: 'output' }
+const GLB = { filename: 'pny_assistant_3d_x_00001_.glb', subfolder: '3d', type: 'output' }
 const success = { status: { status_str: 'success', completed: true }, outputs: { [THREE_D_SAVE_NODE]: { '3d': [GLB], camera_info: [null] } } }
 
 const ON_DISK: Record<string, string[]> = {
@@ -146,7 +146,7 @@ describe('runComfyThreeD', () => {
     wsListeners[0]({ type: 'execution_success', data: { prompt_id: 'p1' } })
     await expect(run).resolves.toEqual(GLB)
     expect(buildLocalThreeDWorkflow).toHaveBeenCalledWith({ image: 'chair.png', detail: 'standard', cutout: true, seed: 7 })
-    expect(submitWorkflow).toHaveBeenCalledWith(graph, 'lu-test')
+    expect(submitWorkflow).toHaveBeenCalledWith(graph, 'pny-test')
     expect(lines).toContain('Building the shape…')
     expect(lines.at(-1)).toBe('Saving your model…')
     expect(wsListeners.length).toBe(0)

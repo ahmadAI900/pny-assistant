@@ -1,11 +1,11 @@
 /**
- * The LU mark, cut into parts.
+ * The PNY mark, cut into parts.
  *
- * Measured on public/LU-monogram.svg (frame 336 wide, corner radius 77.6,
- * stroke 17; letter stems 38; U outer radius 72; the L foot ends on a circle
- * concentric with the U bowl, 8.9 further out) and redrawn on a 20 unit grid,
- * where the real proportions land on whole units: frame stroke 1, letter
- * stroke 2, letters 12 wide and 10 tall.
+ * Measured on public/PNY-monogram.svg (frame 720 wide, corner radius 164,
+ * stroke 32; letter strokes 64; P outer bowl radius 108; the P, N and Y fill
+ * the frame from 57 units in) and redrawn on a 20 unit grid, where the frame
+ * keeps its centre line on 1..19 and the letters run from 2 to 18 across and
+ * 5.5 to 14.5 down.
  *
  * Every part is one box. A pose moves a box with transform and opacity only,
  * so nothing here ever triggers layout while a run is going.
@@ -28,12 +28,12 @@ export type PartId = GroupId | CornerId | StrokeId | TokenId | 'gh'
 
 /** Centres of the sixteen tokens the letters fall apart into. Each one sits on the ink of its letter. */
 export const TOKEN_HOMES: ReadonlyArray<readonly [number, number]> = [
-  // L: the bar from the top down to the corner, then the foot
-  [5, 6], [5, 8], [5, 10], [5, 12], [5, 14], [7, 14],
-  // U: left stem, the bowl along its centre line, right stem
-  [9, 6], [9, 8], [9, 10],
-  [9.23, 12.15], [10.85, 13.77], [13.15, 13.77], [14.77, 12.15],
-  [15, 10], [15, 8], [15, 6],
+  // P: the stem, the bowl's top, right and bottom, then the lower stem
+  [2.85, 6.2], [4.55, 6.2], [6.15, 8.35], [4.55, 10.2], [2.85, 10.3], [2.85, 13],
+  // N: left stem, the diagonal, right stem
+  [8.15, 6.1], [8.15, 8], [8.15, 10.1], [9.95, 8.65], [12.05, 7.7], [12.05, 10.2], [12.05, 12.8],
+  // Y: both arms and the stem
+  [14.35, 6.3], [17.35, 6.3], [15.92, 12.5],
 ]
 
 export const TOKEN_COUNT = TOKEN_HOMES.length
@@ -54,14 +54,15 @@ const FIXED_BOXES: Record<Exclude<PartId, TokenId>, Box> = {
   c2: { x: 10, y: 10, w: 10, h: 10 },
   c3: { x: 0, y: 10, w: 10, h: 10 },
   G: full,
-  GL: { x: 4, y: 5, w: 6, h: 10 },
-  lb: { x: 4, y: 5, w: 2, h: 10 },
-  lf: { x: 4, y: 13, w: 6, h: 2 },
-  GU: { x: 8, y: 5, w: 8, h: 10 },
-  // The stems reach 0.3 into the bowl so the join never shows a hairline at sizes off the grid.
-  ul: { x: 8, y: 5, w: 2, h: 6.3 },
-  ub: { x: 8, y: 11, w: 8, h: 4 },
-  ur: { x: 14, y: 5, w: 2, h: 6.3 },
+  GL: { x: 2, y: 5.5, w: 5, h: 9 },
+  lb: { x: 2, y: 5.5, w: 1.7, h: 9 },
+  lf: { x: 3.55, y: 5.5, w: 3.45, h: 5.7 },
+  // The N and the Y share the right-hand group, so hiding the group drops both.
+  GU: { x: 7.9, y: 5.5, w: 10.1, h: 9 },
+  // The stems reach 0.15 into the diagonal so the join never shows a hairline at sizes off the grid.
+  ul: { x: 7.9, y: 5.5, w: 1.7, h: 9 },
+  ub: { x: 9.45, y: 5.5, w: 1.9, h: 9 },
+  ur: { x: 11.2, y: 5.5, w: 1.7, h: 9 },
   T: full,
 }
 
@@ -100,18 +101,24 @@ export function restOpacity(id: PartId): number {
  * centre lines of the frame (width 1, square ends that meet on the grid),
  * `fill` parts are closed shapes.
  */
-export const SHAPES: Partial<Record<PartId, { kind: 'stroke' | 'fill'; d: string }>> = {
+export const SHAPES: Partial<Record<PartId, { kind: 'stroke' | 'fill'; d: string; rule?: 'evenodd' }>> = {
   c0: { kind: 'stroke', d: 'M1 10V4.9A3.9 3.9 0 0 1 4.9 1H10' },
   c1: { kind: 'stroke', d: 'M10 1H15.1A3.9 3.9 0 0 1 19 4.9V10' },
   c2: { kind: 'stroke', d: 'M19 10V15.1A3.9 3.9 0 0 1 15.1 19H10' },
   c3: { kind: 'stroke', d: 'M10 19H4.9A3.9 3.9 0 0 1 1 15.1V10' },
   gh: { kind: 'stroke', d: 'M4.9 1H15.1A3.9 3.9 0 0 1 19 4.9V15.1A3.9 3.9 0 0 1 15.1 19H4.9A3.9 3.9 0 0 1 1 15.1V4.9A3.9 3.9 0 0 1 4.9 1Z' },
-  lb: { kind: 'fill', d: 'M4 5H6V15H4Z' },
-  // The foot ends on the circle around the bowl's centre (12, 11), radius 4.55.
-  lf: { kind: 'fill', d: 'M4 13H7.91A4.55 4.55 0 0 0 9.83 15H4Z' },
-  ul: { kind: 'fill', d: 'M8 5H10V11.3H8Z' },
-  ub: { kind: 'fill', d: 'M8 11A4 4 0 0 0 16 11H14A2 2 0 0 1 10 11Z' },
-  ur: { kind: 'fill', d: 'M14 5H16V11.3H14Z' },
+  lb: { kind: 'fill', d: 'M2 5.5H3.7V14.5H2Z' },
+  // The bowl's counter is a rounded hole, cut out with the even-odd rule.
+  lf: {
+    kind: 'fill',
+    rule: 'evenodd',
+    d: 'M3.55 5.5H4.15A2.85 2.85 0 0 1 7 8.35A2.85 2.85 0 0 1 4.15 11.2H3.55Z M3.7 7.55H4.5A0.8 0.8 0 0 1 5.3 8.35A0.8 0.8 0 0 1 4.5 9.15H3.7Z',
+  },
+  ul: { kind: 'fill', d: 'M7.9 5.5H9.6V14.5H7.9Z' },
+  ub: { kind: 'fill', d: 'M9.45 5.5L11.35 11.1V14.5L9.45 8.9Z' },
+  ur: { kind: 'fill', d: 'M11.2 5.5H12.9V14.5H11.2Z' },
+  // The Y lives on the parent group below the N stems as a single shape.
+  GU: { kind: 'fill', d: 'M13.8 5.5H15.4L15.92 8.6L16.43 5.5H18L16.76 11V14.5H15.07V11Z' },
 }
 
 /** Corner radius of a token, as a share of its side. The frame's own ratio, so a token reads as a small frame. */

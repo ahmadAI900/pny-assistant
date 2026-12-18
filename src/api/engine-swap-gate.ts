@@ -30,7 +30,7 @@
  *  how to say so in English. */
 export const ENGINE_SWAP_WAIT_MS = 90_000
 
-const KEY = '__lu_engine_swap_gate__'
+const KEY = '__pny_engine_swap_gate__'
 
 interface Gate { current?: Promise<unknown> }
 

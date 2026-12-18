@@ -246,7 +246,7 @@ describe('what a model can do stays with every packing of it', () => {
 
   it('declares nothing for a file the catalogue does not know and for a model that is not on the phone', () => {
     expect(deviceModelCallsTools('openai::Mistral-7B-Instruct-v0.3-Q4_K_M')).toBeUndefined()
-    expect(deviceModelCallsTools('lu-cloud::qwen3.5-2b')).toBeUndefined()
+    expect(deviceModelCallsTools('pny-cloud::qwen3.5-2b')).toBeUndefined()
     expect(deviceModelCallsTools(null)).toBeUndefined()
   })
 

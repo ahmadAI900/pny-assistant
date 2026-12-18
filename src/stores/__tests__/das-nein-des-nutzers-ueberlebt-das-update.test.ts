@@ -3,7 +3,7 @@
  * wenn der Speicherwert aus einem Bau vor R2-14 stammt.
  *
  * T13 hat am 12.09.2026 auf der Windows-Box gemessen, was so ein Speicherwert
- * anrichtet: `lu-providers` trug fuer Ollama gleichzeitig `"enabled":true` und
+ * anrichtet: `pny-providers` trug fuer Ollama gleichzeitig `"enabled":true` und
  * `"disabledByUser":true`. Die Zeile in Settings, AI Backends zeigte darauf
  * weder `DISABLED` noch `Enable`, weil `isReturnableRow` an `enabled`
  * scheitert, und der Anbieter zaehlte zugleich als eingeschaltet. Der
@@ -86,14 +86,14 @@ describe('der Speicherwert von der Box oeffnet sich geheilt', () => {
   beforeEach(() => { vi.resetModules() })
 
   it('Ollama ist aus, nicht an', async () => {
-    installLocalStorage({ 'lu-providers': blobDerBox() })
+    installLocalStorage({ 'pny-providers': blobDerBox() })
     const store = await freshStore()
     expect(store.getState().providers.ollama.enabled).toBe(false)
     expect(store.getState().providers.ollama.disabledByUser).toBe(true)
   })
 
   it('und die Zeile traegt den Weg zurueck', async () => {
-    installLocalStorage({ 'lu-providers': blobDerBox() })
+    installLocalStorage({ 'pny-providers': blobDerBox() })
     const store = await freshStore()
     const providers = store.getState().providers
     expect(isReturnableRow(providers.ollama)).toBe(true)
@@ -101,7 +101,7 @@ describe('der Speicherwert von der Box oeffnet sich geheilt', () => {
   })
 
   it('haelt die Adresse und den Namen fest, geheilt wird genau ein Feld', async () => {
-    installLocalStorage({ 'lu-providers': blobDerBox() })
+    installLocalStorage({ 'pny-providers': blobDerBox() })
     const store = await freshStore()
     expect(store.getState().providers.ollama.baseUrl).toBe('http://127.0.0.1:11434')
     expect(store.getState().providers.ollama.name).toBe('Ollama')
@@ -112,7 +112,7 @@ describe('der Speicherwert von der Box oeffnet sich geheilt', () => {
   // darueber gruen faerben und dabei die Motorzeile abwuergen.
   it('aber eine Zeile ohne die Marke bleibt eingeschaltet', async () => {
     installLocalStorage({
-      'lu-providers': JSON.stringify({
+      'pny-providers': JSON.stringify({
         version: 1,
         state: {
           providers: {
@@ -134,7 +134,7 @@ describe('der Speicherwert von der Box oeffnet sich geheilt', () => {
   // zurueck, die niemand angelegt hat.
   it('und die verdraengte Haelfte bleibt unangetastet', async () => {
     installLocalStorage({
-      'lu-providers': JSON.stringify({
+      'pny-providers': JSON.stringify({
         version: 1,
         state: {
           providers: {

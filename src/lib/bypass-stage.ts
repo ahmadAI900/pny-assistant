@@ -5,7 +5,7 @@
  * einer Berechtigungsstufe haengen: die Nachfrage vor einer Webadresse, die
  * weder der Nutzer noch ein Webergebnis gebracht hat (lib/web-url-provenance,
  * „Ask before unknown web addresses“), und die vor einer heiklen Aktion im
- * LU-Browser (Formular absenden, Login, Zustimmen; lib/browser-tools). Unter
+ * PNY-Browser (Formular absenden, Login, Zustimmen; lib/browser-tools). Unter
  * Bypass kommen beide nicht mehr.
  *
  * Was bleibt: die geheimen Orte sind in jeder Stufe zu (lib/agent-reach.ts),

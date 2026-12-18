@@ -115,7 +115,7 @@ export async function saveChat(conversation: Conversation, format: 'markdown' | 
 /** A build without the plugin answers "no such command": then the next way is tried. */
 function bridgeLacksIt(err: unknown): boolean {
   if (isNativeUnavailable(err) || commandIsUnavailable(err)) return true
-  return !!err && typeof err === 'object' && (err as { name?: unknown }).name === 'LuNativeUnavailableError'
+  return !!err && typeof err === 'object' && (err as { name?: unknown }).name === 'PnyNativeUnavailableError'
 }
 
 export async function shareMessageText(text: string): Promise<Handover> {

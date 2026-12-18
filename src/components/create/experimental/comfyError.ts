@@ -1,4 +1,4 @@
-/** Der Anfang fuer den Create-Weg: dort hat LU gerade selbst installiert. */
+/** Der Anfang fuer den Create-Weg: dort hat PNY gerade selbst installiert. */
 export const COMFY_INSTALLED_BUT_DEAD = 'Installed ComfyUI but it did not come up.'
 
 /** Der Anfang fuer den Startknopf in den Einstellungen.

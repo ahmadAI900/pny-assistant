@@ -20,7 +20,7 @@ const ALLOWED = [
 
 describe('the hard list', () => {
   it.each(BLOCKED)('refuses %s', (cmd) => {
-    expect(hardBlockedShellCommand(cmd)).toMatch(/^Refused: LU never runs this command/)
+    expect(hardBlockedShellCommand(cmd)).toMatch(/^Refused: PNY never runs this command/)
   })
   it.each(ALLOWED.slice(0, -1))('leaves %s alone', (cmd) => {
     expect(hardBlockedShellCommand(cmd)).toBeNull()

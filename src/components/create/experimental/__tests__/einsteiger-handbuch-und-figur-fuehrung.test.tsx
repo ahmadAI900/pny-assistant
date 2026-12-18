@@ -119,7 +119,7 @@ describe('W50: from one picture to a trained character', () => {
 describe('W70: the handbook', () => {
   const chat = (messages: number) => ({
     id: 'c', title: 'New Chat', messages: Array.from({ length: messages }, (_, i) => ({ id: `m${i}`, role: 'user', content: 'hi', timestamp: 1 })),
-    model: 'test-model', systemPrompt: '', mode: 'lu', createdAt: 1, updatedAt: 1,
+    model: 'test-model', systemPrompt: '', mode: 'pny', createdAt: 1, updatedAt: 1,
   })
   beforeEach(() => {
     useCompareStore.setState({ isComparing: false })

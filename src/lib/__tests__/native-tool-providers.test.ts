@@ -1,7 +1,7 @@
 /**
  * Cloud providers must never be routed through the Ollama name heuristics.
  *
- * Live repro 2026-07-27 (Chat tab, Cloud on, Kimi K2.6): `lu-cloud` was missing
+ * Live repro 2026-07-27 (Chat tab, Cloud on, Kimi K2.6): `pny-cloud` was missing
  * from the native-tool provider list, so getToolCallingStrategy fell through to
  * the Ollama family match. Families that happen to appear in AGENT_COMPATIBLE
  * (qwen3-coder, hermes, …) still resolved to 'native' — which is why the Code
@@ -30,15 +30,15 @@ import {
 // the catalogue lives in the web repo, so this list is checked by hand whenever
 // the catalogue moves.
 const CLOUD = {
-  kimi: 'lu-cloud::moonshotai/Kimi-K2.6',
-  coder: 'lu-cloud::Qwen/Qwen3-Coder-480B-A35B-Instruct-Turbo',
-  euryale: 'lu-cloud::Sao10K/L3.1-70B-Euryale-v2.2',
-  minimax: 'lu-cloud::MiniMaxAI/MiniMax-M2.7',
+  kimi: 'pny-cloud::moonshotai/Kimi-K2.6',
+  coder: 'pny-cloud::Qwen/Qwen3-Coder-480B-A35B-Instruct-Turbo',
+  euryale: 'pny-cloud::Sao10K/L3.1-70B-Euryale-v2.2',
+  minimax: 'pny-cloud::MiniMaxAI/MiniMax-M2.7',
 }
 
 describe('isNativeToolProvider', () => {
   it('covers every provider that speaks OpenAI-style tool calling', () => {
-    expect(isNativeToolProvider('lu-cloud')).toBe(true)
+    expect(isNativeToolProvider('pny-cloud')).toBe(true)
     expect(isNativeToolProvider('openai')).toBe(true)
     expect(isNativeToolProvider('anthropic')).toBe(true)
   })
@@ -60,8 +60,8 @@ describe('getToolCallingStrategy — LU Cloud', () => {
     // plausible one, because the catalogue lives in the web repo. What this
     // does do is make the two ids load-bearing, so drifting them back is a red
     // test instead of a silent no-op the way it was for weeks.
-    expect(CLOUD.euryale).toBe('lu-cloud::Sao10K/L3.1-70B-Euryale-v2.2')
-    expect(CLOUD.minimax).toBe('lu-cloud::MiniMaxAI/MiniMax-M2.7')
+    expect(CLOUD.euryale).toBe('pny-cloud::Sao10K/L3.1-70B-Euryale-v2.2')
+    expect(CLOUD.minimax).toBe('pny-cloud::MiniMaxAI/MiniMax-M2.7')
   })
 
   it('still routes Ollama models by family (regression guard for the local path)', () => {

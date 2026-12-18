@@ -11,7 +11,7 @@ export function spacedCode(code: string): string {
 
 /**
  * The question at the desktop for every new phone of the sealed channel
- * (REMOTE-PROTOKOLL v2, 5.1 and 5.2): "Allow '<name>' to use LU on this
+ * (REMOTE-PROTOKOLL v2, 5.1 and 5.2): "Allow '<name>' to use PNY on this
  * computer?". Without Allow the pairing has no effect; closing the dialog
  * counts as Deny. On both paths the six digits of the comparison
  * code stand in the question, so a stranger in the same network shows up.
@@ -89,7 +89,7 @@ export function RemotePairPrompt() {
     <Modal open onClose={() => void decide(current.requestId, false)} title="Pair a phone">
       <div className="space-y-2">
         <p className="t-body text-gray-700 dark:text-gray-200">
-          Allow '<bdi>{name}</bdi>' to use LU on this computer?
+          Allow '<bdi>{name}</bdi>' to use PNY on this computer?
         </p>
         {current.fingerprint && (
           <p className="t-micro text-gray-500">

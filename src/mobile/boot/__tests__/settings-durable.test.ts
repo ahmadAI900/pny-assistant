@@ -62,14 +62,14 @@ describe('which keys are kept', () => {
   // did not know that store.
   it('the stores behind the switches of the phone: voice, permissions, providers, the agent, documents, paid jobs', () => {
     for (const key of [
-      'locally-uncensored-voice', 'locally-uncensored-permissions', 'lu-providers', 'locally-uncensored-agent-mode',
-      'locally-uncensored-agent-goal', 'locally-uncensored-agent-workflows', 'rag-store',
+      'pny-assistant-voice', 'pny-assistant-permissions', 'pny-providers', 'pny-assistant-agent-mode',
+      'pny-assistant-agent-goal', 'pny-assistant-agent-workflows', 'rag-store',
       PENDING_CLOUD_JOBS_KEY, CLOUD_SUBMIT_INTENTS_KEY,
     ]) expect(DURABLE_SETTINGS_KEYS, key).toContain(key)
   })
 
   it('the decisions a phone keeps under keys of its own: age, consent, a report that waits, saved Create settings', () => {
-    for (const key of [AGE_KEY, AI_CONSENT_KEY, REPORT_QUEUE_KEY, THINKING_DEFAULT_KEY, 'lu-mobile-create-presets', 'lu-mobile-character-names']) {
+    for (const key of [AGE_KEY, AI_CONSENT_KEY, REPORT_QUEUE_KEY, THINKING_DEFAULT_KEY, 'pny-mobile-create-presets', 'pny-mobile-character-names']) {
       expect(DURABLE_SETTINGS_KEYS, key).toContain(key)
     }
   })
@@ -89,38 +89,38 @@ describe('which keys are kept', () => {
       // Already in IndexedDB, which has no delay.
       ...Object.fromEntries([...IDB_STORE_KEYS].map((key) => [key, 'lives in IndexedDB'])),
       'chat-models': 'the list of models, read from the device again at every start',
-      'create-store': 'large (the gallery), rewritten while a job runs; a running paid job is kept through lu-pending-cloud-jobs',
-      'locally-uncensored-downloads': 'downloads of the desktop; the phone keeps its own list on the native side',
-      'locally-uncensored-model-sources': 'source pages of the desktop model files (D1); the phone has no Models page',
-      'lu-lora-notes': 'names, notes and hidden marks of the desktop LoRAs (C41); the phone has no LoRA list',
-      'lu-cloud-catalog': 'a cache of the cloud catalog',
-      'lu-cloud-gate': 'the gate pop-up of the desktop (3.0.8): a cache of the public catalogue and the model clicked there',
-      'lu-cloud-outage': 'which outage notice was closed (3.0.8, A28): shown once more at worst',
-      'locally-uncensored-model-health': 'a cache',
-      'lu-benchmark-store': 'results of a measurement, not a setting',
-      'locally-uncensored-todos': 'the plan of a run, which ends with the app',
-      'lu_cloud_notice': 'which notice was seen: shown once more at worst',
-      'lu_comfy_notice': 'desktop only',
-      'lu_release_notes': 'which notes were read: shown once more at worst',
-      'locally-uncensored-ui': 'window geometry of the desktop',
-      'locally-uncensored-codex': 'desktop only',
-      'locally-uncensored-mcp-servers': 'desktop only',
-      'locally-uncensored-agent': 'a key of an older build',
-      'lu-update-checker-v2': 'desktop only',
+      'create-store': 'large (the gallery), rewritten while a job runs; a running paid job is kept through pny-pending-cloud-jobs',
+      'pny-assistant-downloads': 'downloads of the desktop; the phone keeps its own list on the native side',
+      'pny-assistant-model-sources': 'source pages of the desktop model files (D1); the phone has no Models page',
+      'pny-lora-notes': 'names, notes and hidden marks of the desktop LoRAs (C41); the phone has no LoRA list',
+      'pny-cloud-catalog': 'a cache of the cloud catalog',
+      'pny-cloud-gate': 'the gate pop-up of the desktop (3.0.8): a cache of the public catalogue and the model clicked there',
+      'pny-cloud-outage': 'which outage notice was closed (3.0.8, A28): shown once more at worst',
+      'pny-assistant-model-health': 'a cache',
+      'pny-benchmark-store': 'results of a measurement, not a setting',
+      'pny-assistant-todos': 'the plan of a run, which ends with the app',
+      'pny_cloud_notice': 'which notice was seen: shown once more at worst',
+      'pny_comfy_notice': 'desktop only',
+      'pny_release_notes': 'which notes were read: shown once more at worst',
+      'pny-assistant-ui': 'window geometry of the desktop',
+      'pny-assistant-codex': 'desktop only',
+      'pny-assistant-mcp-servers': 'desktop only',
+      'pny-assistant-agent': 'a key of an older build',
+      'pny-update-checker-v2': 'desktop only',
       'workflow-store': 'desktop only',
-      'lu-local-api': 'desktop only',
-      'locally-uncensored-computer': 'desktop only: the settings of computer use, which the phone does not have',
-      'lu-neuron-tweaker': 'desktop only (3.0.9, P11): the Neuron tweaker steers LU Engine, which the phone does not have',
-      'lu-neuron-window': 'desktop only (3.1.0): where the Neurons window stood, a window the phone does not have',
-      'lu-watcher-settings': 'desktop only: the notification switches of the watchers, which the phone does not run',
-      'lu-settings-audit': 'desktop only (3.1.0, C60): what the agent changed in the desktop app; the phone has no self-control tools',
-      'locally-uncensored-command-rules': 'desktop only (3.1.0, CA K4): commands the user allowed per folder of this computer',
-      'lu-chat-look': 'desktop only (3.1.0, C58): the chat look of the desktop transcript; the phone has its own chat screen',
-      'LU-create-orders': 'the orders of Create in chat, which is locked on the phone until it has the order card',
-      'lu-mobile-switched-under-answer': 'a note per answer; lost, the chat says "interrupted" instead of "you switched models"',
-      'lu-mobile-settings-stamp': 'the stamp of this copy itself; in the native backup it dates the settings there (L5)',
-      'lu-chats-deleted': 'chats deleted on purpose (C46); lost, the restore hint offers them once and Not now keeps it away',
-      'lu-chat-rescue-hint-dismissed': 'the chats the restore hint was dismissed for (A26); lost, the hint shows once more and Not now keeps it away',
+      'pny-local-api': 'desktop only',
+      'pny-assistant-computer': 'desktop only: the settings of computer use, which the phone does not have',
+      'pny-neuron-tweaker': 'desktop only (3.0.9, P11): the Neuron tweaker steers LU Engine, which the phone does not have',
+      'pny-neuron-window': 'desktop only (3.1.0): where the Neurons window stood, a window the phone does not have',
+      'pny-watcher-settings': 'desktop only: the notification switches of the watchers, which the phone does not run',
+      'pny-settings-audit': 'desktop only (3.1.0, C60): what the agent changed in the desktop app; the phone has no self-control tools',
+      'pny-assistant-command-rules': 'desktop only (3.1.0, CA K4): commands the user allowed per folder of this computer',
+      'pny-chat-look': 'desktop only (3.1.0, C58): the chat look of the desktop transcript; the phone has its own chat screen',
+      'PNY-create-orders': 'the orders of Create in chat, which is locked on the phone until it has the order card',
+      'pny-mobile-switched-under-answer': 'a note per answer; lost, the chat says "interrupted" instead of "you switched models"',
+      'pny-mobile-settings-stamp': 'the stamp of this copy itself; in the native backup it dates the settings there (L5)',
+      'pny-chats-deleted': 'chats deleted on purpose (C46); lost, the restore hint offers them once and Not now keeps it away',
+      'pny-chat-rescue-hint-dismissed': 'the chats the restore hint was dismissed for (A26); lost, the hint shows once more and Not now keeps it away',
     }
     for (const key of STORE_KEYS) {
       const copied = DURABLE_SETTINGS_KEYS.includes(key)
@@ -154,7 +154,7 @@ describe('every write is copied at once', () => {
       await write(mirror)
     }
     stop = installSettingsDurability(door, () => clock)
-    localStorage.setItem('lu-mobile-theme', 'dark')
+    localStorage.setItem('pny-mobile-theme', 'dark')
     expect(started).toBe(1)
   })
 
@@ -187,11 +187,11 @@ describe('every write is copied at once', () => {
 
   it('a removed key is copied as removed', async () => {
     const door = memoryDoor()
-    localStorage.setItem('lu-mobile-theme', 'dark')
+    localStorage.setItem('pny-mobile-theme', 'dark')
     stop = installSettingsDurability(door, () => clock)
-    localStorage.removeItem('lu-mobile-theme')
+    localStorage.removeItem('pny-mobile-theme')
     await settle()
-    expect(door.held?.values['lu-mobile-theme']).toBeNull()
+    expect(door.held?.values['pny-mobile-theme']).toBeNull()
   })
 
   it('a copy that cannot be written never breaks the write to localStorage', async () => {
@@ -211,14 +211,14 @@ describe('the hard end of the app', () => {
     const door = memoryDoor()
     // localStorage as the disk had it: the old values and the old stamp.
     localStorage.setItem('chat-settings', settings('light'))
-    localStorage.setItem('lu-mobile-download-wifi-only', '1')
+    localStorage.setItem('pny-mobile-download-wifi-only', '1')
     localStorage.setItem(SETTINGS_STAMP_KEY, '1000')
     // The copy, written with the change the disk never saw.
     door.held = { stamp: 5_000, values: { ...Object.fromEntries(DURABLE_SETTINGS_KEYS.map((k) => [k, null])), 'chat-settings': settings('dark') } }
 
     await expect(recoverSettings(door)).resolves.toBe('recovered')
     expect(localStorage.getItem('chat-settings')).toBe(settings('dark'))
-    expect(localStorage.getItem('lu-mobile-download-wifi-only')).toBeNull()
+    expect(localStorage.getItem('pny-mobile-download-wifi-only')).toBeNull()
     expect(localStorage.getItem(SETTINGS_STAMP_KEY)).toBe('5000')
     // The second start finds nothing left to do.
     await expect(recoverSettings(door)).resolves.toBe('nothing')
@@ -262,7 +262,7 @@ describe('round 9, A-14: the switch of the report', () => {
 
   it('"Read every answer aloud" changed, the app killed before the disk write: the switch is as it was set', async () => {
     const door = memoryDoor()
-    localStorage.setItem('locally-uncensored-voice', voice(false))
+    localStorage.setItem('pny-assistant-voice', voice(false))
     stop = installSettingsDurability(door, () => clock)
     await settle()
     // What the disk has: the old value, and the stamp of the first start.
@@ -270,7 +270,7 @@ describe('round 9, A-14: the switch of the report', () => {
     expect(Number(disk[SETTINGS_STAMP_KEY])).toBeGreaterThan(0)
 
     clock = 9_000
-    localStorage.setItem('locally-uncensored-voice', voice(true))
+    localStorage.setItem('pny-assistant-voice', voice(true))
     await settle()
     const held = door.held
     stop()
@@ -279,9 +279,9 @@ describe('round 9, A-14: the switch of the report', () => {
     for (const [key, value] of Object.entries(disk)) localStorage.setItem(key, value)
     door.held = held
 
-    expect(localStorage.getItem('locally-uncensored-voice')).toBe(voice(false))
+    expect(localStorage.getItem('pny-assistant-voice')).toBe(voice(false))
     await expect(recoverSettings(door)).resolves.toBe('recovered')
-    expect(localStorage.getItem('locally-uncensored-voice')).toBe(voice(true))
+    expect(localStorage.getItem('pny-assistant-voice')).toBe(voice(true))
   })
 
   it('the very first change after an install is covered too: the stamp is there from the first start', async () => {
@@ -312,17 +312,17 @@ describe('round 9, A-14: the switch of the report', () => {
         await write(mirror)
       }
       stop = installSettingsDurability(door, () => clock)
-      localStorage.setItem('locally-uncensored-voice', voice(true))
+      localStorage.setItem('pny-assistant-voice', voice(true))
       await vi.advanceTimersByTimeAsync(0)
       expect(storageWriteFailures()).toMatchObject([{ key: SETTINGS_COPY_KEY, savedTo: 'nowhere', reason: 'no-space' }])
       // The setting itself holds: localStorage took it.
-      expect(localStorage.getItem('locally-uncensored-voice')).toBe(voice(true))
+      expect(localStorage.getItem('pny-assistant-voice')).toBe(voice(true))
 
       await vi.advanceTimersByTimeAsync(SETTINGS_COPY_RETRY_MS)
       expect(storageWriteFailures()).toHaveLength(1)
       full = false
       await vi.advanceTimersByTimeAsync(SETTINGS_COPY_RETRY_MS)
-      expect(door.held?.values['locally-uncensored-voice']).toBe(voice(true))
+      expect(door.held?.values['pny-assistant-voice']).toBe(voice(true))
       expect(storageWriteFailures()).toEqual([])
     } finally {
       vi.useRealTimers()
@@ -341,7 +341,7 @@ describe('round 9, A-14: the switch of the report', () => {
       await write(mirror)
     }
     stop = installSettingsDurability(door, () => clock)
-    localStorage.setItem('locally-uncensored-voice', voice(true))
+    localStorage.setItem('pny-assistant-voice', voice(true))
     await settle()
     expect(tries).toBe(1)
     expect(door.held).toBeNull()
@@ -351,7 +351,7 @@ describe('round 9, A-14: the switch of the report', () => {
     document.dispatchEvent(new Event('visibilitychange'))
     await settle()
     expect(tries).toBe(2)
-    expect(door.held?.values['locally-uncensored-voice']).toBe(voice(true))
+    expect(door.held?.values['pny-assistant-voice']).toBe(voice(true))
 
     // Nothing is owed now: leaving again writes nothing.
     window.dispatchEvent(new Event('pagehide'))
@@ -383,7 +383,7 @@ describe('what must never come back', () => {
   })
 
   it('only keys that differ are written', () => {
-    expect(settingsToRecover(1, { a: 'x', 'chat-settings': 's' }, { stamp: 2, values: { 'chat-settings': 's', 'lu-mobile-theme': 'dark' } })).toEqual({ 'lu-mobile-theme': 'dark' })
+    expect(settingsToRecover(1, { a: 'x', 'chat-settings': 's' }, { stamp: 2, values: { 'chat-settings': 's', 'pny-mobile-theme': 'dark' } })).toEqual({ 'pny-mobile-theme': 'dark' })
   })
 
   it('clearing the storage drops the copy', async () => {

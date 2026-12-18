@@ -1,14 +1,15 @@
 {
   "build": {
-    "beforeBuildCommand": "VITE_LU_BUILD_TARGET=mobile npm run build",
-    "beforeDevCommand": "VITE_LU_BUILD_TARGET=mobile npm run dev"
+    "beforeBuildCommand": "VITE_PNY_BUILD_TARGET=mobile npm run build",
+    "beforeDevCommand": "VITE_PNY_BUILD_TARGET=mobile npm run dev"
   },
-  "identifier": "com.purpledoubled.locallyuncensored",
-  "version": "3.1.8",
+  "productName": "PNY Assistant",
+  "identifier": "com.pny.assistant",
+  "version": "0.1.0",
   "app": {
     "windows": [
       {
-        "title": "LU",
+        "title": "PNY Assistant",
         "visible": true,
         "dragDropEnabled": false
       }
@@ -19,7 +20,7 @@
     "resources": [],
     "android": {
       "minSdkVersion": 24,
-      "versionCode": 30108001
+      "versionCode": 1
     }
   },
   "plugins": {
@@ -28,14 +29,14 @@
       "mobile": [
         {
           "scheme": [
-            "lu"
+            "pny"
           ],
           "host": "oauth",
           "appLink": false
         },
         {
           "scheme": [
-            "lu"
+            "pny"
           ],
           "host": "remote",
           "appLink": false

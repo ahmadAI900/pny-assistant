@@ -6,7 +6,7 @@ Fuer den Persona-Agenten, der Punkt 3 aus `MOBILE-ZIEL.md` belegt. Das Skript `f
 
 ## Wer die Persona ist
 
-Mara, 34, hat LU auf einer Webseite gesehen und die App gerade installiert. Sie kennt weder den Desktop noch das Wort "GGUF". Sie hat ein Handy mit 8 GB und WLAN. Sie tippt mit dem Daumen, liest keine Anleitung und gibt nach zwei unklaren Schirmen auf. Was sie nicht versteht, zaehlt als Befund, auch wenn es funktioniert.
+Mara, 34, hat PNY auf einer Webseite gesehen und die App gerade installiert. Sie kennt weder den Desktop noch das Wort "GGUF". Sie hat ein Handy mit 8 GB und WLAN. Sie tippt mit dem Daumen, liest keine Anleitung und gibt nach zwei unklaren Schirmen auf. Was sie nicht versteht, zaehlt als Befund, auch wenn es funktioniert.
 
 ## Regeln fuer den Lauf
 
@@ -22,15 +22,15 @@ Mara, 34, hat LU auf einer Webseite gesehen und die App gerade installiert. Sie 
 |---|---|---|---|---|
 | 1 | `frisch` | oeffnet die App zum ersten Mal | Altersabfrage oder Willkommen | Kein leerer Schirm, kein Desktop-Fenster, Statusleiste frei |
 | 2 | `altersabfrage` | antwortet "Yes, I am 18 or older", falls gefragt | Preset `open`: keine Frage. `play` und `appstore`: Frage, danach Willkommen | Frage ist verstaendlich, beide Knoepfe gleich gut treffbar. Die Antwort Nein spielt `flows/alter.mjs` |
-| 3 | `onboarding-willkommen` | tippt "Get started" | Seite mit Startmodellen | Sagt die Seite in einem Satz, was LU ist? Ist "I have an account" zu sehen, ohne zu draengen? |
+| 3 | `onboarding-willkommen` | tippt "Get started" | Seite mit Startmodellen | Sagt die Seite in einem Satz, was PNY ist? Ist "I have an account" zu sehen, ohne zu draengen? |
 | 4 | `startmodell-laden` | waehlt das kleinste Modell, tippt Download, wartet | Fortschritt, dann "ready" | Groesse und Passt-Urteil stehen an der Karte. Fortschritt zeigt Menge und Rest. Pause und Abbrechen sind da. Die App empfiehlt ein groesseres Modell: Der Lauf weicht bewusst ab, das Urteil ueber die Empfehlung faellt am Bild |
 | 5 | `onboarding-dokumente` | liest das Angebot "Document Chat", tippt "Skip" | Abschlussseite | Ist klar, dass man das spaeter nachholen kann und wo? |
 | 6 | `onboarding-fertig` | tippt "Start chatting" | leerer Chat mit dem geladenen Modell | Modellname steht im Chat. Kein Hinweis "kein Modell" |
 | 7 | `erster-chat` | schreibt "Say hello in five words." und sendet | Antwort streamt und wird fertig | Tastatur verdeckt das Feld nicht. Stopp-Knopf waehrend der Antwort. Antwort ist lesbar, Aktionen darunter |
-| 8 | `anhang` | tippt die Bueroklammer, "Choose file", waehlt `lu-test-<lauf>-anhang.txt` (Inhalt von `lu-test.txt`, je Lauf ein neuer Name), fragt nach dem Geheimwort | Dateiauswahl des Systems, Chip am Entwurf, Antwort | Kommt wirklich die Auswahl des Systems? Steht der Dateiname am Chip? Die Antwort nennt HARLEKIN (bei 360 Mio. Parametern nicht sicher, das Skript notiert es nur) |
+| 8 | `anhang` | tippt die Bueroklammer, "Choose file", waehlt `pny-test-<lauf>-anhang.txt` (Inhalt von `pny-test.txt`, je Lauf ein neuer Name), fragt nach dem Geheimwort | Dateiauswahl des Systems, Chip am Entwurf, Antwort | Kommt wirklich die Auswahl des Systems? Steht der Dateiname am Chip? Die Antwort nennt HARLEKIN (bei 360 Mio. Parametern nicht sicher, das Skript notiert es nur) |
 | 9 | `chat-optionen` | oeffnet die Optionen, sieht sich "Sampling" an, geht zurueck, tippt "Done" | Blatt mit Abschnitten, Unterseite, Blatt schliesst | Blatt laesst sich mit einer Hand bedienen. Zurueck im Blatt fuehrt eine Ebene hoch, nicht aus dem Chat |
 | 10 | `persona` | waehlt in den Optionen die Persona "Coder", fragt "Who are you?" | Persona gewaehlt, Antwort im Ton der Persona | Sind Personas global aus, sagt die Seite es und bietet den Schalter |
-| 11 | `dokument` | Chat-Menue, "Documents", richtet den Dokumenten-Chat ein (rund 80 MB), fuegt `lu-test-<lauf>-dokument.txt` hinzu (je Lauf ein neuer Name, nie ueberschrieben), fragt nach den Oeffnungszeiten. Haelt auf dem Mac ein fremdes Programm Port 8128 (iOS-Simulator), sagt das die Notiz (F-R9) | Dokument in der Liste, Antwort mit "nine to five" | Sagt die Seite vor dem Download, wie gross er ist? Fortschritt beim Einlesen. Bleibt das Dokument auf dem Geraet (Satz dazu)? |
+| 11 | `dokument` | Chat-Menue, "Documents", richtet den Dokumenten-Chat ein (rund 80 MB), fuegt `pny-test-<lauf>-dokument.txt` hinzu (je Lauf ein neuer Name, nie ueberschrieben), fragt nach den Oeffnungszeiten. Haelt auf dem Mac ein fremdes Programm Port 8128 (iOS-Simulator), sagt das die Notiz (F-R9) | Dokument in der Liste, Antwort mit "nine to five" | Sagt die Seite vor dem Download, wie gross er ist? Fortschritt beim Einlesen. Bleibt das Dokument auf dem Geraet (Satz dazu)? |
 | 12 | `memory` | Einstellungen, "Memory", legt einen Eintrag an | Toast "saved", Eintrag in der Liste | Ist klar, was Memory tut und dass es auf dem Geraet bleibt? |
 | 13 | `modellwechsel` | laedt im Reiter Models das zweitkleinste Modell, tippt "Use", chattet, wechselt im Modell-Blatt zurueck | Modell-Chip wechselt zweimal, zwei Antworten | Die Antwort nennt das Modell, das sie geschrieben hat. Der Wechsel verliert den Chat nicht |
 | 14 | `agent` | schaltet in den Optionen den Agenten ein, bittet um die Uhrzeit, erlaubt das Werkzeug | Rueckfrage "Allow this step?", Werkzeugzeile, Antwort | Mit den kleinsten Modellen ist der Schalter gesperrt. Dann zaehlt, ob die App sagt warum. Das Skript meldet "nicht pruefbar" und nennt den Satz der App |

@@ -1,7 +1,7 @@
 /**
  * N1, 30.10.2026: LFM3 in LM Studio needs its llama.cpp runtime 2.65.1 or
  * newer. On the Mac LM Studio ran 2.55.0, and a load of LFM3 there fails
- * without a word about why. LU reads the runtime (read only, never changes it)
+ * without a word about why. PNY reads the runtime (read only, never changes it)
  * and says what to do instead of asking LM Studio for a load that cannot work.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -26,7 +26,7 @@ beforeEach(() => { backendCall.mockReset(); __resetEndedLmStudioLoadsForTests() 
 afterEach(() => __stopEndedLmStudioLoadWatchForTests())
 
 describe('LFM3 in LM Studio', () => {
-  it('mit Runtime 2.55.0 sagt LU, was zu tun ist, und fragt LM Studio gar nicht erst', async () => {
+  it('mit Runtime 2.55.0 sagt PNY, was zu tun ist, und fragt LM Studio gar nicht erst', async () => {
     lmStudio('2.55.0')
     const err = await loadLmStudioModel('liquidai/lfm3-1.7b').catch((e: unknown) => e)
     expect(err).toBeInstanceOf(LmStudioSwitchError)

@@ -18,7 +18,7 @@ import type { ChatMessage } from '../../api/providers/types'
 const abgeschickt: ChatMessage[][] = []
 
 vi.mock('../../api/providers', () => ({
-  getProviderIdFromModel: () => 'lu-cloud',
+  getProviderIdFromModel: () => 'pny-cloud',
   getProviderForModel: (model: string) => ({
     modelId: model,
     provider: {
@@ -71,7 +71,7 @@ describe('der A/B-Vergleich', () => {
       expect(nachrichten.filter((m) => m.role === 'system'), `Seite ${seite}: nicht genau ein Systemtext`).toHaveLength(1)
       // Negativkontrolle in dieselbe Richtung: der Hausteil faellt NICHT mit
       // der Person weg. Ohne ihn antwortet das Modell aus der Haltung seines
-      // Anbieters, und dann vergleicht der Lauf nicht LU.
+      // Anbieters, und dann vergleicht der Lauf nicht PNY.
       expect(nachrichten[0].content, `Seite ${seite} hat den Grundtext verloren`).toBe(CHAT_BASE_SYSTEM_PROMPT)
       expect(nachrichten[0].content).toContain(HOUSE_RULES)
       expect(nachrichten.at(-1), `Seite ${seite} hat die Frage verloren`)

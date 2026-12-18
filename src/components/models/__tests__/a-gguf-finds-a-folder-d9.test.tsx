@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * D9, Discord 02.11. (Windows 11, LU 3.0.8): many chat models in Discover
+ * D9, Discord 02.11. (Windows 11, PNY 3.0.8): many chat models in Discover
  * answered every Get with "Could not determine model directory. Please check
  * app permissions." Nothing was wrong with the permissions. The openai slot
  * held a server of the user's own (OpenRouter, Groq, a Custom one, vLLM …),
@@ -21,7 +21,7 @@ import { render, screen, cleanup, waitFor, fireEvent } from '@testing-library/re
 const started = vi.hoisted(() => [] as Array<{ dir: string }>)
 const setActiveModel = vi.hoisted(() => vi.fn(async () => {}))
 const folders = vi.hoisted(() => ({
-  engine: '/lu/models' as string | null,
+  engine: '/pny/models' as string | null,
   server: null as string | null,
   engineReason: 'Create LU Engine models folder: Access is denied.',
 }))
@@ -64,7 +64,7 @@ vi.mock('../../../lib/hardware', async (importOriginal) => ({
   getTotalRamGb: vi.fn(async () => 32),
 }))
 vi.mock('../CivitaiSearchPanel', () => ({ CivitaiSearchPanel: () => null }))
-vi.mock('../../chat/LuEngineSwitchBar', () => ({ LuEngineSwitchBar: () => null }))
+vi.mock('../../chat/PnyEngineSwitchBar', () => ({ PnyEngineSwitchBar: () => null }))
 
 import { DiscoverModels, noModelFolderError } from '../DiscoverModels'
 import { resolveTextDownloadTarget, slotIsOnThisMachine } from '../../../lib/text-download-target'
@@ -88,7 +88,7 @@ const targetName = () => screen.getByTestId('discover-target-name').textContent
 beforeEach(() => {
   started.length = 0
   setActiveModel.mockClear()
-  folders.engine = '/lu/models'
+  folders.engine = '/pny/models'
   folders.server = null
   useUIStore.setState({ discoverTarget: null })
   vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })
@@ -114,9 +114,9 @@ describe('where a GGUF goes when the openai slot holds a server of the user', ()
     render(<DiscoverModels category="text" />)
     await waitFor(() => expect(targetName()).toBe('LU Engine'))
     fireEvent.click(firstGet())
-    await waitFor(() => expect(started).toEqual([{ dir: '/lu/models' }]))
+    await waitFor(() => expect(started).toEqual([{ dir: '/pny/models' }]))
     expect(screen.queryByText(/Could not determine model directory/)).toBeNull()
-    expect(screen.queryByText(/LU found no folder/)).toBeNull()
+    expect(screen.queryByText(/PNY found no folder/)).toBeNull()
   })
 
   it('a local server without a known folder: the GGUF goes to the LU Engine and the chat stays', async () => {
@@ -124,8 +124,8 @@ describe('where a GGUF goes when the openai slot holds a server of the user', ()
     render(<DiscoverModels category="text" />)
     await waitFor(() => expect(targetName()).toBe('vLLM'))
     fireEvent.click(firstGet())
-    await waitFor(() => expect(started).toEqual([{ dir: '/lu/models' }]))
-    await screen.findByText(/vLLM reads no model folder LU knows, so .+ is downloading to the LU Engine\. Your chat stays on vLLM/)
+    await waitFor(() => expect(started).toEqual([{ dir: '/pny/models' }]))
+    await screen.findByText(/vLLM reads no model folder PNY knows, so .+ is downloading to the LU Engine\. Your chat stays on vLLM/)
     expect(setActiveModel).not.toHaveBeenCalled()
     expect(useModelStore.getState().activeModel).toBe('openai::qwen')
   })
@@ -146,13 +146,13 @@ describe('where a GGUF goes when the openai slot holds a server of the user', ()
     render(<DiscoverModels category="text" />)
     await waitFor(() => expect(targetName()).toBe('LU Engine'))
     fireEvent.click(firstGet())
-    await screen.findByText(/LU found no folder to download .+ into: Create LU Engine models folder: Access is denied\./)
+    await screen.findByText(/PNY found no folder to download .+ into: Create LU Engine models folder: Access is denied\./)
     expect(screen.queryByText(/app permissions/)).toBeNull()
     expect(started).toEqual([])
   })
 
   it('the error sentence without and with a reason', () => {
-    expect(noModelFolderError('M', null)).toBe('LU found no folder to download M into.')
-    expect(noModelFolderError('M', 'Disk gone.')).toBe('LU found no folder to download M into: Disk gone.')
+    expect(noModelFolderError('M', null)).toBe('PNY found no folder to download M into.')
+    expect(noModelFolderError('M', 'Disk gone.')).toBe('PNY found no folder to download M into: Disk gone.')
   })
 })

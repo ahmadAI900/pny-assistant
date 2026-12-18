@@ -3,7 +3,7 @@
 // video_color_settle (src-tauri/src/commands/video_settle.rs): every frame
 // from the newest seam on is matched to the clip's first section (colour,
 // saturation, sharpness), so the drift of one section never carries into the
-// next. The command only reaches a ComfyUI LU manages
+// next. The command only reaches a ComfyUI PNY manages
 // on this machine; anywhere else this returns null and the clip stays as it
 // came out.
 

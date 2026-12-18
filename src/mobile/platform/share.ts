@@ -8,7 +8,7 @@
  * native layer or the browser confirmed.
  *
  * Order for every function here:
- *   1. the plugin lu-native through its bridge (platform/bridge.ts):
+ *   1. the plugin pny-native through its bridge (platform/bridge.ts):
  *      share_file, save_to_photos, save_to_files. Content above 4 MB travels
  *      as a temp file (write_temp_file), an address is downloaded by the
  *      native side itself (download_to_temp), so a video never crosses the
@@ -20,7 +20,7 @@
  *      In a plain browser: the Web Share API, otherwise a download through
  *      an anchor, which a desktop browser does honour.
  */
-import { nativeBridge, tryBridge, type BridgeShareSource, type LuNativeBridge } from './bridge'
+import { nativeBridge, tryBridge, type BridgeShareSource, type PnyNativeBridge } from './bridge'
 import { callNative, hasNativeBridge, isNativeUnavailable, NativeUnavailableError } from './native'
 
 export interface ShareInput {
@@ -77,7 +77,7 @@ function mediaKind(mime: string): 'image' | 'video' | undefined {
   return undefined
 }
 
-function dropTemp(bridge: LuNativeBridge, path: string): void {
+function dropTemp(bridge: PnyNativeBridge, path: string): void {
   try {
     void bridge.deleteTempFile?.(path)?.catch(() => {})
   } catch {
@@ -87,7 +87,7 @@ function dropTemp(bridge: LuNativeBridge, path: string): void {
 
 /** The blob as something the bridge can take: inline while small, as a temp file when large. */
 async function bridgeSource(
-  bridge: LuNativeBridge,
+  bridge: PnyNativeBridge,
   blob: Blob,
   name: string,
   mime: string,
@@ -256,7 +256,7 @@ export interface ShareUrlInput {
 
 /**
  * Can an address be shared without the bytes entering the WebView. True only
- * with the plugin lu-native; otherwise the caller downloads and uses shareFile.
+ * with the plugin pny-native; otherwise the caller downloads and uses shareFile.
  */
 export async function canShareUrl(): Promise<boolean> {
   const bridge = await nativeBridge()

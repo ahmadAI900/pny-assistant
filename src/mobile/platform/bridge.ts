@@ -1,8 +1,8 @@
 /**
- * The typed bridge of the native layer, src/lib/lu-native.ts, taken in
+ * The typed bridge of the native layer, src/lib/pny-native.ts, taken in
  * without depending on it.
  *
- * The bridge is built in another branch (mobile/native, plugin lu-native) and
+ * The bridge is built in another branch (mobile/native, plugin pny-native) and
  * arrives by merge. Until then the file does not exist here, and a static
  * import would not compile. import.meta.glob answers with an empty table for
  * a file that is missing and with a loader for one that is there, so the day
@@ -75,8 +75,8 @@ export interface BridgeTokenVault {
   clear(): Promise<void>
 }
 
-/** The part of src/lib/lu-native.ts the shell uses. */
-export interface LuNativeBridge {
+/** The part of src/lib/pny-native.ts the shell uses. */
+export interface PnyNativeBridge {
   on?: (event: string, handler: (payload: unknown) => void) => Promise<BridgeUnsubscribe>
   deviceInfo?: () => Promise<BridgeDeviceInfo>
   shareFile?: (source: BridgeShareSource) => Promise<BridgeShareResult>
@@ -154,16 +154,16 @@ export const BRIDGE_EVENTS = {
   iapTransaction: 'iap-transaction',
 } as const
 
-const modules = import.meta.glob('../../lib/lu-native.ts') as Record<string, () => Promise<unknown>>
+const modules = import.meta.glob('../../lib/pny-native.ts') as Record<string, () => Promise<unknown>>
 
-let forced: LuNativeBridge | null | undefined
-let loading: Promise<LuNativeBridge | null> | null = null
+let forced: PnyNativeBridge | null | undefined
+let loading: Promise<PnyNativeBridge | null> | null = null
 
-async function load(): Promise<LuNativeBridge | null> {
+async function load(): Promise<PnyNativeBridge | null> {
   const loader = Object.values(modules)[0]
   if (!loader) return null
   try {
-    return (await loader()) as LuNativeBridge
+    return (await loader()) as PnyNativeBridge
   } catch {
     return null
   }
@@ -179,7 +179,7 @@ export function bridgeIsBundled(): boolean {
  * In a plain browser the shell keeps its own web fallbacks, which report
  * honestly what happened.
  */
-export function nativeBridge(): Promise<LuNativeBridge | null> {
+export function nativeBridge(): Promise<PnyNativeBridge | null> {
   if (forced !== undefined) return Promise.resolve(forced)
   if (!isTauri()) return Promise.resolve(null)
   if (!loading) loading = load()
@@ -189,7 +189,7 @@ export function nativeBridge(): Promise<LuNativeBridge | null> {
 /** A bridge call failed because this build has no such command or no such plugin. */
 export function bridgeCallIsUnavailable(err: unknown): boolean {
   if (commandIsUnavailable(err)) return true
-  return !!err && typeof err === 'object' && (err as { name?: unknown }).name === 'LuNativeUnavailableError'
+  return !!err && typeof err === 'object' && (err as { name?: unknown }).name === 'PnyNativeUnavailableError'
 }
 
 /**
@@ -198,7 +198,7 @@ export function bridgeCallIsUnavailable(err: unknown): boolean {
  * fallback. A real failure of a command that exists is thrown on.
  */
 export async function tryBridge<T>(
-  call: (bridge: LuNativeBridge) => Promise<T> | undefined,
+  call: (bridge: PnyNativeBridge) => Promise<T> | undefined,
 ): Promise<{ ok: true; value: T } | { ok: false }> {
   const bridge = await nativeBridge()
   if (!bridge) return { ok: false }
@@ -230,7 +230,7 @@ export async function onBridgeEvent(event: string, handler: (payload: unknown) =
 }
 
 /** Only for tests: hand in a bridge (or null for "none"), undefined to go back to the real one. */
-export function __setBridgeForTests(bridge: LuNativeBridge | null | undefined): void {
+export function __setBridgeForTests(bridge: PnyNativeBridge | null | undefined): void {
   forced = bridge
   loading = null
 }

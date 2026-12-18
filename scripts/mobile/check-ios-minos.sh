@@ -17,7 +17,7 @@ ZIEL="${1:-aarch64-apple-ios-sim}"
 PROFIL="${2:-debug}"
 ERWARTET="${3:-17.0}"
 WURZEL="$(cd "$(dirname "$0")/../.." && pwd)"
-LIB="$WURZEL/src-tauri/target/$ZIEL/$PROFIL/liblocally_uncensored_lib.a"
+LIB="$WURZEL/src-tauri/target/$ZIEL/$PROFIL/libpny_assistant_lib.a"
 
 if [ ! -f "$LIB" ]; then
   echo "Nicht gefunden: $LIB"

@@ -36,7 +36,7 @@ import { captionScreenShot } from '../lib/computer/screen-shots'
 import { takePauseNote } from '../lib/computer/pause'
 import type { PendingFrame } from '../lib/computer/frames'
 import { COMPUTER_TASK_TOOL_NAME } from '../lib/computer/prompt'
-import { LU_BROWSER_IS_NOT_THE_SCREEN, screenTaskMeansTheLuBrowser } from '../lib/computer/screen-or-browser'
+import { PNY_BROWSER_IS_NOT_THE_SCREEN, screenTaskMeansThePnyBrowser } from '../lib/computer/screen-or-browser'
 import { sanitizeScreenText, wrapScreenData } from '../lib/computer/screen-data'
 import { useComputerStore } from '../stores/computerStore'
 import type { ComputerTaskStep, ScreenInput } from '../stores/computerStore'
@@ -48,7 +48,7 @@ export const COMPUTER_TASK_TOOL: MCPToolDefinition = {
     'Hand a whole task on the user\'s screen to the screen operator. It looks at the screen and clicks and types step by step until the goal is reached, then reports what it did and what the screen shows. '
     + 'Use it for anything that takes more than one action, and always when you cannot see images. Describe the goal completely in plain words; the operator knows nothing else about the conversation. '
     + 'The user approves each app and confirms actions on the way, so a task can take a few minutes. Never put passwords or codes in the goal. '
-    + 'Not for the LU browser: a page there takes browser_open and the other browser_ tools.',
+    + 'Not for the PNY browser: a page there takes browser_open and the other browser_ tools.',
   inputSchema: {
     type: 'object',
     properties: {
@@ -64,7 +64,7 @@ export const COMPUTER_TASK_TOOL: MCPToolDefinition = {
 /** A task that needs more actions than this is stuck, not long. */
 export const TASK_MAX_STEPS = 25
 /** What the label of a step says when a pause held it before it ran. */
-export const HELD_MARK = '(not run: LU paused first)'
+export const HELD_MARK = '(not run: PNY paused first)'
 /** Wall time for one task, the waits for the user included. */
 export const TASK_TIME_LIMIT_MS = 8 * 60 * 1000
 const MAX_GOAL_CHARS = 1000
@@ -72,7 +72,7 @@ const MAX_GOAL_CHARS = 1000
 const MAX_BAD_ANSWERS = 3
 /**
  * Steps that may land on something off limits before the task gives up. A
- * task asked for in the chat starts with LU's own window in front, and LU is
+ * task asked for in the chat starts with PNY's own window in front, and PNY is
  * off limits: the first move of the operator is often one that needs another
  * window in front first. It reads the refusal and picks that window.
  */
@@ -96,14 +96,14 @@ const HISTORY_STEPS = 8
  */
 const MAX_GOAL_CHECKS = 2
 /**
- * How often LU's own panel may step out of the way of one task without the
+ * How often PNY's own panel may step out of the way of one task without the
  * step counting. Each time the operator aimed at a spot under the panel,
  * nothing ran, the panel moved and the operator got a new look. After this
  * many, such a step counts like any other that did not work.
  */
 export const MAX_PANEL_MOVES = 4
 /** What the operator reads after the panel moved out of its way. */
-export const PANEL_MOVED_CORRECTION = "Your last action did not run and does not count: LU's own panel was over that spot. The panel has moved and the picture is new. Decide again from what you see now."
+export const PANEL_MOVED_CORRECTION = "Your last action did not run and does not count: PNY's own panel was over that spot. The panel has moved and the picture is new. Decide again from what you see now."
 const MAX_TREE_CHARS = 4000
 
 /** Everything the loop touches outside itself. Replaced in tests. */
@@ -166,7 +166,7 @@ interface Done {
 const END_SENTENCE: Record<StepEnd, string> = {
   stopped: 'The user stopped computer control.',
   no_chat: 'The user did not allow computer control in this chat.',
-  denied: 'The user did not allow LU to control that app.',
+  denied: 'The user did not allow PNY to control that app.',
   declined: 'The user declined an action.',
   blocked: 'The next step was off limits.',
   off: 'Computer control is turned off.',
@@ -273,10 +273,10 @@ function appNames(window: ComputerWindow): string[] {
 /**
  * The window a task should start in, when that is not the one in front.
  *
- * A task asked for in the chat starts with LU's own window in front. The
- * operator's first move then lands on LU, which is off limits, and a small
+ * A task asked for in the chat starts with PNY's own window in front. The
+ * operator's first move then lands on PNY, which is off limits, and a small
  * model does not always think of switching windows first. When the task names
- * an open app (the `app` argument, or the goal while LU itself is in front),
+ * an open app (the `app` argument, or the goal while PNY itself is in front),
  * and exactly one app goes by that name, its window is brought forward before
  * the first look. That goes the guarded way: the question per app and the
  * confirmation apply as for any other step.
@@ -343,8 +343,8 @@ export async function runComputerTask(
   if (!goal) return 'Error: "goal" is missing. Say in one or two sentences what should be true on the screen at the end.'
   if (goal.length > MAX_GOAL_CHARS) return `Error: The goal is too long. Keep it under ${MAX_GOAL_CHARS} characters.`
   const app = typeof args.app === 'string' && args.app.trim() ? args.app.replace(/\s+/g, ' ').trim().slice(0, 80) : null
-  // LU's own browser window has tools of its own (3.1.4, C53 real run).
-  if (screenTaskMeansTheLuBrowser(args)) return LU_BROWSER_IS_NOT_THE_SCREEN
+  // PNY's own browser window has tools of its own (3.1.4, C53 real run).
+  if (screenTaskMeansThePnyBrowser(args)) return PNY_BROWSER_IS_NOT_THE_SCREEN
   if (store().task) return 'Error: Another screen task is still running. Wait for it to finish, or ask the user to stop it.'
   // The yes of the user for this chat comes first: before a model is picked,
   // before the task shows anywhere, before the first look.
@@ -551,11 +551,11 @@ export async function runComputerTask(
         setProgress([...steps], 'acting')
         try { run?.onToolProgress?.(`Step ${n}: ${label}.`) } catch { /* a listener must not end the task */ }
         // The step is announced before it runs. A pause that comes first
-        // holds it, and then it must not read as something LU did.
+        // holds it, and then it must not read as something PNY did.
         const unwatch = deps.whenHeld?.(() => {
           steps[steps.length - 1] = { n, label: `${label} ${HELD_MARK}`, ok: null }
           setProgress([...steps], 'acting')
-          try { run?.onToolProgress?.(`Step ${n} did not run: LU paused before it.`) } catch { /* a listener must not end the task */ }
+          try { run?.onToolProgress?.(`Step ${n} did not run: PNY paused before it.`) } catch { /* a listener must not end the task */ }
         })
         let result: ComputerStep
         try {

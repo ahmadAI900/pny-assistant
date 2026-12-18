@@ -12,7 +12,7 @@ const hintCls = 't-micro leading-relaxed text-gray-500 dark:text-gray-400'
 
 /** The title of a question, also its name for a screen reader. */
 export function questionTitle(prompt: ComputerPrompt): string {
-  if (prompt.kind === 'app') return `Allow LU to control ${prompt.app.name || prompt.app.key}?`
+  if (prompt.kind === 'app') return `Allow PNY to control ${prompt.app.name || prompt.app.key}?`
   if (prompt.kind === 'permission') return 'macOS has to allow this first'
   return 'Confirm this action'
 }
@@ -23,12 +23,12 @@ function refusal(prompt: ComputerPrompt): 'deny' | false {
 }
 
 /**
- * A question of computer control: may LU use this app, may it run this
+ * A question of computer control: may PNY use this app, may it run this
  * action, and on macOS the permissions the system has to grant first.
  *
  * It stands directly above an input field, as a surface of its own and never
  * as a message in the conversation: above the chat input in the main window,
- * above the voice controls, and at the bottom of the panel while LU is
+ * above the voice controls, and at the bottom of the panel while PNY is
  * shrunk (`inPanel`: the panel is its frame, so it brings none of its own).
  * This is the one thing that may stand there. Escape means no.
  */
@@ -60,7 +60,7 @@ export function ComputerQuestion({ prompt, inPanel = false, className = '' }: { 
       aria-label={title}
       data-testid="computer-question"
       data-kind={prompt.kind}
-      className={`lu-computer-question ${inPanel ? 'lu-computer-question--panel flex flex-col min-h-0' : 'lu-elevated rounded-xl'} space-y-2.5 text-left ${className}`}
+      className={`pny-computer-question ${inPanel ? 'pny-computer-question--panel flex flex-col min-h-0' : 'pny-elevated rounded-xl'} space-y-2.5 text-left ${className}`}
       onKeyDown={(event) => {
         if (event.key !== 'Escape') return
         event.stopPropagation()
@@ -70,7 +70,7 @@ export function ComputerQuestion({ prompt, inPanel = false, className = '' }: { 
       {/* A70 (Discord, 25.11.2026): in the panel the question could grow
           past the panel's height and take the answers with it, out of reach.
           The words scroll, the answers stay at the bottom. */}
-      <div className={`lu-computer-question-body space-y-2.5 ${inPanel ? 'min-h-0 overflow-y-auto scrollbar-thin' : ''}`}>
+      <div className={`pny-computer-question-body space-y-2.5 ${inPanel ? 'min-h-0 overflow-y-auto scrollbar-thin' : ''}`}>
       <h3 className="t-body font-medium text-gray-900 dark:text-white flex items-center gap-2">
         {/* In the panel the head already carries the sign. */}
         {!inPanel && <StatusGlyph tone="edge" kind="approval" size={16} className="shrink-0" />}
@@ -80,7 +80,7 @@ export function ComputerQuestion({ prompt, inPanel = false, className = '' }: { 
       {prompt.kind === 'app' && (
         <div className="space-y-2.5" data-testid="computer-app-prompt">
           <p className="t-body text-gray-600">
-            LU will be able to click and type in this app. You can stop it at any time.
+            PNY will be able to click and type in this app. You can stop it at any time.
           </p>
           <dl className="rounded-lg border border-gray-200 dark:border-white/10 px-3 py-2 space-y-1">
             <div className="flex gap-2">
@@ -93,7 +93,7 @@ export function ComputerQuestion({ prompt, inPanel = false, className = '' }: { 
             </div>
           </dl>
           <p className={hintCls}>
-            Terminals, password managers, system dialogs and LU itself stay off limits, whatever you choose here.
+            Terminals, password managers, system dialogs and PNY itself stay off limits, whatever you choose here.
           </p>
         </div>
       )}
@@ -101,7 +101,7 @@ export function ComputerQuestion({ prompt, inPanel = false, className = '' }: { 
       {prompt.kind === 'permission' && (
         <div className="space-y-2.5" data-testid="computer-permission-prompt">
           <p className="t-body text-gray-600">
-            LU needs two permissions from macOS before it can work on the screen. Click Open System Settings, switch LU on in the list, and come back. LU notices by itself and carries on.
+            PNY needs two permissions from macOS before it can work on the screen. Click Open System Settings, switch PNY on in the list, and come back. PNY notices by itself and carries on.
           </p>
           <ComputerPermissionRows granted={granted} />
           <p className={hintCls}>{PERMISSION_STALE_HINT}</p>
@@ -120,7 +120,7 @@ export function ComputerQuestion({ prompt, inPanel = false, className = '' }: { 
           )}
           {prompt.sensitive ? (
             <p className={hintCls}>
-              LU asks before anything that sends, buys, deletes or changes permissions, also in an autonomous session.
+              PNY asks before anything that sends, buys, deletes or changes permissions, also in an autonomous session.
             </p>
           ) : (
             <AutonomyOffer autonomous={autonomous} />
@@ -130,7 +130,7 @@ export function ComputerQuestion({ prompt, inPanel = false, className = '' }: { 
       </div>
 
       {prompt.kind === 'app' && (
-        <div className="lu-computer-answers">
+        <div className="pny-computer-answers">
           <ModalButton data-autofocus onClick={() => answerComputerPrompt(prompt.id, 'deny')}>Deny</ModalButton>
           <ModalButton onClick={() => answerComputerPrompt(prompt.id, 'always')}>Always allow</ModalButton>
           <ModalButton onClick={() => answerComputerPrompt(prompt.id, 'once')}>Allow once</ModalButton>
@@ -143,7 +143,7 @@ export function ComputerQuestion({ prompt, inPanel = false, className = '' }: { 
         </div>
       )}
       {prompt.kind === 'confirm' && (
-        <div className="lu-computer-answers">
+        <div className="pny-computer-answers">
           <ModalButton data-autofocus onClick={() => answerComputerPrompt(prompt.id, false)}>Decline</ModalButton>
           <ModalButton variant="primary" onClick={() => answerComputerPrompt(prompt.id, true)}>Confirm</ModalButton>
         </div>
@@ -159,10 +159,10 @@ export function ComputerQuestion({ prompt, inPanel = false, className = '' }: { 
  */
 function AutonomyOffer({ autonomous }: { autonomous: boolean }) {
   return (
-    <div className="lu-computer-autonomy flex items-center gap-3 rounded-lg border border-gray-200 dark:border-white/10 px-3" data-on={autonomous}>
+    <div className="pny-computer-autonomy flex items-center gap-3 rounded-lg border border-gray-200 dark:border-white/10 px-3" data-on={autonomous}>
       <p className={`${hintCls} min-w-0 flex-1`} data-testid="computer-autonomy-state">
         {autonomous
-          ? 'On for this session: LU asks only before sensitive actions.'
+          ? 'On for this session: PNY asks only before sensitive actions.'
           : 'Supervised: you confirm every action.'}
       </p>
       <ToggleSwitch size="md" enabled={autonomous} onChange={(next) => void setComputerAutonomy(next)} label="Autonomous" />
@@ -173,7 +173,7 @@ function AutonomyOffer({ autonomous }: { autonomous: boolean }) {
 /**
  * A place above an input field where the question may stand. Several can be
  * mounted (the chat, the voice surface); the question shows in the first
- * one, and only while LU is its ordinary window. Shrunk to the panel, the
+ * one, and only while PNY is its ordinary window. Shrunk to the panel, the
  * question stands in the panel instead.
  */
 export function ComputerQuestionSlot({ className = '' }: { className?: string }) {

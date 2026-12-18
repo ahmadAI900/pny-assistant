@@ -15,14 +15,14 @@ import { routeCloud, signInViaGate, cloudSwitch, type CloudScenario } from './su
  * damit der Vergleich "passt es zum Rest der App" ein Bild hat und keine
  * Erinnerung ist.
  *
- * `LU_PRESETLOOK_PHASE=vorher` nimmt denselben Satz vor dem Umbau auf.
+ * `PNY_PRESETLOOK_PHASE=vorher` nimmt denselben Satz vor dem Umbau auf.
  *
  * Geprueft wird dabei auch die Hausregel fuer Popups: ein echtes X mit
  * aria-label, und Escape schliesst (feedback-sampling-popup-mit-x.md).
  */
 
-const PHASE = process.env.LU_PRESETLOOK_PHASE ?? 'nachher'
-const SHOTS = process.env.LU_PRESETLOOK_DIR ?? resolve(process.cwd(), 'test-results/presetlook')
+const PHASE = process.env.PNY_PRESETLOOK_PHASE ?? 'nachher'
+const SHOTS = process.env.PNY_PRESETLOOK_DIR ?? resolve(process.cwd(), 'test-results/presetlook')
 
 function shotPath(name: string): string {
   mkdirSync(SHOTS, { recursive: true })
@@ -49,7 +49,7 @@ async function seedWithReleaseNotes(page: Page): Promise<void> {
       JSON.stringify({ state: { settings: { onboardingDone: true, appMode: 'local' }, _version: 10 }, version: 10 }),
     )
     window.localStorage.setItem(
-      'lu_release_notes',
+      'pny_release_notes',
       JSON.stringify({ state: { lastNotesVersion: '0.0.0' }, version: 0 }),
     )
   })
@@ -141,8 +141,8 @@ test('dieselben Flaechen schmal bei 900 Pixel', async ({ page }) => {
  * Kein lila Balken um ein Promptfeld, nirgends (Eigner, 21.09.2026).
  *
  * Der Ring kam aus EINER globalen Regel in index.css
- * (`:focus-visible:not([tabindex='-1']):not(.lu-primary):not([data-lu-quiet-focus])`,
- * `outline: 2px solid var(--color-lu-accent)`), die ungeschichtet ist und
+ * (`:focus-visible:not([tabindex='-1']):not(.pny-primary):not([data-pny-quiet-focus])`,
+ * `outline: 2px solid var(--color-pny-accent)`), die ungeschichtet ist und
  * damit jedes `focus:outline-none` an den Feldern selbst schlaegt. Die
  * Ausfahrt dafuer gibt es im Haus schon; sie hing bis hierher an einem
  * einzigen Feld. Dieser Fall misst das Ergebnis am laufenden Fenster.
@@ -159,7 +159,7 @@ test('dieselben Flaechen schmal bei 900 Pixel', async ({ page }) => {
 async function akzentfarbe(page: Page): Promise<string> {
   return page.evaluate(() => {
     const probe = document.createElement('span')
-    probe.style.color = 'var(--color-lu-accent)'
+    probe.style.color = 'var(--color-pny-accent)'
     document.body.appendChild(probe)
     const c = getComputedStyle(probe).color
     probe.remove()
@@ -183,7 +183,7 @@ async function ringOfActive(page: Page): Promise<Ring & { tag: string; primary: 
     const s = getComputedStyle(el)
     return {
       tag: el.tagName,
-      primary: el.classList.contains('lu-primary'),
+      primary: el.classList.contains('pny-primary'),
       quiet: el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT'
         && ['text', 'search', 'url', 'email', 'password', 'tel', 'number', ''].includes((el as HTMLInputElement).type)),
       style: s.outlineStyle,
@@ -199,14 +199,14 @@ test('um kein Promptfeld liegt ein Akzentring, um einen Knopf schon', async ({ p
   const akzent = await akzentfarbe(page)
 
   // (1) Das Promptfeld des Create-Composers.
-  const createPrompt = page.locator('textarea.lu-fokus-am-kasten').first()
+  const createPrompt = page.locator('textarea.pny-fokus-am-kasten').first()
   await createPrompt.click()
   await createPrompt.fill('a lighthouse at dusk')
   const createRing = await ringOf(createPrompt)
   // 21.09.2026: die Antwort ist nicht mehr „gar kein Umriss ueberall", sondern
   // „kein AKZENTumriss an einer Texteingabe". Dieses Feld sitzt in einem
   // Kasten mit `focus-within:border-*`, der den Fokus schon zeichnet, also
-  // bleibt es bei null Breite (`lu-fokus-am-kasten`).
+  // bleibt es bei null Breite (`pny-fokus-am-kasten`).
   expect(createRing.width, `Create-Composer traegt einen Umriss: ${JSON.stringify(createRing)}`).toBe('0px')
   expect(createRing.color).not.toBe(akzent)
   expect(createRing.shadow).toBe('none')
@@ -267,7 +267,7 @@ test('auch das Chat-Promptfeld traegt keinen Akzentring', async ({ page }) => {
   await bootIntoCloudCreate(page, false)
   await page.getByRole('button', { name: /^Chat$/ }).click()
 
-  const chatPrompt = page.locator('textarea.lu-fokus-am-kasten').first()
+  const chatPrompt = page.locator('textarea.pny-fokus-am-kasten').first()
   await chatPrompt.click()
   await chatPrompt.fill('hello')
   const ring = await ringOf(chatPrompt)

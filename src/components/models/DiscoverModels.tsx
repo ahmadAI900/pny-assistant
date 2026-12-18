@@ -10,7 +10,7 @@ import {
   hfSearchFailureText,
   getImageBundles, getVideoBundles, getAudioBundles, getLipsyncBundles, getMotionBundles,
   getUncensoredTextModels, getMainstreamTextModels,
-  detectProviderModelPath, luEngineDownloadDir, luEngineDownloadFolder, providerModelFolder,
+  detectProviderModelPath, pnyEngineDownloadDir, pnyEngineDownloadFolder, providerModelFolder,
   startModelDownload,
   installBundleComplete, remoteBundleNotice, checkBundlesOnDisk, resolveHfGgufFiles, ggufRequestFor, quantBudgetBytes, planModelDownload, catalogDigestConflict,
   imagePartFor, imagePartOf, checkDownloadSpace,
@@ -44,8 +44,8 @@ import { diagnoseBuiltinEngine } from '../../api/builtin-ensure'
 import type { InstalledModelLike } from '../../lib/lmstudio-match'
 import { findInstalledForDiscoverModel } from '../../lib/discover-installed'
 import { isBuiltinEngineEntry } from '../../lib/lmstudio-match'
-import { ensureLuEngineIsChatProvider, announceLuEngineSwitch } from '../../api/lu-engine-switch'
-import { LuEngineSwitchBar } from '../chat/LuEngineSwitchBar'
+import { ensurePnyEngineIsChatProvider, announcePnyEngineSwitch } from '../../api/pny-engine-switch'
+import { PnyEngineSwitchBar } from '../chat/PnyEngineSwitchBar'
 import { chosenTextDownloadTarget, ollamaOnlyDownloadBlock, resolveTextDownloadTarget, textDownloadTargetLabel } from '../../lib/text-download-target'
 import { useUIStore } from '../../stores/uiStore'
 import { isExtraStartHerePick, mayBeStartHerePick } from '../../lib/start-here-picks'
@@ -109,7 +109,7 @@ type SizeTier = 'all' | 'fit' | 'ultra' | 'light' | 'middle' | 'highend'
 // Dazu zwei Zustandsquellen: Reihe 1 setzte `aria-pressed` UND faerbte
 // selbst, Reihe 2 faerbte nur. Jetzt tragen beide Reihen dieselbe Spur und
 // dieselben Segmente, und der aktive Zustand kommt an BEIDEN Stellen aus
-// `aria-pressed` — `.lu-control` liest ihn (index.css). Kein Segment
+// `aria-pressed` — `.pny-control` liest ihn (index.css). Kein Segment
 // faerbt sich mehr selbst, also kann die Optik nicht mehr neben der
 // Barrierefreiheit herlaufen.
 //
@@ -126,7 +126,7 @@ type SizeTier = 'all' | 'fit' | 'ultra' | 'light' | 'middle' | 'highend'
 // Mitgenommen aus der Zeile, die hier vorher stand, weil die Falle bleibt:
 // ein aktives Segment darf NICHT `text-white`/`bg-gray-900` invertieren —
 // die Rettungsregel `.light .text-white` in index.css macht daraus im
-// Hellmodus Gray-900 auf Gray-900. `.lu-control` faellt nicht hinein: sein
+// Hellmodus Gray-900 auf Gray-900. `.pny-control` faellt nicht hinein: sein
 // aktiver Zustand ist im Hellmodus `rgb(17 24 39)` auf `rgba(0,0,0,.05)`,
 // also weder `text-white` noch eine dunkle Flaeche.
 const SEGMENT_TRACK =
@@ -260,8 +260,8 @@ export function awaitDownloadedFile(
 export function noModelFolderError(modelName: string, reason: string | null): string {
   const why = (reason || '').trim().replace(/\.$/, '')
   return why
-    ? `LU found no folder to download ${modelName} into: ${why}.`
-    : `LU found no folder to download ${modelName} into.`
+    ? `PNY found no folder to download ${modelName} into: ${why}.`
+    : `PNY found no folder to download ${modelName} into.`
 }
 
 /**
@@ -278,10 +278,10 @@ export function quantFitNote(
   const gb = (b: number) => (b / 1_073_741_824).toFixed(1)
   const where = sharedMemory ? `the ${Math.round(memoryGb)} GB this Mac can give a model` : `your ${Math.round(memoryGb)} GB of graphics memory`
   if (resolution.fitSwap) {
-    return `${name}: LU picked ${resolution.quant ?? 'a smaller quant'} (${gb(resolution.totalBytes)} GB), so it fits ${where} with room for the context. ${resolution.fitSwap.from} (${gb(resolution.fitSwap.fromBytes)} GB) would not fit fully and would run partly on the CPU, much slower.`
+    return `${name}: PNY picked ${resolution.quant ?? 'a smaller quant'} (${gb(resolution.totalBytes)} GB), so it fits ${where} with room for the context. ${resolution.fitSwap.from} (${gb(resolution.fitSwap.fromBytes)} GB) would not fit fully and would run partly on the CPU, much slower.`
   }
   if (resolution.overBudget) {
-    return `${name}: no quant of it fits fully in ${where}. LU fetches ${resolution.quant ?? 'the GGUF'} (${gb(resolution.totalBytes)} GB); it runs, partly on the CPU and much slower. A smaller model will be faster.`
+    return `${name}: no quant of it fits fully in ${where}. PNY fetches ${resolution.quant ?? 'the GGUF'} (${gb(resolution.totalBytes)} GB); it runs, partly on the CPU and much slower. A smaller model will be faster.`
   }
   return null
 }
@@ -325,7 +325,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
   // backends and a bare name for Ollama.
   const activeChatModel = useModelStore(s => s.activeModel)
   const [hfModelPath, setHfModelPath] = useState<string | null>(null)
-  // A locallyuncensored://open-model link waiting for its question (HfLinkInbox).
+  // A pnyassistant://open-model link waiting for its question (HfLinkInbox).
   const hfLink = useHfLinkStore(s => s.pending)
   const hfNeedsLocal = useHfLinkStore(s => s.needsLocal)
   const clearHfLink = useHfLinkStore(s => s.clear)
@@ -508,7 +508,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
     name: model.name,
     groupName: model.group || model.name,
     load: async () => {
-      const dir = await luEngineDownloadDir()
+      const dir = await pnyEngineDownloadDir()
       if (!dir) throw new Error('Could not find the model folder of the LU Engine.')
       return chatModelCheckTargets(model, dir)
     },
@@ -555,8 +555,8 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
         // FIRST: diagnoseBuiltinEngine answers nothing at all for a slot that
         // is not ours, so the old order would repair nothing and then activate
         // a model no request routes to.
-        if (ensureLuEngineIsChatProvider()) {
-          announceLuEngineSwitch()
+        if (ensurePnyEngineIsChatProvider()) {
+          announcePnyEngineSwitch()
         }
         const diagnosis = await diagnoseBuiltinEngine({ repair: true, preferModel: name })
         if (!diagnosis.ok && diagnosis.reason) setInstallError(diagnosis.reason)
@@ -578,7 +578,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
   // oder abgebrochen, und die Installation sagt, was das fuer die Engine
   // bedeutet. Der rote Banner darunter waere hier eine Falschaussage — Rot
   // heisst in dieser App „kaputt oder wird geloescht" (siehe die Begruendung
-  // am `.lu-control`-Rezept in index.css).
+  // am `.pny-control`-Rezept in index.css).
   const [installNotice, setInstallNotice] = useState<string | null>(null)
   // Where Get sends a chat model on this visit (P11, David 2026-10-30). Null
   // follows the chat model (resolveTextDownloadTarget); 'builtin' is the
@@ -867,7 +867,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
     setInstallNotice(null)
 
     // D9: a server of the user's own in the openai slot (vLLM, LiteLLM, a
-    // Custom one) may read no folder LU knows. Its GGUF goes to the LU Engine
+    // Custom one) may read no folder PNY knows. Its GGUF goes to the LU Engine
     // then, and the chat stays on that server, rather than every Get ending
     // in "Could not determine model directory".
     const serverName = providers.openai?.name || 'LM Studio'
@@ -927,7 +927,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
       // directly, so no <user>/<repo> nesting and no hfModelPath override
       // (that path belongs to the LM Studio flow).
       if (isActiveBuiltin) {
-        return await luEngineDownloadDir()
+        return await pnyEngineDownloadDir()
       }
       const base = hfModelPath || (await detectProviderModelPath(serverName))
       if (!base) return null
@@ -938,7 +938,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
 
     // The backend's own sentence for a missing folder, asked only once it is missing.
     const whyNoFolder = async (): Promise<string | null> =>
-      (isActiveBuiltin ? await luEngineDownloadFolder() : await providerModelFolder(serverName)).reason
+      (isActiveBuiltin ? await pnyEngineDownloadFolder() : await providerModelFolder(serverName)).reason
 
     // ── Sharded / multi-part: `ollama pull` cannot load split GGUF
     // (ollama/ollama#5245), so the only sound path is a direct multi-part
@@ -1042,7 +1042,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
       await startPlannedDownload(plan, targetDir, model.group || model.name)
       if (isActiveBuiltin && keepChatModel) {
         setInstallNotice(withFitNote(fitNote, noFolderOn
-          ? `${noFolderOn} reads no model folder LU knows, so ${model.name} is downloading to the LU Engine. Your chat stays on ${noFolderOn}; the model list shows it once it is done.`
+          ? `${noFolderOn} reads no model folder PNY knows, so ${model.name} is downloading to the LU Engine. Your chat stays on ${noFolderOn}; the model list shows it once it is done.`
           : `${model.name} is downloading to the LU Engine. Your chat stays on its model; ${NEURONS_ENABLED ? 'the Neuron tweaker and ' : ''}the model list show${NEURONS_ENABLED ? '' : 's'} it once it is done.`))
       } else if (isActiveBuiltin) {
         // Built-in engine: await the flat GGUF, then make it the active chat
@@ -1089,7 +1089,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
       // asks for that refresh the tile keeps offering Get for a file that is
       // already on the disk. That is the badge half of GH #118 wearing another
       // backend's clothes.
-      window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+      window.dispatchEvent(new CustomEvent('pny-models-refresh'))
     } catch (e) {
       log.error('GGUF download failed', { err: e })
       setInstallError(`Download failed: ${e instanceof Error ? e.message : String(e)}`)
@@ -1265,7 +1265,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
               onClick={() => setSubTab('mainstream')}
               aria-pressed={subTab === 'mainstream'}
               title="Popular models with tool calling + vision"
-              className="lu-control"
+              className="pny-control"
             >
               <ShieldCheck size={ICON_SM} /> Mainstream
             </button>
@@ -1273,7 +1273,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
               onClick={() => setSubTab('uncensored')}
               aria-pressed={subTab === 'uncensored'}
               title="No filters, no limits"
-              className="lu-control"
+              className="pny-control"
             >
               <Unlock size={ICON_SM} /> Unfiltered
             </button>
@@ -1298,7 +1298,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
                 key={tier.key}
                 onClick={() => setVramTier(tier.key)}
                 aria-pressed={vramTier === tier.key}
-                className="lu-control"
+                className="pny-control"
               >
                 {tier.label}
                 {tier.desc && <span className="opacity-60 ml-1">{tier.desc}</span>}
@@ -1315,7 +1315,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
                   onClick={() => setCategoryId(c.id)}
                   aria-pressed={categoryId === c.id || (c.id === 'all' && !categoryChips.some((x) => x.id === categoryId))}
                   title={c.hint}
-                  className="lu-control"
+                  className="pny-control"
                   data-testid={`discover-category-${c.id}`}
                 >
                   {c.label}
@@ -1328,7 +1328,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
               <select
                 value={sortChoices.some((o) => o.id === sortId) ? sortId : 'recommended'}
                 onChange={(e) => setSortId(e.target.value)}
-                className="lu-control"
+                className="pny-control"
                 aria-label="Sort models"
                 data-testid="discover-sort"
               >
@@ -1338,7 +1338,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
           </div>
         )}
         hardware={{ vramGb: systemVRAM, ramGb, sharedMemory }}
-        switchBar={<LuEngineSwitchBar />}
+        switchBar={<PnyEngineSwitchBar />}
         // D-S22 · die Legende zu den Faehigkeitszeichen auf den Kacheln.
         // Steht einmal hier statt 53 Mal als Tooltip, den man erst findet,
         // wenn man auf einem 12px-Glyph stehenbleibt. Sie rendert aus
@@ -1355,11 +1355,11 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 t-body text-gray-600 dark:text-gray-300" data-testid="discover-target">
           <span>Get downloads to <span className="font-semibold text-gray-900 dark:text-white" data-testid="discover-target-name">{targetName(shownTarget)}</span>{targetChoice === 'builtin' && followTarget !== 'builtin' ? ' for now.' : '.'}</span>
           {followTarget !== 'builtin' && (targetChoice === 'builtin' ? (
-            <button className="lu-control" onClick={() => setTargetChoice(null)} data-testid="discover-target-follow">
+            <button className="pny-control" onClick={() => setTargetChoice(null)} data-testid="discover-target-follow">
               Back to {targetName(followTarget)}
             </button>
           ) : (
-            <button className="lu-control" onClick={() => setTargetChoice('builtin')} data-testid="discover-target-builtin" title={NEURONS_ENABLED ? 'The Neuron tweaker and the LU Engine only use files in the LU Engine. Your chat model stays as it is.' : 'The LU Engine only uses files in the LU Engine. Your chat model stays as it is.'}>
+            <button className="pny-control" onClick={() => setTargetChoice('builtin')} data-testid="discover-target-builtin" title={NEURONS_ENABLED ? 'The Neuron tweaker and the LU Engine only use files in the LU Engine. Your chat model stays as it is.' : 'The LU Engine only uses files in the LU Engine. Your chat model stays as it is.'}>
               Send to LU Engine instead
             </button>
           ))}
@@ -1384,7 +1384,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
           <span className="flex-1">{installNotice}</span>
           <button
             onClick={() => setInstallNotice(null)}
-            className="lu-control lu-control--icon shrink-0"
+            className="pny-control pny-control--icon shrink-0"
             aria-label="Dismiss this notice"
           >
             <X size={ICON_SM} />
@@ -1621,11 +1621,11 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
                 </span>
               </label>
             )}
-            {/* C21: pick the file instead of LU picking it. */}
+            {/* C21: pick the file instead of PNY picking it. */}
             {infoRepoId(infoModel) && (
               <div className="space-y-1.5 pt-1" data-testid="gguf-choices">
                 {!fileChoices || fileChoices.model !== infoModel.name ? (
-                  <button className="lu-control" onClick={() => loadFileChoices(infoModel)} data-testid="gguf-choices-load">
+                  <button className="pny-control" onClick={() => loadFileChoices(infoModel)} data-testid="gguf-choices-load">
                     Choose another file of this model…
                   </button>
                 ) : fileChoices.loading ? (
@@ -1659,7 +1659,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
                             </span>
                             <span className="t-micro tabular-nums text-gray-500 dark:text-gray-400 shrink-0">{gb > 0 ? `${gb.toFixed(1)} GB` : ''}</span>
                             <button
-                              className="lu-control shrink-0"
+                              className="pny-control shrink-0"
                               disabled={c.incomplete}
                               title={c.incomplete ? 'Not every part is uploaded yet, so this file cannot load.' : `Download ${c.filename}`}
                               onClick={() => {

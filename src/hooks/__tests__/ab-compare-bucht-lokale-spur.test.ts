@@ -62,7 +62,7 @@ vi.mock('../../api/providers', () => ({
     },
     modelId: model,
   }),
-  getProviderIdFromModel: (model: string) => (model.startsWith('cloud::') ? 'lu-cloud' : 'openai'),
+  getProviderIdFromModel: (model: string) => (model.startsWith('cloud::') ? 'pny-cloud' : 'openai'),
 }))
 
 import { useABCompare } from '../useABCompare'

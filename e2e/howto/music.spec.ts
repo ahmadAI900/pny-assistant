@@ -8,7 +8,7 @@ import { bootNoPrice } from './no-price'
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 test('music', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(90_000)
   const rec = await bootNoPrice(page, 'music', 'How Music works')
   await rec.openCreate('Music')

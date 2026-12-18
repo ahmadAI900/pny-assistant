@@ -168,8 +168,8 @@ export function RootPage(props: RootPageProps) {
   useEffect(() => {
     // Tapping the active tab at its root scrolls to the top (DESIGN.md 2.3).
     const onTabRoot = () => bodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
-    window.addEventListener('lu:tab-root', onTabRoot)
-    return () => window.removeEventListener('lu:tab-root', onTabRoot)
+    window.addEventListener('pny:tab-root', onTabRoot)
+    return () => window.removeEventListener('pny:tab-root', onTabRoot)
   }, [bodyRef])
   const foot = useFoot(footer, bareFooter)
 

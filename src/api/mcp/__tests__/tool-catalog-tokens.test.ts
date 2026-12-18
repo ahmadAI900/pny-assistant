@@ -21,7 +21,7 @@
  *   carries the 151k Qwen vocabulary the cloud coding models use.
  *
  *     LIVE_TOKENS=1 npx vitest run src/api/mcp/__tests__/tool-catalog-tokens.test.ts
- *     LIVE_TOKENS=1 LU_TOKENIZER_MODEL=qwen2.5-coder:7b npx vitest run ...
+ *     LIVE_TOKENS=1 PNY_TOKENIZER_MODEL=qwen2.5-coder:7b npx vitest run ...
  *
  * The ceilings below are the measured numbers plus a small margin, so a
  * description that grows back fails here first.
@@ -131,10 +131,10 @@ const CODING_TOKEN_CEILING = 1730
 // 3.0.8 (A11): +762 Zeichen fuer get_settings und set_setting im VOLLEN
 // Katalog (18.370 -> 19.132). Der codierende Zug bleibt gleich: beide stehen
 // hinter dem Tor und fahren nur auf einer Nachricht ueber Einstellungen mit.
-// 3.1.0 (C60): +2.153 Zeichen fuer set_settings, lu_models, lu_service,
-// lu_download und lu_open_settings im VOLLEN Katalog (19.170 -> 21.323). Der
+// 3.1.0 (C60): +2.153 Zeichen fuer set_settings, pny_models, pny_service,
+// pny_download und pny_open_settings im VOLLEN Katalog (19.170 -> 21.323). Der
 // codierende Zug bleibt gleich: alle fuenf stehen hinter demselben Tor wie
-// get_settings und fahren nur auf einer Nachricht ueber LU selbst mit. Die
+// get_settings und fahren nur auf einer Nachricht ueber PNY selbst mit. Die
 // Beschreibungen sind auf einen Satz gekuerzt; die Token-Decke ist geschaetzt
 // (Zeichen / 4 auf die alte Decke), der Tokenizer-Lauf ist hier uebersprungen.
 // 3.1.0 (C60-S5): +1.370 Zeichen fuer workflow_find/_inspect/_install/_assign
@@ -159,9 +159,9 @@ const CODING_TOKEN_CEILING = 1730
 // spaetere Zeit oder eine Wiederholung mit. Token-Decke im selben Verhaeltnis.
 // Beide zusammen (CA-Satz und Waechter): gemessen 28.441 Zeichen, Deckel plus
 // Rand. Token-Decke im selben Verhaeltnis wie beim Waechter (6170 / 28380).
-// 3.1.4 (VRAM): +107 Zeichen fuer `vram` in lu_service (Dienst, Aktion `free`
+// 3.1.4 (VRAM): +107 Zeichen fuer `vram` in pny_service (Dienst, Aktion `free`
 // und ein Halbsatz), gemessen 28.548, Deckel plus Rand. Der codierende Zug
-// bleibt gleich: lu_service steht hinter dem Tor. Token-Decke im selben
+// bleibt gleich: pny_service steht hinter dem Tor. Token-Decke im selben
 // Verhaeltnis (6190 / 28470).
 // 3.1.4 (W76): +409 Zeichen fuer image_read (ein Pfad, zwei Saetze),
 // gemessen 28.989, Deckel plus Rand. Der codierende Zug bleibt gleich:
@@ -246,8 +246,8 @@ describe('the coding step carries a catalog the diet actually shrank', () => {
 // ── the live half ────────────────────────────────────────────────
 
 const LIVE = process.env.LIVE_TOKENS === '1'
-const TOKENIZER_MODEL = process.env.LU_TOKENIZER_MODEL || 'qwen2.5:0.5b'
-const OLLAMA = process.env.LU_OLLAMA_URL || 'http://127.0.0.1:11434'
+const TOKENIZER_MODEL = process.env.PNY_TOKENIZER_MODEL || 'qwen2.5:0.5b'
+const OLLAMA = process.env.PNY_OLLAMA_URL || 'http://127.0.0.1:11434'
 
 /**
  * Token count of `text` from a real tokenizer. `raw: true` skips the chat

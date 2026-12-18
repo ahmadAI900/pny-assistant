@@ -2,7 +2,7 @@
  * Background pictures for a chat or a persona (3.1.0, C58).
  *
  * A picture comes from three places, all on a click of the user and never on
- * their own: a file from disk, a render from the Create gallery (local or LU
+ * their own: a file from disk, a render from the Create gallery (local or PNY
  * Cloud, fetched through the gallery's own path), or a new render of the
  * current scene through the image path the chat tools use (ComfyUI on
  * Windows and Linux, MLX on a Mac). In the cloud mode a new render goes

@@ -1,5 +1,5 @@
 // C41's "Rename and note" dialog, for a LoRA and (W33) for an image or video
-// model and a finished download. It renames the name LU shows; the file
+// model and a finished download. It renames the name PNY shows; the file
 // keeps its own name, so saved settings, workflows and the catalog's install
 // check still find it.
 import { useState } from 'react'
@@ -12,8 +12,8 @@ export type RenameKind = 'lora' | 'model'
 /** What the dialog says the name is for. */
 export function renameHint(kind: RenameKind): string {
   return kind === 'lora'
-    ? 'The name is how LU shows this LoRA, here and in the LoRA stack of Create.'
-    : 'The name is how LU shows this model in the Models tab and in the download list.'
+    ? 'The name is how PNY shows this LoRA, here and in the LoRA stack of Create.'
+    : 'The name is how PNY shows this model in the Models tab and in the download list.'
 }
 
 export function RenameNoteDialog({ name, kind, onClose }: { name: string | null; kind: RenameKind; onClose: () => void }) {

@@ -121,7 +121,7 @@ export function ChatView() {
     // (eigene Ansicht, CodexView, siehe chatMode-Weiche oben); 'openclaw' hat
     // keinen aktiven Einstiegspunkt in der UI und bleibt deshalb unberuehrt.
     const mode = conversationMode(conv)
-    if (mode !== 'lu' && mode !== 'remote') return false
+    if (mode !== 'pny' && mode !== 'remote') return false
     return conv.messages.filter((m) => m.role !== 'system' && !m.hidden).length === 0
   })
   const activeModel = useModelStore((s) => s.activeModel)
@@ -405,7 +405,7 @@ export function ChatView() {
               //
               // Zur toten Flaeche: kein Layout entfernt Leere, nur Inhalt tut
               // das. Der Block ist deshalb (a) inhaltlich gefuellt und (b) auf
-              // die Spaltenbreite `--lu-measure` gelegt. Erfundene
+              // die Spaltenbreite `--pny-measure` gelegt. Erfundene
               // Beispiel-Prompts als Fuellmaterial habe ich bewusst nicht
               // gebaut: sie waeren Inhalt, den niemand bestellt hat, und der
               // Audit verlangt sie nicht.
@@ -446,7 +446,7 @@ export function ChatView() {
                 </div>
                 <div
                   data-testid="chat-landing"
-                  className="w-full max-w-[var(--lu-measure)] flex flex-col items-center text-center gap-2"
+                  className="w-full max-w-[var(--pny-measure)] flex flex-col items-center text-center gap-2"
                 >
                   <img
                     src={MONOGRAM}
@@ -455,7 +455,7 @@ export function ChatView() {
                     height={56}
                     className={`${MONOGRAM_INVERT} opacity-90`}
                   />
-                  <h1 className="t-display text-gray-900 dark:text-gray-100">Ask LU anything</h1>
+                  <h1 className="t-display text-gray-900 dark:text-gray-100">Ask PNY anything</h1>
                   <p className="t-body text-gray-500 max-w-[40ch]">{landing.subline}</p>
                   {noChatsYet && <HandbookLink />}
                   {landing.note && (
@@ -464,7 +464,7 @@ export function ChatView() {
                     </p>
                   )}
                   {landing.cta && (
-                    <button onClick={landing.cta.run} className="lu-primary lu-control mt-1">
+                    <button onClick={landing.cta.run} className="pny-primary pny-control mt-1">
                       {landing.cta.label}
                     </button>
                   )}
@@ -585,7 +585,7 @@ export function ChatView() {
                     <div className="flex-1 min-h-0 flex flex-col items-center justify-center overflow-y-auto scrollbar-thin py-4 px-3">
                       <div
                         data-testid="chat-landing"
-                        className="w-full max-w-[var(--lu-measure)] flex flex-col items-center text-center gap-2"
+                        className="w-full max-w-[var(--pny-measure)] flex flex-col items-center text-center gap-2"
                       >
                         <img
                           src={MONOGRAM}
@@ -594,7 +594,7 @@ export function ChatView() {
                           height={56}
                           className={`${MONOGRAM_INVERT} opacity-90`}
                         />
-                        <h1 className="t-display text-gray-900 dark:text-gray-100">Ask LU anything</h1>
+                        <h1 className="t-display text-gray-900 dark:text-gray-100">Ask PNY anything</h1>
                         <p className="t-body text-gray-500 max-w-[40ch]">{landing.subline}</p>
                         {noChatsYet && <HandbookLink />}
                         {landing.note && (
@@ -732,7 +732,7 @@ export function ChatView() {
                         {exportOpen && (
                           <>
                             <div className="fixed inset-0 z-40" onClick={() => setExportOpen(false)} />
-                            <div ref={exportMenuRef} style={exportMenu.style} className={`absolute right-0 z-50 w-32 rounded-lg lu-elevated py-1 overflow-y-auto scrollbar-thin ${exportMenu.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
+                            <div ref={exportMenuRef} style={exportMenu.style} className={`absolute right-0 z-50 w-32 rounded-lg pny-elevated py-1 overflow-y-auto scrollbar-thin ${exportMenu.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
                               {(['markdown', 'json'] as const).map(fmt => (
                                 <button
                                   key={fmt}
@@ -932,7 +932,7 @@ export function ChatView() {
                     <button
                       onClick={() => setToolsDropdownOpen(!toolsDropdownOpen)}
                       aria-expanded={toolsDropdownOpen}
-                      className="lu-control"
+                      className="pny-control"
                     >
                       {/* Kein eigener Gruenton mehr: das Icon erbt die
                           Farbe des Controls, sonst traegt ein neutrales
@@ -944,7 +944,7 @@ export function ChatView() {
                     {toolsDropdownOpen && (
                       <>
                         <div className="fixed inset-0 z-40" onClick={() => setToolsDropdownOpen(false)} />
-                        <div ref={toolsMenuRef} style={toolsMenu.style} className={`absolute left-0 z-50 w-28 rounded-md lu-elevated py-0.5 px-0.5 overflow-y-auto scrollbar-thin ${toolsMenu.nachOben ? 'bottom-full mb-0.5' : 'top-full mt-0.5'}`}>
+                        <div ref={toolsMenuRef} style={toolsMenu.style} className={`absolute left-0 z-50 w-28 rounded-md pny-elevated py-0.5 px-0.5 overflow-y-auto scrollbar-thin ${toolsMenu.nachOben ? 'bottom-full mb-0.5' : 'top-full mt-0.5'}`}>
                           <PermissionOverrideBar />
                         </div>
                       </>
@@ -961,7 +961,7 @@ export function ChatView() {
         {/* RAG Panel */}
         <AnimatePresence>
           {ragPanelOpen && activeConversationId && (
-            <ErrorBoundary fallbackClassName="w-[280px] shrink-0 h-full border-l border-gray-200 dark:border-white/5 bg-white dark:bg-lu-overlay flex flex-col items-center justify-center p-6 gap-3">
+            <ErrorBoundary fallbackClassName="w-[280px] shrink-0 h-full border-l border-gray-200 dark:border-white/5 bg-white dark:bg-pny-overlay flex flex-col items-center justify-center p-6 gap-3">
               <RAGPanel conversationId={activeConversationId} onClose={() => setRagPanelOpen(false)} />
             </ErrorBoundary>
           )}
@@ -988,7 +988,7 @@ export function ChatView() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.18 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] px-4 py-2 rounded-lg bg-white dark:bg-lu-panel border border-green-600/40 dark:border-green-500/30 text-green-700 dark:text-green-400 text-[0.7rem] shadow-xl max-w-[min(90vw,520px)] truncate"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] px-4 py-2 rounded-lg bg-white dark:bg-pny-panel border border-green-600/40 dark:border-green-500/30 text-green-700 dark:text-green-400 text-[0.7rem] shadow-xl max-w-[min(90vw,520px)] truncate"
           >
             {exportToast}
           </motion.div>
@@ -1009,7 +1009,7 @@ function HandbookLink() {
       data-testid="chat-handbook"
       className="t-control text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 underline underline-offset-2 transition-colors"
     >
-      New here? The handbook explains LU step by step
+      New here? The handbook explains PNY step by step
     </button>
   )
 }

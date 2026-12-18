@@ -21,16 +21,16 @@ import { appModules, type AppWindow } from './support/ui'
  * capture device. WebKit has no such device, so there getUserMedia is
  * replaced by a stream that plays the same recording.
  *
- * Run (the policy only counts with LU_E2E_CSP=1, and that needs its own server):
+ * Run (the policy only counts with PNY_E2E_CSP=1, and that needs its own server):
  *
- *   LU_E2E_CSP=1 LU_E2E_PORT=5273 \
- *   LU_VOICE_PYTHON=<venv>/bin/python LU_VOICE_MODELS_DIR=<models> \
- *   LU_VOICE_LLM_MODEL=<ollama tag with tools> \
+ *   PNY_E2E_CSP=1 PNY_E2E_PORT=5273 \
+ *   PNY_VOICE_PYTHON=<venv>/bin/python PNY_VOICE_MODELS_DIR=<models> \
+ *   PNY_VOICE_LLM_MODEL=<ollama tag with tools> \
  *   npx playwright test e2e/voice-session-live.spec.ts [--project=webkit]
  */
 
-const SHOTS = process.env.LU_VOICE_SHOTS
-const CSP_ON = process.env.LU_E2E_CSP === '1'
+const SHOTS = process.env.PNY_VOICE_SHOTS
+const CSP_ON = process.env.PNY_E2E_CSP === '1'
 // Writing a file changes something on the computer, so it needs approval.
 const QUESTION = 'Write the words milk and bread into a file called shopping dot t x t.'
 // The recording starts when the microphone opens, which is at the Start click.
@@ -38,7 +38,7 @@ const QUESTION = 'Write the words milk and bread into a file called shopping dot
 // seconds on a cold start), so the question comes after a long lead of silence.
 const wav = LIVE_READY ? spokenQuestion(QUESTION, 15) : ''
 
-test.skip(!LIVE_READY, 'Needs LU_VOICE_PYTHON, LU_VOICE_MODELS_DIR and LU_VOICE_LLM_MODEL (a real voice loop and a local model).')
+test.skip(!LIVE_READY, 'Needs PNY_VOICE_PYTHON, PNY_VOICE_MODELS_DIR and PNY_VOICE_LLM_MODEL (a real voice loop and a local model).')
 test.describe.configure({ mode: 'serial' })
 test.setTimeout(240_000)
 
@@ -160,14 +160,14 @@ async function boot(page: Page, browserName: string, opts: { installed: boolean;
     localStorage.setItem('chat-models', JSON.stringify({
       state: { activeModel: model, lastLocalModel: model, lastCloudModel: null, categoryFilter: 'all' }, version: 0,
     }))
-    localStorage.setItem('lu-providers', JSON.stringify({
+    localStorage.setItem('pny-providers', JSON.stringify({
       state: {
         hideBackendSelector: true,
         providers: {
           ollama: { id: 'ollama', name: 'Ollama', enabled: true, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true },
           openai: { id: 'openai', name: 'LU Engine', enabled: false, baseUrl: 'http://localhost:8127/v1', apiKey: '', isLocal: true },
           anthropic: { id: 'anthropic', name: 'Anthropic', enabled: false, baseUrl: 'https://api.anthropic.com', apiKey: '', isLocal: false },
-          'lu-cloud': { id: 'lu-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
+          'pny-cloud': { id: 'pny-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
         },
       },
       version: 1,
@@ -253,7 +253,7 @@ test('setup, a spoken question, a tool call with approval, the spoken answer, st
     const list = useChatStore.getState().conversations as Array<{ title: string; mode?: string; messages: Array<{ role: string; content: string; modelId?: string; agentBlocks?: Array<{ content: string; toolCalls?: Array<{ toolName: string; status: string; result?: string }> }> }> }>
     return list[0]
   })
-  expect(conversation.mode).toBe('lu')
+  expect(conversation.mode).toBe('pny')
   expect(conversation.messages[0]).toMatchObject({ role: 'user' })
   expect(conversation.messages[0].content).toMatch(/file|shopping|milk|bread/i)
   const answers = conversation.messages.filter((m) => m.role === 'assistant')

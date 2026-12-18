@@ -14,7 +14,7 @@ import { openNewChat } from './support/ui'
  * The mock engine answers with the sentence Llama 3.1 8B Turbo gave in the
  * measurement.
  *
- * Run: CI=1 LU_E2E_PORT=5311 npx playwright test e2e/refusal-notice.spec.ts
+ * Run: CI=1 PNY_E2E_PORT=5311 npx playwright test e2e/refusal-notice.spec.ts
  */
 
 const REFUSAL = "I can't create explicit content. Is there anything else I can help you with?"

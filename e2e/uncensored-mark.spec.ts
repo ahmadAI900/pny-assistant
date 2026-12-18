@@ -16,8 +16,8 @@ import { MOCK_CHAT_CATALOGUE, mockModelsAnswer } from './support/chat-catalogue'
  * The listing below is the shape the models route sends with a key set
  * (the web app, app/api/inference/v1/models/route.ts).
  *
- * Run: CI=1 LU_E2E_PORT=5431 npx playwright test e2e/uncensored-mark.spec.ts
- * Pictures: LU_E2E_SHOTS=<folder> writes light and dark views there.
+ * Run: CI=1 PNY_E2E_PORT=5431 npx playwright test e2e/uncensored-mark.spec.ts
+ * Pictures: PNY_E2E_SHOTS=<folder> writes light and dark views there.
  */
 
 const OPTS: TauriMockOptions = {
@@ -25,7 +25,7 @@ const OPTS: TauriMockOptions = {
   modelName: DEFAULT_MODEL_NAME,
   platform: 'windows',
 }
-const SHOTS = process.env.LU_E2E_SHOTS
+const SHOTS = process.env.PNY_E2E_SHOTS
 
 interface Direct { id: string; name: string; native_name?: string; vision?: boolean; think: string; context: number; rates: [number, number]; ladder?: string[] }
 const DIRECT: Direct[] = [
@@ -49,7 +49,7 @@ function listing() {
       ...DIRECT.map((m) => ({
         id: m.id,
         object: 'model',
-        owned_by: 'lu-labs',
+        owned_by: 'pny-labs',
         name: m.name,
         ...(m.native_name ? { native_name: m.native_name } : {}),
         context_length: m.context,
@@ -144,11 +144,11 @@ for (const theme of ['dark', 'light'] as const) {
 
     // One group under the one word, in front of every lineage, with the
     // published names. The neutral names of the web app are nowhere.
-    const heads = menu(page).locator('.lu-picker-head b')
+    const heads = menu(page).locator('.pny-picker-head b')
     await expect(heads.first()).toHaveText('Uncensored')
     await expect(heads.nth(1)).toHaveText('Qwen')
     for (let i = 0; i < SHOWN.length; i++) {
-      await expect(rows(page).nth(i).locator('.lu-picker-name')).toHaveText(SHOWN[i])
+      await expect(rows(page).nth(i).locator('.pny-picker-name')).toHaveText(SHOWN[i])
     }
     await expect(menu(page).getByText(/Unfiltered/)).toHaveCount(0)
 
@@ -156,7 +156,7 @@ for (const theme of ['dark', 'light'] as const) {
     const statements = menu(page).locator('[data-mark="statement"]')
     await expect(statements).toHaveCount(DIRECT.length)
     await expect(statements.first()).toHaveText('Uncensored')
-    await expect(statements.first()).toHaveClass(/lu-picker-tag/)
+    await expect(statements.first()).toHaveClass(/pny-picker-tag/)
     await expect(statements.first()).toHaveClass(/is-statement/)
     await expect(statements.first()).toHaveAttribute('title', /Released by its makers to answer without refusing, and never swapped/)
     // The measured mark: the new word, quiet, and on exactly the measured rows.
@@ -208,7 +208,7 @@ for (const theme of ['dark', 'light'] as const) {
     await shoot(page, `picked-${theme}`)
 
     // The command palette: the same word at the same kind of place.
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu-command-palette')))
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny-command-palette')))
     const palette = page.getByRole('dialog')
     await palette.getByRole('combobox').or(palette.getByRole('textbox')).first().fill('use gemma 4')
     const entry = palette.getByRole('option').filter({ hasText: 'Use Gemma 4 Uncensored' })

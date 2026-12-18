@@ -60,7 +60,7 @@ const allMissing = {
     { filename: 'qwen_3_4b.safetensors', subfolder: 'text_encoders', bytes: 8_044_982_048 },
     { filename: 'ae.safetensors', subfolder: 'vae', bytes: 335_304_388 },
   ],
-  root: 'C:\\Users\\m\\AppData\\Roaming\\Locally Uncensored\\musubi',
+  root: 'C:\\Users\\m\\AppData\\Roaming\\PNY Assistant\\musubi',
   customized: false,
   suggestedRoot: null,
   install: { status: 'idle', logs: [] },

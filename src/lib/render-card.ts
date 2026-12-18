@@ -25,5 +25,5 @@ export function isRenderCard(g: ListedGpu): boolean {
 export function noRenderCardLine(gpus: readonly ListedGpu[]): string {
   if (gpus.some(isRenderCard)) return ''
   const found = gpus.length > 0 ? ` (only ${gpus.map((g) => g.name).join(', ')}, which shares the system memory)` : ''
-  return `No graphics card LU can render on was found${found}. Create runs images and video on the processor: many times slower, and each model has to fit into system memory, where it takes about twice its file size. Local 3D needs a graphics card.`
+  return `No graphics card PNY can render on was found${found}. Create runs images and video on the processor: many times slower, and each model has to fit into system memory, where it takes about twice its file size. Local 3D needs a graphics card.`
 }

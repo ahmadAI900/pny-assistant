@@ -88,7 +88,7 @@ describe('Settings, ComfyUI node packs', () => {
   })
 
   it('says why when ComfyUI is on another machine, and offers nothing', async () => {
-    listing = { available: false, reason: 'Your ComfyUI runs on 10.0.0.5. LU cannot manage node packs on another machine.', packs: [] }
+    listing = { available: false, reason: 'Your ComfyUI runs on 10.0.0.5. PNY cannot manage node packs on another machine.', packs: [] }
     render(createElement(CustomNodesSettings))
     await screen.findByText(/runs on 10\.0\.0\.5/)
     expect(screen.queryByLabelText('Git link of a node pack')).toBeNull()

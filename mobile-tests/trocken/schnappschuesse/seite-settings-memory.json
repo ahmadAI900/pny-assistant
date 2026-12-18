@@ -188,7 +188,7 @@
    "rolle": "switch",
    "sichtbar": true,
    "bedienbar": true,
-   "name": "Learn from chats After an answer LU asks the model once more what is worth keepi",
+   "name": "Learn from chats After an answer PNY asks the model once more what is worth keepi",
    "el": "E7.5",
    "box": [
     356,
@@ -312,7 +312,7 @@
    "rolle": "button",
    "sichtbar": true,
    "bedienbar": true,
-   "name": "Import A Markdown or JSON export of LU.",
+   "name": "Import A Markdown or JSON export of PNY.",
    "el": "E7.13",
    "box": [
     356,

@@ -43,7 +43,7 @@ describe('was der Code unter Wayland wirklich setzt', () => {
   })
 
   it('und einen Schalter, der alle abstellt', () => {
-    expect(MAIN_RS).toContain('WAYLAND_OPT_OUT: &str = "LU_NO_WAYLAND_WORKAROUND"')
+    expect(MAIN_RS).toContain('WAYLAND_OPT_OUT: &str = "PNY_NO_WAYLAND_WORKAROUND"')
   })
 })
 
@@ -57,7 +57,7 @@ describe('das Handbuch sagt dasselbe', () => {
   it('nennt alle drei Variablen und den Schalter', () => {
     for (const schluessel of [
       'WEBKIT_DISABLE_DMABUF_RENDERER', 'WEBKIT_DISABLE_COMPOSITING_MODE', 'LD_PRELOAD',
-      'LU_NO_WAYLAND_WORKAROUND',
+      'PNY_NO_WAYLAND_WORKAROUND',
     ]) {
       expect(INSTALL, schluessel).toContain(schluessel)
     }

@@ -1,4 +1,4 @@
-// The user's hand on the LU browser (P-L, 3.1.0): under a browser tool call,
+// The user's hand on the PNY browser (P-L, 3.1.0): under a browser tool call,
 // Take over / Hand back / Close, and the screenshot a browser_screenshot took.
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
@@ -22,7 +22,7 @@ export function BrowserControls({ live }: { live: boolean }) {
   return (
     <div data-testid="browser-controls" className="mt-1 mb-1 flex flex-wrap items-center gap-1.5">
       <span className="t-micro text-gray-500 dark:text-gray-400">
-        {state.userHasControl ? 'You have the LU browser.' : 'The agent is reading in the LU browser.'}
+        {state.userHasControl ? 'You have the PNY browser.' : 'The agent is reading in the PNY browser.'}
       </span>
       {state.userHasControl
         ? <button type="button" data-testid="browser-hand-back" className={btn} onClick={act('hand_back')}><RotateCcw size={10} /> Hand back</button>
@@ -39,7 +39,7 @@ export function BrowserShot({ toolCallId }: { toolCallId: string }) {
     <img
       data-testid="browser-shot"
       src={src}
-      alt="Screenshot of the LU browser"
+      alt="Screenshot of the PNY browser"
       className="mt-1 mb-1.5 max-w-xl w-full rounded-lg border border-gray-200 dark:border-white/[0.1]"
     />
   )

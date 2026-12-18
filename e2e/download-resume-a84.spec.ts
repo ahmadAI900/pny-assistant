@@ -5,17 +5,17 @@ import { appModules } from './support/ui'
 
 /**
  * A84 (3.1.4): a download that continues says so in the tray, with what was
- * there already, and a dropped line says that LU goes on by itself. The bar,
+ * there already, and a dropped line says that PNY goes on by itself. The bar,
  * the bytes, the speed and the time left stay as they are.
  *
- *   1. A model file LU fetches itself (GGUF, Create, ComfyUI): resumed.
+ *   1. A model file PNY fetches itself (GGUF, Create, ComfyUI): resumed.
  *   2. The same file while the line is gone: resuming on its own.
  *   3. An MLX pack through the hub (Krea 2): resuming, 11.8 GB already here.
  *
- * Every state in LU Light and LU Dark. LU_SHOTS=<folder> writes the screenshots.
+ * Every state in PNY Light and PNY Dark. PNY_SHOTS=<folder> writes the screenshots.
  */
 
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 const GB = 1024 ** 3
 const THEMES = ['light', 'dark'] as const
 type Theme = typeof THEMES[number]
@@ -67,7 +67,7 @@ const shot = async (page: Page, name: string, theme: Theme) => {
 }
 
 for (const theme of THEMES) {
-  test.describe(`A84 download resume, LU ${theme === 'light' ? 'Light' : 'Dark'}`, () => {
+  test.describe(`A84 download resume, PNY ${theme === 'light' ? 'Light' : 'Dark'}`, () => {
     test(`a resumed file says what was already here (${theme})`, async ({ page }) => {
       await boot(page, theme, {
         rows: { [FILE]: { progress: 3.4 * GB, total: 5.6 * GB, speed: 0.8 * 1024 * 1024, filename: FILE, status: 'downloading', dest: `/m/${FILE}`, resumedFrom: 3.1 * GB } },

@@ -96,7 +96,7 @@ describe('the start of a take (3.1.4)', () => {
     const starting = screen.getByRole('button', { name: 'Starting microphone' })
     expect(starting.getAttribute('aria-busy')).toBe('true')
     expect(starting.querySelector('.animate-spin')).toBeTruthy()
-    expect(starting.querySelector('.lu-control__pulse')).toBeNull()
+    expect(starting.querySelector('.pny-control__pulse')).toBeNull()
     // The first sound: the spinner goes, and the start time is kept for checks.
     act(() => { useVoiceStore.getState().setMicLive(Date.now()) })
     const live = screen.getByRole('button', { name: 'Start voice input' })

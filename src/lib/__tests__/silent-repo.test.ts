@@ -47,7 +47,7 @@ describe('the scan finds each kind when it is there', () => {
     ['money', j('// costs $', '0.04 a run')],
     ['money', j('// 1,10 U', 'SD je Lauf')],
     ['margin', j('// nie unter dem Einkaufs', 'preis')],
-    ['host', j('// measured on lu', '-box')],
+    ['host', j('// measured on pny', '-box')],
     ['billing-story', j('// Until 2026', '-10-09 a 409 was charged twice')],
     ['billing-story', j('// die Geld', 'falle')],
     ['mail', j('// Feedback (some.one@', 'gmail.com)')],

@@ -100,7 +100,7 @@ describe('waitForFreedVram', () => {
 describe('roomSentence', () => {
   it('says what was freed and what other programs hold', () => {
     expect(roomSentence(room({ offloaded: ['ollama', 'comfyui'], freeBeforeMib: 4904, freeAfterMib: 11904, heldByOthersMib: 4096 })))
-      .toBe('LU already unloaded Ollama and ComfyUI, which freed 6.8 GB. Other programs hold 4.0 GB of the graphics memory; closing a video, a game or a browser gives it back.')
+      .toBe('PNY already unloaded Ollama and ComfyUI, which freed 6.8 GB. Other programs hold 4.0 GB of the graphics memory; closing a video, a game or a browser gives it back.')
   })
 
   // Found on the RTX 5080 (28.11.2026): the agent's "free the vram" keeps the
@@ -110,7 +110,7 @@ describe('roomSentence', () => {
     expect(roomSentence(room({ heldByOthersMib: 12800 }), false, true))
       .toBe('The chat model that is answering stays loaded. It and other programs hold 13 GB of the graphics memory.')
     expect(roomSentence(room({ offloaded: ['comfyui'], freeBeforeMib: 1000, freeAfterMib: 7000, heldByOthersMib: 9300 }), false, true))
-      .toBe('LU already unloaded ComfyUI, which freed 5.9 GB. The chat model that is answering stays loaded. It and other programs hold 9.1 GB of the graphics memory.')
+      .toBe('PNY already unloaded ComfyUI, which freed 5.9 GB. The chat model that is answering stays loaded. It and other programs hold 9.1 GB of the graphics memory.')
     expect(roomSentence(room({ heldByOthersMib: 30000 }), true, true))
       .toBe('The chat model that is answering stays loaded. It and the other programs on this Mac use 29 GB of its memory.')
     // Nothing kept: the words about other programs stay as they were.
@@ -118,8 +118,8 @@ describe('roomSentence', () => {
   })
 
   it('names three holders with commas and one without', () => {
-    expect(roomSentence(room({ offloaded: ['bundled-engine', 'lmstudio', 'comfyui'] }))).toBe('LU already unloaded the LU Engine, LM Studio and ComfyUI.')
-    expect(roomSentence(room({ offloaded: ['whisper'] }))).toBe('LU already unloaded dictation.')
+    expect(roomSentence(room({ offloaded: ['bundled-engine', 'lmstudio', 'comfyui'] }))).toBe('PNY already unloaded the LU Engine, LM Studio and ComfyUI.')
+    expect(roomSentence(room({ offloaded: ['whisper'] }))).toBe('PNY already unloaded dictation.')
   })
 
   it('an ordinary desktop and nothing freed is no sentence', () => {
@@ -179,7 +179,7 @@ describe('makeRoomForChat', () => {
     }
   })
 
-  it('"never" in the settings and a backend LU cannot free are left alone', async () => {
+  it('"never" in the settings and a backend PNY cannot free are left alone', async () => {
     const never = deps({ never: () => true })
     expect(await makeRoomForChat('ollama', 'm', never)).toBe('skipped')
     const remote = deps({ canFree: () => false })
@@ -188,17 +188,17 @@ describe('makeRoomForChat', () => {
     expect(remote.free).not.toHaveBeenCalled()
   })
 
-  it('when it still does not fit, the sentence for the chat says what LU did and what others hold', async () => {
+  it('when it still does not fit, the sentence for the chat says what PNY did and what others hold', async () => {
     const d = deps({ free: vi.fn(async () => room({ offloaded: ['comfyui'], freeBeforeMib: 6000, freeAfterMib: 8000, heldByOthersMib: 8384 })) })
     expect(await makeRoomForChat('ollama', 'big:27b', d)).toBe('freed')
     expect(lastChatRoomSentence('ollama', 'big:27b'))
-      .toBe('LU already unloaded ComfyUI, which freed 2.0 GB. Other programs hold 8.2 GB of the graphics memory; closing a video, a game or a browser gives it back.')
+      .toBe('PNY already unloaded ComfyUI, which freed 2.0 GB. Other programs hold 8.2 GB of the graphics memory; closing a video, a game or a browser gives it back.')
     // Another model, another backend: not theirs.
     expect(lastChatRoomSentence('ollama', 'other')).toBeNull()
     expect(lastChatRoomSentence('lmstudio', 'big:27b')).toBeNull()
   })
 
-  it('nothing of LU was loaded: said as such, and only other programs are named', async () => {
+  it('nothing of PNY was loaded: said as such, and only other programs are named', async () => {
     const d = deps({ free: vi.fn(async () => room({ freeBeforeMib: 6000, freeAfterMib: 6000, heldByOthersMib: 10384 })) })
     expect(await makeRoomForChat('ollama', 'big:27b', d)).toBe('nothing-to-free')
     expect(lastChatRoomSentence('ollama', 'big:27b')).toBe('Other programs hold 10 GB of the graphics memory; closing a video, a game or a browser gives it back.')

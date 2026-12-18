@@ -155,7 +155,7 @@ describe('guard: the chat hook writes the field where it writes the sentence', (
     expect(hook).toMatch(/CREDITS_EXHAUSTED_MESSAGE\s+\)\s+useChatStore\.getState\(\)\.updateMessageError\(\s*run\.convId,\s*assistantMessage\.id,\s*messageErrorFor\(err, \{ cloud: isCloudRun \}, run\.content\)/)
   })
   it('a failed speaker of a group round writes it', () => {
-    expect(hook).toMatch(/`Error from \$\{model\}: [\s\S]{0,400}updateMessageError\(\s*convId,\s*assistantMessage\.id,\s*messageErrorFor\(err, \{ cloud: getProviderIdFromModel\(model\) === 'lu-cloud' \}, ''\)/)
+    expect(hook).toMatch(/`Error from \$\{model\}: [\s\S]{0,400}updateMessageError\(\s*convId,\s*assistantMessage\.id,\s*messageErrorFor\(err, \{ cloud: getProviderIdFromModel\(model\) === 'pny-cloud' \}, ''\)/)
   })
   it('no place in the hook builds an "Error:" sentence without the field', () => {
     // Every template that starts an error sentence in this file, and every write of the field.

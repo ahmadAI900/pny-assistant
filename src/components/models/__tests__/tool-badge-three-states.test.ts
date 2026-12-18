@@ -82,8 +82,8 @@ describe('a local model that declares no native tools is still tool capable', ()
     // There the prompt translation already happens server-side, so a `false`
     // from LU Cloud means the model cannot be driven at all and retrying
     // client-side would only burn the user's tokens.
-    expect(resolveToolSupport({ name: 'lu-cloud::some-model', supportsTools: false })).toBe('none')
-    expect(canUseTools({ name: 'lu-cloud::some-model', supportsTools: false })).toBe(false)
+    expect(resolveToolSupport({ name: 'pny-cloud::some-model', supportsTools: false })).toBe('none')
+    expect(canUseTools({ name: 'pny-cloud::some-model', supportsTools: false })).toBe(false)
   })
 })
 

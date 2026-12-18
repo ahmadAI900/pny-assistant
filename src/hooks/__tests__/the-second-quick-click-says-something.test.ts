@@ -64,9 +64,9 @@ vi.mock('../../api/engine', async () => {
 const { useModels } = await import('../useModels')
 const { useModelStore } = await import('../../stores/modelStore')
 const { useProviderStore } = await import('../../stores/providerStore')
-const { useLuEngineSwitchStore, LU_ENGINE_SWITCH_NOTE_MS, HOLD_CHECK_MS } = await import('../../stores/luEngineSwitchStore')
-const { LU_ENGINE_SWAP_BUSY_NOTE } = await import('../../api/lu-engine-switch')
-const { __resetLuEngineSwapLockForTests } = await import('../../api/lu-engine-swap-lock')
+const { usePnyEngineSwitchStore, PNY_ENGINE_SWITCH_NOTE_MS, HOLD_CHECK_MS } = await import('../../stores/pnyEngineSwitchStore')
+const { PNY_ENGINE_SWAP_BUSY_NOTE } = await import('../../api/pny-engine-switch')
+const { __resetPnyEngineSwapLockForTests } = await import('../../api/pny-engine-swap-lock')
 
 // The two tiles the counter-check clicked, in the state it clicked them in:
 // the LU Engine already holds the chat, so the first click has nothing to
@@ -81,8 +81,8 @@ beforeEach(() => {
   vi.useFakeTimers()
   activateBuiltinModel.mockReset()
   activateBuiltinModel.mockResolvedValue(true)
-  useLuEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
-  __resetLuEngineSwapLockForTests()
+  usePnyEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
+  __resetPnyEngineSwapLockForTests()
   useProviderStore.getState().resetProvidersToDefaults()
   useProviderStore.getState().setProviderConfig('openai', {
     enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
@@ -95,7 +95,7 @@ beforeEach(() => {
     activeModel: FIRST,
   })
 })
-afterEach(() => { vi.useRealTimers(); __resetLuEngineSwapLockForTests() })
+afterEach(() => { vi.useRealTimers(); __resetPnyEngineSwapLockForTests() })
 
 describe('two LU Engine tiles clicked 150 ms apart', () => {
   it('tells the user the second one is waiting, not broken', async () => {
@@ -106,13 +106,13 @@ describe('two LU Engine tiles clicked 150 ms apart', () => {
 
     const { result } = renderHook(() => useModels())
     await act(async () => { void result.current.setActiveModel(FIRST) })
-    expect(useLuEngineSwitchStore.getState().note, 'the first click had nothing to report').toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note, 'the first click had nothing to report').toBeNull()
 
     await act(async () => { await vi.advanceTimersByTimeAsync(CLICK_GAP_MS) })
     await act(async () => { void result.current.setActiveModel(SECOND) })
 
-    expect(useLuEngineSwitchStore.getState().note).toBe(LU_ENGINE_SWAP_BUSY_NOTE)
-    expect(useLuEngineSwitchStore.getState().tone, 'a wait is not a failure').toBe('info')
+    expect(usePnyEngineSwitchStore.getState().note).toBe(PNY_ENGINE_SWAP_BUSY_NOTE)
+    expect(usePnyEngineSwitchStore.getState().tone, 'a wait is not a failure').toBe('info')
     // And the bolt did its own job: one swap, on the first tile.
     expect(activateBuiltinModel).toHaveBeenCalledTimes(1)
     expect(activateBuiltinModel).toHaveBeenCalledWith(FIRST)
@@ -133,11 +133,11 @@ describe('two LU Engine tiles clicked 150 ms apart', () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(CLICK_GAP_MS) })
     await act(async () => { void result.current.setActiveModel(SECOND) })
 
-    await act(async () => { await vi.advanceTimersByTimeAsync(LU_ENGINE_SWITCH_NOTE_MS * 2) })
+    await act(async () => { await vi.advanceTimersByTimeAsync(PNY_ENGINE_SWITCH_NOTE_MS * 2) })
     expect(
-      useLuEngineSwitchStore.getState().note,
+      usePnyEngineSwitchStore.getState().note,
       'the line walked off while the swap was still going',
-    ).toBe(LU_ENGINE_SWAP_BUSY_NOTE)
+    ).toBe(PNY_ENGINE_SWAP_BUSY_NOTE)
 
     // NEGATIVE CONTROL in the same frame: it is a hold, not a line that never
     // goes away. Once the swap is done it clears on the normal clock.
@@ -148,9 +148,9 @@ describe('two LU Engine tiles clicked 150 ms apart', () => {
     // Raeumen hier eine Nachsehrunde laenger. Genau darum geht der Fix.
     await act(async () => { release(true); await Promise.resolve(); await Promise.resolve() })
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(HOLD_CHECK_MS + LU_ENGINE_SWITCH_NOTE_MS + 100)
+      await vi.advanceTimersByTimeAsync(HOLD_CHECK_MS + PNY_ENGINE_SWITCH_NOTE_MS + 100)
     })
-    expect(useLuEngineSwitchStore.getState().note, 'the line never left').toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note, 'the line never left').toBeNull()
   })
 
   // NEGATIVE CONTROL: a single click still says nothing when there is nothing
@@ -158,7 +158,7 @@ describe('two LU Engine tiles clicked 150 ms apart', () => {
   it('says nothing at all when only one tile is clicked', async () => {
     const { result } = renderHook(() => useModels())
     await act(async () => { await result.current.setActiveModel(SECOND) })
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
     expect(useModelStore.getState().activeModel).toBe(SECOND)
   })
 
@@ -176,9 +176,9 @@ describe('two LU Engine tiles clicked 150 ms apart', () => {
     )
     // The LU Engine branch: one condition, one answer, and the bolt asked last
     // so a blocked pick does not take it.
-    expect(src).toContain('if (selectingLms || togglingLms || !tryAcquireLuEngineSwap()) {')
+    expect(src).toContain('if (selectingLms || togglingLms || !tryAcquirePnyEngineSwap()) {')
     expect(src, 'and it says so on the standing row, not only in the dropdown')
-      .toContain('announceLuEngineSwapBusy()')
+      .toContain('announcePnyEngineSwapBusy()')
     // The shape that hid the sentence: a bare `return` on the component's own
     // in-flight state, above the bolt.
     expect(src, 'the silent early return is back').not.toContain('if (selectingLms || togglingLms) return\n      // A14 fourth review')

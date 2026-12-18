@@ -10,18 +10,18 @@ import { seedOnboardingDone } from './support/cloud-mock'
  *       LU Engine keeps the sentence while no engine runs.
  *  C80  A ComfyUI is found, and a separate one can still be installed:
  *       pick a folder, see the target, nothing starts before the confirm.
- * LU_SHOTS=<folder> writes the screenshots there.
+ * PNY_SHOTS=<folder> writes the screenshots there.
  */
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 
-const PCIUTILS = 'No graphics card found, and the lspci tool is missing on this system, so LU may simply not see your card. Install pciutils (Fedora/Bazzite: sudo dnf install pciutils, Debian/Ubuntu: sudo apt install pciutils, Arch: sudo pacman -S pciutils). Inside a container (Distrobox, Toolbox) install it there, and make sure the GPU is passed through. Without a detected card ComfyUI gets the slow processor build of PyTorch.'
+const PCIUTILS = 'No graphics card found, and the lspci tool is missing on this system, so PNY may simply not see your card. Install pciutils (Fedora/Bazzite: sudo dnf install pciutils, Debian/Ubuntu: sudo apt install pciutils, Arch: sudo pacman -S pciutils). Inside a container (Distrobox, Toolbox) install it there, and make sure the GPU is passed through. Without a detected card ComfyUI gets the slow processor build of PyTorch.'
 const SYSFS_CARD = {
   index: 0,
   vendor: 'amd',
   name: 'Advanced Micro Devices, Inc. [AMD/ATI] Navi 21 [Radeon RX 6800/6800 XT / 6900 XT]',
   memory_mib: 16368,
   source: 'sysfs',
-  note: 'Found without ROCm tools, so LU cannot confirm the compute backend. Ollama and ComfyUI can still use the card if their ROCm or ZLUDA build is installed. Listed from the kernel (/sys/class/drm) because lspci is not installed.',
+  note: 'Found without ROCm tools, so PNY cannot confirm the compute backend. Ollama and ComfyUI can still use the card if their ROCm or ZLUDA build is installed. Listed from the kernel (/sys/class/drm) because lspci is not installed.',
   note_severity: 'warn',
 }
 const DIED = 'The LU Engine stopped unexpectedly (signal 6, SIGABRT). The graphics card ran out of memory. A smaller model, a shorter context or fewer GPU layers usually fixes this. It starts again with your next message; details are in the log.'
@@ -67,11 +67,11 @@ test('C81: the engine death is named on the engine line and in Settings', async 
   await expect.poll(async () => {
     await page.evaluate((message) => {
       const w = window as unknown as { __E2E_EMIT__: (e: string, p: unknown) => void }
-      w.__E2E_EMIT__('lu-sidecar-gone', { sidecar: 'engine', port: 8127, signal: 6, exitCode: null, message })
+      w.__E2E_EMIT__('pny-sidecar-gone', { sidecar: 'engine', port: 8127, signal: 6, exitCode: null, message })
     }, DIED)
-    return page.getByTestId('lu-engine-switch-note').count()
+    return page.getByTestId('pny-engine-switch-note').count()
   }, { timeout: 15_000 }).toBeGreaterThan(0)
-  await expect(page.getByTestId('lu-engine-switch-note').first()).toContainText('The LU Engine stopped unexpectedly (signal 6, SIGABRT).')
+  await expect(page.getByTestId('pny-engine-switch-note').first()).toContainText('The LU Engine stopped unexpectedly (signal 6, SIGABRT).')
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/c81-1-engine-zeile.png` })
   await openSection(page, 'LU Engine (expert)', 'AI Backends')
   await expect(page.getByTestId('builtin-engine-last-exit')).toHaveText(DIED)

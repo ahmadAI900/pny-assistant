@@ -37,7 +37,7 @@ describe('der Satz unter dem Personen-Hauptschalter', () => {
   })
 
   it('sagt damit die Wahrheit: eine neue Unterhaltung startet ohne Person', () => {
-    const id = useChatStore.getState().createConversation('gemma4:12b', '', 'lu')
+    const id = useChatStore.getState().createConversation('gemma4:12b', '', 'pny')
     const conv = useChatStore.getState().conversations.find(c => c.id === id)
     expect(conv, 'die Unterhaltung wurde gar nicht angelegt').toBeTruthy()
     expect(conv!.personaEnabled, 'eine neue Unterhaltung traegt die Person schon eingeschaltet, dann waere der alte Satz wahr gewesen').toBe(false)

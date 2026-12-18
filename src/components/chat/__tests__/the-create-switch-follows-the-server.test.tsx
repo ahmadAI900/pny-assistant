@@ -21,10 +21,10 @@ import { clearCreateChatRelease, noteCreateChatRelease } from '../../../lib/crea
 import { CREATE_MODEL_REASON } from '../../../lib/create/chat-switch'
 import type { AIModel } from '../../../types/models'
 
-const RELEASED = 'lu-cloud::released'
-const PLAIN = 'lu-cloud::plain'
-const SMALL = 'lu-cloud::small'
-const SECOND = 'lu-cloud::second'
+const RELEASED = 'pny-cloud::released'
+const PLAIN = 'pny-cloud::plain'
+const SMALL = 'pny-cloud::small'
+const SECOND = 'pny-cloud::second'
 
 const row = (name: string, extra: Partial<AIModel> = {}): AIModel =>
   ({ name, type: 'text', contextLength: 128_000, supportsTools: true, ...extra } as AIModel)

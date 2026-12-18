@@ -64,7 +64,7 @@ describe('D-S19: der Center-Slot traegt jetzt etwas, und rechts steht weniger', 
 
   it('rechts stehen nur Zustandsanzeigen und Schalter', () => {
     const komponenten = [...RIGHT.matchAll(/<([A-Z][A-Za-z]*)\s*\/>/g)].map((m) => m[1])
-    expect(komponenten).toEqual(['CloudSwitch', 'DownloadBadge', 'UpdateBadge'])
+    expect(komponenten).toEqual(['RouterIndicator', 'CloudSwitch', 'DownloadBadge', 'UpdateBadge'])
     // Der Theme-Knopf ist kein eigenes Bauteil und deshalb oben nicht dabei.
     expect(RIGHT).toContain('onClick={toggleTheme}')
   })
@@ -216,7 +216,7 @@ describe('D-S47: die Kebab-Regel ist an der Anordnung ablesbar', () => {
 describe('D-A9: die Marke in der Kopfzeile', () => {
   it('Vektorfassung statt 512px-PNG', () => {
     expect(CODE).toContain('src={MONOGRAM}')
-    expect(SRC).not.toContain('LU-monogram-bw.png')
+    expect(SRC).not.toContain('PNY-monogram-bw.png')
     expect(SRC).toMatch(/import \{ MONOGRAM, MONOGRAM_INVERT \} from '\.\/brand'/)
   })
 

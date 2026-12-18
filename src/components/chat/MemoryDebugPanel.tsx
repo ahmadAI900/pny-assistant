@@ -130,7 +130,7 @@ function MemoryPopover({ onClose }: { onClose: () => void }) {
       onClick={onClose}
     >
       <div
-        className="w-[420px] max-h-[calc(68vh/var(--ui-scale))] lu-dialog rounded-xl overflow-hidden flex flex-col"
+        className="w-[420px] max-h-[calc(68vh/var(--ui-scale))] pny-dialog rounded-xl overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

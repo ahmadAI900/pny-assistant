@@ -3,7 +3,7 @@ import { isTauri } from '../api/backend'
 import { useRemoteStore } from '../stores/remoteStore'
 
 /**
- * "Reach this computer from anywhere": when LU starts and at least one phone
+ * "Reach this computer from anywhere": when PNY starts and at least one phone
  * is paired over the sealed channel, Remote and the tunnel come up again by
  * themselves. The tunnel address is then announced, signed with this
  * computer's key, to the address directory on lu-labs.ai, so a paired phone

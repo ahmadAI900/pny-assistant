@@ -3,7 +3,7 @@
 #
 # Aufruf:   scripts/mobile/release/ios-appstore.sh --version 3.0.7 --dry-run
 #               prueft alle Vorbedingungen und sagt, was fehlt. Baut nichts.
-#           APPLE_DEVELOPMENT_TEAM=... LU_IOS_BUNDLE_ID=... VITE_LU_REPORT_URL=https://... \
+#           APPLE_DEVELOPMENT_TEAM=... PNY_IOS_BUNDLE_ID=... VITE_PNY_REPORT_URL=https://... \
 #             scripts/mobile/release/ios-appstore.sh --version 3.0.7
 #               archiviert, exportiert, prueft das IPA und nennt am Ende die Datei.
 #           ... ios-appstore.sh --version 3.0.7 --upload --confirm UPLOAD-TO-APP-STORE
@@ -14,17 +14,17 @@
 #
 # Umgebung:
 #   APPLE_DEVELOPMENT_TEAM   die Team-ID, zehn Zeichen (Pflicht). Steht nie in einer Datei des Repos.
-#   LU_IOS_BUNDLE_ID         die Kennung der App im Entwicklerkonto (Pflicht). Muss der Kennung
+#   PNY_IOS_BUNDLE_ID         die Kennung der App im Entwicklerkonto (Pflicht). Muss der Kennung
 #                            in der Konfiguration gleichen, sonst bricht das Skript ab.
-#   VITE_LU_REPORT_URL       https-Adresse des Meldedienstes (Pflicht fuer appstore)
-#   LU_IOS_SIGNING           automatic (Standard) oder manual: wie der Export signiert
-#   LU_IOS_PROFILE           nur bei manual: Name des App-Store-Profils (Pflicht)
-#   LU_IOS_SIGN_IDENTITY     nur bei manual: Zertifikat, Standard "Apple Distribution"
+#   VITE_PNY_REPORT_URL       https-Adresse des Meldedienstes (Pflicht fuer appstore)
+#   PNY_IOS_SIGNING           automatic (Standard) oder manual: wie der Export signiert
+#   PNY_IOS_PROFILE           nur bei manual: Name des App-Store-Profils (Pflicht)
+#   PNY_IOS_SIGN_IDENTITY     nur bei manual: Zertifikat, Standard "Apple Distribution"
 #   APPLE_API_KEY, APPLE_API_ISSUER, APPLE_API_KEY_PATH
 #                            Schluessel fuer App Store Connect: Kennung, Aussteller, Pfad zur
 #                            Datei AuthKey_<Kennung>.p8 ausserhalb jedes Repos. Freiwillig fuer
 #                            den Bau (ohne sie muss Xcode am Team angemeldet sein), Pflicht fuer --upload.
-#   LU_IOS_EXPORT_KONTO      xcode: der Export signiert ueber das in Xcode angemeldete Konto,
+#   PNY_IOS_EXPORT_KONTO      xcode: der Export signiert ueber das in Xcode angemeldete Konto,
 #                            auch wenn ein Schluessel gesetzt ist. Noetig, wenn der Schluessel
 #                            archivieren, aber nicht fuer die Verteilung signieren darf
 #                            ("Cloud signing permission error"). Standard: der Schluessel, wenn gesetzt.
@@ -42,9 +42,9 @@
 # Bestaetigungswort. Kein Zugang wird in eine Datei geschrieben.
 #
 # Ergebnis: ein eigener Ordner ausserhalb des Bauordners, mit Baubeleg und SHA-256
-#   <release-pakete>/appstore-<version>-<baunummer>/LU-appstore-<version>-<baunummer>.ipa
+#   <release-pakete>/appstore-<version>-<baunummer>/PNY-appstore-<version>-<baunummer>.ipa
 # <release-pakete> ist der Ordner release-pakete neben dem Arbeitsbaum, oder
-# was LU_RELEASE_PAKETE nennt. Das Skript nennt den Ordner am Ende.
+# was PNY_RELEASE_PAKETE nennt. Das Skript nennt den Ordner am Ende.
 set -euo pipefail
 # shellcheck source=scripts/mobile/release/_gemeinsam.sh
 source "$(dirname "${BASH_SOURCE[0]}")/_gemeinsam.sh"
@@ -62,8 +62,8 @@ ZIEL="$APPLE/build/release-appstore"
 VORLAGE="$RELEASE_DIR/ExportOptions.vorlage.plist"
 PB=/usr/libexec/PlistBuddy
 TEAM="${APPLE_DEVELOPMENT_TEAM:-}"
-SIGNATUR="${LU_IOS_SIGNING:-automatic}"
-IDENTITAET="${LU_IOS_SIGN_IDENTITY:-Apple Distribution}"
+SIGNATUR="${PNY_IOS_SIGNING:-automatic}"
+IDENTITAET="${PNY_IOS_SIGN_IDENTITY:-Apple Distribution}"
 KENNUNG=""
 if command -v node >/dev/null 2>&1; then KENNUNG="$(node "$RELEASE_DIR/handy-version.mjs" kennung ios 2>/dev/null || true)"; fi
 
@@ -88,7 +88,7 @@ api_schluessel_pruefen() {
   fi
 }
 
-echo "LU for the App Store (preset $PRESET), archive, export, IPA"
+echo "PNY for the App Store (preset $PRESET), archive, export, IPA"
 echo "Preconditions"
 pruefe_allgemein "$PRESET" ios
 
@@ -109,10 +109,10 @@ case "$TEAM" in
   [A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9]) ok "Apple team id is set" ;;
   *) missing "Apple team: APPLE_DEVELOPMENT_TEAM is not a team id (ten characters, capitals and digits)" ;;
 esac
-if [ -z "${LU_IOS_BUNDLE_ID:-}" ]; then
-  missing "bundle id: LU_IOS_BUNDLE_ID is not set. Name the bundle id registered in the developer account. The project carries: ${KENNUNG:-unknown}"
-elif [ "$LU_IOS_BUNDLE_ID" != "$KENNUNG" ]; then
-  missing "bundle id: LU_IOS_BUNDLE_ID is $LU_IOS_BUNDLE_ID, the project carries $KENNUNG (identifier in src-tauri/tauri.conf.json or tauri.ios.conf.json, and src-tauri/gen/apple/project.yml). Change the project first, this script does not rewrite it."
+if [ -z "${PNY_IOS_BUNDLE_ID:-}" ]; then
+  missing "bundle id: PNY_IOS_BUNDLE_ID is not set. Name the bundle id registered in the developer account. The project carries: ${KENNUNG:-unknown}"
+elif [ "$PNY_IOS_BUNDLE_ID" != "$KENNUNG" ]; then
+  missing "bundle id: PNY_IOS_BUNDLE_ID is $PNY_IOS_BUNDLE_ID, the project carries $KENNUNG (identifier in src-tauri/tauri.conf.json or tauri.ios.conf.json, and src-tauri/gen/apple/project.yml). Change the project first, this script does not rewrite it."
 else
   ok "bundle id $KENNUNG"
 fi
@@ -127,13 +127,13 @@ case "$SIGNATUR" in
       note "signing: automatic. No distribution certificate of the team was found in the keychain and no APPLE_API_* key is set: the export only works if Xcode is signed in to the team (Xcode, Settings, Accounts)."
     fi ;;
   manual)
-    if [ -z "${LU_IOS_PROFILE:-}" ]; then missing "signing: LU_IOS_SIGNING=manual needs LU_IOS_PROFILE (name of the App Store provisioning profile)"; fi
+    if [ -z "${PNY_IOS_PROFILE:-}" ]; then missing "signing: PNY_IOS_SIGNING=manual needs PNY_IOS_PROFILE (name of the App Store provisioning profile)"; fi
     if security find-identity -v -p codesigning 2>/dev/null | grep -q -F "$IDENTITAET"; then
-      ok "signing: manual, a certificate matching LU_IOS_SIGN_IDENTITY is in the keychain"
+      ok "signing: manual, a certificate matching PNY_IOS_SIGN_IDENTITY is in the keychain"
     else
-      missing "signing: no certificate matching LU_IOS_SIGN_IDENTITY (\"$IDENTITAET\") is in the keychain"
+      missing "signing: no certificate matching PNY_IOS_SIGN_IDENTITY (\"$IDENTITAET\") is in the keychain"
     fi ;;
-  *) missing "signing: LU_IOS_SIGNING is '$SIGNATUR', expected automatic or manual" ;;
+  *) missing "signing: PNY_IOS_SIGNING is '$SIGNATUR', expected automatic or manual" ;;
 esac
 
 if [ "$UPLOAD" = "1" ]; then
@@ -148,12 +148,12 @@ vorpruefung_abschliessen "App Store"
 # ── Bau ─────────────────────────────────────────────────────────────────────
 export LANG=en_US.UTF-8
 export IPHONEOS_DEPLOYMENT_TARGET="${IPHONEOS_DEPLOYMENT_TARGET:-17.0}"
-export VITE_LU_STORE_PRESET="$PRESET"
+export VITE_PNY_STORE_PRESET="$PRESET"
 # Nur =mobile packt die Handy-Oberflaeche ein (src/main.tsx). umgebung_setzen
 # hat die Variable schon gesetzt; sie steht hier noch einmal ausdruecklich vor
 # dem Aufruf der CLI, wie in jedem Bauskript des Handys (Waechter
 # desktop-bau-ohne-handy.test.ts).
-export VITE_LU_BUILD_TARGET=mobile
+export VITE_PNY_BUILD_TARGET=mobile
 export APPLE_DEVELOPMENT_TEAM="$TEAM"
 # Keine Pfade des Baurechners im Programm (r49, N2). Fuer iOS setzt die
 # Tauri-CLI keine eigenen rustflags.
@@ -211,7 +211,7 @@ fi
 # App im Archiv die Entitlements des Geraete-Baus mit einer Platzhalter-Signatur;
 # der Export ersetzt sie durch die echte und nimmt die Entitlements mit.
 ARCHIV_APP="$(find "$ARCHIV/Products/Applications" -maxdepth 1 -name '*.app' -type d | head -1)"
-GERAETE_RECHTE="$APPLE/locally-uncensored_iOS/LU-Geraet.entitlements"
+GERAETE_RECHTE="$APPLE/pny-assistant_iOS/PNY-Geraet.entitlements"
 if ! codesign -d --entitlements - --xml "$ARCHIV_APP" 2>/dev/null | grep -q 'com.apple.developer.applesignin'; then
   [ -f "$GERAETE_RECHTE" ] || abbruch "the archive carries no entitlements and ${GERAETE_RECHTE#"$WURZEL"/} is missing"
   echo "[appstore] the archive carries no entitlements, adding those of the device build before the export"
@@ -222,10 +222,10 @@ cp "$VORLAGE" "$OPTIONEN"
 $PB -c "Set :teamID $TEAM" -c "Set :signingStyle $SIGNATUR" "$OPTIONEN"
 EXPORT=(-exportArchive -archivePath "$ARCHIV" -exportOptionsPlist "$OPTIONEN" -exportPath "$ZIEL")
 if [ "$SIGNATUR" = "manual" ]; then
-  $PB -c "Add :signingCertificate string $IDENTITAET" -c "Add :provisioningProfiles dict" -c "Add :provisioningProfiles:$KENNUNG string $LU_IOS_PROFILE" "$OPTIONEN"
+  $PB -c "Add :signingCertificate string $IDENTITAET" -c "Add :provisioningProfiles dict" -c "Add :provisioningProfiles:$KENNUNG string $PNY_IOS_PROFILE" "$OPTIONEN"
 else
   EXPORT+=(-allowProvisioningUpdates)
-  if api_schluessel_da && [ "${LU_IOS_EXPORT_KONTO:-}" != "xcode" ]; then
+  if api_schluessel_da && [ "${PNY_IOS_EXPORT_KONTO:-}" != "xcode" ]; then
     EXPORT+=(-authenticationKeyPath "$APPLE_API_KEY_PATH" -authenticationKeyID "$APPLE_API_KEY" -authenticationKeyIssuerID "$APPLE_API_ISSUER")
   fi
 fi

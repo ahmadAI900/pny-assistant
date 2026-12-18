@@ -2,7 +2,7 @@
  * Review B2, 2026-09-02: the Docs panel was about to tell every Cloud-mode user
  * "your documents are indexed on this computer and stay here". That is true on
  * the bundled lane and on a loopback Ollama. It is FALSE the moment someone
- * points LU at another machine, which the app fully supports (the GUI endpoint
+ * points PNY at another machine, which the app fully supports (the GUI endpoint
  * field, or OLLAMA_HOST at startup): indexing pushes every chunk of every
  * document to that host, not just the passages a question matches.
  *

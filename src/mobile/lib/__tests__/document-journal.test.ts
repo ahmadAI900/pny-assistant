@@ -46,7 +46,7 @@ import { __resetDocumentJournalForTests, installDocumentJournal } from '../docum
 
 const chunk = (documentId: string) => ({ id: `${documentId}-0`, documentId, content: 'text', embedding: [0.1], index: 0 })
 const doc = (id: string) => ({ id, name: `${id}.txt`, type: 'txt' as const, size: 4, addedAt: 1, chunkCount: 1 })
-const NOTE = 'lu-document-journal'
+const NOTE = 'pny-document-journal'
 
 function read(id: string) {
   useRAGStore.getState().addDocument('c1', doc(id))

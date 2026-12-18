@@ -3,7 +3,7 @@
  *
  * Claude Code, Codex and Cursor let the user keep typing while the agent
  * works: the message waits and is read after the current tool step, inside the
- * same run. In LU an Enter during a run did nothing and the text sat in the
+ * same run. In PNY an Enter during a run did nothing and the text sat in the
  * composer. Not persisted: a queued message belongs to the run that is going.
  */
 import { create } from 'zustand'

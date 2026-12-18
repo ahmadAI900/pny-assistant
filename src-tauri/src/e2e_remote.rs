@@ -3,15 +3,15 @@
 //! no release build turns on, and active only when the environment asks for
 //! it as well:
 //!
-//! * `LU_E2E_REMOTE_CODE`: the pairing code, six digits. Without it nothing
+//! * `PNY_E2E_REMOTE_CODE`: the pairing code, six digits. Without it nothing
 //!   here does anything.
-//! * `LU_E2E_REMOTE_LINK_FILE`: where the v2 pairing link (`lu://remote?v=2...`)
+//! * `PNY_E2E_REMOTE_LINK_FILE`: where the v2 pairing link (`pny://remote?v=2...`)
 //!   is written, renewed before its ticket runs out and after every pairing.
-//! * `LU_E2E_REMOTE_TUNNEL=1`: also "reach this computer from anywhere": the
+//! * `PNY_E2E_REMOTE_TUNNEL=1`: also "reach this computer from anywhere": the
 //!   window turns the setting on and starts the tunnel the way the real
 //!   setting does, and the link carries the tunnel address as soon as it is
 //!   up (and a new link when it changes).
-//! * `LU_E2E_REMOTE_APPROVALS=ask`: the window sets its tool approvals to ask
+//! * `PNY_E2E_REMOTE_APPROVALS=ask`: the window sets its tool approvals to ask
 //!   before shell commands and file writes, in Agent and in Code
 //!   (lib/remote-e2e-approvals.ts), so a test can answer them on the phone.
 //!
@@ -30,7 +30,7 @@ use crate::commands::remote_sealed::{DeviceRights, SealedHub};
 pub(crate) fn fixed_code() -> Option<String> {
     static CODE: OnceLock<Option<String>> = OnceLock::new();
     CODE.get_or_init(|| {
-        std::env::var("LU_E2E_REMOTE_CODE")
+        std::env::var("PNY_E2E_REMOTE_CODE")
             .ok()
             .map(|c| c.trim().to_string())
             .filter(|c| c.len() == 6 && c.bytes().all(|b| b.is_ascii_digit()))
@@ -39,16 +39,16 @@ pub(crate) fn fixed_code() -> Option<String> {
 }
 
 fn link_file() -> Option<std::path::PathBuf> {
-    std::env::var_os("LU_E2E_REMOTE_LINK_FILE").filter(|p| !p.is_empty()).map(std::path::PathBuf::from)
+    std::env::var_os("PNY_E2E_REMOTE_LINK_FILE").filter(|p| !p.is_empty()).map(std::path::PathBuf::from)
 }
 
 pub(crate) fn active() -> bool {
     fixed_code().is_some()
 }
 
-/// Whether the test also wants the tunnel (`LU_E2E_REMOTE_TUNNEL=1`).
+/// Whether the test also wants the tunnel (`PNY_E2E_REMOTE_TUNNEL=1`).
 pub(crate) fn tunnel_wanted() -> bool {
-    tunnel_wanted_from(std::env::var("LU_E2E_REMOTE_TUNNEL").ok().as_deref())
+    tunnel_wanted_from(std::env::var("PNY_E2E_REMOTE_TUNNEL").ok().as_deref())
 }
 
 fn tunnel_wanted_from(value: Option<&str>) -> bool {
@@ -69,7 +69,7 @@ fn all_rights() -> DeviceRights {
 /// only on `active: true`, and the tunnel as well on `tunnel: true`.
 #[tauri::command]
 pub fn remote_e2e_mode() -> serde_json::Value {
-    let ask = approvals_ask_from(std::env::var("LU_E2E_REMOTE_APPROVALS").ok().as_deref());
+    let ask = approvals_ask_from(std::env::var("PNY_E2E_REMOTE_APPROVALS").ok().as_deref());
     serde_json::json!({
         "active": active(),
         "tunnel": active() && tunnel_wanted(),
@@ -236,8 +236,8 @@ pub(crate) async fn after_start(
 mod tests {
     #[test]
     fn the_hook_stays_off_without_a_valid_code() {
-        // The test process sets no LU_E2E_REMOTE_CODE.
-        if std::env::var_os("LU_E2E_REMOTE_CODE").is_none() {
+        // The test process sets no PNY_E2E_REMOTE_CODE.
+        if std::env::var_os("PNY_E2E_REMOTE_CODE").is_none() {
             assert!(!super::active());
             assert_eq!(super::remote_e2e_mode()["active"], false);
             assert_eq!(super::remote_e2e_mode()["tunnel"], false);
@@ -251,7 +251,7 @@ mod tests {
         for v in [None, Some(""), Some("1"), Some("allow"), Some("ASK"), Some("asks")] {
             assert!(!super::approvals_ask_from(v), "{v:?}");
         }
-        if std::env::var_os("LU_E2E_REMOTE_CODE").is_none() {
+        if std::env::var_os("PNY_E2E_REMOTE_CODE").is_none() {
             assert_eq!(super::remote_e2e_mode()["approvals"], "default");
         }
     }

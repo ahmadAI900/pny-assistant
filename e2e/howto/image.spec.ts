@@ -4,7 +4,7 @@ import { HOWTO_OUT } from './rec'
 import { bootPublic } from './public-catalog'
 
 // How Image works: the things in the Image tab nobody finds alone.
-// Facts: LU-HowTo/04-inhalte/04-INHALTE.md (Image 2, 4, 5), ImproveToggle.tsx,
+// Facts: PNY-HowTo/04-inhalte/04-INHALTE.md (Image 2, 4, 5), ImproveToggle.tsx,
 // ParamGroups.tsx ("Seed (−1 = random)"), PromptDetails.tsx, OutputView.tsx.
 //
 // Network fixtures (the rig cannot produce these by itself):
@@ -20,7 +20,7 @@ const REWRITE = 'A white lighthouse on a rocky cliff at dusk, storm clouds rolli
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS' }
 
 test('image', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const rec = await bootPublic(page, 'image', 'How Image works')
   await page.route('**/e2e/result.png', (route) =>

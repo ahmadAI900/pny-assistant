@@ -66,7 +66,7 @@ pub(crate) fn lmstudio_lms_path() -> Option<PathBuf> {
     // System-wide install path: when LM Studio's installer is run "for all
     // users" (or installed via an MSI deployment), it lands in
     // %PROGRAMFILES%\LM Studio\. A user confirmed (2026-05-06): the
-    // per-user-only lookup made LU report "no LM Studio detected" even with
+    // per-user-only lookup made PNY report "no LM Studio detected" even with
     // `~/.lmstudio/models/` already populated.
     for env_var in ["PROGRAMFILES", "PROGRAMFILES(X86)", "PROGRAMW6432"] {
         if let Ok(pf) = std::env::var(env_var) {
@@ -335,11 +335,11 @@ pub async fn start_lmstudio_server() -> Result<serde_json::Value, String> {
         .map_err(|e| format!("start_lmstudio_server task: {e}"))?
 }
 
-/// The arguments LU starts LM Studio's server with.
+/// The arguments PNY starts LM Studio's server with.
 ///
 /// Until 3.0.6 they carried `--cors`. LM Studio's server has no login, and
 /// with that flag it answers any origin: a web page open in the user's
-/// browser could list the models and run them. LU does not need it, every
+/// browser could list the models and run them. PNY does not need it, every
 /// request to a local backend goes through the Rust proxy (`proxy_localhost`),
 /// which is no browser and knows no origin rule.
 pub(super) fn lms_server_args() -> [String; 4] {
@@ -842,7 +842,7 @@ fn lmstudio_unload_model_blocking(model: String, deadline: Instant) -> Result<se
 /// `Released` only when LM Studio said it had a model loaded and the unload
 /// went through. An LM Studio that runs with its server off cannot be asked
 /// what it holds: it is told to unload all the same, and counted as holding
-/// nothing, so nobody is told LU freed something it cannot know about.
+/// nothing, so nobody is told PNY freed something it cannot know about.
 pub(crate) fn lmstudio_release_all() -> crate::commands::process::VramRelease {
     use crate::commands::process::VramRelease;
     if !should_run_lms_unload(lmstudio_daemon_answers(), lmstudio_process_running) {
@@ -953,7 +953,7 @@ fn says_lmstudio(text: &str) -> bool {
 }
 
 /// Whether any process in the list is LM Studio, by its name or the path of
-/// its executable. The command line is left out on purpose: LU's own engine
+/// its executable. The command line is left out on purpose: PNY's own engine
 /// can run a model file that lies under `~/.lmstudio/models`.
 fn lmstudio_in_process_list<'a>(procs: impl IntoIterator<Item = (&'a str, Option<&'a Path>)>) -> bool {
     procs
@@ -991,8 +991,8 @@ fn should_run_lms_unload(daemon_answers: bool, process_running: impl FnOnce() ->
 /// it uses per format in `~/.lmstudio/.internal/backend-preferences-v1.json`
 /// (read on the Mac: `[{"model_format":"gguf","name":"llama.cpp-mac-arm64-
 /// apple-metal-advsimd","version":"2.55.0"}, …]`). An internal file, so
-/// anything that does not read as that shape answers None and LU says nothing.
-/// Read only; LU never changes LM Studio's runtime.
+/// anything that does not read as that shape answers None and PNY says nothing.
+/// Read only; PNY never changes LM Studio's runtime.
 #[tauri::command]
 pub fn lmstudio_gguf_runtime() -> Option<String> {
     let path = dirs::home_dir()?.join(".lmstudio").join(".internal").join("backend-preferences-v1.json");
@@ -1072,8 +1072,8 @@ mod tests {
         #[test]
         fn a_box_without_lm_studio_skips_the_unload() {
             let rows = [
-                ("Locally Uncensored.exe", Some(r"C:\Program Files\Locally Uncensored\Locally Uncensored.exe")),
-                ("lu-llama-server.exe", Some(r"C:\Program Files\Locally Uncensored\lu-llama-server.exe")),
+                ("PNY Assistant.exe", Some(r"C:\Program Files\PNY Assistant\PNY Assistant.exe")),
+                ("pny-llama-server.exe", Some(r"C:\Program Files\PNY Assistant\pny-llama-server.exe")),
                 ("python.exe", Some(r"C:\ComfyUI\venv\Scripts\python.exe")),
                 ("ollama.exe", Some(r"C:\Users\u\AppData\Local\Programs\Ollama\ollama.exe")),
                 ("explorer.exe", None),
@@ -1113,11 +1113,11 @@ mod tests {
             assert!(lmstudio_in_process_list(list(&[("llmster", Some("/home/u/.cache/lm-studio/llmster"))])));
         }
 
-        /// A model file under ~/.lmstudio/models in LU's own engine is not LM
+        /// A model file under ~/.lmstudio/models in PNY's own engine is not LM
         /// Studio: only the name and the executable are read, never the argv.
         #[test]
         fn lus_engine_on_an_lm_studio_model_file_does_not_count() {
-            let rows = [("lu-llama-server", Some("/Applications/LU.app/Contents/MacOS/lu-llama-server"))];
+            let rows = [("pny-llama-server", Some("/Applications/PNY.app/Contents/MacOS/pny-llama-server"))];
             assert!(!lmstudio_in_process_list(list(&rows)));
         }
 

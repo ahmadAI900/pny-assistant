@@ -5,7 +5,7 @@ import {
   RemoteConnectionLostError,
   RemoteInvalidCodeError,
   RemoteMemoryRevokedError,
-  RemoteNotLuError,
+  RemoteNotPnyError,
   RemoteProtocolError,
   RemoteRateLimitedError,
   RemoteSessionExpiredError,
@@ -75,7 +75,7 @@ describe('Koppeln', () => {
     expect(token).toBe(session.token)
     expect(session.seen).toEqual([token])
 
-    expect(await client.checkSession()).toEqual({ app: 'LU', version: '3.0.5', connectedDevices: 1, hostName: '', features: [], lanBlocked: false })
+    expect(await client.checkSession()).toEqual({ app: 'PNY', version: '3.0.5', connectedDevices: 1, hostName: '', features: [], lanBlocked: false })
     expect(await client.listModels()).toEqual(['qwen3:8b', 'gemma4:e4b'])
     expect(await client.getConfig()).toEqual({
       model: 'qwen3:8b',
@@ -136,7 +136,7 @@ describe('Koppeln', () => {
     desktop = await startFakeDesktop()
     const foreign: RemoteFetch = async () => new Response('<html>router login</html>', { status: 200 })
     const { client } = clientFor(desktop, { fetch: foreign })
-    expect(await caught(client.probe())).toBeInstanceOf(RemoteNotLuError)
+    expect(await caught(client.probe())).toBeInstanceOf(RemoteNotPnyError)
   })
 })
 
@@ -177,7 +177,7 @@ describe('Sitzung', () => {
 
     // Mit dem neuen Token lebt die Sitzung ueber die erste Stunde hinaus.
     desktop.advance(40 * 60)
-    await expect(client.checkSession()).resolves.toMatchObject({ app: 'LU' })
+    await expect(client.checkSession()).resolves.toMatchObject({ app: 'PNY' })
   })
 
   it('haelt eine benutzte Sitzung nicht ueber die 24-Stunden-Grenze hinaus am Leben', async () => {
@@ -458,7 +458,7 @@ describe('Agent-Bausteine', () => {
     const { client } = clientFor(desktop)
     await client.pair('123456')
     expect(await client.postChatEvent({ role: 'user', content: 'hi', chatId: 'c-1', chatTitle: 'T', model: 'qwen3:8b' })).toBe(true)
-    expect(desktop.chatEvents).toEqual([{ role: 'user', content: 'hi', model: 'qwen3:8b', mode: 'lu', chat_id: 'c-1', chat_title: 'T' }])
+    expect(desktop.chatEvents).toEqual([{ role: 'user', content: 'hi', model: 'qwen3:8b', mode: 'pny', chat_id: 'c-1', chat_title: 'T' }])
     expect(await client.postChatEvent({ role: 'assistant', content: 'x'.repeat(100 * 1024 + 1), chatId: 'c-1' })).toBe(false)
     expect(desktop.chatEvents).toHaveLength(1)
     await desktop.stop()
@@ -538,7 +538,7 @@ describe('Kleinteile', () => {
       new errors.RemoteUnreachableError(false),
       new errors.RemoteUnreachableError(true),
       new errors.RemoteTimeoutError(),
-      new errors.RemoteNotLuError(),
+      new errors.RemoteNotPnyError(),
       new errors.RemoteInvalidCodeError(),
       new errors.RemoteRateLimitedError(1),
       new errors.RemoteSessionExpiredError('expired'),

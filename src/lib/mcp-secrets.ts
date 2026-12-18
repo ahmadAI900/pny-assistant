@@ -13,7 +13,7 @@
 import { secretParkDelete, secretParkGet, secretParkSet } from '../api/backend'
 import type { McpHttpAuth } from '../api/mcp/http-client'
 
-const FALLBACK_KEY = 'locally-uncensored-mcp-auth'
+const FALLBACK_KEY = 'pny-assistant-mcp-auth'
 
 /** The vault account for one server entry. */
 export function mcpSecretAccount(serverId: string): string {

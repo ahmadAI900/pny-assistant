@@ -14,15 +14,15 @@
 //   node scripts/mobile/android-webview-eval.mjs 'document.title'
 //   node scripts/mobile/android-webview-eval.mjs --invoke bundled_engine_status
 //   node scripts/mobile/android-webview-eval.mjs --invoke start_bundled_engine \
-//     '{"modelPath":"/data/user/0/com.purpledoubled.locallyuncensored/models/m.gguf"}'
+//     '{"modelPath":"/data/user/0/com.purpledoubled.pnyassistant/models/m.gguf"}'
 //
 // Braucht adb im PATH und Node 22 oder neuer (eingebautes WebSocket und fetch).
-// Umgebung: ANDROID_SERIAL waehlt das Geraet, LU_ANDROID_PACKAGE das Paket,
-// LU_CDP_PORT den lokalen Port (Standard 9333).
+// Umgebung: ANDROID_SERIAL waehlt das Geraet, PNY_ANDROID_PACKAGE das Paket,
+// PNY_CDP_PORT den lokalen Port (Standard 9333).
 import { execFileSync } from 'node:child_process'
 
-const PACKAGE = process.env.LU_ANDROID_PACKAGE || 'com.purpledoubled.locallyuncensored'
-const PORT = Number(process.env.LU_CDP_PORT || 9333)
+const PACKAGE = process.env.PNY_ANDROID_PACKAGE || 'com.purpledoubled.pnyassistant'
+const PORT = Number(process.env.PNY_CDP_PORT || 9333)
 // Nie "das einzige angeschlossene Geraet": ohne ANDROID_SERIAL wird abgebrochen (wie die Treiber des Rahmens,
 // mobile-tests/lib/geraete.mjs). adb liest ANDROID_SERIAL selbst, hier wird es zusaetzlich ausdruecklich uebergeben.
 const SERIAL = String(process.env.ANDROID_SERIAL ?? '').trim()

@@ -16,7 +16,7 @@ import { meterRows, useLiveMemory, type MeterRow } from '../../lib/live-memory'
 
 function Bar({ row, className = '' }: { row: MeterRow; className?: string }) {
   // One tone: a full bar says full by its length (house rule, lib/hinweis.ts).
-  const tone = 'bg-lu-accent'
+  const tone = 'bg-pny-accent'
   return (
     <div
       className={`relative h-1 rounded-full overflow-hidden bg-gray-200 dark:bg-white/10 ${className}`}

@@ -24,7 +24,7 @@ import { routeCloud, seedOnboardingDone, signInViaGate, cloudSwitch } from './su
  * im gemessenen Fall (Provider herausgenommen, Modell weg). Alles andere sind
  * Fokusaufnahmen, eine je Feldsorte, plus die Gegenprobe am Knopf.
  *
- * Die Bilder landen in test-results/promptfrei/ (oder LU_PROMPTFREI_SHOTS) als
+ * Die Bilder landen in test-results/promptfrei/ (oder PNY_PROMPTFREI_SHOTS) als
  * `nachher-*.png`. Dieselbe Datei, gegen `integ/301` gefahren, liefert die
  * `vorher-*.png` (die Fokusaufnahmen laufen dort unveraendert; die beiden
  * Composer-Aufnahmen sind dort der Befund selbst).
@@ -32,8 +32,8 @@ import { routeCloud, seedOnboardingDone, signInViaGate, cloudSwitch } from './su
  * Run: npx playwright test e2e/promptfrei-beweis.spec.ts
  */
 
-const SHOTS = process.env.LU_PROMPTFREI_SHOTS ?? resolve(process.cwd(), 'test-results/promptfrei')
-const PRAEFIX = process.env.LU_PROMPTFREI_PREFIX ?? 'nachher'
+const SHOTS = process.env.PNY_PROMPTFREI_SHOTS ?? resolve(process.cwd(), 'test-results/promptfrei')
+const PRAEFIX = process.env.PNY_PROMPTFREI_PREFIX ?? 'nachher'
 mkdirSync(SHOTS, { recursive: true })
 
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type' }
@@ -115,7 +115,7 @@ test('Chat: die Modellzeile steht im Waehler, der Composer bleibt leer', async (
 
 test('Chat: der Composer im Fokus traegt eine Haarlinie, keinen Akzentrahmen', async ({ page }) => {
   await bootChat(page)
-  const feld = page.locator('textarea[data-lu-composer], textarea[data-lu-quiet-focus]').first()
+  const feld = page.locator('textarea[data-pny-composer], textarea[data-pny-quiet-focus]').first()
   await feld.click()
   await feld.type('A prompt, and nothing above it.')
   await page.waitForTimeout(250)

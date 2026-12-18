@@ -13,7 +13,7 @@
  * field NEITHER this chat NOR the Settings page ever moved away from the app
  * default is left off the request entirely (src/lib/sampling.ts,
  * `buildSamplingRequest`), so the model gets the upstream's own default
- * instead of a number LU picked for every model at once. This file used to
+ * instead of a number PNY picked for every model at once. This file used to
  * assert the opposite (defaults always sent); that assertion is what changed,
  * not the fact that a moved slider reaches the wire.
  *
@@ -34,7 +34,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
-import { LuCloudProvider } from '../providers/lu-cloud-provider'
+import { PnyCloudProvider } from '../providers/pny-cloud-provider'
 import type { OpenAIChatRequest } from '../providers/openai-provider'
 import type { ProviderConfig } from '../providers/types'
 import { sentJson } from './provider-test-support'
@@ -46,7 +46,7 @@ import { DEFAULT_SETTINGS } from '../../lib/constants'
 vi.mock('../cloud/supabase', () => ({ getAccessToken: async () => 'session-token-abc' }))
 
 const config: ProviderConfig = {
-  id: 'lu-cloud', name: 'LU Cloud', enabled: true,
+  id: 'pny-cloud', name: 'LU Cloud', enabled: true,
   baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false,
 }
 
@@ -74,7 +74,7 @@ function chatOptsFromSettings(overrides?: SamplingOverrides) {
 /** One cloud turn, and the JSON body it put on the wire. */
 async function cloudBody(overrides?: SamplingOverrides): Promise<OpenAIChatRequest> {
   const spy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(okStream())
-  const gen = new LuCloudProvider(config).chatStream(
+  const gen = new PnyCloudProvider(config).chatStream(
     'zai-org/GLM-5.3',
     [{ role: 'user' as const, content: 'hello' }],
     chatOptsFromSettings(overrides),

@@ -6,7 +6,7 @@
  * test can reach it without a token.
  */
 
-export const MARKER = '<!-- lu-old-release-banner -->'
+export const MARKER = '<!-- pny-old-release-banner -->'
 
 export const BANNER =
   MARKER +

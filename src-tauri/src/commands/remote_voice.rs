@@ -1,4 +1,4 @@
-//! Voice over Remote (GitHub #212): a phone talks to LU on this computer and
+//! Voice over Remote (GitHub #212): a phone talks to PNY on this computer and
 //! hears the answer.
 //!
 //! The phone records one take at a time (push to talk, or hands free where
@@ -126,9 +126,9 @@ impl VoiceCtx {
     }
 }
 
-const NO_LISTEN: &str = "Speech recognition is not set up on the computer. In LU on the computer open Settings, Voice & Remote, and install speech to text, or set up Voice.";
+const NO_LISTEN: &str = "Speech recognition is not set up on the computer. In PNY on the computer open Settings, Voice & Remote, and install speech to text, or set up Voice.";
 const NO_SPEAK: &str = "The computer has no voice set up for reading aloud.";
-const NOT_HERE: &str = "Voice over remote needs the LU desktop app on the computer.";
+const NOT_HERE: &str = "Voice over remote needs the PNY desktop app on the computer.";
 
 fn said(status: StatusCode, error: &str, message: &str) -> Response {
     (status, Json(json!({ "error": error, "message": message }))).into_response()

@@ -6,8 +6,8 @@
  * 1. KEIN zweiter Tastatur-Handler. Das Öffnen entscheidet
  *    `shortcutCommandFor` in `hooks/useKeyboardShortcuts.ts`, also dieselbe
  *    Besitz-Entscheidung, die auch Ctrl+N und Cmd+A regelt. Hierher kommt nur
- *    das Ereignis `lu-command-palette` — genau der Weg, den die
- *    Kürzel-Übersicht seit jeher geht (`lu-show-shortcuts`).
+ *    das Ereignis `pny-command-palette` — genau der Weg, den die
+ *    Kürzel-Übersicht seit jeher geht (`pny-show-shortcuts`).
  * 2. KEINE nachgebauten Aktionen. Der Inhalt kommt aus
  *    `command-actions.ts`; jeder Eintrag trägt die Funktion, die auch am
  *    Knopf hängt.
@@ -54,8 +54,8 @@ export function CommandPalette() {
 
   useEffect(() => {
     const handler = () => { setQuery(''); setSelection({ active: 0, forQuery: '' }); setOpen(true) }
-    window.addEventListener('lu-command-palette', handler)
-    return () => window.removeEventListener('lu-command-palette', handler)
+    window.addEventListener('pny-command-palette', handler)
+    return () => window.removeEventListener('pny-command-palette', handler)
   }, [])
 
   const commands = useMemo<Command[]>(() => {
@@ -138,7 +138,7 @@ export function CommandPalette() {
     listRef.current?.querySelector<HTMLElement>('[data-active="true"]')?.scrollIntoView({ block: 'nearest' })
   }, [activeIndex, shown])
 
-  const listId = 'lu-command-list'
+  const listId = 'pny-command-list'
   const optionId = (i: number) => `${listId}-option-${i}`
 
   /**

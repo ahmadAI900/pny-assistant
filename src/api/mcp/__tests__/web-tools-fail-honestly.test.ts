@@ -1,5 +1,5 @@
 /**
- * Auflage 2.1 (lu-301/bau/review-offload2.md): `executeToolStep`
+ * Auflage 2.1 (pny-301/bau/review-offload2.md): `executeToolStep`
  * (workflow-engine.ts) recognizes a failed tool call ONLY by
  * `result.startsWith('Error:')`. `executeWebSearch` and `executeWebFetch`
  * (builtin-tools.ts) used to return failure text that did NOT start with

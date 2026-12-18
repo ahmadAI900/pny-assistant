@@ -9,7 +9,7 @@
  * Der Web-Fall "keeps API and worker definitions identical" vergleicht die
  * API-Kopie gegen die Worker-Kopie im selben Repo. Dafuer gibt es im Desktop
  * keine Entsprechung; stattdessen haelt der Fall unten die drei JSON-Dateien
- * gegen den Web-Worktree, wenn LU_WEB_REPO gesetzt ist, und ueberspringt
+ * gegen den Web-Worktree, wenn PNY_WEB_REPO gesetzt ist, und ueberspringt
  * sonst sauber, denn der Web-Stand ist beweglich. Verglichen wird Zeichen
  * fuer Zeichen gegen das, was scripts/studio-snapshot.mjs aus den Dateien
  * des Webs macht: dieselben Dateien, nur dass ein Pfad nicht mehr den Namen
@@ -27,7 +27,7 @@
  * dafuer sein neutrales Wort (siehe web-freigabe-wort.ts). Getauscht wird nur
  * in Zeilen dieses einen Feldes; jede andere Zeile bleibt byteidentisch.
  *
- * Run mit Drift-Pruefung: LU_WEB_REPO=/pfad/zum/web npx vitest run \
+ * Run mit Drift-Pruefung: PNY_WEB_REPO=/pfad/zum/web npx vitest run \
  *   src/lib/render/__tests__/studio-contract.test.ts
  */
 import { describe, it, expect } from 'vitest'

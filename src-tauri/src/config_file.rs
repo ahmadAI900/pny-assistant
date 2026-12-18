@@ -13,7 +13,7 @@
 //! Here every change holds one lock for the whole read, change and write, and
 //! the new file replaces the old one in one step (a temporary file, then a
 //! rename), so a reader never sees half a file. A file that is there but is no
-//! JSON object is kept under another name before LU starts a new one, never
+//! JSON object is kept under another name before PNY starts a new one, never
 //! silently overwritten.
 use serde_json::Value;
 use std::path::{Path, PathBuf};
@@ -29,14 +29,14 @@ pub fn read(path: &Path) -> Result<Value, String> {
     let raw = match std::fs::read_to_string(path) {
         Ok(raw) => raw,
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(serde_json::json!({})),
-        Err(e) => return Err(format!("LU could not read {}: {}.", path.display(), crate::os_error::io_english(&e))),
+        Err(e) => return Err(format!("PNY could not read {}: {}.", path.display(), crate::os_error::io_english(&e))),
     };
     if raw.trim().is_empty() {
         return Ok(serde_json::json!({}));
     }
     match serde_json::from_str::<Value>(&raw) {
         Ok(v) if v.is_object() => Ok(v),
-        _ => Err(format!("{} is not a settings file LU can read.", path.display())),
+        _ => Err(format!("{} is not a settings file PNY can read.", path.display())),
     }
 }
 
@@ -58,7 +58,7 @@ pub fn update(path: &Path, change: impl FnOnce(&mut Value)) -> Result<(), String
     };
     change(&mut json);
     if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent).map_err(|e| format!("LU could not create {}: {}.", parent.display(), crate::os_error::io_english(&e)))?;
+        std::fs::create_dir_all(parent).map_err(|e| format!("PNY could not create {}: {}.", parent.display(), crate::os_error::io_english(&e)))?;
     }
     let tmp = path.with_extension(format!("json.{}-{}.tmp", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
     let text = serde_json::to_string_pretty(&json).unwrap_or_else(|_| "{}".to_string());
@@ -66,7 +66,7 @@ pub fn update(path: &Path, change: impl FnOnce(&mut Value)) -> Result<(), String
         .and_then(|_| std::fs::rename(&tmp, path))
         .map_err(|e| {
             let _ = std::fs::remove_file(&tmp);
-            format!("LU could not save {}: {}.", path.display(), crate::os_error::io_english(&e))
+            format!("PNY could not save {}: {}.", path.display(), crate::os_error::io_english(&e))
         })
 }
 

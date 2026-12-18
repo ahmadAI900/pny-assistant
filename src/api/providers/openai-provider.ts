@@ -70,7 +70,7 @@ import { MOBILE_TEXT, platformText } from '../../lib/platform-text'
 // Transport routing lives in the `useLocalProxy` getter (below) plus the shared
 // host helpers in backend.ts. A direct webview fetch only works for hosts the
 // pinned CSP lists; everything else, LAN backends (also CORS-blocked, GH #49)
-// and any cloud endpoint LU ships no preset for, goes through the Rust proxy.
+// and any cloud endpoint PNY ships no preset for, goes through the Rust proxy.
 // `isLanBackend` stays separate: it decides local-only BEHAVIOUR (context
 // probing), which must not follow the transport decision.
 
@@ -399,7 +399,7 @@ function guessContextFromName(model: string): number {
 // models badly (Qwen3.6-35B-A3B → 32k guess vs 262k real), which shrinks the
 // applyMaxTokens headroom toward the 256 floor on long chats and truncates
 // answers. Module-level and keyed by endpoint, NOT an instance field: the
-// lu-cloud provider builds a FRESH OpenAIProvider delegate on every call (its
+// pny-cloud provider builds a FRESH OpenAIProvider delegate on every call (its
 // bearer token rotates), so an instance map is always empty exactly where it
 // matters. listModels fills it through one delegate; chatStream's
 // applyMaxTokens and getContextLength read it through another.
@@ -589,7 +589,7 @@ export class OpenAIProvider implements ProviderClient {
 
   /**
    * 3.1.4: an LM Studio on this machine loads the model by itself on the
-   * first request. When it would not fit beside what LU's other programs
+   * first request. When it would not fit beside what PNY's other programs
    * hold, those are asked to let go first (api/chat-room). Any other server:
    * nothing.
    */
@@ -614,7 +614,7 @@ export class OpenAIProvider implements ProviderClient {
    * tauri.localhost origin (GH #49), and a public host outside the pinned CSP
    * allow-list gets killed inside the webview before it hits the network, that
    * is every custom OpenAI-compatible provider a user configures themselves
-   * (their own domain, or a vendor LU ships no preset for).
+   * (their own domain, or a vendor PNY ships no preset for).
    */
   private get useLocalProxy(): boolean {
     return this.isLanBackend || !isDirectFetchAllowed(hostnameOf(this.baseUrl))
@@ -670,7 +670,7 @@ export class OpenAIProvider implements ProviderClient {
     }
     // A81 (Discord, 25.11.2026): the engine was checked right before this
     // send and still did not answer, so it went away in between (it crashed,
-    // or something stopped it). Nothing was sent, so LU starts it again once
+    // or something stopped it). Nothing was sent, so PNY starts it again once
     // and sends the same request. A start that fails throws its own reason.
     log.warn('[builtin-engine] the engine did not answer, starting it again once', { model })
     await ensureBuiltinEngineAlive(model)
@@ -764,7 +764,7 @@ export class OpenAIProvider implements ProviderClient {
    * the Qwen, GLM, Nemotron and Hunyuan cards branch on, and it is reached
    * through `chat_template_kwargs`.
    *
-   * Counter-check on the bundled engine (lu-llama-server b1-049326a,
+   * Counter-check on the bundled engine (pny-llama-server b1-049326a,
    * 2026-08-29), asking /apply-template with a template that prints which
    * branch it took:
    *
@@ -800,13 +800,13 @@ export class OpenAIProvider implements ProviderClient {
    */
   /**
    * GH #198: the custom sampling rows of the persona and the chat, as top
-   * level fields, under the names typed. A field LU sets itself is never
+   * level fields, under the names typed. A field PNY sets itself is never
    * taken from a row (lib/custom-params.ts). Not for LU Cloud, whose proxy
    * refuses a field it does not know. A strict remote server may refuse one
    * too; the person added the row for that server and sees its answer.
    */
   private applyCustomParams(body: OpenAIChatRequest, options?: ChatOptions): void {
-    if (this.config.id === 'lu-cloud') return
+    if (this.config.id === 'pny-cloud') return
     Object.assign(body, openAiCustomFields(options?.customParams))
   }
 
@@ -824,7 +824,7 @@ export class OpenAIProvider implements ProviderClient {
    */
   private async localEffortServer(signal?: AbortSignal): Promise<LocalEffortServer> {
     if (this.config.managed === true) return 'engine'
-    if (!this.isLanBackend || this.config.id === 'lu-cloud') return 'unknown'
+    if (!this.isLanBackend || this.config.id === 'pny-cloud') return 'unknown'
     const root = serverRoot(this.baseUrl)
     if (isKoboldVersion(await this.serverFact('koboldVersion', `${root}/api/extra/version`, signal))) return 'kobold'
     if (isLmStudioV1Models(await this.serverFact('lmsV1Models', `${root}/api/v1/models`, signal))) return 'lmstudio'
@@ -859,12 +859,12 @@ export class OpenAIProvider implements ProviderClient {
   /**
    * GH #235: the idle time from Settings, as LM Studio's own TTL, so a model
    * LM Studio loaded for this request (JIT) is unloaded after it too. Asked
-   * only with a time set, and only of a local server that is not the LU
+   * only with a time set, and only of a local server that is not the PNY
    * Engine (which has its own watch) or LU Cloud.
    */
   private async applyIdleTtl(body: OpenAIChatRequest, signal?: AbortSignal): Promise<void> {
     const ttl = lmStudioTtlSeconds()
-    if (!ttl || this.config.managed === true || !this.isLanBackend || this.config.id === 'lu-cloud') return
+    if (!ttl || this.config.managed === true || !this.isLanBackend || this.config.id === 'pny-cloud') return
     // With the request's signal: since A136 a time is set by default, so this
     // asks on every send, and Stop has to be able to cut it short.
     if (await this.localEffortServer(signal).catch(() => 'unknown') === 'lmstudio') body.ttl = ttl
@@ -968,7 +968,7 @@ export class OpenAIProvider implements ProviderClient {
 
   /** The LU Engine or a server on this machine or the LAN, LU Cloud aside. */
   private get isLocalEffortSlot(): boolean {
-    return this.config.managed === true || (this.isLanBackend && this.config.id !== 'lu-cloud')
+    return this.config.managed === true || (this.isLanBackend && this.config.id !== 'pny-cloud')
   }
 
   /**
@@ -1125,13 +1125,13 @@ export class OpenAIProvider implements ProviderClient {
     if (this.config.apiKey) {
       h['Authorization'] = `Bearer ${this.config.apiKey}`
     }
-    // Only ever set by LuCloudProvider. A header here goes through the CORS
+    // Only ever set by PnyCloudProvider. A header here goes through the CORS
     // preflight of the endpoint, so it may only name what that server allows.
     if (this.config.clientHeaders) Object.assign(h, this.config.clientHeaders)
     // OpenRouter requires these headers
     if (this.config.baseUrl.includes('openrouter.ai')) {
       h['HTTP-Referer'] = 'https://lu-labs.ai'
-      h['X-Title'] = 'LU'
+      h['X-Title'] = 'PNY'
     }
     return h
   }
@@ -1177,7 +1177,7 @@ export class OpenAIProvider implements ProviderClient {
     // what the web reserves for the same message and fell over to credits
     // while the day's free allowance still had room (bug hunt 01.10.2026, H5).
     // Only the user's own number goes up.
-    if (this.config.id === 'lu-cloud' && (requested === 0 || options?.maxTokensIsDefault)) {
+    if (this.config.id === 'pny-cloud' && (requested === 0 || options?.maxTokensIsDefault)) {
       delete body.max_tokens
       return
     }
@@ -1206,7 +1206,7 @@ export class OpenAIProvider implements ProviderClient {
      * Ein ausdruecklicher Wunsch des Nutzers geht weiterhin raus, der gehoert
      * ihm. Ohne einen solchen bleibt das Feld WEG, und der Server nimmt seine
      * eigene Voreinstellung. Das ist die einzige Antwort, die nicht raet.
-     * Fuer den LU-Motor, Ollama und LM Studio aendert sich nichts: deren
+     * Fuer den PNY-Motor, Ollama und LM Studio aendert sich nichts: deren
      * Fenster ist gemessen, also bleibt die Rechnung unten.
      */
     if (!derivable || ctxLen <= 0) {
@@ -1263,7 +1263,7 @@ export class OpenAIProvider implements ProviderClient {
     // LU Cloud is excluded on purpose: its proxy protocol genuinely has no
     // such field (sampling-reaches-the-cloud-body.test.ts), unlike a real
     // self-hosted llama.cpp/vLLM/KoboldCpp/LM-Studio/built-in-engine server.
-    if (options?.topK !== undefined && this.config.id !== 'lu-cloud') body.top_k = options.topK
+    if (options?.topK !== undefined && this.config.id !== 'pny-cloud') body.top_k = options.topK
     // GH #175: the extra samplers, under the names this backend reads. A
     // server on this machine or the LAN counts as local whether its preset
     // said so or only its address does, an additional entry (#173) included.
@@ -1527,7 +1527,7 @@ export class OpenAIProvider implements ProviderClient {
     // LU Cloud is excluded on purpose: its proxy protocol genuinely has no
     // such field (sampling-reaches-the-cloud-body.test.ts), unlike a real
     // self-hosted llama.cpp/vLLM/KoboldCpp/LM-Studio/built-in-engine server.
-    if (options?.topK !== undefined && this.config.id !== 'lu-cloud') body.top_k = options.topK
+    if (options?.topK !== undefined && this.config.id !== 'pny-cloud') body.top_k = options.topK
     // GH #175: the extra samplers, under the names this backend reads.
     if (options) Object.assign(body, openAiSamplerFields(this.samplerTarget, options))
     this.applyCustomParams(body, options)
@@ -1542,7 +1542,7 @@ export class OpenAIProvider implements ProviderClient {
     await this.applyLocalEffortForm(body, model, options)
     await this.applyIdleTtl(body, options?.signal)
     this.keepEffortOffEngineTopLevel(body)
-    if (options?.jsonSchema && this.config.id !== 'lu-cloud') {
+    if (options?.jsonSchema && this.config.id !== 'pny-cloud') {
       body.response_format = { type: 'json_schema', json_schema: { name: 'answer', schema: options.jsonSchema } }
     }
 
@@ -1649,7 +1649,7 @@ export class OpenAIProvider implements ProviderClient {
         this.rememberCatalog(m)
         // Issue 176: a local server declares no rungs in /v1/models, so they
         // are read from where that server keeps them (lib/local-effort.ts).
-        const localEffort = m.reasoning_effort_levels || this.config.id === 'lu-cloud'
+        const localEffort = m.reasoning_effort_levels || this.config.id === 'pny-cloud'
           ? undefined
           : await this.localEffortFor(m.id)
         return {
@@ -1675,7 +1675,7 @@ export class OpenAIProvider implements ProviderClient {
           createInChat: m.create_in_chat,
           limitedCapacity: m.limited_capacity === true ? true : undefined,
           thinkMode: m.think,
-          flash: this.config.apiKey?.startsWith('lu_') ? undefined : parseFlashPolicy(m.flash, m.usage_class, this.catalogKey(m.id)),
+          flash: this.config.apiKey?.startsWith('pny_') ? undefined : parseFlashPolicy(m.flash, m.usage_class, this.catalogKey(m.id)),
           unfiltered: asUnfiltered(m.unfiltered),
           unrestricted: m.unrestricted === true ? true : undefined,
           effortLevels: m.reasoning_effort_levels ?? localEffort?.levels,
@@ -1709,7 +1709,7 @@ export class OpenAIProvider implements ProviderClient {
         createInChat: m.create_in_chat,
         limitedCapacity: m.limited_capacity === true ? true : undefined,
         thinkMode: m.think,
-        flash: this.config.apiKey?.startsWith('lu_') ? undefined : parseFlashPolicy(m.flash, m.usage_class, this.catalogKey(m.id)),
+        flash: this.config.apiKey?.startsWith('pny_') ? undefined : parseFlashPolicy(m.flash, m.usage_class, this.catalogKey(m.id)),
         unfiltered: asUnfiltered(m.unfiltered),
           unrestricted: m.unrestricted === true ? true : undefined,
         // Straight through, no invention: a server that does not declare the
@@ -1951,7 +1951,7 @@ export class OpenAIProvider implements ProviderClient {
   }
 
   /** Probe results per endpoint+model (audit E5). Static, not an instance
-   *  field: the lu-cloud provider builds a fresh delegate per call. `max` ist
+   *  field: the pny-cloud provider builds a fresh delegate per call. `max` ist
    *  die trainierte Decke, wenn der Server sie mitgeliefert hat (GH #129). */
   private static probeCache = new Map<
     string,
@@ -2090,7 +2090,7 @@ export class OpenAIProvider implements ProviderClient {
    *      Katalog der Bereitstellung, sonst die Metadaten-Abfragen
    *      (`serverWindow`). Vom Server gesagt, schlaegt jede Heuristik.
    *   2. Die Wahl des Nutzers. Wer eine Zahl gesetzt hat, hat sie gesetzt,
-   *      ABER nur bis an das laufende Fenster: LU kann das `-c` eines fremden
+   *      ABER nur bis an das laufende Fenster: PNY kann das `-c` eines fremden
    *      Servers nicht setzen, eine groessere Wahl waere also eine Behauptung
    *      ueber ihn und wuerde wieder ein `max_tokens` ueber seinem Fenster
    *      ergeben. Geklemmt wird nur die Rechnung, nicht der Speicher: wer
@@ -2325,7 +2325,7 @@ export class OpenAIProvider implements ProviderClient {
       message = requestLimitMessage({
         said: hasServerMessage ? message : '',
         retryAfterMs: parseRetryAfter(res),
-        nothingCharged: this.config.id === 'lu-cloud',
+        nothingCharged: this.config.id === 'pny-cloud',
       })
     } else if (res.status === 404) {
       code = 'not_found'
@@ -2372,7 +2372,7 @@ export class OpenAIProvider implements ProviderClient {
     // for model format 'gguf'" which doesn't tell a noob what to do,
     // rewrite it into actionable steps. This commonly happens on Windows
     // ARM64 where LM Studio doesn't auto-fetch a runtime, and on any fresh
-    // install where the user installed via LU's in-app install_lmstudio.
+    // install where the user installed via PNY's in-app install_lmstudio.
     // The runtime catalogue isn't reachable from `lms` CLI (no `runtime`
     // subcommand), so the only Plug-and-Play step we can offer is a clear
     // pointer into LM Studio's GUI.
@@ -2384,7 +2384,7 @@ export class OpenAIProvider implements ProviderClient {
         "switch to the \"Runtimes\" tab → download \"llama.cpp (CPU)\" " +
         "(plus a GPU runtime if you have one).\n\n" +
         "Once the runtime is downloaded, come back here and resend your message, " +
-        "no need to restart LU."
+        "no need to restart PNY."
     }
 
     // Our OWN engine could not be reached. The failure never arrives as a

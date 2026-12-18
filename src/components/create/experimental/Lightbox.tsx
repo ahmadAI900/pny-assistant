@@ -260,7 +260,7 @@ export function Lightbox({ item, onClose, onSaveCharacter, onNavigate, onEdit, p
             onClose()
           }}
           // Opaque: a stale layer of a zoom must never let the app show through.
-          className={cn('lu-on-dark fixed inset-0 z-[80] bg-black flex flex-col items-center justify-center gap-3', full ? 'p-0' : 'px-8 pb-8 pt-16')}
+          className={cn('pny-on-dark fixed inset-0 z-[80] bg-black flex flex-col items-center justify-center gap-3', full ? 'p-0' : 'px-8 pb-8 pt-16')}
           data-fullscreen={full || undefined}
           data-testid="lightbox"
         >
@@ -405,7 +405,7 @@ export function Lightbox({ item, onClose, onSaveCharacter, onNavigate, onEdit, p
             </button>
           )}
           {/* The dialog goes onto the page, out of this dark surface: its
-              `lu-on-dark` turned the field text white on the white dialog of
+              `pny-on-dark` turned the field text white on the white dialog of
               the light theme (Discord 01.11.2026). The layer keeps it above
               the large view (z-80). A click in it still bubbles through the
               React tree, so it must not reach the backdrop that closes the view. */}
@@ -483,7 +483,7 @@ export function Lightbox({ item, onClose, onSaveCharacter, onNavigate, onEdit, p
                   className={cn(
                     'max-w-full max-h-full object-contain rounded-lg',
                     scale > 1 && (dragging ? 'cursor-grabbing' : 'cursor-grab'),
-                    itemHasAlpha(item) && 'lu-checker',
+                    itemHasAlpha(item) && 'pny-checker',
                   )}
                 />
               )}

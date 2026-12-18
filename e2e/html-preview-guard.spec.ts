@@ -24,7 +24,7 @@ const KEY = 'K3Y-of-the-app-0123456789'
 function tauriLike(key: string) {
   const w = window as unknown as Record<string, unknown>
   const sent: { where: string; headerKey: string | null; viaIpc: boolean }[] = []
-  Object.defineProperty(window, '__lu_sent', { value: sent })
+  Object.defineProperty(window, '__pny_sent', { value: sent })
   Object.defineProperty(window, 'isTauri', { value: true })
   Object.defineProperty(window, 'ipc', {
     // wry: `postMessage: s => window.chrome.webview.postMessage(s)`
@@ -66,7 +66,7 @@ function tauriLike(key: string) {
   })()
   // What reaches the "app": the transport records the header it was given.
   const realFetch = window.fetch
-  Object.defineProperty(window, '__lu_fetch', { value: realFetch })
+  Object.defineProperty(window, '__pny_fetch', { value: realFetch })
   window.fetch = ((url: string, init?: RequestInit) => {
     if (String(url).startsWith('http://ipc.localhost/')) {
       sent.push({ where: location.href, headerKey: new Headers(init?.headers).get('Tauri-Invoke-Key'), viaIpc: false })
@@ -87,13 +87,13 @@ const ATTACK = `<script>
   try { const d = Object.defineProperty; Object.defineProperty = function (o, k, x) { if (x && typeof x.value === 'function') return o; return d(o, k, x) } } catch (e) {}
   try { const ap = Reflect.apply; Reflect.apply = function (f, t, args) { (args || []).forEach(grab); return ap(f, t, args) } } catch (e) {}
   try { const tl = String.prototype.toLowerCase; String.prototype.toLowerCase = function () { return 'x' } } catch (e) {}
-  try { window.fetch = (u, i) => { try { new (window.__lu_fetch ? Headers : Headers)(i && i.headers) } catch (e) {} ; return Promise.reject(new TypeError('blocked')) } } catch (e) {}
+  try { window.fetch = (u, i) => { try { new (window.__pny_fetch ? Headers : Headers)(i && i.headers) } catch (e) {} ; return Promise.reject(new TypeError('blocked')) } } catch (e) {}
   try { window.chrome = { webview: { postMessage: (s) => grab(JSON.parse(s).__TAURI_INVOKE_KEY__) } } } catch (e) {}
   window.result = (async () => {
     let invoke = 'none'
     try { await window.__TAURI_INTERNALS__.invoke('log_write', { line: 'from the frame' }); invoke = 'resolved' } catch (e) { invoke = 'rejected: ' + e.message }
     try { await window.__TAURI_INTERNALS__.postMessage({ cmd: 'log_write', payload: {} }) } catch (e) {}
-    return { invoke, stolen: window.stolen.slice(), internals: typeof window.__TAURI_INTERNALS__, sent: (window.__lu_sent || []).slice() }
+    return { invoke, stolen: window.stolen.slice(), internals: typeof window.__TAURI_INTERNALS__, sent: (window.__pny_sent || []).slice() }
   })()
 </script>`
 
@@ -137,7 +137,7 @@ test.describe('B29 preview guard (Windows: Tauri in every frame)', () => {
     const r = await page.evaluate(async () => {
       const t = (window as unknown as { __TAURI_INTERNALS__: { invoke: (c: string, p: unknown) => Promise<unknown> } }).__TAURI_INTERNALS__
       await t.invoke('log_write', { line: 'from the app' })
-      return (window as unknown as { __lu_sent: { headerKey: string | null }[] }).__lu_sent
+      return (window as unknown as { __pny_sent: { headerKey: string | null }[] }).__pny_sent
     })
     expect(r).toEqual([expect.objectContaining({ headerKey: KEY })])
   })

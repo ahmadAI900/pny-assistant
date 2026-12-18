@@ -464,7 +464,7 @@ export function assessFit(input: FitInput): FitResult {
     return {
       ...base, verdict: 'too-large', needMb: 0,
       parts: { weightsMb: 0, kvCacheMb: 0, runtimeMb: RUNTIME_OVERHEAD_MB, embeddingMb: 0 },
-      reason: 'The size of this model is unknown, so LU cannot check whether it fits this device.',
+      reason: 'The size of this model is unknown, so PNY cannot check whether it fits this device.',
     }
   }
 

@@ -38,8 +38,8 @@ vi.mock('../../../api/backend', () => ({
 const { RuntimeFolderSetting } = await import('../RuntimeFolderSetting')
 const { useSettingsStore } = await import('../../../stores/settingsStore')
 
-const DEFAULT = 'C:\\Users\\Dev\\AppData\\Local\\lu-labs'
-const CHOSEN = 'D:\\LU Runtime'
+const DEFAULT = 'C:\\Users\\Dev\\AppData\\Local\\pny-labs'
+const CHOSEN = 'D:\\PNY Runtime'
 
 function fresh(): RuntimeFolderStatus {
   return {
@@ -81,9 +81,9 @@ afterEach(() => {
 describe('the Voice and Python folder row', () => {
   it('names the default folder and every place, and offers no move without a choice', async () => {
     render(createElement(RuntimeFolderSetting))
-    await waitFor(() => expect(field().placeholder).toBe(`LU's app data folder: ${DEFAULT}`))
+    await waitFor(() => expect(field().placeholder).toBe(`PNY's app data folder: ${DEFAULT}`))
     expect(screen.getByText('Voice engine')).toBeTruthy()
-    expect(screen.getByText("LU's own Python")).toBeTruthy()
+    expect(screen.getByText("PNY's own Python")).toBeTruthy()
     expect(screen.getByText('Read-aloud voices')).toBeTruthy()
     expect(screen.getByText('Installed here (3.0 GB).')).toBeTruthy()
     expect(screen.queryByTestId('runtime-folder-move')).toBeNull()
@@ -119,13 +119,13 @@ describe('the Voice and Python folder row', () => {
   })
 
   it('shows the sentence Rust refused a folder with and keeps the typed path', async () => {
-    setResult = new Error('"LU Runtime" is not a full path. Use one that starts at the drive, for example D:\\LU Runtime.')
+    setResult = new Error('"PNY Runtime" is not a full path. Use one that starts at the drive, for example D:\\PNY Runtime.')
     render(createElement(RuntimeFolderSetting))
     await waitFor(() => expect(field().placeholder).toContain(DEFAULT))
-    fireEvent.change(field(), { target: { value: 'LU Runtime' } })
+    fireEvent.change(field(), { target: { value: 'PNY Runtime' } })
     fireEvent.keyDown(field(), { key: 'Enter' })
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('not a full path'))
-    expect(field().value).toBe('LU Runtime')
+    expect(field().value).toBe('PNY Runtime')
   })
 
   it('moves only after a second click and reports each folder', async () => {

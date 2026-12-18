@@ -61,7 +61,7 @@ export function modelDisplayLabel(
   modelName: string,
 ): string {
   // A message keeps the bare id ("moonshotai/Kimi-K2.6") while the list
-  // carries the routed one ("lu-cloud::moonshotai/Kimi-K2.6"): same model.
+  // carries the routed one ("pny-cloud::moonshotai/Kimi-K2.6"): same model.
   const bare = displayModelName(modelName)
   const found =
     models.find((m) => m.name === modelName) ?? models.find((m) => displayModelName(m.name) === bare)

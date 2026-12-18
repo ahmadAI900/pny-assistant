@@ -16,13 +16,13 @@ import { ToolRegistry } from '../../../api/mcp/tool-registry'
 import { syncCreateTools } from '../../../api/mcp/create-tools'
 import { CREATE_TOOL_NAMES } from '../chat-origin'
 
-const BIG = 'lu-cloud::big'
+const BIG = 'pny-cloud::big'
 const rows = [
   { name: BIG, type: 'text', contextLength: 128_000, supportsTools: true, createInChat: true },
-  { name: 'lu-cloud::plain', type: 'text', contextLength: 128_000, supportsTools: true },
-  { name: 'lu-cloud::small', type: 'text', contextLength: 8_000, supportsTools: true, createInChat: true },
-  { name: 'lu-cloud::stated', type: 'text', contextLength: 128_000, declaredContext: 6_000, supportsTools: true, createInChat: true },
-  { name: 'lu-cloud::mute', type: 'text', contextLength: 128_000, supportsTools: false, createInChat: true },
+  { name: 'pny-cloud::plain', type: 'text', contextLength: 128_000, supportsTools: true },
+  { name: 'pny-cloud::small', type: 'text', contextLength: 8_000, supportsTools: true, createInChat: true },
+  { name: 'pny-cloud::stated', type: 'text', contextLength: 128_000, declaredContext: 6_000, supportsTools: true, createInChat: true },
+  { name: 'pny-cloud::mute', type: 'text', contextLength: 128_000, supportsTools: false, createInChat: true },
   { name: 'local-model', type: 'text', contextLength: 128_000, supportsTools: true, createInChat: true },
 ]
 const support = (model: string | null, live = true) =>
@@ -63,14 +63,14 @@ describe('the switch', () => {
 
   it('is greyed with a short English reason otherwise', () => {
     expect(support(null).reason).toBe('Pick a model first.')
-    expect(support('lu-cloud::plain')).toEqual({ shown: true, available: false, reason: CREATE_MODEL_REASON })
-    expect(support('lu-cloud::small').reason).toMatch(/too small a context window \(8k\) for Create/)
-    expect(support('lu-cloud::mute').reason).toMatch(/cannot call tools/)
+    expect(support('pny-cloud::plain')).toEqual({ shown: true, available: false, reason: CREATE_MODEL_REASON })
+    expect(support('pny-cloud::small').reason).toMatch(/too small a context window \(8k\) for Create/)
+    expect(support('pny-cloud::mute').reason).toMatch(/cannot call tools/)
   })
 
   it('believes the window the server states over a table value', () => {
-    expect(servedWindowOf('lu-cloud::stated', rows)).toBe(6_000)
-    expect(support('lu-cloud::stated').available).toBe(false)
+    expect(servedWindowOf('pny-cloud::stated', rows)).toBe(6_000)
+    expect(support('pny-cloud::stated').available).toBe(false)
   })
 
   it('never takes a release from a model that is not the cloud\'s', () => {

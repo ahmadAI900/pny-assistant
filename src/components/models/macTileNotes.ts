@@ -3,7 +3,7 @@
 //
 // A tile shows two lines of the catalogue's description. The sentences that
 // end a description are the ones a customer has to see before a download of
-// 17 GB: "Experimental: not yet tested in LU.", "Research license,
+// 17 GB: "Experimental: not yet tested in PNY.", "Research license,
 // non-commercial use only.", "Its repository asks for a free Hugging Face
 // token." They were exactly what the two lines cut off, and stood in the
 // tooltip alone (persona walk of the Mac app, 09.10.2026, Fund 16).
@@ -27,7 +27,7 @@ export const TILE_NOTES: readonly TileNote[] = [
   { id: 'hf-token', label: 'Needs a Hugging Face token', sentence: 'Its repository asks for a free Hugging Face token.' },
   // 3.1.4: Krea 2 Turbo, the model Krea 2 characters of a Mac run on.
   { id: 'krea2-license', label: 'Krea 2 license', sentence: 'Krea 2 Community License: free up to $1M yearly revenue.' },
-  { id: 'experimental', label: 'Experimental', sentence: 'Experimental: not yet tested in LU.' },
+  { id: 'experimental', label: 'Experimental', sentence: 'Experimental: not yet tested in PNY.' },
 ]
 
 /** A description taken apart: the marks it carries, and the text without

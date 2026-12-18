@@ -65,7 +65,7 @@ describe('the notice says "restart" as soon as the room is back and the writes s
     expect(at!).toBeLessThanOrEqual(2 * STORAGE_RECHECK_MS + 200)
   })
 
-  it('room made in another app: back in LU it says "restart" within two seconds', async () => {
+  it('room made in another app: back in PNY it says "restart" within two seconds', async () => {
     setRoomProbe(async () => room.free)
     installStorageAlerts()
     reportStorageWriteFailure({ key: 'chat-conversations', bytes: 10, savedTo: 'nowhere', error: BROKEN, reason: 'no-space' })

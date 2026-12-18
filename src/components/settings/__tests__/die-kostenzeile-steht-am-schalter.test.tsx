@@ -4,7 +4,7 @@
  *
  * Der Satz ueber den stillen zweiten Modellaufruf hing in Settings > AI
  * Backends, hinter `needsKey && autoExtractEnabled`. `providerSlotView` setzt
- * fuer `lu-cloud` ausdruecklich `needsKey: false`, also las genau der Kunde die
+ * fuer `pny-cloud` ausdruecklich `needsKey: false`, also las genau der Kunde die
  * Zeile nie, dem der Aufruf wirklich berechnet wird. Und unter dem Schalter
  * selbst stand nur der Halbsatz "(extra inference)".
  *
@@ -60,7 +60,7 @@ describe('R5-41: die Kostenzeile steht am Schalter', () => {
   })
 
   it('nennt bei LU Cloud das Guthaben und das billigste Modell', () => {
-    zeige('lu-cloud::deepseek-v4.1-flash')
+    zeige('pny-cloud::deepseek-v4.1-flash')
     expect(text()).toContain(EXTRAKTIONSKOSTEN.cloud)
   })
 
@@ -85,7 +85,7 @@ describe('R5-41: die Kostenzeile steht am Schalter', () => {
 
   it('steht nur da, solange der Schalter an ist', () => {
     // Negativkontrolle: aus heisst aus, und zwar fuer alle drei Wortlaute.
-    zeige('lu-cloud::deepseek-v4.1-flash', false)
+    zeige('pny-cloud::deepseek-v4.1-flash', false)
     for (const satz of Object.values(EXTRAKTIONSKOSTEN)) expect(text()).not.toContain(satz)
     // Positivkontrolle: der Schalter selbst ist trotzdem da.
     expect(text()).toContain('Auto-extract memories')
@@ -93,7 +93,7 @@ describe('R5-41: die Kostenzeile steht am Schalter', () => {
 
   it('waehlt den Satz am Anbieter des aktiven Modells, nicht am Schluesselzweig', () => {
     const lokal = (id: string) => id === 'ollama' || id === 'openai'
-    expect(extraktionskostenFuer('lu-cloud::x', lokal)).toBe(EXTRAKTIONSKOSTEN.cloud)
+    expect(extraktionskostenFuer('pny-cloud::x', lokal)).toBe(EXTRAKTIONSKOSTEN.cloud)
     expect(extraktionskostenFuer('anthropic::x', lokal)).toBe(EXTRAKTIONSKOSTEN.eigenerSchluessel)
     expect(extraktionskostenFuer('qwen3.8:latest', lokal)).toBe(EXTRAKTIONSKOSTEN.lokal)
     expect(extraktionskostenFuer(null, lokal)).toBeNull()

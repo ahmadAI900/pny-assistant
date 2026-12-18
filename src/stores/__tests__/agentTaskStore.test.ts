@@ -10,7 +10,7 @@
  *  - Doppelt melden. Der Hauptagent bekommt fertige Aufgaben als NUTZER-Material
  *    in den Verlauf (renderTaskReport; als role:'system' waere es an einer
  *    Stelle != 0 von strengen Jinja-Vorlagen abgelehnt, als role:'tool' braeuchte
- *    es eine echte tool_call_id, sonst 400/422 bei openai, anthropic, lu-cloud).
+ *    es eine echte tool_call_id, sonst 400/422 bei openai, anthropic, pny-cloud).
  *    Eine zweimal gemeldete Antwort sieht fuer das Modell aus wie zwei
  *    Ergebnisse und wird zweimal beantwortet — einmal handeln statt einmal
  *    lesen. Deshalb ist `reported` eine Einbahnstrasse.

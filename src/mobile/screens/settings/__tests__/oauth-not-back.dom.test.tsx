@@ -2,7 +2,7 @@
 /**
  * Round 43. On the Android phone "Continue with Google" opened the browser,
  * and the account server led to the start page of the website instead of
- * back into the app (the app address was not on its list yet). Back in LU by
+ * back into the app (the app address was not on its list yet). Back in PNY by
  * hand, the page went on waiting, with a busy button, for five minutes.
  *
  * What the page shows now: once the app is on screen again and no link came
@@ -63,7 +63,7 @@ function held() {
 }
 
 const tap = (testid: string) => act(async () => { fireEvent.click(screen.getByTestId(testid)) })
-/** The user leaves LU for the browser (or the mail) and comes back by hand. */
+/** The user leaves PNY for the browser (or the mail) and comes back by hand. */
 const awayAndBack = () =>
   act(async () => {
     window.dispatchEvent(new Event(NATIVE_EVENTS.background))
@@ -91,7 +91,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-describe('Google or GitHub: back in LU without the link', () => {
+describe('Google or GitHub: back in PNY without the link', () => {
   it('after the grace: one clear sentence with "Try again", and the wait ends', async () => {
     const login = held()
     render(<AccountPage />)
@@ -183,7 +183,7 @@ describe('Google or GitHub: back in LU without the link', () => {
   })
 })
 
-describe('Forgot password: back in LU without the link of the mail', () => {
+describe('Forgot password: back in PNY without the link of the mail', () => {
   function renderSheet() {
     const ctx = { entry: { kind: 'sheet', sheet: 'settings-forgot-password', props: { email: 'a@example.com' }, sub: [], key: 's1' }, isTop: true, locked: false }
     return render(

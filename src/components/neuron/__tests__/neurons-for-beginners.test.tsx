@@ -244,7 +244,7 @@ describe('coordinates', () => {
     await screen.findByTestId('neuron-slider-cheerful')
     await openWay('coords')
     const input = await screen.findByTestId('neuron-coords-input')
-    const link = 'locallyuncensored://neuron?v=1&model=Qwen2.5-0.5B-Instruct&c=%40cheerful%2B0.50+%40detailed-0.40&o=' +
+    const link = 'pnyassistant://neuron?v=1&model=Qwen2.5-0.5B-Instruct&c=%40cheerful%2B0.50+%40detailed-0.40&o=' +
       encodeURIComponent(JSON.stringify([{ n: 'Pirate', s: 0.5, m: ['Talk like a pirate.'], l: ['Talk plainly.'] }]))
     fireEvent.change(input, { target: { value: link } })
     const lines = screen.getAllByTestId('neuron-coords-line').map((l) => l.textContent)
@@ -272,7 +272,7 @@ describe('coordinates', () => {
   it('refuses a bad recipe in words and lets nothing through', async () => {
     render(createElement(NeuronView))
     await openWay('coords')
-    fireEvent.change(await screen.findByTestId('neuron-coords-input'), { target: { value: 'locallyuncensored://neuron?v=1&c=L1N2%2B0.5&url=https://evil.example' } })
+    fireEvent.change(await screen.findByTestId('neuron-coords-input'), { target: { value: 'pnyassistant://neuron?v=1&c=L1N2%2B0.5&url=https://evil.example' } })
     expect(screen.getByTestId('neuron-coords-error').textContent).toMatch(/never has/)
     expect(screen.queryByTestId('neuron-coords-use')).toBeNull()
   })
@@ -376,7 +376,7 @@ describe('sharing', () => {
     await waitFor(() => expect(line.textContent).toBe('Qwen2.5 0.5B Instruct · @cheerful+0.60'))
     fireEvent.click(screen.getByTestId('neuron-share-copy'))
     await waitFor(() => expect(writeText).toHaveBeenCalled())
-    expect(writeText.mock.calls[0][0]).toBe('LU neurons · Qwen2.5 0.5B Instruct · @cheerful+0.60\nlocallyuncensored://neuron?v=1&model=Qwen2.5+0.5B+Instruct&c=%40cheerful%2B0.60')
+    expect(writeText.mock.calls[0][0]).toBe('PNY neurons · Qwen2.5 0.5B Instruct · @cheerful+0.60\npnyassistant://neuron?v=1&model=Qwen2.5+0.5B+Instruct&c=%40cheerful%2B0.60')
   })
 })
 

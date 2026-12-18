@@ -6,10 +6,10 @@
  *
  * The server side is not built yet (mobile-docs/r17/in-app-kauf-gebaut.md has
  * what it must do, as a requirement). Until a build names its address in
- * VITE_LU_IAP_REDEEM_URL there is no purchase in the app at all, whatever the
+ * VITE_PNY_IAP_REDEEM_URL there is no purchase in the app at all, whatever the
  * store switch says: nothing is sold that nobody would credit.
  *
- * The packs on offer come from VITE_LU_IAP_PRODUCT_IDS, a list of product
+ * The packs on offer come from VITE_PNY_IAP_PRODUCT_IDS, a list of product
  * ids separated by commas. Ids only: names and prices are the store's.
  *
  * What the app sends:  POST <address>, Authorization: Bearer <the session of
@@ -82,8 +82,8 @@ function builtConfig(): IapConfig {
   let url: unknown
   let ids: unknown
   try {
-    url = import.meta.env.VITE_LU_IAP_REDEEM_URL
-    ids = import.meta.env.VITE_LU_IAP_PRODUCT_IDS
+    url = import.meta.env.VITE_PNY_IAP_REDEEM_URL
+    ids = import.meta.env.VITE_PNY_IAP_PRODUCT_IDS
   } catch {
     url = undefined
     ids = undefined

@@ -218,7 +218,7 @@ describe.each(FASSUNGEN)('die Kachel, Fassung $name', (f) => {
       // war der randlose Aufklapper von der Groessenangabe daneben nicht mehr
       // zu unterscheiden, also genau der Befund von D-S23. Die klassische
       // Fassung traegt die Kante seit dem 10.10.2026 (Farben des Mac).
-      expect(html).toContain('class="lu-control lu-control--outline tabular-nums"')
+      expect(html).toContain('class="pny-control pny-control--outline tabular-nums"')
     })
 
     it('er sagt, dass er ein Aufklapper ist, und ob er offen ist', () => {
@@ -228,7 +228,7 @@ describe.each(FASSUNGEN)('die Kachel, Fassung $name', (f) => {
     })
 
     it('sein Zustand kommt aus ARIA, nicht aus einer zweiten Faerbung', () => {
-      // `.lu-control[aria-expanded="true"]` faerbt (index.css). Die Call-Site
+      // `.pny-control[aria-expanded="true"]` faerbt (index.css). Die Call-Site
       // schreibt keine eigene Offen-Klasse dazu, also koennen Optik und
       // Barrierefreiheit nicht auseinanderlaufen.
       // Ohne Kommentare gesucht: der Satz ueber Escape nennt das Attribut
@@ -249,10 +249,10 @@ describe.each(FASSUNGEN)('die Kachel, Fassung $name', (f) => {
         // im Redesign das Control-Rezept am Details-Knopf, das ist richtig so.
         const angabe = nurEine.match(/<span class="([^"]*)" data-tile-size="true">7 GB<\/span>/)?.[1] ?? ''
         expect(angabe).not.toBe('')
-        expect(angabe).not.toContain('lu-control')
+        expect(angabe).not.toContain('pny-control')
         expect(angabe).not.toMatch(/(?<![\w-])(bg|border|hover)[-:]/)
       } else {
-        expect(nurEine).not.toContain('lu-control')
+        expect(nurEine).not.toContain('pny-control')
         const angabe = nurEine.match(/<span class="([^"]*)">7 GB<\/span>/)?.[1] ?? ''
         expect(angabe).not.toBe('')
         expect(angabe).not.toMatch(/(?<![\w-])(border|hover)[-:]/)
@@ -269,13 +269,13 @@ describe.each(FASSUNGEN)('die Kachel, Fassung $name', (f) => {
         // keine Flaeche mehr; der Abstand zum Control ist groesser geworden.
         const chip = TILES.match(/export const TILE_META = '([^']*)'/)?.[1] ?? ''
         expect(chip).not.toBe('')
-        expect(chip).not.toContain('lu-control')
+        expect(chip).not.toContain('pny-control')
         expect(chip).not.toMatch(/(?<![\w-])(bg|border|hover)[-:]/)
         expect(TILES).toMatch(/className=\{TILE_META\} data-tile-size/)
       } else {
         const chip = TILES.match(/t-micro px-1\.5 py-0\.5 rounded-md bg-gray-100[^"]*/)?.[0] ?? ''
         expect(chip).not.toBe('')
-        expect(chip).not.toContain('lu-control')
+        expect(chip).not.toContain('pny-control')
       }
       expect(TILES).not.toMatch(/className="flex items-center gap-1 px-1\.5 py-0\.5 rounded-md bg-gray-100/)
     })
@@ -305,10 +305,10 @@ describe.each(FASSUNGEN)('die Kachel, Fassung $name', (f) => {
       const html = tile([M('Solo', 7)])
       expect(html).toContain('Get')
       // Fuellung und Rand kommen in beiden Fassungen aus EINEM Hausrezept,
-      // `.lu-tonal` (index.css), statt aus einer grauen Klassenkette.
-      expect((html.match(/class="lu-tonal"/g) ?? []).length).toBe(1)
-      expect(TILES).toMatch(/export const TILE_ACTION = 'lu-tonal'/)
-      const rezept = CSS.slice(CSS.indexOf('.lu-tonal {'), CSS.indexOf('}', CSS.indexOf('.lu-tonal {')))
+      // `.pny-tonal` (index.css), statt aus einer grauen Klassenkette.
+      expect((html.match(/class="pny-tonal"/g) ?? []).length).toBe(1)
+      expect(TILES).toMatch(/export const TILE_ACTION = 'pny-tonal'/)
+      const rezept = CSS.slice(CSS.indexOf('.pny-tonal {'), CSS.indexOf('}', CSS.indexOf('.pny-tonal {')))
       expect(rezept).toMatch(/background-color:/)
       expect(rezept).toMatch(/border:/)
       expect(html).not.toContain('shadow')
@@ -329,7 +329,7 @@ describe.each(FASSUNGEN)('die Kachel, Fassung $name', (f) => {
       }))
       expect(html).not.toContain('shadow')
       expect(html).toContain('Get · 6.0 GB')
-      expect(html).toContain('class="lu-tonal"')
+      expect(html).toContain('class="pny-tonal"')
       if (mac) {
         // EIN Rezept. Zwei der drei Call-Sites waehlen zwischen laut und
         // leise: ein Modell, das hier nicht laeuft, bekommt den ruhigen Knopf.
@@ -345,14 +345,14 @@ describe.each(FASSUNGEN)('die Kachel, Fassung $name', (f) => {
       // Das Aufklappmenue liegt ueber der Kachel darunter. Dort ist ein
       // Schatten kein Dekor, sondern die Aussage. Seit D-T06/D-T09 kommt sie
       // nicht mehr aus einer handgeschriebenen Kette (`bg-[#17171c] border
-      // border-white/10 shadow-xl`), sondern aus `.lu-elevated`.
+      // border-white/10 shadow-xl`), sondern aus `.pny-elevated`.
       //
       // `ohneKommentar` ist hier keine Kosmetik: die Vorfassung dieser
       // Zusicherung las `expect(TILES).toContain('shadow-xl')`, und die
       // Klasse stand ausser im Menue auch im Kommentar ueber TILE_ACTION.
       // Sie waere gruen geblieben, haette man das Menue ersatzlos gestrichen.
       const code = ohneKommentar(TILES)
-      expect(code).toContain('lu-elevated')
+      expect(code).toContain('pny-elevated')
       expect(code).not.toContain('shadow-xl')
       expect(code).not.toContain('#17171c')
     })
@@ -384,8 +384,8 @@ describe('D-S25 · zwei Segmented-Sprachen 47px uebereinander', () => {
 
   it('beide Reihen benutzen dasselbe Segment-Rezept', () => {
     // Vier Mainstream-/Unfiltered- plus sechs Groessen-Segmente, alle
-    // `className="lu-control"` ohne Zusatz.
-    expect((rows.match(/className="lu-control"/g) ?? []).length).toBe(5)
+    // `className="pny-control"` ohne Zusatz.
+    expect((rows.match(/className="pny-control"/g) ?? []).length).toBe(5)
   })
 
   it('kein Segment faerbt sich mehr selbst — der Zustand kommt aus aria-pressed', () => {

@@ -106,12 +106,12 @@ describe('the gate, per stage', () => {
     expect(read.outside).toEqual(['~/Desktop/notes.txt'])
     expect(reachAsks('ask', read, false)).toEqual({ outside: ['~/Desktop/notes.txt'], risks: [] })
     expect(reachAsks('ask', read, true)).toBeNull()
-    const run = await sh('python3 ~/Desktop/lu-test/hello.py')
-    expect(reachAsks('ask', run, false)?.outside).toEqual(['~/Desktop/lu-test/hello.py'])
+    const run = await sh('python3 ~/Desktop/pny-test/hello.py')
+    expect(reachAsks('ask', run, false)?.outside).toEqual(['~/Desktop/pny-test/hello.py'])
   })
 
   it('Auto: harmless outside runs without a card, risky asks', async () => {
-    expect(reachAsks('auto', await sh('python3 ~/Desktop/lu-test/hello.py'), false)).toBeNull()
+    expect(reachAsks('auto', await sh('python3 ~/Desktop/pny-test/hello.py'), false)).toBeNull()
     expect(reachAsks('auto', await assessReach('file_read', { path: '/home/u/Desktop/a.txt' }, judge), false)).toBeNull()
     expect(reachAsks('auto', await assessReach('file_write', { path: '~/Desktop/new.py', content: 'x' }, judge), false)).toBeNull()
     // overwriting a file that is there
@@ -171,7 +171,7 @@ describe('the gate, per stage', () => {
   })
 
   it('a cwd outside counts, and a script on stdin is read too', async () => {
-    expect((await sh('python3 hello.py', { cwd: '~/Desktop/lu-test' })).outside).toEqual(['~/Desktop/lu-test'])
+    expect((await sh('python3 hello.py', { cwd: '~/Desktop/pny-test' })).outside).toEqual(['~/Desktop/pny-test'])
     const f = await sh('python3 -', { stdin: "import shutil\nshutil.rmtree('/home/u/Desktop/old')" })
     expect(f.risks).toEqual(['outside-change'])
   })

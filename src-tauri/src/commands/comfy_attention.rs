@@ -1,4 +1,4 @@
-//! Which attention flag a ComfyUI that LU starts gets.
+//! Which attention flag a ComfyUI that PNY starts gets.
 //!
 //! ComfyUI's `cli_args.py` puts the attention switches into one mutually
 //! exclusive argparse group (`--use-split-cross-attention`,
@@ -12,9 +12,9 @@
 //!
 //! 1. `--use-ck-attention` (Comfy Kitchen, ComfyUI 0.32.0 and later). The
 //!    `comfy-kitchen` package is in ComfyUI's own requirements.txt, so on a
-//!    current install it is there without LU fetching anything. Only on a
+//!    current install it is there without PNY fetching anything. Only on a
 //!    CUDA (NVIDIA) or ROCm torch: not under `--cpu`, not under
-//!    `--directml`, not on Intel XPU, never on a Mac (LU starts no ComfyUI
+//!    `--directml`, not on Intel XPU, never on a Mac (PNY starts no ComfyUI
 //!    there anyway).
 //! 2. `--use-flash-attention` when flash-attn imports in this Python, the
 //!    rule that was here before (process.rs, `probe_flash_attention`).
@@ -24,7 +24,7 @@
 //! again without it, and that outcome is remembered per ComfyUI folder and
 //! version in the app's config.json (the same read, change, write as
 //! `remember_bound_python_in`). A newer ComfyUI gets a fresh try, because the
-//! version is part of the key. `LU_COMFY_NO_CK=1` switches the flag off
+//! version is part of the key. `PNY_COMFY_NO_CK=1` switches the flag off
 //! entirely, for a support case that needs it gone without a rebuild.
 
 use crate::python::python_command;
@@ -47,7 +47,7 @@ pub(crate) const FLASH_FLAG: &str = "--use-flash-attention";
 pub(crate) const CK_MIN_VERSION: ComfyVersion = ComfyVersion(0, 32, 0);
 
 /// Environment switch that keeps the ck flag off whatever else is true.
-pub(crate) const NO_CK_ENV: &str = "LU_COMFY_NO_CK";
+pub(crate) const NO_CK_ENV: &str = "PNY_COMFY_NO_CK";
 
 /// A ComfyUI release number, `major.minor.patch`. Ordered, so a minimum
 /// version is a plain `>=`.
@@ -112,7 +112,7 @@ pub(crate) struct CkFacts<'a> {
     pub torch_device: Option<&'a str>,
     /// The installed ComfyUI's version, `None` when unreadable.
     pub comfy_version: Option<ComfyVersion>,
-    /// `LU_COMFY_NO_CK` is set.
+    /// `PNY_COMFY_NO_CK` is set.
     pub switched_off: bool,
     /// What an earlier start of this folder and version taught us:
     /// `Some(false)` = it died with the flag before the port answered.
@@ -157,7 +157,7 @@ pub(crate) fn pick_attention_flag(
     flash_imports().then_some(FLASH_FLAG)
 }
 
-/// Is `LU_COMFY_NO_CK` set to something that means yes?
+/// Is `PNY_COMFY_NO_CK` set to something that means yes?
 pub(crate) fn ck_switched_off_by_env(value: Option<&str>) -> bool {
     matches!(
         value.map(|v| v.trim().to_ascii_lowercase()).as_deref(),
@@ -247,7 +247,7 @@ pub(crate) fn comfy_kitchen_cached(python: &str, version: Option<ComfyVersion>) 
 // ── What earlier starts taught us ───────────────────────────────────────
 
 /// The config.json key: `{"comfyui": <folder>, "version": "0.42.4",
-/// "works": true|false}`. One entry, the ComfyUI LU starts; a second folder
+/// "works": true|false}`. One entry, the ComfyUI PNY starts; a second folder
 /// or a new version simply replaces it.
 const CK_MEMORY_KEY: &str = "comfyui_ck_attention";
 

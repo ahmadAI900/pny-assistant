@@ -7,7 +7,7 @@ import { seedOnboardingDone, cloudSwitch } from '../e2e/support/cloud-mock'
 
 /**
  * 3.0.8, A28: the LU Cloud outage line, the desktop UI against the local web
- * stack with the switch of the server set (LU_OUTAGE_DESKTOP). The status
+ * stack with the switch of the server set (PNY_OUTAGE_DESKTOP). The status
  * route, the sign in and the model list are the server's own. What fails is
  * the way to the cloud: the chat and job requests are cut in the browser, the
  * way a customer meets an outage, while the status route still answers.
@@ -15,17 +15,17 @@ import { seedOnboardingDone, cloudSwitch } from '../e2e/support/cloud-mock'
  * The stack is started by the caller with the switch on and a sentence, and
  * restarted from here (`stack.mjs web`) with a new sentence and then off.
  *
- * Run: LU_STACK_WEB_APP=<web app folder> LU_OUTAGE_PROOF=<dir> \
+ * Run: PNY_STACK_WEB_APP=<web app folder> PNY_OUTAGE_PROOF=<dir> \
  *      node scripts/create-chat-stack-probe.mjs <web repo> e2e-stack/cloud-outage.spec.ts
  */
-const CLOUD = process.env.LU_STACK_CLOUD ?? ''
-const PROOF = process.env.LU_OUTAGE_PROOF
+const CLOUD = process.env.PNY_STACK_CLOUD ?? ''
+const PROOF = process.env.PNY_OUTAGE_PROOF
 /** The web app folder of the web repository, where its stack script runs. */
-const WEB_APP = process.env.LU_STACK_WEB_APP ?? ''
-const FIRST = process.env.LU_OUTAGE_DESKTOP_MESSAGE ?? ''
+const WEB_APP = process.env.PNY_STACK_WEB_APP ?? ''
+const FIRST = process.env.PNY_OUTAGE_DESKTOP_MESSAGE ?? ''
 const SECOND = 'LU Cloud is back for most requests, video is still slow (test).'
 type Account = { email: string; password: string }
-const RELEASED = JSON.parse(process.env.LU_STACK_RELEASED ?? '{}') as Account
+const RELEASED = JSON.parse(process.env.PNY_STACK_RELEASED ?? '{}') as Account
 const FIT = /Mistral Small 3\.2 24B/
 
 const banner = (page: Page) => page.getByTestId('cloud-outage-banner')
@@ -102,7 +102,7 @@ test('signed out: no line, even with the switch on', async ({ page }) => {
 
 test('signed in: the line, the sentence in chat, agent and Create, a new sentence, then off', async ({ page }) => {
   test.setTimeout(600_000)
-  expect(FIRST, 'start the stack with LU_OUTAGE_DESKTOP=1 and LU_OUTAGE_DESKTOP_MESSAGE').not.toBe('')
+  expect(FIRST, 'start the stack with PNY_OUTAGE_DESKTOP=1 and PNY_OUTAGE_DESKTOP_MESSAGE').not.toBe('')
   await signIn(page, RELEASED)
 
   // At start: the line with the server's sentence.
@@ -147,14 +147,14 @@ test('signed in: the line, the sentence in chat, agent and Create, a new sentenc
 
   // A new sentence on the server: the closed line comes back with it, asked
   // right after the next failed request.
-  restartWeb({ LU_OUTAGE_DESKTOP: '1', LU_OUTAGE_DESKTOP_MESSAGE: SECOND })
+  restartWeb({ PNY_OUTAGE_DESKTOP: '1', PNY_OUTAGE_DESKTOP_MESSAGE: SECOND })
   await page.waitForTimeout(16_000) // the gap between two questions
   await page.getByRole('button', { name: /^Create$/ }).last().click()
   await expect(banner(page)).toHaveText(SECOND, { timeout: 60_000 })
   await shot(page, '07-neuer-text-banner-wieder-da')
 
   // Off: the line goes, and a failure reads as before.
-  restartWeb({ LU_OUTAGE_DESKTOP: '0', LU_OUTAGE_DESKTOP_MESSAGE: '' })
+  restartWeb({ PNY_OUTAGE_DESKTOP: '0', PNY_OUTAGE_DESKTOP_MESSAGE: '' })
   await page.waitForTimeout(16_000)
   await page.getByRole('button', { name: /^Create$/ }).last().click()
   await expect(banner(page)).toHaveCount(0, { timeout: 60_000 })
@@ -162,5 +162,5 @@ test('signed in: the line, the sentence in chat, agent and Create, a new sentenc
   await shot(page, '08-aus-kein-banner-alter-fehler')
 
   // Back on for the next run of this walk.
-  restartWeb({ LU_OUTAGE_DESKTOP: '1', LU_OUTAGE_DESKTOP_MESSAGE: FIRST })
+  restartWeb({ PNY_OUTAGE_DESKTOP: '1', PNY_OUTAGE_DESKTOP_MESSAGE: FIRST })
 })

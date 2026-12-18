@@ -140,10 +140,10 @@ describe('storage alerts', () => {
     reportStorageReadFailure({ key: 'chat-conversations', error: 'UnknownError: Internal error opening backing store' })
     installStorageAlerts()
     expect(storageAlerts().unreadable).toMatchObject([{ key: 'chat-conversations', noSpace: true }])
-    reportStorageReadFailure({ key: 'locally-uncensored-memory', error: 'x' })
-    expect(storageAlerts().unreadable.map((f) => f.key)).toEqual(['chat-conversations', 'locally-uncensored-memory'])
+    reportStorageReadFailure({ key: 'pny-assistant-memory', error: 'x' })
+    expect(storageAlerts().unreadable.map((f) => f.key)).toEqual(['chat-conversations', 'pny-assistant-memory'])
     reportStorageReadOk('chat-conversations')
-    reportStorageReadOk('locally-uncensored-memory')
+    reportStorageReadOk('pny-assistant-memory')
     expect(storageAlerts().unreadable).toEqual([])
   })
 
@@ -159,8 +159,8 @@ describe('storage alerts', () => {
     expect(lossReason([{ ...lost(undefined), error: 'QuotaExceededError' }])).toBe('no-space')
     expect(lossReason([{ ...lost(undefined), error: 'DataError: Failed to write blobs (IOError)' }])).toBe('no-space')
     expect(lossReason([{ ...lost('other'), error: 'QuotaExceededError' }])).toBe('other')
-    expect(onlySettingsLost([lost('no-space', 'lu-mobile-settings-copy')])).toBe(true)
-    expect(onlySettingsLost([lost('no-space', 'lu-mobile-settings-copy'), lost('no-space')])).toBe(false)
+    expect(onlySettingsLost([lost('no-space', 'pny-mobile-settings-copy')])).toBe(true)
+    expect(onlySettingsLost([lost('no-space', 'pny-mobile-settings-copy'), lost('no-space')])).toBe(false)
 
     const S = REMOTE_STRINGS.storage
     expect(notSavedText('no-space')).toBe('Your phone is out of storage. This chat is not saved yet. Free up space, then try again.')

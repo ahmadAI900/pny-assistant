@@ -1,6 +1,6 @@
 /**
  * Discord 2026-09-26 (throwaway): MiniMax H3 from CivitAI showed up as an
- * image model. LU did not know the family, so it went to the image picker and
+ * image model. PNY did not know the family, so it went to the image picker and
  * the checkpoint loader. It is a video model that writes its own sound, built
  * the way the official Comfy-Org templates build it.
  *

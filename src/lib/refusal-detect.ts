@@ -4,7 +4,7 @@ import type { Conversation, Message } from '../types/chat'
 /**
  * Did the model decline, and where does the chat say so.
  *
- * Measured 2026-10-05 (lu-305/mail/TEST-VERWEIGERUNG-2026-10-05.md): once a
+ * Measured 2026-10-05 (pny-305/mail/TEST-VERWEIGERUNG-2026-10-05.md): once a
  * refusal stands in the history, models that would have answered copy it in
  * the same chat. The way out is a new chat, so the app says that under the
  * refusing answer, in Cloud and in local chat alike, and offers the new chat

@@ -63,7 +63,7 @@ describe('hyphenation is the shell\'s own', () => {
 
   it('a name of the product is never cut, also inside a longer word', () => {
     expect(UNBROKEN).toContain('uncensored')
-    for (const word of ['Uncensored', 'UNCENSORED', 'LocallyUncensored', 'Uncensoredness']) {
+    for (const word of ['Uncensored', 'UNCENSORED', 'PnyAssistant', 'Uncensoredness']) {
       expect(hyphenParts(word), word).toEqual([word])
     }
     // The check does not switch the rule off for other long words.

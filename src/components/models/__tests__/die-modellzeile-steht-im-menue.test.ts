@@ -12,7 +12,7 @@
  *   "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo" is gone from the model
  *   list, so the chat switched to "Qwen3.5-9B-Q4_K_M".
  *
- * Derselbe Umzug wie beim LU-Engine-Hinweis eine Runde davor, aus demselben
+ * Derselbe Umzug wie beim PNY-Engine-Hinweis eine Runde davor, aus demselben
  * Grund und an denselben Platz: der Satz handelt vom Modell, also steht er,
  * wo man das Modell waehlt. Dass die Wahl das Menue schliesst, war frueher
  * das Argument fuer den Platz ueber dem Composer; dagegen steht jetzt der
@@ -74,7 +74,7 @@ function setSlot(config: ProviderConfig) {
   useProviderStore.setState((s) => ({ providers: { ...s.providers, openai: config } }))
 }
 
-const { useLuEngineSwitchStore } = await import('../../../stores/luEngineSwitchStore')
+const { usePnyEngineSwitchStore } = await import('../../../stores/pnyEngineSwitchStore')
 
 const SATZ =
   '"meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo" is gone from the model list, so the chat switched to "Qwen3.5-9B-Q4_K_M".'
@@ -94,13 +94,13 @@ beforeEach(() => {
   // Die LU Engine haelt den Steckplatz: dann steht der ANDERE Hinweis nicht
   // im Weg und dieser Test misst wirklich seine eigene Zeile.
   setSlot(slot({ managed: true, name: 'LU Engine' }))
-  useLuEngineSwitchStore.setState({ note: null, tone: 'info', gesehen: false })
+  usePnyEngineSwitchStore.setState({ note: null, tone: 'info', gesehen: false })
 })
-afterEach(() => { cleanup(); useLuEngineSwitchStore.setState({ note: null, tone: 'info', gesehen: false }) })
+afterEach(() => { cleanup(); usePnyEngineSwitchStore.setState({ note: null, tone: 'info', gesehen: false }) })
 
 describe('der Satz aus Bild B3 steht jetzt im Modellmenue', () => {
   it('ganz oben im Menue, woertlich, mit x', () => {
-    useLuEngineSwitchStore.getState().announce(SATZ)
+    usePnyEngineSwitchStore.getState().announce(SATZ)
     openPicker()
     const menue = screen.getByTestId('model-picker-menu')
     const zeile = screen.getByTestId('picker-engine-note')
@@ -110,21 +110,21 @@ describe('der Satz aus Bild B3 steht jetzt im Modellmenue', () => {
   })
 
   it('das x nimmt Zeile UND Punkt weg, das Menue bleibt stehen', () => {
-    useLuEngineSwitchStore.getState().announce(SATZ)
+    usePnyEngineSwitchStore.getState().announce(SATZ)
     openPicker()
     expect(screen.queryAllByTestId('picker-engine-note-dot').length).toBe(1)
     fireEvent.click(screen.getByLabelText('Dismiss'))
     expect(screen.queryAllByTestId('picker-engine-note').length).toBe(0)
     expect(screen.queryAllByTestId('picker-engine-note-dot').length).toBe(0)
     expect(screen.queryAllByTestId('model-picker-menu').length, 'das Menue ist mitgegangen').toBe(1)
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 
   it('der Punkt sitzt am Modellknopf und steht auch bei zugeklapptem Menue', () => {
     // Das ist die Bedingung, unter der der Umzug ueberhaupt zulaessig ist:
     // eine Zeile hinter einem Klick waere sonst eine Zeile, die niemand
     // findet.
-    useLuEngineSwitchStore.getState().announce(SATZ)
+    usePnyEngineSwitchStore.getState().announce(SATZ)
     render(createElement(ModelSelector))
     expect(screen.queryAllByTestId('model-picker-menu').length, 'das Menue ist zu').toBe(0)
     const punkt = screen.getByTestId('picker-engine-note-dot')
@@ -133,7 +133,7 @@ describe('der Satz aus Bild B3 steht jetzt im Modellmenue', () => {
   })
 
   it('ein gescheiterter Start faerbt Zeile und Punkt rot', () => {
-    useLuEngineSwitchStore.getState().announce('The LU Engine could not start.', 'error')
+    usePnyEngineSwitchStore.getState().announce('The LU Engine could not start.', 'error')
     openPicker()
     expect(screen.getByTestId('picker-engine-note').getAttribute('data-tone')).toBe('error')
     expect(screen.getByTestId('picker-engine-note-dot').className).toContain('bg-red-500')
@@ -142,25 +142,25 @@ describe('der Satz aus Bild B3 steht jetzt im Modellmenue', () => {
 
 describe('die Lesezeit beginnt erst beim Aufklappen', () => {
   it('ein zugeklapptes Menue meldet nichts: der Punkt ist kein Leser', () => {
-    useLuEngineSwitchStore.getState().announce(SATZ)
+    usePnyEngineSwitchStore.getState().announce(SATZ)
     render(createElement(ModelSelector))
     expect(screen.queryAllByTestId('model-picker-menu').length).toBe(0)
-    expect(useLuEngineSwitchStore.getState().gesehen,
+    expect(usePnyEngineSwitchStore.getState().gesehen,
       'der blosse Punkt zaehlt als gelesen').toBe(false)
   })
 
   it('der aufgeklappte Waehler meldet die Zeile als gesehen', () => {
     // Die Verdrahtung, an der die neue Lesezeit haengt. Ohne sie stuende eine
     // Info bis zur Obergrenze, mit ihr laufen ab hier zwoelf Sekunden.
-    useLuEngineSwitchStore.getState().announce(SATZ)
+    usePnyEngineSwitchStore.getState().announce(SATZ)
     openPicker()
     expect(screen.getByTestId('picker-engine-note')).toBeTruthy()
-    expect(useLuEngineSwitchStore.getState().gesehen).toBe(true)
+    expect(usePnyEngineSwitchStore.getState().gesehen).toBe(true)
   })
 
   it('GEGENPROBE: ohne Zeile meldet auch ein offenes Menue nichts', () => {
     openPicker()
-    expect(useLuEngineSwitchStore.getState().gesehen).toBe(false)
+    expect(usePnyEngineSwitchStore.getState().gesehen).toBe(false)
   })
 })
 
@@ -175,7 +175,7 @@ describe('NEGATIVKONTROLLEN', () => {
     // Faellt LU Engine aus der Anbieterliste UND steht ein Satz an, traegt
     // der Knopf genau einen Punkt: zwei uebereinander waeren ein Fleck.
     setSlot(slot({ managed: false }))
-    useLuEngineSwitchStore.getState().announce(SATZ)
+    usePnyEngineSwitchStore.getState().announce(SATZ)
     render(createElement(ModelSelector))
     const punkte = screen.queryAllByTestId('picker-engine-missing-dot').length
       + screen.queryAllByTestId('picker-engine-note-dot').length

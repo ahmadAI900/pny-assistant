@@ -1,4 +1,4 @@
-//! OS keychain storage for provider API keys (security fix H5) and the LU
+//! OS keychain storage for provider API keys (security fix H5) and the PNY
 //! Cloud session.
 //!
 //! Provider keys used to live in localStorage under reversible base64
@@ -11,7 +11,7 @@
 //! (2560 bytes = 1280 UTF-16 units) and keyring pre-flights every write
 //! against it, so the ~2–4 KB supabase session JSON can never fit in one
 //! entry. Values over the per-entry budget are therefore split across
-//! `account#0`, `account#1`, … with a short `__lu_chunks__:<n>` marker under
+//! `account#0`, `account#1`, … with a short `__pny_chunks__:<n>` marker under
 //! the base account. macOS has no such limit and keeps single-entry writes;
 //! short values are stored identically on both platforms, and plain values
 //! written by older builds read back unchanged.
@@ -49,14 +49,14 @@ const SERVICE: &str = crate::app_identity::KEYCHAIN_SERVICE;
 //   ollama / openai / anthropic     `PROVIDER_IDS` in stores/providerStore.ts,
 //                                   the ids `setProviderApiKey` stores keys for
 //   huggingface-token               `HF_TOKEN_ACCOUNT` in api/mlx-image.ts
-//   lu-cloud-session                `SESSION_ACCOUNT` in api/cloud/supabase.ts
-//   lu-cloud-session-code-verifier  the PKCE verifier: supabase-js writes it
+//   pny-cloud-session                `SESSION_ACCOUNT` in api/cloud/supabase.ts
+//   pny-cloud-session-code-verifier  the PKCE verifier: supabase-js writes it
 //                                   through the same storage adapter under
 //                                   `${storageKey}-code-verifier`
 //
 // On a phone only (`PHONE_ACCOUNTS`, the desktop refuses the name as v3.0.5
 // did, because nothing on the desktop stores under it):
-//   lu-remote-token                 `REMOTE_TOKEN_ACCOUNT` in lib/lu-native.ts,
+//   pny-remote-token                 `REMOTE_TOKEN_ACCOUNT` in lib/pny-native.ts,
 //                                   the session token of the phone as a
 //                                   Remote client (createSecureTokenVault)
 //
@@ -64,7 +64,7 @@ const SERVICE: &str = crate::app_identity::KEYCHAIN_SERVICE;
 // upgrade that routes a THIRD key through `keychainStorage` would be refused
 // here and would break sign-in. That is why a refusal is logged at warn level
 // with the offending name — the failure has to be diagnosable from the rolling
-// log, not just visible as a dead login. The alternative (a `lu-cloud-session*`
+// log, not just visible as a dead login. The alternative (a `pny-cloud-session*`
 // prefix family) was rejected: it would leave a writable corner of the vault
 // open, which is the half of the finding about writes.
 const ALLOWED_ACCOUNTS: [&str; 7] = [
@@ -72,8 +72,8 @@ const ALLOWED_ACCOUNTS: [&str; 7] = [
     "openai",
     "anthropic",
     "huggingface-token",
-    "lu-cloud-session",
-    "lu-cloud-session-code-verifier",
+    "pny-cloud-session",
+    "pny-cloud-session-code-verifier",
     // stores/workflowStore.ts CIVITAI_KEY_ACCOUNT (C60/S7, 3.1.0). Missing
     // until then: every secret_get for it was refused, hydrateCivitaiApiKey
     // read that as "no vault here", and the key stayed in plaintext in
@@ -83,7 +83,7 @@ const ALLOWED_ACCOUNTS: [&str; 7] = [
 
 /// The accounts only the Android and iOS builds store under. The desktop has
 /// no caller for them, so there they stay what they were in v3.0.5: refused.
-const PHONE_ACCOUNTS: [&str; 1] = ["lu-remote-token"];
+const PHONE_ACCOUNTS: [&str; 1] = ["pny-remote-token"];
 
 /// The rule itself, with the platform as an argument so both halves can be
 /// tested on any machine.
@@ -199,7 +199,7 @@ mod chunked {
 
     /// Head marker for a chunked value. No provider key or session JSON ever
     /// starts with this, so plain pre-existing entries read back unchanged.
-    const MARKER: &str = "__lu_chunks__:";
+    const MARKER: &str = "__pny_chunks__:";
 
     fn entry(account: &str) -> Result<keyring::Entry, String> {
         keyring::Entry::new(SERVICE, account).map_err(|e| e.to_string())
@@ -341,15 +341,15 @@ mod chunked {
 /// Test-only kill switch for the OS keychain. A rebuilt ad-hoc-signed app gets a
 /// fresh code-signing hash, so macOS re-prompts for the login password on the
 /// first keychain read after every rebuild — which stalls unattended
-/// rebuild→open test loops. When `LU_NO_KEYCHAIN` is set (env var, or a
-/// `~/.lu-no-keychain` marker file), the secret commands report the keychain as
+/// rebuild→open test loops. When `PNY_NO_KEYCHAIN` is set (env var, or a
+/// `~/.pny-no-keychain` marker file), the secret commands report the keychain as
 /// unavailable; the frontend adapters (supabase.ts session, providerStore keys)
 /// then latch to their localStorage path and never touch the keychain.
 ///
 /// SECURITY (review 2.5.7): this bypass is gated behind the `insecure-test-keychain`
 /// Cargo feature, which is NOT in any default and is never enabled in a shipped
 /// build. In a release binary the whole env/marker check compiles out to `false`,
-/// so a same-user process cannot drop `~/.lu-no-keychain` (or set the env var) to
+/// so a same-user process cannot drop `~/.pny-no-keychain` (or set the env var) to
 /// silently downgrade the Supabase session + provider keys to plaintext
 /// localStorage. Only builds made with `--features insecure-test-keychain` honor it.
 #[cfg(any(target_os = "windows", target_os = "macos", target_os = "linux"))]
@@ -360,13 +360,13 @@ fn keychain_disabled() -> bool {
     }
     #[cfg(feature = "insecure-test-keychain")]
     {
-        if let Some(v) = std::env::var_os("LU_NO_KEYCHAIN") {
+        if let Some(v) = std::env::var_os("PNY_NO_KEYCHAIN") {
             if !v.is_empty() {
                 return true;
             }
         }
         if let Some(home) = std::env::var_os("HOME") {
-            if std::path::Path::new(&home).join(".lu-no-keychain").exists() {
+            if std::path::Path::new(&home).join(".pny-no-keychain").exists() {
                 return true;
             }
         }
@@ -405,7 +405,7 @@ async fn run_keychain<T: Send + 'static>(
 pub async fn secret_set(account: String, value: String) -> Result<(), String> {
     check_account(&account)?;
     if keychain_disabled() {
-        return Err("keychain unavailable (LU_NO_KEYCHAIN test mode)".into());
+        return Err("keychain unavailable (PNY_NO_KEYCHAIN test mode)".into());
     }
     run_keychain(move || {
         // An empty value means "no key" — delete rather than store an empty
@@ -423,7 +423,7 @@ pub async fn secret_set(account: String, value: String) -> Result<(), String> {
 pub async fn secret_get(account: String) -> Result<Option<String>, String> {
     check_account(&account)?;
     if keychain_disabled() {
-        return Err("keychain unavailable (LU_NO_KEYCHAIN test mode)".into());
+        return Err("keychain unavailable (PNY_NO_KEYCHAIN test mode)".into());
     }
     run_keychain(move || chunked::get(&account)).await
 }
@@ -433,7 +433,7 @@ pub async fn secret_get(account: String) -> Result<Option<String>, String> {
 pub async fn secret_delete(account: String) -> Result<(), String> {
     check_account(&account)?;
     if keychain_disabled() {
-        return Err("keychain unavailable (LU_NO_KEYCHAIN test mode)".into());
+        return Err("keychain unavailable (PNY_NO_KEYCHAIN test mode)".into());
     }
     run_keychain(move || chunked::delete(&account)).await
 }
@@ -443,7 +443,7 @@ pub async fn secret_delete(account: String) -> Result<(), String> {
 pub async fn secret_park_set(backend_id: String, value: String) -> Result<(), String> {
     let account = parked_account(&backend_id)?;
     if keychain_disabled() {
-        return Err("keychain unavailable (LU_NO_KEYCHAIN test mode)".into());
+        return Err("keychain unavailable (PNY_NO_KEYCHAIN test mode)".into());
     }
     run_keychain(move || {
         // Same "empty means delete" rule as secret_set: a cleared parked key
@@ -461,7 +461,7 @@ pub async fn secret_park_set(backend_id: String, value: String) -> Result<(), St
 pub async fn secret_park_get(backend_id: String) -> Result<Option<String>, String> {
     let account = parked_account(&backend_id)?;
     if keychain_disabled() {
-        return Err("keychain unavailable (LU_NO_KEYCHAIN test mode)".into());
+        return Err("keychain unavailable (PNY_NO_KEYCHAIN test mode)".into());
     }
     run_keychain(move || chunked::get(&account)).await
 }
@@ -471,7 +471,7 @@ pub async fn secret_park_get(backend_id: String) -> Result<Option<String>, Strin
 pub async fn secret_park_delete(backend_id: String) -> Result<(), String> {
     let account = parked_account(&backend_id)?;
     if keychain_disabled() {
-        return Err("keychain unavailable (LU_NO_KEYCHAIN test mode)".into());
+        return Err("keychain unavailable (PNY_NO_KEYCHAIN test mode)".into());
     }
     run_keychain(move || chunked::delete(&account)).await
 }
@@ -493,7 +493,7 @@ const REMOTE_CHANNEL_ACCOUNT: &str = "remote-channel-key";
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 pub(crate) fn remote_channel_key_get() -> Result<Option<String>, String> {
     if keychain_disabled() {
-        return Err("keychain unavailable (LU_NO_KEYCHAIN test mode)".into());
+        return Err("keychain unavailable (PNY_NO_KEYCHAIN test mode)".into());
     }
     let _serialized = KEYCHAIN_LOCK.lock().unwrap_or_else(|p| p.into_inner());
     chunked::get(REMOTE_CHANNEL_ACCOUNT)
@@ -502,7 +502,7 @@ pub(crate) fn remote_channel_key_get() -> Result<Option<String>, String> {
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 pub(crate) fn remote_channel_key_set(value: &str) -> Result<(), String> {
     if keychain_disabled() {
-        return Err("keychain unavailable (LU_NO_KEYCHAIN test mode)".into());
+        return Err("keychain unavailable (PNY_NO_KEYCHAIN test mode)".into());
     }
     let _serialized = KEYCHAIN_LOCK.lock().unwrap_or_else(|p| p.into_inner());
     chunked::set(REMOTE_CHANNEL_ACCOUNT, value)
@@ -512,10 +512,10 @@ pub(crate) fn remote_channel_key_set(value: &str) -> Result<(), String> {
 //
 // A command in the Windows sandbox runs at Low integrity, and the Credential
 // Manager answers by user, not by integrity: without this it read every
-// value above. While the sandbox is on, LU's entries hold a sealed box
+// value above. While the sandbox is on, PNY's entries hold a sealed box
 // (secret_seal.rs) whose key lies in a file a Low process cannot read. Off
 // again, the entries are opened back to what 3.1.7 wrote, so a user who never
-// turns the sandbox on keeps the vault as it was, and so does an older LU.
+// turns the sandbox on keeps the vault as it was, and so does an older PNY.
 
 #[cfg(target_os = "windows")]
 pub(crate) mod vault_seal {
@@ -530,7 +530,7 @@ pub(crate) mod vault_seal {
     /// The key once read or made in this run.
     static KEY: Mutex<Option<[u8; s::KEY_LEN]>> = Mutex::new(None);
 
-    /// Every entry was sealed in this run: LU writes sealed from here on, so
+    /// Every entry was sealed in this run: PNY writes sealed from here on, so
     /// the next sandboxed command need not look again.
     static SEALED_THIS_RUN: AtomicBool = AtomicBool::new(false);
 
@@ -673,7 +673,7 @@ pub(crate) mod vault_seal {
         }
     }
 
-    /// Seal every plain entry of LU's. At the start of LU with the sandbox
+    /// Seal every plain entry of PNY's. At the start of PNY with the sandbox
     /// on, before the first sandboxed command of a run and when the sandbox
     /// is switched on. An error stops the command: a sandbox that leaves the
     /// keys readable would only look like one.
@@ -683,17 +683,17 @@ pub(crate) mod vault_seal {
             return Ok(());
         }
         if crate::agent_sandbox::quitting() {
-            return Err("LU is quitting".into());
+            return Err("PNY is quitting".into());
         }
         let _serialized = KEYCHAIN_LOCK.lock().unwrap_or_else(|p| p.into_inner());
         let k = key(true)?.ok_or("no vault key")?;
         let sealed = s::seal_entries(&Vault, &k, &accounts())?;
-        tracing::info!(sealed, "agent sandbox: LU's saved keys are sealed");
+        tracing::info!(sealed, "agent sandbox: PNY's saved keys are sealed");
         SEALED_THIS_RUN.store(true, Ordering::SeqCst);
         Ok(())
     }
 
-    /// Open every sealed entry again: the sandbox was switched off, or LU
+    /// Open every sealed entry again: the sandbox was switched off, or PNY
     /// quits (see `open_for_quit`).
     pub fn unseal_all() -> Result<(), String> {
         if cfg!(test) {
@@ -707,16 +707,16 @@ pub(crate) mod vault_seal {
         if left > 0 {
             tracing::warn!(left, "sealed vault entries do not open with this machine's key, left as they are");
         }
-        tracing::info!(opened, "LU's saved keys are plain again");
+        tracing::info!(opened, "PNY's saved keys are plain again");
         Ok(())
     }
 
-    /// LU quits (the close button, the tray's Quit, Windows logging off or
+    /// PNY quits (the close button, the tray's Quit, Windows logging off or
     /// shutting down, an update): the sandbox takes no new command, every
     /// sandboxed process ends, and then the entries open, so the next start
-    /// of an older LU reads them. The next start of this LU with the sandbox
+    /// of an older PNY reads them. The next start of this PNY with the sandbox
     /// on seals them again before its first sandboxed command. A crash skips
-    /// this: the entries stay sealed until this LU starts and quits once.
+    /// this: the entries stay sealed until this PNY starts and quits once.
     pub fn open_for_quit() {
         let done = s::open_for_quit(
             crate::agent_sandbox::begin_quit,
@@ -724,8 +724,8 @@ pub(crate) mod vault_seal {
             unseal_all,
         );
         match done {
-            Ok(()) => tracing::info!("LU quits: its saved keys are open for the next start"),
-            Err(e) => tracing::warn!(error = %e, "LU quits with its saved keys sealed"),
+            Ok(()) => tracing::info!("PNY quits: its saved keys are open for the next start"),
+            Err(e) => tracing::warn!(error = %e, "PNY quits with its saved keys sealed"),
         }
     }
 
@@ -740,7 +740,7 @@ pub(crate) mod vault_seal {
         Ok(())
     }
 
-    /// The start of LU: a stage a crash left goes back, and with the sandbox
+    /// The start of PNY: a stage a crash left goes back, and with the sandbox
     /// on everything is sealed before a sandboxed command can start (that
     /// command seals first itself too, so this only moves it forward).
     pub fn at_start() {
@@ -749,7 +749,7 @@ pub(crate) mod vault_seal {
         }
         if wanted() {
             if let Err(e) = seal_all() {
-                tracing::warn!(error = %e, "agent sandbox: LU's saved keys could not be sealed at the start");
+                tracing::warn!(error = %e, "agent sandbox: PNY's saved keys could not be sealed at the start");
             }
             return;
         }
@@ -763,7 +763,7 @@ pub(crate) mod vault_seal {
 }
 
 // ── Android and iOS ──────────────────────────────────────────────────────
-// The same six commands, answered by the native layer (plugins/lu-native):
+// The same six commands, answered by the native layer (plugins/pny-native):
 // the Android Keystore (an AES-GCM key that never leaves it, the values
 // encrypted in a file only this app can read) and the iOS Keychain
 // (kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly). Until this existed a
@@ -846,7 +846,7 @@ fn linux_vault() -> super::secret_linux::LinuxVault {
 #[cfg(all(desktop, target_os = "linux"))]
 fn linux_disabled() -> Result<(), String> {
     if keychain_disabled() {
-        return Err("keychain unavailable (LU_NO_KEYCHAIN test mode)".into());
+        return Err("keychain unavailable (PNY_NO_KEYCHAIN test mode)".into());
     }
     Ok(())
 }
@@ -940,7 +940,7 @@ pub async fn secret_store_info() -> SecretStoreInfo {
 }
 
 // ── Other desktop systems ───────────────────────────────────────────────
-// LU ships for none, the stub only keeps the crate building there. The
+// PNY ships for none, the stub only keeps the crate building there. The
 // frontend treats the error as "no keychain" and keeps its localStorage path.
 
 #[cfg(all(desktop, not(any(target_os = "windows", target_os = "macos", target_os = "linux"))))]
@@ -1007,8 +1007,8 @@ mod tests {
 
     #[test]
     fn marker_parses_and_plain_values_pass_through() {
-        assert_eq!(parse_marker("__lu_chunks__:4"), Some(4));
-        assert_eq!(parse_marker("__lu_chunks__:x"), None);
+        assert_eq!(parse_marker("__pny_chunks__:4"), Some(4));
+        assert_eq!(parse_marker("__pny_chunks__:x"), None);
         assert_eq!(parse_marker("eyJhbGciOiJIUzI1NiJ9.payload.sig"), None);
     }
 }
@@ -1074,9 +1074,9 @@ mod account_allowlist_tests {
         for account in [
             "evil",
             "",
-            "lu-cloud-session-code-verifier-x",
-            "LU-CLOUD-SESSION",
-            "lu-cloud-session#0",
+            "pny-cloud-session-code-verifier-x",
+            "PNY-CLOUD-SESSION",
+            "pny-cloud-session#0",
             "openai ",
         ] {
             let err = match check_account(account) {
@@ -1110,7 +1110,7 @@ mod account_allowlist_tests {
         const PROVIDER_STORE: &str = include_str!("../../../src/stores/providerStore.ts");
         const MLX_IMAGE: &str = include_str!("../../../src/api/mlx-image.ts");
         const SUPABASE: &str = include_str!("../../../src/api/cloud/supabase.ts");
-        const LU_NATIVE: &str = include_str!("../../../src/lib/lu-native.ts");
+        const PNY_NATIVE: &str = include_str!("../../../src/lib/pny-native.ts");
         const WORKFLOW_STORE: &str = include_str!("../../../src/stores/workflowStore.ts");
 
         let mut wanted: Vec<String> = Vec::new();
@@ -1150,9 +1150,9 @@ mod account_allowlist_tests {
         wanted.push(format!("{session}-code-verifier"));
         wanted.push(session);
 
-        // lib/lu-native.ts: the token of the phone as a Remote client. Its
+        // lib/pny-native.ts: the token of the phone as a Remote client. Its
         // only callers live in the phone interface, so it is a phone account.
-        wanted.push(quoted_after(LU_NATIVE, "const REMOTE_TOKEN_ACCOUNT ="));
+        wanted.push(quoted_after(PNY_NATIVE, "const REMOTE_TOKEN_ACCOUNT ="));
 
         for account in &wanted {
             assert!(

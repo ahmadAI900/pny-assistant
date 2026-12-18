@@ -67,7 +67,7 @@ function composer(onSend: (text: string, files?: ChatFileInput[]) => void = () =
       mentionRoot={root}
     />,
   )
-  const field = view.container.querySelector('textarea[data-lu-composer]') as HTMLTextAreaElement
+  const field = view.container.querySelector('textarea[data-pny-composer]') as HTMLTextAreaElement
   const type = (value: string) => {
     field.setSelectionRange?.(field.value.length, field.value.length)
     fireEvent.change(field, { target: { value, selectionStart: value.length } })
@@ -137,7 +137,7 @@ describe('@ file mentions in the composer', () => {
     await waitFor(() => expect(rows(view)[0]?.textContent).toContain('private'))
     fireEvent.keyDown(field, { key: 'Enter' })
     const notice = useChatNoticeStore.getState().notices.find((n) => n.id === 'file-mention')
-    expect(notice?.text).toBe('.env stays private: it holds environment secrets (.env). LU never sends secret files to a model.')
+    expect(notice?.text).toBe('.env stays private: it holds environment secrets (.env). PNY never sends secret files to a model.')
     expect(view.container.querySelector('[data-mention="true"]')).toBeNull()
   })
 
@@ -164,7 +164,7 @@ describe('@ file mentions in the composer', () => {
     expect(view.getByTestId('mention-menu').textContent).toContain('No working folder yet')
     cleanup()
     const off = render(<ChatInput onSend={() => {}} onStop={() => {}} isGenerating={false} modelReady={() => true} />)
-    const field = off.container.querySelector('textarea[data-lu-composer]') as HTMLTextAreaElement
+    const field = off.container.querySelector('textarea[data-pny-composer]') as HTMLTextAreaElement
     fireEvent.change(field, { target: { value: '@' } })
     expect(off.queryByTestId('mention-menu')).toBeNull()
   })

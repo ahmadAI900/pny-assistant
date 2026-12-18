@@ -41,7 +41,7 @@ const AFTER_DISABLE = {
   ollama: { enabled: false },
   openai: { enabled: false, disabledByUser: true },
   anthropic: { enabled: false },
-  'lu-cloud': { enabled: true },
+  'pny-cloud': { enabled: true },
 }
 
 describe('THE FIX: a provider the user switched off keeps its row', () => {
@@ -72,7 +72,7 @@ describe('NEGATIVE CONTROL: slots nobody switched off stay out of the list', () 
       ollama: { enabled: false },
       openai: { enabled: true },
       anthropic: { enabled: false },
-      'lu-cloud': { enabled: false },
+      'pny-cloud': { enabled: false },
     }
     expect(providerRowIds(fresh)).toEqual(['openai'])
   })
@@ -84,7 +84,7 @@ describe('NEGATIVE CONTROL: slots nobody switched off stay out of the list', () 
       ollama: { enabled: true },
       openai: { enabled: false },
       anthropic: { enabled: false },
-      'lu-cloud': { enabled: false },
+      'pny-cloud': { enabled: false },
     }
     expect(providerRowIds(afterOnboarding)).toEqual(['ollama'])
     expect(isReturnableRow(afterOnboarding.openai)).toBe(false)
@@ -109,7 +109,7 @@ describe('the picker says WHY it is empty, per mode', () => {
     const localOnly = {
       ollama: { enabled: true },
       openai: { enabled: true },
-      'lu-cloud': { enabled: false },
+      'pny-cloud': { enabled: false },
     }
     expect(noChatBackendEnabled(localOnly, 'cloud')).toBe(true)
   })

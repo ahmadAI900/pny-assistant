@@ -4,7 +4,7 @@
  *
  * Android 13 and newer show a notification only after the user said yes. The
  * question of the system is put once per installation; native code keeps
- * that (NotifyRule.kt). iOS carries a download itself and LU shows no
+ * that (NotifyRule.kt). iOS carries a download itself and PNY shows no
  * notification there, so nothing is needed and nothing is asked.
  */
 import { tryBridge } from './bridge'

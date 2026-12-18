@@ -4,7 +4,7 @@
  * Discord #bug-reports, 30.10.2026: the Details button that shows a model's
  * whole description existed on chat tiles only. Image, video and add-on
  * bundles (both faces) and the Mac media tiles cut their description at two
- * lines, and the rest could not be read anywhere in LU. Each of them has the
+ * lines, and the rest could not be read anywhere in PNY. Each of them has the
  * button now, and the dialog holds the full text.
  *
  * Run: npx vitest run src/components/models/__tests__/a-cut-description-has-details.test.tsx

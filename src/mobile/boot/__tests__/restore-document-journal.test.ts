@@ -56,7 +56,7 @@ vi.mock('../../../lib/ragDB', () => ({
 
 const chunk = (documentId: string) => ({ id: `${documentId}-0`, documentId, content: 'text', embedding: [0.1], index: 0 })
 const doc = (id: string) => ({ id, name: `${id}.txt`, type: 'txt' as const, size: 4, addedAt: 1, chunkCount: 1 })
-const NOTE = 'lu-document-journal'
+const NOTE = 'pny-document-journal'
 const note = () => JSON.parse(world.vault.get(NOTE) ?? '{"docs":[]}').docs as { meta: { id: string } }[]
 
 beforeEach(() => {

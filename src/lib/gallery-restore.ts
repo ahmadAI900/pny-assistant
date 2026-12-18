@@ -246,7 +246,7 @@ export function entryFromScan(f: ScannedFile): GalleryItem {
 }
 
 export interface RestoreResult {
-  /** False: LU cannot read this ComfyUI's output folder. */
+  /** False: PNY cannot read this ComfyUI's output folder. */
   reachable: boolean
   folder: string
   /** Media files found. */
@@ -305,7 +305,7 @@ export async function restoreFromOutputFolder(
 }
 
 /** Takes the entries an earlier look brought back from these folders out of
- *  the gallery, and only those: a run of LU's own stays, and no file is
+ *  the gallery, and only those: a run of PNY's own stays, and no file is
  *  touched (removeFromGallery would move the file to the trash). */
 function dropRestoredFrom(folders: readonly string[]): number {
   if (folders.length === 0) return 0

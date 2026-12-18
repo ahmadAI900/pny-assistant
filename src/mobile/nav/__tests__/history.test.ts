@@ -9,7 +9,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { POP_WAIT_MS, __resetHistoryForTests, hasSentinel, installHistory, syncHistory } from '../history'
 
 const popped = () => new Promise<void>((resolve) => window.addEventListener('popstate', () => resolve(), { once: true }))
-const isSentinel = () => typeof (window.history.state as { luNav?: number } | null)?.luNav === 'number'
+const isSentinel = () => typeof (window.history.state as { pnyNav?: number } | null)?.pnyNav === 'number'
 
 let backs = 0
 beforeEach(() => {
@@ -66,7 +66,7 @@ describe('syncHistory', () => {
   })
 
   it('a page loaded ON a sentinel knows it', () => {
-    window.history.replaceState({ luNav: 1 }, '')
+    window.history.replaceState({ pnyNav: 1 }, '')
     installHistory(() => { backs += 1 })
     expect(hasSentinel()).toBe(true)
     const before = window.history.length
@@ -78,7 +78,7 @@ describe('syncHistory', () => {
     vi.useFakeTimers()
     try {
       installHistory(() => { backs += 1 })
-      window.history.replaceState({ luNav: 1 }, '')
+      window.history.replaceState({ pnyNav: 1 }, '')
       const back = vi.spyOn(window.history, 'back').mockImplementation(() => {})
       syncHistory(0)
       syncHistory(1)

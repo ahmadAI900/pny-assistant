@@ -24,7 +24,7 @@ describe('isBuiltinEngineMissing', () => {
   })
 
   it('is true for a missing or empty slot, independent of any other provider being active', () => {
-    // Cloud mode active (lu-cloud enabled) says nothing about the openai
+    // Cloud mode active (pny-cloud enabled) says nothing about the openai
     // slot itself: this check reads only the slot it is given, never a
     // global mode flag, so a caller gating on cloud mode does that itself.
     expect(isBuiltinEngineMissing(undefined, false)).toBe(true)

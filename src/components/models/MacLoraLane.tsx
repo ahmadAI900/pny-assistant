@@ -71,13 +71,13 @@ export function MacLoraLane({ folder, tab, search, searchSubmitToken, onGetNew, 
   /** The folder and the way into it. Both views carry it: it is the answer
    *  to "where do I put a file" and to "where did my download go". */
   const folderRow = (
-    <div className="lu-tile flex items-center gap-3 px-3.5 py-2.5" data-testid="mac-lora-folder">
+    <div className="pny-tile flex items-center gap-3 px-3.5 py-2.5" data-testid="mac-lora-folder">
       <FolderOpen size={ICON_SM} className="shrink-0 text-gray-400 dark:text-gray-500" />
       <div className="min-w-0 flex-1">
         <p className="text-xs font-medium text-gray-900 dark:text-gray-100">LoRA folder</p>
         <p className="mt-0.5 t-micro font-mono break-all text-gray-500 dark:text-gray-400">{folder.dir || 'In the data folder of the app'}</p>
       </div>
-      <button onClick={openFolder} className="lu-tonal shrink-0">
+      <button onClick={openFolder} className="pny-tonal shrink-0">
         <FolderOpen size={ICON_SM} /> Open folder
       </button>
     </div>
@@ -137,7 +137,7 @@ export function MacLoraLane({ folder, tab, search, searchSubmitToken, onGetNew, 
           icon={<Layers size={28} />}
           title="No LoRAs in the folder yet"
           action={(
-            <button onClick={onGetNew} className="lu-primary lu-control">
+            <button onClick={onGetNew} className="pny-primary pny-control">
               <Layers size={ICON_SM} /> Get new LoRAs
             </button>
           )}
@@ -156,7 +156,7 @@ export function MacLoraLane({ folder, tab, search, searchSubmitToken, onGetNew, 
               const note = mlxLoraKeysNote(row.keys)
               const alphaNote = mlxLoraAlphaNote(row.alpha)
               return (
-                <div key={row.name} data-testid="lora-row" onContextMenu={rowMenu.open(row.name)} className="lu-tile flex items-center gap-3 px-3.5 py-2.5">
+                <div key={row.name} data-testid="lora-row" onContextMenu={rowMenu.open(row.name)} className="pny-tile flex items-center gap-3 px-3.5 py-2.5">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <LoraRowName row={row} nameClass="text-xs font-medium text-gray-900 dark:text-gray-100" />
@@ -174,14 +174,14 @@ export function MacLoraLane({ folder, tab, search, searchSubmitToken, onGetNew, 
                     onToggleHidden={(name) => useLoraNotesStore.getState().setNote(name, { hidden: !notes[name]?.hidden })}
                     // The Mac's LoRAs all lie in the one folder.
                     onReveal={openFolder}
-                    buttonClass="lu-control lu-control--icon shrink-0"
+                    buttonClass="pny-control pny-control--icon shrink-0"
                     iconSize={ICON_SM}
                   />
                   <button
                     onClick={() => setRemoving(row.name)}
                     title="Delete"
                     aria-label={`Delete ${row.name}`}
-                    className="lu-control lu-control--icon shrink-0"
+                    className="pny-control pny-control--icon shrink-0"
                   >
                     <Trash2 size={ICON_SM} />
                   </button>

@@ -3,7 +3,7 @@ import { readFileSync } from 'fs'
 import { HOWTO_OUT } from './rec'
 import { bootNoPrice } from './no-price'
 
-// How Enhance works. Facts: LU-HowTo/04-inhalte/04-INHALTE.md (Enhance: 2K, 4K,
+// How Enhance works. Facts: PNY-HowTo/04-inhalte/04-INHALTE.md (Enhance: 2K, 4K,
 // 8K, no prompt; the tab is for images, a video is enhanced from the large
 // view of a cloud video), Composer.tsx (the 2K/4K/8K control), Lightbox.tsx
 // (the "Enhance" button on a cloud video).
@@ -19,7 +19,7 @@ test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS' }
 
 test('enhance', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const rec = await bootNoPrice(page, 'enhance', 'How Enhance works', { own: async (page) => {
     await page.route('https://lu-labs.ai/api/jobs/job-e2e-1', (route) => {
@@ -45,7 +45,7 @@ test('enhance', async ({ page }) => {
   })
   await expect(page.getByText('Hit Create to upscale the image.')).toBeVisible({ timeout: 15_000 })
   await page.mouse.move(600, 880)
-  if (process.env.LU_HOWTO_PROBE) { await page.screenshot({ path: `${process.env.LU_HOWTO_PROBE}/enh0.png` }) }
+  if (process.env.PNY_HOWTO_PROBE) { await page.screenshot({ path: `${process.env.PNY_HOWTO_PROBE}/enh0.png` }) }
 
   await rec.key()
   rec.hold(0.3)

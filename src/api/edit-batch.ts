@@ -40,7 +40,7 @@ export function applyEditBatch(source: ComfyApiGraph, count: number): ComfyApiGr
       graph[repeatId] = {
         class_type: 'RepeatLatentBatch',
         inputs: { samples: [from, latent[1]] as ComfyLinkRef, amount },
-        _meta: { title: 'LU edit batch' },
+        _meta: { title: 'PNY edit batch' },
       }
       repeats.set(key, repeatId)
     }

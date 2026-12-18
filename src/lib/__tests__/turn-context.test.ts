@@ -29,12 +29,12 @@ describe('buildTurnContext', () => {
 })
 
 describe('withTurnContext', () => {
-  const sys: M = { role: 'system', content: 'You are LU.' }
+  const sys: M = { role: 'system', content: 'You are PNY.' }
 
   it('puts the note right behind the newest user message', () => {
     const msgs: M[] = [sys, { role: 'user', content: 'a' }, { role: 'assistant', content: 'b' }, { role: 'user', content: 'c' }]
     const out = withTurnContext(msgs, 'NOTE')
-    expect(out.map((m) => m.content)).toEqual(['You are LU.', 'a', 'b', 'c', 'NOTE'])
+    expect(out.map((m) => m.content)).toEqual(['You are PNY.', 'a', 'b', 'c', 'NOTE'])
     expect(out[4].role).toBe('user')
     // A copy: the array the caller holds is left alone.
     expect(msgs).toHaveLength(4)
@@ -42,7 +42,7 @@ describe('withTurnContext', () => {
 
   it('stays in front of anything pushed behind the user message later in the run', () => {
     const msgs: M[] = [sys, { role: 'user', content: 'q' }, { role: 'assistant', content: '' }]
-    expect(withTurnContext(msgs, 'NOTE').map((m) => m.content)).toEqual(['You are LU.', 'q', 'NOTE', ''])
+    expect(withTurnContext(msgs, 'NOTE').map((m) => m.content)).toEqual(['You are PNY.', 'q', 'NOTE', ''])
   })
 
   it('without a note or a user message, the same array comes back', () => {
@@ -64,7 +64,7 @@ describe('withTurnContext', () => {
     }))
     // System prompt and the first user message are the same bytes in both.
     expect(JSON.stringify(turn2.slice(0, 2))).toBe(JSON.stringify(turn1.slice(0, 2)))
-    expect(turn2[0].content).toBe('You are LU.')
+    expect(turn2[0].content).toBe('You are PNY.')
   })
 })
 

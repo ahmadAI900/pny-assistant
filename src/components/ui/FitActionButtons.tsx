@@ -46,7 +46,7 @@ export function FitActionButtons({ actions, modelPath, onApplied, className }: P
           disabled={busy !== null}
           onClick={() => void press(a)}
           title={a.ctx !== undefined ? `Set the context to ${a.ctx} tokens and restart the LU Engine` : `Store the KV cache as ${a.kv} and restart the LU Engine`}
-          className="inline-flex items-center gap-1 text-lu-accent hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
+          className="inline-flex items-center gap-1 text-pny-accent hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {busy === a.label ? <Loader2 size={9} className="animate-spin" /> : null}
           {a.label}

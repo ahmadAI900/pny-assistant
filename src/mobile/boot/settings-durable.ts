@@ -49,12 +49,12 @@ import { reportStorageWriteFailure, reportStorageWriteOk, storageErrorMeansNoSpa
 import { MOBILE_STORE_KEYS, SECRET_BEARING_STORE_KEYS, STORE_KEYS, withoutSecrets } from '../../lib/store-backup'
 
 /** Under this name a copy that failed is reported (lib/storage-health.ts), so the shell says that a setting is not saved. */
-export const SETTINGS_COPY_KEY = 'lu-mobile-settings-copy'
+export const SETTINGS_COPY_KEY = 'pny-mobile-settings-copy'
 /** How long after a copy that failed the next try starts. */
 export const SETTINGS_COPY_RETRY_MS = 5000
 
 /** When the settings keys were last written, in ms. Lives in localStorage and in the copy. */
-export const SETTINGS_STAMP_KEY = 'lu-mobile-settings-stamp'
+export const SETTINGS_STAMP_KEY = 'pny-mobile-settings-stamp'
 /**
  * Stores of the logic layer that hold what the user set or decided on a
  * phone, each under a localStorage key of its own.
@@ -71,17 +71,17 @@ export const SETTINGS_STAMP_KEY = 'lu-mobile-settings-stamp'
  */
 export const LOGIC_SETTINGS_KEYS: readonly string[] = [
   'chat-settings',
-  'locally-uncensored-voice',
-  'locally-uncensored-permissions',
-  'lu-providers',
-  'locally-uncensored-agent-mode',
-  'locally-uncensored-agent-goal',
+  'pny-assistant-voice',
+  'pny-assistant-permissions',
+  'pny-providers',
+  'pny-assistant-agent-mode',
+  'pny-assistant-agent-goal',
   // C59 A7: saved skills and the proposals waiting for the user.
-  'lu-skills',
-  'locally-uncensored-agent-workflows',
+  'pny-skills',
+  'pny-assistant-agent-workflows',
   'rag-store',
-  'lu-pending-cloud-jobs',
-  'lu-cloud-submit-intents',
+  'pny-pending-cloud-jobs',
+  'pny-cloud-submit-intents',
 ]
 
 /**
@@ -94,20 +94,20 @@ export const LOGIC_SETTINGS_KEYS: readonly string[] = [
  * the others are in the native backup (STORE_KEYS, round 39, gap L7).
  */
 export const PHONE_DECISION_KEYS: readonly string[] = [
-  'lu-mobile-age',
-  'lu-mobile-ai-consent',
-  'lu-mobile-report-queue',
-  'lu-mobile-thinking-default-v1',
-  'lu-mobile-create-presets',
-  'lu-mobile-character-names',
+  'pny-mobile-age',
+  'pny-mobile-ai-consent',
+  'pny-mobile-report-queue',
+  'pny-mobile-thinking-default-v1',
+  'pny-mobile-create-presets',
+  'pny-mobile-character-names',
   // The question for notifications was put (screens/models/parts/notify.ts). Round 30, B3: it came again.
-  'lu-mobile-notify-offered',
+  'pny-mobile-notify-offered',
 ]
 
 /** Every key that is copied: the stores above and the phone keys that hold settings. */
 export const DURABLE_SETTINGS_KEYS: readonly string[] = [...LOGIC_SETTINGS_KEYS, ...MOBILE_STORE_KEYS, ...PHONE_DECISION_KEYS]
 
-const MIRROR_DB = 'lu-mobile-settings-mirror'
+const MIRROR_DB = 'pny-mobile-settings-mirror'
 const MIRROR_STORE = 'kv'
 const MIRROR_ROW = 'settings'
 /** How long the start waits for the copy. IndexedDB that hangs must not hold the app. */
@@ -503,7 +503,7 @@ export function installSettingsDurability(door: MirrorDoor = idbMirror, now: () 
   return uninstall
 }
 
-const RELOADED_KEY = 'lu-mobile-settings-recovered'
+const RELOADED_KEY = 'pny-mobile-settings-recovered'
 
 /**
  * Load the page once more so every store reads the values that were put

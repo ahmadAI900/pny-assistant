@@ -41,7 +41,7 @@ describe('the box under an answer that was cut', () => {
   })
 
   it('where it cannot: "Regenerate", and the text says that the answer is written again', () => {
-    show(cut({ modelId: 'lu-cloud::zai-org/GLM-5.3' }), false)
+    show(cut({ modelId: 'pny-cloud::zai-org/GLM-5.3' }), false)
     expect(screen.getByTestId('m-chat-error-action').textContent).toBe('Regenerate')
     const box = screen.getByTestId('m-chat-error').textContent ?? ''
     expect(box).toContain('Regenerate writes the answer again.')

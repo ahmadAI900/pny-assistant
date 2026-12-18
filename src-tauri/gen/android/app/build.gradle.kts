@@ -15,7 +15,7 @@ val tauriProperties = Properties().apply {
 
 // Release signing. Neither the keystore nor a path to it lives in the repo,
 // which is public (AGPL). Gradle reads a key.properties whose location is in
-// the environment variable LU_ANDROID_KEY_PROPERTIES, and nothing else: a
+// the environment variable PNY_ANDROID_KEY_PROPERTIES, and nothing else: a
 // key.properties lying next to this project is NOT picked up by itself, so no
 // build signs with a real key by accident. Without the variable the release
 // is built unsigned and the build does not stop.
@@ -23,7 +23,7 @@ val tauriProperties = Properties().apply {
 //   Expected keys: storeFile, keyAlias, storePassword, keyPassword
 // Guard: src/lib/__tests__/mobile-ios-fallen.test.ts
 val keystoreProperties = Properties().apply {
-    val path = System.getenv("LU_ANDROID_KEY_PROPERTIES")
+    val path = System.getenv("PNY_ANDROID_KEY_PROPERTIES")
     if (!path.isNullOrBlank() && file(path).isFile) {
         file(path).inputStream().use { load(it) }
     }
@@ -32,10 +32,10 @@ val hasReleaseKeystore = keystoreProperties.getProperty("storeFile")?.let { file
 
 android {
     compileSdk = 36
-    namespace = "com.purpledoubled.locallyuncensored"
+    namespace = "com.purpledoubled.pnyassistant"
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
-        applicationId = "com.purpledoubled.locallyuncensored"
+        applicationId = "com.purpledoubled.pnyassistant"
         minSdk = 24
         targetSdk = 36
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()

@@ -17,7 +17,7 @@ import { ResultView } from '../OutputView'
 import { useCreateStore, type GalleryItem } from '../../../../stores/createStore'
 
 const item = (over: Partial<GalleryItem>): GalleryItem => ({
-  id: 'g1', type: 'image', filename: 'lu_00001_.png', subfolder: '', prompt: 'p', negativePrompt: '',
+  id: 'g1', type: 'image', filename: 'pny_00001_.png', subfolder: '', prompt: 'p', negativePrompt: '',
   model: 'm', modelType: 'sdxl', seed: 1, steps: 1, cfgScale: 1, sampler: 'euler', scheduler: 'normal',
   width: 8, height: 8, batchSize: 1, createdAt: 1, ...over,
 }) as GalleryItem

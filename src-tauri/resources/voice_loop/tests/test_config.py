@@ -5,7 +5,7 @@ import pytest
 from pydantic import ValidationError
 
 from conftest import CLOCK_TOOL
-from lu_voice_loop.config import SessionConfig, describe_validation_error
+from pny_voice_loop.config import SessionConfig, describe_validation_error
 
 
 def config(**overrides) -> dict:

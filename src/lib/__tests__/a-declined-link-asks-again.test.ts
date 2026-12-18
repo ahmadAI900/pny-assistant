@@ -7,7 +7,7 @@
  * at a declined address opened it without a card.
  *
  * And a no holds for the site until the user's next message, as a no in the
- * LU browser holds for the run (C53, lib/browser-said-no.ts). Bypass asks
+ * PNY browser holds for the run (C53, lib/browser-said-no.ts). Bypass asks
  * nothing and stays as it was.
  *
  * Run: npx vitest run src/lib/__tests__/a-declined-link-asks-again.test.ts

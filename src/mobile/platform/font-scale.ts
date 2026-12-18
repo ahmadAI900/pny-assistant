@@ -6,13 +6,13 @@
  *  - iOS: Dynamic Type reaches the WebView through font: -apple-system-body
  *    on the root (reset.css). The root size itself grows.
  *  - Android: the native layer sets the text zoom of the WebView to the
- *    system font scale (MainActivity, later the plugin lu-native). The root
+ *    system font scale (MainActivity, later the plugin pny-native). The root
  *    stays at 16 px and every text is drawn larger by the WebView.
  *  - a browser: the user's default font size moves the root.
  * So the shell never multiplies by a factor of its own. It only MEASURES the
  * result, caps it at 200 percent (DESIGN.md 7.2, by pinning the root size)
  * and tells whoever asked when it changes: onFontScaleChange, and the window
- * event `lu:font-scale`.
+ * event `pny:font-scale`.
  *
  * The measurement is a hidden probe with one line of text at 6.25rem, which
  * is 100 px at 100 percent. Its height is the size text really has on screen,
@@ -25,7 +25,7 @@ export const FONT_SCALE_MAX = 2
 /** Root size in px at 100 percent. */
 export const ROOT_PX = 16
 /** Dispatched on window when the measured text scale changed. detail: { scale: number }. */
-export const FONT_SCALE_EVENT = 'lu:font-scale'
+export const FONT_SCALE_EVENT = 'pny:font-scale'
 
 const PROBE_REM = 6.25
 const PROBE_PX = PROBE_REM * ROOT_PX

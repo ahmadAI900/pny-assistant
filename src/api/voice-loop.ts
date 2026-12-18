@@ -84,7 +84,7 @@ export interface VoiceLoopRequirements {
   modelsBytes: number
   /** The chosen voice. */
   voice: string
-  /** Every voice LU offers. */
+  /** Every voice PNY offers. */
   voices: VoiceLoopVoice[]
   /** The other languages read-aloud can speak, with the chosen voice. */
   languages: VoiceLoopLanguage[]

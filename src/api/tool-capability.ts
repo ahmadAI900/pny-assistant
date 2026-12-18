@@ -2,7 +2,7 @@
  * 2.5.8 — per-model tool-calling (function-calling) capability cache.
  *
  * The LU Cloud inference catalog does not expose which hosted models support
- * function calling, and local backends vary by model, so LU optimistically
+ * function calling, and local backends vary by model, so PNY optimistically
  * sends `tools` and lets the provider decide. When a tool-augmented request is
  * rejected for the tools themselves (LU Cloud returns HTTP 405,
  * Ollama returns a "does not support tools" error), the UI catch site records
@@ -22,7 +22,7 @@
 // through its prompt transport, making every one of those entries a lie that
 // would keep Agent and Code greyed out until the 24h TTL expired. Bumping the
 // key retires them the moment the user updates.
-const STORAGE_KEY = 'lu-tool-capability-v2'
+const STORAGE_KEY = 'pny-tool-capability-v2'
 /** How long a cached negative result is trusted before we re-try the model. */
 const NEGATIVE_TTL_MS = 24 * 60 * 60 * 1000
 
@@ -36,7 +36,7 @@ type CacheEntry = {
 type CacheShape = Record<string, CacheEntry>
 
 /**
- * Strip LU's `provider::` routing prefix so a lookup converges whether the
+ * Strip PNY's `provider::` routing prefix so a lookup converges whether the
  * caller passes the raw id sent to the provider (hooks) or the picker's
  * `model.name` (which may carry the prefix). Keeps cloud + local keys aligned.
  */

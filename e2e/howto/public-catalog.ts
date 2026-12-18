@@ -8,7 +8,7 @@ import { Rec, HOWTO_OUT } from './rec'
  *
  * Rule of the films: no price and no credit figure on screen that is not on
  * the public site. The live catalog needs an account, so these fixtures answer
- * with the public figures instead: lu-howto-site docs/cloud-facts.json
+ * with the public figures instead: pny-howto-site docs/cloud-facts.json
  * (updated 2026-09-22), copied below. Image and Video models are exactly the
  * 7 image and 15 video models listed there, with their names and their
  * credits_per_run (video: one 5 s clip, so a public video model books 5 s
@@ -73,7 +73,7 @@ const STUDIO_ADULT = new Set(['wan-3.0-spicy', 'wan-3.0-prime-spicy'])
 
 /** The app's own text-to-video models (CLOUD_MODEL_SEED), for the Video tab.
  *  Their 5 s clip price as lu-labs.ai/pricing publishes it (calculatorModels,
- *  read 2026-10-14, videos/_template/lu-labs-pricing-models.json). Only the
+ *  read 2026-10-14, videos/_template/pny-labs-pricing-models.json). Only the
  *  base price is public, so no `long` price is sent: an 8 s clip shows none. */
 const TEXT_TO_VIDEO_PRICES: Record<string, number> = {
   'wan-2.2-720p': 40000, 'wan-2.2-fast': 15000, 'ltx-2': 8000, 'hunyuan-video': 20000, 'ltx-2.3': 15000,

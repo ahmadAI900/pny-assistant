@@ -24,7 +24,7 @@ vi.mock('../../api/cloud/jobs', () => jobs)
 vi.mock('../../stores/cloudCatalogStore', () => ({ refreshCatalog: vi.fn() }))
 const setProviderConfig = vi.hoisted(() => vi.fn())
 vi.mock('../../stores/providerStore', () => ({
-  useProviderStore: { getState: () => ({ providers: { 'lu-cloud': { enabled: true } }, setProviderConfig }) },
+  useProviderStore: { getState: () => ({ providers: { 'pny-cloud': { enabled: true } }, setProviderConfig }) },
 }))
 const settings = vi.hoisted(() => ({ appMode: 'cloud', updateSettings: vi.fn() }))
 vi.mock('../../stores/settingsStore', () => ({

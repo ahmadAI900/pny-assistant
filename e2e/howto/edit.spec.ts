@@ -3,7 +3,7 @@ import { readFileSync } from 'fs'
 import { HOWTO_OUT } from './rec'
 import { bootNoPrice } from './no-price'
 
-// How Edit works. Facts: LU-HowTo/04-inhalte/04-INHALTE.md (Edit 1, 2),
+// How Edit works. Facts: PNY-HowTo/04-inhalte/04-INHALTE.md (Edit 1, 2),
 // MaskEditor.tsx ("Red = will be regenerated"), Stage.tsx ("This model needs
 // no mask"), cloud-models.ts (qwen-image-edit, maskless).
 //
@@ -15,7 +15,7 @@ import { bootNoPrice } from './no-price'
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 test('edit', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const rec = await bootNoPrice(page, 'edit', 'How Edit works')
   await rec.openCreate('Edit / Image to Image')

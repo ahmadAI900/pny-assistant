@@ -19,7 +19,7 @@
 import { isTauri, secretParkGet, secretParkSet } from '../../api/backend'
 
 /** The name in the parked part of the secure storage. Must match [a-z0-9-]{1,64}. */
-export const AGE_VAULT_ID = 'lu-age-declaration'
+export const AGE_VAULT_ID = 'pny-age-declaration'
 
 /** How long the app waits for the native layer before it goes on without it. */
 export const AGE_VAULT_TIMEOUT_MS = 3000

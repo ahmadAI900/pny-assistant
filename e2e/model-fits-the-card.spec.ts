@@ -112,7 +112,7 @@ test('Create: the tight model says so in the picker, and a load past a minute na
   await expect(page.getByText(/your 12 GB card/)).toHaveCount(0)
 
   await picker.click()
-  const list = page.locator('.lu-elevated')
+  const list = page.locator('.pny-elevated')
   await expect(list).toBeVisible()
   await expect(list.getByRole('option', { name: /Z-Image Turbo BF16/ })).toContainText('Tight on your 12 GB card')
   const sdxlRow = list.getByRole('option', { name: /Juggernaut XL V9 Photo v2/ })

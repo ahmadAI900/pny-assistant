@@ -101,9 +101,9 @@ pub fn windows_git_install_hint(state: &WindowsGitState) -> Option<String> {
     match state {
         WindowsGitState::Native => None,
         WindowsGitState::Missing => Some(
-            "Git is not installed. Press Install Git and LU sets up its own Git \
+            "Git is not installed. Press Install Git and PNY sets up its own Git \
              (about 40 MB, no admin rights needed). Or install Git for Windows from \
-             https://git-scm.com/download/win and restart LU.".to_string(),
+             https://git-scm.com/download/win and restart PNY.".to_string(),
         ),
         WindowsGitState::NonNative => Some(
             "A non-native `git` binary is first on PATH (likely WSL or a Linux \
@@ -382,7 +382,7 @@ fn check_git_installed_blocking() -> GitStatus {
                 Some(
                     "Git is not installed or not on PATH. Install it from your \
                      package manager (e.g. `sudo apt install git`, `brew install \
-                     git`) or https://git-scm.com/downloads, then restart LU so the \
+                     git`) or https://git-scm.com/downloads, then restart PNY so the \
                      new PATH is picked up."
                         .to_string(),
                 )

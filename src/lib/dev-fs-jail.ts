@@ -199,8 +199,8 @@ export function namedDepth(path: string): number {
  * `lexicalNormalize` löst das `..` auf — die KÄFIGWURZEL SELBST fiel damit auf
  * `$HOME` zusammen, und jede Containment-Prüfung danach war für das ganze
  * Heimatverzeichnis erfüllt. Am laufenden Dev-Server nachgestellt:
- * `POST /local-api/fs-write {"path":".lu-probe","chatId":".."}` antwortete mit
- * `{"status":"saved","path":"/Users/<user>/.lu-probe"}`.
+ * `POST /local-api/fs-write {"path":".pny-probe","chatId":".."}` antwortete mit
+ * `{"status":"saved","path":"/Users/<user>/.pny-probe"}`.
  *
  * Genau dieses Loch war auf der Rust-Seite Audit IPC-1 und ist dort seit
  * langem zu; der Kommentar in agent.rs nennt `sanitize_chat_slug` deshalb
@@ -341,7 +341,7 @@ function forbiddenRootPrefixes(homeDir: string, systemDrive?: string | null): st
   // unter /root. Wörtlich die Filterzeile aus filesystem.rs.
   const out = system.filter((p) => !isWithinKey(p, home))
   for (const rel of [
-    '.ssh', '.aws', '.gnupg', '.kube', '.docker', '.config', '.lu',
+    '.ssh', '.aws', '.gnupg', '.kube', '.docker', '.config', '.pny',
     'Library/Keychains', 'AppData',
   ]) {
     out.push(lexicalNormalize(`${home}/${rel}`))

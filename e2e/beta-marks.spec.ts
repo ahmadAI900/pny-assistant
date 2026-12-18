@@ -17,11 +17,11 @@ import { openNewChat, expectWorkspaceAsk, answerWorkspaceAsk } from './support/u
  * hover sentence is the one of the list, it is readable (4.5 to 1), and it is
  * not cut off. Which files carry a mark is lib/__tests__/beta-marks.test.ts.
  *
- * Run: CI=1 LU_E2E_PORT=5701 npx playwright test e2e/beta-marks.spec.ts
- * Pictures: LU_BETA_SHOTS=<folder> writes every place there.
+ * Run: CI=1 PNY_E2E_PORT=5701 npx playwright test e2e/beta-marks.spec.ts
+ * Pictures: PNY_BETA_SHOTS=<folder> writes every place there.
  */
 
-const SHOTS = process.env.LU_BETA_SHOTS
+const SHOTS = process.env.PNY_BETA_SHOTS
 const NOTE = {
   computer: /^Beta: computer control is new/,
   voice: /^Beta: Voice is new/,
@@ -122,7 +122,7 @@ for (const theme of THEMES) {
         await page.getByRole('button', { name: 'Agent Permissions', exact: true }).click()
       }
       await section.scrollIntoViewIfNeeded()
-      const mark = section.locator('.lu-beta')
+      const mark = section.locator('.pny-beta')
       await expect(mark).toHaveCount(1)
       await holds(mark, NOTE.computer)
       // On the line of the name, left of the switch.
@@ -130,7 +130,7 @@ for (const theme of THEMES) {
       // Measured in one go: the section may still be scrolling into place.
       const at = await section.evaluate((el) => {
         const rect = (node: Element) => { const r = node.getBoundingClientRect(); return { x: r.left, right: r.right, mid: r.top + r.height / 2 } }
-        const beta = el.querySelector('.lu-beta')!
+        const beta = el.querySelector('.pny-beta')!
         return { mark: rect(beta), name: rect(beta.parentElement!), toggle: rect(el.querySelector('[aria-label="Computer control"]')!) }
       })
       expect(Math.abs(at.mark.mid - at.name.mid)).toBeLessThan(6)
@@ -157,7 +157,7 @@ for (const theme of THEMES) {
       await goTo(page, 'Voice')
       const view = page.getByTestId('voice-view')
       await expect(view).toBeVisible()
-      const mark = view.locator('header .lu-beta')
+      const mark = view.locator('header .pny-beta')
       await expect(mark).toHaveCount(1)
       await holds(mark, NOTE.voice)
       const title = (await view.getByRole('heading', { name: 'Voice' }).boundingBox())!
@@ -171,7 +171,7 @@ for (const theme of THEMES) {
       const settings = page.getByRole('dialog', { name: 'Voice settings', exact: true })
       await expect(settings).toBeVisible()
       await expect(settings.getByRole('button', { name: 'Close' })).toBeVisible()
-      await holds(settings.locator('.lu-beta'), NOTE.voice)
+      await holds(settings.locator('.pny-beta'), NOTE.voice)
       await shot(page, `desktop-${tag}-3-voice-settings`)
       await page.keyboard.press('Escape')
       await expect(settings).toHaveCount(0)
@@ -182,8 +182,8 @@ for (const theme of THEMES) {
       const whole = page.getByRole('dialog', { name: 'Whole computer' })
       await expect(whole).toBeVisible()
       const line = whole.getByRole('listitem').filter({ hasText: 'Computer control is switched on for this.' })
-      await holds(line.locator('.lu-beta'), NOTE.computer)
-      await expect(whole.locator('.lu-beta')).toHaveCount(1)
+      await holds(line.locator('.pny-beta'), NOTE.computer)
+      await expect(whole.locator('.pny-beta')).toHaveCount(1)
       await shot(page, `desktop-${tag}-4-voice-whole-computer`)
     })
 
@@ -202,14 +202,14 @@ for (const theme of THEMES) {
       })
       await seedOnboardingDone(page)
       await page.addInitScript(() => {
-        window.localStorage.setItem('locally-uncensored-permissions', JSON.stringify({
+        window.localStorage.setItem('pny-assistant-permissions', JSON.stringify({
           state: {
             globalPermissions: { filesystem: 'auto', terminal: 'auto', desktop: 'auto', web: 'auto', system: 'auto', image: 'auto', video: 'auto', workflow: 'auto' },
             conversationOverrides: {}, perToolOverrides: {}, modeScope: 'agent',
           },
           version: 2,
         }))
-        window.localStorage.setItem('locally-uncensored-computer', JSON.stringify({
+        window.localStorage.setItem('pny-assistant-computer', JSON.stringify({
           state: { enabled: true, alwaysAllowed: [], executorModel: null },
           version: 1,
         }))
@@ -229,11 +229,11 @@ for (const theme of THEMES) {
       await answerWorkspaceAsk(page)
 
       const panel = page.getByTestId('computer-panel')
-      await expect(panel.getByRole('group', { name: 'Allow LU to control Notepad?' })).toBeVisible({ timeout: 30_000 })
-      const mark = panel.locator('.lu-beta')
+      await expect(panel.getByRole('group', { name: 'Allow PNY to control Notepad?' })).toBeVisible({ timeout: 30_000 })
+      const mark = panel.locator('.pny-beta')
       await expect(mark).toHaveCount(1)
       await holds(mark, NOTE.computer)
-      // In the head, between what LU does and Stop, and Stop keeps its place.
+      // In the head, between what PNY does and Stop, and Stop keeps its place.
       const stop = (await panel.getByTestId('computer-stop').boundingBox())!
       const box = (await mark.boundingBox())!
       expect(box.x + box.width).toBeLessThanOrEqual(stop.x)
@@ -281,7 +281,7 @@ for (const theme of THEMES) {
       const toggle = page.getByTestId('plugins-create-switch')
       await expect(toggle).toBeVisible()
       const row = toggle.locator('xpath=..')
-      const mark = row.locator('.lu-beta')
+      const mark = row.locator('.pny-beta')
       await expect(mark).toHaveCount(1)
       await holds(mark, NOTE.create)
       // Right of the name, left of the switch, and the switch is not pushed out of the menu.
@@ -299,7 +299,7 @@ for (const theme of THEMES) {
       const composer = page.locator('textarea').first()
       await expect(composer).toBeEnabled({ timeout: 20_000 })
       // Nothing of it in or over the chat input.
-      await expect(page.locator('form .lu-beta, [data-testid="chat-input"] .lu-beta')).toHaveCount(0)
+      await expect(page.locator('form .pny-beta, [data-testid="chat-input"] .pny-beta')).toHaveCount(0)
       await composer.fill('make an image of a red fox in the snow')
       await expect(page.getByRole('button', { name: 'Send message' })).toBeEnabled({ timeout: 20_000 })
       await composer.press('Enter')
@@ -307,7 +307,7 @@ for (const theme of THEMES) {
       await expect(card.getByRole('button', { name: /^Start/ })).toBeVisible({ timeout: 30_000 })
       const line = card.getByTestId('create-order-beta')
       await expect(line).toContainText('Create in chat is new. Read the order before you start it.')
-      await holds(line.locator('.lu-beta'), NOTE.create)
+      await holds(line.locator('.pny-beta'), NOTE.create)
       await shot(page, `desktop-${tag}-7-create-order`)
       // The line belongs to the moment before the OK: declined, it is gone.
       await card.getByRole('button', { name: 'Not now' }).click()
@@ -326,7 +326,7 @@ for (const theme of THEMES) {
         data: [
           ...base.data,
           ...direct.map((m) => ({
-            id: m.id, object: 'model', owned_by: 'lu-labs', name: m.name,
+            id: m.id, object: 'model', owned_by: 'pny-labs', name: m.name,
             ...(m.native_name ? { native_name: m.native_name } : {}),
             context_length: 128000, max_output_length: 8192, input_modalities: ['text'], think: 'never',
             supports_tools: true, unrestricted: true,
@@ -349,12 +349,12 @@ for (const theme of THEMES) {
       const menu = page.getByTestId('model-picker-menu')
       await expect(menu).toBeVisible()
       await expect.poll(() => menu.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
-      const head = menu.locator('.lu-picker-head[data-family="Uncensored"]')
+      const head = menu.locator('.pny-picker-head[data-family="Uncensored"]')
       await expect(head).toBeVisible()
-      await holds(head.locator('.lu-beta'), NOTE.direct)
+      await holds(head.locator('.pny-beta'), NOTE.direct)
       // One mark in the whole list: the other heads and every row stay as they were.
-      await expect(menu.locator('.lu-beta')).toHaveCount(1)
-      await expect(menu.getByRole('option').locator('.lu-beta')).toHaveCount(0)
+      await expect(menu.locator('.pny-beta')).toHaveCount(1)
+      await expect(menu.getByRole('option').locator('.pny-beta')).toHaveCount(0)
       await shot(page, `desktop-${tag}-8-direct-models-picker`)
     })
   }

@@ -1,7 +1,7 @@
 name: Windows sidecar build + boot smoke
 
 # Proves the bundled llama.cpp sidecar builds and BOOTS on Windows without
-# waiting for a full release: runs when the build script, LU's llama.cpp
+# waiting for a full release: runs when the build script, PNY's llama.cpp
 # patches (or this workflow) change, weekly against runner-image drift, and
 # on demand. The GGML Vulkan build keeps its CPU backend, so /health comes up
 # on the GPU-less runner.
@@ -40,7 +40,7 @@ env:
   # Short build root, exactly like the release lane. llama.cpp's Vulkan backend
   # configures vulkan-shaders-gen as a nested ExternalProject, whose TryCompile
   # .tlog paths run ~250 chars deep on their own; under the default workspace
-  # path (D:\a\locally-uncensored\locally-uncensored\.llama-build, 52 chars)
+  # path (D:\a\pny-assistant\pny-assistant\.llama-build, 52 chars)
   # they cross MAX_PATH and MSBuild FileTracker dies with FTK1011 — which is
   # exactly how this lane broke on 2026-07-27 while release.yml (already fixed)
   # kept building. Keep the two lanes in sync.
@@ -126,7 +126,7 @@ jobs:
         run: |
           set -u
           out=isa-review; mkdir -p "$out"
-          for f in src-tauri/resources/llama/x86_64-pc-windows-msvc/*.dll src-tauri/bin/lu-llama-server-x86_64-pc-windows-msvc.exe; do
+          for f in src-tauri/resources/llama/x86_64-pc-windows-msvc/*.dll src-tauri/bin/pny-llama-server-x86_64-pc-windows-msvc.exe; do
             [ -f "$f" ] || continue
             b=$(basename "$f")
             MSYS2_ARG_CONV_EXCL='/disasm;/nologo;/headers' dumpbin /nologo /disasm "$f" > "$out/$b.disasm.txt" 2>"$out/$b.disasm.err" || true
@@ -148,7 +148,7 @@ jobs:
         # BLOCKER A1: bounds the whole step, including the download.
         timeout-minutes: 5
         run: |
-          $bin = (Resolve-Path "src-tauri\bin\lu-llama-server-x86_64-pc-windows-msvc.exe").Path
+          $bin = (Resolve-Path "src-tauri\bin\pny-llama-server-x86_64-pc-windows-msvc.exe").Path
           if (-not (Test-Path $bin)) { throw "sidecar binary missing" }
           # K1 (3.0.1): the binary is dynamic now: GGML_BACKEND_DL loads its
           # CPU-variant and Vulkan kernels from ggml-cpu-*/ggml-vulkan DLLs
@@ -235,17 +235,17 @@ jobs:
           }
           Write-Host "OK - sidecar boots from the resource layout, loads a model, answers /health, and has a ggml-cpu-*.dll from $runDir mapped"
 
-      # E1, P11: the vector tool is an exe of the server build (LU patch 0002)
+      # E1, P11: the vector tool is an exe of the server build (PNY patch 0002)
       # and the app starts it from the companions directory like the server
       # (engine.rs prepare_tool_command). A real run on the tiny model: it
       # writes a control vector, prints the progress line the app reads (patch
       # 0003) and measures the layer lengths single-neuron doses are counted
-      # in (LU_LAYER_NORMS, patch 0004).
+      # in (PNY_LAYER_NORMS, patch 0004).
       - name: "Vector tool computes from the resource layout (P11)"
         shell: pwsh
         timeout-minutes: 5
         run: |
-          $tool = (Resolve-Path "src-tauri\bin\lu-llama-cvector-generator-x86_64-pc-windows-msvc.exe").Path
+          $tool = (Resolve-Path "src-tauri\bin\pny-llama-cvector-generator-x86_64-pc-windows-msvc.exe").Path
           $runDir = (Resolve-Path "src-tauri\resources\llama\x86_64-pc-windows-msvc").Path
           $model = "D:\lb\stories260K.gguf"
           if (-not (Test-Path $model)) { throw "the boot smoke's model is missing: $model" }
@@ -256,24 +256,24 @@ jobs:
           Push-Location $runDir
           & $tool -m $model --positive-file "$work\more.txt" --negative-file "$work\less.txt" -o "$work\direction.gguf" --method mean -c 256 *> "$work\cvector.log"
           $vectorExit = $LASTEXITCODE
-          $env:LU_LAYER_NORMS = '1'
+          $env:PNY_LAYER_NORMS = '1'
           & $tool -m $model --positive-file "$work\more.txt" --negative-file "$work\less.txt" -o "$work\norms.gguf" --method mean -c 256 *> "$work\cvector-norms.log"
           $normsExit = $LASTEXITCODE
-          Remove-Item Env:\LU_LAYER_NORMS
+          Remove-Item Env:\PNY_LAYER_NORMS
           Pop-Location
           Get-Content "$work\cvector.log", "$work\cvector-norms.log"
-          if ($vectorExit -ne 0) { throw "lu-llama-cvector-generator exited $vectorExit (run from $runDir)" }
+          if ($vectorExit -ne 0) { throw "pny-llama-cvector-generator exited $vectorExit (run from $runDir)" }
           if (-not (Test-Path "$work\direction.gguf")) { throw "no control vector written" }
           if (-not (Select-String -Path "$work\cvector.log" -Pattern 'Evaluating prompt[2/2]' -SimpleMatch -Quiet)) { throw "no progress line for the last prompt (patch 0003)" }
-          if ($normsExit -ne 0) { throw "the measuring mode (LU_LAYER_NORMS, patch 0004) exited $normsExit" }
-          $norms = @(Select-String -Path "$work\cvector-norms.log" -Pattern '^LU norm [0-9]+ [0-9]+\.[0-9]{6}$').Count
-          if ($norms -lt 1 -or (Test-Path "$work\norms.gguf")) { throw "LU_LAYER_NORMS printed $norms 'LU norm' lines (want at least 1) or wrote a vector" }
+          if ($normsExit -ne 0) { throw "the measuring mode (PNY_LAYER_NORMS, patch 0004) exited $normsExit" }
+          $norms = @(Select-String -Path "$work\cvector-norms.log" -Pattern '^PNY norm [0-9]+ [0-9]+\.[0-9]{6}$').Count
+          if ($norms -lt 1 -or (Test-Path "$work\norms.gguf")) { throw "PNY_LAYER_NORMS printed $norms 'PNY norm' lines (want at least 1) or wrote a vector" }
           Write-Host "OK - the vector tool computes a control vector from $runDir and measures $norms layer lengths"
 
       - name: Upload sidecar artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: lu-llama-server-x86_64-pc-windows-msvc
+          name: pny-llama-server-x86_64-pc-windows-msvc
           # K1: the exe alone cannot run any more, it needs the companion
           # ggml-cpu-*/ggml-vulkan DLLs staged next to it (see above):
           # shipping only the exe from this artifact would be shipping
@@ -281,7 +281,7 @@ jobs:
           # P11, E1: the Neuron tweaker's vector tool is an exe of the same
           # server build, needs the same companions and ships with the app.
           path: |
-            src-tauri/bin/lu-llama-server-x86_64-pc-windows-msvc.exe
-            src-tauri/bin/lu-llama-cvector-generator-x86_64-pc-windows-msvc.exe
+            src-tauri/bin/pny-llama-server-x86_64-pc-windows-msvc.exe
+            src-tauri/bin/pny-llama-cvector-generator-x86_64-pc-windows-msvc.exe
             src-tauri/resources/llama/x86_64-pc-windows-msvc/*
           retention-days: 14

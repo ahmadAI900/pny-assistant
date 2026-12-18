@@ -10,7 +10,7 @@
  * Pure: (name, args, status) → title parts. The row decides how to draw them.
  */
 import type { ToolCallStatus } from '../types/agent-mode'
-import { LU_TOOL_DISPLAY_NAMES, upperLu } from './tool-display-name'
+import { PNY_TOOL_DISPLAY_NAMES, upperLu } from './tool-display-name'
 
 export interface ToolCallTitle {
   /** "Ran", "Running", "Wants to run". */
@@ -75,7 +75,7 @@ function urlTarget(u: string): string {
 
 /** `git_status` → "Git status"; `mcp-server: tool_name` keeps its server. */
 function humanName(name: string): string {
-  const fixed = LU_TOOL_DISPLAY_NAMES[name]
+  const fixed = PNY_TOOL_DISPLAY_NAMES[name]
   if (fixed) return fixed
   const s = name.replace(/_/g, ' ').trim()
   return s ? upperLu(s[0].toUpperCase() + s.slice(1)) : name
@@ -142,7 +142,7 @@ const STOPPED_BY_USER = /^\s*(?:Error:\s*)?Aborted (?:while running|before dispa
 
 /**
  * `outcome` is the call's answer or error text. A failed call used to keep the
- * past tense ("Wrote C:\Program Files\x.txt", "Opened lu-probe-eins.com")
+ * past tense ("Wrote C:\Program Files\x.txt", "Opened pny-probe-eins.com")
  * although nothing was written or opened; only the unfolded row said so
  * (purple test 3.1.7, F2). Now the head says what happened.
  */
@@ -152,7 +152,7 @@ export function toolCallTitle(
   status: ToolCallStatus,
   displayName?: string,
   outcome?: string,
-  /** 3.1.8: LU's folder limit or a closed place stopped the call (lib/agent-block.ts): it did not run. */
+  /** 3.1.8: PNY's folder limit or a closed place stopped the call (lib/agent-block.ts): it did not run. */
   stopped?: boolean,
 ): ToolCallTitle {
   // A workflow step carries its own label as its name ("Step 2 of 6: …").

@@ -46,7 +46,7 @@ vi.mock('../../../api/backend', () => ({
 vi.mock('../../../api/discover', () => ({
   detectProviderModelPath: vi.fn(async () => ''),
   startModelDownloadToPath: vi.fn(),
-  luEngineDownloadDir: vi.fn(async () => ''),
+  pnyEngineDownloadDir: vi.fn(async () => ''),
 }))
 vi.mock('../../../api/engine', () => ({ activateBuiltinModel: vi.fn() }))
 vi.mock('../../../api/comfyui', () => ({ getSystemVRAM: vi.fn(async () => 0) }))

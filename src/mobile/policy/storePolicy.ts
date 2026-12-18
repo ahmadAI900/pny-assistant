@@ -2,12 +2,12 @@
  * What a store demands of the app, as switches a screen can ask.
  *
  * One build carries one preset. It comes from the Vite variable
- * VITE_LU_STORE_PRESET, read when the bundle is built, and is `open` when the
+ * VITE_PNY_STORE_PRESET, read when the bundle is built, and is `open` when the
  * variable is missing or holds something else. Nothing at run time changes
  * it: no setting, no address, no saved value, no link. Two builds are the
  * exception, and neither of them is a build a customer gets:
  *  - the developer server (import.meta.env.DEV) takes ?store=play,
- *  - the acceptance build (VITE_LU_ABNAHME=1) lets its test hook pick one.
+ *  - the acceptance build (VITE_PNY_ABNAHME=1) lets its test hook pick one.
  * In every other build setStorePresetForTests and applyDevStorePreset do
  * nothing at all (policy/__tests__/preset-build.test.ts builds and asks).
  *
@@ -81,10 +81,10 @@ export interface StorePolicy {
    * before answers nothing (policy/gates.ts, boot/providers.ts).
    */
   externalProviders: boolean
-  /** Remote desktop: the segment of the chat list, the row in Settings, the link lu://remote and the scanner. */
+  /** Remote desktop: the segment of the chat list, the row in Settings, the link pny://remote and the scanner. */
   remoteDesktop: boolean
   /**
-   * Create over the desktop (LU 3.0.7): the source "My computer" next to LU
+   * Create over the desktop (PNY 3.0.7): the source "My computer" next to PNY
    * Cloud in Create, where a paired computer makes images and videos with
    * its own engines, and "Sign in with my computer" on the page Account.
    * Never on without `remoteDesktop`. Off: Create offers LU Cloud only,
@@ -127,7 +127,7 @@ export interface StorePolicy {
   /**
    * "Sign in with Apple" on the page Account. The button exists on iOS only,
    * whatever this switch says: the sheet is the one of the system
-   * (plugin lu-native, AppleSignIn.swift), and Android has none. Off: no
+   * (plugin pny-native, AppleSignIn.swift), and Android has none. Off: no
    * button and no such sign in on any phone (screens/settings/parts/auth.ts).
    * On in every preset.
    */
@@ -304,7 +304,7 @@ export function parseStorePreset(value: unknown): StorePreset | null {
 function builtPreset(): StorePreset {
   let raw: unknown
   try {
-    raw = import.meta.env.VITE_LU_STORE_PRESET
+    raw = import.meta.env.VITE_PNY_STORE_PRESET
   } catch {
     raw = undefined
   }
@@ -328,7 +328,7 @@ export function contentPolicyCapFor(levels: StorePolicy['contentLevels']): 'soft
  */
 function buildMayForce(): boolean {
   try {
-    return import.meta.env.DEV === true || import.meta.env.VITE_LU_ABNAHME === '1'
+    return import.meta.env.DEV === true || import.meta.env.VITE_PNY_ABNAHME === '1'
   } catch {
     return false
   }

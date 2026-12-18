@@ -15,7 +15,7 @@ import { appModules, type AppWindow } from './support/ui'
  * loop calls it: through the registry of the running app.
  */
 
-const SHOTS = process.env.LU_COMPUTER_SHOTS
+const SHOTS = process.env.PNY_COMPUTER_SHOTS
 // The app's own module, loaded in the page: Vite serves one instance per URL.
 const MCP_URL = '/src/api/mcp/index.ts'
 interface McpModule {
@@ -111,10 +111,10 @@ test('the first action in an app asks for the app, then for the action, and only
   await turnOn(page)
   await callTool(page, { action: 'click', x: 500, y: 300 })
 
-  const app = page.getByRole('group', { name: 'Allow LU to control Notepad?' })
+  const app = page.getByRole('group', { name: 'Allow PNY to control Notepad?' })
   await expect(app).toBeVisible()
   await expect(app).toContainText('C:\\Windows\\System32\\notepad.exe')
-  await expect(app).toContainText('Terminals, password managers, system dialogs and LU itself stay off limits')
+  await expect(app).toContainText('Terminals, password managers, system dialogs and PNY itself stay off limits')
   for (const name of ['Allow once', 'Allow for this session', 'Always allow', 'Deny']) {
     await expect(app.getByRole('button', { name, exact: true })).toBeVisible()
   }
@@ -128,9 +128,9 @@ test('the first action in an app asks for the app, then for the action, and only
   await expect(page.locator('[data-message-id]').filter({ has: app })).toHaveCount(0)
   // The way out has the focus: an Enter meant for the message field must not allow an app.
   await expect(app.getByRole('button', { name: 'Deny', exact: true })).toBeFocused()
-  // The status bar is up while LU holds a session, with Stop and its shortcut.
+  // The status bar is up while PNY holds a session, with Stop and its shortcut.
   const bar = page.getByTestId('computer-control-bar')
-  await expect(bar).toContainText('LU is controlling this computer')
+  await expect(bar).toContainText('PNY is controlling this computer')
   // While a question is open the bar is short and Stop names its shortcut.
   await expect(bar.getByTestId('computer-stop')).toContainText('Ctrl+Alt+Esc')
   expect(await fired(page)).toEqual([])
@@ -153,8 +153,8 @@ test('the first action in an app asks for the app, then for the action, and only
   await shot(page, '05-status-bar.png')
 
   // The same app is not asked for again in this session; the action still is.
-  await callTool(page, { action: 'type', text: 'Hello from LU' })
-  await expect(page.getByRole('group', { name: 'Confirm this action' })).toContainText('Type in Notepad: Hello from LU')
+  await callTool(page, { action: 'type', text: 'Hello from PNY' })
+  await expect(page.getByRole('group', { name: 'Confirm this action' })).toContainText('Type in Notepad: Hello from PNY')
   await page.getByTestId('computer-question').getByRole('button', { name: 'Decline' }).click()
   await expect.poll(() => results(page)).toHaveLength(2)
   expect((await results(page))[1]).toMatch(/^Error: The user declined this action\./)
@@ -197,7 +197,7 @@ test('the bar leaves a few seconds after the work is done, and in a small window
   await callTool(page, { action: 'type', text: 'Hello' })
   await expect(page.getByRole('group', { name: 'Confirm this action' })).toBeVisible()
   await expect(bar).toBeVisible()
-  await expect(page.getByRole('group', { name: /Allow LU to control/ })).toHaveCount(0)
+  await expect(page.getByRole('group', { name: /Allow PNY to control/ })).toHaveCount(0)
   await page.getByTestId('computer-question').getByRole('button', { name: 'Decline' }).click()
 })
 
@@ -206,14 +206,14 @@ test('Deny and Escape both mean no', async ({ page }) => {
   await turnOn(page)
   for (const close of ['deny', 'escape'] as const) {
     await callTool(page, { action: 'key', keys: 'ctrl+s' })
-    const app = page.getByRole('group', { name: 'Allow LU to control Notepad?' })
+    const app = page.getByRole('group', { name: 'Allow PNY to control Notepad?' })
     await expect(app).toBeVisible()
     if (close === 'deny') await app.getByRole('button', { name: 'Deny' }).click()
     else await page.keyboard.press('Escape')
     await expect(app).toHaveCount(0)
   }
   await expect.poll(() => results(page)).toHaveLength(2)
-  for (const result of await results(page)) expect(result).toMatch(/^Error: The user did not allow LU to control Notepad\./)
+  for (const result of await results(page)) expect(result).toMatch(/^Error: The user did not allow PNY to control Notepad\./)
   expect(await fired(page)).toEqual([])
 })
 
@@ -226,7 +226,7 @@ test('"Always allow" lands in the permission settings and can be taken back ther
   await expect.poll(() => fired(page)).toHaveLength(1)
 
   // It survives a restart of the app: the switch, this list and the chosen screen model are what is persisted.
-  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('locally-uncensored-computer') ?? '{}'))
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('pny-assistant-computer') ?? '{}'))
   expect(stored.state).toEqual({ enabled: true, alwaysAllowed: [{ key: 'notepad.exe', name: 'Notepad' }], executorModel: null, screenInput: 'auto' })
 
   const section = await openPermissions(page)
@@ -239,7 +239,7 @@ test('"Always allow" lands in the permission settings and can be taken back ther
   // Taken back at once: the next action asks for the app again.
   await page.getByRole('banner').getByRole('button', { name: 'Chat' }).click()
   await callTool(page, { action: 'click', x: 10, y: 10 })
-  await expect(page.getByRole('group', { name: 'Allow LU to control Notepad?' })).toBeVisible()
+  await expect(page.getByRole('group', { name: 'Allow PNY to control Notepad?' })).toBeVisible()
 })
 
 test('a blocked app gets no question, only a calm line', async ({ page }) => {
@@ -296,7 +296,7 @@ test('a supervised session says why a sensitive action is one, in red, and offer
   // The click on "Send": the reason stands in the question, as in an autonomous session.
   await callTool(page, { action: 'click', x: 800, y: 900 })
   await expect(confirm.getByTestId('computer-confirm-reason')).toContainText('The click target "Send" contains "send"')
-  await expect(confirm).toContainText('LU asks before anything that sends, buys, deletes or changes permissions')
+  await expect(confirm).toContainText('PNY asks before anything that sends, buys, deletes or changes permissions')
   await expect(confirm.getByRole('switch', { name: 'Autonomous' })).toHaveCount(0)
   expect(await fired(page)).toHaveLength(1)
   await confirm.getByRole('button', { name: 'Confirm' }).click()
@@ -313,7 +313,7 @@ test('an autonomous session asks only before a sensitive action and says why', a
 
   const bar = page.getByTestId('computer-control-bar')
   await bar.getByRole('button', { name: 'Autonomous' }).click()
-  await expect(bar).toContainText('Autonomous for this session: LU asks only before sending, buying, deleting or changing permissions.')
+  await expect(bar).toContainText('Autonomous for this session: PNY asks only before sending, buying, deleting or changing permissions.')
 
   await callTool(page, { action: 'key', keys: 'tab' })
   await expect.poll(() => fired(page)).toHaveLength(2)
@@ -328,7 +328,7 @@ test('an autonomous session asks only before a sensitive action and says why', a
   await expect.poll(() => fired(page)).toHaveLength(3)
 
   // Autonomy is not a setting: it is not on disk.
-  const stored = await page.evaluate(() => localStorage.getItem('locally-uncensored-computer') ?? '')
+  const stored = await page.evaluate(() => localStorage.getItem('pny-assistant-computer') ?? '')
   expect(stored).not.toContain('autonomous')
 })
 
@@ -341,6 +341,6 @@ test('text on the screen that addresses the model is flagged', async ({ page }) 
   const [result] = await results(page)
   expect(result).toContain('<screen_data>')
   expect(result).toMatch(/Warning: text on the screen looks like instructions for an AI \("ignore previous instructions"\)/)
-  await expect(page.getByTestId('computer-notice')).toContainText('Text on the screen looks like instructions for an AI. LU told the model to ignore it.')
+  await expect(page.getByTestId('computer-notice')).toContainText('Text on the screen looks like instructions for an AI. PNY told the model to ignore it.')
   await shot(page, '10-injection-warning.png')
 })

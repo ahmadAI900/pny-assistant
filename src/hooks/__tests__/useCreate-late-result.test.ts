@@ -2,12 +2,12 @@
 /**
  * I1 on the 12 GB box (30.10.2026): a second Z-Image bf16 run took 22 min.
  * Its VAE decode went through shared memory and ComfyUI left HTTP unanswered
- * for all of it; LU called the run stalled at 20 min and the four finished
+ * for all of it; PNY called the run stalled at 20 min and the four finished
  * pictures never reached the gallery. Through the real generate path, with
  * ComfyUI simulated at the HTTP level (so the test reads the same before and
  * after the fix):
  *  - a ComfyUI that does not answer is busy, not stalled;
- *  - a run LU did give up on still lands in the gallery when ComfyUI
+ *  - a run PNY did give up on still lands in the gallery when ComfyUI
  *    finishes it later, and its prompt is not taken off ComfyUI's queue.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
@@ -37,7 +37,7 @@ vi.mock('../../api/comfyui', async (orig) => ({
 }))
 vi.mock('../../api/comfyui-ws', async (orig) => ({
   ...((await orig()) as Record<string, unknown>),
-  CLIENT_ID: 'lu-test',
+  CLIENT_ID: 'pny-test',
   comfyWS: {
     connect: vi.fn(async () => {}),
     mark: () => 0,
@@ -151,7 +151,7 @@ describe('a ComfyUI too busy to answer (I1, 22 min Z-Image on 12 GB)', () => {
   }, 60_000)
 })
 
-describe('a run LU gave up on', () => {
+describe('a run PNY gave up on', () => {
   it('still lands in the gallery when ComfyUI finishes it later, and its prompt is left alone', async () => {
     useSettingsStore.setState((s) => ({ settings: { ...s.settings, imageGenTimeoutMinutes: 2 } }))
     comfy.mode = 'lost'

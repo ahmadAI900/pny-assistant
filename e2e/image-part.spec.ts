@@ -13,11 +13,11 @@ import { openNewChat } from './support/ui'
  * model without the part gets one click that adds it, and a model whose part
  * does not fit the graphics memory is loaded without it and says so.
  *
- * Screenshots: LU_IMAGE_PART_SHOTS=<dir> LU_E2E_PORT=5651 npx playwright test e2e/image-part.spec.ts
+ * Screenshots: PNY_IMAGE_PART_SHOTS=<dir> PNY_E2E_PORT=5651 npx playwright test e2e/image-part.spec.ts
  */
 
-const SHOTS = process.env.LU_IMAGE_PART_SHOTS
-const DIR = '/tmp/lu-e2e/models'
+const SHOTS = process.env.PNY_IMAGE_PART_SHOTS
+const DIR = '/tmp/pny-e2e/models'
 const MODEL = 'Qwen3.5-9B-abliterated.Q4_K_M'
 const MODEL_FILE = `${MODEL}.gguf`
 const PART_FILE = `${MODEL}.mmproj.gguf`
@@ -227,7 +227,7 @@ test('a model whose image part fits the graphics memory sees the picture', async
   await openInstalled(page)
   await expect(page.getByText(MODEL).first()).toBeVisible()
   await expect(page.getByTestId('add-image-input')).toHaveCount(0)
-  await expect(page.getByTestId('lu-engine-switch-note')).toHaveCount(0)
+  await expect(page.getByTestId('pny-engine-switch-note')).toHaveCount(0)
 })
 
 for (const theme of ['dark', 'light'] as const) {
@@ -235,7 +235,7 @@ for (const theme of ['dark', 'light'] as const) {
     await boot(page, { imagePartFits: false, bundledModels: [{ name: MODEL, size: 5627045216, imagePart: true }] }, theme)
     // The sentence of the engine, at the place that reports on the engine.
     await openInstalled(page)
-    await expect(page.getByTestId('lu-engine-switch-note')).toContainText(NO_ROOM, { timeout: 20_000 })
+    await expect(page.getByTestId('pny-engine-switch-note')).toContainText(NO_ROOM, { timeout: 20_000 })
     // The part is installed, so there is nothing to download.
     await expect(page.getByTestId('add-image-input')).toHaveCount(0)
     await shot(page, '08-loaded-without-image-input', theme)
@@ -244,7 +244,7 @@ for (const theme of ['dark', 'light'] as const) {
     await page.getByRole('banner').getByRole('button', { name: 'Chat' }).click()
     await expect(page.locator('textarea').first()).toBeVisible()
     await attachPicture(page)
-    await expect(page.getByTestId('chat-notices')).toContainText('This model was loaded without its image part. When you send, LU frees graphics memory and loads the part first.')
+    await expect(page.getByTestId('chat-notices')).toContainText('This model was loaded without its image part. When you send, PNY frees graphics memory and loads the part first.')
     await shot(page, '09-chat-loaded-without', theme)
   })
 }

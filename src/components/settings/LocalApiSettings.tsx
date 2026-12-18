@@ -25,7 +25,7 @@ import { HINWEIS_TEXT } from '../../lib/hinweis'
  * qualifizierter Name: wer ihn kopiert, lernt die Namensform gleich mit.
  */
 export function LocalApiSettings() {
-  const { port, lan, token, corsOrigins, mitLuStarten, laeuft, fehler, setPort, setLan, setCors, setMitLuStarten, neuesToken, starten, stoppen, auffrischen } = useLocalApiStore()
+  const { port, lan, token, corsOrigins, mitPnyStarten, laeuft, fehler, setPort, setLan, setCors, setMitPnyStarten, neuesToken, starten, stoppen, auffrischen } = useLocalApiStore()
   const [zeigeToken, setZeigeToken] = useState(false)
   const [kopiert, setKopiert] = useState<string | null>(null)
   const [anleitungOffen, setAnleitungOffen] = useState(false)
@@ -72,7 +72,7 @@ export function LocalApiSettings() {
       <p className="t-micro text-gray-600">
         One OpenAI-compatible address for every model on this machine: LU Engine, Ollama
         and LM Studio under a single URL. Anything that can talk to OpenAI can talk to your
-        local models through it. It always needs the API key LU generates below, also on
+        local models through it. It always needs the API key PNY generates below, also on
         this machine.
       </p>
 
@@ -146,13 +146,13 @@ export function LocalApiSettings() {
 
       <div className="flex items-center justify-between gap-3">
         <div>
-          <div className="t-micro text-gray-500">Start with LU</div>
-          <div className="t-micro text-gray-600">Starts the API every time LU opens, with the settings above. Useful when LU runs on a server.</div>
+          <div className="t-micro text-gray-500">Start with PNY</div>
+          <div className="t-micro text-gray-600">Starts the API every time PNY opens, with the settings above. Useful when PNY runs on a server.</div>
         </div>
         <InlineToggle
-          enabled={mitLuStarten}
-          onChange={() => setMitLuStarten(!mitLuStarten)}
-          label={mitLuStarten ? 'on' : 'off'}
+          enabled={mitPnyStarten}
+          onChange={() => setMitPnyStarten(!mitPnyStarten)}
+          label={mitPnyStarten ? 'on' : 'off'}
         />
       </div>
 
@@ -177,7 +177,7 @@ export function LocalApiSettings() {
       <div className="space-y-1">
         <div className="flex items-center gap-2">
           <KeyRound className="w-3 h-3 text-gray-500" />
-          <span className="t-micro text-gray-500">API key. LU makes it, you do not choose one. Every request needs it, also from this machine: paste it into your app's API key field.</span>
+          <span className="t-micro text-gray-500">API key. PNY makes it, you do not choose one. Every request needs it, also from this machine: paste it into your app's API key field.</span>
         </div>
         <div className="flex items-center gap-2">
           <input

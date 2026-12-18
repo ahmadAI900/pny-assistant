@@ -4,7 +4,7 @@
 //
 // They belong to the self-control family (lib/settings-tool-names.ts): what a
 // sub-agent, a voice session, a workflow or the local API never gets, and what
-// changes LU only after the user's yes on the card. They ride along on their
+// changes PNY only after the user's yes on the card. They ride along on their
 // own gate, a message that names a time or a repeat, so a settings question
 // does not carry them and a reminder does not carry the settings tools.
 
@@ -23,7 +23,7 @@ export function isWatcherToolName(name: string): boolean {
 export const WATCHER_PROMPT_LINE = 'Watchers: when the user wants something done later or again and again '
   + '("at 18:00 check …", "every morning at 8 …", "in 20 minutes remind me …"), make a watcher with watcher_create '
   + 'instead of waiting. A watcher runs that task as a new agent turn at that time, also with the window closed, '
-  + 'as long as LU runs; it ends when LU quits. Write the task so it stands alone. Ask for only the rights the task '
+  + 'as long as PNY runs; it ends when PNY quits. Write the task so it stands alone. Ask for only the rights the task '
   + 'needs (web, files, terminal, create) and a folder only if it works on files. The user confirms on a card. '
   + 'watcher_list shows them; watcher_update and watcher_delete change or remove one.'
 

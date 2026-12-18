@@ -4,9 +4,9 @@
 // injectParameters filled in model, prompts, seed, steps, CFG, size and
 // sampler, and the LoRA stack was dropped without a word: a workflow imported
 // from ComfyUI rendered as if no LoRA had been picked (Discord, help-chat,
-// 10.11.2026). LU's own builder chains a LoraLoader per LoRA behind the model
+// 10.11.2026). PNY's own builder chains a LoraLoader per LoRA behind the model
 // loader (dynamic-workflow.ts, Phase 1b). The same is done here in a graph
-// LU did not build: the chain goes in right behind each model loader, and
+// PNY did not build: the chain goes in right behind each model loader, and
 // everything that read the loader's MODEL (and the text encoder's CLIP) reads
 // the end of the chain instead. A LoRA the workflow already loads itself is
 // not loaded a second time.
@@ -61,8 +61,8 @@ function freshIds(wf: ComfyApiGraph): () => string {
 
 /**
  * Put the LoRA stack into `wf` (in place). `installed` is ComfyUI's LoraLoader
- * list; a name it does not have throws the same sentence LU's own builder
- * says. A graph with no model loader LU knows is left as it is, and nothing
+ * list; a name it does not have throws the same sentence PNY's own builder
+ * says. A graph with no model loader PNY knows is left as it is, and nothing
  * is added: `added` is empty then.
  */
 export function injectLoraStack(
@@ -126,12 +126,12 @@ export function injectLoraStack(
         ? {
             class_type: 'LoraLoader',
             inputs: { lora_name: lora.name, strength_model: lora.strength, strength_clip: lora.strength, model, clip: clipRef },
-            _meta: { title: `LoRA (LU): ${lora.name}` },
+            _meta: { title: `LoRA (PNY): ${lora.name}` },
           }
         : {
             class_type: 'LoraLoaderModelOnly',
             inputs: { lora_name: lora.name, strength_model: lora.strength, model },
-            _meta: { title: `LoRA (LU): ${lora.name}` },
+            _meta: { title: `LoRA (PNY): ${lora.name}` },
           }
       model = [id, 0]
       if (clipRef) clipRef = [id, 1]

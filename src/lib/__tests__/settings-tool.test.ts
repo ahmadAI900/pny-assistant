@@ -1,5 +1,5 @@
 /**
- * A11: the model reads and changes LU's settings through get_settings and
+ * A11: the model reads and changes PNY's settings through get_settings and
  * set_setting. Every key is classified, the security relevant ones are locked
  * under any name, one-way keys only move the safe way, and nothing changes
  * before the user's yes.
@@ -199,8 +199,8 @@ describe('where the tools ride along', () => {
     const names = (list: { name: string }[]) => list.map((t) => t.name).filter((n) => n.includes('setting'))
     expect(names(gateCreateTools(defs, 'refactor the parser'))).toEqual([])
     // C60: the batch change and the settings page come along on the same gate.
-    expect(names(gateCreateTools(defs, 'set the temperature to 0.3'))).toEqual(['get_settings', 'set_setting', 'set_settings', 'lu_open_settings'])
-    expect(names(selectRelevantTools('set the temperature to 0.3', defs, DEFAULT_PERMISSIONS))).toEqual(['get_settings', 'set_setting', 'set_settings', 'lu_open_settings'])
+    expect(names(gateCreateTools(defs, 'set the temperature to 0.3'))).toEqual(['get_settings', 'set_setting', 'set_settings', 'pny_open_settings'])
+    expect(names(selectRelevantTools('set the temperature to 0.3', defs, DEFAULT_PERMISSIONS))).toEqual(['get_settings', 'set_setting', 'set_settings', 'pny_open_settings'])
     expect(allowedInReadOnlyTurn('set_setting')).toBe(false)
     expect(allowedInReadOnlyTurn('get_settings')).toBe(true)
   })

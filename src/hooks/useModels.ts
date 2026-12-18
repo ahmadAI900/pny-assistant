@@ -17,16 +17,16 @@ import { cloudModelRow } from '../lib/cloud-model-row'
 import { engineResumeIsOwed, spendEngineResume } from '../lib/engine-resume-policy'
 import { applyEngineThinking, preloadChatModel } from '../lib/engine-view'
 import { commandIsUnavailable } from '../lib/engine-command-availability'
-import { dropDuplicateLuEngineRows, dropStandbyRowsServedByLuEngine, LU_ENGINE_GROUP, zeileZumEinklappen } from '../lib/lu-engine-rows'
+import { dropDuplicatePnyEngineRows, dropStandbyRowsServedByPnyEngine, PNY_ENGINE_GROUP, zeileZumEinklappen } from '../lib/pny-engine-rows'
 import { isLmStudioEntry, isBuiltinEngineEntry, type InstalledModelLike } from '../lib/lmstudio-match'
 import {
-  ensureLuEngineIsChatProvider, announceLuEngineSwitch, LU_ENGINE_FILE_GONE,
+  ensurePnyEngineIsChatProvider, announcePnyEngineSwitch, PNY_ENGINE_FILE_GONE,
   clearEngineErrorAfterSuccess,
-  announceLuEngineSwapBusy, announceLuEngineStartFailure,
+  announcePnyEngineSwapBusy, announcePnyEngineStartFailure,
   standbyChatBackend, listStandbyBackendModels, handBackChatProviderForRow,
   announceChatProviderSwitch, announceChatModelReplaced,
-} from '../api/lu-engine-switch'
-import { tryAcquireLuEngineSwap, releaseLuEngineSwap } from '../api/lu-engine-swap-lock'
+} from '../api/pny-engine-switch'
+import { tryAcquirePnyEngineSwap, releasePnyEngineSwap } from '../api/pny-engine-swap-lock'
 import { useModelStore } from '../stores/modelStore'
 import { errorText } from '../types/json-guards'
 import { useProviderStore } from '../stores/providerStore'
@@ -168,7 +168,7 @@ export function useModels() {
   // the full list (no refetch on flip); this is a view, not a mutation.
   const appMode = useSettingsStore((s) => s.settings.appMode)
   const models = useMemo(
-    () => allModels.filter((m) => (appMode === 'cloud' ? m.provider === 'lu-cloud' : m.provider !== 'lu-cloud')),
+    () => allModels.filter((m) => (appMode === 'cloud' ? m.provider === 'pny-cloud' : m.provider !== 'pny-cloud')),
     [allModels, appMode],
   )
 
@@ -180,18 +180,18 @@ export function useModels() {
   // RefreshCw click.
   useEffect(() => {
     const handler = () => { fetchModels().catch(() => {}) }
-    window.addEventListener('lu-models-refresh', handler)
+    window.addEventListener('pny-models-refresh', handler)
     // A finished ComfyUI image/video download fires 'comfyui-model-downloaded' —
     // from the download-store poller on completion AND from installBundleComplete
     // after it rescans ComfyUI. useModels must refetch on it too, or a freshly
     // downloaded model stays missing from the Installed tab + the chat/create
     // pickers until a manual reload (d37d7bf5 + neejuh, 2026-06-24, v2.5.5).
-    // 'lu-models-refresh' alone did NOT cover this: installBundleComplete can bail
+    // 'pny-models-refresh' alone did NOT cover this: installBundleComplete can bail
     // before any dispatch when ComfyUI is not fully up, while the file still
     // downloads and only the poller's event fires (verified live 2026-06-25).
     window.addEventListener('comfyui-model-downloaded', handler)
     return () => {
-      window.removeEventListener('lu-models-refresh', handler)
+      window.removeEventListener('pny-models-refresh', handler)
       window.removeEventListener('comfyui-model-downloaded', handler)
     }
     // fetchModels is reassigned below on every render but always wraps the
@@ -278,9 +278,9 @@ export function useModels() {
       // counted as "already listed" when the LU Engine rows were de-duplicated
       // against them, so the row that is serving the chat was dropped in
       // favour of the row that is only waiting beside the slot. Precedence
-      // belongs to whoever holds the slot (lib/lu-engine-rows), and while our
+      // belongs to whoever holds the slot (lib/pny-engine-rows), and while our
       // engine holds it that is us, so the standby list is the side that gives
-      // way (`dropStandbyRowsServedByLuEngine`).
+      // way (`dropStandbyRowsServedByPnyEngine`).
       // Was in dieser Runde eingeklappt wurde, gleich in welcher Richtung.
       // Beide Richtungen koennen nie zugleich greifen: unsere Zeilen fallen
       // nur, wenn LM Studio den Steckplatz haelt, die wartenden Zeilen nur,
@@ -376,10 +376,10 @@ export function useModels() {
         // GitHub #173: rows of an additional entry are a backend of their own
         // next to the slot; they never fold our engine's rows away.
         const slotRows = allModels.filter((m) => !('providerEntry' in m && m.providerEntry))
-        const eigeneBleiben = dropDuplicateLuEngineRows(bundled, slotRows)
+        const eigeneBleiben = dropDuplicatePnyEngineRows(bundled, slotRows)
         eingeklappt = zeileZumEinklappen(
           bundled.length - eigeneBleiben.length,
-          LU_ENGINE_GROUP,
+          PNY_ENGINE_GROUP,
           slotRows.find(isLmStudioEntry)?.providerName ?? null,
         )
         allModels.push(...eigeneBleiben)
@@ -404,7 +404,7 @@ export function useModels() {
       // serving from the same file. Appended after the LU Engine rows on
       // purpose: see the note where `standbyRows` is filled.
       if (standbyRows.length > 0) {
-        const bleiben = dropStandbyRowsServedByLuEngine(standbyRows, allModels)
+        const bleiben = dropStandbyRowsServedByPnyEngine(standbyRows, allModels)
         allModels.push(...bleiben)
         // Was eingeklappt wurde, wird gezaehlt und gesagt. Persona P5 hat am
         // 03./04.09.2026 gemessen, dass LM Studio 7 Modelle meldet und der
@@ -414,7 +414,7 @@ export function useModels() {
         eingeklappt = zeileZumEinklappen(
           standbyRows.length - bleiben.length,
           standby?.name ?? null,
-          LU_ENGINE_GROUP,
+          PNY_ENGINE_GROUP,
         ) ?? eingeklappt
       }
       useModelStore.getState().setFoldedRows(eingeklappt)
@@ -539,7 +539,7 @@ export function useModels() {
 
   const pullModel = useCallback(
     async (name: string) => {
-      // Ollama switched off in LU gets nothing pulled into it (3.1.4).
+      // Ollama switched off in PNY gets nothing pulled into it (3.1.4).
       if (!ollamaMayPull(useProviderStore.getState().providers.ollama)) throw new Error(OLLAMA_OFF_PULL)
       const existing = activePulls[name]
       // If already active and not paused, don't restart
@@ -571,7 +571,7 @@ export function useModels() {
         } catch (err) {
           // Bug Z/a v2.5.0 — GH #48. Pre-v2.5.0 this catch was
           // silent ("card stays visible"), which combined with the Rust-
-          // side Ok(()) on stream-ended-without-success made LU flip the
+          // side Ok(()) on stream-ended-without-success made PNY flip the
           // badge to "Completed" even when Ollama returned a 400 or the
           // stream cut off after just the manifest. Now we surface the
           // real error string as the card's last status, so the user can
@@ -656,7 +656,7 @@ export function useModels() {
   // click, a row that is not ours).
   const activateModel = useCallback((name: string): Promise<void> => {
     const row = useModelStore.getState().models.find((m) => m.name === name)
-    const isLuRow = isBuiltinEngineEntry(row as unknown as InstalledModelLike | undefined)
+    const isPnyRow = isBuiltinEngineEntry(row as unknown as InstalledModelLike | undefined)
     // Did THIS click move the chat backend. A failure afterwards has to keep
     // saying so: the slot has already changed hands and the model the user was
     // talking to has already been unloaded to make room.
@@ -668,7 +668,7 @@ export function useModels() {
     // hands off a model it does not serve.
     const handedBackTo = handBackChatProviderForRow(row as unknown as InstalledModelLike | undefined)
     if (handedBackTo) announceChatProviderSwitch(handedBackTo, name)
-    if (isLuRow) {
+    if (isPnyRow) {
       // The bolt against two swap_bundled_model calls at one engine, where the
       // second lands on a process the first is still restarting. It is taken
       // HERE, before the slot is handed over, so a blocked click leaves the
@@ -678,16 +678,16 @@ export function useModels() {
       // up at the top of this module, which held the Installed card and
       // nothing else, while the picker guarded the same engine with its own
       // component state. Two doors, one llama-server, one bolt now
-      // (api/lu-engine-swap-lock).
+      // (api/pny-engine-swap-lock).
       //
       // And it says so. The click used to return in silence, which reads as a
       // dead button and gets clicked again.
-      if (!tryAcquireLuEngineSwap()) {
-        announceLuEngineSwapBusy()
+      if (!tryAcquirePnyEngineSwap()) {
+        announcePnyEngineSwapBusy()
         return Promise.resolve()
       }
-      switched = ensureLuEngineIsChatProvider()
-      if (switched) announceLuEngineSwitch()
+      switched = ensurePnyEngineIsChatProvider()
+      if (switched) announcePnyEngineSwitch()
     }
     // Was vorher bediente. Die Auswahl wird gesetzt, BEVOR die Engine laeuft,
     // damit die Kachel sofort reagiert; scheitert der Start, muss sie wieder
@@ -710,27 +710,27 @@ export function useModels() {
       // helper, in the status row that is drawn right above the list.
       const sayItFailed = (reason: unknown) => {
         if (vorherAktiv !== name) setActiveModel(vorherAktiv)
-        announceLuEngineStartFailure(name, reason, switched)
+        announcePnyEngineStartFailure(name, reason, switched)
       }
       return activateBuiltinModel(name)
         // False is not a shrug: the path could not be resolved even after a
         // refresh, so the row stands for a file that is no longer there.
         .then((swapped) => {
-          if (!swapped && isLuRow) sayItFailed(LU_ENGINE_FILE_GONE)
+          if (!swapped && isPnyRow) sayItFailed(PNY_ENGINE_FILE_GONE)
           else clearEngineErrorAfterSuccess()
         })
-        // Not an LU row: some other model in the openai slot, and the engine
+        // Not an PNY row: some other model in the openai slot, and the engine
         // has nothing to say about it. Unchanged, non-critical.
-        .catch((e) => { if (isLuRow) sayItFailed(e) })
-        .finally(() => { if (isLuRow) releaseLuEngineSwap() })
+        .catch((e) => { if (isPnyRow) sayItFailed(e) })
+        .finally(() => { if (isPnyRow) releasePnyEngineSwap() })
     }
-    if (isLuRow) {
+    if (isPnyRow) {
       // Nothing was started, so nothing will release the bolt in a finally.
-      // Unreachable today (an LU row that got this far has just been given the
-      // slot by ensureLuEngineIsChatProvider, and its name carries the openai
+      // Unreachable today (an PNY row that got this far has just been given the
+      // slot by ensurePnyEngineIsChatProvider, and its name carries the openai
       // prefix the check reads), and left here because an unreleased bolt
       // costs the user his card until the 60 s limit runs out.
-      releaseLuEngineSwap()
+      releasePnyEngineSwap()
     }
     return Promise.resolve()
   }, [setActiveModel])

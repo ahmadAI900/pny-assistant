@@ -1,6 +1,6 @@
-name: locally-uncensored
+name: pny-assistant
 options:
-  bundleIdPrefix: com.purpledoubled.lu
+  bundleIdPrefix: com.purpledoubled.pny
   deploymentTarget:
     iOS: 17.0
 fileGroups: [../../src]
@@ -10,8 +10,8 @@ configs:
 settingGroups:
   app:
     base:
-      PRODUCT_NAME: LU
-      PRODUCT_BUNDLE_IDENTIFIER: com.purpledoubled.lu
+      PRODUCT_NAME: PNY
+      PRODUCT_BUNDLE_IDENTIFIER: com.purpledoubled.pny
 targetTemplates:
   app:
     type: application
@@ -24,24 +24,24 @@ targetTemplates:
     settings:
       groups: [app]
 targets:
-  locally-uncensored_iOS:
+  pny-assistant_iOS:
     type: application
     platform: iOS
     sources:
       - path: Sources
       - path: Assets.xcassets
       - path: Externals
-      - path: locally-uncensored_iOS
+      - path: pny-assistant_iOS
       - path: assets
         buildPhase: resources
         type: folder
       - path: LaunchScreen.storyboard
     info:
-      path: locally-uncensored_iOS/Info.plist
+      path: pny-assistant_iOS/Info.plist
       properties:
         # Der Name unter dem Symbol, ausdruecklich. Ohne den Schluessel nimmt
-        # iOS CFBundleName; das ergab auch "LU", stand aber nirgends fest.
-        CFBundleDisplayName: LU
+        # iOS CFBundleName; das ergab auch "PNY", stand aber nirgends fest.
+        CFBundleDisplayName: PNY
         LSRequiresIPhoneOS: true
         UILaunchStoryboardName: LaunchScreen
         UIRequiredDeviceCapabilities: [arm64, metal]
@@ -57,7 +57,7 @@ targets:
         CFBundleShortVersionString: 3.1.8
         CFBundleVersion: "30108001"
     entitlements:
-      path: locally-uncensored_iOS/locally-uncensored_iOS.entitlements
+      path: pny-assistant_iOS/pny-assistant_iOS.entitlements
     scheme:
       environmentVariables:
         RUST_BACKTRACE: full
@@ -77,7 +77,7 @@ targets:
         ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: true
         # Nur der Geraete-Bau bekommt das Entitlement fuer mehr Speicher. Es
         # braucht ein Profil, der Simulator-Bau laeuft ohne Signatur.
-        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": locally-uncensored_iOS/LU-Geraet.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": pny-assistant_iOS/PNY-Geraet.entitlements
         EXCLUDED_ARCHS[sdk=iphoneos*]: x86_64
       groups: [app]
     dependencies:

@@ -74,7 +74,7 @@ const VIEW = codeOnly(read('chat/ChatView.tsx'))
 
 /**
  * Die Flaechenklassen eines className-Strings, sortiert und normalisiert.
- * `bg-gray-200 dark:bg-lu-canvas` und `dark:bg-lu-canvas bg-gray-200` sind
+ * `bg-gray-200 dark:bg-pny-canvas` und `dark:bg-pny-canvas bg-gray-200` sind
  * dieselbe Flaeche; ein zusaetzliches `bg-white/5` waere eine andere.
  */
 function flaeche(cls: string): string {

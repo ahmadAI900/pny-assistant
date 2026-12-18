@@ -201,7 +201,7 @@ impl Phone {
             id: id.clone(),
             method: method.into(),
             path: path.into(),
-            headers: vec![("content-type".into(), "application/json".into()), ("x-lu-device".into(), "AAAAAAAAAAAAAAAAAAAAAA".into())],
+            headers: vec![("content-type".into(), "application/json".into()), ("x-pny-device".into(), "AAAAAAAAAAAAAAAAAAAAAA".into())],
             body: body.to_vec(),
         };
         let frame = self.seal_raw(rig, &request.encode().unwrap());
@@ -288,7 +288,7 @@ async fn a_browser_on_the_tunnel_gets_the_app_only_notice() {
         assert_eq!(headers["x-content-type-options"], "nosniff");
         assert_eq!(headers["cache-control"], "no-store");
         let html = String::from_utf8(body).unwrap();
-        assert!(html.contains("works only with the LU app"), "{path}");
+        assert!(html.contains("works only with the PNY app"), "{path}");
         assert!(html.contains("home Wi-Fi"), "{path}");
         let lower = html.to_ascii_lowercase();
         for banned in ["<script", "http://", "https://", "src=", "href=", "studio pc", crate::app_identity::APP_VERSION] {
@@ -643,12 +643,12 @@ async fn a_replayed_frame_is_refused_and_not_run_twice() {
 }
 
 #[tokio::test]
-async fn a_header_named_x_lu_device_from_the_network_opens_nothing() {
+async fn a_header_named_x_pny_device_from_the_network_opens_nothing() {
     let rig = rig().await;
     let phone = paired_phone(&rig, 0x22, Via::Lan("192.168.1.62")).await;
     // With the old way in allowed, so the request reaches the JWT check.
     rig.hub.set_legacy_access(true);
-    let mut req = Request::builder().method("GET").uri("/api/tags").header("x-lu-device", phone.device_id()).body(Body::empty()).unwrap();
+    let mut req = Request::builder().method("GET").uri("/api/tags").header("x-pny-device", phone.device_id()).body(Body::empty()).unwrap();
     req.extensions_mut().insert(ConnectInfo("192.168.1.62:4000".parse::<SocketAddr>().unwrap()));
     let res = rig.routers.lan.clone().oneshot(req).await.unwrap();
     assert_eq!(res.status(), StatusCode::UNAUTHORIZED);
@@ -663,7 +663,7 @@ async fn a_long_inner_request_is_deferred_and_fetched_by_token() {
     let a = phone.call(&rig, Via::Tunnel("198.51.100.60"), "GET", "/api/slow", b"").await.unwrap();
     assert_eq!(a.status, 202);
     assert!(a.body.is_empty());
-    let token = a.header("x-lu-pending").unwrap().to_string();
+    let token = a.header("x-pny-pending").unwrap().to_string();
     let poll = format!("{}{}", seal::PENDING_PATH_PREFIX, token);
     // Another phone cannot fetch it.
     let other = paired_phone(&rig, 0x24, Via::Tunnel("198.51.100.61")).await;
@@ -673,7 +673,7 @@ async fn a_long_inner_request_is_deferred_and_fetched_by_token() {
     for _ in 0..30 {
         let p = phone.call(&rig, Via::Tunnel("198.51.100.60"), "GET", &poll, b"").await.unwrap();
         if p.status == 202 {
-            assert_eq!(p.header("x-lu-pending"), Some(token.as_str()));
+            assert_eq!(p.header("x-pny-pending"), Some(token.as_str()));
             continue;
         }
         done = Some(p);
@@ -685,7 +685,7 @@ async fn a_long_inner_request_is_deferred_and_fetched_by_token() {
 
     // Cancel: DELETE ends it, the token is gone.
     let a = phone.call(&rig, Via::Tunnel("198.51.100.60"), "GET", "/api/slow", b"").await.unwrap();
-    let token = a.header("x-lu-pending").unwrap().to_string();
+    let token = a.header("x-pny-pending").unwrap().to_string();
     let poll = format!("{}{}", seal::PENDING_PATH_PREFIX, token);
     assert_eq!(phone.call(&rig, Via::Tunnel("198.51.100.60"), "DELETE", &poll, b"").await.unwrap().status, 204);
     assert_eq!(phone.call(&rig, Via::Tunnel("198.51.100.60"), "GET", &poll, b"").await.unwrap().status, 404);
@@ -900,7 +900,7 @@ async fn create_runs_end_to_end_through_the_sealed_channel() {
         let piece = phone.call(&c.rig, via, "GET", &path, b"").await.unwrap();
         assert_eq!(piece.status, 200);
         assert_eq!(piece.header("content-type"), Some("video/mp4"));
-        assert_eq!(piece.header("x-lu-total-bytes"), Some(total.to_string().as_str()));
+        assert_eq!(piece.header("x-pny-total-bytes"), Some(total.to_string().as_str()));
         assert!(!piece.body.is_empty() && piece.body.len() <= 4 * 1024 * 1024);
         joined.extend_from_slice(&piece.body);
         pieces += 1;
@@ -983,7 +983,7 @@ async fn a_long_agent_generation_is_deferred_and_answered_through_pending() {
     let tool = serde_json::to_vec(&serde_json::json!({ "tool": "video_generate", "args": { "prompt": "waves" } })).unwrap();
     let r = phone.call(&c.rig, via, "POST", "/remote-api/agent-tool", &tool).await.unwrap();
     assert_eq!(r.status, 202, "the agent call holds no request past the hold");
-    let token = r.header("x-lu-pending").unwrap().to_string();
+    let token = r.header("x-pny-pending").unwrap().to_string();
     let job = c.runs().first().cloned().expect("the job reached the window");
     c.finish_with_clip(&job, "waves.mp4", 2048);
     let poll = format!("{}{}", seal::PENDING_PATH_PREFIX, token);
@@ -1003,7 +1003,7 @@ async fn a_long_agent_generation_is_deferred_and_answered_through_pending() {
     // Giving the deferred call up ends its job.
     let r = phone.call(&c.rig, via, "POST", "/remote-api/agent-tool", &tool).await.unwrap();
     assert_eq!(r.status, 202);
-    let token = r.header("x-lu-pending").unwrap().to_string();
+    let token = r.header("x-pny-pending").unwrap().to_string();
     let second = c.runs().last().cloned().unwrap();
     assert_ne!(second, job);
     let poll = format!("{}{}", seal::PENDING_PATH_PREFIX, token);
@@ -1261,7 +1261,7 @@ async fn with_the_switch_off_nothing_is_announced() {
 
 #[test]
 fn the_directory_base_is_the_public_site_unless_the_build_says_otherwise() {
-    match option_env!("VITE_LU_CLOUD_URL") {
+    match option_env!("VITE_PNY_CLOUD_URL") {
         Some(url) => assert_eq!(CLOUD_BASE, url),
         None => assert_eq!(CLOUD_BASE, "https://lu-labs.ai"),
     }

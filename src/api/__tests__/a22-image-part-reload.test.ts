@@ -1,5 +1,5 @@
 // A22 (Discord, 12.11.2026): Gemma 4 12B Abliterated said "This model
-// can't read images" while its image part (mmproj) lay next to it. The LU
+// can't read images" while its image part (mmproj) lay next to it. The PNY
 // Engine ran the model without the part; a restart fixed it.
 //
 // Run: npx vitest run src/api/__tests__/a22-image-part-reload.test.ts
@@ -115,7 +115,7 @@ describe('A22: the image part of a vision model on the LU Engine', () => {
   it('a refusal names the true reason and the reload, not "can\'t read images"', async () => {
     const msg = await explainImageRefusal(MODEL)
     expect(msg).not.toBe(MULTIMODAL_UNSUPPORTED_MESSAGE)
-    expect(msg).toMatch(/was running without its image part \(mmproj\)\. LU has loaded it again/)
+    expect(msg).toMatch(/was running without its image part \(mmproj\)\. PNY has loaded it again/)
     expect(engine.swaps).toHaveLength(1)
   })
 
@@ -135,7 +135,7 @@ describe('A22: the image part of a vision model on the LU Engine', () => {
 
   it('Ollama, cloud and an unmanaged slot keep the old sentence and are not touched', async () => {
     expect(await explainImageRefusal('ollama::gemma3:12b')).toBe(MULTIMODAL_UNSUPPORTED_MESSAGE)
-    expect(await explainImageRefusal('lu-cloud::some-model')).toBe(MULTIMODAL_UNSUPPORTED_MESSAGE)
+    expect(await explainImageRefusal('pny-cloud::some-model')).toBe(MULTIMODAL_UNSUPPORTED_MESSAGE)
     useProviderStore.setState((s) => ({ providers: { ...s.providers, openai: { ...s.providers.openai, managed: false } } }) as never)
     expect(await explainImageRefusal(MODEL)).toBe(MULTIMODAL_UNSUPPORTED_MESSAGE)
     expect(engine.swaps).toEqual([])
@@ -181,7 +181,7 @@ describe('W60: a picture frees the graphics memory it needs', () => {
     expect(engine.swaps).toEqual([])
   })
 
-  it('when the card is really too small, the message says what LU already freed', async () => {
+  it('when the card is really too small, the message says what PNY already freed', async () => {
     engine.fitsOnRestart = false
     const msg = await explainImageRefusal(MODEL)
     expect(msg).toMatch(/unloaded the other models on the graphics card \(ComfyUI, Ollama, LM Studio\), loaded it again, and it still does not fit/)

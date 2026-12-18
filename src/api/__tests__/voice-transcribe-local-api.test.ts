@@ -57,7 +57,7 @@ function installLocalApi(opts: {
     seen.push({
       method,
       contentType: headers.get('content-type'),
-      csrf: headers.get('x-locally-uncensored'),
+      csrf: headers.get('x-pny-assistant'),
     })
 
     if (method === 'POST' && !verdict(path, headers.get('content-type') || '')) {
@@ -66,8 +66,8 @@ function installLocalApi(opts: {
         headers: { 'content-type': 'text/plain' },
       })
     }
-    if (headers.get('x-locally-uncensored') !== 'true') {
-      return new Response('Forbidden: Missing x-locally-uncensored header (CSRF Protection)', {
+    if (headers.get('x-pny-assistant') !== 'true') {
+      return new Response('Forbidden: Missing x-pny-assistant header (CSRF Protection)', {
         status: 403,
         headers: { 'content-type': 'text/plain' },
       })
@@ -134,7 +134,7 @@ describe('#115 second half: a refusal keeps its reason all the way to the bubble
     })
     expect(bare.status).toBe(403)
     // And through the client, the same refusal keeps its wording.
-    vi.stubGlobal('fetch', async () => new Response('Forbidden: Missing x-locally-uncensored header (CSRF Protection)', {
+    vi.stubGlobal('fetch', async () => new Response('Forbidden: Missing x-pny-assistant header (CSRF Protection)', {
       status: 403,
       headers: { 'content-type': 'text/plain' },
     }))

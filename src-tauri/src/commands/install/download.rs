@@ -115,7 +115,7 @@ pub(super) fn download_file_blocking(
 
 // ── OI-8: nothing we downloaded gets executed unverified ────────────────────
 
-/// Smallest plausible size for a Windows installer LU downloads. Anything
+/// Smallest plausible size for a Windows installer PNY downloads. Anything
 /// under it is not an installer: it is an error page, a captive-portal login,
 /// or a truncated transfer — and `download_file_blocking` writes all three to
 /// disk without complaint, because all three arrive as HTTP 200.
@@ -157,7 +157,7 @@ pub(crate) fn digest_matches(expected: &str, actual: &str) -> bool {
 /// What `Get-AuthenticodeSignature` said about a file.
 ///
 /// Compiled everywhere so the status mapping stays under test on the machines
-/// LU is developed on; only Windows has a signature to read.
+/// PNY is developed on; only Windows has a signature to read.
 #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub(crate) enum SignatureVerdict {
@@ -206,7 +206,7 @@ pub(crate) fn installer_size_verdict(bytes: u64) -> Result<(), String> {
     Err(format!(
         "The downloaded installer is only {} bytes, far too small to be one — the \
          download was probably intercepted by a proxy or captive portal, or cut short. \
-         LU will not run it. Download the installer yourself from the vendor's site \
+         PNY will not run it. Download the installer yourself from the vendor's site \
          instead.",
         bytes
     ))
@@ -216,7 +216,7 @@ pub(crate) fn installer_size_verdict(bytes: u64) -> Result<(), String> {
 ///
 /// Windows PowerShell 5.1 ships with every Windows 10/11, so the check is
 /// always available on the only platform that runs these installers. A file
-/// that is not `Valid` is not executed: the point of the check is that LU
+/// that is not `Valid` is not executed: the point of the check is that PNY
 /// refuses, not that it warns and proceeds anyway.
 #[cfg(target_os = "windows")]
 fn authenticode_verdict(path: &Path) -> SignatureVerdict {
@@ -245,7 +245,7 @@ fn authenticode_verdict(path: &Path) -> SignatureVerdict {
 ///
 /// Only ever called for a URL whose bytes are supposed to never change. A
 /// mismatch means one of two things and both are refusals: the transfer was
-/// cut short / rewritten, or the vendor replaced a file LU treats as fixed.
+/// cut short / rewritten, or the vendor replaced a file PNY treats as fixed.
 pub(crate) fn installer_exact_size_verdict(expected: u64, actual: u64, label: &str) -> Result<(), String> {
     if expected == actual {
         return Ok(());
@@ -254,18 +254,18 @@ pub(crate) fn installer_exact_size_verdict(expected: u64, actual: u64, label: &s
         "The downloaded {label} installer is {actual} bytes; the version-pinned \
          download URL is known to serve exactly {expected}. Either the transfer \
          was altered or cut short, or the vendor replaced a file at a URL that \
-         is supposed to be immutable. LU will not run it — install {label} from \
+         is supposed to be immutable. PNY will not run it — install {label} from \
          the vendor's own site instead."
     ))
 }
 
-/// Everything that has to be true before LU executes a file it downloaded:
+/// Everything that has to be true before PNY executes a file it downloaded:
 /// it is big enough to be an installer, it is exactly the size an immutable
 /// URL is known to serve (when there is one), it matches its pinned digest if
 /// one exists, and on Windows it carries a valid Authenticode signature.
 ///
 /// `label` names the product in the error text — the user has to know which
-/// download to fetch by hand when LU refuses.
+/// download to fetch by hand when PNY refuses.
 pub(super) fn verify_downloaded_installer(
     path: &Path,
     expected_sha256: Option<&str>,
@@ -286,7 +286,7 @@ pub(super) fn verify_downloaded_installer(
         let actual = sha256_file(path)?;
         if !digest_matches(pin, &actual) {
             return Err(format!(
-                "The downloaded {label} installer does not match its pinned SHA-256, so LU \
+                "The downloaded {label} installer does not match its pinned SHA-256, so PNY \
                  will not run it.\nexpected: {pin}\ngot:      {actual}\nDownload {label} \
                  from the vendor's site by hand instead."
             ));
@@ -301,7 +301,7 @@ pub(super) fn verify_downloaded_installer(
             verdict => {
                 return Err(format!(
                     "The downloaded {label} installer has no valid code signature \
-                     ({verdict:?}), so LU will not run it. Download {label} from the \
+                     ({verdict:?}), so PNY will not run it. Download {label} from the \
                      vendor's own site and install it yourself."
                 ));
             }

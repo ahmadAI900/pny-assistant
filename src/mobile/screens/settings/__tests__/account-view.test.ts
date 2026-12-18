@@ -75,11 +75,11 @@ describe('priceView', () => {
   })
 
   it('bills a cloud model without Flash in credits', () => {
-    expect(priceView({ model: { provider: 'lu-cloud' }, paidPlan: true, creditsLeft: 12 })).toEqual({ kind: 'credits', creditsLeft: 12 })
+    expect(priceView({ model: { provider: 'pny-cloud' }, paidPlan: true, creditsLeft: 12 })).toEqual({ kind: 'credits', creditsLeft: 12 })
   })
 
   it('promises the Flash allowance only to an account the server said yes to', () => {
-    const model = { provider: 'lu-cloud', flash }
+    const model = { provider: 'pny-cloud', flash }
     expect(priceView({ model, paidPlan: null, creditsLeft: 5 }).kind).toBe('credits')
     expect(priceView({ model, paidPlan: false, creditsLeft: 5 }).kind).toBe('flash-unpaid')
     expect(priceView({ model, paidPlan: true, creditsLeft: 5 })).toEqual({ kind: 'flash-free', dailyTokens: 50000, left: null })
@@ -87,7 +87,7 @@ describe('priceView', () => {
   })
 
   it('says so when today is used up', () => {
-    const model = { provider: 'lu-cloud', flash }
+    const model = { provider: 'pny-cloud', flash }
     expect(priceView({ model, paidPlan: true, notice: { billing: 'credits', remaining: 0 }, creditsLeft: 5 }).kind).toBe('flash-used-up')
     expect(priceView({ model, paidPlan: true, notice: { billing: 'flash', remaining: 0 }, creditsLeft: 5 }).kind).toBe('flash-used-up')
   })

@@ -46,7 +46,7 @@ async function realDeps(): Promise<ChatsBridgeDeps> {
     reply: (requestId, value) => backendCall('remote_chats_reply', { requestId, value }),
     focus: (convId) => {
       const conv = useChatStore.getState().conversations.find((c) => c.id === convId)
-      useCodexStore.getState().setChatMode(conv?.mode === 'codex' ? 'codex' : 'lu')
+      useCodexStore.getState().setChatMode(conv?.mode === 'codex' ? 'codex' : 'pny')
       useChatStore.getState().setActiveConversation(convId)
       useUIStore.getState().setView('chat')
     },
@@ -86,7 +86,7 @@ async function realDeps(): Promise<ChatsBridgeDeps> {
       const useModel = model || useModelStore.getState().activeModel || ''
       const settings = useSettingsStore.getState()
       const persona = settings.settings.personasEnabled ? settings.getActivePersona() : null
-      const id = store.createConversation(useModel, mode === 'code' ? '' : persona?.systemPrompt || '', mode === 'code' ? 'codex' : 'lu', mode === 'code' ? undefined : { persona })
+      const id = store.createConversation(useModel, mode === 'code' ? '' : persona?.systemPrompt || '', mode === 'code' ? 'codex' : 'pny', mode === 'code' ? undefined : { persona })
       if (mode === 'code') useCodexStore.getState().startConversationMode(id)
       if (mode === 'agent') useAgentModeStore.getState().setAgentModeActive(id, true)
       if (title) store.renameConversation(id, title)
@@ -105,7 +105,7 @@ async function realDeps(): Promise<ChatsBridgeDeps> {
       answer: (convId, id, approved) => approvals.answerApproval(convId, id, approved, 'phone'),
       allowForChat: (convId, toolName) => {
         const category = toolRegistry.getToolByName(toolName)?.category
-        // 314: with LU's approval check on, nothing lasting is loosened from
+        // 314: with PNY's approval check on, nothing lasting is loosened from
         // the phone; that is done at the computer, in a system dialog.
         if (guard.phoneMayNotLoosen(toolName, category)) return guard.PHONE_CANNOT_LOOSEN
         if (category) usePermissionStore.getState().setConversationOverride(convId, category, 'auto')

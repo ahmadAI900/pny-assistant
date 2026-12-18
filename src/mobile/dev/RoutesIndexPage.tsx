@@ -1,7 +1,7 @@
 /**
  * Every route and every sheet of the shell in one list, to open each
  * placeholder by hand and from the layout test. Internal: only reachable with
- * the developer switch (a dev build, ?dev=1, or localStorage lu-mobile-dev=1).
+ * the developer switch (a dev build, ?dev=1, or localStorage pny-mobile-dev=1).
  */
 import { navApi } from '../nav/api'
 import { ROUTE_IDS, routeDef, routeParamNames } from '../nav/routes'

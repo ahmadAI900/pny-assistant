@@ -25,7 +25,7 @@ export function landOnGatePick(now = Date.now()): boolean {
     else create.setCloudOpModel(pick.model)
     ui.setView('create')
   } else {
-    ui.setPendingCloudModel(prefixModelName('lu-cloud', pick.model))
+    ui.setPendingCloudModel(prefixModelName('pny-cloud', pick.model))
     ui.setView('chat')
   }
   return true

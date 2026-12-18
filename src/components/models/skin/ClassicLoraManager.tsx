@@ -25,7 +25,7 @@ export function ClassicLoraManager({ rows, total, searchQuery, onDelete, onInfo,
         </div>
         <button
           onClick={onGetNew}
-          className="lu-primary flex items-center gap-1.5 mt-1 px-3 py-1.5 rounded-md t-micro transition-colors"
+          className="pny-primary flex items-center gap-1.5 mt-1 px-3 py-1.5 rounded-md t-micro transition-colors"
         >
           <Layers size={11} /> Get new LoRAs
         </button>
@@ -51,13 +51,13 @@ export function ClassicLoraManager({ rows, total, searchQuery, onDelete, onInfo,
               key={row.name}
               data-testid="lora-row"
               onContextMenu={rowMenu.open(row.name)}
-              className="lu-tile rounded-lg! flex items-center gap-3 px-3 py-2"
+              className="pny-tile rounded-lg! flex items-center gap-3 px-3 py-2"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <LoraRowName row={row} nameClass="t-control text-gray-900 dark:text-gray-100" />
                   {character && (
-                    <span className="shrink-0 px-1.5 py-0.5 rounded t-micro border border-lu-accent/30 bg-lu-accent-soft text-lu-accent-ink dark:text-lu-accent">
+                    <span className="shrink-0 px-1.5 py-0.5 rounded t-micro border border-pny-accent/30 bg-pny-accent-soft text-pny-accent-ink dark:text-pny-accent">
                       Character
                     </span>
                   )}

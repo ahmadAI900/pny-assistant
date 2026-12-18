@@ -10,7 +10,7 @@
  */
 import { useSettingsStore } from '../../../../stores/settingsStore'
 
-export const THINKING_DEFAULT_KEY = 'lu-mobile-thinking-default-v1'
+export const THINKING_DEFAULT_KEY = 'pny-mobile-thinking-default-v1'
 
 let installed = false
 

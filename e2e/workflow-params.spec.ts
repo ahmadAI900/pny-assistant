@@ -86,9 +86,9 @@ test('an imported workflow lists its values, a change shows, Reset clears it', a
   await list.getByLabel('Strength model').fill('0.4')
   await expect(list.getByText('1 changed').first()).toBeVisible()
   await list.getByRole('button', { name: /^Sampler/ }).click()
-  await expect(list.getByText('Set by LU: Seed, Steps, CFG, Sampler, Scheduler')).toBeVisible()
+  await expect(list.getByText('Set by PNY: Seed, Steps, CFG, Sampler, Scheduler')).toBeVisible()
   await list.scrollIntoViewIfNeeded()
-  await page.screenshot({ path: process.env.LU_SHOT ?? 'test-results/workflow-params.png' })
+  await page.screenshot({ path: process.env.PNY_SHOT ?? 'test-results/workflow-params.png' })
 
   await list.getByRole('button', { name: /Reset/ }).click()
   await expect(list.getByLabel('Strength model')).toHaveValue('0.8')

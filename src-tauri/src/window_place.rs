@@ -4,7 +4,7 @@
 //! das Hauptfenster danach etwas nach links versetzt. Ursache: das
 //! Hauptfenster aus `tauri.conf.json` hat keine Position, also setzt das
 //! System es an seine Standardstelle (Windows: die Kaskade ab links oben),
-//! und LU hat sich die Position des Nutzers nie gemerkt, auch nicht für
+//! und PNY hat sich die Position des Nutzers nie gemerkt, auch nicht für
 //! spätere Starts.
 //!
 //! Jetzt, einmal pro Prozess, bevor das Hauptfenster zum ersten Mal

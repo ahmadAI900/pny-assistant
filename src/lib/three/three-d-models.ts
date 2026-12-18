@@ -1,5 +1,5 @@
 // What the 3D row of the Composer offers for the model that will run
-// (C3D-PLAN 1.2, 2.5). Local: one picture, a detail step, LU's own cutout.
+// (C3D-PLAN 1.2, 2.5). Local: one picture, a detail step, PNY's own cutout.
 // Cloud: a studio model says in its own entry how many pictures it takes
 // (`images -> image_paths` with the schema's maxItems) and which field its
 // detail step moves; the provider cuts out the object itself.

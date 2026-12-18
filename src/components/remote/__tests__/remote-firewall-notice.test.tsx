@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
- * Windows drops the Wi-Fi way for LU (commands/win_firewall.rs): the Remote
- * panel says so, "Allow LU" asks Rust for the one allowed change, and the
+ * Windows drops the Wi-Fi way for PNY (commands/win_firewall.rs): the Remote
+ * panel says so, "Allow PNY" asks Rust for the one allowed change, and the
  * internet link is offered as the way around it. Nothing runs without a click.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
@@ -44,7 +44,7 @@ describe('the firewall line in the Remote panel', () => {
     expect(state.calls).not.toContain('remote_firewall_allow')
   })
 
-  it('says what is wrong, allows LU only on the click, and offers the internet link', async () => {
+  it('says what is wrong, allows PNY only on the click, and offers the internet link', async () => {
     state.status = { checked: true, blocked: true, reason: 'blocked', profile: 'public' }
     state.after = { checked: true, blocked: false, reason: null, profile: 'public' }
     render(<RemoteFirewallNotice />)
@@ -52,7 +52,7 @@ describe('the firewall line in the Remote panel', () => {
     expect(screen.getByText(PUBLIC_NETWORK_TEXT)).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Use the internet link instead' })).toBeTruthy()
     expect(state.calls).not.toContain('remote_firewall_allow')
-    fireEvent.click(screen.getByRole('button', { name: 'Allow LU' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Allow PNY' }))
     await waitFor(() => expect(screen.queryByText(FIREWALL_TEXT)).toBeNull())
     expect(state.calls.filter((c) => c === 'remote_firewall_allow')).toHaveLength(1)
   })

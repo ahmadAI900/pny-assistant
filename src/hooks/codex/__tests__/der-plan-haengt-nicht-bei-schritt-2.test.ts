@@ -1,6 +1,6 @@
 /**
  * Fehler D, Symptom 2. Discord, 08.09.2026, Windows 11,
- * LU 2.6.8, Ollama, Code Reiter: "during code generation the plan hangs at
+ * PNY 2.6.8, Ollama, Code Reiter: "during code generation the plan hangs at
  * step 2, sometimes restarts at 0".
  *
  * ── WAS HIER ECHT LAEUFT ───────────────────────────────────────────────────
@@ -8,7 +8,7 @@
  * NDJSON Strom, wie Ollama ihn schickt; der wirkliche `todoStore` ueber
  * `writeTodos` und der wirkliche `AgentLoopGuard`. Nur `localFetchStream` ist ersetzt, also genau das Kabel.
  * Das ist die "Schrittmaschine" des Plans: einen Schritt weiterzaehlen kann in
- * LU ausschliesslich das Modell ueber `todo_write`, der Speicher ersetzt die
+ * PNY ausschliesslich das Modell ueber `todo_write`, der Speicher ersetzt die
  * Liste jedes Mal ganz.
  *
  * ── WAS DER LAUF ZEIGT ─────────────────────────────────────────────────────

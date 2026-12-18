@@ -7,12 +7,12 @@ import { describe, expect, it } from 'vitest'
 import { mobileTestMatch } from '../../../e2e/mobile/filter'
 
 const IN_AGENT_WORKTREE = [
-  '/Users/dev/lu-mobile-wt/s-agent/e2e/mobile/agent.mobile.ts',
-  '/Users/dev/lu-mobile-wt/s-agent/e2e/mobile/chat.mobile.ts',
-  '/Users/dev/lu-mobile-wt/s-agent/e2e/mobile/create.mobile.ts',
-  '/Users/dev/lu-mobile-wt/s-agent/e2e/mobile/shell.mobile.ts',
-  '/Users/dev/lu-mobile-wt/s-agent/e2e/mobile/support.ts',
-  '/Users/dev/lu-mobile-wt/s-agent/e2e/onboarding.spec.ts',
+  '/Users/dev/pny-mobile-wt/s-agent/e2e/mobile/agent.mobile.ts',
+  '/Users/dev/pny-mobile-wt/s-agent/e2e/mobile/chat.mobile.ts',
+  '/Users/dev/pny-mobile-wt/s-agent/e2e/mobile/create.mobile.ts',
+  '/Users/dev/pny-mobile-wt/s-agent/e2e/mobile/shell.mobile.ts',
+  '/Users/dev/pny-mobile-wt/s-agent/e2e/mobile/support.ts',
+  '/Users/dev/pny-mobile-wt/s-agent/e2e/onboarding.spec.ts',
 ]
 
 const picked = (only: string | undefined) => IN_AGENT_WORKTREE.filter((file) => mobileTestMatch(only).test(file)).map((file) => file.split('/').pop())

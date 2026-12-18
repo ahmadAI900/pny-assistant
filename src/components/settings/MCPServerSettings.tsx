@@ -213,7 +213,7 @@ export function MCPServerSettings() {
         if (hasMcpAuth(typed)) { await saveMcpAuth(id, typed); hasAuth = true }
         else if (forgetAuth) await deleteMcpAuth(id)
       } catch {
-        setError('LU could not save the token. Try again.')
+        setError('PNY could not save the token. Try again.')
         return
       }
       felder = { name: formName.trim(), transport: 'http', url: formUrl.trim(), hasAuth, command: '', args: [] }
@@ -493,7 +493,7 @@ export function MCPServerSettings() {
       {/* Add Server Form */}
       {showAddForm ? (
         <div className="space-y-2 p-3 rounded-lg border border-white/10 bg-white/[0.02]">
-          <div className="flex gap-1" role="radiogroup" aria-label="How LU reaches the server">
+          <div className="flex gap-1" role="radiogroup" aria-label="How PNY reaches the server">
             {([['stdio', 'Local command'], ['http', 'URL']] as const).map(([value, label]) => (
               <button
                 key={value}

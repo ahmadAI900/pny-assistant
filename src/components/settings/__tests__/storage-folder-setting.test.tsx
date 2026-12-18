@@ -41,13 +41,13 @@ const D = { mount: 'D:\\', free: 300 * GB, total: 1000 * GB, system: false }
 
 function freshStatus(): StorageStatus {
   return {
-    root: null, comfyHere: true, comfyPath: 'C:\\Users\\Dev\\ComfyUI', comfyDownloadsInModelFolder: false, moving: false, example: 'D:\\LU',
+    root: null, comfyHere: true, comfyPath: 'C:\\Users\\Dev\\ComfyUI', comfyDownloadsInModelFolder: false, moving: false, example: 'D:\\PNY',
     shared: false, sharedWith: [],
     places: [
-      { id: 'models', path: 'C:\\Users\\Dev\\AppData\\Roaming\\Locally Uncensored\\models', drive: C },
+      { id: 'models', path: 'C:\\Users\\Dev\\AppData\\Roaming\\PNY Assistant\\models', drive: C },
       { id: 'comfyModels', path: 'C:\\Users\\Dev\\ComfyUI\\models', drive: C },
       { id: 'gallery', path: 'C:\\Users\\Dev\\ComfyUI\\output', drive: C },
-      { id: 'runtime', path: 'C:\\Users\\Dev\\AppData\\Local\\lu-labs', drive: C },
+      { id: 'runtime', path: 'C:\\Users\\Dev\\AppData\\Local\\pny-labs', drive: C },
     ],
   }
 }
@@ -55,14 +55,14 @@ function freshStatus(): StorageStatus {
 function freshPlan(): StoragePlan {
   const tree = (files: number, bytes: number) => ({ files, bytes, crossBytes: bytes, sameVolume: false, conflicts: 0 })
   return {
-    root: 'D:\\LU', modelsDir: 'D:\\LU\\Models', galleryDir: 'D:\\LU\\Gallery', runtimeDir: 'D:\\LU\\Runtime',
+    root: 'D:\\PNY', modelsDir: 'D:\\PNY\\Models', galleryDir: 'D:\\PNY\\Gallery', runtimeDir: 'D:\\PNY\\Runtime',
     drive: D, enoughSpace: true, blocker: null, stops: ['ComfyUI'], crossBytes: 64 * GB,
     shared: false, sharedWith: [],
     items: [
-      { id: 'luEngine', group: 'models', from: 'C:\\Users\\Dev\\AppData\\Roaming\\Locally Uncensored\\models', to: 'D:\\LU\\Models', plan: tree(2, 10 * GB) },
-      { id: 'comfy:checkpoints', group: 'comfyModels', from: 'C:\\Users\\Dev\\ComfyUI\\models\\checkpoints', to: 'D:\\LU\\Models\\checkpoints', plan: { ...tree(3, 40 * GB), conflicts: 1 } },
-      { id: 'gallery', group: 'gallery', from: 'C:\\Users\\Dev\\ComfyUI\\output', to: 'D:\\LU\\Gallery', plan: tree(120, 4 * GB) },
-      { id: 'runtime:voice', group: 'runtime', from: 'C:\\Users\\Dev\\AppData\\Local\\lu-labs\\voice', to: 'D:\\LU\\Runtime\\voice', plan: { ...tree(1, 10 * GB), sameVolume: false } },
+      { id: 'pnyEngine', group: 'models', from: 'C:\\Users\\Dev\\AppData\\Roaming\\PNY Assistant\\models', to: 'D:\\PNY\\Models', plan: tree(2, 10 * GB) },
+      { id: 'comfy:checkpoints', group: 'comfyModels', from: 'C:\\Users\\Dev\\ComfyUI\\models\\checkpoints', to: 'D:\\PNY\\Models\\checkpoints', plan: { ...tree(3, 40 * GB), conflicts: 1 } },
+      { id: 'gallery', group: 'gallery', from: 'C:\\Users\\Dev\\ComfyUI\\output', to: 'D:\\PNY\\Gallery', plan: tree(120, 4 * GB) },
+      { id: 'runtime:voice', group: 'runtime', from: 'C:\\Users\\Dev\\AppData\\Local\\pny-labs\\voice', to: 'D:\\PNY\\Runtime\\voice', plan: { ...tree(1, 10 * GB), sameVolume: false } },
     ],
   }
 }
@@ -70,12 +70,12 @@ function freshPlan(): StoragePlan {
 function freshApplied(): StorageApplied {
   const report = (movedFiles: number, movedBytes: number) => ({ movedFiles, movedBytes, kept: 0, failed: [], failedCount: 0, cancelled: false })
   return {
-    root: 'D:\\LU', modelsDir: 'D:\\LU\\Models', galleryDir: 'D:\\LU\\Gallery', runtimeDir: 'D:\\LU\\Runtime',
+    root: 'D:\\PNY', modelsDir: 'D:\\PNY\\Models', galleryDir: 'D:\\PNY\\Gallery', runtimeDir: 'D:\\PNY\\Runtime',
     moved: [
-      { id: 'luEngine', group: 'models', from: '', to: '', report: report(2, 10 * GB) },
+      { id: 'pnyEngine', group: 'models', from: '', to: '', report: report(2, 10 * GB) },
       { id: 'comfy:checkpoints', group: 'comfyModels', from: '', to: '', report: { ...report(2, 30 * GB), kept: 1 } },
     ],
-    runtime: [{ kind: 'voice', from: 'C:\\x\\voice', to: 'D:\\LU\\Runtime\\voice', status: 'moved', detail: '' }],
+    runtime: [{ kind: 'voice', from: 'C:\\x\\voice', to: 'D:\\PNY\\Runtime\\voice', status: 'moved', detail: '' }],
     stopped: ['ComfyUI'], cancelled: false,
   }
 }
@@ -86,7 +86,7 @@ const cmds = () => calls.map((c) => c.cmd)
 async function checked() {
   render(createElement(StorageFolderSetting))
   await waitFor(() => expect(screen.getByTestId('storage-places')).toBeTruthy())
-  fireEvent.change(field(), { target: { value: 'D:\\LU' } })
+  fireEvent.change(field(), { target: { value: 'D:\\PNY' } })
   fireEvent.click(screen.getByTestId('storage-check'))
   await waitFor(() => expect(screen.getByTestId('storage-plan')).toBeTruthy())
 }
@@ -112,8 +112,8 @@ describe('Settings, Storage folder', () => {
   it('Check shows the plan and changes nothing', async () => {
     await checked()
     expect(cmds()).toEqual(['storage_status', 'storage_plan'])
-    expect(screen.getByText('Models: D:\\LU\\Models')).toBeTruthy()
-    expect(screen.getByText('Gallery: D:\\LU\\Gallery')).toBeTruthy()
+    expect(screen.getByText('Models: D:\\PNY\\Models')).toBeTruthy()
+    expect(screen.getByText('Gallery: D:\\PNY\\Gallery')).toBeTruthy()
     // Every part, with how it moves and what stays in both places.
     expect(screen.getAllByText(/copied to the new drive, checked, then removed from the old one/).length).toBe(3)
     expect(screen.getByText(/1 file is already in the new folder and stay/)).toBeTruthy()
@@ -125,9 +125,9 @@ describe('Settings, Storage folder', () => {
     fireEvent.click(screen.getByTestId('storage-use'))
     await waitFor(() => expect(screen.getByTestId('storage-report')).toBeTruthy())
     const call = calls.find((c) => c.cmd === 'storage_apply')!
-    expect(call.args).toEqual({ root: 'D:\\LU', moveFiles: false, skip: [], shared: false })
-    expect(useSettingsStore.getState().settings.hfDownloadPathOverride).toBe('D:\\LU\\Models')
-    expect(calls.find((c) => c.cmd === 'sync_custom_model_paths')?.args).toEqual({ dir: 'D:\\LU\\Models' })
+    expect(call.args).toEqual({ root: 'D:\\PNY', moveFiles: false, skip: [], shared: false })
+    expect(useSettingsStore.getState().settings.hfDownloadPathOverride).toBe('D:\\PNY\\Models')
+    expect(calls.find((c) => c.cmd === 'sync_custom_model_paths')?.args).toEqual({ dir: 'D:\\PNY\\Models' })
   })
 
   it('a move asks first, says what it does, and sends the parts that are unticked', async () => {
@@ -136,24 +136,24 @@ describe('Settings, Storage folder', () => {
     fireEvent.click(screen.getByTestId('storage-move'))
     expect(cmds()).not.toContain('storage_apply')
     const confirm = screen.getByTestId('storage-confirm').textContent ?? ''
-    expect(confirm).toContain('LU stops ComfyUI first')
+    expect(confirm).toContain('PNY stops ComfyUI first')
     expect(confirm).toContain('never replaced')
     expect(confirm).toContain('Nothing else is deleted')
     expect(confirm).toContain('Recycle Bin')
     fireEvent.click(screen.getByTestId('storage-move-now'))
     await waitFor(() => expect(screen.getByTestId('storage-report')).toBeTruthy())
-    expect(calls.find((c) => c.cmd === 'storage_apply')!.args).toEqual({ root: 'D:\\LU', moveFiles: true, skip: ['gallery'], shared: false })
+    expect(calls.find((c) => c.cmd === 'storage_apply')!.args).toEqual({ root: 'D:\\PNY', moveFiles: true, skip: ['gallery'], shared: false })
     const report = screen.getByTestId('storage-report').textContent ?? ''
     expect(report).toContain('LU Engine models: 2 files moved (10.0 GB).')
     expect(report).toContain('1 file was already there and stays in both places')
-    expect(report).toContain('Voice engine: moved to D:\\LU\\Runtime\\voice.')
+    expect(report).toContain('Voice engine: moved to D:\\PNY\\Runtime\\voice.')
     expect(report).toContain('ComfyUI starts again the next time you use it.')
   })
 
   it('too little space: the move cannot start, new files only still can', async () => {
     plan = { ...freshPlan(), drive: { ...D, free: 30 * GB } }
     await checked()
-    expect(screen.getByText(/That is not enough, so LU moves nothing/)).toBeTruthy()
+    expect(screen.getByText(/That is not enough, so PNY moves nothing/)).toBeTruthy()
     expect((screen.getByTestId('storage-move') as HTMLButtonElement).disabled).toBe(true)
     expect((screen.getByTestId('storage-use') as HTMLButtonElement).disabled).toBe(false)
     // Unticking the big parts brings it under the line.
@@ -172,28 +172,28 @@ describe('Settings, Storage folder', () => {
   it('a refused folder says why and keeps the typed path', async () => {
     const { backendCall } = await import('../../../api/backend')
     vi.mocked(backendCall).mockImplementationOnce(async () => status)
-    vi.mocked(backendCall).mockImplementationOnce(async () => { throw '"LU" is not a full path. Use one that starts at the drive, for example D:\\LU.' })
+    vi.mocked(backendCall).mockImplementationOnce(async () => { throw '"PNY" is not a full path. Use one that starts at the drive, for example D:\\PNY.' })
     render(createElement(StorageFolderSetting))
     await waitFor(() => expect(screen.getByTestId('storage-places')).toBeTruthy())
-    fireEvent.change(field(), { target: { value: 'LU' } })
+    fireEvent.change(field(), { target: { value: 'PNY' } })
     fireEvent.click(screen.getByTestId('storage-check'))
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('not a full path'))
-    expect(field().value).toBe('LU')
+    expect(field().value).toBe('PNY')
   })
 })
 
 describe('W69: one folder for several computers', () => {
   it('the switch asks for a shared plan, and the plan keeps Python and voice on this computer', async () => {
     await checked()
-    expect(calls.find((c) => c.cmd === 'storage_plan')?.args).toEqual({ root: 'D:\\LU', shared: false })
-    plan = { ...freshPlan(), shared: true, items: freshPlan().items.filter((i) => i.group !== 'runtime'), galleryDir: 'D:\\LU\\Gallery\\LAPTOP-ab12cd' }
+    expect(calls.find((c) => c.cmd === 'storage_plan')?.args).toEqual({ root: 'D:\\PNY', shared: false })
+    plan = { ...freshPlan(), shared: true, items: freshPlan().items.filter((i) => i.group !== 'runtime'), galleryDir: 'D:\\PNY\\Gallery\\LAPTOP-ab12cd' }
     fireEvent.click(screen.getByTestId('storage-shared').querySelector('input')!)
     await waitFor(() => expect(screen.getByText('Voice engine and Python: stay on this computer')).toBeTruthy())
-    expect(calls.filter((c) => c.cmd === 'storage_plan').pop()?.args).toEqual({ root: 'D:\\LU', shared: true })
-    expect(screen.getByText('Gallery: D:\\LU\\Gallery\\LAPTOP-ab12cd')).toBeTruthy()
+    expect(calls.filter((c) => c.cmd === 'storage_plan').pop()?.args).toEqual({ root: 'D:\\PNY', shared: true })
+    expect(screen.getByText('Gallery: D:\\PNY\\Gallery\\LAPTOP-ab12cd')).toBeTruthy()
     fireEvent.click(screen.getByTestId('storage-use'))
     await waitFor(() => expect(screen.getByTestId('storage-report')).toBeTruthy())
-    expect(calls.find((c) => c.cmd === 'storage_apply')?.args).toEqual({ root: 'D:\\LU', moveFiles: false, skip: [], shared: true })
+    expect(calls.find((c) => c.cmd === 'storage_apply')?.args).toEqual({ root: 'D:\\PNY', moveFiles: false, skip: [], shared: true })
   })
 
   it('other computers found in the folder turn it on and are named', async () => {

@@ -12,10 +12,10 @@ import { openCharacterAction } from './support/character-hub'
  * ceiling (`max_credits`): without a ceiling the server starts only what the
  * catalog figure covers.
  *
- * Run: CI=1 LU_E2E_PORT=5601 npx playwright test e2e/create-length-price.spec.ts
+ * Run: CI=1 PNY_E2E_PORT=5601 npx playwright test e2e/create-length-price.spec.ts
  */
 
-const OUT = process.env.LU_E2E_SHOT_DIR
+const OUT = process.env.PNY_E2E_SHOT_DIR
 
 async function boot(page: Page, lengthCatalog: boolean) {
   await page.addInitScript(tauriMockInit, { assistantReply: DEFAULT_ASSISTANT_REPLY, modelName: DEFAULT_MODEL_NAME })

@@ -30,7 +30,7 @@ export async function refreshLocalShelves(): Promise<void> {
 export function CharacterUseLocally({ lora }: { lora: CloudLora }) {
   const [progress, setProgress] = useState<LoraDownloadProgress | null>(null)
   const [running, setRunning] = useState<AbortController | null>(null)
-  // A short line next to the buttons. Failures and a file LU cannot vouch
+  // A short line next to the buttons. Failures and a file PNY cannot vouch
   // for go to the red bar of the Create surface, like a failed download.
   const [note, setNote] = useState<{ text: string; title?: string } | null>(null)
   const busy = progress !== null

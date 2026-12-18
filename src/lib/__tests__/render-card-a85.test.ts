@@ -10,10 +10,10 @@ import { isRenderCard, noRenderCardLine } from '../render-card'
 describe('A85: no graphics card to render on', () => {
   it('only the graphics of an Intel processor: the list says what that means', () => {
     const line = noRenderCardLine([{ vendor: 'intel', name: 'Intel(R) UHD Graphics 770' }])
-    expect(line).toBe('No graphics card LU can render on was found (only Intel(R) UHD Graphics 770, which shares the system memory). Create runs images and video on the processor: many times slower, and each model has to fit into system memory, where it takes about twice its file size. Local 3D needs a graphics card.')
+    expect(line).toBe('No graphics card PNY can render on was found (only Intel(R) UHD Graphics 770, which shares the system memory). Create runs images and video on the processor: many times slower, and each model has to fit into system memory, where it takes about twice its file size. Local 3D needs a graphics card.')
   })
   it('nothing found at all says so too', () => {
-    expect(noRenderCardLine([])).toMatch(/^No graphics card LU can render on was found\. Create runs/)
+    expect(noRenderCardLine([])).toMatch(/^No graphics card PNY can render on was found\. Create runs/)
   })
   it('the graphics part of a Ryzen processor is no render card either', () => {
     expect(isRenderCard({ vendor: 'amd', name: 'AMD Radeon(TM) Graphics' })).toBe(false)

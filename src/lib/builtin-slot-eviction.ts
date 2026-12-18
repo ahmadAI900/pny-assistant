@@ -6,10 +6,10 @@
  * (2026-08-30, ergebnis-r1213-nachmessung.md):
  *
  *   "Der eingebaute Motor laeuft weiter, waehrend ein fremder Anbieter den
- *    Slot haelt. Nach dem Anlegen von Jan blieb lu-llama-server.exe PID 7516
+ *    Slot haelt. Nach dem Anlegen von Jan blieb pny-llama-server.exe PID 7516
  *    am Leben, samt geladenem Modell im Speicher. Erst ein App-Neustart
  *    raeumt ihn weg: nach dem Neustart mit Jan im Slot startete gar kein
- *    lu-llama-server mehr."
+ *    pny-llama-server mehr."
  *
  * The same shape as round 7's close-to-tray finding, one door further along:
  * the app agrees the engine has nothing left to do, and the model sits in
@@ -17,7 +17,7 @@
  * mis-click costs nothing, then the engine lets its model go.
  *
  * The trigger is narrow on purpose. Only a slot the app's OWN engine was
- * holding can leave a `lu-llama-server` behind, so only that transition fires:
+ * holding can leave a `pny-llama-server` behind, so only that transition fires:
  * LM Studio replacing Jan frees nothing of ours and must not evict anybody's
  * Ollama residents for nothing.
  *

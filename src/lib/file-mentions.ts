@@ -301,7 +301,7 @@ export function mentionSecretReason(entry: Pick<MentionEntry, 'rel' | 'abs'>): s
 }
 
 export function secretMentionNote(rel: string, why: string): string {
-  return `${rel} stays private: it holds ${why}. LU never sends secret files to a model.`
+  return `${rel} stays private: it holds ${why}. PNY never sends secret files to a model.`
 }
 
 export function binaryMentionNote(rel: string): string {

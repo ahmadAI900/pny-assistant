@@ -4,7 +4,7 @@
  * P11, David aus dem Testbau (30.10.2026): wohin "Get" ein Chatmodell laedt,
  * entschied resolveTextDownloadTarget nach dem aktiven Chatmodell, und der
  * Nutzer sah es nirgends. Mit einem Ollama-Modell im Chat landete ein GGUF in
- * Ollama, und der Neuron tweaker, der nur LU-Engine-Dateien liest, kannte es
+ * Ollama, und der Neuron tweaker, der nur PNY-Engine-Dateien liest, kannte es
  * nie.
  *
  * Am gerenderten Discover: das Ziel steht ueber der Liste und am Get-Knopf,
@@ -40,7 +40,7 @@ vi.mock('../../../api/comfyui', async (importOriginal) => ({
 vi.mock('../../../api/discover', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../../api/discover')>()),
   resolveHfGgufFiles: vi.fn(async () => null),
-  luEngineDownloadDir: vi.fn(async () => '/lu/models'),
+  pnyEngineDownloadDir: vi.fn(async () => '/pny/models'),
   detectProviderModelPath: vi.fn(async () => '/lmstudio/models'),
   checkDownloadSpace: vi.fn(async () => null),
 }))
@@ -56,7 +56,7 @@ vi.mock('../../../lib/hardware', async (importOriginal) => ({
   getTotalRamGb: vi.fn(async () => 64),
 }))
 vi.mock('../CivitaiSearchPanel', () => ({ CivitaiSearchPanel: () => null }))
-vi.mock('../../chat/LuEngineSwitchBar', () => ({ LuEngineSwitchBar: () => null }))
+vi.mock('../../chat/PnyEngineSwitchBar', () => ({ PnyEngineSwitchBar: () => null }))
 
 import { DiscoverModels } from '../DiscoverModels'
 import { useModelStore } from '../../../stores/modelStore'
@@ -104,7 +104,7 @@ describe('Get says where a chat model goes', () => {
     const get = gets().find((b) => /→ LU Engine$/.test(b.textContent ?? ''))!
     expect(get).toBeTruthy()
     fireEvent.click(get)
-    await waitFor(() => expect(started).toEqual([{ dir: '/lu/models' }]))
+    await waitFor(() => expect(started).toEqual([{ dir: '/pny/models' }]))
     expect(pullModel).not.toHaveBeenCalled()
     expect(setActiveModel).not.toHaveBeenCalled()
     expect(useModelStore.getState().activeModel).toBe('llama3:8b')

@@ -23,10 +23,10 @@ afterEach(() => cleanup())
 describe('what the last request sent as system prompt', () => {
   it('joins the system messages in order and leaves the rest out', () => {
     expect(sentSystemText([
-      { role: 'system', content: 'You are LU.' },
+      { role: 'system', content: 'You are PNY.' },
       { role: 'user', content: 'hi' },
       { role: 'system', content: 'Today is Thursday.' },
-    ])).toBe('You are LU.\n\nToday is Thursday.')
+    ])).toBe('You are PNY.\n\nToday is Thursday.')
   })
 
   it('an agent step records it through the breakdown it publishes', () => {

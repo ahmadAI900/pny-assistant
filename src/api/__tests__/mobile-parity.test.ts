@@ -47,14 +47,14 @@ const CLIENT = clientSource()
 // ─── The two shell functions, run for real ───
 
 interface MobileChat {
-  mode: 'lu' | 'codex'
+  mode: 'pny' | 'codex'
   caveman: 'off' | keyof typeof CAVEMAN_PROMPTS
   personaId: string
   personaEnabled: boolean
   agentEnabled: boolean
 }
 
-const defaults = (mode: 'lu' | 'codex' = 'lu'): MobileChat => ({
+const defaults = (mode: 'pny' | 'codex' = 'pny'): MobileChat => ({
   mode,
   caveman: 'off',
   personaId: 'unrestricted',
@@ -319,7 +319,7 @@ describe('mobile-parity › buildSystemPrompt (the shipped function)', () => {
       personaId: 'coder',
       personaEnabled: true,
     })
-    expect(out.indexOf(coder.prompt)).toBeLessThan(out.indexOf('autonomous AI agent inside LU'))
+    expect(out.indexOf(coder.prompt)).toBeLessThan(out.indexOf('autonomous AI agent inside PNY'))
   })
 
   it('uses "\\n\\n" as part separator', () => {
@@ -461,8 +461,8 @@ describe('mobile-parity › chat mode semantics', () => {
     expect(createChat).toMatch(/personaEnabled:\s*false/)
   })
 
-  it('a plain lu chat sends no system prompt at all; codex sends its contract', () => {
-    expect(buildPrompt(defaults('lu'))).toBe('')
+  it('a plain pny chat sends no system prompt at all; codex sends its contract', () => {
+    expect(buildPrompt(defaults('pny'))).toBe('')
     expect(buildPrompt(defaults('codex'))).toBe(`${CODEX_PROMPT}\n\nCLOCK`)
   })
 })

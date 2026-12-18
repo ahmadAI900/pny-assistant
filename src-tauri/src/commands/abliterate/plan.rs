@@ -1,7 +1,7 @@
 //! What a refusal-removal run needs, decided before anything is downloaded.
 //!
 //! Pure functions only: where the original weights of a GGUF live, whether
-//! its license lets LU offer the tool, which graphics device can carry the
+//! its license lets PNY offer the tool, which graphics device can carry the
 //! run, and how much memory, disk and time it takes. The numbers are the
 //! ones measured in the A14 prototype (Qwen3-4B on an M5 Pro, 20.10.2026,
 //! KONZEPT-ABLITERATION.md section 1) and scaled by parameter count; the
@@ -10,9 +10,9 @@
 use crate::commands::gguf::GeneralFacts;
 use serde::Serialize;
 
-/// What LU writes into `general.description` of every model it made. The
+/// What PNY writes into `general.description` of every model it made. The
 /// model list reads it for the badge, and the tool refuses to run twice.
-pub const DESCRIPTION_MARK: &str = "Refusals removed in LU";
+pub const DESCRIPTION_MARK: &str = "Refusals removed in PNY";
 
 /// Above this the local tool is not offered (concept: locally up to 14B).
 /// 15 leaves room for models that round their size label down.
@@ -66,7 +66,7 @@ pub struct SourceGuess {
     pub from: &'static str,
 }
 
-/// A few files LU's own catalog offers whose headers carry no usable link.
+/// A few files PNY's own catalog offers whose headers carry no usable link.
 /// The key is the file stem in lower case up to the quantization.
 const KNOWN: &[(&str, &str)] = &[
     ("qwen3-4b-instruct-2507", "Qwen/Qwen3-4B-Instruct-2507"),
@@ -116,7 +116,7 @@ pub fn guess_source(facts: &GeneralFacts, file_stem: &str) -> Option<SourceGuess
     None
 }
 
-/// Did LU make this file?
+/// Did PNY make this file?
 pub fn made_by_lu(facts: &GeneralFacts) -> bool {
     facts.get("general.description").is_some_and(|d| d.starts_with(DESCRIPTION_MARK))
 }
@@ -207,7 +207,7 @@ pub fn license_verdict(id: Option<&str>, license_name: Option<&str>, repo: &str)
     } else {
         (
             license_label(&lc, license_name),
-            "This is not one of the open licenses LU checks for. Read it before you change the \
+            "This is not one of the open licenses PNY checks for. Read it before you change the \
              model; the changed copy carries the same terms.",
         )
     };
@@ -732,8 +732,8 @@ mod tests {
     }
 
     #[test]
-    fn a_file_lu_made_is_recognised() {
-        assert!(made_by_lu(&facts(&[("general.description", "Refusals removed in LU from Qwen/Qwen3-4B")])));
+    fn a_file_pny_made_is_recognised() {
+        assert!(made_by_lu(&facts(&[("general.description", "Refusals removed in PNY from Qwen/Qwen3-4B")])));
         assert!(!made_by_lu(&facts(&[("general.description", "a model")])));
     }
 }

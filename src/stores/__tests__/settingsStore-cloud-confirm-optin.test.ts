@@ -73,7 +73,7 @@ describe('the cloud confirm opt-in reaches existing profiles, not just fresh ins
     expect(codexConfirmEnabled({
       confirmShell: s.codexConfirmShell,
       cloudOptIn: s.codexCloudConfirmOptIn,
-      providerId: 'lu-cloud',
+      providerId: 'pny-cloud',
     })).toBe(false)
   })
 
@@ -87,7 +87,7 @@ describe('the cloud confirm opt-in reaches existing profiles, not just fresh ins
     expect(codexConfirmEnabled({
       confirmShell: false,
       cloudOptIn: s.codexCloudConfirmOptIn,
-      providerId: 'lu-cloud',
+      providerId: 'pny-cloud',
     })).toBe(false)
   })
 

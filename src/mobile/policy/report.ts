@@ -14,9 +14,9 @@
  * (src/dev/store-build-check.ts, durchsicht-mobile M4).
  *
  * Delivery: lu-labs.ai takes reports at POST /api/reports since 14.10.2026
- * (the release builds set VITE_LU_REPORT_URL=https://lu-labs.ai/api/reports;
+ * (the release builds set VITE_PNY_REPORT_URL=https://lu-labs.ai/api/reports;
  * the form is held by policy/__tests__/report-server-form.test.ts). The
- * address comes from the Vite variable VITE_LU_REPORT_URL. While it is not
+ * address comes from the Vite variable VITE_PNY_REPORT_URL. While it is not
  * set nothing leaves the phone and every report waits in the queue. Once it
  * is set, the queue is sent at start, on return and when the network is
  * back. No sign in is needed and no account is attached.
@@ -65,7 +65,7 @@ export type TransportAnswer = 'sent' | 'keep' | 'drop'
 export type ReportTransport = (report: QueuedReport) => Promise<TransportAnswer>
 
 export const REPORT_SHEET = 'report'
-export const REPORT_QUEUE_KEY = 'lu-mobile-report-queue'
+export const REPORT_QUEUE_KEY = 'pny-mobile-report-queue'
 export const REPORT_QUEUE_MAX = 50
 export const REPORT_EXCERPT_MAX = 500
 export const REPORT_NOTE_MAX = 500
@@ -126,7 +126,7 @@ function saveQueue(queue: QueuedReport[]): boolean {
 export function reportEndpoint(): string | null {
   let raw: unknown
   try {
-    raw = import.meta.env.VITE_LU_REPORT_URL
+    raw = import.meta.env.VITE_PNY_REPORT_URL
   } catch {
     raw = undefined
   }

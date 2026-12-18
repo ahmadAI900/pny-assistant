@@ -54,7 +54,7 @@ function lies(intent: CreateIntent) {
   useCreateStore.getState().setIntent(intent)
   render(<ModelChip />)
   fireEvent.click(screen.getByRole('button'))
-  const liste = document.querySelector('.lu-elevated') as HTMLElement | null
+  const liste = document.querySelector('.pny-elevated') as HTMLElement | null
   if (!liste) throw new Error('Liste nicht offen')
   const zeilen = Array.from(liste.querySelectorAll('button')).map((b) => ({
     name: (b.querySelector('.truncate')?.textContent ?? '').trim(),
@@ -63,7 +63,7 @@ function lies(intent: CreateIntent) {
     familie: Array.from(b.querySelectorAll('span')).some((s) => s.textContent === 'Open family'),
   }))
   // Die Gruppenkoepfe in ihrer Reihenfolge, je mit Name und Anzahl.
-  const koepfe = Array.from(liste.querySelectorAll('.lu-picker-head')).map((k) => ({
+  const koepfe = Array.from(liste.querySelectorAll('.pny-picker-head')).map((k) => ({
     name: k.querySelector('b')?.textContent ?? '',
     anzahl: Number(k.querySelector('.n')?.textContent),
   }))
@@ -118,7 +118,7 @@ describe('der Bildwaehler (neuer Server)', () => {
     expect(zeilen.slice(-aelter.length).map((z) => z.name)).toEqual(aelter)
     expect(kopf).toBeTruthy()
     const ersteAlte = zeilen[zeilen.length - aelter.length].name
-    const knoepfe = Array.from(document.querySelectorAll('.lu-elevated button'))
+    const knoepfe = Array.from(document.querySelectorAll('.pny-elevated button'))
     const mitKopf = knoepfe.filter((b) => b.previousElementSibling?.querySelector('b')?.textContent === OLDER_GROUP)
     expect(mitKopf).toHaveLength(1)
     expect(mitKopf[0].querySelector('.truncate')?.textContent).toBe(ersteAlte)
@@ -126,18 +126,18 @@ describe('der Bildwaehler (neuer Server)', () => {
 
   it('der Kopf ist die eine Zeile der Modellauswahl im Chat, die Zeile ihre Zeile', () => {
     const { liste } = lies('image')
-    expect(liste.className).toContain('lu-picker')
-    expect(liste.querySelectorAll('.lu-picker-head').length).toBeGreaterThan(2)
+    expect(liste.className).toContain('pny-picker')
+    expect(liste.querySelectorAll('.pny-picker-head').length).toBeGreaterThan(2)
     const knoepfe = Array.from(liste.querySelectorAll('button'))
-    for (const b of knoepfe) expect(b.className).toContain('lu-picker-row')
+    for (const b of knoepfe) expect(b.className).toContain('pny-picker-row')
     // Die gewaehlte Zeile sagt es einer Bedienhilfe, genau eine.
     expect(knoepfe.filter((b) => b.getAttribute('aria-selected') === 'true')).toHaveLength(1)
     // Marken im Etiketten-Stil, "Best" im einen Akzent.
     const best = Array.from(liste.querySelectorAll('span')).find((x) => x.textContent === 'Best')!
-    expect(best.className).toContain('lu-picker-tag')
+    expect(best.className).toContain('pny-picker-tag')
     expect(best.className).toContain('is-accent')
     const offen = Array.from(liste.querySelectorAll('span')).find((x) => x.textContent === 'Open weights')!
-    expect(offen.className).toContain('lu-picker-tag')
+    expect(offen.className).toContain('pny-picker-tag')
     expect(offen.className).not.toContain('is-accent')
   })
 

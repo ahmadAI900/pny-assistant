@@ -4,9 +4,9 @@
  * characters. Not one request leaves the machine and nothing is charged.
  *
  * Run it in the foreground:
- *   LU_E2E_PORT=5373 npx playwright test --project=mobile create
+ *   PNY_E2E_PORT=5373 npx playwright test --project=mobile create
  * Screenshots (they write into the repo, so they are opt in):
- *   LU_MOBILE_SHOTS=1 LU_E2E_PORT=5373 npx playwright test --project=mobile create -g screenshots
+ *   PNY_MOBILE_SHOTS=1 PNY_E2E_PORT=5373 npx playwright test --project=mobile create -g screenshots
  */
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -453,17 +453,17 @@ async function seed(page: Page, cloud: Cloud, options: SeedOptions = {}): Promis
           for (const f of data.files ?? []) w.__shared.push({ name: f.name, type: f.type, size: f.size })
         },
       })
-      if (localStorage.getItem('lu-e2e-seeded')) return
-      localStorage.setItem('lu-e2e-seeded', '1')
+      if (localStorage.getItem('pny-e2e-seeded')) return
+      localStorage.setItem('pny-e2e-seeded', '1')
       if (o.signedIn) {
         localStorage.setItem(
-          'lu-cloud-session',
+          'pny-cloud-session',
           JSON.stringify({ access_token: 'e2e-access-token', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: 'e2e-refresh-token', user: o.user }),
         )
       }
       localStorage.setItem('chat-settings', JSON.stringify({ state: { settings: { appMode: o.appMode, ...(o.teasers ? {} : { cloudTeasersEnabled: false }) }, personas: [] }, version: 21 }))
-      if (o.consent) localStorage.setItem('lu-mobile-ai-consent', JSON.stringify({ v: 2, agreedAt: new Date().toISOString() }))
-      if (o.retentionSeen) localStorage.setItem('lu_cloud_notice', JSON.stringify({ state: { retentionNoticeSeen: true }, version: 0 }))
+      if (o.consent) localStorage.setItem('pny-mobile-ai-consent', JSON.stringify({ v: 2, agreedAt: new Date().toISOString() }))
+      if (o.retentionSeen) localStorage.setItem('pny_cloud_notice', JSON.stringify({ state: { retentionNoticeSeen: true }, version: 0 }))
     },
     { signedIn: cloud.signedIn, user: USER, appMode: options.appMode ?? 'cloud', consent: options.consent !== false, retentionSeen: options.retentionSeen !== false, teasers: options.teasers !== false },
   )
@@ -543,7 +543,7 @@ async function expectResult(page: Page, kind: 'image' | 'video' | 'audio'): Prom
 
 async function galleryCount(page: Page): Promise<number> {
   return page.evaluate(() => {
-    const raw = localStorage.getItem('create-store') ?? localStorage.getItem('lu-create') ?? ''
+    const raw = localStorage.getItem('create-store') ?? localStorage.getItem('pny-create') ?? ''
     try {
       return (JSON.parse(raw) as { state: { gallery: unknown[] } }).state.gallery.length
     } catch {
@@ -605,12 +605,12 @@ async function draftOnDisk(page: Page): Promise<{ prompt: string; intent: string
   return page.evaluate(async () => {
     let words: { prompt?: string; intent?: string } = {}
     try {
-      words = JSON.parse(localStorage.getItem('lu-create-draft') ?? '{}')
+      words = JSON.parse(localStorage.getItem('pny-create-draft') ?? '{}')
     } catch {
       words = {}
     }
     const files = await new Promise<string[]>((resolve) => {
-      const open = indexedDB.open('lu-create-draft', 1)
+      const open = indexedDB.open('pny-create-draft', 1)
       open.onupgradeneeded = () => open.result.createObjectStore('files', { keyPath: 'slot' })
       open.onerror = () => resolve([])
       open.onsuccess = () => {
@@ -1637,7 +1637,7 @@ for (const size of SIZES) {
       await run(page)
       await expectResult(page, 'image')
       const [download] = await Promise.all([page.waitForEvent('download'), tid(page, 'm-create-result-save').tap()])
-      expect(download.suggestedFilename()).toMatch(/^lu-\d{8}-\d{4}-\w+\.png$/)
+      expect(download.suggestedFilename()).toMatch(/^pny-\d{8}-\d{4}-\w+\.png$/)
       await expect(tid(page, 'm-toast-create-saved')).toBeVisible()
       await tid(page, 'm-create-result-share').tap()
       await expect.poll(() => page.evaluate(() => (window as unknown as { __shared: { name: string; type: string; size: number }[] }).__shared)).toHaveLength(1)
@@ -1891,7 +1891,7 @@ for (const size of SIZES) {
       await typePrompt(page, 'reportable')
       await run(page)
       await expectResult(page, 'image')
-      const reports = () => page.evaluate(() => JSON.parse(localStorage.getItem('lu-mobile-report-queue') ?? '[]') as { kind: string; contentId: string; model: string; source: string }[])
+      const reports = () => page.evaluate(() => JSON.parse(localStorage.getItem('pny-mobile-report-queue') ?? '[]') as { kind: string; contentId: string; model: string; source: string }[])
       /** The report sheet of the scaffold: pick a reason, send. */
       const sendReport = async () => {
         await expect(tid(page, 'm-sheet-report')).toBeVisible()
@@ -1943,7 +1943,7 @@ for (const size of SIZES) {
       await page.locator('[data-testid^="m-report-reason-"]').first().tap()
       await tid(page, 'm-report-send').tap()
       await expect(tid(page, 'm-sheet-report')).toHaveCount(0)
-      const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('lu-mobile-report-queue') ?? '[]') as { kind: string }[])
+      const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('pny-mobile-report-queue') ?? '[]') as { kind: string }[])
       expect(stored.map((r) => r.kind)).toEqual(['audio'])
     })
 
@@ -2452,8 +2452,8 @@ for (const size of SIZES) {
     })
 
     // D-VW (check of package 17 on Android): after a phase with a full phone the web view refuses every write to
-    // IndexedDB until LU restarts. Saving a character then said the words of the engine; now it says what helps.
-    test('a character that IndexedDB refuses says that LU needs a restart', async ({ page }) => {
+    // IndexedDB until PNY restarts. Saving a character then said the words of the engine; now it says what helps.
+    test('a character that IndexedDB refuses says that PNY needs a restart', async ({ page }) => {
       const cloud = new Cloud()
       await openCreate(page, cloud)
       await typePrompt(page, 'a knight')
@@ -2467,13 +2467,13 @@ for (const size of SIZES) {
       await page.evaluate(() => {
         const original = IDBDatabase.prototype.transaction
         IDBDatabase.prototype.transaction = function (this: IDBDatabase, ...args: Parameters<IDBDatabase['transaction']>) {
-          if (this.name === 'lu-saved-characters') throw new DOMException("Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.", 'InvalidStateError')
+          if (this.name === 'pny-saved-characters') throw new DOMException("Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing.", 'InvalidStateError')
           return original.apply(this, args)
         } as IDBDatabase['transaction']
       })
       await tid(page, 'm-create-save-character-name').fill('Sir Test')
       await tid(page, 'm-create-save-character-save').tap()
-      await expect(tid(page, 'm-create-save-character-error')).toContainText('LU could not save the character. LU needs a restart before it can save again.')
+      await expect(tid(page, 'm-create-save-character-error')).toContainText('PNY could not save the character. PNY needs a restart before it can save again.')
       await expect(tid(page, 'm-toast-create-character-saved')).toHaveCount(0)
     })
 
@@ -3233,7 +3233,7 @@ for (const size of SIZES) {
       await expectLayout(page, 'save: no storage')
       await expect(tid(page, 'm-toast-create-save-storage')).toHaveCount(0, { timeout: 15_000 })
 
-      // Photos is not allowed for LU.
+      // Photos is not allowed for PNY.
       await installBridge(page, 'denied')
       await tid(page, 'm-create-result-save').tap()
       await expect(tid(page, 'm-toast-create-save-denied')).toContainText('system settings')
@@ -3568,7 +3568,7 @@ const SHOT_VARIANTS = [
 ] as const
 
 test.describe('create screenshots', () => {
-  test.skip(!process.env.LU_MOBILE_SHOTS, 'set LU_MOBILE_SHOTS=1 to write the screenshots')
+  test.skip(!process.env.PNY_MOBILE_SHOTS, 'set PNY_MOBILE_SHOTS=1 to write the screenshots')
   test.use({ deviceScaleFactor: 1 })
 
   for (const v of SHOT_VARIANTS) {
@@ -3909,9 +3909,9 @@ test.describe('create fits on one screen (round 45)', () => {
 
   // The numbers and pictures of round 45 (mobile-docs/r45). Opt in, it writes into the repo.
   test('measure and photograph every tool', async ({ browser }) => {
-    test.skip(!process.env.LU_R45_MEASURE, 'set LU_R45_MEASURE=vorher or nachher to write the numbers and pictures')
+    test.skip(!process.env.PNY_R45_MEASURE, 'set PNY_R45_MEASURE=vorher or nachher to write the numbers and pictures')
     test.setTimeout(600_000)
-    const label = process.env.LU_R45_MEASURE ?? 'nachher'
+    const label = process.env.PNY_R45_MEASURE ?? 'nachher'
     const rows: Record<string, unknown>[] = []
     const views = [
       { w: 412, h: 915, fs: 100 },
@@ -3953,7 +3953,7 @@ test.describe('create fits on one screen (round 45)', () => {
 // Customer mail of 30.10. (package M1, 3.0.9): "the keyboard keeps closing" on Create, Android. Android shrinks the
 // window by the keyboard (adjustResize, MainActivity pads by the IME inset), which the viewport below does too. Below
 // 30 text units of height Create went to one scrolling column, the prompt field was built anew in it, lost the focus,
-// and Android took the keyboard away. Screenshots for the report: LU_M1_SHOTS=<folder>.
+// and Android took the keyboard away. Screenshots for the report: PNY_M1_SHOTS=<folder>.
 test.describe('the keyboard stays open on Create (M1)', () => {
   for (const v of [
     { name: '360x740', w: 360, h: 740, kb: 300, fs: 100 },
@@ -3969,7 +3969,7 @@ test.describe('the keyboard stays open on Create (M1)', () => {
         await prompt.tap()
         await page.keyboard.type('a cat')
         await prompt.evaluate((n) => ((n as HTMLElement & { m1?: boolean }).m1 = true))
-        const shots = process.env.LU_M1_SHOTS
+        const shots = process.env.PNY_M1_SHOTS
         const slug = `${v.name.replace(/\s+/g, '-')}-${tool}`
         if (shots) await page.screenshot({ path: path.join(shots, `${slug}-1-tastatur-zu.png`) })
 
@@ -4044,7 +4044,7 @@ async function serveThreeDRegistry(page: Page): Promise<void> {
   await page.route(/\/src\/lib\/render\/provider-schemas\.json(\?.*)?$/, (route) => route.fulfill(asModule(schemas)))
 }
 
-const SHOTS_3D = process.env.LU_3D_SHOTS ?? ''
+const SHOTS_3D = process.env.PNY_3D_SHOTS ?? ''
 
 test.describe('3D on the phone', () => {
   test('the tool is only there when the catalog lists a 3D model', async ({ page }) => {
@@ -4176,7 +4176,7 @@ test.describe('3D on the phone', () => {
 // fits the narrower side of the screen. What the view says when there is no
 // model is the truth: an old link is signed again, "expired" only when the
 // cloud copy is gone, no network is "try again".
-// LU_3D_GLB names a real model to show instead of the cube.
+// PNY_3D_GLB names a real model to show instead of the cube.
 test.describe('the 3D view on the phone (3.1.4)', () => {
   test.use({ actionTimeout: 20_000 })
   for (const theme of ['dark', 'light'] as const) {
@@ -4198,7 +4198,7 @@ test.describe('the 3D view on the phone (3.1.4)', () => {
       await serveThreeDRegistry(page)
       const cloud = new Cloud()
       cloud.models = [...CATALOG_MODELS, ...threeDCatalogEntries()]
-      if (process.env.LU_3D_GLB) cloud.resultGlb = readFileSync(process.env.LU_3D_GLB)
+      if (process.env.PNY_3D_GLB) cloud.resultGlb = readFileSync(process.env.PNY_3D_GLB)
       await openCreate(page, cloud, { theme })
       await chooseTool(page, '3d')
       await tid(page, 'm-create-3d-way-text').tap()

@@ -1,6 +1,6 @@
 /**
  * A42 / GitHub Discussion #258 (and A35 on Discord): a model of an
- * additional OpenAI-compatible provider (LM Studio on :1234 next to the LU
+ * additional OpenAI-compatible provider (LM Studio on :1234 next to the PNY
  * Engine) was sent to the LU Engine by voice, because the voice brain read
  * the fixed OpenAI slot. Typed chat used the right entry. Voice now does too.
  *

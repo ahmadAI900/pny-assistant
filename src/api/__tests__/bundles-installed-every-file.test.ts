@@ -15,7 +15,7 @@
  * the same wan_2.1_vae, so one neighbour that installed cleanly leaves those
  * two listed for good. A bundle whose own main model ComfyUI cannot serve then
  * passed the gate on somebody else's file, and the gate that was built for
- * exactly this (a user: LU and ComfyUI reading different model folders)
+ * exactly this (a user: PNY and ComfyUI reading different model folders)
  * could never fire for a Wan bundle at all.
  *
  * The engine state below is the real one behind the screenshot: the .gguf is on

@@ -24,7 +24,7 @@ use tracing::info;
 ///
 /// Two things were missing without it.
 ///
-/// Cancel killed only the process LU itself spawned. `Child::kill()` signals
+/// Cancel killed only the process PNY itself spawned. `Child::kill()` signals
 /// `pip` and nothing else, so the tree pip forks — `setup.py`, `ninja`, a full
 /// compiler run for a source wheel — kept the disk and the CPU busy long after
 /// the panel said "cancelled", which on the 100%-utilisation drives from Bug
@@ -92,7 +92,7 @@ pub fn kill_installer_children() -> usize {
 /// same sentinel `pip` and `env_check` already return, so callers catch a
 /// cancel the way they always did. Any other `Err` is the wait itself failing.
 ///
-/// The kill takes the whole TREE, not just the child LU spawned: `python -m
+/// The kill takes the whole TREE, not just the child PNY spawned: `python -m
 /// venv` runs `ensurepip` as its own process, and `Child::kill` never reaches
 /// it. That is a kill on ONE pid, not on [`INSTALLER_CHILDREN`], which also
 /// holds the whisper, Piper, custom-node and trainer pip runs.

@@ -48,7 +48,7 @@ describe('slugifyBackendId', () => {
 
 describe('isKeychainMissing', () => {
   it('recognises both stub/test-switch strings secret.rs can return', () => {
-    expect(isKeychainMissing(new Error('keychain unavailable (LU_NO_KEYCHAIN test mode)'))).toBe(true)
+    expect(isKeychainMissing(new Error('keychain unavailable (PNY_NO_KEYCHAIN test mode)'))).toBe(true)
     expect(isKeychainMissing(new Error('keychain unsupported on this platform'))).toBe(true)
   })
 
@@ -144,7 +144,7 @@ describe('NEGATIVE CONTROL: without the keychain-missing guard, a refused id wou
     // from a genuinely absent keychain, hiding a real programming error behind
     // the ordinary, expected fallback path.
     const refused = new Error('refused: invalid backend id')
-    const missing = new Error('keychain unavailable (LU_NO_KEYCHAIN test mode)')
+    const missing = new Error('keychain unavailable (PNY_NO_KEYCHAIN test mode)')
     expect(isKeychainMissing(refused)).toBe(false)
     expect(isKeychainMissing(missing)).toBe(true)
   })

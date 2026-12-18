@@ -76,12 +76,12 @@ vi.mock('../../api/engine', async () => {
 // ── Teil 1: die Wahl ueberlebt den Ausflug ──────────────────────────────────
 
 const zeile = (name: string, provider: string) => ({ name, model: name, type: 'text', provider })
-const KIMI = 'lu-cloud::llama-3.1-8b-turbo'
-const FLASH = 'lu-cloud::deepseek-v4.1-flash-70b'
+const KIMI = 'pny-cloud::llama-3.1-8b-turbo'
+const FLASH = 'pny-cloud::deepseek-v4.1-flash-70b'
 const KATALOG = [
   zeile(HERMES_ROW, 'openai'),
-  zeile(KIMI, 'lu-cloud'),
-  zeile(FLASH, 'lu-cloud'),
+  zeile(KIMI, 'pny-cloud'),
+  zeile(FLASH, 'pny-cloud'),
 ]
 const nichts = { local: null, cloud: null }
 
@@ -130,7 +130,7 @@ describe('jeder Modus behaelt seine eigene Wahl', () => {
   })
 
   it('der Auftrag des Nutzers schlaegt die Erinnerung', () => {
-    // Die angeklickte Zeile im lokalen LU-Cloud-Streifen nennt ihr Modell. Sie
+    // Die angeklickte Zeile im lokalen PNY-Cloud-Streifen nennt ihr Modell. Sie
     // bleibt der staerkste Wunsch, sonst waere Nebenbefund 1 der R10-Messung
     // wieder da.
     const hin = pickForMode(HERMES_ROW, KATALOG, 'cloud', KIMI, { local: HERMES_ROW, cloud: FLASH })
@@ -295,6 +295,6 @@ describe('der Cloud-Schalter macht den Wiederanlauf faellig und bittet um die Ru
     // Neu daneben: der Schuss wird faellig, und der Rueckweg bittet um die
     // Runde, die den Motor holt. Kein zweiter Startweg, nur derselbe Anlass.
     expect(shell).toMatch(/oweEngineResume\(\)/)
-    expect(shell).toMatch(/dispatchEvent\(new CustomEvent\('lu-models-refresh'\)\)/)
+    expect(shell).toMatch(/dispatchEvent\(new CustomEvent\('pny-models-refresh'\)\)/)
   })
 })

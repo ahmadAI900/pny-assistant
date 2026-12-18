@@ -61,7 +61,7 @@ describe('the catalogue of the phone decides for its own models', () => {
   })
 
   it('LU Cloud and no model keep the answer of the logic layer', () => {
-    expect(deviceToolVerdict('lu-cloud::SmolLM2-360M-Instruct-Q4_K_M')).toBeNull()
+    expect(deviceToolVerdict('pny-cloud::SmolLM2-360M-Instruct-Q4_K_M')).toBeNull()
     expect(deviceToolVerdict(null)).toBeNull()
   })
 
@@ -94,7 +94,7 @@ describe('the catalogue of the phone decides for its own models', () => {
     expect(agentMustTurnOff(true, engineName('qwen3.5-2b'))).toBe(false)
     expect(agentMustTurnOff(false, engineName('smollm2-360m'))).toBe(false)
     // Not a model of this phone: the logic layer decides, nothing is switched here.
-    expect(agentMustTurnOff(true, 'lu-cloud::anything')).toBe(false)
+    expect(agentMustTurnOff(true, 'pny-cloud::anything')).toBe(false)
     expect(agentMustTurnOff(true, null)).toBe(false)
     expect(T.status.agentTurnedOff).toBe('Agent mode is off now. This model cannot use tools.')
   })
@@ -209,7 +209,7 @@ describe('Agent mode with a model of this phone asks for a packing of 3 bits or 
       expect(packedTooSmallForAgent(`openai::${file}`), file).toBe(false)
     }
     expect(packedTooSmallForAgent('openai::SmolLM2-360M-Instruct-Q2_K')).toBe(false)
-    expect(packedTooSmallForAgent('lu-cloud::Qwen3.5-2B-UD-IQ2_M')).toBe(false)
+    expect(packedTooSmallForAgent('pny-cloud::Qwen3.5-2B-UD-IQ2_M')).toBe(false)
   })
 
   it('a file the catalogue does not know: the same rule, by the packing in its name', () => {

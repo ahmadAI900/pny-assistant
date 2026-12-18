@@ -63,7 +63,7 @@ afterEach(() => {
 
 function composer(onSend: (text: string) => void, typed = '') {
   const view = render(<ChatInput onSend={(text) => onSend(text)} onStop={() => {}} isGenerating={false} modelReady={() => true} />)
-  const field = view.container.querySelector('textarea[data-lu-composer]') as HTMLTextAreaElement
+  const field = view.container.querySelector('textarea[data-pny-composer]') as HTMLTextAreaElement
   if (typed) fireEvent.change(field, { target: { value: typed } })
   act(() => { fireEvent.click(screen.getByText('fake start')) })
   expect(screen.getByTestId('mic-level-trace')).toBeTruthy()
@@ -184,7 +184,7 @@ describe('the composer while dictating', () => {
 
   it('a started take puts the focus into the field, so Enter and Escape reach it', () => {
     const view = render(<ChatInput onSend={() => {}} onStop={() => {}} isGenerating={false} modelReady={() => true} />)
-    const field = view.container.querySelector('textarea[data-lu-composer]') as HTMLTextAreaElement
+    const field = view.container.querySelector('textarea[data-pny-composer]') as HTMLTextAreaElement
     const mic = screen.getByText('fake start')
     mic.focus()
     expect(document.activeElement).toBe(mic)
@@ -195,7 +195,7 @@ describe('the composer while dictating', () => {
   it('without a take Enter and Escape do what they always did', () => {
     const onSend = vi.fn()
     const view = render(<ChatInput onSend={(text) => onSend(text)} onStop={() => {}} isGenerating={false} modelReady={() => true} />)
-    const field = view.container.querySelector('textarea[data-lu-composer]') as HTMLTextAreaElement
+    const field = view.container.querySelector('textarea[data-pny-composer]') as HTMLTextAreaElement
     fireEvent.change(field, { target: { value: 'typed' } })
     expect(fireEvent.keyDown(field, { key: 'Escape' })).toBe(true)
     fireEvent.keyDown(field, { key: 'Enter' })
@@ -232,7 +232,7 @@ describe('the composer while dictating', () => {
   it('the Send button still works and gets no click event as its text', () => {
     const onSend = vi.fn()
     const view = render(<ChatInput onSend={(text) => onSend(text)} onStop={() => {}} isGenerating={false} modelReady={() => true} />)
-    const field = view.container.querySelector('textarea[data-lu-composer]') as HTMLTextAreaElement
+    const field = view.container.querySelector('textarea[data-pny-composer]') as HTMLTextAreaElement
     fireEvent.change(field, { target: { value: 'by button' } })
     fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
     expect(onSend).toHaveBeenCalledWith('by button')

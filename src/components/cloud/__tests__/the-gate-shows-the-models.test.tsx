@@ -69,7 +69,7 @@ describe('the gate shows the models behind the switch', () => {
     for (const c of ['chat', 'code', 'create']) expect(screen.getByTestId(`gate-dropdown-${c}`)).toBeTruthy()
     fireEvent.click(screen.getByTestId('gate-dropdown-chat'))
     const menu = screen.getByTestId('gate-menu-chat')
-    expect(menu.className).toContain('lu-picker')
+    expect(menu.className).toContain('pny-picker')
     expect(within(menu).getByTestId('model-picker-search')).toBeTruthy()
     expect(within(menu).getByText('Kimi K3')).toBeTruthy()
   })

@@ -30,7 +30,7 @@ impl cdp::Cdp for WebView2Cdp {
             }
             Ok(())
         }));
-        // SAFETY: the WebView2 of the LU browser, alive while `with_webview` runs;
+        // SAFETY: the WebView2 of the PNY browser, alive while `with_webview` runs;
         // the handler owns everything it needs.
         if let Err(e) = unsafe { self.0.CallDevToolsProtocolMethod(&HSTRING::from(method), &HSTRING::from(params), &handler) } {
             if let Some(done) = slot.borrow_mut().take() {
@@ -40,7 +40,7 @@ impl cdp::Cdp for WebView2Cdp {
     }
 }
 
-/// Run `expr` in LU's own world of the current page load (see cdp.rs).
+/// Run `expr` in PNY's own world of the current page load (see cdp.rs).
 pub(super) fn eval_isolated(core: ICoreWebView2, starts: u64, expr: String, done: Box<dyn Fn(Result<String, String>) + Send + 'static>) {
     cdp::isolated_eval(WebView2Cdp(core), cdp::WORLD.clone(), starts, expr, Box::new(done));
 }

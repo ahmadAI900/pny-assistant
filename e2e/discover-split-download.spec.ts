@@ -111,7 +111,7 @@ test('0731 card resolves the real shard set, confirms 3 parts, starts all downlo
     `${base}-00003-of-00003.gguf`,
   ])
   expect(new Set(calls.map(c => c.destDir)).size).toBe(1)
-  expect(calls[0].destDir).toBe('/tmp/lu-e2e/models')
+  expect(calls[0].destDir).toBe('/tmp/pny-e2e/models')
   expect(calls.map(c => c.expectedBytes)).toEqual([5257664, 49093726624, 33440253504])
 
   // The dialog is gone — no second confirm, no error banner.

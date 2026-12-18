@@ -8,7 +8,7 @@
  * encoders and the VAE go to the second one.
  *
  * How, without any custom node: ComfyUI itself has "Select CLIP Device" and
- * "Select VAE Device" (comfy_extras/nodes_multigpu.py, core since 0.23, LU
+ * "Select VAE Device" (comfy_extras/nodes_multigpu.py, core since 0.23, PNY
  * pins 0.42.4). Each takes a CLIP or a VAE and a device (`gpu:N`) and hands
  * on a copy that loads onto that card. The Rust side starts ComfyUI with
  * both cards visible and the model card first (commands/gpu_roles.rs,
@@ -126,7 +126,7 @@ export function splitAcrossCards(graph: ComfyApiGraph, outputsOf: OutputTypesOf,
     const selectNode: ComfyApiNode = {
       class_type: p.select,
       inputs: { [inputName]: [p.id, p.slot], device },
-      _meta: { title: `LU: ${inputName === 'clip' ? 'text encoder' : 'VAE'} on the second card` },
+      _meta: { title: `PNY: ${inputName === 'clip' ? 'text encoder' : 'VAE'} on the second card` },
     }
     for (const r of consumers.get(`${p.id}:${p.slot}`) ?? []) {
       const target = out[r.id]
@@ -154,7 +154,7 @@ function norm(s: string): string {
  * second one the helper card. ComfyUI names a device
  * `cuda:1 NVIDIA GeForce RTX 5080 : cudaMallocAsync`, so a card's name is
  * looked for inside it. A ComfyUI started before the setting was turned on
- * (one card visible), one LU did not start, or one that sees the cards the
+ * (one card visible), one PNY did not start, or one that sees the cards the
  * other way round all answer false, and the workflow goes out unchanged.
  */
 export function comfySeesSplit(devices: unknown, modelName: string, helperName: string): boolean {

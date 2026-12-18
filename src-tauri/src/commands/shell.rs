@@ -16,7 +16,7 @@ use std::path::{Path, PathBuf};
 /// Resolve the per-chat agent workspace (`~/agent-workspace/<chat_id>/`).
 /// Mirrors commands/filesystem.rs::resolve_path so shell output lands in the
 /// SAME folder the file tools write to. Used as the fallback cwd when the
-/// caller doesn't pass one — without it the child process inherits the LU
+/// caller doesn't pass one — without it the child process inherits the PNY
 /// app's ambient cwd and dumps build output into ~/Documents (2026-06-04).
 ///
 /// The slug comes from `agent::sanitize_chat_slug`, the one copy that drops
@@ -955,7 +955,7 @@ pub(crate) fn check_shell_call(shell: Option<&str>, args: Option<&[String]>) -> 
         let bare = lower.strip_suffix(".exe").unwrap_or(&lower);
         if !ALLOWED_SHELLS.contains(&bare) {
             return Err(format!(
-                "The shell \"{name}\" is not allowed. LU runs commands only in bash, sh, zsh, PowerShell (powershell, pwsh) or cmd, named without a path."
+                "The shell \"{name}\" is not allowed. PNY runs commands only in bash, sh, zsh, PowerShell (powershell, pwsh) or cmd, named without a path."
             ));
         }
     }
@@ -1020,7 +1020,7 @@ pub(crate) fn default_shell(windows: bool) -> &'static str {
 /// than the agent's terminal tool (the retired git helpers, the phone's remote
 /// path) has nobody who would ever read or stop such a task.
 ///
-/// `approvalId` (314): with LU's approval guard on (agent_approval.rs), the
+/// `approvalId` (314): with PNY's approval guard on (agent_approval.rs), the
 /// call runs only with an approval Rust issued for exactly this command,
 /// folder and chat. With the guard off it is ignored and nothing changes.
 #[tauri::command]
@@ -1187,13 +1187,13 @@ pub(crate) fn shell_execute_sync(
 
     // A run that may outlive this call joins the kill-on-close Job Object at
     // once, exactly like a task started by `shell_task_start`: on Windows the
-    // job is what takes background tasks down when LU quits (the atexit sweep
+    // job is what takes background tasks down when PNY quits (the atexit sweep
     // in bg_tasks is not armed there). At spawn and not at the handover,
     // because a job only catches the children created after the assignment,
     // and by the timeout the shell has long started its worker.
     //
-    // Not for the Windows sandbox's launcher: it ends its own job when LU
-    // ends, and a launcher already inside LU's job could not set the UI
+    // Not for the Windows sandbox's launcher: it ends its own job when PNY
+    // ends, and a launcher already inside PNY's job could not set the UI
     // restrictions of its own (clipboard, other windows), agent_sandbox_win.rs.
     #[cfg(target_os = "windows")]
     if background_on_timeout && !sandboxed {
@@ -2028,7 +2028,7 @@ mod cwd_in_workspace_tests {
 
     #[test]
     fn a_relative_cwd_lands_inside_the_workspace() {
-        let ws = std::env::temp_dir().join(format!("lu-cwd-{}", uuid::Uuid::new_v4()));
+        let ws = std::env::temp_dir().join(format!("pny-cwd-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(ws.join("fotos")).unwrap();
         assert_eq!(cwd_in_workspace(Some("fotos"), &ws), ws.join("fotos"));
         assert_eq!(cwd_in_workspace(Some(" fotos "), &ws), ws.join("fotos"));

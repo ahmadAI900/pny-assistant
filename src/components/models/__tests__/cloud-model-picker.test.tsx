@@ -54,25 +54,25 @@ const { useModelStore } = await import('../../../stores/modelStore')
 const { useSettingsStore } = await import('../../../stores/settingsStore')
 const { useCloudAuthStore } = await import('../../../stores/cloudAuthStore')
 const { useUIStore } = await import('../../../stores/uiStore')
-const { useLuEngineSwitchStore } = await import('../../../stores/luEngineSwitchStore')
+const { usePnyEngineSwitchStore } = await import('../../../stores/pnyEngineSwitchStore')
 const { DEFAULT_SETTINGS } = await import('../../../lib/constants')
 
 const MODELS = pickerFixtureModels()
 const TOTAL = PICKER_FIXTURE.length
-const ACTIVE = 'lu-cloud::Qwen/Qwen3.6-27B'
+const ACTIVE = 'pny-cloud::Qwen/Qwen3.6-27B'
 
 const trigger = () => screen.getByRole('button', { name: 'Select chat model' })
 const menu = () => screen.getByTestId('model-picker-menu')
 const search = () => screen.getByTestId('model-picker-search') as HTMLInputElement
 const isOpen = () => trigger().getAttribute('aria-expanded') === 'true'
 const rows = () => Array.from(menu().querySelectorAll<HTMLElement>('[role="option"]'))
-const labels = () => rows().map((r) => r.querySelector('.lu-picker-name')!.textContent)
-const heads = () => Array.from(menu().querySelectorAll<HTMLElement>('.lu-picker-head b')).map((b) => b.textContent)
+const labels = () => rows().map((r) => r.querySelector('.pny-picker-name')!.textContent)
+const heads = () => Array.from(menu().querySelectorAll<HTMLElement>('.pny-picker-head b')).map((b) => b.textContent)
 const chip = (f: string) => menu().querySelector<HTMLElement>(`[data-chip="${f}"]`)
 const count = () => screen.getByTestId('model-picker-count').textContent
 const cursorRow = () => menu().querySelector<HTMLElement>('[role="option"][data-cursor="true"]')
-const row = (label: string) => rows().find((r) => r.querySelector('.lu-picker-name')!.textContent === label)!
-const rateButton = (label: string) => row(label).querySelector<HTMLButtonElement>('.lu-picker-rate-btn')
+const row = (label: string) => rows().find((r) => r.querySelector('.pny-picker-name')!.textContent === label)!
+const rateButton = (label: string) => row(label).querySelector<HTMLButtonElement>('.pny-picker-rate-btn')
 const ratePopover = () => screen.queryByTestId('model-rate-popover')
 const type = (text: string) => fireEvent.change(search(), { target: { value: text } })
 const key = (k: string) => fireEvent.keyDown(document.activeElement ?? search(), { key: k })
@@ -97,7 +97,7 @@ beforeEach(() => {
   backendCall.mockImplementation(async () => null)
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud' } })
   useModelStore.setState({ models: [], activeModel: null, foldedRows: null, inventoryLoaded: true } as never)
-  useLuEngineSwitchStore.getState().dismiss()
+  usePnyEngineSwitchStore.getState().dismiss()
   useUIStore.setState({ modelAskSeq: 0 })
   signIn(true)
 })
@@ -107,7 +107,7 @@ describe('the open picker', () => {
   it('is the Cloud picker, not the local list', () => {
     open()
     expect(menu().getAttribute('data-picker')).toBe('cloud')
-    expect(menu().className).toContain('lu-picker')
+    expect(menu().className).toContain('pny-picker')
     expect(menu().querySelectorAll('[role="button"]')).toHaveLength(0)
   })
 
@@ -206,14 +206,14 @@ describe('a row', () => {
     const note = row('Qwen 3.6 27B').querySelector<HTMLElement>('[data-note="limited-capacity"]')!
     expect(note.textContent).toBe('Limited capacity')
     // A note, not a mark: none of the tag classes, and it follows the name.
-    expect(note.className).toBe('lu-picker-quiet')
-    expect(note.previousElementSibling === row('Qwen 3.6 27B').querySelector('.lu-picker-name')
-      || note.parentElement!.firstElementChild === row('Qwen 3.6 27B').querySelector('.lu-picker-name')).toBe(true)
+    expect(note.className).toBe('pny-picker-quiet')
+    expect(note.previousElementSibling === row('Qwen 3.6 27B').querySelector('.pny-picker-name')
+      || note.parentElement!.firstElementChild === row('Qwen 3.6 27B').querySelector('.pny-picker-name')).toBe(true)
     // The trigger at the chat input does not repeat it.
     expect(trigger().textContent).not.toMatch(/limited/i)
     // The style sheet gives it no frame and no fill.
     const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf8')
-    const rule = css.slice(css.indexOf('.lu-picker-quiet {'), css.indexOf('}', css.indexOf('.lu-picker-quiet {')))
+    const rule = css.slice(css.indexOf('.pny-picker-quiet {'), css.indexOf('}', css.indexOf('.pny-picker-quiet {')))
     expect(rule).toMatch(/color: var\(--pk-t3\)/)
     expect(rule).not.toMatch(/border|background|accent/)
   })
@@ -221,14 +221,14 @@ describe('a row', () => {
   it('has no credit column and no "No credits" word in the row', () => {
     open()
     for (const r of rows()) {
-      expect(r.querySelector('.lu-picker-pick')!.textContent).not.toMatch(/credit/i)
+      expect(r.querySelector('.pny-picker-pick')!.textContent).not.toMatch(/credit/i)
     }
   })
 
   it('picks its model and closes the menu', () => {
     open()
-    fireEvent.click(row('DeepSeek V3.2').querySelector('.lu-picker-pick')!)
-    expect(setActiveModel).toHaveBeenCalledWith('lu-cloud::deepseek-ai/DeepSeek-V3.2')
+    fireEvent.click(row('DeepSeek V3.2').querySelector('.pny-picker-pick')!)
+    expect(setActiveModel).toHaveBeenCalledWith('pny-cloud::deepseek-ai/DeepSeek-V3.2')
     expect(isOpen()).toBe(false)
   })
 })
@@ -318,7 +318,7 @@ describe('the keyboard', () => {
     key('ArrowUp')
     expect(cursorRow()).toBe(row('Qwen3 32B'))
     key('Enter')
-    expect(setActiveModel).toHaveBeenCalledWith('lu-cloud::Qwen/Qwen3-32B')
+    expect(setActiveModel).toHaveBeenCalledWith('pny-cloud::Qwen/Qwen3-32B')
     expect(isOpen()).toBe(false)
   })
 
@@ -336,7 +336,7 @@ describe('the keyboard', () => {
     expect(cursorRow()).toBe(row('DeepSeek V3.2'))
     key('ArrowDown')
     key('Enter')
-    expect(setActiveModel).toHaveBeenCalledWith('lu-cloud::deepseek-ai/DeepSeek-R2')
+    expect(setActiveModel).toHaveBeenCalledWith('pny-cloud::deepseek-ai/DeepSeek-R2')
   })
 
   it('Escape empties the search first and closes the menu second', () => {
@@ -366,10 +366,10 @@ describe('the keyboard', () => {
   it('keeps the rows out of the Tab order, the keyboard reaches them through the cursor', () => {
     open()
     for (const r of rows()) {
-      expect(r.querySelector('.lu-picker-pick')!.getAttribute('tabindex')).toBe('-1')
+      expect(r.querySelector('.pny-picker-pick')!.getAttribute('tabindex')).toBe('-1')
     }
     // Exactly one rate control can be tabbed to: the one of the cursor row.
-    const tabbable = Array.from(menu().querySelectorAll('.lu-picker-rate-btn')).filter((b) => b.getAttribute('tabindex') === '0')
+    const tabbable = Array.from(menu().querySelectorAll('.pny-picker-rate-btn')).filter((b) => b.getAttribute('tabindex') === '0')
     expect(tabbable).toHaveLength(1)
     expect(row('Qwen 3.6 27B').contains(tabbable[0])).toBe(true)
   })
@@ -451,7 +451,7 @@ describe('the rate popover', () => {
     render(<ModelSelector openUpward />)
     fireEvent.click(trigger())
     expect(rows()).toHaveLength(TOTAL)
-    expect(menu().querySelectorAll('.lu-picker-rate-btn')).toHaveLength(0)
+    expect(menu().querySelectorAll('.pny-picker-rate-btn')).toHaveLength(0)
   })
 
   it('says "No credits" for a Flash model on a paid plan, with the daily number the server sent', () => {
@@ -494,7 +494,7 @@ describe('the line under the search', () => {
   it('is absent once a model is picked', () => {
     open()
     expect(screen.queryByTestId('picker-choose-a-model')).toBeNull()
-    expect(menu().querySelectorAll('.lu-picker-note')).toHaveLength(0)
+    expect(menu().querySelectorAll('.pny-picker-note')).toHaveLength(0)
   })
 
   it('opens by itself on a send without a model and adds, in the same one line, that the message is kept', async () => {
@@ -507,16 +507,16 @@ describe('the line under the search', () => {
     expect(screen.getByTestId('picker-send-needs-model').textContent)
       .toBe('Choose a model to send your message. Your text and attachments are kept.')
     expect(screen.queryByTestId('picker-choose-a-model')).toBeNull()
-    expect(menu().querySelectorAll('.lu-picker-note')).toHaveLength(1)
+    expect(menu().querySelectorAll('.pny-picker-note')).toHaveLength(1)
   })
 
   it('carries a standing model note with its tone and its way out', async () => {
     const { act } = await import('@testing-library/react')
     open()
-    act(() => { useLuEngineSwitchStore.getState().announce('The chat switched models.', 'error') })
+    act(() => { usePnyEngineSwitchStore.getState().announce('The chat switched models.', 'error') })
     const note = screen.getByTestId('picker-engine-note')
     expect(note.textContent).toBe('The chat switched models.')
-    expect(note.closest('.lu-picker-note')!.getAttribute('data-tone')).toBe('error')
+    expect(note.closest('.pny-picker-note')!.getAttribute('data-tone')).toBe('error')
     fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }))
     expect(screen.queryByTestId('picker-engine-note')).toBeNull()
   })

@@ -3,7 +3,7 @@
  * and it may free NOTHING ELSE.
  *
  * A user, 2026-08-10: the update died on "Error opening file for
- * writing: D:\Locally Uncensored\llama-server.exe". Windows locks a running
+ * writing: D:\PNY Assistant\llama-server.exe". Windows locks a running
  * image, and the hook that kills our processes was compiled away in every
  * normal build (it sat behind a productName check that is false today), so
  * nothing ever stopped the sidecar.
@@ -45,14 +45,14 @@ const conf = JSON.parse(read('src-tauri/tauri.conf.json')) as {
 // swallowed everything in between, so the cases below would have started
 // making claims about code they were never written for.
 const unlock = hooks.slice(
-  hooks.indexOf('!macro LU_FREE_SIDECAR'),
-  hooks.indexOf('!macro LU_SWEEP_OLD_FRONTEND'),
+  hooks.indexOf('!macro PNY_FREE_SIDECAR'),
+  hooks.indexOf('!macro PNY_SWEEP_OLD_FRONTEND'),
 )
 
 describe('the installer frees the bundled engine', () => {
   it('runs the unlock on every build, not only on a product rename', () => {
     const preinstall = hooks.slice(hooks.indexOf('!macro NSIS_HOOK_PREINSTALL'))
-    const insert = preinstall.indexOf('!insertmacro LU_FREE_SIDECAR')
+    const insert = preinstall.indexOf('!insertmacro PNY_FREE_SIDECAR')
     const rename = preinstall.indexOf('!if "${PRODUCTNAME}"')
     expect(insert).toBeGreaterThan(-1)
     // Before the compile-time rename switch, otherwise it is dead code again.
@@ -67,8 +67,8 @@ describe('the installer frees the bundled engine', () => {
 
   it('frees the file the bundle actually ships and Rust actually starts', () => {
     const external = conf.bundle?.externalBin ?? []
-    expect(external).toContain('bin/lu-llama-server')
-    expect(engineRs).toMatch(/"lu-llama-server\.exe"/)
+    expect(external).toContain('bin/pny-llama-server')
+    expect(engineRs).toMatch(/"pny-llama-server\.exe"/)
   })
 })
 
@@ -130,19 +130,19 @@ describe('a lock we cannot clear must not end the update', () => {
 describe('an update replaces the engine libraries together with the exe', () => {
   const preinstall = hooks.slice(hooks.indexOf('!macro NSIS_HOOK_PREINSTALL'))
   const aside = hooks.slice(
-    hooks.indexOf('!macro LU_SET_ASIDE_LOCKED'),
-    hooks.indexOf('!macro LU_FREE_ENGINE_LIBRARIES'),
+    hooks.indexOf('!macro PNY_SET_ASIDE_LOCKED'),
+    hooks.indexOf('!macro PNY_FREE_ENGINE_LIBRARIES'),
   )
   const families = hooks.slice(
-    hooks.indexOf('!macro LU_FREE_ENGINE_LIBRARIES'),
+    hooks.indexOf('!macro PNY_FREE_ENGINE_LIBRARIES'),
     hooks.indexOf('!macro NSIS_HOOK_PREINSTALL'),
   )
-  const uninstall = hooks.slice(hooks.indexOf('!macro LU_SWEEP_ENGINE_LIBRARIES'))
+  const uninstall = hooks.slice(hooks.indexOf('!macro PNY_SWEEP_ENGINE_LIBRARIES'))
 
   it('frees the libraries after our processes are gone, in every build', () => {
-    const exe = preinstall.indexOf('!insertmacro LU_FREE_SIDECAR "lu-llama-server.exe"')
-    const tool = preinstall.indexOf('!insertmacro LU_FREE_SIDECAR "lu-llama-cvector-generator.exe"')
-    const libs = preinstall.indexOf('!insertmacro LU_FREE_ENGINE_LIBRARIES')
+    const exe = preinstall.indexOf('!insertmacro PNY_FREE_SIDECAR "pny-llama-server.exe"')
+    const tool = preinstall.indexOf('!insertmacro PNY_FREE_SIDECAR "pny-llama-cvector-generator.exe"')
+    const libs = preinstall.indexOf('!insertmacro PNY_FREE_ENGINE_LIBRARIES')
     expect(exe).toBeGreaterThan(-1)
     expect(tool).toBeGreaterThan(exe)
     expect(libs).toBeGreaterThan(tool)
@@ -161,7 +161,7 @@ describe('an update replaces the engine libraries together with the exe', () => 
 
   it('only by the names llama.cpp gives its libraries, never every dll', () => {
     for (const p of ['ggml*.dll', 'llama*.dll', 'mtmd*.dll']) {
-      expect(families).toContain(`!insertmacro LU_SET_ASIDE_LOCKED "${p}"`)
+      expect(families).toContain(`!insertmacro PNY_SET_ASIDE_LOCKED "${p}"`)
     }
     // Negative control: WebView2 and anything else in the folder stay untouched.
     expect(families).not.toContain('"*.dll"')
@@ -170,7 +170,7 @@ describe('an update replaces the engine libraries together with the exe', () => 
   })
 
   it('the uninstaller takes the moved copies too', () => {
-    for (const p of ['ggml*.dll.old', 'llama*.dll.old', 'mtmd*.dll.old', 'lu-llama-cvector-generator.exe.old']) {
+    for (const p of ['ggml*.dll.old', 'llama*.dll.old', 'mtmd*.dll.old', 'pny-llama-cvector-generator.exe.old']) {
       expect(uninstall).toContain(`Delete /REBOOTOK "$INSTDIR\\${p}"`)
     }
   })
@@ -180,7 +180,7 @@ describe('an update replaces the engine libraries together with the exe', () => 
       (JSON.parse(read('src-tauri/tauri.windows.conf.json')) as { bundle?: { externalBin?: string[] } }).bundle
         ?.externalBin ?? [],
     )
-    expect(external).toContain('bin/lu-llama-cvector-generator')
+    expect(external).toContain('bin/pny-llama-cvector-generator')
   })
 })
 
@@ -197,13 +197,13 @@ describe('an update from before the rename does not leave the old engine behind'
   const preinstall = hooks.slice(hooks.indexOf('!macro NSIS_HOOK_PREINSTALL'))
 
   it('frees the file this build actually ships', () => {
-    expect(preinstall).toContain('!insertmacro LU_FREE_SIDECAR "lu-llama-server.exe"')
+    expect(preinstall).toContain('!insertmacro PNY_FREE_SIDECAR "pny-llama-server.exe"')
   })
 
   it('also frees and removes the name 2.6.6 shipped', () => {
-    expect(preinstall).toContain('!insertmacro LU_SWEEP_OLD_SIDECAR')
-    const sweep = hooks.slice(hooks.indexOf('!macro LU_SWEEP_OLD_SIDECAR'))
-    expect(sweep).toContain('!insertmacro LU_FREE_SIDECAR "llama-server.exe"')
+    expect(preinstall).toContain('!insertmacro PNY_SWEEP_OLD_SIDECAR')
+    const sweep = hooks.slice(hooks.indexOf('!macro PNY_SWEEP_OLD_SIDECAR'))
+    expect(sweep).toContain('!insertmacro PNY_FREE_SIDECAR "llama-server.exe"')
     expect(sweep).toContain('Delete "$INSTDIR\\llama-server.exe"')
   })
 
@@ -238,15 +238,15 @@ describe('an update from before the rename does not leave the old engine behind'
 describe('der Installer laesst den alten Frontend-Stapel nicht liegen', () => {
   const preinstall = hooks.slice(hooks.indexOf('!macro NSIS_HOOK_PREINSTALL'))
   const sweep = hooks.slice(
-    hooks.indexOf('!macro LU_SWEEP_OLD_FRONTEND'),
+    hooks.indexOf('!macro PNY_SWEEP_OLD_FRONTEND'),
     hooks.indexOf('!macro NSIS_HOOK_PREINSTALL'),
   )
 
   it('raeumt vor jedem Kopieren auf, in jedem Build', () => {
-    expect(preinstall).toContain('!insertmacro LU_SWEEP_OLD_FRONTEND')
+    expect(preinstall).toContain('!insertmacro PNY_SWEEP_OLD_FRONTEND')
     // Vor dem Umbenennungsschalter, sonst waere es wieder toter Code, genau
     // wie die Entsperrung es einmal war.
-    expect(preinstall.indexOf('!insertmacro LU_SWEEP_OLD_FRONTEND'))
+    expect(preinstall.indexOf('!insertmacro PNY_SWEEP_OLD_FRONTEND'))
       .toBeLessThan(preinstall.indexOf('!if "${PRODUCTNAME}"'))
   })
 
@@ -292,7 +292,7 @@ describe('der Installer laesst den alten Frontend-Stapel nicht liegen', () => {
  * Gegenprobe am 04.09.2026 am echten Windows-Build, nicht am Quelltext: den
  * Ordner beiseite geschoben (er liess sich verschieben, also hielt ihn kein
  * Prozess offen), App ueber die geplante Aufgabe neu gestartet, CDP nach vier
- * Sekunden gefragt. Titel „Locally Uncensored", ein Kind unter `#root`, alle
+ * Sekunden gefragt. Titel „PNY Assistant", ein Kind unter `#root`, alle
  * sechs Reiter der Kopfzeile da. Die Kopie ist tot.
  *
  * Die beiden Haelften gehoeren zusammen und ersetzen einander nicht: hier

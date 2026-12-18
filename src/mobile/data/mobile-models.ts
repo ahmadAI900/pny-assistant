@@ -1,5 +1,5 @@
 /**
- * Curated chat models for LU Mobile.
+ * Curated chat models for PNY Mobile.
  *
  * Small GGUF models (about 0.4B to 4B parameters, Q4_K_M) that can run on a
  * phone or tablet, plus the embedding model for Document Chat.
@@ -503,7 +503,7 @@ export function catalogModelForFile(filename: string): CatalogFileMatch | undefi
 }
 
 export interface MobileRecommendation {
-  /** What onboarding proposes first. LU recommends models without refusals, like the desktop onboarding. */
+  /** What onboarding proposes first. PNY recommends models without refusals, like the desktop onboarding. */
   uncensored: string
   /**
    * The proposal that is NOT listed as abliterated or uncensored

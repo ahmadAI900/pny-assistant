@@ -42,7 +42,7 @@ export default function RemoteHelpPage() {
     } else if (below && CONNECT_PLACES.has(below)) void nav.back()
     else showChatsSegment('remote')
   }
-  // A phone that cannot scan inside LU is not told to scan.
+  // A phone that cannot scan inside PNY is not told to scan.
   const scan = useScanSupport()
   return (
     <Page

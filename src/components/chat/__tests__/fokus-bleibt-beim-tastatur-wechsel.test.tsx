@@ -10,7 +10,7 @@
  * die naechsten Tastendruecke gingen danach ins Leere.
  *
  * FIX: `useKeyboardShortcuts.ts` merkt sich (nur wenn der Tastendruck selbst
- * aus dem Composer-Feld kam, erkannt am Attribut `data-lu-quiet-focus`), dass
+ * aus dem Composer-Feld kam, erkannt am Attribut `data-pny-quiet-focus`), dass
  * der naechste Wechsel den Fokus zurueckholen soll. `ChatInput.tsx` liest das
  * in einem `useLayoutEffect` auf `conversationId` und ruft `focus()` auf dem
  * NEUEN Knoten.

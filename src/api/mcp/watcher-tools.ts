@@ -5,7 +5,7 @@
 // They are offered only on a turn that names a later time or a repeat
 // (lib/watcher-tool-names.ts), and only on a surface that draws the card
 // (run.settingsCard): the chat with tools, Agent and Code. A new or changed
-// watcher waits for the user's yes, as every change LU makes to itself.
+// watcher waits for the user's yes, as every change PNY makes to itself.
 
 import type { JSONSchemaProp, MCPToolDefinition } from './types'
 import type { ToolRegistry } from './tool-registry'
@@ -34,7 +34,7 @@ const WHEN_PROPS: Record<string, JSONSchemaProp> = {
 export const WATCHER_TOOLS: MCPToolDefinition[] = [
   {
     name: WATCHER_CREATE,
-    description: 'Schedule a task LU runs by itself as an agent turn, once or repeatedly, also with the window closed, until LU quits. User confirms on a card.',
+    description: 'Schedule a task PNY runs by itself as an agent turn, once or repeatedly, also with the window closed, until PNY quits. User confirms on a card.',
     brief: 'Schedule a task the AI runs later or repeatedly.',
     inputSchema: {
       type: 'object',

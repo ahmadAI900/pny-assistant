@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * GH #168: "256K · max" picked for an LM Studio model, the main model switched
- * away (LM Studio unloaded it) and back: LU loaded it with 16384.
+ * away (LM Studio unloaded it) and back: PNY loaded it with 16384.
  *
  * The whole way through, with LM Studio as an attrappe: the pick in the
  * context picker, then the load the model list starts when the model is
@@ -48,7 +48,7 @@ beforeEach(() => {
 })
 
 describe('the LM Studio pick survives a switch away and back', () => {
-  it('is saved for the model and used by the next load LU starts', async () => {
+  it('is saved for the model and used by the next load PNY starts', async () => {
     render(<ContextDropdown />)
     fireEvent.click(screen.getByRole('button', { name: /^Context window/ }))
     fireEvent.click(screen.getByRole('button', { name: /^256K · max/ }))

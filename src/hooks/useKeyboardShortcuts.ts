@@ -137,7 +137,7 @@ export function shortcutCommandFor(e: ShortcutChord, inInput: boolean, isMac: bo
  */
 export const SHORTCUT_ACTIONS: Readonly<Record<ShortcutId, () => void>> = {
   'command-palette': () => {
-    window.dispatchEvent(new CustomEvent('lu-command-palette'))
+    window.dispatchEvent(new CustomEvent('pny-command-palette'))
   },
 
   'new-conversation': () => {
@@ -175,7 +175,7 @@ export const SHORTCUT_ACTIONS: Readonly<Record<ShortcutId, () => void>> = {
   },
 
   'show-shortcuts': () => {
-    window.dispatchEvent(new CustomEvent('lu-show-shortcuts'))
+    window.dispatchEvent(new CustomEvent('pny-show-shortcuts'))
   },
 
   'open-settings': () => {
@@ -241,10 +241,10 @@ export function useKeyboardShortcuts() {
     const id = shortcutCommandFor(e, inInput, IS_MAC)
     if (!id) return
     e.preventDefault()
-    // `data-lu-composer` ist der stabile Erkennungspunkt des Composer-Feldes
+    // `data-pny-composer` ist der stabile Erkennungspunkt des Composer-Feldes
     // (siehe ChatInput.tsx); ein Suchfeld, ein Modal oder eine der Textareas
     // der Preset-Werkstatt traegt es nicht und setzt die Fahne folglich nicht.
-    if (id === 'new-conversation' && tag === 'TEXTAREA' && target?.hasAttribute('data-lu-composer')) {
+    if (id === 'new-conversation' && tag === 'TEXTAREA' && target?.hasAttribute('data-pny-composer')) {
       markComposerFocusPending()
     }
     SHORTCUT_ACTIONS[id]()

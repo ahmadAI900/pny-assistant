@@ -34,7 +34,7 @@ export function neuronsPluginOn(): boolean {
  * Keeps Rust's Neurons switch (commands/neuron `plugin-on`) in step with the
  * Plugins row. Rust decides whether a saved mix reaches the engine; the app
  * only tells it. At start it asks first and speaks only on a difference, so
- * opening LU never restarts a running engine for nothing. Off also closes
+ * opening PNY never restarts a running engine for nothing. Off also closes
  * the window.
  */
 export function useNeuronPluginSync(): void {

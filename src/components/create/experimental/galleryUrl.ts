@@ -12,7 +12,7 @@ export function galleryItemUrl(item: GalleryItem): string {
   if (item.remoteUrl ?? item.dataUrl) return (item.remoteUrl ?? item.dataUrl)!
   const view = getImageUrl(item.filename, item.subfolder, item.comfyType ?? 'output')
   // A new URL per retry, or the element never asks again (setComfyRunning).
-  return item.reloadKey ? `${view}${view.includes('?') ? '&' : '?'}lu_retry=${item.reloadKey}` : view
+  return item.reloadKey ? `${view}${view.includes('?') ? '&' : '?'}pny_retry=${item.reloadKey}` : view
 }
 
 /** Does this gallery entry play in a <video>. A clip saved as an animated
@@ -236,4 +236,4 @@ export async function fetchGalleryItemBlob(item: GalleryItem): Promise<Blob> {
  *  drop zone did nothing. An in-page <img> drag carries a URL, never a File,
  *  so the zone's `dataTransfer.files[0]` was always empty. The tile now names
  *  its gallery item under this type, and the zone adopts it like a click. */
-export const GALLERY_DRAG_TYPE = 'application/x-lu-gallery-item'
+export const GALLERY_DRAG_TYPE = 'application/x-pny-gallery-item'

@@ -82,7 +82,7 @@ const MAC_SETUP_FIRST = 'Set this up first: Download & install, above.'
 const UPSCALE_MODEL_FIRST = 'Get the upscale model first: Download & install, above.'
 
 /** The tabs where the workflow button names itself: the video tabs and
- *  Motion Control, where a workflow of the user's own replaces LU's graph. */
+ *  Motion Control, where a workflow of the user's own replaces PNY's graph. */
 const OWN_WORKFLOW_INTENTS: ReadonlySet<string> = new Set(['video', 'animate', 'motion'])
 
 /** The negative field grows less far than the prompt: both open at once
@@ -540,10 +540,10 @@ export function Composer({ onOpenAdvanced, onOpenWorkflows, hub = false }: Props
     // exact SAME height across all tabs, not just within one.
     <div className="shrink-0 flex flex-col justify-end px-4 pb-4 pt-2 min-h-[192px]" data-prompt-window-area>
       {/* 660, nicht 760: dieselbe Spalte wie im Chat, und dieselbe Rechnung.
-          Die 760 waren hier als KOPIE von --lu-measure eingetippt; seit die
+          Die 760 waren hier als KOPIE von --pny-measure eingetippt; seit die
           App eine --ui-scale hat, wird die Zahl mitskaliert, 760 ergaebe also
           874 gerenderte px. 660 × 1.15 = 759 — die Breite, die diese Spalte
-          vor der Umstellung hatte. Siehe --lu-measure in index.css; dass die
+          vor der Umstellung hatte. Siehe --pny-measure in index.css; dass die
           Zahl hier doppelt steht statt den Token zu lesen, ist ein eigener
           Befund und hier nicht behoben. */}
       {/* The same in every tab, the Character tab included (David,
@@ -746,7 +746,7 @@ export function Composer({ onOpenAdvanced, onOpenWorkflows, hub = false }: Props
                 away on click). */}
             {/* On the video tabs and Motion Control the button carries words.
                 Discord, 15.10.2026: a reporter had a Wan 2.2 Animate workflow
-                running in ComfyUI and did not know LU could run it; the bare
+                running in ComfyUI and did not know PNY could run it; the bare
                 icon never told him. */}
             {backend === 'local' && !isMlxImageHost() && !hub && (
               <Tooltip content="Your own ComfyUI workflows, and the tags that pair them with models.">
@@ -759,7 +759,7 @@ export function Composer({ onOpenAdvanced, onOpenWorkflows, hub = false }: Props
                   {shouldShowManagerNotice(backend, managerNoticeSeen) && (
                     <span
                       aria-hidden
-                      className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-lu-accent pointer-events-none"
+                      className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-pny-accent pointer-events-none"
                     />
                   )}
                 </div>

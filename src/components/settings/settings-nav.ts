@@ -99,6 +99,7 @@ export function sectionsFor(tab: SettingsTab, flags: SettingsSectionFlags): stri
     case 'backends':
       return [
         'Providers',
+        'Models & Routing',
         'Unused models',
         'Storage',
         'CivitAI API key',
@@ -111,7 +112,7 @@ export function sectionsFor(tab: SettingsTab, flags: SettingsSectionFlags): stri
         'Personas',
         'Memory',
         ...(flags.agentMode ? ['Agent Permissions'] : []),
-        // C60 (3.1.0): what the agent changed in LU itself, with Undo.
+        // C60 (3.1.0): what the agent changed in PNY itself, with Undo.
         ...(flags.agentMode ? ['Changes by the agent'] : []),
         // Watchers: the notification when one ran (desktop app only).
         ...(flags.agentMode && flags.watchers ? ['Watchers'] : []),

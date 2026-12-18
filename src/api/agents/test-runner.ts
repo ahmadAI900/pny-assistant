@@ -32,7 +32,7 @@ export function detectRunnerFromFiles(filenames: string[]): Runner {
   if (set.has('jest.config.js') || set.has('jest.config.ts')) return 'jest'
   if (set.has('pyproject.toml') || set.has('pytest.ini') || set.has('setup.cfg')) return 'pytest'
   if (set.has('package.json')) {
-    // package.json without an explicit runner — assume vitest since LU
+    // package.json without an explicit runner — assume vitest since PNY
     // itself uses vitest; consumers can override per-call.
     return 'vitest'
   }

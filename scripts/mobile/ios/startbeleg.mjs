@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Startbeleg: haengt sich an die laufende LU-App im iOS-Simulator, liest die
+// Startbeleg: haengt sich an die laufende PNY-App im iOS-Simulator, liest die
 // Startseite aus dem DOM, sammelt Konsole und Netzfehler und macht einen
 // Screenshot. Ende 0 nur, wenn die Seite steht und die Konsole keinen Fehler
 // ausser den unten dokumentierten zeigt.
@@ -7,7 +7,7 @@
 // Aufruf: node scripts/mobile/ios/startbeleg.mjs <udid|name> [screenshot.png] [--neustart]
 import { connect } from "./ios-harness.mjs";
 
-const BUNDLE = process.env.LU_IOS_BUNDLE || "com.purpledoubled.lu";
+const BUNDLE = process.env.PNY_IOS_BUNDLE || "com.purpledoubled.pny";
 const args = process.argv.slice(2);
 const neustart = args.includes("--neustart");
 const [geraet, bild] = args.filter((a) => !a.startsWith("--"));

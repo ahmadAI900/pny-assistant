@@ -107,10 +107,10 @@ const NO_USABLE_GPU_LINE: &str = "no usable GPU found, --gpu-layers option will 
 /// the card, so the engine comes up, serves on the processor and says it in
 /// one line of its log that nobody reads. The package names are the ones that
 /// carry RADV and ANV on each family; NVIDIA brings its own with the driver.
-pub(crate) const NO_GPU_DEVICE_LINUX_NOTE: &str = "Running on the CPU: the LU Engine found no graphics card it can use. On Linux it runs on Vulkan, so install the Vulkan driver for your card (AMD and Intel: mesa-vulkan-drivers on Debian, Ubuntu and Fedora, vulkan-radeon or vulkan-intel on Arch; NVIDIA: the proprietary driver), check that your user is in the render and video groups, then restart LU.";
+pub(crate) const NO_GPU_DEVICE_LINUX_NOTE: &str = "Running on the CPU: the LU Engine found no graphics card it can use. On Linux it runs on Vulkan, so install the Vulkan driver for your card (AMD and Intel: mesa-vulkan-drivers on Debian, Ubuntu and Fedora, vulkan-radeon or vulkan-intel on Arch; NVIDIA: the proprietary driver), check that your user is in the render and video groups, then restart PNY.";
 
 /// The same fact on Windows, where the driver is the one thing to update.
-pub(crate) const NO_GPU_DEVICE_NOTE: &str = "Running on the CPU: the LU Engine found no graphics card it can use. Update your graphics driver, then restart LU.";
+pub(crate) const NO_GPU_DEVICE_NOTE: &str = "Running on the CPU: the LU Engine found no graphics card it can use. Update your graphics driver, then restart PNY.";
 
 /// The note for an engine that asked for the card and found none, or `None`.
 ///
@@ -591,7 +591,7 @@ pub(crate) fn probe_engine(port: u16, timeout: Duration) -> Option<ProbeOutcome>
     let body = serde_json::json!({
         // llama-server ignores the model field (one process, one GGUF), but
         // the OpenAI schema requires it.
-        "model": "lu",
+        "model": "pny",
         "messages": [{ "role": "user", "content": PROBE_PROMPT }],
         "temperature": 0,
         "seed": 0,
@@ -667,7 +667,7 @@ mod tests {
 
     /// The three lines common/arg.cpp prints at the pinned commit, as they
     /// stand in the engine's stderr.
-    const NO_GPU_STDERR: &str = "load_backend: loaded CPU backend from /usr/lib/lu/libggml-cpu-haswell.so\nload_backend: loaded Vulkan backend from /usr/lib/lu/libggml-vulkan.so\nggml_vulkan: No devices found.\nwarning: no usable GPU found, --gpu-layers option will be ignored\nwarning: one possible reason is that llama.cpp was compiled without GPU support\nwarning: consult docs/build.md for compilation instructions\n";
+    const NO_GPU_STDERR: &str = "load_backend: loaded CPU backend from /usr/lib/pny/libggml-cpu-haswell.so\nload_backend: loaded Vulkan backend from /usr/lib/pny/libggml-vulkan.so\nggml_vulkan: No devices found.\nwarning: no usable GPU found, --gpu-layers option will be ignored\nwarning: one possible reason is that llama.cpp was compiled without GPU support\nwarning: consult docs/build.md for compilation instructions\n";
 
     #[test]
     fn an_engine_that_found_no_card_says_which_driver_is_missing() {

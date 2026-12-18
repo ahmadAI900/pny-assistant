@@ -71,7 +71,7 @@ beforeEach(() => {
     }
     if (url.endsWith('/system_stats')) {
       lebendfragen++
-      // Der Port ist still: LU hat sein eigenes ComfyUI beendet. Der Fall
+      // Der Port ist still: PNY hat sein eigenes ComfyUI beendet. Der Fall
       // "da antwortet ein fremdes ComfyUI" gehoert zu
       // `restartComfyForNewNodes` selbst und steht in comfy-restart.test.ts.
       return new Response('{}', { status: 503 })

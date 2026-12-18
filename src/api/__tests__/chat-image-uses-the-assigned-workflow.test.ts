@@ -1,5 +1,5 @@
 /**
- * GH #192 part 3 and C29: the image tool of the chat always built LU's own
+ * GH #192 part 3 and C29: the image tool of the chat always built PNY's own
  * graph and never asked which workflow the user had assigned to the model,
  * so a model that only runs with its own workflow (MOSS Image in the issue)
  * could not be used from the chat. It now takes the assigned workflow as
@@ -46,7 +46,7 @@ describe('#192 part 3: the chat image tool takes the workflow assigned to the mo
     expect(await ownWorkflowFor('moss_image.safetensors', 'unknown', 'diffusion_model')).toBeNull()
   })
 
-  it('no assignment: LU builds its own graph as before', async () => {
+  it('no assignment: PNY builds its own graph as before', async () => {
     expect(await ownWorkflowFor('juggernautXL.safetensors', 'sdxl', 'checkpoint')).toBeNull()
   })
 
@@ -58,7 +58,7 @@ describe('#192 part 3: the chat image tool takes the workflow assigned to the mo
   it('C72: a workflow set aside says so in the answer of the tool, with the words of Create', async () => {
     assign(CKPT_WF)
     expect(await ownWorkflowSetAsideNote('moss_image.safetensors', 'unknown', 'diffusion_model'))
-      .toBe('Your workflow "SDXL (own)" is not used: this model is a diffusion model and needs a UNETLoader, but the workflow loads a checkpoint (CheckpointLoaderSimple). LU builds its own workflow for this model instead. Change the loader in ComfyUI and import the workflow again, or use it with a model it fits.')
+      .toBe('Your workflow "SDXL (own)" is not used: this model is a diffusion model and needs a UNETLoader, but the workflow loads a checkpoint (CheckpointLoaderSimple). PNY builds its own workflow for this model instead. Change the loader in ComfyUI and import the workflow again, or use it with a model it fits.')
     assign(UNET_WF)
     expect(await ownWorkflowSetAsideNote('moss_image.safetensors', 'unknown', 'diffusion_model')).toBeNull()
     assign(null)

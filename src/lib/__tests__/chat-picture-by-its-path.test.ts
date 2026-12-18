@@ -16,7 +16,7 @@ const call = (toolName: string, result: string) => ({
 })
 const VIEW = 'http://127.0.0.1:8188/view?filename=ComfyUI_00012_.png&subfolder=&type=output'
 const pic = call('image_generate', `Image generated: ComfyUI_00012_.png (prompt: "a red fox")\n${VIEW}`)
-const clip = call('video_generate', 'Video generated: LU_00003_.webp (prompt: "b")\nhttp://127.0.0.1:8188/view?filename=LU_00003_.webp&subfolder=&type=output')
+const clip = call('video_generate', 'Video generated: PNY_00003_.webp (prompt: "b")\nhttp://127.0.0.1:8188/view?filename=LU_00003_.webp&subfolder=&type=output')
 
 describe('D5: the picture this chat made, passed by its path on disk', () => {
   for (const path of [
@@ -24,7 +24,7 @@ describe('D5: the picture this chat made, passed by its path on disk', () => {
     'C:/Users/a/ComfyUI/output/ComfyUI_00012_.png',
     '/home/a/ComfyUI/output/ComfyUI_00012_.png',
     'file:///C:/Users/a/ComfyUI/output/ComfyUI_00012_.png',
-    'file:///Users/a/Library/Application%20Support/lu/output/comfyui_00012_.PNG',
+    'file:///Users/a/Library/Application%20Support/pny/output/comfyui_00012_.PNG',
   ]) {
     it(`"${path}" is the result of this chat, read by its own address`, () => {
       expect(resolveChatInputRef(path, [pic])).toEqual({ kind: 'result', media: { kind: 'image', name: 'ComfyUI_00012_.png', url: VIEW } })
@@ -32,7 +32,7 @@ describe('D5: the picture this chat made, passed by its path on disk', () => {
   }
 
   it('a clip of this chat by its path is still refused as a clip', () => {
-    expect(resolveChatInputRef('C:\\ComfyUI\\output\\LU_00003_.webp', [clip])).toMatchObject({ kind: 'error', error: expect.stringMatching(/video clip/) })
+    expect(resolveChatInputRef('C:\\ComfyUI\\output\\PNY_00003_.webp', [clip])).toMatchObject({ kind: 'error', error: expect.stringMatching(/video clip/) })
   })
 
   it('a path to any other file is still a path, and so still refused by the tool', () => {

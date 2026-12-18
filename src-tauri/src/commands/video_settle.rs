@@ -10,13 +10,13 @@
 //!
 //! The frontend only knows ComfyUI's own file names (filename, subfolder,
 //! type), the same triple the gallery shows. The file is resolved here inside
-//! the output or input folder of the ComfyUI LU manages, by the same rules as
+//! the output or input folder of the ComfyUI PNY manages, by the same rules as
 //! the gallery delete (gallery_files.rs) plus a canonical check against
 //! symlinks pointing out of the folder. The result lands beside the source as
 //! `<stem>_settled.mp4` (`_settled_2`, `_3`, ... when taken), so the original
 //! stays untouched.
 //!
-//! Without a local ComfyUI that LU manages (a remote host, a Mac, none found)
+//! Without a local ComfyUI that PNY manages (a remote host, a Mac, none found)
 //! the answer starts with [`NOT_AVAILABLE`], which the frontend skips quietly.
 
 use std::ffi::OsString;
@@ -346,8 +346,8 @@ fn settle_blocking(
     let out_dir = input.parent().ok_or("The video has no folder.")?.to_path_buf();
     // Written under a hidden name first and renamed at the end, so a failed or
     // stopped run never leaves a half file under the name the gallery shows.
-    let partial = out_dir.join(format!(".lu-settle-{}-{}.mp4", std::process::id(), uuid::Uuid::new_v4().simple()));
-    let (_script_dir, script) = crate::private_tmp::write_private_temp("lu-settle-", "video_settle.py", SCRIPT.as_bytes())?;
+    let partial = out_dir.join(format!(".pny-settle-{}-{}.mp4", std::process::id(), uuid::Uuid::new_v4().simple()));
+    let (_script_dir, script) = crate::private_tmp::write_private_temp("pny-settle-", "video_settle.py", SCRIPT.as_bytes())?;
     let args = script_args(&script, &input, &partial, &boundaries, window, anchor_end, base_file.as_deref());
 
     let run = run_with_timeout(&python, &args, RUN_TIMEOUT);
@@ -507,9 +507,9 @@ mod tests {
     #[test]
     fn every_path_is_its_own_argument_and_python_runs_isolated() {
         let args = script_args(
-            Path::new("/tmp/lu-settle-x/video_settle.py"),
+            Path::new("/tmp/pny-settle-x/video_settle.py"),
             Path::new("/c/out/my clip; rm -rf ~.mp4"),
-            Path::new("/c/out/.lu-settle-1.mp4"),
+            Path::new("/c/out/.pny-settle-1.mp4"),
             &[81, 157],
             5,
             None,
@@ -520,11 +520,11 @@ mod tests {
             text,
             [
                 "-I",
-                "/tmp/lu-settle-x/video_settle.py",
+                "/tmp/pny-settle-x/video_settle.py",
                 "--input",
                 "/c/out/my clip; rm -rf ~.mp4",
                 "--output",
-                "/c/out/.lu-settle-1.mp4",
+                "/c/out/.pny-settle-1.mp4",
                 "--boundaries",
                 "81,157",
                 "--window",

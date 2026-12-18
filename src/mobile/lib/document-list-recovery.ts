@@ -16,7 +16,7 @@
  *
  * What this does, on the phone only:
  *  1. Every document that leaves the list in a session is noted with the
- *     moment (`lu-mobile-document-removals`, newest DOCUMENT_REMOVALS_MAX).
+ *     moment (`pny-mobile-document-removals`, newest DOCUMENT_REMOVALS_MAX).
  *     All ways out of the list in a session are said or done by the user:
  *     removed on the documents page, chat deleted, "could not save" of a
  *     reading or of the import, "was not fully saved" of the start check.
@@ -33,7 +33,7 @@ import type { DocumentMeta } from '../../types/rag'
 import { log } from '../../lib/logger'
 
 /** localStorage: the documents that left the list on purpose, id to the moment. */
-export const DOCUMENT_REMOVALS_KEY = 'lu-mobile-document-removals'
+export const DOCUMENT_REMOVALS_KEY = 'pny-mobile-document-removals'
 /** Only the newest. A removal reaches the native backup within about a second, older notes are not needed. */
 export const DOCUMENT_REMOVALS_MAX = 500
 

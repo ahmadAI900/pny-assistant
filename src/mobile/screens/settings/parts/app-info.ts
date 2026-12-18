@@ -3,7 +3,7 @@
  *
  * The phone packages carry their own version (scripts/mobile/release/
  * version-setzen.sh), which need not be the desktop's. A phone build
- * (VITE_LU_BUILD_TARGET=mobile) gets it as the build constant below, from the
+ * (VITE_PNY_BUILD_TARGET=mobile) gets it as the build constant below, from the
  * same field Tauri turns into versionName and CFBundleShortVersionString, so
  * this page and the package always say the same (src/dev/phone-version.ts).
  *
@@ -14,6 +14,6 @@
 // The desktop's one version source (3.0.8), which reads package.json.
 import { APP_VERSION as version } from '../../../../lib/app-version'
 
-declare const __LU_PHONE_VERSION__: string | undefined
+declare const __PNY_PHONE_VERSION__: string | undefined
 
-export const APP_VERSION: string = typeof __LU_PHONE_VERSION__ === 'string' ? __LU_PHONE_VERSION__ : version
+export const APP_VERSION: string = typeof __PNY_PHONE_VERSION__ === 'string' ? __PNY_PHONE_VERSION__ : version

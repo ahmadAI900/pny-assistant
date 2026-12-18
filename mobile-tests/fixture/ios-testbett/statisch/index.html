@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LU Harness Testbett</title>
+<title>PNY Harness Testbett</title>
 <!--
   Startseite der Wegwerf-App fuer den Selbsttest des iOS-Treibers. Sie zeigt,
   was von aussen ankommt: Lebenslauf, Deeplinks, Speicherwarnungen. Die
@@ -52,7 +52,7 @@
   const T = window.__TAURI__
   if (T) {
     // Naht fuer driver/ios.mjs lowMemory(): Die App loest die Speicherwarnung selbst aus.
-    window.__LU_TEST__ = {
+    window.__PNY_TEST__ = {
       speicherWarnung: () => T.core.invoke('plugin:luharness|simulate_memory_warning'),
       lebenslaufLog: () => T.core.invoke('plugin:luharness|lifecycle_log'),
       zurueckGeste: (an) => T.core.invoke('plugin:luharness|back_gesture', { an: an === undefined ? null : an }),

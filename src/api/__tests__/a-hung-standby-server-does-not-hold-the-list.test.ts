@@ -27,7 +27,7 @@ vi.mock('../backend', () => ({
   secretSet: vi.fn(), secretDelete: vi.fn(),
 }))
 
-const { listStandbyBackendModels, STANDBY_MODEL_LIST_TIMEOUT_MS } = await import('../lu-engine-switch')
+const { listStandbyBackendModels, STANDBY_MODEL_LIST_TIMEOUT_MS } = await import('../pny-engine-switch')
 
 const LM_STUDIO = { name: 'LM Studio', baseUrl: 'http://localhost:1234/v1', isLocal: true }
 

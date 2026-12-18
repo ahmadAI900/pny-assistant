@@ -1,6 +1,6 @@
 /**
  * C25 (3.1.0): in the light theme every ui/Modal read slightly through to the
- * page behind it. `.light .lu-dialog` was rgba(255,255,255,0.95) wherever the
+ * page behind it. `.light .pny-dialog` was rgba(255,255,255,0.95) wherever the
  * WebView reports backdrop-filter support, which is every current one. The
  * light sheet is opaque white in both branches now; the dark glass keeps its
  * blur.
@@ -21,7 +21,7 @@ function blocks(selector: string): string[] {
 }
 
 describe('the light dialog sheet', () => {
-  const light = blocks('.light .lu-dialog')
+  const light = blocks('.light .pny-dialog')
 
   it('is defined for both the plain and the backdrop-filter branch', () => {
     expect(light.length).toBe(2)
@@ -35,7 +35,7 @@ describe('the light dialog sheet', () => {
   })
 
   it('the dark sheet is still glass, so only light changed', () => {
-    const dark = blocks('.lu-dialog').filter((b) => /backdrop-filter:\s*blur/.test(b))
+    const dark = blocks('.pny-dialog').filter((b) => /backdrop-filter:\s*blur/.test(b))
     expect(dark.length).toBe(1)
   })
 })

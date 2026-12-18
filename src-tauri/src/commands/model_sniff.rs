@@ -34,7 +34,7 @@ const MAX_HEADER_BYTES: u64 = 64 * 1024 * 1024;
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Sniff {
-    /// LU's name for the family ("flux", "zimage", ...), or a family LU has no
+    /// PNY's name for the family ("flux", "zimage", ...), or a family PNY has no
     /// pipeline for ("chroma", "hidream", ...). None when the layout is unknown.
     pub arch: Option<String>,
     /// The file carries its own text encoder (an all-in-one checkpoint).
@@ -220,7 +220,7 @@ pub fn folder_for_tensors<'a>(tensors: &[(&'a str, Option<&'a [u64]>)]) -> Optio
     Some(if sniff.has_vae { "checkpoints" } else { "diffusion_models" })
 }
 
-/// The video families `classify` leaves unnamed, because LU has no pipeline
+/// The video families `classify` leaves unnamed, because PNY has no pipeline
 /// of its own keyed on them. Layouts read off real headers on 14.11.2026:
 /// LTX-Video 0.9.5 and 0.9.7 (Lightricks), Mochi and HunyuanVideo (the
 /// Comfy-Org repacks, Hunyuan under `model.model.`), CogVideoX (THUDM).
@@ -443,11 +443,11 @@ mod tests {
     }
 
     /// Against real headers (keys + shapes as JSON, fetched by range request).
-    /// Skipped unless LU_SNIFF_FIXTURES points at such a folder; each file is
+    /// Skipped unless PNY_SNIFF_FIXTURES points at such a folder; each file is
     /// named <expected arch>.json.
     #[test]
     fn real_headers_when_available() {
-        let Ok(dir) = std::env::var("LU_SNIFF_FIXTURES") else { return };
+        let Ok(dir) = std::env::var("PNY_SNIFF_FIXTURES") else { return };
         for entry in std::fs::read_dir(dir).unwrap() {
             let path = entry.unwrap().path();
             let v: serde_json::Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
@@ -590,7 +590,7 @@ mod tests {
 
     #[test]
     fn reads_a_real_header_and_refuses_garbage() {
-        let dir = std::env::temp_dir().join(format!("lu-sniff-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-sniff-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let header = br#"{"__metadata__":{"x":"y"},"cap_embedder.0.weight":{"dtype":"BF16","shape":[2560],"data_offsets":[0,2]},"noise_refiner.0.w":{"dtype":"BF16","shape":[1],"data_offsets":[2,4]},"context_refiner.0.w":{"dtype":"BF16","shape":[1],"data_offsets":[4,6]}}"#;
         let mut bytes = (header.len() as u64).to_le_bytes().to_vec();

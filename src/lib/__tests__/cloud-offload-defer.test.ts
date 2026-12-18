@@ -1,5 +1,5 @@
 /**
- * Fund F3 (lu-301/bau/leer2.md): der Cloud-Wechsel raeumte den lokalen Motor
+ * Fund F3 (pny-301/bau/leer2.md): der Cloud-Wechsel raeumte den lokalen Motor
  * unbedingt weg, auch waehrend eine ANDERE Unterhaltung gerade lokal
  * generierte. Diese endete dann mit "Connection dropped", ohne dass der
  * Nutzer diese Unterhaltung angefasst hatte.

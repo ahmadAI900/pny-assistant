@@ -228,18 +228,18 @@ describe('release.yml, what a dry run builds and in which order', () => {
 
   it('reads the built programs and drops the private key before anything is kept', () => {
     const step = buildSteps[check]
-    expect(step).toMatch(/check-binaries "\$RUNNER_TEMP\/lu-dry-run\/receipt\.json" src-tauri\/target\/release\s*$/m)
-    expect(step).toContain('rm -f "$RUNNER_TEMP/lu-dry-run/dry-run-updater.key"')
+    expect(step).toMatch(/check-binaries "\$RUNNER_TEMP\/pny-dry-run\/receipt\.json" src-tauri\/target\/release\s*$/m)
+    expect(step).toContain('rm -f "$RUNNER_TEMP/pny-dry-run/dry-run-updater.key"')
     expect(step).not.toMatch(/\|\|\s*true|continue-on-error/)
   })
 
   it('keeps one short lived artifact per platform, named for it and for the run', () => {
     const step = buildSteps[artifact]
     expect(step).toMatch(
-      /^\s*name:\s*lu-\$\{\{ matrix\.platform == 'windows-latest' && 'windows' \|\| 'linux' \}\}-dry-run-\$\{\{ github\.run_id \}\}\s*$/m,
+      /^\s*name:\s*pny-\$\{\{ matrix\.platform == 'windows-latest' && 'windows' \|\| 'linux' \}\}-dry-run-\$\{\{ github\.run_id \}\}\s*$/m,
     )
-    expect(step).toMatch(/^\s*path:\s*\$\{\{ runner\.temp \}\}\/lu-dry-run-artifact\s*$/m)
-    expect(buildSteps[collect]).toContain('"$RUNNER_TEMP/lu-dry-run-artifact"')
+    expect(step).toMatch(/^\s*path:\s*\$\{\{ runner\.temp \}\}\/pny-dry-run-artifact\s*$/m)
+    expect(buildSteps[collect]).toContain('"$RUNNER_TEMP/pny-dry-run-artifact"')
     expect(step).toMatch(/^\s*if-no-files-found:\s*error\s*$/m)
     expect(step).toMatch(/^\s*retention-days:\s*[1-7]\s*$/m)
     // Same pin as the Mac lane and every other upload-artifact here.
@@ -253,7 +253,7 @@ describe('release.yml, what a dry run builds and in which order', () => {
 
 /** A throwaway tree with the script and the real config, so nothing here writes into the repository. */
 function sandbox() {
-  const dir = mkdtempSync(join(tmpdir(), 'lu-dry-run-'))
+  const dir = mkdtempSync(join(tmpdir(), 'pny-dry-run-'))
   mkdirSync(join(dir, 'scripts'))
   mkdirSync(join(dir, 'src-tauri'))
   copyFileSync(resolve(root, 'scripts/release-dry-run.mjs'), join(dir, 'scripts/release-dry-run.mjs'))
@@ -406,7 +406,7 @@ describe('release-dry-run.mjs check-binaries, executed', () => {
   it('passes a program that carries the dry run endpoint and nothing public', () => {
     const result = judge({
       'app.exe': Buffer.concat([filler(1000), Buffer.from(DRY_RUN_ENDPOINT), filler(1000)]),
-      'lu-llama-server': filler(1000),
+      'pny-llama-server': filler(1000),
     })
     expect(result.out).toContain('OK: 2 programs read')
     expect(result.code).toBe(0)
@@ -447,19 +447,19 @@ describe('release-dry-run.mjs check-binaries, executed', () => {
 describe('release-dry-run.mjs collect, executed', () => {
   const receipt = { dryRunEndpoint: DRY_RUN_ENDPOINT, dryRunPubkey: THROWAWAY_PUBKEY, publicEndpoints: [PUBLIC_ENDPOINT], releasePubkey: RELEASE_PUBKEY }
   const WINDOWS = [
-    'nsis/Locally Uncensored_3.0.6_x64-setup.exe',
-    'nsis/Locally Uncensored_3.0.6_x64-setup.nsis.zip',
-    'nsis/Locally Uncensored_3.0.6_x64-setup.nsis.zip.sig',
-    'msi/Locally Uncensored_3.0.6_x64_en-US.msi',
-    'msi/Locally Uncensored_3.0.6_x64_en-US.msi.zip',
-    'msi/Locally Uncensored_3.0.6_x64_en-US.msi.zip.sig',
+    'nsis/PNY Assistant_3.0.6_x64-setup.exe',
+    'nsis/PNY Assistant_3.0.6_x64-setup.nsis.zip',
+    'nsis/PNY Assistant_3.0.6_x64-setup.nsis.zip.sig',
+    'msi/PNY Assistant_3.0.6_x64_en-US.msi',
+    'msi/PNY Assistant_3.0.6_x64_en-US.msi.zip',
+    'msi/PNY Assistant_3.0.6_x64_en-US.msi.zip.sig',
   ]
   const LINUX = [
-    'deb/Locally Uncensored_3.0.6_amd64.deb',
-    'rpm/Locally Uncensored-3.0.6-1.x86_64.rpm',
-    'appimage/Locally Uncensored_3.0.6_amd64.AppImage',
-    'appimage/Locally Uncensored_3.0.6_amd64.AppImage.tar.gz',
-    'appimage/Locally Uncensored_3.0.6_amd64.AppImage.tar.gz.sig',
+    'deb/PNY Assistant_3.0.6_amd64.deb',
+    'rpm/PNY Assistant-3.0.6-1.x86_64.rpm',
+    'appimage/PNY Assistant_3.0.6_amd64.AppImage',
+    'appimage/PNY Assistant_3.0.6_amd64.AppImage.tar.gz',
+    'appimage/PNY Assistant_3.0.6_amd64.AppImage.tar.gz.sig',
   ]
 
   function collect(platform: string, files: readonly string[]) {
@@ -499,8 +499,8 @@ describe('release-dry-run.mjs collect, executed', () => {
     // with the same names as the real ones, and the collection stopped on them.
     const result = collect('windows', [
       ...WINDOWS,
-      'nsis-updater/Locally Uncensored_3.0.6_x64-setup.exe',
-      'msi-updater/Locally Uncensored_3.0.6_x64_en-US.msi',
+      'nsis-updater/PNY Assistant_3.0.6_x64-setup.exe',
+      'msi-updater/PNY Assistant_3.0.6_x64_en-US.msi',
     ])
     expect(result.code).toBe(0)
     expect(result.kept).toEqual(['DRY-RUN-NOT-FOR-RELEASE.txt', ...WINDOWS.map((f) => f.split('/')[1])].sort())
@@ -530,7 +530,7 @@ describe('release-dry-run.mjs collect, executed', () => {
   })
 
   it('fails when a kind a release ships is missing', () => {
-    for (const missing of ['nsis/Locally Uncensored_3.0.6_x64-setup.exe', 'msi/Locally Uncensored_3.0.6_x64_en-US.msi']) {
+    for (const missing of ['nsis/PNY Assistant_3.0.6_x64-setup.exe', 'msi/PNY Assistant_3.0.6_x64_en-US.msi']) {
       const result = collect('windows', WINDOWS.filter((f) => f !== missing))
       expect(result.code, missing).toBe(1)
       expect(result.out).toContain('the build left no file for')

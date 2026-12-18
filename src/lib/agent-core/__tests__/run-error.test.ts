@@ -5,9 +5,9 @@ import { networkHint, runErrorKind } from '../run-error'
 
 describe('a failed coding run, in words (CA U7)', () => {
   it('names the backend the run used instead of always Ollama', () => {
-    expect(networkHint({ providerId: 'ollama', name: 'Ollama', baseUrl: 'http://localhost:11434', local: true })).toBe("LU can't reach Ollama at localhost:11434. Is it running?")
-    expect(networkHint({ providerId: 'openai', name: 'LM Studio', baseUrl: 'http://127.0.0.1:1234/v1', local: true })).toBe("LU can't reach LM Studio at 127.0.0.1:1234. Is it running?")
-    expect(networkHint({ providerId: 'lu-cloud', local: false })).toMatch(/LU Cloud.*internet/)
+    expect(networkHint({ providerId: 'ollama', name: 'Ollama', baseUrl: 'http://localhost:11434', local: true })).toBe("PNY can't reach Ollama at localhost:11434. Is it running?")
+    expect(networkHint({ providerId: 'openai', name: 'LM Studio', baseUrl: 'http://127.0.0.1:1234/v1', local: true })).toBe("PNY can't reach LM Studio at 127.0.0.1:1234. Is it running?")
+    expect(networkHint({ providerId: 'pny-cloud', local: false })).toMatch(/LU Cloud.*internet/)
     expect(networkHint({ providerId: 'anthropic', name: 'Anthropic', local: false })).toMatch(/^No connection to Anthropic/)
   })
 

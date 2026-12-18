@@ -43,7 +43,7 @@ pub trait Desktop: Send + Sync {
     /// Pointer position in the input space.
     fn cursor(&self) -> PlatformResult<(i32, i32)>;
 
-    /// How many keys the user has pressed by hand so far. Keys LU simulates
+    /// How many keys the user has pressed by hand so far. Keys PNY simulates
     /// are left out. `None` when this platform cannot tell the two apart;
     /// the pointer is then the only sign of a takeover.
     fn user_key_presses(&self) -> Option<u64> {
@@ -198,13 +198,13 @@ pub mod fake {
     }
 
     impl FakeDesktop {
-        /// One 1920x1080 monitor, Notepad in front of LU.
+        /// One 1920x1080 monitor, Notepad in front of PNY.
         pub fn new() -> Self {
-            let mut lu = window(1, "lu.exe", Rect::new(0, 0, 900, 700));
-            lu.is_self = true;
+            let mut pny = window(1, "pny.exe", Rect::new(0, 0, 900, 700));
+            pny.is_self = true;
             let state = FakeState {
                 monitors: vec![monitor(1, Rect::new(0, 0, 1920, 1080), 1.0, true)],
-                windows: vec![window(2, "notepad.exe", Rect::new(200, 100, 1200, 800)), lu],
+                windows: vec![window(2, "notepad.exe", Rect::new(200, 100, 1200, 800)), pny],
                 foreground: Some(2),
                 cursor: (10, 10),
                 cursor_follows_input: true,

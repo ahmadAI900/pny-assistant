@@ -3,7 +3,7 @@
 # Nur ueber die gemerkte Prozessnummer aus appium-start.sh, samt Nachkommen. Kein pkill mit
 # Namensmuster: Das trifft auch die Server und Laeufe anderer Agenten auf derselben Maschine.
 HIER="${0:A:h}"
-ORDNER="${1:-$HOME/.lu-appium}"
+ORDNER="${1:-$HOME/.pny-appium}"
 if ! command -v node >/dev/null 2>&1; then
   NVM_NODE=$(ls -d "$HOME"/.nvm/versions/node/*/bin 2>/dev/null | sort -V | tail -1)
   [ -n "$NVM_NODE" ] && export PATH="$NVM_NODE:$PATH"

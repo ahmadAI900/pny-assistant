@@ -3,7 +3,7 @@
  * setzt, ersetzt die Liste des Basis-Configs, es ergaenzt sie nicht.
  *
  * 3.0.8 (A23 beim Release-Probelauf): A14 trug sein Skript
- * resources/abliterate/lu_abliterate.py nur in tauri.conf.json ein. Die
+ * resources/abliterate/pny_abliterate.py nur in tauri.conf.json ein. Die
  * Overlays fuer Windows und Linux fuehren ihre eigene Liste (fuer die
  * llama-Bibliotheken) und kannten es nicht, also waere die Abliteration im
  * Windows- und Linux-Paket mit "Skript nicht gefunden" gescheitert. Mac und

@@ -2,19 +2,19 @@
 //!
 //! The tunnel used to fetch `releases/latest` and could only check host, size
 //! and file header: whatever Cloudflare (or anyone holding that release
-//! channel) published that day was written to disk and started. Now LU names
+//! channel) published that day was written to disk and started. Now PNY names
 //! one version, and each platform file carries its exact size and SHA-256,
 //! the same way MinGit is pinned (install/git_portable.rs). A file that does
 //! not match is never written, so it is never started.
 //!
 //! The price: trycloudflare's quick tunnel API moves on (2026-06-15, an old
-//! client got "500 / error code 1101"), so the pin has to move with LU
+//! client got "500 / error code 1101"), so the pin has to move with PNY
 //! releases. Move it by reading the release from the GitHub API: version,
 //! asset size and asset `digest` for the five files below.
 
 use sha2::{Digest, Sha256};
 
-/// The cloudflared release LU fetches. Read from the GitHub API (asset size
+/// The cloudflared release PNY fetches. Read from the GitHub API (asset size
 /// and digest) on 26.11.2026, release published 23.11.2026.
 pub(crate) const CLOUDFLARED_VERSION: &str = "2026.11.2";
 
@@ -153,7 +153,7 @@ pub(crate) fn cloudflared_for(os: &str, arch: &str) -> Option<&'static Cloudflar
 
 /// The downloaded bytes are the pinned file: exact size, then SHA-256.
 pub(crate) fn verify_download(bytes: &[u8], want: &CloudflaredAsset) -> Result<(), String> {
-    let refuse = "The downloaded cloudflared did not match the expected file, so LU did not use it. Try the tunnel again.";
+    let refuse = "The downloaded cloudflared did not match the expected file, so PNY did not use it. Try the tunnel again.";
     if bytes.len() as u64 != want.bytes {
         tracing::warn!("[Tunnel] cloudflared has {} bytes, expected {}", bytes.len(), want.bytes);
         return Err(refuse.to_string());
@@ -169,7 +169,7 @@ pub(crate) fn verify_download(bytes: &[u8], want: &CloudflaredAsset) -> Result<(
 /// The binary unpacked from a macOS tarball is the pinned one. A tarball
 /// asset without an inner digest is refused rather than trusted.
 pub(crate) fn verify_inner_binary(bytes: &[u8], want: &CloudflaredAsset) -> Result<(), String> {
-    let refuse = "The unpacked cloudflared did not match the expected file, so LU did not use it. Try the tunnel again.";
+    let refuse = "The unpacked cloudflared did not match the expected file, so PNY did not use it. Try the tunnel again.";
     let Some(expected) = want.inner_sha256 else {
         return Err(refuse.to_string());
     };
@@ -268,7 +268,7 @@ mod tests {
         assert_eq!(cloudflared_for("macos", "aarch64"), Some(&CF_MAC_ARM64));
         assert_eq!(cloudflared_for("android", "aarch64"), None);
         assert_eq!(cloudflared_for("linux", "x86"), None);
-        // The machine running this test is one LU serves.
+        // The machine running this test is one PNY serves.
         assert!(cloudflared_for(std::env::consts::OS, std::env::consts::ARCH).is_some());
     }
 

@@ -226,13 +226,13 @@ pub(super) fn venv_dir() -> PathBuf {
 /// The folder that goes to the front of the PATH for a generation. It holds
 /// one link, `ffmpeg`, and nothing else, so it shadows no other program.
 fn ffmpeg_dir(venv: &Path) -> PathBuf {
-    venv.join("lu-bin")
+    venv.join("pny-bin")
 }
 
 /// Written when the install ran to its end. It records what was installed, so
 /// a venv from an older pin does not pass for the current engine.
 fn stamp_file(venv: &Path) -> PathBuf {
-    venv.join(".lu-ltx2-engine")
+    venv.join(".pny-ltx2-engine")
 }
 
 /// The arguments after `pip install --upgrade`.
@@ -608,7 +608,7 @@ mod tests {
         );
         // ffmpeg is found through the PATH, and only there.
         let path = cmd.get_envs().find(|(k, _)| *k == "PATH").and_then(|(_, v)| v).expect("no PATH for the engine");
-        assert_eq!(std::env::split_paths(path).next().unwrap(), venv.join("lu-bin"));
+        assert_eq!(std::env::split_paths(path).next().unwrap(), venv.join("pny-bin"));
         assert!(cmd.get_envs().any(|(k, v)| k == "HF_HUB_OFFLINE" && v == Some(std::ffi::OsStr::new("1"))));
 
         // An LTX-2.5 pack brings its encoder, and a Mac with room keeps the
@@ -692,7 +692,7 @@ mod tests {
         std::fs::write(
             &base,
             format!(
-                "#!/bin/sh\nif [ \"$1\" = -c ]; then echo '3 12'; exit 0; fi\n[ \"$1\" = -m ] && [ \"$2\" = venv ] || exit 3\nmkdir -p \"$4/bin\"\ncat > \"$4/bin/python\" <<'LU_EOF'\n{venv_py}LU_EOF\nchmod +x \"$4/bin/python\"\n"
+                "#!/bin/sh\nif [ \"$1\" = -c ]; then echo '3 12'; exit 0; fi\n[ \"$1\" = -m ] && [ \"$2\" = venv ] || exit 3\nmkdir -p \"$4/bin\"\ncat > \"$4/bin/python\" <<'PNY_EOF'\n{venv_py}PNY_EOF\nchmod +x \"$4/bin/python\"\n"
             ),
         )
         .unwrap();

@@ -17,7 +17,7 @@ import { log } from '../../lib/logger'
  * transcript is diffs and logs, colouring quotes there would help nobody.
  *
  * The zoom is the one place outside the app root that uses CSS `zoom`
- * (index.css `.lu-chat-zoom`). It is the user's own reading size, like a
+ * (index.css `.pny-chat-zoom`). It is the user's own reading size, like a
  * browser's Ctrl/Cmd + wheel, and it is applied to the column of messages
  * only: the header, the prompt box and the side panels keep their size.
  * Popovers inside the column measure the chain of zooms
@@ -42,7 +42,7 @@ export function UserText({ text }: { text: string }) {
     <>
       {highlightPlain(text, flags.quotes, flags.actions).map((p, i) =>
         p.kind === 'text' ? p.text
-          : <span key={i} className={p.kind === 'quote' ? 'lu-quote' : 'lu-action'}>{p.text}</span>,
+          : <span key={i} className={p.kind === 'quote' ? 'pny-quote' : 'pny-action'}>{p.text}</span>,
       )}
     </>
   )
@@ -164,28 +164,28 @@ export function ChatLookScope({ variant, className, children }: ScopeProps) {
     () => (variant === 'chat' ? lookVars(look, mode) : lookVars({ ...DEFAULT_LOOK, lineHeight }, mode)),
     [variant, look, lineHeight, mode],
   )
-  const style = { ...vars, '--lu-chat-zoom': String(zoom) } as CSSProperties
+  const style = { ...vars, '--pny-chat-zoom': String(zoom) } as CSSProperties
   const factor = widthFactor(look.width)
   // "Full" is a factor no window reaches, so the column is as wide as the pane.
-  if (factor !== 1) (style as Record<string, string>)['--lu-chat-width'] = factor === null ? '100' : String(factor)
+  if (factor !== 1) (style as Record<string, string>)['--pny-chat-width'] = factor === null ? '100' : String(factor)
 
   const classes = [
     className,
-    'lu-look',
-    variant === 'chat' ? 'lu-chat-custom' : '',
-    vars['--lu-look-model-text'] ? 'lu-look-model-color' : '',
-    vars['--lu-look-user-text'] ? 'lu-look-user-color' : '',
-    vars['--lu-look-user-bubble'] ? 'lu-look-user-bubble' : '',
-    vars['--lu-look-quote'] ? 'lu-look-quotes' : '',
-    vars['--lu-look-action'] ? 'lu-look-actions' : '',
-    vars['--lu-look-font'] ? 'lu-look-font' : '',
-    lineHeight !== DEFAULT_LOOK.lineHeight ? 'lu-look-leading' : '',
-    variant === 'chat' && look.layout !== 'default' ? `lu-look-${look.layout}` : '',
-    bgUrl ? 'lu-look-has-bg' : '',
+    'pny-look',
+    variant === 'chat' ? 'pny-chat-custom' : '',
+    vars['--pny-look-model-text'] ? 'pny-look-model-color' : '',
+    vars['--pny-look-user-text'] ? 'pny-look-user-color' : '',
+    vars['--pny-look-user-bubble'] ? 'pny-look-user-bubble' : '',
+    vars['--pny-look-quote'] ? 'pny-look-quotes' : '',
+    vars['--pny-look-action'] ? 'pny-look-actions' : '',
+    vars['--pny-look-font'] ? 'pny-look-font' : '',
+    lineHeight !== DEFAULT_LOOK.lineHeight ? 'pny-look-leading' : '',
+    variant === 'chat' && look.layout !== 'default' ? `pny-look-${look.layout}` : '',
+    bgUrl ? 'pny-look-has-bg' : '',
   ].filter(Boolean).join(' ')
 
   const flags = useMemo(
-    () => ({ quotes: !!vars['--lu-look-quote'], actions: !!vars['--lu-look-action'] }),
+    () => ({ quotes: !!vars['--pny-look-quote'], actions: !!vars['--pny-look-action'] }),
     [vars],
   )
 
@@ -193,7 +193,7 @@ export function ChatLookScope({ variant, className, children }: ScopeProps) {
     <HighlightContext.Provider value={flags}>
       <div ref={rootRef} className={classes} style={style} data-mode={mode} data-testid={`chat-look-${variant}`}>
         {bgUrl && bg && (
-          <div aria-hidden className="lu-chat-bg pointer-events-none absolute inset-0 overflow-hidden" data-testid="chat-background">
+          <div aria-hidden className="pny-chat-bg pointer-events-none absolute inset-0 overflow-hidden" data-testid="chat-background">
             <img
               src={bgUrl}
               alt=""
@@ -202,7 +202,7 @@ export function ChatLookScope({ variant, className, children }: ScopeProps) {
               // reaches past them by twice the radius instead.
               style={bg.bg.blur ? { filter: `blur(${bg.bg.blur}px)`, inset: `-${bg.bg.blur * 2}px`, width: 'auto', height: 'auto' } : undefined}
             />
-            <div className="lu-chat-scrim absolute inset-0" style={{ opacity: bg.bg.scrim }} />
+            <div className="pny-chat-scrim absolute inset-0" style={{ opacity: bg.bg.scrim }} />
           </div>
         )}
         {custom && <style data-testid="chat-custom-css">{custom}</style>}
@@ -211,7 +211,7 @@ export function ChatLookScope({ variant, className, children }: ScopeProps) {
           <button
             type="button"
             onClick={() => { setZoom(1); setBadge(Date.now()) }}
-            className="absolute right-3 top-2 z-20 rounded-full lu-elevated px-2 py-0.5 t-micro text-gray-700 dark:text-gray-200"
+            className="absolute right-3 top-2 z-20 rounded-full pny-elevated px-2 py-0.5 t-micro text-gray-700 dark:text-gray-200"
             title="Reset the text size (Ctrl/Cmd + 0)"
             data-testid="chat-zoom-badge"
           >

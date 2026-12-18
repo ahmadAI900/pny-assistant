@@ -259,7 +259,7 @@ export function compactThresholdCeiling(window: number): number {
  * share of it is still a 32K model.
  *
  * 16K since 14.11.2026 (CA). The 18.10. decision left 16K open, and 16K is
- * exactly what LU gives every Ollama chat (DEFAULT_CONTEXT_CAP) and every
+ * exactly what PNY gives every Ollama chat (DEFAULT_CONTEXT_CAP) and every
  * Ollama agent run on a model that reports no maximum: auto-compact was off
  * for all of them. David saw a local 27B chat fill to the brim with no
  * summary and no answer: "der sollte natuerlich autokompaktieren". At 16K the

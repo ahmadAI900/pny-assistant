@@ -1,8 +1,8 @@
-/*@@LU_TOOLING_ONLY@@*/
+/*@@PNY_TOOLING_ONLY@@*/
 // Cut out by src-tauri/build.rs: in the assembled page this file and
 // personas.js share one function scope, so the name is simply in scope.
 import { stripNonCanonicalTags } from './personas.js'
-/*@@LU_END@@*/
+/*@@PNY_END@@*/
   // ── Agent tools (parity with src/api/mcp/builtin-tools.ts) ──
   // Descriptions kept tight-matched with the desktop BUILTIN_TOOLS so the
   // same model behaviour follows us onto mobile. Tests in
@@ -359,7 +359,7 @@ import { stripNonCanonicalTags } from './personas.js'
   var AGENT_HOUR_TOKEN_LIMIT = 2000000;
   // Below the usual 4: an estimate that runs high pauses early, never late.
   var AGENT_CHARS_PER_TOKEN = 3.5;
-  var AGENT_HOUR_KEY = 'lu-remote-agent-token-hour';
+  var AGENT_HOUR_KEY = 'pny-remote-agent-token-hour';
   var AGENT_HOUR_MS = 60 * 60 * 1000;
 
   function estimateAgentTokens(chars){
@@ -392,7 +392,7 @@ import { stripNonCanonicalTags } from './personas.js'
     return pause;
   }
 
-/*@@LU_TOOLING_ONLY@@*/
+/*@@PNY_TOOLING_ONLY@@*/
 // Cut out by src-tauri/build.rs — see caveman.js.
 export {
   AGENT_ALL_TOOLS,
@@ -423,4 +423,4 @@ export {
   stripThinkTags,
   totalChars,
 }
-/*@@LU_END@@*/
+/*@@PNY_END@@*/

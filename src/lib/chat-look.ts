@@ -12,7 +12,7 @@
  * a colour picked in a dark theme is unreadable in a light one, and custom
  * CSS from a shared theme can load anything from anywhere.
  *
- * LU does it this way:
+ * PNY does it this way:
  *  - Every colour is guarded: the colour shown is moved in lightness until it
  *    reaches 4.5:1 (WCAG AA) against the surface it is read on, separately in
  *    light and in dark mode. A colour can therefore never make a chat
@@ -214,7 +214,7 @@ export function widthFactor(width: ChatWidth): number | null {
 /**
  * The CSS custom properties for the transcript in `mode`. Only colours the
  * user picked are emitted; the stylesheet falls back to the app's own colour
- * for every property that is absent (index.css, `.lu-look`).
+ * for every property that is absent (index.css, `.pny-look`).
  */
 export function lookVars(look: ChatLook, mode: Mode): Record<string, string> {
   const pane = PANE[mode]
@@ -222,10 +222,10 @@ export function lookVars(look: ChatLook, mode: Mode): Record<string, string> {
   const userBubble = look.userBubble ? tintOver(look.userBubble, pane, mode === 'dark' ? 0.22 : 0.16) : null
   const modelBubble = look.modelBubble ? tintOver(look.modelBubble, pane, mode === 'dark' ? 0.18 : 0.12) : null
   const put = (name: string, value: string | null) => { if (value) vars[name] = value }
-  put('--lu-look-user-bubble', userBubble)
-  put('--lu-look-model-bubble', modelBubble)
-  put('--lu-look-model-text', readableOn(look.modelText, modelBubble ?? pane))
-  put('--lu-look-user-text', readableOn(look.userText, userBubble ?? pane))
+  put('--pny-look-user-bubble', userBubble)
+  put('--pny-look-model-bubble', modelBubble)
+  put('--pny-look-model-text', readableOn(look.modelText, modelBubble ?? pane))
+  put('--pny-look-user-text', readableOn(look.userText, userBubble ?? pane))
   // Quotes and actions sit inside either bubble: guard against the harder one.
   const harder = (hex: string | null) => {
     if (!hex) return null
@@ -234,10 +234,10 @@ export function lookVars(look: ChatLook, mode: Mode): Record<string, string> {
     for (const s of surfaces) out = readableOn(out, s)
     return out
   }
-  if (look.highlightQuotes) put('--lu-look-quote', harder(look.quoteText ?? (mode === 'dark' ? '#fdba74' : '#c2410c')))
-  if (look.highlightActions) put('--lu-look-action', harder(look.actionText ?? (mode === 'dark' ? '#a5b4fc' : '#4f46e5')))
-  put('--lu-look-font', fontStack(look))
-  if (Number.isFinite(look.lineHeight)) vars['--lu-look-leading'] = String(clamp(look.lineHeight, 1.2, 2.2))
+  if (look.highlightQuotes) put('--pny-look-quote', harder(look.quoteText ?? (mode === 'dark' ? '#fdba74' : '#c2410c')))
+  if (look.highlightActions) put('--pny-look-action', harder(look.actionText ?? (mode === 'dark' ? '#a5b4fc' : '#4f46e5')))
+  put('--pny-look-font', fontStack(look))
+  if (Number.isFinite(look.lineHeight)) vars['--pny-look-leading'] = String(clamp(look.lineHeight, 1.2, 2.2))
   return vars
 }
 
@@ -274,7 +274,7 @@ export const MAX_CSS = 20_000
 
 /** Ready-made looks, each tested in both modes by the guard above. */
 export const LOOK_PRESETS: { id: string; label: string; look: Partial<ChatLook> }[] = [
-  { id: 'lu', label: 'LU default', look: {} },
+  { id: 'pny', label: 'PNY default', look: {} },
   {
     id: 'story', label: 'Story',
     look: { font: 'serif', lineHeight: 1.8, highlightQuotes: true, highlightActions: true, quoteText: '#c2410c', actionText: '#6d28d9', layout: 'document' },
@@ -339,7 +339,7 @@ export function keyZoom(current: number, key: string): number | null {
 // ── Background ───────────────────────────────────────────────────────────
 
 export interface ChatBackground {
-  /** `lu-attachment:v1:<sha256>` from lib/chat-attachments (never inline). */
+  /** `pny-attachment:v1:<sha256>` from lib/chat-attachments (never inline). */
   ref: string
   /** How much of the pane colour lies over the picture, 0.5 to 0.95. */
   scrim: number
@@ -371,7 +371,7 @@ export function pickBackground(
 }
 
 export function normalizeBackground(b: Partial<ChatBackground>): ChatBackground | null {
-  if (typeof b.ref !== 'string' || !/^lu-attachment:v1:[a-f0-9]{64}$/.test(b.ref)) return null
+  if (typeof b.ref !== 'string' || !/^pny-attachment:v1:[a-f0-9]{64}$/.test(b.ref)) return null
   return {
     ref: b.ref,
     scrim: typeof b.scrim === 'number' && Number.isFinite(b.scrim) ? clamp(b.scrim, SCRIM_MIN, 0.95) : SCRIM_DEFAULT,

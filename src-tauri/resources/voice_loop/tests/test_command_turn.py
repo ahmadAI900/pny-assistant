@@ -17,8 +17,8 @@ from pipecat.turns.empty_user_turn import DEFAULT_EMPTY_USER_TURN_INTERRUPTED_PR
 from pipecat.turns.user_stop import SpeechTimeoutUserTurnStopStrategy
 from pipecat.turns.user_turn_strategies import UserTurnStrategies
 
-from lu_voice_loop.commands import EmptyTurnUnlessCommand, VoiceCommandGate
-from lu_voice_loop.pipeline import user_turn_params
+from pny_voice_loop.commands import EmptyTurnUnlessCommand, VoiceCommandGate
+from pny_voice_loop.pipeline import user_turn_params
 
 STEP = SleepFrame(0.05)
 

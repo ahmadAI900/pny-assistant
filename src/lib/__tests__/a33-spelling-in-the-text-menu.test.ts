@@ -1,6 +1,6 @@
 /**
  * A33 (Discord, 17.11.2026): since 3.1.0 a right click on a misspelled word
- * in the prompt field showed no spelling suggestions. LU's own menu now asks
+ * in the prompt field showed no spelling suggestions. PNY's own menu now asks
  * the system checker about the word under the click.
  *
  * Run: npx vitest run src/lib/__tests__/a33-spelling-in-the-text-menu.test.ts

@@ -6,11 +6,11 @@
  * Ein Rezept, das in fuenf Dateien je einmal dasteht, ist kein Rezept mehr,
  * sondern fuenf Rezepte, die heute noch zufaellig gleich aussehen. Genau
  * diesen Zerfall hat D-S36 in dieser Komponente vorgefunden: der Primaerknopf
- * hatte sein eigenes Graustufen-Paar, waehrend `.lu-primary` in `index.css`
+ * hatte sein eigenes Graustufen-Paar, waehrend `.pny-primary` in `index.css`
  * schon lange danebenlag.
  *
  * Was hier NICHT steht: eine neue Farbe, ein neues Rezept, eine neue Zahl.
- * `primaryBtn` traegt `.lu-primary` aus `index.css` und legt nur die Geometrie
+ * `primaryBtn` traegt `.pny-primary` aus `index.css` und legt nur die Geometrie
  * dazu, die dieser Bildschirm braucht. Die Sekundaerbehandlung bleibt
  * ausdruecklich sekundaer — sonst waere alles gleich laut, und der Assistent
  * haette wieder keinen Vorschlag.
@@ -43,12 +43,12 @@ export function onboardingSkin(isDark: boolean): OnboardingSkin {
   // Worten, damit Tailwind aus dem Kommentar keine Klasse baut). Der Hover machte
   // den Knopf also DUNKLER als seinen Ruhezustand — im Screenshot des Audits
   // liest Schritt 2 deshalb als deaktiviert. Das Rezept dafuer existiert seit
-  // f336b91e genau einmal, in index.css als `.lu-primary`, und rechnet seinen
+  // f336b91e genau einmal, in index.css als `.pny-primary`, und rechnet seinen
   // Kontrast nach (#a094f8 auf #111827 = 6.83:1 in Ruhe, #b1a6ff auf #111827
   // = 8.25:1 im Hover — der Hover wird HELLER, nicht dunkler). Er hatte das
   // Onboarding nur nie erreicht; das Audit fuehrt das unter D-A8 als
   // ausdruecklichen Rest. Kein eigenes Rezept hier, sondern jenes.
-  const primaryBtn = 'lu-primary mx-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[0.7rem] transition-all'
+  const primaryBtn = 'pny-primary mx-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[0.7rem] transition-all'
   const secondaryBtn = `mx-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[0.7rem] font-medium transition-colors ${
     isDark ? 'bg-white/10 text-white hover:bg-white/15' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
   }`

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 /**
  * Bug D, symptom 3. Discord ticket, 2026-09-08, Windows 11,
- * LU 2.6.8, provider Ollama, DESKTOP app, Code tab:
+ * PNY 2.6.8, provider Ollama, DESKTOP app, Code tab:
  *
- *   "Error: Not an allowed workspace folder (only a folder you chose in LU's
+ *   "Error: Not an allowed workspace folder (only a folder you chose in PNY's
  *    folder picker can be a workspace, pick it again to allow it): D:\code"
  *
  * for a folder he had picked. Three things in the Code tab's folder button made

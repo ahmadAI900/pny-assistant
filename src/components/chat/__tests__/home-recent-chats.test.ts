@@ -34,7 +34,7 @@ vi.mock('../VoiceButton', () => ({ VoiceButton: () => null }))
 
 const NOW = Date.UTC(2026, 8, 2, 12, 0, 0)
 const conv = (id: string, title: string, updatedAt: number): Conversation => ({
-  id, title, messages: [], model: 'test-model', systemPrompt: '', mode: 'lu',
+  id, title, messages: [], model: 'test-model', systemPrompt: '', mode: 'pny',
   createdAt: updatedAt, updatedAt,
 })
 
@@ -43,7 +43,7 @@ const said = (text: string): Message => ({
 })
 
 beforeEach(() => {
-  useCodexStore.setState({ chatMode: 'lu' })
+  useCodexStore.setState({ chatMode: 'pny' })
   useUIStore.setState({ currentView: 'chat', sidebarOpen: false })
   useCompareStore.setState({ isComparing: false })
   useChatStore.setState({

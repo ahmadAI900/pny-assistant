@@ -33,13 +33,13 @@ export interface NativeHiresFixOptions {
 }
 
 /**
- * A node this transform WRITES: ComfyUI's own `_meta.title` plus LU's re-entry
+ * A node this transform WRITES: ComfyUI's own `_meta.title` plus PNY's re-entry
  * marker. The marker is declared here and not in types/comfy-graph.ts because
- * nothing outside this file writes or reads `luNativeHiresFix`; a HiresNode is
+ * nothing outside this file writes or reads `pnyNativeHiresFix`; a HiresNode is
  * still a ComfyApiNode everywhere else.
  */
 interface HiresNode extends Omit<ComfyApiNode, '_meta'> {
-  _meta?: { title?: string; luNativeHiresFix?: boolean }
+  _meta?: { title?: string; pnyNativeHiresFix?: boolean }
 }
 
 export interface NativeHiresFixResult {
@@ -102,7 +102,7 @@ function nextNodeId(workflow: ComfyApiGraph): string {
  * latent format ComfyUI 0.38.0 gives each model (comfy/latent_formats.py and
  * supported_models.py, read on the box 22.10.2026). Qwen-Image 2.1 (and Noct
  * Q, its finetune), FLUX 2 and ERNIE-Image compress 16x, Wan 2.2 TI2V-5B too.
- * Every other family LU draws pictures with is 8x: SDXL, SD 1.5, FLUX 1 and
+ * Every other family PNY draws pictures with is 8x: SDXL, SD 1.5, FLUX 1 and
  * Krea 1, Krea 2 and Qwen-Image 1 (Wan 2.1 VAE), Chroma, HiDream, SD 3.5,
  * Lumina 2, Z-Image and Wan 2.1/2.2 14B.
  */
@@ -223,7 +223,7 @@ function dualGuided(workflow: ComfyApiGraph, custom: ComfyApiNode) {
  * edit's canvas follows the source, lib/edit-hires).
  *
  * The transform deliberately targets the terminal image decode rather than
- * assuming fixed node IDs, so it works with LU's dynamic/legacy image builders
+ * assuming fixed node IDs, so it works with PNY's dynamic/legacy image builders
  * and compatible imported workflows. Workflows whose final image is not fed by
  * a core KSampler are rejected with an actionable message instead of being
  * silently changed incorrectly.
@@ -257,9 +257,9 @@ export function applyNativeHiresFix(
   const workflow = cloneWorkflow(sourceWorkflow)
 
   // Scans every VALUE, not just the valid nodes: the marker check has to see a
-  // half-written LU node too, or a second pass would append to the first.
-  if (Object.values(workflow).some((node) => propPath(node, '_meta', 'luNativeHiresFix') === true)) {
-    throw new NativeHiresFixError('This workflow already contains LU Native HiRes nodes.')
+  // half-written PNY node too, or a second pass would append to the first.
+  if (Object.values(workflow).some((node) => propPath(node, '_meta', 'pnyNativeHiresFix') === true)) {
+    throw new NativeHiresFixError('This workflow already contains PNY Native HiRes nodes.')
   }
 
   const terminalDecodeIds = new Set<string>()
@@ -336,8 +336,8 @@ export function applyNativeHiresFix(
       scale_by: options.scale,
     },
     _meta: {
-      title: 'LU Native HiRes — latent upscale',
-      luNativeHiresFix: true,
+      title: 'PNY Native HiRes — latent upscale',
+      pnyNativeHiresFix: true,
     },
   }
   workflow[upscaleNodeId] = upscaleNode
@@ -348,13 +348,13 @@ export function applyNativeHiresFix(
     const scheduleNode: HiresNode = {
       class_type: 'BasicScheduler',
       inputs: { model: dual.model, scheduler: dual.scheduler, steps: Math.floor(options.steps), denoise: options.denoise },
-      _meta: { title: 'LU Native HiRes — refinement steps', luNativeHiresFix: true },
+      _meta: { title: 'PNY Native HiRes — refinement steps', pnyNativeHiresFix: true },
     }
     workflow[scheduleId] = scheduleNode
     refinementNode = {
       class_type: 'SamplerCustomAdvanced',
       inputs: { noise: dual.noise, guider: dual.guider, sampler: dual.sampler, sigmas: [scheduleId, 0], latent_image: [upscaleNodeId, 0] },
-      _meta: { title: 'LU Native HiRes — refinement pass', luNativeHiresFix: true },
+      _meta: { title: 'PNY Native HiRes — refinement pass', pnyNativeHiresFix: true },
     }
   } else {
     refinementNode = {
@@ -366,8 +366,8 @@ export function applyNativeHiresFix(
         denoise: options.denoise,
       },
       _meta: {
-        title: 'LU Native HiRes — refinement pass',
-        luNativeHiresFix: true,
+        title: 'PNY Native HiRes — refinement pass',
+        pnyNativeHiresFix: true,
       },
     }
   }

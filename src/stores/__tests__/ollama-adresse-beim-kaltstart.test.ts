@@ -21,7 +21,7 @@ const GESPEICHERT = 'http://127.0.0.1:18902'
 // der providerStore geladen wird: er hydriert beim Anlegen.
 const ablage = vi.hoisted(() => {
   const m = new Map<string, string>()
-  m.set('lu-providers', JSON.stringify({
+  m.set('pny-providers', JSON.stringify({
     state: { providers: { ollama: {
       id: 'ollama', name: 'Ollama', enabled: true, baseUrl: 'http://127.0.0.1:18902', apiKey: '', isLocal: true,
     } } },

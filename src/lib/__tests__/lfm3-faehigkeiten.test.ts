@@ -7,7 +7,7 @@
  *   lfm3-omni:2b    completion, vision, audio, speech, tools
  *   lfm3-audio:2b   completion, audio, speech, tools
  *
- * LU entscheidet Think-Knopf, Bildeingang und Agent fuer Ollama am Namen.
+ * PNY entscheidet Think-Knopf, Bildeingang und Agent fuer Ollama am Namen.
  * Ohne Eintrag waren alle vier "Text ohne Werkzeuge, ohne Denken".
  */
 import { describe, expect, it } from 'vitest'

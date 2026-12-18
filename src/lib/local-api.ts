@@ -24,7 +24,7 @@ export const LOCAL_API_DEFAULT_PORT = 8129
 export const BELEGTE_PORTS: Record<number, string> = {
   1234: 'LM Studio',
   5173: 'a Vite dev server',
-  5273: 'the Vite dev server LU runs in development',
+  5273: 'the Vite dev server PNY runs in development',
   8127: 'the LU Engine (llama-server)',
   8188: 'ComfyUI',
   11434: 'Ollama',
@@ -67,7 +67,7 @@ export function localApiBaseUrl(port: number, lan: boolean, lanHost?: string): s
 /**
  * Ein Aufruf, der wirklich laeuft — zum Kopieren.
  *
- * Das Token steht ausgeschrieben drin und nicht als `$LU_TOKEN`: wer den
+ * Das Token steht ausgeschrieben drin und nicht als `$PNY_TOKEN`: wer den
  * Befehl kopiert, will ihn einfuegen und ausfuehren. Eine Variable, die er
  * erst setzen muss, ist ein zweiter Schritt, den die Zwischenablage nicht
  * mitnimmt. Die Oberflaeche verdeckt das Token, bis er es sehen will.
@@ -99,10 +99,10 @@ export function clientFelder(base: string, token: string): Array<{ feld: string;
  * Die kurze Anleitung "Use with SillyTavern / other apps" in der Einstellung.
  *
  * GitHub Discussion #14 (micnorian14): "API key not working even though I
- * haven't set one". Niemand setzt hier einen Schluessel selbst: LU erzeugt
+ * haven't set one". Niemand setzt hier einen Schluessel selbst: PNY erzeugt
  * ihn, und jede Anfrage braucht ihn. Discord: SillyTavern zeigte "no model
  * loaded", weil die Liste leer war (C57). Die Schritte nennen deshalb die
- * Felder so, wie SillyTavern sie nennt, und sagen, dass LU-Engine-Modelle beim
+ * Felder so, wie SillyTavern sie nennt, und sagen, dass PNY-Engine-Modelle beim
  * ersten Aufruf geladen werden.
  */
 export interface AnleitungsAbschnitt {
@@ -118,14 +118,14 @@ export function clientAnleitung(base: string): AnleitungsAbschnitt[] {
         'API Connections: API "Chat Completion", source "Custom (OpenAI-compatible)".',
         `Custom Endpoint (Base URL): ${base}`,
         'Custom API Key: the API Key above (copy button).',
-        'Press Connect, then pick a model. lu/… are LU Engine models, ollama/… and lmstudio/… the other apps.',
+        'Press Connect, then pick a model. pny/… are LU Engine models, ollama/… and lmstudio/… the other apps.',
       ],
     },
     {
       titel: 'Any other OpenAI-compatible app',
       schritte: [
         'Set the Base URL and the API Key from above. The key is required, also on this machine.',
-        'Model: an id from GET /v1/models, for example lu/<model name>.',
+        'Model: an id from GET /v1/models, for example pny/<model name>.',
         'An LU Engine model that is not loaded is loaded by the first request, so the first answer takes longer.',
       ],
     },
@@ -152,16 +152,16 @@ export function kannStarten(token: string, port: number): PortUrteil {
 }
 
 /**
- * Soll die API beim Start von LU von selbst hochkommen?
+ * Soll die API beim Start von PNY von selbst hochkommen?
  *
- * fanezeu (23.10.2026) betreibt LU auf einem Linux-Server ohne Bildschirm
- * davor. Dort startet LU mit der Sitzung, und eine API, die erst nach einem
+ * fanezeu (23.10.2026) betreibt PNY auf einem Linux-Server ohne Bildschirm
+ * davor. Dort startet PNY mit der Sitzung, und eine API, die erst nach einem
  * Klick in den Einstellungen laeuft, ist nach jedem Neustart weg. Gestartet
  * wird nur, was der Nutzer selbst eingeschaltet hat und was auch der Knopf
  * starten wuerde: ohne Token oder mit unbrauchbarem Port bleibt sie aus.
  */
-export function sollBeimStartStarten(s: { mitLuStarten: boolean; token: string; port: number; laeuft: boolean }): boolean {
-  return s.mitLuStarten && !s.laeuft && kannStarten(s.token, s.port).ok
+export function sollBeimStartStarten(s: { mitPnyStarten: boolean; token: string; port: number; laeuft: boolean }): boolean {
+  return s.mitPnyStarten && !s.laeuft && kannStarten(s.token, s.port).ok
 }
 
 /**

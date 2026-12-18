@@ -222,7 +222,7 @@ export function detectChatToolCapability(text: string, hasImages = false): ChatT
 
 // A message that talks about tools but did not route (Mac 3.1.4, 02.12.2026:
 // "Research Tool" three times in a new chat, and three times the model said
-// LU has no research tool, no browser, "nothing at all"). The plain chat
+// PNY has no research tool, no browser, "nothing at all"). The plain chat
 // sends no tool list, and nothing told the model that tools exist. For this
 // one turn a short note says so, and how the user starts one. Only on a
 // message that mentions them, so an ordinary chat stays as it was.
@@ -238,8 +238,8 @@ const TOOL_TALK_RE = new RegExp([
   String.raw`\b(can|could|would|will)\s+you\s+(browse|go\s+online|search\s+online|search\s+the\s+(web|internet))\b`,
   // "which tools do you have", "what tools can you use"
   String.raw`\b(which|what|any)\s+(tools?|werkzeug\w*)\s+(do|can|did)\s+you\s+(have|use|got|access)\b`,
-  // "your tools", "your own browser", "LU's browser"
-  String.raw`\b(your|lu'?s?)\s+(own\s+)?(tools?|browser|internet\s+access|web\s+access)\b`,
+  // "your tools", "your own browser", "PNY's browser"
+  String.raw`\b(your|pny'?s?)\s+(own\s+)?(tools?|browser|internet\s+access|web\s+access)\b`,
   // "go online and check"
   String.raw`\b(go|gehe?|geh)\s+online\b`,
   // German: "hast du ein Werkzeug", "kannst du ins Internet", "deine Werkzeuge"
@@ -248,7 +248,7 @@ const TOOL_TALK_RE = new RegExp([
 ].join('|'), 'i')
 
 export const NO_TOOL_RAN_NOTE =
-  'This chat has tools: web search and reading web pages run when a message plainly asks for them, for example "search the web for ...", and with Agent switched on many more run, LU\'s own browser among them. None ran for this message. Do not say you have no tools; if the user wants one, tell them how to start it.'
+  'This chat has tools: web search and reading web pages run when a message plainly asks for them, for example "search the web for ...", and with Agent switched on many more run, PNY\'s own browser among them. None ran for this message. Do not say you have no tools; if the user wants one, tell them how to start it.'
 
 /** The note for a plain chat turn that talks about tools, or null. */
 export function noToolRanNote(text: string): string | null {

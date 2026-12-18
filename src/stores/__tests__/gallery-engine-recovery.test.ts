@@ -33,7 +33,7 @@ describe('tiles come back with the engine', () => {
     expect(offline.unavailable).toBeUndefined()
     expect(offline.reloadKey).toBe(1)
     expect(galleryItemUrl(offline)).not.toBe(before)
-    expect(galleryItemUrl(offline)).toContain('lu_retry=1')
+    expect(galleryItemUrl(offline)).toContain('pny_retry=1')
     expect(gone.unavailable).toBe(true)
     expect(cloud.unavailable).toBe(true)
     expect(fine.reloadKey).toBeUndefined()

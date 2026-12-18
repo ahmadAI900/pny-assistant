@@ -183,7 +183,7 @@ export default function ModelViewer({ item, className, onFullscreen, touch }: Mo
     }
     try {
       const bytes = format === 'glb' || !root ? original : await exportMesh(format, root, original)
-      await saveBytes(bytes, `lu-${item.id}.${format}`, format)
+      await saveBytes(bytes, `pny-${item.id}.${format}`, format)
     } catch {
       setMessage(VIEWER_TEXT.saveFailed)
     }
@@ -206,7 +206,7 @@ export default function ModelViewer({ item, className, onFullscreen, touch }: Mo
       } else {
         const bytes = await makeWithBlender(original, name, action, job)
         setNote('')
-        await saveBytes(bytes, `lu-${item.id}.${action}`, action)
+        await saveBytes(bytes, `pny-${item.id}.${action}`, action)
       }
     } catch (err) {
       const text = err instanceof Error ? err.message : String(err)
@@ -235,7 +235,7 @@ export default function ModelViewer({ item, className, onFullscreen, touch }: Mo
           onClick={() => setLook(l)}
           // Inline: the phone's button reset is not in a layer and wins over the utility classes.
           style={{ paddingInline: touch ? 12 : 8 }}
-          className={cn('lu-on-dark t-control', touch ? 'h-11' : 'h-7', look === l ? 'text-white bg-white/10' : 'text-gray-300 hover:text-white')}
+          className={cn('pny-on-dark t-control', touch ? 'h-11' : 'h-7', look === l ? 'text-white bg-white/10' : 'text-gray-300 hover:text-white')}
         >
           {VIEWER_TEXT.looks[l]}
         </button>
@@ -253,7 +253,7 @@ export default function ModelViewer({ item, className, onFullscreen, touch }: Mo
     <div className="relative">
       <Btn touch={touch} title={VIEWER_TEXT.download} onClick={() => (canExport ? setMenu((m) => !m) : void save('glb'))} testid="mv-download"><Download size={14} /></Btn>
       {menu && (
-        <div className={cn('absolute right-0 z-10 min-w-[230px] rounded-lg bg-[var(--lu-surface,#1c1d22)] border border-white/10 shadow-xl py-1', touch ? 'top-12' : 'top-8')} role="menu">
+        <div className={cn('absolute right-0 z-10 min-w-[230px] rounded-lg bg-[var(--pny-surface,#1c1d22)] border border-white/10 shadow-xl py-1', touch ? 'top-12' : 'top-8')} role="menu">
           {MESH_FORMATS.map((f) => (
             <button
               key={f.id}
@@ -261,7 +261,7 @@ export default function ModelViewer({ item, className, onFullscreen, touch }: Mo
               role="menuitem"
               data-testid={`mv-save-${f.id}`}
               onClick={() => void save(f.id)}
-              className="lu-on-dark w-full text-left px-3 py-1.5 t-control text-gray-200 hover:bg-white/5"
+              className="pny-on-dark w-full text-left px-3 py-1.5 t-control text-gray-200 hover:bg-white/5"
             >
               {f.label} <span className="text-gray-500">· {f.note}</span>
             </button>
@@ -275,7 +275,7 @@ export default function ModelViewer({ item, className, onFullscreen, touch }: Mo
               disabled={!!busy}
               data-testid={`mv-blender-${b.id}`}
               onClick={() => void toBlender(b.id)}
-              className="lu-on-dark w-full text-left px-3 py-1.5 t-control text-gray-200 hover:bg-white/5 disabled:opacity-50"
+              className="pny-on-dark w-full text-left px-3 py-1.5 t-control text-gray-200 hover:bg-white/5 disabled:opacity-50"
             >
               {b.label}{b.note && <span className="text-gray-500"> · {b.note}</span>}
             </button>
@@ -285,7 +285,7 @@ export default function ModelViewer({ item, className, onFullscreen, touch }: Mo
       )}
     </div>
   )
-  const facts$ = <span className="lu-on-dark t-mono text-gray-400" data-testid="model-viewer-facts">{facts}</span>
+  const facts$ = <span className="pny-on-dark t-mono text-gray-400" data-testid="model-viewer-facts">{facts}</span>
 
   return (
     <div
@@ -306,7 +306,7 @@ export default function ModelViewer({ item, className, onFullscreen, touch }: Mo
       <div className="relative flex flex-col flex-1 min-h-0">
         <div ref={holderRef} className={cn('w-full flex-1 min-h-0', !ready && 'opacity-0')} />
         {!ready && (
-          <div className="lu-on-dark absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center bg-black/40">
+          <div className="pny-on-dark absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center bg-black/40">
             <Box size={28} className={cn('text-gray-400', phase === 'loading' && 'animate-pulse')} />
             <p className="t-body text-gray-300 max-w-[360px]" data-testid="model-viewer-state">
               {phase === 'loading' ? VIEWER_TEXT.loading
@@ -345,7 +345,7 @@ export default function ModelViewer({ item, className, onFullscreen, touch }: Mo
           </div>
         )}
         {ready && touch && turning && (
-          <div className="lu-on-dark absolute bottom-2 inset-x-3 text-center t-mono text-gray-400 pointer-events-none">{VIEWER_TEXT.hintTouch}</div>
+          <div className="pny-on-dark absolute bottom-2 inset-x-3 text-center t-mono text-gray-400 pointer-events-none">{VIEWER_TEXT.hintTouch}</div>
         )}
         {note && (
           <div className="absolute bottom-8 left-3 flex items-center gap-2 t-mono text-gray-300" data-testid="model-viewer-blender">
@@ -384,7 +384,7 @@ function Btn({ children, title, onClick, pressed, testid, touch }: { children: R
       // background away: without it the icons vanished on the light backdrop.
       style={touch ? { background: pressed ? 'rgb(0 0 0 / 0.75)' : 'rgb(0 0 0 / 0.5)' } : undefined}
       className={cn(
-        'lu-on-dark flex items-center justify-center rounded-lg bg-black/50 backdrop-blur transition-colors',
+        'pny-on-dark flex items-center justify-center rounded-lg bg-black/50 backdrop-blur transition-colors',
         // A finger needs 44 px (the phone's rule), a mouse 28.
         touch ? 'w-11 h-11' : 'w-7 h-7',
         pressed ? 'text-white bg-white/15' : 'text-gray-200 hover:text-white hover:bg-black/70',

@@ -175,7 +175,7 @@ export function CustomNodesSettings() {
                 {confirming.url} into custom_nodes/{confirming.folder}
               </p>
               <p className="t-micro text-gray-500">
-                LU clones the repository and installs its requirements.txt into the Python of your ComfyUI.
+                PNY clones the repository and installs its requirements.txt into the Python of your ComfyUI.
               </p>
               <div className="flex gap-1.5">
                 <button onClick={() => install(confirming.url, confirming.folder)} className={BTN_ACCENT}>

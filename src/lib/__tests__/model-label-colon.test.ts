@@ -44,8 +44,8 @@ describe('F3: the model header keeps everything after a colon', () => {
       shortModelLabel(displayModelName('ollama::llama3.1:8b-instruct-q4_K_M')),
     )
     expect(modelDisplayLabel([], 'ollama::llama3.1:8b-instruct-q4_K_M')).toContain('8b-instruct')
-    expect(modelDisplayLabel([{ name: 'lu-cloud::moonshotai/Kimi-K2.6', displayName: 'Kimi K2.6' }], 'lu-cloud::moonshotai/Kimi-K2.6')).toBe('Kimi K2.6')
+    expect(modelDisplayLabel([{ name: 'pny-cloud::moonshotai/Kimi-K2.6', displayName: 'Kimi K2.6' }], 'pny-cloud::moonshotai/Kimi-K2.6')).toBe('Kimi K2.6')
     // The answer bubble keeps the bare id; it still gets the catalogue name.
-    expect(modelDisplayLabel([{ name: 'lu-cloud::moonshotai/Kimi-K2.6', displayName: 'Kimi K2.6' }], 'moonshotai/Kimi-K2.6')).toBe('Kimi K2.6')
+    expect(modelDisplayLabel([{ name: 'pny-cloud::moonshotai/Kimi-K2.6', displayName: 'Kimi K2.6' }], 'moonshotai/Kimi-K2.6')).toBe('Kimi K2.6')
   })
 })

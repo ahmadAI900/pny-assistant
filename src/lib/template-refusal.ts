@@ -40,7 +40,7 @@ export function isTemplateRefusal(err: unknown): boolean {
 
 export const TEMPLATE_REFUSAL_SENTENCE =
   "This model's chat template refused the conversation, so the request never reached the model. " +
-  'Templates like this one accept only a strict order of turns. LU reshapes the history for them, ' +
+  'Templates like this one accept only a strict order of turns. PNY reshapes the history for them, ' +
   'and this one still did not fit. Send the message again, start a new chat, or pick a model whose ' +
   'template is more forgiving.'
 

@@ -133,7 +133,7 @@ describe('R2-27: der Aufstieg aus 2.6.9 belegt die leere Erinnerung vor', () => 
     lastCloudModel: string | null
   }) => {
     if (!state?.activeModel) return state
-    const istCloud = state.activeModel.startsWith('lu-cloud::')
+    const istCloud = state.activeModel.startsWith('pny-cloud::')
     if (istCloud) {
       if (!state.lastCloudModel) state.lastCloudModel = state.activeModel
     } else if (!state.lastLocalModel) {
@@ -145,7 +145,7 @@ describe('R2-27: der Aufstieg aus 2.6.9 belegt die leere Erinnerung vor', () => 
   it('der Store hat den Haken ueberhaupt', () => {
     expect(QUELLE, 'kein onRehydrateStorage, der Aufstieg bleibt leer')
       .toContain('onRehydrateStorage:')
-    expect(QUELLE).toContain("state.activeModel.startsWith('lu-cloud::')")
+    expect(QUELLE).toContain("state.activeModel.startsWith('pny-cloud::')")
   })
 
   it('ein lokales aktives Modell landet in lastLocalModel', () => {
@@ -166,9 +166,9 @@ describe('R2-27: der Aufstieg aus 2.6.9 belegt die leere Erinnerung vor', () => 
   })
 
   it('NEGATIVKONTROLLE: ein Cloud-Modell landet nicht in lastLocalModel', () => {
-    const s = rehydriere({ activeModel: 'lu-cloud::qwen3-32b', lastLocalModel: null, lastCloudModel: null })
+    const s = rehydriere({ activeModel: 'pny-cloud::qwen3-32b', lastLocalModel: null, lastCloudModel: null })
     expect(s.lastLocalModel).toBeNull()
-    expect(s.lastCloudModel).toBe('lu-cloud::qwen3-32b')
+    expect(s.lastCloudModel).toBe('pny-cloud::qwen3-32b')
   })
 
   it('NEGATIVKONTROLLE: ohne aktives Modell passiert gar nichts', () => {

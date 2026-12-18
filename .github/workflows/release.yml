@@ -48,7 +48,7 @@ permissions:
 #
 # Sidecar: every platform must build the bundled llama.cpp `llama-server`
 # BEFORE tauri-action runs — tauri-build hard-fails on a missing externalBin.
-# The build is cached on (hash of scripts/build-llama.sh and LU's llama.cpp
+# The build is cached on (hash of scripts/build-llama.sh and PNY's llama.cpp
 # patches in scripts/llama-patches × triple); it only recompiles when the
 # script (tag pin or cmake flags) or a patch changes. A patch outside the key
 # would hit the old cache and stop in assert_patched_tree (E1).
@@ -151,7 +151,7 @@ jobs:
   # Code signing on Windows is opt-in by secrets: the two Windows lanes inside
   # build-tauri switch on when their values are entered and stay off without
   # them (scripts/signing-config.sh windows). The Mac build is not switched by
-  # secrets but by the repository variable LU_MAC_RELEASE; why, see the header
+  # secrets but by the repository variable PNY_MAC_RELEASE; why, see the header
   # of build-tauri-macos below.
 
   # A build is not a decision — and neither is a green master. Until this job
@@ -398,15 +398,15 @@ jobs:
         shell: bash
         run: |
           case "${{ matrix.sidecar_triple }}" in
-            *-windows-*) test -f "src-tauri/bin/lu-llama-server-${{ matrix.sidecar_triple }}.exe" ;;
-            *)           test -x "src-tauri/bin/lu-llama-server-${{ matrix.sidecar_triple }}" ;;
+            *-windows-*) test -f "src-tauri/bin/pny-llama-server-${{ matrix.sidecar_triple }}.exe" ;;
+            *)           test -x "src-tauri/bin/pny-llama-server-${{ matrix.sidecar_triple }}" ;;
           esac
           # The Neuron tweaker's vector tool (3.0.9, P11) ships on every
           # desktop platform (FEHLER-P11 #7): without it the ready-made and
           # own sliders cannot be computed, so a build without it is not one.
           case "${{ matrix.sidecar_triple }}" in
-            *-windows-*) test -f "src-tauri/bin/lu-llama-cvector-generator-${{ matrix.sidecar_triple }}.exe" ;;
-            *)           test -x "src-tauri/bin/lu-llama-cvector-generator-${{ matrix.sidecar_triple }}" ;;
+            *-windows-*) test -f "src-tauri/bin/pny-llama-cvector-generator-${{ matrix.sidecar_triple }}.exe" ;;
+            *)           test -x "src-tauri/bin/pny-llama-cvector-generator-${{ matrix.sidecar_triple }}" ;;
           esac
           ls -la src-tauri/bin/
 
@@ -479,11 +479,11 @@ jobs:
           moved="$RUNNER_TEMP/moved-away-from-build-tree"
           rm -rf "$moved"
           mkdir -p "$moved"
-          cp "src-tauri/bin/lu-llama-server-${{ matrix.sidecar_triple }}" "$moved/"
+          cp "src-tauri/bin/pny-llama-server-${{ matrix.sidecar_triple }}" "$moved/"
           cp -r "src-tauri/resources/llama/${{ matrix.sidecar_triple }}" "$moved/llama"
-          chmod +x "$moved/lu-llama-server-${{ matrix.sidecar_triple }}"
+          chmod +x "$moved/pny-llama-server-${{ matrix.sidecar_triple }}"
           export LD_LIBRARY_PATH="$moved/llama${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-          bin="$moved/lu-llama-server-${{ matrix.sidecar_triple }}"
+          bin="$moved/pny-llama-server-${{ matrix.sidecar_triple }}"
           # --list-devices also calls ggml_backend_load_all(), so run it
           # first: cheap, and its own log line names every backend that
           # loaded (useful when the model-load step below fails and the
@@ -593,9 +593,9 @@ jobs:
           moved="$RUNNER_TEMP/moved-cvector"
           rm -rf "$moved"
           mkdir -p "$moved"
-          cp "src-tauri/bin/lu-llama-cvector-generator-${{ matrix.sidecar_triple }}" "$moved/"
+          cp "src-tauri/bin/pny-llama-cvector-generator-${{ matrix.sidecar_triple }}" "$moved/"
           cp -r "src-tauri/resources/llama/${{ matrix.sidecar_triple }}" "$moved/llama"
-          chmod +x "$moved/lu-llama-cvector-generator-${{ matrix.sidecar_triple }}"
+          chmod +x "$moved/pny-llama-cvector-generator-${{ matrix.sidecar_triple }}"
           export LD_LIBRARY_PATH="$moved/llama${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
           model="$RUNNER_TEMP/stories260K.gguf"
           if [ ! -f "$model" ]; then
@@ -608,30 +608,30 @@ jobs:
           printf 'Once upon a time there was a sad dog.\nThe rain fell and everyone cried.\n' > "$moved/less.txt"
           # LD_DEBUG=files: glibc names every library it loads; the tool logs
           # nothing about ggml's backend loading itself.
-          ( cd "$moved/llama" && LD_DEBUG=files "$moved/lu-llama-cvector-generator-${{ matrix.sidecar_triple }}" -m "$model" \
+          ( cd "$moved/llama" && LD_DEBUG=files "$moved/pny-llama-cvector-generator-${{ matrix.sidecar_triple }}" -m "$model" \
               --positive-file "$moved/more.txt" --negative-file "$moved/less.txt" \
               -o "$moved/direction.gguf" --method mean -c 256 ) >/tmp/cvector.log 2>&1 || {
             cat /tmp/cvector.log
-            echo "FAIL: lu-llama-cvector-generator exited non-zero from $moved" >&2
+            echo "FAIL: pny-llama-cvector-generator exited non-zero from $moved" >&2
             exit 1
           }
           [ -s "$moved/direction.gguf" ] || { cat /tmp/cvector.log; echo "FAIL: no control vector written" >&2; exit 1; }
           grep -E "file=$moved/llama/libggml-cpu-[a-z0-9_]+\.so .*dynamically loaded by" /tmp/cvector.log \
             || { cat /tmp/cvector.log; echo "FAIL: the vector tool did not load a ggml-cpu variant from $moved/llama" >&2; exit 1; }
-          # LU patches 0003 and 0004 (P11): the progress line the app reads,
+          # PNY patches 0003 and 0004 (P11): the progress line the app reads,
           # and the measuring mode single-neuron doses are counted in.
           grep -q 'Evaluating prompt\[2/2\]' /tmp/cvector.log \
             || { cat /tmp/cvector.log; echo "FAIL: no progress line for the last prompt (patch 0003)" >&2; exit 1; }
-          ( cd "$moved/llama" && LU_LAYER_NORMS=1 "$moved/lu-llama-cvector-generator-${{ matrix.sidecar_triple }}" -m "$model" \
+          ( cd "$moved/llama" && PNY_LAYER_NORMS=1 "$moved/pny-llama-cvector-generator-${{ matrix.sidecar_triple }}" -m "$model" \
               --positive-file "$moved/more.txt" --negative-file "$moved/less.txt" \
               -o "$moved/norms.gguf" --method mean -c 256 ) >/tmp/cvector-norms.log 2>&1 || {
             cat /tmp/cvector-norms.log
-            echo "FAIL: the vector tool's measuring mode (LU_LAYER_NORMS, patch 0004) exited non-zero" >&2
+            echo "FAIL: the vector tool's measuring mode (PNY_LAYER_NORMS, patch 0004) exited non-zero" >&2
             exit 1
           }
-          norms="$(grep -cE '^LU norm [0-9]+ [0-9]+\.[0-9]{6}$' /tmp/cvector-norms.log || true)"
+          norms="$(grep -cE '^PNY norm [0-9]+ [0-9]+\.[0-9]{6}$' /tmp/cvector-norms.log || true)"
           [ "$norms" -ge 1 ] && [ ! -e "$moved/norms.gguf" ] \
-            || { cat /tmp/cvector-norms.log; echo "FAIL: LU_LAYER_NORMS printed $norms 'LU norm' lines (want at least 1) or wrote a vector" >&2; exit 1; }
+            || { cat /tmp/cvector-norms.log; echo "FAIL: PNY_LAYER_NORMS printed $norms 'PNY norm' lines (want at least 1) or wrote a vector" >&2; exit 1; }
           echo "OK: the vector tool computes a control vector from $moved on a ggml-cpu variant from there, nowhere near the build directory, and measures $norms layer lengths"
 
       # Nachbesserung N5 (review-sidecar.md, Runde 2): before this step,
@@ -649,7 +649,7 @@ jobs:
         # own ceiling, not only the download's --max-time.
         timeout-minutes: 5
         run: |
-          $bin = (Resolve-Path "src-tauri\bin\lu-llama-server-${{ matrix.sidecar_triple }}.exe").Path
+          $bin = (Resolve-Path "src-tauri\bin\pny-llama-server-${{ matrix.sidecar_triple }}.exe").Path
           $runDir = (Resolve-Path "src-tauri\resources\llama\${{ matrix.sidecar_triple }}").Path
           Push-Location $runDir
           $listLog = "$env:RUNNER_TEMP\list-devices.log"
@@ -714,18 +714,18 @@ jobs:
           }
           Write-Host "OK - sidecar boots from the resource layout, loads a model, answers /health, and has a ggml-cpu-*.dll from $runDir mapped"
 
-      # E1, P11: the vector tool is an exe of the server build (LU patch 0002)
+      # E1, P11: the vector tool is an exe of the server build (PNY patch 0002)
       # and the app starts it from the companions directory like the server
       # (engine.rs prepare_tool_command). A real run on the tiny model: it
       # writes a control vector, prints the progress line the app reads (patch
       # 0003) and measures the layer lengths single-neuron doses are counted
-      # in (LU_LAYER_NORMS, patch 0004).
+      # in (PNY_LAYER_NORMS, patch 0004).
       - name: "Vector tool computes from the resource layout (P11)"
         if: matrix.sidecar_triple == 'x86_64-pc-windows-msvc'
         shell: pwsh
         timeout-minutes: 5
         run: |
-          $tool = (Resolve-Path "src-tauri\bin\lu-llama-cvector-generator-${{ matrix.sidecar_triple }}.exe").Path
+          $tool = (Resolve-Path "src-tauri\bin\pny-llama-cvector-generator-${{ matrix.sidecar_triple }}.exe").Path
           $runDir = (Resolve-Path "src-tauri\resources\llama\${{ matrix.sidecar_triple }}").Path
           $model = "$env:RUNNER_TEMP\stories260K.gguf"
           if (-not (Test-Path $model)) { throw "the boot smoke's model is missing: $model" }
@@ -736,18 +736,18 @@ jobs:
           Push-Location $runDir
           & $tool -m $model --positive-file "$work\more.txt" --negative-file "$work\less.txt" -o "$work\direction.gguf" --method mean -c 256 *> "$work\cvector.log"
           $vectorExit = $LASTEXITCODE
-          $env:LU_LAYER_NORMS = '1'
+          $env:PNY_LAYER_NORMS = '1'
           & $tool -m $model --positive-file "$work\more.txt" --negative-file "$work\less.txt" -o "$work\norms.gguf" --method mean -c 256 *> "$work\cvector-norms.log"
           $normsExit = $LASTEXITCODE
-          Remove-Item Env:\LU_LAYER_NORMS
+          Remove-Item Env:\PNY_LAYER_NORMS
           Pop-Location
           Get-Content "$work\cvector.log", "$work\cvector-norms.log"
-          if ($vectorExit -ne 0) { throw "lu-llama-cvector-generator exited $vectorExit (run from $runDir)" }
+          if ($vectorExit -ne 0) { throw "pny-llama-cvector-generator exited $vectorExit (run from $runDir)" }
           if (-not (Test-Path "$work\direction.gguf")) { throw "no control vector written" }
           if (-not (Select-String -Path "$work\cvector.log" -Pattern 'Evaluating prompt[2/2]' -SimpleMatch -Quiet)) { throw "no progress line for the last prompt (patch 0003)" }
-          if ($normsExit -ne 0) { throw "the measuring mode (LU_LAYER_NORMS, patch 0004) exited $normsExit" }
-          $norms = @(Select-String -Path "$work\cvector-norms.log" -Pattern '^LU norm [0-9]+ [0-9]+\.[0-9]{6}$').Count
-          if ($norms -lt 1 -or (Test-Path "$work\norms.gguf")) { throw "LU_LAYER_NORMS printed $norms 'LU norm' lines (want at least 1) or wrote a vector" }
+          if ($normsExit -ne 0) { throw "the measuring mode (PNY_LAYER_NORMS, patch 0004) exited $normsExit" }
+          $norms = @(Select-String -Path "$work\cvector-norms.log" -Pattern '^PNY norm [0-9]+ [0-9]+\.[0-9]{6}$').Count
+          if ($norms -lt 1 -or (Test-Path "$work\norms.gguf")) { throw "PNY_LAYER_NORMS printed $norms 'PNY norm' lines (want at least 1) or wrote a vector" }
           Write-Host "OK - the vector tool computes a control vector from $runDir and measures $norms layer lengths"
 
       # ── App build ────────────────────────────────────────────────────────
@@ -779,9 +779,9 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          mkdir -p "$RUNNER_TEMP/lu-dry-run"
-          npx tauri signer generate --ci -w "$RUNNER_TEMP/lu-dry-run/dry-run-updater.key" > /dev/null
-          key="$(cat "$RUNNER_TEMP/lu-dry-run/dry-run-updater.key")"
+          mkdir -p "$RUNNER_TEMP/pny-dry-run"
+          npx tauri signer generate --ci -w "$RUNNER_TEMP/pny-dry-run/dry-run-updater.key" > /dev/null
+          key="$(cat "$RUNNER_TEMP/pny-dry-run/dry-run-updater.key")"
           [ -n "$key" ] || { echo "::error::no throwaway updater key was written"; exit 1; }
           echo "::add-mask::$key"
           echo "key=$key" >> "$GITHUB_OUTPUT"
@@ -794,7 +794,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/release-dry-run.mjs rewrite-updater \
-            "$RUNNER_TEMP/lu-dry-run/dry-run-updater.key.pub" "$RUNNER_TEMP/lu-dry-run/receipt.json"
+            "$RUNNER_TEMP/pny-dry-run/dry-run-updater.key.pub" "$RUNNER_TEMP/pny-dry-run/receipt.json"
           # An empty bundle directory, so that what is judged and kept below
           # can only be what this build made.
           rm -rf src-tauri/target/release/bundle
@@ -822,7 +822,7 @@ jobs:
         if: ${{ inputs.dry_run }}
         shell: bash
         run: |
-          progs=$(find src-tauri/target/release -maxdepth 1 -type f \( -name 'locally-uncensored*' -o -name 'LU*' \) ! -name '*.d' ! -name '*.pdb')
+          progs=$(find src-tauri/target/release -maxdepth 1 -type f \( -name 'pny-assistant*' -o -name 'PNY*' \) ! -name '*.d' ! -name '*.pdb')
           bash scripts/check-no-test-login.sh dist src-tauri/target/release/bundle $progs
       # The configuration that counts is the one inside the program. This
       # reads the built binaries and fails when one still carries the public
@@ -835,8 +835,8 @@ jobs:
         timeout-minutes: 5
         run: |
           set -euo pipefail
-          rm -f "$RUNNER_TEMP/lu-dry-run/dry-run-updater.key"
-          node scripts/release-dry-run.mjs check-binaries "$RUNNER_TEMP/lu-dry-run/receipt.json" src-tauri/target/release
+          rm -f "$RUNNER_TEMP/pny-dry-run/dry-run-updater.key"
+          node scripts/release-dry-run.mjs check-binaries "$RUNNER_TEMP/pny-dry-run/receipt.json" src-tauri/target/release
 
       # D10: the NSIS installer now carries Microsoft's WebView2 bootstrapper
       # (bundle.windows.webviewInstallMode embedBootstrapper). tauri build
@@ -923,12 +923,12 @@ jobs:
           AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
-          # K1-18 (lu-301/e2e/linux/BERICHT.md, section "K1-18"): measured on a
+          # K1-18 (pny-301/e2e/linux/BERICHT.md, section "K1-18"): measured on a
           # real Ubuntu 24.04 box, `tauri build --bundles appimage` on this
           # project's Linux config makes linuxdeploy resolve
-          # lu-llama-server's NEEDED entries (libllama-server-impl.so etc.)
+          # pny-llama-server's NEEDED entries (libllama-server-impl.so etc.)
           # through the standard ld search path, NOT through the actual
-          # staged location (usr/lib/Locally Uncensored/llama/), and it fails
+          # staged location (usr/lib/PNY Assistant/llama/), and it fails
           # hard: "ERROR: Could not find dependency: libllama-server-impl.so".
           # With LD_LIBRARY_PATH pointed at the staged companions directory,
           # the identical linuxdeploy invocation succeeds and bundles every
@@ -940,9 +940,9 @@ jobs:
           LD_LIBRARY_PATH: ${{ matrix.platform == 'ubuntu-22.04' && format('{0}/src-tauri/resources/llama/{1}', github.workspace, matrix.sidecar_triple) || '' }}
         with:
           tagName: ${{ github.event.release.tag_name || github.event.inputs.tag || 'v1.3.0' }}
-          releaseName: 'LU ${{ github.event.release.tag_name || github.event.inputs.tag }}'
+          releaseName: 'PNY ${{ github.event.release.tag_name || github.event.inputs.tag }}'
           # The Mac paragraph hangs on the same switch as the Mac lane
-          # (vars.LU_MAC_RELEASE, see build-tauri-macos). Off, the expression
+          # (vars.PNY_MAC_RELEASE, see build-tauri-macos). Off, the expression
           # at the end of the Linux line is the empty string and the text names
           # no Mac file. On, it adds
           # one blank line and the paragraph; `fromJSON('"\n"')` is how an
@@ -961,7 +961,7 @@ jobs:
 
             **Windows 10 and 11:** the file ending in `_x64-setup.exe`. The `.msi` is the same app for a system wide install.
 
-            **Linux:** the `.AppImage` runs on most distributions: make it executable (`chmod +x`) and start it. The `.deb` is for Ubuntu and Debian, the `.rpm` for Fedora.${{ vars.LU_MAC_RELEASE == '1' && format('{0}{0}**macOS (Apple Silicon only, macOS 14 or newer):** the `.dmg`. Open it and drag LU to Applications. The app is signed with an Apple Developer ID and notarized by Apple. Intel Macs are not supported.', fromJSON('"\n"')) || '' }}
+            **Linux:** the `.AppImage` runs on most distributions: make it executable (`chmod +x`) and start it. The `.deb` is for Ubuntu and Debian, the `.rpm` for Fedora.${{ vars.PNY_MAC_RELEASE == '1' && format('{0}{0}**macOS (Apple Silicon only, macOS 14 or newer):** the `.dmg`. Open it and drag PNY to Applications. The app is signed with an Apple Developer ID and notarized by Apple. Intel Macs are not supported.', fromJSON('"\n"')) || '' }}
 
             **Android 7.0 or newer (arm64):** the file ending in `-Android.apk`. Allow installs from your browser or file app when Android asks.
 
@@ -1011,7 +1011,7 @@ jobs:
         if: ${{ !inputs.dry_run }}
         shell: bash
         run: |
-          progs=$(find src-tauri/target/release -maxdepth 1 -type f \( -name 'locally-uncensored*' -o -name 'LU*' \) ! -name '*.d' ! -name '*.pdb')
+          progs=$(find src-tauri/target/release -maxdepth 1 -type f \( -name 'pny-assistant*' -o -name 'PNY*' \) ! -name '*.d' ! -name '*.pdb')
           bash scripts/check-no-test-login.sh dist src-tauri/target/release/bundle $progs
       # A configured signCommand that signed nothing must not pass for a signed
       # release. Skipped on the unsigned path, like the setup step.
@@ -1080,7 +1080,7 @@ jobs:
             echo "Windows installers: unsigned (no signing lane is configured)." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      # K1-18 (lu-301/e2e/linux/BERICHT.md): the LD_LIBRARY_PATH fix above
+      # K1-18 (pny-301/e2e/linux/BERICHT.md): the LD_LIBRARY_PATH fix above
       # only proves linuxdeploy did not hard-fail; K1-18 itself measured that
       # linuxdeploy's SECOND error ("Failed to deploy dependencies for
       # existing files") is NOT fatal, it still exits 0, which is the
@@ -1112,7 +1112,7 @@ jobs:
           ( cd "$workdir" && "$appimage" --appimage-extract >/dev/null )
           extracted_llama_dir="$(find "$workdir/squashfs-root/usr/lib" -mindepth 1 -maxdepth 3 -type d -iname 'llama' -print -quit)"
           if [ -z "$extracted_llama_dir" ]; then
-            echo "FAIL: no .../usr/lib/.../llama directory inside the extracted AppImage at all; linuxdeploy dropped the whole sidecar companions directory (K1-18, lu-301/e2e/linux/BERICHT.md)" >&2
+            echo "FAIL: no .../usr/lib/.../llama directory inside the extracted AppImage at all; linuxdeploy dropped the whole sidecar companions directory (K1-18, pny-301/e2e/linux/BERICHT.md)" >&2
             exit 1
           fi
           missing=0
@@ -1125,11 +1125,11 @@ jobs:
           done
           [ "$missing" -eq 0 ] || exit 1
           echo "OK: every staged sidecar companion is present inside the built AppImage ($extracted_llama_dir)"
-          for exe in lu-llama-server lu-llama-cvector-generator; do
+          for exe in pny-llama-server pny-llama-cvector-generator; do
             [ -x "$workdir/squashfs-root/usr/bin/$exe" ] \
               || { echo "FAIL: usr/bin/$exe is missing from the built AppImage (FEHLER-P11 #7)" >&2; exit 1; }
           done
-          echo "OK: lu-llama-server and lu-llama-cvector-generator are in the AppImage's usr/bin"
+          echo "OK: pny-llama-server and pny-llama-cvector-generator are in the AppImage's usr/bin"
           # GH #191: .DirIcon and the .desktop file at the AppImage's root are
           # symlinks, and they must be RELATIVE. The bundler before
           # @tauri-apps/cli 2.11.4 wrote the build machine's absolute path
@@ -1193,11 +1193,11 @@ jobs:
           done
           [ "$missing" -eq 0 ] || exit 1
           echo "OK: every staged sidecar companion is present inside the built .deb ($extracted_llama_dir)"
-          for exe in lu-llama-server lu-llama-cvector-generator; do
+          for exe in pny-llama-server pny-llama-cvector-generator; do
             [ -x "$workdir/usr/bin/$exe" ] \
               || { echo "FAIL: usr/bin/$exe is missing from the built .deb (FEHLER-P11 #7)" >&2; exit 1; }
           done
-          echo "OK: lu-llama-server and lu-llama-cvector-generator are in the .deb's usr/bin"
+          echo "OK: pny-llama-server and pny-llama-cvector-generator are in the .deb's usr/bin"
 
       # ── Dry run: the judged files, and no release ────────────────────────
       # Last, so that only a build that passed every check above is handed
@@ -1214,14 +1214,14 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/release-dry-run.mjs collect "$DRY_RUN_PLATFORM" \
-            src-tauri/target/release/bundle "$RUNNER_TEMP/lu-dry-run-artifact" "$RUNNER_TEMP/lu-dry-run/receipt.json"
+            src-tauri/target/release/bundle "$RUNNER_TEMP/pny-dry-run-artifact" "$RUNNER_TEMP/pny-dry-run/receipt.json"
 
       - name: "Dry run: keep the installers as a workflow artifact"
         if: ${{ inputs.dry_run }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: lu-${{ matrix.platform == 'windows-latest' && 'windows' || 'linux' }}-dry-run-${{ github.run_id }}
-          path: ${{ runner.temp }}/lu-dry-run-artifact
+          name: pny-${{ matrix.platform == 'windows-latest' && 'windows' || 'linux' }}-dry-run-${{ github.run_id }}
+          path: ${{ runner.temp }}/pny-dry-run-artifact
           if-no-files-found: error
           retention-days: 3
 
@@ -1231,11 +1231,11 @@ jobs:
   # --------------------------------------
   # The Mac build may only ship signed with a Developer ID and notarized. An
   # ad-hoc signed .app that arrives through a browser is refused by Gatekeeper
-  # ("LU is damaged and can't be opened" on Apple Silicon), which is why the
+  # ("PNY is damaged and can't be opened" on Apple Silicon), which is why the
   # 2.5.7 mac assets were pulled. Until the Apple secrets exist this lane must
   # therefore not run at all, and it must not turn the release red either.
   #
-  # The skip is a repository VARIABLE, `LU_MAC_RELEASE` set to `1`
+  # The skip is a repository VARIABLE, `PNY_MAC_RELEASE` set to `1`
   # (Settings, Secrets and variables, Actions, Variables), read in the job's
   # `if:`. Three reasons for a switch over "run when the secrets are there":
   #
@@ -1283,7 +1283,7 @@ jobs:
   # exactly as a release would, and stops before the release: the two steps
   # that hold a token for it are skipped, and the .dmg, the updater archive
   # and its signature are kept as a workflow artifact instead. It does not
-  # need LU_MAC_RELEASE, so the first signed build can be judged before the
+  # need PNY_MAC_RELEASE, so the first signed build can be judged before the
   # switch is thrown. It needs the six Apple secrets and nothing else: the
   # updater archive of a dry run is signed with a key made in the job, and
   # the artifact carries a file that says so (DRY-RUN-NOT-FOR-RELEASE.txt).
@@ -1321,7 +1321,7 @@ jobs:
     # are attached and checked already (the step after the secret check
     # proves that), and whose Mac half failed. build-tauri is skipped then,
     # not green, because the gate is not run again for a tag it passed.
-    if: ${{ !cancelled() && (inputs.mac_dry_run || (inputs.dry_run && inputs.dry_run_mac) || (!inputs.dry_run && vars.LU_MAC_RELEASE == '1' && (needs.build-tauri.result == 'success' || (inputs.mac_only && needs.build-tauri.result == 'skipped')))) }}
+    if: ${{ !cancelled() && (inputs.mac_dry_run || (inputs.dry_run && inputs.dry_run_mac) || (!inputs.dry_run && vars.PNY_MAC_RELEASE == '1' && (needs.build-tauri.result == 'success' || (inputs.mac_only && needs.build-tauri.result == 'skipped')))) }}
     # macos-15 is an Apple Silicon image (arm64). macos-14 is deprecated and
     # macos-latest moves; a pinned label keeps the toolchain a decision.
     runs-on: macos-15
@@ -1332,7 +1332,7 @@ jobs:
       MAC_DRY_RUN: ${{ (inputs.mac_dry_run || (inputs.dry_run && inputs.dry_run_mac)) && 'true' || 'false' }}
       # 'true' only for a Mac-only run on an existing release (input mac_only).
       MAC_ONLY: ${{ inputs.mac_only && 'true' || 'false' }}
-      # The oldest macOS LU supports (VOICE.md, bundle.macOS
+      # The oldest macOS PNY supports (VOICE.md, bundle.macOS
       # .minimumSystemVersion in tauri.macos.conf.json). Without it cmake
       # stamps the llama-server sidecar with the RUNNER's OS version as its
       # minimum (measured on a local build: `minos 26.0`), and the sidecar
@@ -1528,17 +1528,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bin="src-tauri/bin/lu-llama-server-$SIDECAR_TRIPLE"
+          bin="src-tauri/bin/pny-llama-server-$SIDECAR_TRIPLE"
           test -x "$bin"
           # The Neuron tweaker's vector tool ships here too (FEHLER-P11 #7).
-          test -x "src-tauri/bin/lu-llama-cvector-generator-$SIDECAR_TRIPLE"
+          test -x "src-tauri/bin/pny-llama-cvector-generator-$SIDECAR_TRIPLE"
           ls -la src-tauri/bin/
           file "$bin" | grep -q 'arm64' || { echo "FAIL: the sidecar is not an arm64 binary" >&2; exit 1; }
           minos="$(otool -l "$bin" | awk '/LC_BUILD_VERSION/{f=1} f && /minos/ && !done {print $2; done=1}')"
           echo "sidecar minos: $minos (deployment target $MACOSX_DEPLOYMENT_TARGET)"
           [ -n "$minos" ] || { echo "FAIL: could not read the sidecar's minimum OS" >&2; exit 1; }
           if [ "${minos%%.*}" -gt "${MACOSX_DEPLOYMENT_TARGET%%.*}" ]; then
-            echo "FAIL: the sidecar needs macOS $minos, LU promises $MACOSX_DEPLOYMENT_TARGET" >&2
+            echo "FAIL: the sidecar needs macOS $minos, PNY promises $MACOSX_DEPLOYMENT_TARGET" >&2
             exit 1
           fi
           # A static binary must not depend on anything outside the system.
@@ -1571,7 +1571,7 @@ jobs:
         timeout-minutes: 5
         run: |
           set -euo pipefail
-          bin="$PWD/src-tauri/bin/lu-llama-server-$SIDECAR_TRIPLE"
+          bin="$PWD/src-tauri/bin/pny-llama-server-$SIDECAR_TRIPLE"
           model="$RUNNER_TEMP/stories260K.gguf"
           curl -fsSL --retry 3 --max-time 60 -o "$model" \
             "https://huggingface.co/ggml-org/models/resolve/${STORIES260K_REVISION}/tinyllamas/stories260K.gguf"
@@ -1597,15 +1597,15 @@ jobs:
 
       # P11: a real run of the vector tool on the tiny model, as on Linux and
       # Windows: it writes a control vector, prints the progress line the app
-      # reads (LU patch 0003) and measures the layer lengths single-neuron
-      # doses are counted in (LU_LAYER_NORMS, patch 0004). `-ngl 0` for the
+      # reads (PNY patch 0003) and measures the layer lengths single-neuron
+      # doses are counted in (PNY_LAYER_NORMS, patch 0004). `-ngl 0` for the
       # reason the boot smoke above gives.
       - name: "Vector tool computes outside its build directory (P11)"
         shell: bash
         timeout-minutes: 5
         run: |
           set -euo pipefail
-          tool="$PWD/src-tauri/bin/lu-llama-cvector-generator-$SIDECAR_TRIPLE"
+          tool="$PWD/src-tauri/bin/pny-llama-cvector-generator-$SIDECAR_TRIPLE"
           model="$RUNNER_TEMP/stories260K.gguf"
           echo "${STORIES260K_SHA256}  $model" | shasum -a 256 -c - \
             || { echo "FAIL: the boot smoke's stories260K.gguf is missing or does not match the pinned sha256" >&2; exit 1; }
@@ -1617,21 +1617,21 @@ jobs:
           ( cd "$work" && "$tool" -m "$model" --positive-file more.txt --negative-file less.txt \
               -o direction.gguf --method mean -ngl 0 -c 256 ) >"$work/cvector.log" 2>&1 || {
             cat "$work/cvector.log"
-            echo "FAIL: lu-llama-cvector-generator exited non-zero" >&2
+            echo "FAIL: pny-llama-cvector-generator exited non-zero" >&2
             exit 1
           }
           [ -s "$work/direction.gguf" ] || { cat "$work/cvector.log"; echo "FAIL: no control vector written" >&2; exit 1; }
           grep -q 'Evaluating prompt\[2/2\]' "$work/cvector.log" \
             || { cat "$work/cvector.log"; echo "FAIL: no progress line for the last prompt (patch 0003)" >&2; exit 1; }
-          ( cd "$work" && LU_LAYER_NORMS=1 "$tool" -m "$model" --positive-file more.txt --negative-file less.txt \
+          ( cd "$work" && PNY_LAYER_NORMS=1 "$tool" -m "$model" --positive-file more.txt --negative-file less.txt \
               -o norms.gguf --method mean -ngl 0 -c 256 ) >"$work/cvector-norms.log" 2>&1 || {
             cat "$work/cvector-norms.log"
-            echo "FAIL: the vector tool's measuring mode (LU_LAYER_NORMS, patch 0004) exited non-zero" >&2
+            echo "FAIL: the vector tool's measuring mode (PNY_LAYER_NORMS, patch 0004) exited non-zero" >&2
             exit 1
           }
-          norms="$(grep -cE '^LU norm [0-9]+ [0-9]+\.[0-9]{6}$' "$work/cvector-norms.log" || true)"
+          norms="$(grep -cE '^PNY norm [0-9]+ [0-9]+\.[0-9]{6}$' "$work/cvector-norms.log" || true)"
           [ "$norms" -ge 1 ] && [ ! -e "$work/norms.gguf" ] \
-            || { cat "$work/cvector-norms.log"; echo "FAIL: LU_LAYER_NORMS printed $norms 'LU norm' lines (want at least 1) or wrote a vector" >&2; exit 1; }
+            || { cat "$work/cvector-norms.log"; echo "FAIL: PNY_LAYER_NORMS printed $norms 'PNY norm' lines (want at least 1) or wrote a vector" >&2; exit 1; }
           echo "OK: the vector tool computes a control vector outside its build directory and measures $norms layer lengths"
 
       # ── App build, signing, notarization: nothing is uploaded yet ────────
@@ -1650,13 +1650,13 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          mkdir -p "$RUNNER_TEMP/lu-signing"
-          npx tauri signer generate --ci -w "$RUNNER_TEMP/lu-signing/dry-run-updater.key" > /dev/null
-          key="$(cat "$RUNNER_TEMP/lu-signing/dry-run-updater.key")"
+          mkdir -p "$RUNNER_TEMP/pny-signing"
+          npx tauri signer generate --ci -w "$RUNNER_TEMP/pny-signing/dry-run-updater.key" > /dev/null
+          key="$(cat "$RUNNER_TEMP/pny-signing/dry-run-updater.key")"
           [ -n "$key" ] || { echo "::error::no throwaway updater key was written"; exit 1; }
           echo "::add-mask::$key"
           echo "key=$key" >> "$GITHUB_OUTPUT"
-          cp "$RUNNER_TEMP/lu-signing/dry-run-updater.key.pub" "$RUNNER_TEMP/dry-run-updater.key.pub"
+          cp "$RUNNER_TEMP/pny-signing/dry-run-updater.key.pub" "$RUNNER_TEMP/dry-run-updater.key.pub"
 
       # Only in a full dry run, where this build stands next to the Windows
       # and Linux ones and is to behave like them once installed: the updater
@@ -1707,12 +1707,12 @@ jobs:
       # and unset below in case the runner's environment carries one.
       # Hardened Runtime is the bundler's default and Entitlements.plist is
       # applied to the app and to the sidecar. Targets are `all`, which on
-      # macOS means .app and .dmg; the overlay adds LU.app.tar.gz and its
+      # macOS means .app and .dmg; the overlay adds PNY.app.tar.gz and its
       # .sig for the updater. The bundler signs the .dmg and does not
       # notarize it; that is the step after the app was judged.
       #
-      # The updater key: a release signs LU.app.tar.gz with the key every
-      # installed LU trusts. A dry run signs it with the throwaway key of the
+      # The updater key: a release signs PNY.app.tar.gz with the key every
+      # installed PNY trusts. A dry run signs it with the throwaway key of the
       # step before this one, which has no password, hence the empty one.
       - name: Build, sign and notarize the Mac app (no upload)
         shell: bash
@@ -1722,7 +1722,7 @@ jobs:
           APPLE_SIGNING_IDENTITY: ${{ steps.keychain.outputs.identity }}
           APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
-          APPLE_API_KEY_PATH: ${{ runner.temp }}/lu-signing/AuthKey.p8
+          APPLE_API_KEY_PATH: ${{ runner.temp }}/pny-signing/AuthKey.p8
           TAURI_BUNDLER_DMG_IGNORE_CI: 'true'
         run: |
           set -euo pipefail
@@ -1739,7 +1739,7 @@ jobs:
           # repository holds: the marker file below says so to whoever opens
           # the artifact, and this keeps it true.
           if [ "$MAC_DRY_RUN" = true ]; then
-            [ "$TAURI_SIGNING_PRIVATE_KEY" = "$(cat "$RUNNER_TEMP/lu-signing/dry-run-updater.key")" ] \
+            [ "$TAURI_SIGNING_PRIVATE_KEY" = "$(cat "$RUNNER_TEMP/pny-signing/dry-run-updater.key")" ] \
               || { echo "::error::the dry run was not handed its own throwaway updater key"; exit 1; }
           fi
           # An empty bundle directory, so that what is judged and uploaded
@@ -1753,7 +1753,7 @@ jobs:
       - name: "Release guard: no test login in the build"
         shell: bash
         run: |
-          progs=$(find src-tauri/target/release -maxdepth 1 -type f \( -name 'locally-uncensored*' -o -name 'LU*' \) ! -name '*.d' ! -name '*.pdb')
+          progs=$(find src-tauri/target/release -maxdepth 1 -type f \( -name 'pny-assistant*' -o -name 'PNY*' \) ! -name '*.d' ! -name '*.pdb')
           bash scripts/check-no-test-login.sh dist src-tauri/target/release/bundle $progs
       # What the bundle IS, with no certificate involved: arm64 and nothing
       # else in every Mach-O file, the minimum OS of every binary, the main
@@ -1813,7 +1813,7 @@ jobs:
               || { echo "FAIL: $path carries no secure timestamp (the notary service requires one)" >&2; return 1; }
           }
           check_signed "$app" runtime
-          check_signed "$app/Contents/MacOS/lu-llama-server" runtime
+          check_signed "$app/Contents/MacOS/pny-llama-server" runtime
           # And every other Mach-O file in the bundle, whatever a later
           # change puts there: the notary service judges each one, and a
           # file that misses a mark is named here and not in Apple's log.
@@ -1893,7 +1893,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       # The updater does not install the .app that was just judged, it
-      # installs what is inside LU.app.tar.gz. This unpacks the archive and
+      # installs what is inside PNY.app.tar.gz. This unpacks the archive and
       # asks the same two questions of that copy, so an archive that was
       # packed before the ticket was stapled, or from another build, cannot
       # reach a customer's Mac as an update Gatekeeper then refuses.
@@ -1903,17 +1903,17 @@ jobs:
         run: |
           set -euo pipefail
           dir="src-tauri/target/release/bundle/macos"
-          archive="$dir/LU.app.tar.gz"
+          archive="$dir/PNY.app.tar.gz"
           [ -s "$archive" ] || { echo "FAIL: $archive is missing; the updater overlay (tauri.release.conf.json) did not apply" >&2; exit 1; }
           [ -s "$archive.sig" ] || { echo "FAIL: $archive.sig is missing; the updater would reject the archive" >&2; exit 1; }
           out="$RUNNER_TEMP/updater-archive"
           rm -rf "$out"; mkdir -p "$out"
           tar -xzf "$archive" -C "$out"
-          [ -d "$out/LU.app" ] || { echo "FAIL: the updater archive does not unpack to LU.app" >&2; ls -la "$out" >&2; exit 1; }
-          codesign --verify --deep --strict --verbose=2 "$out/LU.app"
-          bash scripts/macos-release-signing.sh stapler validate "$out/LU.app"
-          built="$(codesign -dvvv "$dir/LU.app" 2>&1 | awk -F= '/^CDHash=/{print $2}')"
-          packed="$(codesign -dvvv "$out/LU.app" 2>&1 | awk -F= '/^CDHash=/{print $2}')"
+          [ -d "$out/PNY.app" ] || { echo "FAIL: the updater archive does not unpack to PNY.app" >&2; ls -la "$out" >&2; exit 1; }
+          codesign --verify --deep --strict --verbose=2 "$out/PNY.app"
+          bash scripts/macos-release-signing.sh stapler validate "$out/PNY.app"
+          built="$(codesign -dvvv "$dir/PNY.app" 2>&1 | awk -F= '/^CDHash=/{print $2}')"
+          packed="$(codesign -dvvv "$out/PNY.app" 2>&1 | awk -F= '/^CDHash=/{print $2}')"
           echo "CDHash built: $built, in the archive: $packed"
           [ -n "$built" ] && [ "$built" = "$packed" ] \
             || { echo "FAIL: the app in the updater archive is not the app that was verified above" >&2; exit 1; }
@@ -1943,7 +1943,7 @@ jobs:
       # for as long as it is kept, hence the short retention.
       # The .dmg in this artifact is the real thing: Developer ID signed,
       # notarized, stapled. The updater archive is not: its .sig comes from
-      # the throwaway key, and no installed LU would accept it. The marker
+      # the throwaway key, and no installed PNY would accept it. The marker
       # file sits next to the files and says so.
       - name: "Dry run: mark the artifact as not for release"
         if: ${{ env.MAC_DRY_RUN == 'true' }}
@@ -1959,10 +1959,10 @@ jobs:
             echo "Commit: $GITHUB_SHA"
             echo "Run:    $GITHUB_RUN_ID"
             echo
-            echo "macos/LU.app.tar.gz.sig was made with a THROWAWAY updater key that"
+            echo "macos/PNY.app.tar.gz.sig was made with a THROWAWAY updater key that"
             echo "existed for this run only. It does not verify against the public"
-            echo "key built into LU, and no installed LU accepts this archive as an"
-            echo "update. Never attach LU.app.tar.gz or its .sig to a release and"
+            echo "key built into PNY, and no installed PNY accepts this archive as an"
+            echo "update. Never attach PNY.app.tar.gz or its .sig to a release and"
             echo "never put them into latest.json."
             echo
             echo "The .dmg is signed with the Developer ID and notarized by Apple."
@@ -1984,7 +1984,7 @@ jobs:
         if: ${{ env.MAC_DRY_RUN == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: lu-mac-dry-run-${{ github.run_id }}
+          name: pny-mac-dry-run-${{ github.run_id }}
           path: |
             src-tauri/target/release/bundle/DRY-RUN-NOT-FOR-RELEASE.txt
             src-tauri/target/release/bundle/dmg/*.dmg
@@ -2000,7 +2000,7 @@ jobs:
       # runs `<tauriScript> build <args>` and then collects the artefacts from
       # the bundle directory by name (build.ts at the pinned commit), so with
       # a command that does nothing it builds nothing and uploads what the
-      # steps above built and judged: the .dmg, LU.app.tar.gz and its .sig,
+      # steps above built and judged: the .dmg, PNY.app.tar.gz and its .sig,
       # and the `darwin-aarch64` key in latest.json. `args` stays, the action
       # reads the app's name and version through the same overlay. It needs
       # no Apple secret and no signing key and gets none: nothing is signed
@@ -2149,13 +2149,13 @@ jobs:
           out="$RUNNER_TEMP/sbom"; mkdir -p "$out"
           v="${RELEASE_TAG#v}"
           npx --yes @cyclonedx/cyclonedx-npm@6.0.1 --package-lock-only --omit dev \
-            --output-format JSON --output-file "$out/locally-uncensored-$v-npm.cdx.json"
+            --output-format JSON --output-file "$out/pny-assistant-$v-npm.cdx.json"
           (cd src-tauri && cargo cyclonedx --format json --spec-version 1.5 --no-build-deps \
             --override-filename sbom-rust.cdx)
-          mv src-tauri/sbom-rust.cdx.json "$out/locally-uncensored-$v-rust.cdx.json"
+          mv src-tauri/sbom-rust.cdx.json "$out/pny-assistant-$v-rust.cdx.json"
           python -m pip install --quiet cyclonedx-bom==7.1.0
           cyclonedx-py requirements src-tauri/resources/voice_loop/requirements.txt \
-            --of JSON -o "$out/locally-uncensored-$v-voice-python.cdx.json"
+            --of JSON -o "$out/pny-assistant-$v-voice-python.cdx.json"
           for f in "$out"/*.cdx.json; do
             node -e 'const d=JSON.parse(require("fs").readFileSync(process.argv[1]));if(!d.bomFormat||!(d.components||[]).length){console.error("FAIL: empty SBOM "+process.argv[1]);process.exit(1)}console.log(process.argv[1]+": "+d.components.length+" components")' "$f"
           done

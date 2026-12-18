@@ -4,7 +4,7 @@
  *
  * Both hang on one build variable, and since the integration with the
  * desktop of 3.0.6 it is the phone that names itself:
- *  - only VITE_LU_BUILD_TARGET=mobile packs the mobile shell,
+ *  - only VITE_PNY_BUILD_TARGET=mobile packs the mobile shell,
  *  - no desktop build sets the variable, so the desktop configurations of
  *    Tauri, the CI and `npm run build` are what they are without a phone app,
  *  - the phone configurations, the build scripts of the phone, the dev server
@@ -33,23 +33,23 @@ describe('only a build that names the phone carries the mobile shell', () => {
     expect(conf('tauri.conf.json').build?.beforeDevCommand).toBe('npm run dev')
     for (const name of ['tauri.macos.conf.json', 'tauri.windows.conf.json', 'tauri.linux.conf.json', 'tauri.release.conf.json']) {
       expect(conf(name).build, name).toBeUndefined()
-      expect(read(`src-tauri/${name}`), name).not.toContain('VITE_LU_BUILD_TARGET')
+      expect(read(`src-tauri/${name}`), name).not.toContain('VITE_PNY_BUILD_TARGET')
     }
-    expect(read('src-tauri/tauri.conf.json')).not.toContain('VITE_LU_BUILD_TARGET')
-    expect(read('vite.config.ts')).not.toMatch(/VITE_LU_BUILD_TARGET\s*[:=]\s*['"]/)
+    expect(read('src-tauri/tauri.conf.json')).not.toContain('VITE_PNY_BUILD_TARGET')
+    expect(read('vite.config.ts')).not.toMatch(/VITE_PNY_BUILD_TARGET\s*[:=]\s*['"]/)
   })
 
   it('the two phone configurations set it for the build and for the dev server', () => {
     for (const name of ['tauri.android.conf.json', 'tauri.ios.conf.json']) {
-      expect(conf(name).build?.beforeBuildCommand, name).toBe('VITE_LU_BUILD_TARGET=mobile npm run build')
-      expect(conf(name).build?.beforeDevCommand, name).toBe('VITE_LU_BUILD_TARGET=mobile npm run dev')
+      expect(conf(name).build?.beforeBuildCommand, name).toBe('VITE_PNY_BUILD_TARGET=mobile npm run build')
+      expect(conf(name).build?.beforeDevCommand, name).toBe('VITE_PNY_BUILD_TARGET=mobile npm run dev')
     }
   })
 
   it('every build script of the phone exports it', () => {
     for (const script of ['scripts/mobile/android-bauen.sh', 'scripts/mobile/ios/bauen.sh', 'scripts/mobile/ios/bauen-geraet-unsigniert.sh', 'scripts/mobile/ios/geraet-bauen.sh']) {
       const text = read(script)
-      const at = text.indexOf('export VITE_LU_BUILD_TARGET=mobile')
+      const at = text.indexOf('export VITE_PNY_BUILD_TARGET=mobile')
       expect(at, script).toBeGreaterThan(0)
       // Before Tauri is started, not after.
       expect(at, script).toBeLessThan(text.lastIndexOf('npx tauri'))
@@ -68,27 +68,27 @@ describe('only a build that names the phone carries the mobile shell', () => {
     }
     walk('scripts/mobile')
     expect(found.length).toBeGreaterThanOrEqual(4)
-    for (const script of found) expect(read(script), script).toContain('export VITE_LU_BUILD_TARGET=mobile')
+    for (const script of found) expect(read(script), script).toContain('export VITE_PNY_BUILD_TARGET=mobile')
   })
 
   it('the preview server of the acceptance frame (mobile-tests) sets it', () => {
     // It shows the mobile shell in a Vite dev server. Without the variable it would show the desktop.
-    expect(read('mobile-tests/trocken/server.mjs')).toContain("VITE_LU_BUILD_TARGET: 'mobile'")
+    expect(read('mobile-tests/trocken/server.mjs')).toContain("VITE_PNY_BUILD_TARGET: 'mobile'")
   })
 
   it('the dev server for the mobile shell and the Playwright project mobile set it', () => {
     const scripts = (JSON.parse(read('package.json')) as { scripts: Record<string, string> }).scripts
-    expect(scripts['dev:mobile']).toBe('VITE_LU_BUILD_TARGET=mobile vite')
-    expect(scripts['build:mobile']).toBe('VITE_LU_BUILD_TARGET=mobile vite build')
+    expect(scripts['dev:mobile']).toBe('VITE_PNY_BUILD_TARGET=mobile vite')
+    expect(scripts['build:mobile']).toBe('VITE_PNY_BUILD_TARGET=mobile vite build')
     // The desktop scripts name no phone. Before Vite they only copy the Wasm
     // files of the face detection out of node_modules (head crop of the swap
     // photos, scripts/copy-face-assets.mjs), nothing else.
-    expect(scripts.dev).not.toContain('VITE_LU_BUILD_TARGET')
-    expect(scripts.build).not.toContain('VITE_LU_BUILD_TARGET')
+    expect(scripts.dev).not.toContain('VITE_PNY_BUILD_TARGET')
+    expect(scripts.build).not.toContain('VITE_PNY_BUILD_TARGET')
     expect(scripts.dev).toBe('node scripts/copy-face-assets.mjs && vite')
     expect(scripts.build).toBe('node scripts/copy-face-assets.mjs && vite build')
     const playwright = read('playwright.config.ts')
-    expect(playwright).toContain("env: { VITE_LU_BUILD_TARGET: 'mobile' }")
+    expect(playwright).toContain("env: { VITE_PNY_BUILD_TARGET: 'mobile' }")
     expect(playwright).toContain('baseURL: mobileOrigin')
   })
 
@@ -99,12 +99,12 @@ describe('only a build that names the phone carries the mobile shell', () => {
     // The line of the import itself, then the line above it.
     const lines = main.slice(0, at).split('\n')
     const before = lines[lines.length - 2].trim()
-    expect(before).toBe("if (import.meta.env.VITE_LU_BUILD_TARGET === 'mobile' && mobileHost) {")
+    expect(before).toBe("if (import.meta.env.VITE_PNY_BUILD_TARGET === 'mobile' && mobileHost) {")
   })
 
   it('the release lock of mobile-host.ts reads the same variable', () => {
     const host = read('src/lib/mobile-host.ts')
-    expect(host).toContain("import.meta.env.VITE_LU_BUILD_TARGET === 'mobile'")
+    expect(host).toContain("import.meta.env.VITE_PNY_BUILD_TARGET === 'mobile'")
     expect(host).toContain('desktopBuild: !MOBILE_BUILD,')
     // The lock is the first decision of the rule.
     const rule = host.slice(host.indexOf('export function mobileHostFrom'))
@@ -129,10 +129,10 @@ describe('the packages: a desktop build has no piece of src/mobile, a phone buil
     const dir = join(work, target)
     const env: NodeJS.ProcessEnv = { ...process.env }
     // The desktop build is the one WITHOUT the variable, whatever the shell of the test run carries.
-    delete env.VITE_LU_BUILD_TARGET
-    delete env.VITE_LU_STORE_PRESET
+    delete env.VITE_PNY_BUILD_TARGET
+    delete env.VITE_PNY_STORE_PRESET
     delete env.TAURI_ENV_PLATFORM
-    if (target === 'mobile') env.VITE_LU_BUILD_TARGET = 'mobile'
+    if (target === 'mobile') env.VITE_PNY_BUILD_TARGET = 'mobile'
     execFileSync(process.execPath, [resolve(ROOT, 'node_modules/vite/bin/vite.js'), 'build', '--outDir', dir, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, env, stdio: 'pipe' })
     return dir
   }
@@ -153,7 +153,7 @@ describe('the packages: a desktop build has no piece of src/mobile, a phone buil
   const carrying = (dir: string, mark: string): string[] => scripts(dir).filter((file) => readFileSync(file, 'utf8').includes(mark))
 
   beforeAll(() => {
-    work = mkdtempSync(join(tmpdir(), 'lu-bau-'))
+    work = mkdtempSync(join(tmpdir(), 'pny-bau-'))
     out.desktop = build('desktop')
     out.mobile = build('mobile')
   }, 300_000)
@@ -197,7 +197,7 @@ describe('the packages: a desktop build has no piece of src/mobile, a phone buil
     expect(literal.length).toBeGreaterThan(0)
   })
 
-  it('a build with VITE_LU_BUILD_TARGET=mobile carries the mobile shell', () => {
+  it('a build with VITE_PNY_BUILD_TARGET=mobile carries the mobile shell', () => {
     for (const mark of MARKS) expect(carrying(out.mobile, mark).length, mark).toBeGreaterThan(0)
     // And it is the larger package: the shell is extra, the desktop tree stays.
     expect(scripts(out.mobile).length).toBeGreaterThan(scripts(out.desktop).length)

@@ -4,12 +4,12 @@
 //! It runs on the machinery of `mesh3d.rs` (one run at a time, one Python
 //! process per model, Cancel ends it, offline during the run). What is its
 //! own lives here: a venv of its own, the source at one commit, the gated
-//! weights at one revision, and the two C++ extensions of SF3D as wheels LU
+//! weights at one revision, and the two C++ extensions of SF3D as wheels PNY
 //! built itself.
 //!
 //! The two extensions (`texture_baker`, `uv_unwrapper`, both in the SF3D
 //! repository) are compiled by `pip install ./texture_baker/` upstream, which
-//! a customer's Mac cannot do: it has no compiler. LU builds them once
+//! a customer's Mac cannot do: it has no compiler. PNY builds them once
 //! (`scripts/build-sf3d-wheels.sh`, against torch 2.10.0 and Python 3.12 of
 //! the pins below), keeps the two wheels in `resources/mesh3d/wheels/` and
 //! compiles them into this binary. The install writes them next to the venv,
@@ -21,10 +21,10 @@
 //!
 //! What the runner (`resources/mesh3d/run_sf3d.py`) puts in place of what
 //! does not run on a customer's Mac, read at the pinned commit (13.11.2026):
-//!   - `rembg` (downloads a model of its own): LU cuts the object out with
+//!   - `rembg` (downloads a model of its own): PNY cuts the object out with
 //!     Vision before the run, as for TripoSR.
 //!   - `gpytoolbox` and `pynanoinstantmeshes`: only for the remesh option,
-//!     which LU does not offer.
+//!     which PNY does not offer.
 //!   - the DINOv2 and CLIP encoders would download their weights when the
 //!     model is built. `model.safetensors` is loaded strictly
 //!     (`safetensors.torch.load_model`), so it holds every weight of both;
@@ -45,7 +45,7 @@
 //! commercial use. Whoever passes the code on keeps the licence and a notice
 //! file with it, which the install writes beside the venv (`NOTICE`). The
 //! weights are gated: the user accepts the licence on the model's page and
-//! downloads with their own Hugging Face token (Settings). LU never holds the
+//! downloads with their own Hugging Face token (Settings). PNY never holds the
 //! weights.
 //!
 //! The digests of the gated files: the hub shows the sha256 of a gated file
@@ -122,7 +122,7 @@ pub(crate) const PINNED: [&str; 39] = [
 
 const MODULE: &str = "torch, torchvision, transformers, open_clip, jaxtyping, omegaconf, trimesh, texture_baker, uv_unwrapper";
 
-/// One wheel LU built: its file name, its bytes and their sha256.
+/// One wheel PNY built: its file name, its bytes and their sha256.
 pub(crate) struct Wheel {
     pub name: &'static str,
     pub bytes: &'static [u8],
@@ -192,7 +192,7 @@ fn stamp() -> String {
 }
 
 fn engine(root: &Path, wheels: &[PathBuf]) -> EngineSpec {
-    EngineSpec { stamp: stamp(), stamp_file: mesh3d::venv_dir(root).join(".lu-mesh3d-sf3d-engine"), wheels: wheels.to_vec() }
+    EngineSpec { stamp: stamp(), stamp_file: mesh3d::venv_dir(root).join(".pny-mesh3d-sf3d-engine"), wheels: wheels.to_vec() }
 }
 
 /// The parts of `Engine` that are owned, so it can be built on the fly.
@@ -223,7 +223,7 @@ fn write_wheels(root: &Path) -> Result<Vec<PathBuf>, String> {
         let actual = crate::commands::install::sha256_file(&path)?;
         if !crate::commands::install::digest_matches(wheel.sha256, &actual) {
             let _ = std::fs::remove_file(&path);
-            return Err(format!("The 3D engine part {} is damaged in this copy of LU. Install LU again.", wheel.name));
+            return Err(format!("The 3D engine part {} is damaged in this copy of PNY. Install PNY again.", wheel.name));
         }
         paths.push(path);
     }
@@ -246,7 +246,7 @@ fn source_remote() -> RemoteFile {
     RemoteFile { url: format!("{SOURCE}/{SOURCE_COMMIT}.zip"), size: SOURCE_BYTES, sha256: SOURCE_SHA256.to_string() }
 }
 
-const SOURCE_MARKER: &str = ".lu-sf3d-source";
+const SOURCE_MARKER: &str = ".pny-sf3d-source";
 
 fn source_ready_at(root: &Path) -> bool {
     let dir = source_dir(root);
@@ -256,7 +256,7 @@ fn source_ready_at(root: &Path) -> bool {
 }
 
 /// What is kept of the archive: the Python files of `sf3d/`, the grids of
-/// `load/tets/`, and the licence. Not the extensions' sources (LU ships
+/// `load/tets/`, and the licence. Not the extensions' sources (PNY ships
 /// them built), not the demo, the Gradio app, the ComfyUI node or `run.py`.
 fn kept_entry(name: &str) -> Option<PathBuf> {
     let top = format!("stable-fast-3d-{SOURCE_COMMIT}/");
@@ -360,11 +360,11 @@ struct TreeLfs {
 /// pinned revision, accepted only when it is the one the pointer names.
 pub(crate) fn weights_digest_from_tree(listing: &str) -> Result<String, String> {
     let entries: Vec<TreeEntry> =
-        serde_json::from_str(listing).map_err(|_| "Hugging Face sent an answer this version of LU cannot read. Try again later.".to_string())?;
+        serde_json::from_str(listing).map_err(|_| "Hugging Face sent an answer this version of PNY cannot read. Try again later.".to_string())?;
     let entry = entries
         .iter()
         .find(|e| e.path == "model.safetensors" && e.size == WEIGHTS_FILE_BYTES)
-        .ok_or("The Stable Fast 3D files on Hugging Face are not the ones this version of LU knows.")?;
+        .ok_or("The Stable Fast 3D files on Hugging Face are not the ones this version of PNY knows.")?;
     let oid = entry.lfs.as_ref().map(|l| l.oid.as_str()).unwrap_or("");
     if weights_digest_is_pinned(oid) {
         return Ok(oid.to_string());
@@ -374,7 +374,7 @@ pub(crate) fn weights_digest_from_tree(listing: &str) -> Result<String, String> 
     if oid.contains('*') || oid.is_empty() {
         return Err(crate::commands::mlx::hub_denied_message(403, true).unwrap_or_default().to_string());
     }
-    Err("The Stable Fast 3D weights on Hugging Face do not match the ones this version of LU knows. Nothing was downloaded.".to_string())
+    Err("The Stable Fast 3D weights on Hugging Face do not match the ones this version of PNY knows. Nothing was downloaded.".to_string())
 }
 
 /// GET a small hub file with the user's token, into memory.
@@ -406,7 +406,7 @@ fn hub(repo: &str, revision: &str, file: &str) -> String {
     format!("https://huggingface.co/{repo}/resolve/{revision}/{file}")
 }
 
-const MANIFEST: &str = ".lu-mesh3d-sf3d-weights.json";
+const MANIFEST: &str = ".pny-mesh3d-sf3d-weights.json";
 
 #[derive(Serialize, Deserialize, Debug, PartialEq)]
 struct Manifest {
@@ -452,7 +452,7 @@ fn install_weights(slot: &InstallSlot, root: &Path, token: &str) -> Result<(), S
     let sha256 = weights_digest_from_tree(&String::from_utf8_lossy(&listing))?;
     let config = hub_get(&hub(REPO, REVISION, "config.yaml"), token)?;
     if !config_is_pinned(&config) {
-        return Err("The Stable Fast 3D settings on Hugging Face do not match the ones this version of LU knows. Nothing was downloaded.".to_string());
+        return Err("The Stable Fast 3D settings on Hugging Face do not match the ones this version of PNY knows. Nothing was downloaded.".to_string());
     }
     std::fs::write(dir.join("config.yaml"), &config).map_err(|e| os_error::english(&e))?;
 
@@ -476,7 +476,7 @@ fn self_test(slot: &InstallSlot, python: &str, root: &Path) -> Result<(), String
     std::fs::create_dir_all(&work).map_err(|e| os_error::english(&e))?;
     let out = work.join("selftest.glb");
     let mut cmd = crate::python::python_command(python);
-    cmd.arg("-I").arg(&runner).arg("--lu-mesh3d-selftest").arg(&out).arg("--source").arg(source_dir(root));
+    cmd.arg("-I").arg(&runner).arg("--pny-mesh3d-selftest").arg(&out).arg("--source").arg(source_dir(root));
     cmd.current_dir(&work).env("HF_HUB_OFFLINE", "1").env("PYTORCH_ENABLE_MPS_FALLBACK", "1");
     crate::commands::video::run_streamed(slot, &mut cmd).map_err(|e| format!("The 3D engine did not pass its self test. {e}"))?;
     let _ = std::fs::remove_file(&out);
@@ -702,7 +702,7 @@ mod tests {
         assert!(weights_complete(&dir));
         let venv = mesh3d::venv_dir(root);
         crate::test_support::sized_file(&mesh3d::venv_python(&venv), 1);
-        std::fs::write(venv.join(".lu-mesh3d-sf3d-engine"), stamp()).unwrap();
+        std::fs::write(venv.join(".pny-mesh3d-sf3d-engine"), stamp()).unwrap();
         assert!(!installed_at(root), "no source");
         for f in ["sf3d/system.py", "load/tets/160_tets.npz"] {
             crate::test_support::sized_file(&source_dir(root).join(f), 3);
@@ -737,8 +737,8 @@ mod tests {
             "Dinov2Config.from_json_file",
             "unwrap_on_the_cpu()",
             "remesh=\"none\"",
-            "PREFIX = \"LU-MESH3D \"",
-            "JOB_FLAG = \"--lu-mesh3d-job\"",
+            "PREFIX = \"PNY-MESH3D \"",
+            "JOB_FLAG = \"--pny-mesh3d-job\"",
         ] {
             assert!(RUNNER.contains(needed), "{needed}");
         }

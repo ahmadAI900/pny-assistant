@@ -37,7 +37,7 @@ fn close_message_handler(view: &WebView) {
 /// Runs `close_message_handler` on every web view the app makes, the main
 /// window, the onboarding and any later one alike.
 pub fn plugin<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
-    tauri::plugin::Builder::new("lu-linux-ipc")
+    tauri::plugin::Builder::new("pny-linux-ipc")
         .on_webview_ready(|webview| {
             let label = webview.label().to_string();
             if let Err(e) = webview.with_webview(|pw| close_message_handler(&pw.inner())) {

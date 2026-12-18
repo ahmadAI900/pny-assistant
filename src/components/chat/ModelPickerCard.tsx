@@ -11,7 +11,7 @@ import { Hinweis } from '../ui/Hinweis'
  * Model-Picker UI (v2.5.3, 2026-06-10). Two faces of one feature:
  *
  *   <ModelPickerCard/>   — the BLOCKING pick rendered inside a running
- *     image_generate / video_generate tool call BEFORE the VRAM swap. LU
+ *     image_generate / video_generate tool call BEFORE the VRAM swap. PNY
  *     (not the LLM) lists the installed ComfyUI models; Continue resolves
  *     the executor's promise; the save icon persists the choice for future
  *     prompts. A live countdown auto-continues with the on-screen selection

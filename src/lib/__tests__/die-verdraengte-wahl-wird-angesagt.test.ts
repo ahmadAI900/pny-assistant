@@ -40,25 +40,25 @@ const { pickForMode, replacedBehindTheUsersBack } = await import('../active-mode
 const {
   handBackChatProviderForRow, handbackAwaitsTheUsersPick,
   announceChatProviderSwitch, chatProviderSwitchNote, CHAT_PROVIDER_SWITCH_HOLD_MS,
-} = await import('../../api/lu-engine-switch')
+} = await import('../../api/pny-engine-switch')
 const { useModelStore } = await import('../../stores/modelStore')
 const { useProviderStore } = await import('../../stores/providerStore')
-const { useLuEngineSwitchStore } = await import('../../stores/luEngineSwitchStore')
+const { usePnyEngineSwitchStore } = await import('../../stores/pnyEngineSwitchStore')
 
-const LU_ROW = 'openai::Qwen3-4B-Q4_K_M'
+const PNY_ROW = 'openai::Qwen3-4B-Q4_K_M'
 const LMS_ROW = 'openai::qwen2.5-0.5b-instruct@q4_k_m'
 const OLLAMA_ROW = 'llama3:8b'
 const LMS_URL = 'http://localhost:1234/v1'
 
 const ROWS = [
-  { name: LU_ROW, model: 'Qwen3-4B-Q4_K_M', size: 2_300_000_000, type: 'text', provider: 'openai', providerName: 'LU Engine' },
+  { name: PNY_ROW, model: 'Qwen3-4B-Q4_K_M', size: 2_300_000_000, type: 'text', provider: 'openai', providerName: 'LU Engine' },
   { name: LMS_ROW, model: 'qwen2.5-0.5b-instruct@q4_k_m', size: 0, type: 'text', provider: 'openai', providerName: 'LM Studio' },
   { name: OLLAMA_ROW, model: OLLAMA_ROW, size: 0, type: 'text', provider: 'ollama', providerName: 'Ollama' },
 ]
 
 /** Der Steckplatz nach einem Wechsel zur LU Engine: unsere Engine drin, LM
  *  Studio auf der Standby-Karte. */
-function luEngineImSteckplatz(): void {
+function pnyEngineImSteckplatz(): void {
   useProviderStore.getState().setProviderConfig('openai', {
     enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
     isLocal: true, displaced: { name: 'LM Studio', baseUrl: LMS_URL, isLocal: true },
@@ -77,7 +77,7 @@ async function durchlassen(): Promise<void> {
   for (let i = 0; i < 4; i++) await vi.advanceTimersByTimeAsync(0)
 }
 
-const zeile = () => useLuEngineSwitchStore.getState().note
+const zeile = () => usePnyEngineSwitchStore.getState().note
 
 beforeEach(async () => {
   vi.useFakeTimers()
@@ -87,13 +87,13 @@ beforeEach(async () => {
   handbackAwaitsTheUsersPick()
   backendCall.mockClear()
   __resetBuiltinSlotOffloadForTests()
-  useLuEngineSwitchStore.getState().dismiss()
+  usePnyEngineSwitchStore.getState().dismiss()
   useModelStore.setState({ activeModel: null })
   useProviderStore.getState().resetProvidersToDefaults()
   await durchlassen()
   useModelStore.setState({ models: ROWS as never, activeModel: null })
   __resetBuiltinSlotOffloadForTests()
-  useLuEngineSwitchStore.getState().dismiss()
+  usePnyEngineSwitchStore.getState().dismiss()
   backendCall.mockClear()
 })
 afterEach(() => {
@@ -103,9 +103,9 @@ afterEach(() => {
 
 describe('DER BEFUND: Enable auf der Standby-Karte sagt jetzt etwas', () => {
   it('die geraeumte Wahl bekommt eine Zeile, mit beiden Namen', async () => {
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     enableAufDerStandbyKarte()
     await durchlassen()
@@ -115,13 +115,13 @@ describe('DER BEFUND: Enable auf der Standby-Karte sagt jetzt etwas', () => {
     expect(satz, 'kein Wort zum gewechselten Chip').not.toBeNull()
     expect(satz).toContain('Qwen3-4B-Q4_K_M')
     expect(satz).toContain('LM Studio')
-    expect(useLuEngineSwitchStore.getState().tone).toBe('info')
+    expect(usePnyEngineSwitchStore.getState().tone).toBe('info')
   })
 
   it('und die Zeile stimmt sofort, gehalten wird nur auf den Leser', async () => {
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     enableAufDerStandbyKarte()
     await durchlassen()
@@ -149,9 +149,9 @@ describe('NEGATIVKONTROLLE: wer den Wechsel selbst ausgeloest hat, liest nichts 
     // Die Reihenfolge aus ModelSelector.selectModelInner: erst den Steckplatz
     // zurueckgeben und es ansagen, dann das Modell in LM Studio laden, und
     // erst nach der Ladung die Wahl setzen. In diesem Fenster faellt die Wahl.
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     const zurueckAn = handBackChatProviderForRow(ROWS[1])
     expect(zurueckAn).toBe('LM Studio')
@@ -166,9 +166,9 @@ describe('NEGATIVKONTROLLE: wer den Wechsel selbst ausgeloest hat, liest nichts 
   it('setzt der Aufrufer die Wahl sofort neu, faellt sie gar nicht erst', async () => {
     // useModels.activateModel: Steckplatz abgeben, ohne await die neue Zeile
     // setzen. Hier ist nichts zu raeumen und nichts zu sagen.
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     handBackChatProviderForRow(ROWS[1])
     useModelStore.setState({ activeModel: LMS_ROW })
@@ -179,7 +179,7 @@ describe('NEGATIVKONTROLLE: wer den Wechsel selbst ausgeloest hat, liest nichts 
   })
 
   it('eine Ollama-Wahl ueberlebt die Uebergabe und bekommt kein Wort', async () => {
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
     useModelStore.setState({ activeModel: OLLAMA_ROW })
 
@@ -191,7 +191,7 @@ describe('NEGATIVKONTROLLE: wer den Wechsel selbst ausgeloest hat, liest nichts 
   })
 
   it('ohne Wahl gibt es nichts zu raeumen und nichts zu sagen', async () => {
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
 
     enableAufDerStandbyKarte()
@@ -202,9 +202,9 @@ describe('NEGATIVKONTROLLE: wer den Wechsel selbst ausgeloest hat, liest nichts 
   })
 
   it('die gemerkte Klick-Rueckgabe verjaehrt, sie schweigt nicht fuer immer', async () => {
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     handBackChatProviderForRow(ROWS[1])
     expect(handbackAwaitsTheUsersPick()).toBe(true)

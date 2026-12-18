@@ -40,7 +40,7 @@ import {
   type RunMark, type RunMarkStore,
 } from './partial-answer-checkpoint'
 
-export const OPEN_RUNS_KEY = 'lu-open-runs'
+export const OPEN_RUNS_KEY = 'pny-open-runs'
 
 /** `Message.finishReason` of a reply that a kill cut short. The shell shows
  *  its own badge for it; the desktop bubble knows only 'length' and

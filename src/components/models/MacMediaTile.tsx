@@ -85,7 +85,7 @@ export function MacMediaTile({ model, memoryGb, state, onGet, onCancel, onRemove
     <div
       // Full height of its grid row, with the footer at the bottom: a one-line
       // description beside a two-line one left a ragged row otherwise.
-      className="lu-tile relative flex h-full flex-col p-3.5"
+      className="pny-tile relative flex h-full flex-col p-3.5"
       data-mac-media-tile={model.id}
       data-state={state.kind}
     >
@@ -113,7 +113,7 @@ export function MacMediaTile({ model, memoryGb, state, onGet, onCancel, onRemove
           {notes.length > 0 && (
             <p className="flex flex-wrap items-center gap-1 mt-2" data-tile-notes>
               {notes.map((note) => (
-                <span key={note.id} className="t-micro lu-picker-tag" title={note.sentence} data-tile-note={note.id}>
+                <span key={note.id} className="t-micro pny-picker-tag" title={note.sentence} data-tile-note={note.id}>
                   {note.label}
                 </span>
               ))}
@@ -125,14 +125,14 @@ export function MacMediaTile({ model, memoryGb, state, onGet, onCancel, onRemove
         <div className="flex flex-col items-center -mr-1.5 -mt-1">
           <button
             onClick={() => onOpenUrl(`https://huggingface.co/${model.repo}`)}
-            className="lu-control lu-control--icon"
+            className="pny-control pny-control--icon"
             title="View on HuggingFace"
             aria-label={`View ${model.name} on HuggingFace`}
           >
             <ExternalLink size={ICON_SM} />
           </button>
           {model.description && (
-            <DescriptionDetails name={model.name} description={model.description} className="lu-control lu-control--icon" />
+            <DescriptionDetails name={model.name} description={model.description} className="pny-control pny-control--icon" />
           )}
         </div>
       </div>
@@ -169,7 +169,7 @@ export function MacMediaTile({ model, memoryGb, state, onGet, onCancel, onRemove
               </span>
               <button
                 onClick={onRemove}
-                className={`${TILE_CONTROL} lu-control--icon`}
+                className={`${TILE_CONTROL} pny-control--icon`}
                 title={`Remove ${model.name} and free ${size}`}
                 aria-label={`Remove ${model.name}`}
               >

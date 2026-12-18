@@ -97,7 +97,7 @@ function WorkflowsModalInner() {
   const [importBusy, setImportBusy] = useState(false)
   const [fileResults, setFileResults] = useState<FileResult[] | null>(null)
   // Node types the last import found missing in ComfyUI (GitHub wish #14):
-  // the panel under the result offers the packs LU knows for them.
+  // the panel under the result offers the packs PNY knows for them.
   const [missingTypes, setMissingTypes] = useState<string[]>([])
   const fileInputRef = useRef<HTMLInputElement>(null)
   const folderInputRef = useRef<HTMLInputElement>(null)
@@ -301,7 +301,7 @@ function WorkflowsModalInner() {
       </button>
       <div className="px-5 pt-4 pb-3 border-b border-gray-200 dark:border-white/[0.06] space-y-3">
         <div className="flex items-center gap-2">
-          <Workflow size={15} className="text-lu-accent shrink-0" />
+          <Workflow size={15} className="text-pny-accent shrink-0" />
           <span className="t-title text-gray-900 dark:text-gray-200">Workflows &amp; tags</span>
         </div>
         <div className="flex justify-center">
@@ -698,7 +698,7 @@ function HowItWorks() {
     {
       title: 'Missing nodes',
       body: (
-        <>When ComfyUI does not know a node of the workflow, LU names it. For a pack LU knows it
+        <>When ComfyUI does not know a node of the workflow, PNY names it. For a pack PNY knows it
         offers the install right there. For any other, paste the pack&apos;s Git link under
         Settings, ComfyUI node packs. Restart ComfyUI afterwards and import again.</>
       ),
@@ -738,7 +738,7 @@ function HowItWorks() {
     <ol className="space-y-4">
       {steps.map((step, i) => (
         <li key={step.title} className="flex gap-3">
-          <span className="shrink-0 w-5 h-5 rounded-full bg-lu-accent-soft text-lu-accent t-label flex items-center justify-center">
+          <span className="shrink-0 w-5 h-5 rounded-full bg-pny-accent-soft text-pny-accent t-label flex items-center justify-center">
             {i + 1}
           </span>
           <div className="min-w-0 space-y-0.5">

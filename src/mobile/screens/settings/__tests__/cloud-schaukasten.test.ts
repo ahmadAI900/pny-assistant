@@ -49,7 +49,7 @@ describe('the preview of LU Cloud', () => {
     expect(row!.trim().endsWith('| full |')).toBe(false)
     expect(namesUnfiltered(SHOWCASE_CHAT_MODEL.name)).toBe(false)
     for (const preset of STORE_PRESET_IDS) {
-      expect(cloudModelListed({ name: `lu-cloud::${SHOWCASE_CHAT_MODEL.id}`, displayName: SHOWCASE_CHAT_MODEL.name }, STORE_PRESETS[preset]), preset).toBe(true)
+      expect(cloudModelListed({ name: `pny-cloud::${SHOWCASE_CHAT_MODEL.id}`, displayName: SHOWCASE_CHAT_MODEL.name }, STORE_PRESETS[preset]), preset).toBe(true)
     }
   })
 

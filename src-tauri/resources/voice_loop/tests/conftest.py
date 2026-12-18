@@ -24,8 +24,8 @@ from loguru import logger
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from lu_voice_loop.engines import Engines  # noqa: E402
-from lu_voice_loop.server import VoiceServer  # noqa: E402
+from pny_voice_loop.engines import Engines  # noqa: E402
+from pny_voice_loop.server import VoiceServer  # noqa: E402
 from wire import client_ready, parse  # noqa: E402
 
 def quiet_test_logging() -> None:
@@ -154,7 +154,7 @@ class FakeLLM:
             return StreamingResponse(iter(lines), media_type="text/event-stream")
 
         # Ollama's own chat API, for a session the app gave a context window
-        # (lu_voice_loop/ollama_native.py). Bodies land in `native_requests`.
+        # (pny_voice_loop/ollama_native.py). Bodies land in `native_requests`.
         self.native_requests: list[dict] = []
         self.native_headers: list[dict] = []
         # Called with the request body, returns the objects of the answer:

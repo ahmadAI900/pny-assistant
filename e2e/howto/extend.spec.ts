@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { HOWTO_OUT } from './rec'
 import { bootPublic, ASSETS } from './public-catalog'
 
-// How Extend works. Facts: LU-HowTo/04-inhalte/04-INHALTE.md (Extend 1, 2);
+// How Extend works. Facts: PNY-HowTo/04-inhalte/04-INHALTE.md (Extend 1, 2);
 // SpecialIntentControls.tsx CloudExtendControls ("Pick one of your cloud
 // videos": the list holds the gallery's cloud videos and nothing else, there is
 // no upload on the cloud lane); intents.ts ("Describe how the clip should
@@ -14,7 +14,7 @@ import { bootPublic, ASSETS } from './public-catalog'
 // gallery holds one finished cloud video the way an earlier session leaves it
 // (localStorage listing, as e2e/create-save-character.spec.ts does), and the
 // cloud serves its file: a short VP9 clip made with ffmpeg from the example
-// frames in LU-Promo-Video. No render is run for it.
+// frames in PNY-Promo-Video. No render is run for it.
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 const CLIP = {
@@ -25,7 +25,7 @@ const CLIP = {
 }
 
 test('extend', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const rec = await bootPublic(page, 'extend', 'How Extend works', {
     gallery: [CLIP],

@@ -12,9 +12,9 @@ import { gradientPng } from './support/png'
  *  W50  from one picture to a trained character (tour)
  *  W70  the handbook in the empty chat and in Settings
  * Windows pin, Tauri mock, the gallery served by a stand-in ComfyUI.
- * LU_SHOTS=<folder> writes the screens.
+ * PNY_SHOTS=<folder> writes the screens.
  */
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 const PNG = gradientPng(768, 512)
 
 const item = (id: string, prompt: string, extra: Record<string, unknown> = {}) => ({

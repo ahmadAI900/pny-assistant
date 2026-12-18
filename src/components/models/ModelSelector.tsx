@@ -29,7 +29,7 @@ import { splitForMiddleEllipsis, modelDisplayLabel } from '../../lib/model-label
 import { formatContextWindow } from '../../lib/formatters'
 import { lmStudioLoadContext, savedLmStudioContext } from '../../lib/lmstudio-context-pick'
 import { activateBuiltinModel, isManagedBuiltinActive, stopBundledEngine } from '../../api/engine'
-import { inDesktopApp, luEngineHolds, readLuEnginePath } from '../../lib/lu-engine-loaded'
+import { inDesktopApp, pnyEngineHolds, readPnyEnginePath } from '../../lib/pny-engine-loaded'
 import { diagnoseBuiltinEngine } from '../../api/builtin-ensure'
 import { canUseTools, resolveToolSupport, type ToolSupport } from '../../lib/tool-support'
 import { backendCall } from '../../api/backend'
@@ -48,20 +48,20 @@ import { lmStudioSlotUpdate, adoptionReplacesBuiltinEngine } from '../../lib/lms
 import { nextProbeDelayMs } from '../../lib/probe-backoff'
 import { noChatBackendEnabled } from '../../lib/provider-visibility'
 import { cloudTeaserModels } from '../../lib/cloud-teaser-models'
-import { splitBackendSwitchRows, needsBackendSwitchHeading, foldedRowsSentence } from '../../lib/lu-engine-rows'
+import { splitBackendSwitchRows, needsBackendSwitchHeading, foldedRowsSentence } from '../../lib/pny-engine-rows'
 import { isBuiltinEngineEntry, type InstalledModelLike } from '../../lib/lmstudio-match'
 import type { HandoverSlot } from '../../lib/openai-slot-handover'
 import { modelListIsStale, openaiEntriesAreStale } from '../../lib/model-list-staleness'
 import {
-  ensureLuEngineIsChatProvider, announceLuEngineSwitch, LU_ENGINE_SWAP_BUSY_NOTE,
+  ensurePnyEngineIsChatProvider, announcePnyEngineSwitch, PNY_ENGINE_SWAP_BUSY_NOTE,
   clearEngineErrorAfterSuccess,
-  announceLuEngineSwapBusy, announceLuEngineStartFailure,
+  announcePnyEngineSwapBusy, announcePnyEngineStartFailure,
   LM_STUDIO_LOAD_BUSY_NOTE, announceLmStudioLoadBusy,
   handBackChatProviderForRow, announceChatProviderSwitch, standbyBackendOf,
-} from '../../api/lu-engine-switch'
-import { tryAcquireLuEngineSwap, releaseLuEngineSwap, luEngineSwapInFlight, useLuEngineSwapRunning } from '../../api/lu-engine-swap-lock'
+} from '../../api/pny-engine-switch'
+import { tryAcquirePnyEngineSwap, releasePnyEngineSwap, pnyEngineSwapInFlight, usePnyEngineSwapRunning } from '../../api/pny-engine-swap-lock'
 import { HINWEIS_TEXT } from '../../lib/hinweis'
-import { useLuEngineSwitchStore } from '../../stores/luEngineSwitchStore'
+import { usePnyEngineSwitchStore } from '../../stores/pnyEngineSwitchStore'
 import { FitActionButtons } from '../ui/FitActionButtons'
 import { isBuiltinEngineMissing } from '../../lib/builtin-engine-presence'
 import { engineNoticeDismissed, dismissEngineNoticeForSession, resetEngineNoticeDismissal } from '../../lib/engine-notice-session'
@@ -92,7 +92,7 @@ function CloudTeaserSection({ onOpen }: { onOpen: () => void }) {
   // every look (Nebenbefund 3, R9 re-measure). Same five every time now, and
   // the ones that did not fit are counted instead of silently dropped.
   const { shown: cloudChat, more: cloudMore } = cloudTeaserModels(
-    allModels.filter((m) => m.provider === 'lu-cloud' && m.type === 'text'),
+    allModels.filter((m) => m.provider === 'pny-cloud' && m.type === 'text'),
     (m) => (('displayName' in m && m.displayName) || displayModelName(m.name)) as string,
   )
   // Every row used to call this with nothing, so the row you pressed and the
@@ -115,7 +115,7 @@ function CloudTeaserSection({ onOpen }: { onOpen: () => void }) {
       {cloudChat.length === 0 ? (
         <button
           onClick={() => open()}
-          data-testid="picker-lu-cloud"
+          data-testid="picker-pny-cloud"
           className="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-left hover:bg-white/[0.04] transition-colors"
           title="Runs on LU Cloud, tap to see plans"
         >
@@ -172,10 +172,10 @@ function sameStringSet(prev: Set<string>, next: string[]): boolean {
 
 // ── Bug Q (v2.4.7, GH #41) ─────────────────────
 //
-// Symptom: user has LM Studio installed with models on disk, opens LU's
+// Symptom: user has LM Studio installed with models on disk, opens PNY's
 // chat model picker, sees only Ollama models, no hint about LM Studio.
 // Root cause: LM Studio's HTTP server doesn't auto-start with the app, // the user has to click Developer → Start Server in LM Studio, OR run
-// `lms server start`. When the server is off, LU's OpenAI-compat probe
+// `lms server start`. When the server is off, PNY's OpenAI-compat probe
 // returns nothing and LM Studio is silently dropped from the dropdown.
 // v2.4.4 added a "Start LM Studio server" hint to onboarding, but the
 // chat picker (where users actually look for their models) never got
@@ -334,17 +334,17 @@ function LmStudioStatusLine({ onStarted, onServerOff }: { onStarted: () => void;
     <div
       data-testid="lmstudio-status-line"
       data-state={starting ? 'starting' : startError ? 'failed' : 'off'}
-      className={`lu-picker-service${startError ? ' is-err' : ''}`}
+      className={`pny-picker-service${startError ? ' is-err' : ''}`}
     >
       {starting
         ? <Loader2 size={8} className="shrink-0 animate-spin" />
-        : <span className={`lu-picker-dot${startError ? ' is-err' : ''}`} />}
+        : <span className={`pny-picker-dot${startError ? ' is-err' : ''}`} />}
       {/* Why the start failed, in the server's own words, behind the line. */}
       <span className="st" title={startError || sentence}>{sentence}</span>
       {!starting && (
         <button
           type="button"
-          className="lu-picker-text-btn"
+          className="pny-picker-text-btn"
           onClick={handleStart}
           title={lmStudioStartTitle(replacesBuiltinEngine)}
         >
@@ -502,7 +502,7 @@ export function splitEntryRows(textModels: AIModel[]): {
  */
 export function computeModelGroups(
   textModels: AIModel[],
-  luEngineHoldsChat: boolean,
+  pnyEngineHoldsChat: boolean,
   standbyName: string | null,
   holderName: string | null,
 ): { groups: { family: string; models: AIModel[] }[]; showHeadings: boolean; groupingFailed: boolean } {
@@ -513,7 +513,7 @@ export function computeModelGroups(
     // under its own backend. They never enter the slot's switch logic below:
     // an entry is not the slot and picking from it moves nothing.
     const { entryGroups, slotRows } = splitEntryRows(textModels)
-    const wechsel = splitBackendSwitchRows(slotRows, luEngineHoldsChat, standbyName, holderName)
+    const wechsel = splitBackendSwitchRows(slotRows, pnyEngineHoldsChat, standbyName, holderName)
     const groups: { family: string; models: AIModel[] }[] = [
       ...(wechsel.switching.length > 0 && wechsel.label
         ? [{ family: wechsel.label, models: wechsel.switching }]
@@ -560,7 +560,7 @@ export function computeModelGroups(
  * Centralised so the row toggle, the loaded check, and the select-time
  * auto-load all agree on one id.
  *
- * CRITICAL: strip LU's routing prefix. An LM Studio model's `name` carries the
+ * CRITICAL: strip PNY's routing prefix. An LM Studio model's `name` carries the
  * provider-scoped form "openai::qwen2.5-0.5b-instruct@q4_k_m" (getProviderForModel
  * routes on that `openai::`), but the `lms` CLI and LM Studio's /api/v0/models use
  * the BARE key "qwen2.5-0.5b-instruct@q4_k_m". Passing the prefixed name to
@@ -601,7 +601,7 @@ export function shouldAutoLoadForSelect(
 }
 
 /**
- * Context window (tokens) to request when LU auto-loads an LM Studio model.
+ * Context window (tokens) to request when PNY auto-loads an LM Studio model.
  *
  * `lms load` WITHOUT `-c` pins the instance at LM Studio's small default
  * (4096 on current builds). That silently breaks tool use: the chat-tools
@@ -613,7 +613,7 @@ export function shouldAutoLoadForSelect(
  * worked first try. So we always request a usable window, capped by the
  * model's real max so we never ask for more than it supports (an 8K model
  * stays 8K). 16K is enough for the tool schemas + a real conversation while
- * keeping the KV-cache VRAM modest for the small local models LU targets.
+ * keeping the KV-cache VRAM modest for the small local models PNY targets.
  */
 export const LMS_AUTOLOAD_CONTEXT = 16384
 
@@ -667,14 +667,14 @@ export function toolBadgeTitle(model: AIModel, support: ToolSupport = 'native'):
  */
 export function blockedPickWait(
   pickInFlight: boolean,
-  luEngineSwapRunning: boolean,
-): 'lu-engine' | 'lm-studio' | null {
+  pnyEngineSwapRunning: boolean,
+): 'pny-engine' | 'lm-studio' | null {
   if (!pickInFlight) return null
-  return luEngineSwapRunning ? 'lu-engine' : 'lm-studio'
+  return pnyEngineSwapRunning ? 'pny-engine' : 'lm-studio'
 }
 
 /**
- * The window LU asks for when it loads an LM Studio model by itself (a pick in
+ * The window PNY asks for when it loads an LM Studio model by itself (a pick in
  * this list, or its On switch).
  *
  * `saved` is the person's own pick for this model (lib/lmstudio-context-pick,
@@ -881,10 +881,10 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
    * Engine-Zeile schon benutzt. Der Punkt bleibt stehen, wenn das Menue
    * zufaellt, und fuehrt zurueck zum Text. Der Punkt ist erlaubt, Text nicht.
    */
-  const engineSwitchNote = useLuEngineSwitchStore((s) => s.note)
-  const engineSwitchTone = useLuEngineSwitchStore((s) => s.tone)
-  const engineSwitchActions = useLuEngineSwitchStore((s) => s.actions)
-  const engineSwitchActionModel = useLuEngineSwitchStore((s) => s.actionModel)
+  const engineSwitchNote = usePnyEngineSwitchStore((s) => s.note)
+  const engineSwitchTone = usePnyEngineSwitchStore((s) => s.tone)
+  const engineSwitchActions = usePnyEngineSwitchStore((s) => s.actions)
+  const engineSwitchActionModel = usePnyEngineSwitchStore((s) => s.actionModel)
 
   const [open, setOpen] = useState(false)
   useDismissOnEscape(open, () => setOpen(false))
@@ -919,13 +919,13 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
    * am Knopf existiert, waeren das zwoelf Sekunden ohne ein einziges Wort auf
    * dem Schirm, und danach waere auch der Punkt weg. Deshalb meldet der
    * Waehler hier, dass die Zeile aufgeklappt DA ist; der Halt im Speicher
-   * laeuft daraufhin aus und die Uhr beginnt (luEngineSwitchStore, `gesehen`).
+   * laeuft daraufhin aus und die Uhr beginnt (pnyEngineSwitchStore, `gesehen`).
    *
    * Im Effekt, nicht im Renderkoerper: es ist ein Schreibzugriff auf einen
    * fremden Speicher. Idempotent, also stoert ein zweites Aufklappen nicht.
    */
   useEffect(() => {
-    if (open && engineSwitchNote) useLuEngineSwitchStore.getState().alsGesehenMarkieren()
+    if (open && engineSwitchNote) usePnyEngineSwitchStore.getState().alsGesehenMarkieren()
   }, [open, engineSwitchNote])
   // Read by the empty-state probe below, which runs before the render that
   // computes textModels. A ref keeps it out of the effect's dependency list.
@@ -933,8 +933,8 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
   const [unloading, setUnloading] = useState(false)
   const [unloadDone, setUnloadDone] = useState(false)
   // 3.1.3: the GGUF the LU Engine holds right now, and the row being unloaded.
-  const [luLoadedPath, setLuLoadedPath] = useState<string | null>(null)
-  const [luUnloading, setLuUnloading] = useState<string | null>(null)
+  const [pnyLoadedPath, setPnyLoadedPath] = useState<string | null>(null)
+  const [pnyUnloading, setPnyUnloading] = useState<string | null>(null)
   // B3, per-model LM Studio load/unload state. `lmsLoaded` is the set
   // of LM Studio model identifiers currently loaded in the server.
   // LM Studio's HTTP server doesn't have load / unload endpoints, so we
@@ -978,7 +978,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
    * Das Modell, auf das gerade gewechselt wird, solange der Wechsel laeuft.
    *
    * Gegenprobe G1, 04.09.2026, zwei Messreihen ueber je 60 s: der Knopf im
-   * Eingabefeld fuehrt zwei gegenlaeufige Gepflogenheiten. Innerhalb der LU
+   * Eingabefeld fuehrt zwei gegenlaeufige Gepflogenheiten. Innerhalb der PNY
    * Engine nennt er bis zu 20,5 s lang das angeklickte Modell, obwohl noch
    * das alte bedient, also springt er VOR. Ueber eine Providergrenze hinweg
    * nennt er 12,44 s lang das alte, obwohl der Steckplatz schon uebergeben
@@ -1052,7 +1052,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
 
   // Keep the per-row On/Off LOAD state LIVE while the dropdown is open
   // (2026-06-12: "on und offload button sehr delayed und nicht immer
-  // akkurat, gemma4b ist geladen laut ollama aber in LU steht off"). The old
+  // akkurat, gemma4b ist geladen laut ollama aber in PNY steht off"). The old
   // code fetched the loaded set ONCE on open, so a model that loaded after the
   // open, or a slow/transiently-failed first fetch, showed the wrong state
   // until the user reopened. Now: fetch immediately, then poll /api/ps + LM
@@ -1095,7 +1095,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
       } else if (!cancelled) {
         setLmsLoaded([], lmStudioGoneMark())
       }
-      void readLuEnginePath().then((path) => { if (!cancelled) setLuLoadedPath(path) })
+      void readPnyEnginePath().then((path) => { if (!cancelled) setPnyLoadedPath(path) })
       try {
         const loaded = await readLoadedModels()
         misses = 0
@@ -1198,7 +1198,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
    */
   const toggleLmStudioLoad = async (model: AIModel) => {
     // lmsIdOf, never the row's name: `lms` and the loaded list know the bare
-    // key, without LU's `openai::` routing prefix.
+    // key, without PNY's `openai::` routing prefix.
     const id = lmsIdOf(model)
     if (!id) return
     if (lmsRun) {
@@ -1304,35 +1304,35 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
    * the ordinary pick, because the engine holds one model and that is the one
    * the chat talks to.
    */
-  const toggleLuEngineLoad = async (model: AIModel) => {
-    if (!luEngineHolds(luLoadedPath, model.name)) {
+  const togglePnyEngineLoad = async (model: AIModel) => {
+    if (!pnyEngineHolds(pnyLoadedPath, model.name)) {
       await handleSelectModel(model)
       return
     }
-    if (!tryAcquireLuEngineSwap()) {
-      announceLuEngineSwapBusy()
-      setSelectError(LU_ENGINE_SWAP_BUSY_NOTE)
+    if (!tryAcquirePnyEngineSwap()) {
+      announcePnyEngineSwapBusy()
+      setSelectError(PNY_ENGINE_SWAP_BUSY_NOTE)
       return
     }
-    setLuUnloading(model.name)
+    setPnyUnloading(model.name)
     try {
       await stopBundledEngine()
-      const after = await readLuEnginePath()
-      setLuLoadedPath(after)
+      const after = await readPnyEnginePath()
+      setPnyLoadedPath(after)
       if (after) setSelectError('The LU Engine is still running, so its model was not unloaded.')
     } catch (e) {
       log.warn('[picker] LU Engine unload failed', { err: e })
       setSelectError('The LU Engine did not stop, so its model may still be loaded.')
     } finally {
-      setLuUnloading(null)
-      releaseLuEngineSwap()
+      setPnyUnloading(null)
+      releasePnyEngineSwap()
     }
   }
 
   /**
    * "Unload all models". It stays available while a load is pending and ends
    * that load first: the load would bring its model in right after the unload.
-   * GH #235 follow-up: it frees every engine, not only Ollama (Ollama, the LU
+   * GH #235 follow-up: it frees every engine, not only Ollama (Ollama, the PNY
    * Engine, LM Studio, ComfyUI's memory; lib/unload-everything.ts), and says
    * per engine what did not go. "Unloaded" only when nothing was left.
    */
@@ -1356,7 +1356,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
       if (outcomes.some((o) => o.engine === 'lmstudio' && o.freed)) setLmsLoaded([], lmStudioGoneMark())
       const others = unloadProblems(outcomes.filter((o) => o.engine !== 'ollama' || !ollama))
       log.info('[picker] "Unload all models"', { freed: unloadedNames(outcomes) })
-      setLuLoadedPath(await readLuEnginePath())
+      setPnyLoadedPath(await readPnyEnginePath())
       if (others) {
         setOllamaNote({ text: others, tone: 'error' })
       } else if (!outcomes.some((o) => o.problem)) {
@@ -1461,7 +1461,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
       // bolt of its own that only ever knew about the card. Two doors into one
       // llama-server, and a pick here while a card swap is running sent the
       // second swap_bundled_model at a process the first was still restarting.
-      // Both doors share one bolt now (api/lu-engine-swap-lock), and a blocked
+      // Both doors share one bolt now (api/pny-engine-swap-lock), and a blocked
       // pick says so instead of doing nothing.
       //
       // A16 (A14-6): it did not, on this door. `if (selectingLms ||
@@ -1471,7 +1471,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
       // already going on", and they get one answer. The order matters: the
       // bolt is only asked for, and therefore only taken, when the first two
       // are clear.
-      if (selectingLms || togglingLms || !tryAcquireLuEngineSwap()) {
+      if (selectingLms || togglingLms || !tryAcquirePnyEngineSwap()) {
         // A16 counter-check follow-up: one condition, but not one wait. The
         // first two flags are this component's own state and are also set
         // while LM STUDIO loads a model, which has nothing to do with our
@@ -1481,13 +1481,13 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
         // Both places in either case, because they outlive different things:
         // the dropdown line dies when the dropdown closes, the standing row
         // above the composer survives that and is where the card writes too.
-        if ((selectingLms || togglingLms) && !luEngineSwapInFlight()) {
+        if ((selectingLms || togglingLms) && !pnyEngineSwapInFlight()) {
           announceLmStudioLoadBusy()
           setSelectError(LM_STUDIO_LOAD_BUSY_NOTE)
           return
         }
-        announceLuEngineSwapBusy()
-        setSelectError(LU_ENGINE_SWAP_BUSY_NOTE)
+        announcePnyEngineSwapBusy()
+        setSelectError(PNY_ENGINE_SWAP_BUSY_NOTE)
         return
       }
       setSelectError(null)
@@ -1503,9 +1503,9 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
         // which the pick closes a few lines further down. It goes to the
         // standing status row above the composer, so it survives both the
         // close on success and the error banner on failure (A14 review 2).
-        switched = ensureLuEngineIsChatProvider()
+        switched = ensurePnyEngineIsChatProvider()
         if (switched) {
-          announceLuEngineSwitch()
+          announcePnyEngineSwitch()
         }
         // Die Wahl steht SOFORT, nicht erst wenn die Engine bedient. Die
         // Kachel macht das laengst so, der Waehler schrieb sie erst hinter
@@ -1549,7 +1549,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
         // Bewegung zu, und der Kasten waere ein rotes Aufblitzen fuer die
         // Dauer der Ausblendung. Die Zeile ueber dem Eingabefeld traegt den
         // ganzen Text und bleibt stehen.
-        announceLuEngineStartFailure(model.name, e, switched)
+        announcePnyEngineStartFailure(model.name, e, switched)
         // Und das Menue geht zu, damit die Zeile ueber dem Eingabefeld frei
         // liegt. Gegenprobe G1, 04.09.2026, nachgemessen: das offene Menue
         // verdeckte 331 von 763 Pixeln seines eigenen Banners, also 43
@@ -1561,7 +1561,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
         setOpen(false)
       } finally {
         setSelectingLms(null)
-        releaseLuEngineSwap()
+        releasePnyEngineSwap()
       }
       return
     }
@@ -1586,15 +1586,15 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
    * switched off for some other reason keeps its silence.
    */
   const announceBlockedPick = (pickInFlight: boolean) => {
-    const wait = blockedPickWait(pickInFlight, luEngineSwapInFlight())
+    const wait = blockedPickWait(pickInFlight, pnyEngineSwapInFlight())
     if (wait === null) return
     if (wait === 'lm-studio') {
       announceLmStudioLoadBusy()
       setSelectError(LM_STUDIO_LOAD_BUSY_NOTE)
       return
     }
-    announceLuEngineSwapBusy()
-    setSelectError(LU_ENGINE_SWAP_BUSY_NOTE)
+    announcePnyEngineSwapBusy()
+    setSelectError(PNY_ENGINE_SWAP_BUSY_NOTE)
   }
 
   useEffect(() => { fetchModels() }, [fetchModels])
@@ -1655,7 +1655,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
 
   // Read reactively, not through isManagedBuiltinActive(): the grouping below
   // has to redraw the moment a pick hands the slot to the engine.
-  const luEngineHoldsChat = useProviderStore((s) => s.providers.openai.enabled && s.providers.openai.managed === true)
+  const pnyEngineHoldsChat = useProviderStore((s) => s.providers.openai.enabled && s.providers.openai.managed === true)
   // Ebenfalls reaktiv, und aus demselben Grund: gibt ein Klick den Steckplatz
   // zurueck, verschwindet die Ueberschrift im selben Zug.
   const standbyName = useProviderStore((s) => standbyBackendOf(s.providers.openai as HandoverSlot)?.name ?? null)
@@ -1679,7 +1679,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
   // Klick von der Models-Kachel kam oder der Nutzer zwischendurch den Reiter
   // gewechselt hat.
   const gezeigtesModell = imWechselZu ?? activeModel
-  const swapLaeuft = useLuEngineSwapRunning()
+  const swapLaeuft = usePnyEngineSwapRunning()
   const wechselLaeuft = isModelLoading || imWechselZu !== null
     || (swapLaeuft && isOpenAISlotModel(gezeigtesModell ?? ''))
   const gezeigtesObj = models.find((m) => m.name === gezeigtesModell)
@@ -1719,13 +1719,13 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
   // dieser Schritt jetzt gegen einen Absturz gepanzert ist statt roh JSX zu
   // fuettern.
   const { groups, showHeadings, groupingFailed } =
-    computeModelGroups(textModels, luEngineHoldsChat, standbyName, holderName)
+    computeModelGroups(textModels, pnyEngineHoldsChat, standbyName, holderName)
   const hasOllamaModels = textModels.some(m => ('provider' in m && m.provider === 'ollama') || !('provider' in m))
   // GH #235 follow-up: the unload button is there for every local engine, also
   // when only the LU Engine runs (a managed engine exists on the desktop only).
   const hasLmStudioRows = textModels.some((m) => isLmStudioProvider(m.providerName))
   // 3.1.3: also while the engine holds a model without holding the chat.
-  const showUnloadAll = hasOllamaModels || hasLmStudioRows || luEngineHoldsChat || !!luLoadedPath
+  const showUnloadAll = hasOllamaModels || hasLmStudioRows || pnyEngineHoldsChat || !!pnyLoadedPath
   textModelsEmptyRef.current = textModels.length === 0
 
   // The one reason this picker switches rows off: a pick is already running.
@@ -1772,7 +1772,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
       testId: 'picker-engine-note',
       text: engineSwitchNote,
       tone: engineSwitchTone === 'error' ? 'error' as const : 'info' as const,
-      onDismiss: () => useLuEngineSwitchStore.getState().dismiss(),
+      onDismiss: () => usePnyEngineSwitchStore.getState().dismiss(),
     }] : []),
     // In Cloud the app picks no model by itself, so a menu without a pick is
     // the normal state of a new account there. The line says what the pick is
@@ -1810,7 +1810,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
         aria-busy={wechselLaeuft}
         // max-w-full + min-w-0 below: in a tight composer row the name
         // ellipsizes inside the slot ChatInput lets shrink.
-        className="lu-control max-w-full"
+        className="pny-control max-w-full"
       >
         {/* Type indicator dot */}
         <span className={`w-1.5 h-1.5 rounded-full ${
@@ -1850,7 +1850,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
         <span
           data-testid="picker-engine-missing-dot"
           aria-hidden
-          className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-lu-accent pointer-events-none"
+          className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-pny-accent pointer-events-none"
         />
       )}
 
@@ -1863,7 +1863,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
           data-testid="picker-engine-note-dot"
           aria-hidden
           className={`absolute top-0 right-0 w-1.5 h-1.5 rounded-full pointer-events-none ${
-            engineSwitchTone === 'error' ? 'bg-red-500' : 'bg-lu-accent'
+            engineSwitchTone === 'error' ? 'bg-red-500' : 'bg-pny-accent'
           }`}
         />
       )}
@@ -1874,7 +1874,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
         <span
           data-testid="picker-send-needs-model-dot"
           aria-hidden
-          className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-lu-accent pointer-events-none"
+          className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-pny-accent pointer-events-none"
         />
       )}
 
@@ -1886,11 +1886,11 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
             data-picker={cloudPicker ? 'cloud' : 'local'}
             ref={menueRef}
             style={cloudPicker ? { width: CLOUD_PICKER_WIDTH, ...menue.style } : menue.style}
-            className={`absolute z-50 lu-elevated ${
+            className={`absolute z-50 pny-elevated ${
               // Cloud: the new picker, a column whose list scrolls by itself.
               // Local: the list as it always was, the menu scrolls as a whole.
               cloudPicker
-                ? 'lu-picker flex flex-col overflow-hidden'
+                ? 'pny-picker flex flex-col overflow-hidden'
                 : 'w-72 rounded-lg overflow-x-hidden overflow-y-auto scrollbar-thin'
             } ${
               menue.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
@@ -1945,12 +1945,12 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
                   <FitActionButtons
                     actions={engineSwitchActions}
                     modelPath={engineSwitchActionModel}
-                    onApplied={() => useLuEngineSwitchStore.getState().dismiss()}
+                    onApplied={() => usePnyEngineSwitchStore.getState().dismiss()}
                     className="mt-1"
                   />
                 </span>
                 <button
-                  onClick={() => useLuEngineSwitchStore.getState().dismiss()}
+                  onClick={() => usePnyEngineSwitchStore.getState().dismiss()}
                   aria-label="Dismiss"
                   title="Dismiss"
                   className="shrink-0 rounded p-[1px] opacity-70 hover:opacity-100 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
@@ -1976,7 +1976,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
                   <button
                     data-testid="picker-engine-missing-open"
                     onClick={() => { setOpen(false); openSettingsAt({ tab: 'backends' }) }}
-                    className="text-lu-accent underline underline-offset-2"
+                    className="text-pny-accent underline underline-offset-2"
                   >
                     Open AI Backends
                   </button>
@@ -2079,7 +2079,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
 
               {groups.map(({ family, models: groupModels }, gi) => (
                 <div key={`${gi}-${family}`}>
-                  {/* Section header. One group normally draws none; an LU
+                  {/* Section header. One group normally draws none; an PNY
                       Engine group under a foreign chat backend draws one
                       anyway, because that heading is the warning that picking
                       from it moves the backend (A14 review 7). */}
@@ -2106,7 +2106,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
                     // Local Ollama row (provider 'ollama' or legacy no-provider) →
                     // gets the on/off load toggle too. Excludes LM Studio + cloud.
                     const isOllamaRow = !isLmsRow && modelProvider === 'ollama'
-                    const isLuEngineRow = !isLmsRow && !isOllamaRow && inDesktopApp()
+                    const isPnyEngineRow = !isLmsRow && !isOllamaRow && inDesktopApp()
                       && ((isManagedBuiltinActive() && isOpenAISlotModel(model.name))
                         || isBuiltinEngineEntry(model as unknown as InstalledModelLike))
                     const rowId = lmsIdOf(model)
@@ -2298,11 +2298,11 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
                               onClick={() => void toggleOllamaLoad(model)}
                             />
                             </>
-                          ) : isLuEngineRow ? (
+                          ) : isPnyEngineRow ? (
                             <LoadToggle
-                              loaded={luEngineHolds(luLoadedPath, model.name)}
-                              state={selectingLms === rowId || luUnloading === model.name ? 'busy' : pickInFlight || luUnloading ? 'off' : 'idle'}
-                              onClick={() => void toggleLuEngineLoad(model)}
+                              loaded={pnyEngineHolds(pnyLoadedPath, model.name)}
+                              state={selectingLms === rowId || pnyUnloading === model.name ? 'busy' : pickInFlight || pnyUnloading ? 'off' : 'idle'}
+                              onClick={() => void togglePnyEngineLoad(model)}
                             />
                           ) : null}
                         </div>

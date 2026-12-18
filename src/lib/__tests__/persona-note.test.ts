@@ -225,7 +225,7 @@ describe('character cards carry it as their depth prompt', () => {
     expect('noteDepth' in p).toBe(false)
   })
 
-  it('an edit in LU goes out with the card, the rest of its extensions untouched', () => {
+  it('an edit in PNY goes out with the card, the rest of its extensions untouched', () => {
     const p = personaFromCard(parsed({ depth_prompt: { prompt: 'old', depth: 4, role: 'system' }, other: 1 }) as never, 'id3')
     const out = personaToCardV2({ ...p, note: 'new', noteDepth: 1 }) as { data: { extensions: Record<string, unknown> } }
     expect(out.data.extensions).toEqual({ depth_prompt: { prompt: 'new', depth: 1, role: 'system' }, other: 1 })

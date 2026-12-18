@@ -32,7 +32,7 @@ vi.mock('../../../../api/trainer', async () => {
     ...actual,
     characterTrainerStatus: vi.fn(async () => ({
       envReady: true, basesReady: true, dit: 'd', textEncoder: 't', vae: 'v',
-      root: '/data/lu/musubi', customized: false, suggestedRoot: null,
+      root: '/data/pny/musubi', customized: false, suggestedRoot: null,
       install: { status: 'done', logs: [] },
     })),
   }

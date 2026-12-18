@@ -60,7 +60,7 @@ impl Worker {
 
 #[cfg_attr(target_os = "macos", allow(dead_code))]
 fn worker_gone() -> PlatformError {
-    PlatformError::failed("The computer control worker is not running. Restart LU and try again.")
+    PlatformError::failed("The computer control worker is not running. Restart PNY and try again.")
 }
 
 /// Run `work` on the main thread and wait for the answer.
@@ -71,9 +71,9 @@ pub fn on_main<R: Send + 'static>(main: &MainThread, work: impl FnOnce() -> Plat
         let _ = done.send(work());
     }));
     if !accepted {
-        return Err(PlatformError::failed("LU is shutting down, so computer control is not available."));
+        return Err(PlatformError::failed("PNY is shutting down, so computer control is not available."));
     }
-    result.recv().map_err(|_| PlatformError::failed("LU is shutting down, so computer control is not available."))?
+    result.recv().map_err(|_| PlatformError::failed("PNY is shutting down, so computer control is not available."))?
 }
 
 /// What the operating system has granted computer control. Only macOS has
@@ -117,7 +117,7 @@ pub fn forget_permission(permission: Permission, app_id: &str) -> PlatformResult
     }
 }
 
-/// LU's main window becomes the panel while it has the foreground: hand the
+/// PNY's main window becomes the panel while it has the foreground: hand the
 /// foreground to the app below it. See the Windows adapter. `panel` is the
 /// window handle.
 #[cfg(target_os = "windows")]
@@ -125,7 +125,7 @@ pub fn give_up_foreground(panel: usize) -> bool {
     windows::give_up_foreground(panel)
 }
 
-/// The adapter for the system this build runs on. `own_pid` marks LU's own
+/// The adapter for the system this build runs on. `own_pid` marks PNY's own
 /// windows.
 pub fn native(own_pid: u32, main: MainThread) -> Arc<dyn Desktop> {
     #[cfg(target_os = "windows")]

@@ -1,4 +1,4 @@
-//! Alles, was LU für den Nutzer nachinstalliert — ComfyUI, Ollama, LM Studio,
+//! Alles, was PNY für den Nutzer nachinstalliert — ComfyUI, Ollama, LM Studio,
 //! Python, die Sprachpakete und die Custom Nodes.
 //!
 //! Diese Datei ist die öffentliche Fläche und sonst nichts: der Modulbaum,
@@ -76,7 +76,7 @@ mod voice;
 pub(crate) mod piper_env;
 mod custom_nodes;
 mod custom_node_packs;
-mod lu_node_packs;
+mod pny_node_packs;
 
 pub(crate) use self::{
     base_python::*,
@@ -95,7 +95,7 @@ pub(crate) use self::{
     voice::*,
     custom_nodes::*,
     custom_node_packs::*,
-    lu_node_packs::*,
+    pny_node_packs::*,
 };
 // The voice loop setup verifies its downloads with the same digest code the
 // installer downloads use.
@@ -121,7 +121,7 @@ mod tests {
         ("git.rs", include_str!("git.rs")),
         ("git_portable.rs", include_str!("git_portable.rs")),
         ("lmstudio.rs", include_str!("lmstudio.rs")),
-        ("lu_node_packs.rs", include_str!("lu_node_packs.rs")),
+        ("pny_node_packs.rs", include_str!("pny_node_packs.rs")),
         ("lmstudio_install.rs", include_str!("lmstudio_install.rs")),
         ("ollama.rs", include_str!("ollama.rs")),
         ("pip.rs", include_str!("pip.rs")),
@@ -289,13 +289,13 @@ mod tests {
         }
 
         // Die eine bewusste Ausnahme, damit sie nicht beim naechsten Durchgang
-        // als vergessene Stelle wieder auftaucht: `resolve_lu_python` versorgt
+        // als vergessene Stelle wieder auftaucht: `resolve_pny_python` versorgt
         // Whisper und die Sprachausgabe. Die brauchen irgendein Python mit den
         // richtigen Paketen, nicht das, aus dem ComfyUI startet, also ist der
         // Rueckfall dort richtig.
         assert!(
             ausgeliefert(datei("venv.rs")).contains("resolve_comfyui_venv_python"),
-            "venv.rs::resolve_lu_python ist umgezogen: pruef, ob die Ausnahme noch gilt",
+            "venv.rs::resolve_pny_python ist umgezogen: pruef, ob die Ausnahme noch gilt",
         );
     }
 

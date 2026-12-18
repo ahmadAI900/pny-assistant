@@ -35,7 +35,7 @@ import type { DocumentMeta, TextChunk } from '../../types/rag'
 import { decisionVaultAvailable, loadDecision, saveDecision } from '../policy/decision-vault'
 
 /** Name of the note in the parked part of the secure storage. Must match [a-z0-9-]{1,64}. */
-export const DOCUMENT_JOURNAL_ID = 'lu-document-journal'
+export const DOCUMENT_JOURNAL_ID = 'pny-document-journal'
 
 /** At most this many entries; the oldest go first. A note is a few hundred bytes per entry. */
 export const DOCUMENT_JOURNAL_MAX = 20

@@ -60,13 +60,13 @@ export interface CreateReferenceSupport {
   kind?: CreateReferenceKind
 }
 
-/** The most references LU hands FLUX.2 in one run. Each one is encoded at
+/** The most references PNY hands FLUX.2 in one run. Each one is encoded at
  *  about a megapixel and joins the sequence, so on a 12 GB card four is
  *  already a lot. */
 export const FLUX2_MAX_REFERENCES = 4
 /** TextEncodeQwenImageEditPlus has image1 to image3. */
 export const KREA2_MAX_REFERENCES = 3
-/** The pictures LU hands MiniMax H3 Image in one run (3.1.3). Its node takes
+/** The pictures PNY hands MiniMax H3 Image in one run (3.1.3). Its node takes
  *  up to 100 (MiniMaxH3ImageConditioning images.image_N); each one is read by
  *  the 32B encoder at a 1024 px short edge and anchored by the VAE, so four
  *  is what a 12 GB card carries next to a 4 MP picture. In Edit the source is

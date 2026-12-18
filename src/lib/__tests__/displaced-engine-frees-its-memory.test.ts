@@ -3,10 +3,10 @@
  * (2026-08-30, ergebnis-r1213-nachmessung.md):
  *
  *   "Der eingebaute Motor laeuft weiter, waehrend ein fremder Anbieter den
- *    Slot haelt. Nach dem Anlegen von Jan blieb lu-llama-server.exe PID 7516
+ *    Slot haelt. Nach dem Anlegen von Jan blieb pny-llama-server.exe PID 7516
  *    am Leben, samt geladenem Modell im Speicher. Erst ein App-Neustart
  *    raeumt ihn weg: nach dem Neustart mit Jan im Slot startete gar kein
- *    lu-llama-server mehr. Kein Fehler, aber RAM und VRAM bleiben bis zum
+ *    pny-llama-server mehr. Kein Fehler, aber RAM und VRAM bleiben bis zum
  *    Neustart belegt, obwohl der Motor nichts mehr zu tun hat."
  *
  * The app already agreed the engine was finished: it does not start one at all
@@ -22,7 +22,7 @@
  * dieser Tuer zu viel freigibt. `offload_local_models` raeumt Whisper, den
  * Einbettungsserver auf Port 8128 und die geladenen Ollama-Modelle mit weg.
  * Gemessen: LM Studio als Provider hinzufuegen, zwanzig Sekunden warten, und
- * beide `lu-llama-server`-Prozesse sind weg, auch der auf 8128, der mit dem
+ * beide `pny-llama-server`-Prozesse sind weg, auch der auf 8128, der mit dem
  * Chat-Steckplatz nichts zu tun hat. Document Chat arbeitet danach stumm nicht
  * mehr, und der Server kam in 60 Sekunden nicht von allein wieder.
  *
@@ -164,7 +164,7 @@ describe('THE FIX: the engine that loses the slot lets go of its model', () => {
 
 describe('NEGATIVE CONTROL: nobody else loses their model over this', () => {
   it('a takeover between two FOREIGN backends frees nothing', () => {
-    // Jan replaced by LM Studio: no lu-llama-server was running, and evicting
+    // Jan replaced by LM Studio: no pny-llama-server was running, and evicting
     // the user's Ollama residents for it would be a fresh bug, not a fix.
     onLocalSlotChanged(JAN, { enabled: true, managed: false })
     vi.advanceTimersByTime(BUILTIN_SLOT_OFFLOAD_GRACE_MS * 2)

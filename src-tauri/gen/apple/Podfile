@@ -1,13 +1,13 @@
 # Uncomment the next line to define a global platform for your project
 
-target 'locally-uncensored_iOS' do
+target 'pny-assistant_iOS' do
 platform :ios, '17.0'
-  # Pods for locally-uncensored_iOS
+  # Pods for pny-assistant_iOS
 end
 
-target 'locally-uncensored_macOS' do
+target 'pny-assistant_macOS' do
 platform :osx, '11.0'
-  # Pods for locally-uncensored_macOS
+  # Pods for pny-assistant_macOS
 end
 
 # Delete the deployment target for iOS and macOS, causing it to be inherited from the Podfile

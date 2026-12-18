@@ -3,9 +3,9 @@ import { createInterface } from 'node:readline'
 import { join } from 'node:path'
 import process from 'node:process'
 
-const base = process.env.LU_REMOTE_PROOF_URL
-const code = process.env.LU_REMOTE_PROOF_PASSCODE
-const backend = process.env.LU_REMOTE_PROOF_BACKEND
+const base = process.env.PNY_REMOTE_PROOF_URL
+const code = process.env.PNY_REMOTE_PROOF_PASSCODE
+const backend = process.env.PNY_REMOTE_PROOF_BACKEND
 if (!base || !/^http:\/\/127\.0\.0\.1:\d+$/.test(base) || !/^\d{6}$/.test(code || '') || !['ollama', 'openai'].includes(backend)) {
   process.stdout.write('FAIL configuration\n')
   process.exit(1)
@@ -36,15 +36,15 @@ try {
   await page.locator('#msg-input').fill('Synthetic request after revocation')
   await page.getByRole('button', { name: 'Send', exact: true }).click()
   await expect(page.locator('#chat-area')).toContainText('Restart Remote Access on your desktop, then reconnect.')
-  if (process.env.LU_REMOTE_PROOF_OUTPUT) {
-    await page.screenshot({ path: join(process.env.LU_REMOTE_PROOF_OUTPUT, `remote-native-mobile-${backend}.png`), fullPage: true })
+  if (process.env.PNY_REMOTE_PROOF_OUTPUT) {
+    await page.screenshot({ path: join(process.env.PNY_REMOTE_PROOF_OUTPUT, `remote-native-mobile-${backend}.png`), fullPage: true })
   }
   stage = 'revoked reload'
   await page.reload()
   await expect(page.getByRole('alert')).toContainText('Restart Remote Access on your desktop, then reconnect.')
   await expect(page.locator('#msg-input')).toHaveCount(0)
-  if (process.env.LU_REMOTE_PROOF_OUTPUT) {
-    await page.screenshot({ path: join(process.env.LU_REMOTE_PROOF_OUTPUT, `remote-native-mobile-${backend}-reload.png`), fullPage: true })
+  if (process.env.PNY_REMOTE_PROOF_OUTPUT) {
+    await page.screenshot({ path: join(process.env.PNY_REMOTE_PROOF_OUTPUT, `remote-native-mobile-${backend}-reload.png`), fullPage: true })
   }
   process.stdout.write('PASS\n')
 } catch {

@@ -30,7 +30,7 @@ import type { RouteMount } from './routes'
  */
 export function registerMlxMediaStubs(routes: RouteMount): void {
   const MLX_DEV_MODE_BODY = JSON.stringify({
-    error: 'The local MLX image/video engine is only available in the desktop app (Apple Silicon). Run the packaged Locally Uncensored to use it.',
+    error: 'The local MLX image/video engine is only available in the desktop app (Apple Silicon). Run the packaged PNY Assistant to use it.',
     devModeOnly: true,
     // Shape overlap with MlxInstallStatus/InstallStatus (status/logs/error)
     // so a caller that reads those fields on a 501 body still sees an

@@ -30,7 +30,7 @@ use super::lmstudio::{lmstudio_gui_exe, lmstudio_lms_path, lmstudio_server_runni
 /// SHA-256 of the LM Studio installer at [`LMSTUDIO_INSTALLER_URL`].
 ///
 /// That URL is version-pinned and immutable (`0.3.16-6`), so its bytes never
-/// change and this digest is an integrity guarantee for an executable LU runs
+/// change and this digest is an integrity guarantee for an executable PNY runs
 /// with `/S`.
 ///
 /// MEASURED, not copied. On a real Windows machine, 2026-09-01, from that exact
@@ -170,7 +170,7 @@ pub fn install_lmstudio(state: State<'_, AppState>) -> Result<serde_json::Value,
                 "LM Studio's Linux distribution is an AppImage with a URL that \
                  rotates per release. Download it from https://lmstudio.ai/download \
                  (pick 'Linux AppImage'), `chmod +x` the file, run it once to \
-                 finish bootstrap, then come back to LU and click Re-detect.\n\n\
+                 finish bootstrap, then come back to PNY and click Re-detect.\n\n\
                  Tip: if you prefer the CLI-only path, the `lms` CLI ships with \
                  the AppImage and lands at ~/.lmstudio/bin/lms after first run.",
             );
@@ -180,7 +180,7 @@ pub fn install_lmstudio(state: State<'_, AppState>) -> Result<serde_json::Value,
                 "error",
                 "On macOS, download LM Studio.app from https://lmstudio.ai/download, \
                  drag it to /Applications, launch it once to finish setup, then \
-                 come back to LU and click Re-detect.",
+                 come back to PNY and click Re-detect.",
             );
         }
 
@@ -364,7 +364,7 @@ pub fn install_lmstudio(state: State<'_, AppState>) -> Result<serde_json::Value,
                 }
 
                 // Start the embedded server. `lms server start` is non-blocking — it
-                // detaches a background httpd. No --cors: LU reaches LM Studio
+                // detaches a background httpd. No --cors: PNY reaches LM Studio
                 // through its Rust proxy, and the flag would let every web page
                 // in the user's browser read this server (see `lms_server_args`).
                 // Port matches the provider-store default of 1234 so user config

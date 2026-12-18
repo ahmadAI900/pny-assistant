@@ -15,7 +15,7 @@ import { FLASH_MARK_LABEL } from './flash-entitlement'
  * sum. So the sum lives in its own field, `message.requestUsage`.
  *
  * Only what a backend reported counts: Ollama's prompt_eval_count/eval_count,
- * usage.prompt_tokens/completion_tokens of an OpenAI compatible server (LU
+ * usage.prompt_tokens/completion_tokens of an OpenAI compatible server (PNY
  * Engine, LU Cloud, LM Studio), Anthropic's input/output tokens. A call
  * without numbers adds nothing, and an answer without any shows no line.
  * There is no estimate here on purpose: a char/4 guess under an answer reads

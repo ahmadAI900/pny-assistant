@@ -17,7 +17,7 @@ export function PullModelDialog({ open, onClose }: Props) {
   const handlePull = () => {
     if (!modelName.trim()) return
     setRefused(null)
-    // Refused while Ollama is switched off in LU (3.1.4): say so here.
+    // Refused while Ollama is switched off in PNY (3.1.4): say so here.
     pullModel(modelName.trim()).catch((e: unknown) => setRefused(e instanceof Error ? e.message : String(e)))
     setModelName('')
   }

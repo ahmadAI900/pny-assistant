@@ -1,10 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-cli/schema.json",
-  "productName": "Locally Uncensored",
+  "productName": "PNY Assistant",
   "app": {
     "windows": [
       {
-        "title": "LU",
+        "title": "PNY Assistant",
         "width": 1280,
         "height": 800,
         "resizable": true,
@@ -22,8 +22,8 @@
   },
   "bundle": {
     "externalBin": [
-      "bin/lu-llama-server",
-      "bin/lu-llama-cvector-generator"
+      "bin/pny-llama-server",
+      "bin/pny-llama-cvector-generator"
     ],
     "linux": {
       "appimage": {
@@ -34,12 +34,12 @@
     },
     "resources": {
       "resources/whisper_server.py": "resources/whisper_server.py",
-      "resources/voice_loop/lu_voice_loop/*.py": "resources/voice_loop/lu_voice_loop/",
+      "resources/voice_loop/pny_voice_loop/*.py": "resources/voice_loop/pny_voice_loop/",
       "resources/voice_loop/requirements.txt": "resources/voice_loop/requirements.txt",
       "resources/voice_loop/models.json": "resources/voice_loop/models.json",
       "resources/voice_loop/python.json": "resources/voice_loop/python.json",
       "resources/llama/x86_64-unknown-linux-gnu/*": "llama/",
-      "resources/abliterate/lu_abliterate.py": "resources/abliterate/lu_abliterate.py",
+      "resources/abliterate/pny_abliterate.py": "resources/abliterate/pny_abliterate.py",
       "resources/abliterate/requirements.txt": "resources/abliterate/requirements.txt",
       "resources/abliterate/constraints.txt": "resources/abliterate/constraints.txt"
     }
@@ -48,7 +48,7 @@
     "deep-link": {
       "desktop": {
         "schemes": [
-          "locallyuncensored"
+          "pnyassistant"
         ]
       }
     }

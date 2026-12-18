@@ -29,25 +29,25 @@
  *     same promise, so it simply waits its turn and is sent when the model
  *     is ready. Nothing is lost and nothing is loaded twice.
  *   - After the native layer unloaded the model for memory (event
- *     `lu-engine-memory-unload`), nothing loads by itself any more: the view
+ *     `pny-engine-memory-unload`), nothing loads by itself any more: the view
  *     says "not-loaded" with the reason, and the model comes back with the
  *     next message or when the user asks for it (`preloadChatModel('user')`).
  *
  * The thinking switch: the mobile engine says on `GET /props` whether its
- * switch works for the loaded model (`lu.thinking`). That fact is written
+ * switch works for the loaded model (`pny.thinking`). That fact is written
  * onto the model row as `thinkMode`, the field the composer and the send path
  * already read, so the switch shows only where it has an effect. A desktop
- * llama-server has no `lu` block and nothing changes there.
+ * llama-server has no `pny` block and nothing changes there.
  */
 import { useEffect, useMemo } from 'react'
 import { create } from 'zustand'
 import { backendCall, isTauri, localFetch } from '../api/backend'
 import { ensureBuiltinEngineAlive, isManagedBuiltinSlot } from '../api/builtin-ensure'
 import { activateBuiltinModel, bundledEngineStatus } from '../api/engine'
-import { announceLuEngineStartFailure } from '../api/lu-engine-switch'
-import { useLuEngineSwapRunning } from '../api/lu-engine-swap-lock'
+import { announcePnyEngineStartFailure } from '../api/pny-engine-switch'
+import { usePnyEngineSwapRunning } from '../api/pny-engine-swap-lock'
 import { serverRoot } from '../api/providers/context-probe'
-import { useLuEngineSwitchStore } from '../stores/luEngineSwitchStore'
+import { usePnyEngineSwitchStore } from '../stores/pnyEngineSwitchStore'
 import { useModelStore } from '../stores/modelStore'
 import { useProviderStore } from '../stores/providerStore'
 import { useSettingsStore } from '../stores/settingsStore'
@@ -107,10 +107,10 @@ export const NO_ROOM_NOTE = 'This model does not fit into the memory of this dev
 export const MEMORY_UNLOAD_NOTE = 'The model was unloaded because this device was running out of memory. It loads again with your next message.'
 
 /** Rust sends this when it unloaded the engine for memory (commands/engine_inproc.rs). */
-export const MEMORY_UNLOAD_EVENT = 'lu-engine-memory-unload'
-const SIDECAR_GONE_EVENT = 'lu-sidecar-gone'
+export const MEMORY_UNLOAD_EVENT = 'pny-engine-memory-unload'
+const SIDECAR_GONE_EVENT = 'pny-sidecar-gone'
 /** Fired by api/builtin-ensure.ts after every start or swap. */
-const CONTEXT_RELOADED_EVENT = 'lu-context-reloaded'
+const CONTEXT_RELOADED_EVENT = 'pny-context-reloaded'
 /** The belt under the events, the same beat the engine page polls with. */
 export const ENGINE_VIEW_POLL_MS = 3_000
 
@@ -131,7 +131,7 @@ export interface EngineViewInput {
   /** The chosen model runs on the built-in engine. */
   activeIsEngine: boolean
   activeModel: string | null
-  /** A swap of the engine is running (api/lu-engine-swap-lock). */
+  /** A swap of the engine is running (api/pny-engine-swap-lock). */
   swapping: boolean
   /** A send waits for its first chunk (modelStore.isModelLoading). */
   sending: boolean
@@ -225,12 +225,12 @@ export function setEngineThinkingHint(hint: EngineThinkingHint | null): void {
   if (next !== store.models) store.setModels(next)
 }
 
-/** Pure: `lu.thinking` of the engine's /props, null when the server does not say. */
+/** Pure: `pny.thinking` of the engine's /props, null when the server does not say. */
 export function thinkingFromProps(props: unknown): boolean | null {
   if (!props || typeof props !== 'object') return null
-  const lu = (props as { lu?: unknown }).lu
-  if (!lu || typeof lu !== 'object') return null
-  const value = (lu as { thinking?: unknown }).thinking
+  const pny = (props as { pny?: unknown }).pny
+  if (!pny || typeof pny !== 'object') return null
+  const value = (pny as { thinking?: unknown }).thinking
   return typeof value === 'boolean' ? value : null
 }
 
@@ -358,12 +358,12 @@ export function watchEngineView(): () => void {
 
 /** Is the built-in engine loading, ready or broken, and which model does it hold. */
 export function useEngineView(): EngineView {
-  const swapping = useLuEngineSwapRunning()
+  const swapping = usePnyEngineSwapRunning()
   const sending = useModelStore((s) => s.isModelLoading)
   const activeModel = useModelStore((s) => s.activeModel)
   const appMode = useSettingsStore((s) => s.settings.appMode)
   const managed = useProviderStore((s) => !!s.providers.openai?.enabled && s.providers.openai.managed === true)
-  const errorNote = useLuEngineSwitchStore((s) => (s.tone === 'error' ? s.note : null))
+  const errorNote = usePnyEngineSwitchStore((s) => (s.tone === 'error' ? s.note : null))
   const answered = useEngineFacts((s) => s.answered)
   const loadedName = useEngineFacts((s) => s.loadedName)
   const preloading = useEngineFacts((s) => s.preloading)
@@ -405,7 +405,7 @@ export function usePreloadSkip(): PreloadSkip | null {
 
 /** Take the failed start off the screen. */
 export function dismissEngineError(): void {
-  useLuEngineSwitchStore.getState().dismiss()
+  usePnyEngineSwitchStore.getState().dismiss()
 }
 
 /* ---------- loading ahead ---------- */
@@ -500,7 +500,7 @@ async function resumeOnDesktop(options: PreloadOptions): Promise<PreloadOutcome>
   log.info('[useModels] LU Engine resume', outcome)
   if (outcome.outcome === 'gave-up' && lastError) {
     const chosen = useModelStore.getState().activeModel
-    if (chosen) announceLuEngineStartFailure(chosen, lastError, false)
+    if (chosen) announcePnyEngineStartFailure(chosen, lastError, false)
     return 'failed'
   }
   if (outcome.outcome === 'already-running') return 'already-loaded'
@@ -541,7 +541,7 @@ async function preloadOnSingleSlot(model: string, reason: PreloadReason, options
     return 'loaded'
   } catch (err) {
     log.warn('[engine-view] loading the chat model ahead failed', { model, reason, err: String(err) })
-    announceLuEngineStartFailure(model, err, false)
+    announcePnyEngineStartFailure(model, err, false)
     await refreshEngineView()
     return 'failed'
   } finally {

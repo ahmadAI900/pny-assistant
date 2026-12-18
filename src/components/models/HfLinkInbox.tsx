@@ -51,8 +51,8 @@ export async function takeHfLink(): Promise<void> {
 }
 
 /**
- * The receiving end of `locallyuncensored://open-model` links, and since 3.1.0
- * of `locallyuncensored://cloud/open`, the way back from a checkout. Mounted once in
+ * The receiving end of `pnyassistant://open-model` links, and since 3.1.0
+ * of `pnyassistant://cloud/open`, the way back from a checkout. Mounted once in
  * the app shell. It only routes: the question about the download itself is
  * asked in Models (HfLinkDialog). What it shows itself is the two cases that
  * never get there: a link that failed the check, and a link that arrives

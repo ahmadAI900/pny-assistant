@@ -174,11 +174,11 @@ describe('NEGATIVE CONTROL: the counter-poles of R10 are untouched', () => {
       ollama: { enabled: false },
       openai: { enabled: true },
       anthropic: { enabled: false },
-      'lu-cloud': { enabled: true },
+      'pny-cloud': { enabled: true },
     }
     // The standby card is drawn beside these rows, not inside them: the slot
     // list still holds exactly the four ids it always did.
-    expect(providerRowIds(afterAdd)).toEqual(['openai', 'lu-cloud'])
+    expect(providerRowIds(afterAdd)).toEqual(['openai', 'pny-cloud'])
   })
 
   it('coming back to the remembered backend by another route clears the card', () => {

@@ -25,7 +25,7 @@ export const RULES = [
   // Whoever answers, renders, bills or hosts behind the hosted service.
   { id: 'vendor', re: /wavespeed|deepinfra|phala|runpod|novita|replicate\.(com|delivery)|fal\.(ai|run)|fal-ai\/|venice|\bstripe(?![a-z])|\bmollie|digitalocean|\bdroplet\b|hetzner/i },
   // The layout of the private server repository.
-  { id: 'server-path', re: /apps\/web|lib\/billing|\buselu\b|\blu-web\b|infra\/supabase|ops\/wissen|\/root\/lu-/ },
+  { id: 'server-path', re: /apps\/web|lib\/billing|\buselu\b|\blu-web\b|infra\/supabase|ops\/wissen|\/root\/pny-/ },
   { id: 'server-constant', re: /\b(LENGTH_MODEL_USD|MEDIA_MODEL_USD|CREDIT_USD|VOICE_USD|VIDEO_UPSCALE_USD|IMAGE_UPSCALE_USD|DIRECT_MARKUP|DIRECT_CREDIT_FACTOR|TIER_CREDITS|TIER_VIDEO_CREDITS|TOPUP_PACKS|CATALOG_PRICES|BILLING_[A-Z_]+|PAID_THROUGH_GRACE_DAYS)\b/ },
   { id: 'migration', re: /migration[ -]?\d{3,4}\b|\b00\d\d_[a-z_]+/i },
   { id: 'table', re: /\b(billing_settings|chat_credit_holds|credit_topups|credit_topup_reversals|credit_wallets|flash_request_lease|flash_usage_daily|quota_usage|render_jobs|starter_credit_policy|webhook_events|bonus_credits)\b/ },
@@ -33,7 +33,7 @@ export const RULES = [
   { id: 'money', re: /\$\s?\d+[.,]\d{2,}|\bUSD\b|\bUS-?Dollar|\b0,0\d+ Dollar/ },
   { id: 'margin', re: /Einkaufspreis|\bEinkauf\b|Gewinnmarge|Preisaufschlag|\bwholesale\s+(price|cost|rate|\$)|purchase price|\bmarkup (of|on|over)\b|\bour (cost|margin)\b|kostet uns\b/ },
   // Machines and addresses of the people who build this.
-  { id: 'host', re: /lu-box|dd\.local|\.ts\.net|rustdesk|192\.168\.0\.54/i },
+  { id: 'host', re: /pny-box|dd\.local|\.ts\.net|rustdesk|192\.168\.0\.54/i },
   // The story of a billing fault. The reason for a line may stay, the story not.
   { id: 'billing-story', re: /Geldfalle|(?=.*(credit|billing|charge|refund|wallet|quota|\b40[29]\b|Abrechnung|Guthaben|Erstattung))(.*(Vorfall|\bincident\b|until 20\d\d-\d\d-\d\d|bis zum \d\d\.\d\d\.))/i },
   // Who reported it.
@@ -41,7 +41,7 @@ export const RULES = [
   // A home folder under the account name of a real person or machine. Only
   // the names in HOME_NAME_HASHES count, `alice` and `user` stay free.
   { id: 'home-name', re: /\b(?:Users|home)[/\\]+([A-Za-z0-9_-]+)/gi, among: () => HOME_NAME_HASHES },
-  { id: 'mail', re: /[A-Za-z0-9._%+-]+@(?!example\.com|lu-labs\.ai|anthropic\.com|github\.com|users\.noreply|x\.com|bar\.com|civitai\.com)[A-Za-z0-9-]+\.(com|ai|de|org|io|net)\b/ },
+  { id: 'mail', re: /[A-Za-z0-9._%+-]+@(?!example\.com|pny-labs\.ai|anthropic\.com|github\.com|users\.noreply|x\.com|bar\.com|civitai\.com)[A-Za-z0-9-]+\.(com|ai|de|org|io|net)\b/ },
 ]
 
 /** Handles of people who reported something, as the first 16 hex digits of
@@ -128,7 +128,7 @@ export const ALLOWED = [
   // the names of its tables to do that. Code only; their comments are clean.
   { rule: 'server-path', files: /^scripts\/(check-cloud-sales|create-chat-mirror|create-chat-stack-probe|studio-snapshot)\.mjs$/, text: /['"`]/, why: 'Reads the web checkout by path.' },
   { rule: 'server-constant', files: /^scripts\/check-cloud-sales\.mjs$/, text: /['"`/]/, why: 'Reads the web price tables by name.' },
-  { rule: 'server-path', files: /^src\/.*__tests__\/[\w.-]+\.tsx?$/, text: /['"]apps\/web[\w./-]*['"]|web\('lib\/billing/, why: 'A parity test that reads the web checkout by path (skipped without LU_WEB_REPO).' },
+  { rule: 'server-path', files: /^src\/.*__tests__\/[\w.-]+\.tsx?$/, text: /['"]apps\/web[\w./-]*['"]|web\('lib\/billing/, why: 'A parity test that reads the web checkout by path (skipped without PNY_WEB_REPO).' },
   { rule: 'server-constant', files: /^src\/lib\/(create\/__tests__\/web-parity|render\/__tests__\/(katalog-paritaet-web|sota-models))\.test\.ts$/, text: /^(?!\s*(\/\/|\*|\/\*))/, why: 'A parity test that reads the web price table by its names. Code lines only.' },
   { rule: 'money', files: /^src-tauri\/src\/commands\/computer\/desk\/sensitive\.rs$/, text: /"Pay \$12\.00"/, why: 'A made up label of a button in some shop, as test data for the rule that a click on it needs the user. Not a price of ours.' },
 ]

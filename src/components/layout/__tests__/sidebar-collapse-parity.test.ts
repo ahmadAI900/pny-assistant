@@ -46,7 +46,7 @@ const conv = (id: string, title: string, updatedAt: number): Conversation => ({
   messages: [],
   model: 'test-model',
   systemPrompt: '',
-  mode: 'lu',
+  mode: 'pny',
   createdAt: updatedAt,
   updatedAt,
 })
@@ -145,7 +145,7 @@ describe('the recent chats in the main area', () => {
   })
 
   it('COUNTER-TEST: code and remote chats stay out of the list', () => {
-    // The web list filters on mode 'lu'. A coding session in this list would
+    // The web list filters on mode 'pny'. A coding session in this list would
     // open in the wrong surface.
     useChatStore.setState({
       conversations: [

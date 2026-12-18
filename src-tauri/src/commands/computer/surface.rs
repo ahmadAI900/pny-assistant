@@ -1,6 +1,6 @@
-//! What the user sees of LU while it works on the screen.
+//! What the user sees of PNY while it works on the screen.
 //!
-//! While a screen task runs, LU's main window is not a window to work in. It
+//! While a screen task runs, PNY's main window is not a window to work in. It
 //! shrinks to a small panel in a corner of the display the task
 //! runs on, and the edge of that display glows. The panel shows what the
 //! model thinks and does, asks the questions of computer control and carries
@@ -292,7 +292,7 @@ struct State {
     watching: bool,
     /// The corner the panel is in, or goes to when it comes up.
     corner: Corner,
-    /// The corner the user chose. The panel starts there for as long as LU
+    /// The corner the user chose. The panel starts there for as long as PNY
     /// runs; nothing of it is written to disk.
     home: Corner,
     /// The corners an action needed since the panel came up, oldest first.
@@ -574,11 +574,11 @@ fn set_main(window: &WebviewWindow, state: &mut State, wanted: Mode) {
         return;
     };
     let Some(rect) = mode_rect(wanted, &display, state.corner) else { return };
-    // The panel and the paused view take clicks, so the window stays LU's
+    // The panel and the paused view take clicks, so the window stays PNY's
     // own window in every check of the engine: off limits for the model.
     let _ = window.set_focusable(take_focus);
     // The window the user typed the task into has the foreground. As the
-    // panel it must not keep it: the keys of the task are for the app LU
+    // panel it must not keep it: the keys of the task are for the app PNY
     // works in, and a panel that is the active window swallows them.
     #[cfg(target_os = "windows")]
     if !take_focus {

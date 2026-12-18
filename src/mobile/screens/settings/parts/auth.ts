@@ -36,13 +36,13 @@ export async function signUp(email: string, password: string): Promise<'signed-i
 }
 
 /** What a build without sign in through a third party answers. Never shown: such a build has no button that asks. */
-export const THIRD_PARTY_SIGN_IN_OFF = 'This version of LU signs in with email and password.'
+export const THIRD_PARTY_SIGN_IN_OFF = 'This version of PNY signs in with email and password.'
 
 /**
  * Sign in with Google or GitHub. A build without it (store switch
  * thirdPartySignIn, on in every preset since 10.10.2026) starts none, whoever
  * asks: no browser opens and no link is waited for, so the link
- * lu://oauth/callback has nothing of this kind to finish there. The link
+ * pny://oauth/callback has nothing of this kind to finish there. The link
  * itself stays: "Forgot password?" comes back through it.
  */
 export async function signInWithProvider(provider: OAuthProvider, signal: AbortSignal, onBrowserOpen?: () => void): Promise<void> {
@@ -125,7 +125,7 @@ export function userUsesApple(user: unknown): boolean {
  *  cancelled   the user closed the Apple sheet: nothing is deleted
  *  handed      the server holds what it needs to revoke the token at Apple
  *  not-handed  the sheet failed, Apple sent no code, or the server did not
- *              keep it: the account can still be deleted, but LU must not
+ *              keep it: the account can still be deleted, but PNY must not
  *              say that the Apple link ended
  */
 export type AppleBeforeDelete = 'none' | 'cancelled' | 'handed' | 'not-handed'

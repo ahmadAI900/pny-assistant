@@ -41,8 +41,8 @@ describe('the shell gate', () => {
     const cases: Array<[string, string]> = [
       ["find / -maxdepth 6 -iname '*.json' -path '*memor*' 2>/dev/null", 'root'],
       ['ls -la /Users/someone/ 2>&1 | head -50', 'outside'],
-      ["grep -rliE 'editor|commit' ~/Library/Application\\ Support/lu-vault", 'home'],
-      ['ls -la ~/.lu ~/.config/lu ~/lu 2>/dev/null', 'home'],
+      ["grep -rliE 'editor|commit' ~/Library/Application\\ Support/pny-vault", 'home'],
+      ['ls -la ~/.pny ~/.config/pny ~/pny 2>/dev/null', 'home'],
       ['echo HOME=$HOME; whoami', 'home'],
       ['cat ../../.ssh/id_rsa', 'outside'],
       ['cat "/etc/hosts"', 'outside'],
@@ -147,12 +147,12 @@ describe('detector 9: the search spiral', () => {
     call('shell_execute', { command: "find ~/Library/Application\\ Support -maxdepth 3 -iname '*memor*' 2>/dev/null" }),
     call('memory', { action: 'search', query: 'commit messages' }),
     call('memory', { action: 'search', query: 'favourite editor' }),
-    call('shell_execute', { command: "grep -rliE 'editor|commit' ~/Library/Application\\ Support/lu-vault" }),
+    call('shell_execute', { command: "grep -rliE 'editor|commit' ~/Library/Application\\ Support/pny-vault" }),
     call('shell_execute', { command: "find / -maxdepth 6 -iname '*.json' -path '*memor*' 2>/dev/null | grep -v node" }),
     call('shell_execute', { command: 'ls -la ~/Library/Application\\ Support/Locally\\ Uncensored\\ ca/' }),
     call('shell_execute', { command: "find ~/Desktop -maxdepth 4 -iname '*memor*'" }),
     call('shell_execute', { command: 'ls -la /Users/someone/ 2>&1 | head -50' }),
-    call('shell_execute', { command: "echo HOME=$HOME; whoami; ps aux | grep -iE 'lu|labs'" }),
+    call('shell_execute', { command: "echo HOME=$HOME; whoami; ps aux | grep -iE 'pny|labs'" }),
   ]
 
   it('the AG10 run steers at twelve lookups and ends at twenty, with an honest answer', () => {

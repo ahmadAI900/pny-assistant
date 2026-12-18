@@ -85,7 +85,7 @@ const CORE_ROUTES = defineRoutes({
   '/settings/privacy': { code: 'E17', title: 'Privacy', kind: 'page', tab: 'settings', screen: 'settings-privacy', owner: 'settings' },
   '/settings/content-policy': { code: 'E18', title: 'Content policy', kind: 'page', tab: 'settings', screen: 'settings-content-policy', owner: 'settings' },
   '/settings/troubleshooting': { code: 'E19', title: 'Troubleshooting', kind: 'page', tab: 'settings', screen: 'settings-troubleshooting', owner: 'settings' },
-  '/settings/about': { code: 'E20', title: 'About LU', kind: 'page', tab: 'settings', screen: 'settings-about', owner: 'settings' },
+  '/settings/about': { code: 'E20', title: 'About PNY', kind: 'page', tab: 'settings', screen: 'settings-about', owner: 'settings' },
   '/whats-new': { code: 'E21', title: 'What is new', kind: 'page', tab: 'any', screen: 'whats-new', owner: 'settings' },
 
   // ---- 4.6 Settings: agent and knowledge (strand 2) ----

@@ -1,7 +1,7 @@
 /**
  * The LU Cloud page (E3, route /cloud), signed out, in every store preset.
  *
- * The guards of mobile-docs/plaene/LU-CLOUD-SEITE.md section 6.2 that need a
+ * The guards of mobile-docs/plaene/PNY-CLOUD-SEITE.md section 6.2 that need a
  * drawn page: the one filled button stands in the fixed footer and lies
  * wholly in the first screen, without scrolling, at the widths of the small
  * and the large phones and at 100 and 200 percent text. The heights are the
@@ -11,9 +11,9 @@
  * LU Cloud is mocked at the network (e2e/support/cloud-mock.ts); nothing is
  * signed in for real and no link is opened.
  *
- *   LU_E2E_PORT=5391 LU_E2E_ONLY=cloudseite npx playwright test --project=mobile --workers=2
+ *   PNY_E2E_PORT=5391 PNY_E2E_ONLY=cloudseite npx playwright test --project=mobile --workers=2
  *
- * With LU_CLOUD_SHOTS=<folder> the run also saves a picture of the first
+ * With PNY_CLOUD_SHOTS=<folder> the run also saves a picture of the first
  * screen per preset at 412x915 and 360x640 (mobile-docs/r51/bilder/).
  */
 import path from 'node:path'
@@ -39,7 +39,7 @@ async function openCloud(page: Page, store: Preset, fontScale?: number): Promise
   if (store !== 'open') await declareAdult(page)
   await page.addInitScript(() => {
     try {
-      localStorage.removeItem('lu-mobile-nav')
+      localStorage.removeItem('pny-mobile-nav')
     } catch {
       /* storage blocked: nothing to clear */
     }
@@ -64,8 +64,8 @@ const filled = (page: Page) => screen(page).locator(FILLED)
 /** The main button: the one filled button, in the fixed footer of the page. */
 const main = (page: Page) => screen(page).locator('.m-foot').locator(FILLED)
 
-if (process.env.LU_CLOUD_SHOTS) {
-  const folder = process.env.LU_CLOUD_SHOTS
+if (process.env.PNY_CLOUD_SHOTS) {
+  const folder = process.env.PNY_CLOUD_SHOTS
   for (const store of PRESETS) {
     for (const size of [
       { width: 412, height: 915 },
@@ -152,7 +152,7 @@ test.describe('LU Cloud page, signed out', () => {
     // No count of models anywhere: the band has no digit, and no line names a number of models (the preview has a clock and days).
     expect(await page.getByTestId('m-cloud-count').innerText()).not.toMatch(/\d/)
     expect(text).not.toMatch(/\d+\s*(AI |chat |image |video )?models|\d+ (chat|image|video)\b/i)
-    expect(text).not.toMatch(/plan|price|credit|EUR|subscri|lu-labs|buy|Create account/i)
+    expect(text).not.toMatch(/plan|price|credit|EUR|subscri|pny-labs|buy|Create account/i)
     expect(storeFindings(text, 'appstore')).toEqual([])
     await main(page).tap()
     await expect(page.getByTestId('m-account-mode-signin')).toHaveAttribute('aria-checked', 'true')

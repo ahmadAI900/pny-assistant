@@ -1,10 +1,10 @@
 /**
- * GH #192 (ToxesFoxes): MOSS Image (OpenMOSS, 16.10.2026) was no family LU
- * knew. Create said "LU does not recognize which model family ..." and
+ * GH #192 (ToxesFoxes): MOSS Image (OpenMOSS, 16.10.2026) was no family PNY
+ * knew. Create said "PNY does not recognize which model family ..." and
  * dropped the workflow the user had imported and assigned to it, because an
  * unknown model was taken for a checkpoint and the workflow loads a UNET.
- * Now MOSS Image is an image model by its name, LU's builder says it has no
- * graph for it yet, and a workflow assigned to a model LU does not know is
+ * Now MOSS Image is an image model by its name, PNY's builder says it has no
+ * graph for it yet, and a workflow assigned to a model PNY does not know is
  * used as it is. The chat image tool goes through the same check
  * (vram-handoff.ts, since 2271a04da).
  *
@@ -38,7 +38,7 @@ describe('MOSS Image is an image model', () => {
     expect(MODEL_TYPE_DEFAULTS.mossimage).toMatchObject({ steps: 50, cfgScale: 3, sampler: 'euler', scheduler: 'simple' })
   })
 
-  it('LU\'s own builder says what to do instead of building a wrong graph', () => {
+  it('PNY\'s own builder says what to do instead of building a wrong graph', () => {
     const nodes = { loaders: ['UNETLoader', 'CLIPLoader', 'VAELoader', 'CheckpointLoaderSimple'], samplers: ['KSampler'], latentImage: [], textEncoders: [], decoders: [], savers: [], other: [] }
     expect(determineStrategy('mossimage', false, nodes as never, {} as never)).toEqual({ strategy: 'unavailable', reason: MOSS_IMAGE_NO_BUILDER })
     expect(MOSS_IMAGE_NO_BUILDER).toMatch(/assign it to this model/)
@@ -50,7 +50,7 @@ describe('MOSS Image is an image model', () => {
   })
 })
 
-describe('a workflow assigned to a model LU does not know is used', () => {
+describe('a workflow assigned to a model PNY does not know is used', () => {
   it('the reported case: an unknown model and a UNET workflow, no folder known', () => {
     expect(ownWorkflowMisfit(MOSS_WORKFLOW, 'unknown')).toBeNull()
     expect(ownWorkflowMisfitNote('MOSS API', MOSS_WORKFLOW, 'unknown')).toBeNull()
@@ -64,7 +64,7 @@ describe('a workflow assigned to a model LU does not know is used', () => {
     expect(ownWorkflowMisfit(['CheckpointLoaderSimple', 'KSampler'], 'unknown', 'diffusion_model')).toMatch(/UNETLoader/)
   })
 
-  it('NEGATIVE CONTROL: for a family LU knows, a wrong loader is still set aside', () => {
+  it('NEGATIVE CONTROL: for a family PNY knows, a wrong loader is still set aside', () => {
     expect(ownWorkflowMisfit(['UNETLoader', 'KSampler'], 'sdxl', 'checkpoint')).toMatch(/CheckpointLoaderSimple/)
     expect(ownWorkflowMisfit(['CheckpointLoaderSimple', 'KSampler'], 'flux')).toMatch(/UNETLoader/)
   })

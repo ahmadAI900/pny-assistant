@@ -32,8 +32,8 @@ vi.stubGlobal('localStorage', {
   clear: () => memory.clear(),
 })
 
-const SESSION = 'lu-cloud-session'
-const VERIFIER = 'lu-cloud-session-code-verifier'
+const SESSION = 'pny-cloud-session'
+const VERIFIER = 'pny-cloud-session-code-verifier'
 
 async function freshAdapter() {
   vi.resetModules()
@@ -222,7 +222,7 @@ describe('the localStorage fallback is not a plaintext token dump', () => {
       expect(onDisk).not.toContain('v1.MRefr3sh')
       expect(onDisk).not.toContain('refresh_token')
       expect(onDisk).not.toContain('eyJ')
-      expect(onDisk.startsWith('lu.obf.1:')).toBe(true)
+      expect(onDisk.startsWith('pny.obf.1:')).toBe(true)
       // Round-trips without the platform on either side of it...
       await expect(store.getItem(SESSION)).resolves.toBe(REFRESH_TOKEN)
     } finally {
@@ -231,7 +231,7 @@ describe('the localStorage fallback is not a plaintext token dump', () => {
     }
     // ...and what it wrote is byte-identical to what btoa would have written,
     // so a session saved on one path still opens on the other.
-    expect(localStorage.getItem(SESSION)).toBe('lu.obf.1:' + realBtoa(encodeURIComponent(REFRESH_TOKEN)))
+    expect(localStorage.getItem(SESSION)).toBe('pny.obf.1:' + realBtoa(encodeURIComponent(REFRESH_TOKEN)))
     await expect(store.getItem(SESSION)).resolves.toBe(REFRESH_TOKEN)
   })
 

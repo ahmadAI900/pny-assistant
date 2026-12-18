@@ -62,7 +62,7 @@ export function PlanApprovalBar({ onApprove }: { onApprove: (instruction: string
             keeps its words on one. Before, the toggle was squeezed to the
             width of one word and stood as four lines. */}
         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 px-2 py-1">
-          <ClipboardCheck size={9} className="text-lu-accent shrink-0" />
+          <ClipboardCheck size={9} className="text-pny-accent shrink-0" />
           <span className="text-[0.55rem] uppercase tracking-wider text-gray-500 shrink-0">plan ready</span>
           <button
             onClick={() => setExpanded(!expanded)}
@@ -74,7 +74,7 @@ export function PlanApprovalBar({ onApprove }: { onApprove: (instruction: string
           <button
             onClick={approve}
             title={`Runs the plan in ${CODEX_MODE_SHORT[target]} mode. ${CODEX_MODE_DESCRIPTIONS[target]}`}
-            className="shrink-0 ml-auto px-2 py-0.5 rounded text-[0.55rem] font-medium bg-lu-accent/15 text-lu-accent hover:bg-lu-accent/25 transition-colors"
+            className="shrink-0 ml-auto px-2 py-0.5 rounded text-[0.55rem] font-medium bg-pny-accent/15 text-pny-accent hover:bg-pny-accent/25 transition-colors"
           >
             {`Approve and run (${CODEX_MODE_SHORT[target]})`}
           </button>

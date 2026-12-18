@@ -26,7 +26,7 @@ export function stripLine(watchers: readonly Watcher[], hints: readonly WatcherH
     const paused = watchers.filter((w) => w.paused).length
     return `${watchers.length === 1 ? watchers[0].name : `${watchers.length} watchers`} · ${paused === watchers.length ? 'paused' : 'nothing due'}`
   }
-  if (hints.length > 0) return hints.length === 1 ? `${hints[0].name} ended when LU quit` : `${hints.length} watchers ended when LU quit`
+  if (hints.length > 0) return hints.length === 1 ? `${hints[0].name} ended when PNY quit` : `${hints.length} watchers ended when PNY quit`
   return null
 }
 
@@ -66,7 +66,7 @@ export function WatcherStrip() {
   const call = (cmd: string, args: Record<string, unknown>) => { void backendCall(cmd, args).catch(() => {}) }
   const openChat = (convId: string | null) => {
     if (!convId || !useChatStore.getState().conversations.some((c) => c.id === convId)) return
-    useCodexStore.getState().setChatMode('lu')
+    useCodexStore.getState().setChatMode('pny')
     useChatStore.getState().setActiveConversation(convId)
     useUIStore.getState().setView('chat')
   }
@@ -123,7 +123,7 @@ export function WatcherStrip() {
               <span className="w-1.5 h-1.5 shrink-0" />
               <span className="w-24 shrink-0 tabular-nums">{h.was_next ? whenText(h.was_next, now) : '—'}</span>
               <span className="min-w-0 truncate">{h.name}</span>
-              <span className="flex-1 min-w-0 truncate">ended when LU quit, not caught up</span>
+              <span className="flex-1 min-w-0 truncate">ended when PNY quit, not caught up</span>
               <button type="button" className={act} title="Dismiss" aria-label={`Dismiss the note about ${h.name}`} onClick={() => call('watchers_dismiss_hint', { id: h.id })}>
                 <X size={11} />
               </button>

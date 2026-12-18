@@ -43,7 +43,7 @@ function bundled(resources: string[] | Record<string, string>): Map<string, stri
 }
 
 const SIDECAR = 'resources/voice_loop'
-const modules = readdirSync(resolve(tauriDir, SIDECAR, 'lu_voice_loop')).filter((name) => name.endsWith('.py'))
+const modules = readdirSync(resolve(tauriDir, SIDECAR, 'pny_voice_loop')).filter((name) => name.endsWith('.py'))
 
 const systems: [string, string[] | Record<string, string>][] = [
   // macOS has no resource list of its own and takes the one of the base file.
@@ -67,7 +67,7 @@ describe('the voice sidecar travels in every bundle', () => {
   it('every module imported inside the sidecar is a file of the sidecar', () => {
     const imported = new Set<string>()
     for (const name of modules) {
-      for (const match of read(`src-tauri/${SIDECAR}/lu_voice_loop/${name}`).matchAll(/^from \.(\w+) import /gm)) imported.add(`${match[1]}.py`)
+      for (const match of read(`src-tauri/${SIDECAR}/pny_voice_loop/${name}`).matchAll(/^from \.(\w+) import /gm)) imported.add(`${match[1]}.py`)
     }
     expect(imported.size).toBeGreaterThan(5)
     for (const name of imported) expect(modules).toContain(name)
@@ -79,7 +79,7 @@ describe('the voice sidecar travels in every bundle', () => {
 
       it('carries every Python module of the sidecar to where Rust looks for it', () => {
         for (const name of modules) {
-          expect(files.get(`${SIDECAR}/lu_voice_loop/${name}`), name).toBe(`${SIDECAR}/lu_voice_loop/${name}`)
+          expect(files.get(`${SIDECAR}/pny_voice_loop/${name}`), name).toBe(`${SIDECAR}/pny_voice_loop/${name}`)
         }
       })
 

@@ -12,7 +12,7 @@ export const WORKFLOW_TOOLS: MCPToolDefinition[] = [
   {
     name: WORKFLOW_FIND,
     brief: 'Find ComfyUI workflows (local, CivitAI, GitHub).',
-    description: 'Find ComfyUI workflows: LU\'s own, ComfyUI templates, CivitAI and GitHub repos of the Comfy Registry. '
+    description: 'Find ComfyUI workflows: PNY\'s own, ComfyUI templates, CivitAI and GitHub repos of the Comfy Registry. '
       + 'Read only. Returns ids for workflow_inspect. Pass url only when the user sent a link.',
     inputSchema: {
       type: 'object',
@@ -41,7 +41,7 @@ export const WORKFLOW_TOOLS: MCPToolDefinition[] = [
   {
     name: WORKFLOW_INSTALL,
     brief: "Install a checked workflow after the user's card.",
-    description: 'Install a checked green or yellow workflow into LU (Create). The user confirms on a card. '
+    description: 'Install a checked green or yellow workflow into PNY (Create). The user confirms on a card. '
       + 'Optionally assign it to a model. Red is refused.',
     inputSchema: {
       type: 'object',

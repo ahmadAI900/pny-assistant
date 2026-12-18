@@ -5,7 +5,7 @@
  * (`capabilities`, one simple JSON schema per kind); this file keeps what
  * the user picked and turns it into the body of a job.
  *
- * The prompt is the one of Create (create store), so switching between LU
+ * The prompt is the one of Create (create store), so switching between PNY
  * Cloud and "My computer" keeps what was typed. The count is never kept
  * across a restart, like in the cloud form (draft.ts).
  */
@@ -63,7 +63,7 @@ export interface LoraPick {
   strength: number
 }
 
-const MODELS_KEY = 'lu-computer-create-models'
+const MODELS_KEY = 'pny-computer-create-models'
 
 function readModels(): Partial<Record<ComputerKind, string>> {
   try {

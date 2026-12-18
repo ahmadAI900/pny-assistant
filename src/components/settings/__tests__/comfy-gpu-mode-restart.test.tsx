@@ -87,16 +87,16 @@ describe('THE FIX: a ComfyUI GPU change always asks for a restart', () => {
     await waitFor(() => expect(screen.getByText(/ComfyUI is starting again with the new mode/)).toBeTruthy())
     expect(restart).toHaveBeenCalledTimes(1)
     expect(calls[0]).toEqual({ cmd: 'set_comfy_gpu_mode', args: { mode: 'gpu' } })
-    // A ComfyUI outside LU is told the GPU sentence, not the node pack one.
-    expect(restart.mock.calls[0][0]).toMatch(/ComfyUI GPU setting only applies to a ComfyUI that LU starts/)
+    // A ComfyUI outside PNY is told the GPU sentence, not the node pack one.
+    expect(restart.mock.calls[0][0]).toMatch(/ComfyUI GPU setting only applies to a ComfyUI that PNY starts/)
   })
 
   it('a restart that fails says why', async () => {
-    restart.mockImplementation(async () => { throw new Error('Your ComfyUI is running outside LU, so LU cannot restart it.') })
+    restart.mockImplementation(async () => { throw new Error('Your ComfyUI is running outside PNY, so PNY cannot restart it.') })
     render(<HardwareSettings />)
     fireEvent.click(radio('Force CPU'))
     fireEvent.click(screen.getByRole('button', { name: /Restart ComfyUI/ }))
-    await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/running outside LU/))
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/running outside PNY/))
   })
 })
 

@@ -8,7 +8,7 @@
  * the desktop (several steps, lib/render/create-presets.ts), which the phone
  * has too now (parts/guided.ts). So this one got a name that says what it is.
  *
- * The store keeps its old key and field name ('lu-mobile-create-presets',
+ * The store keeps its old key and field name ('pny-mobile-create-presets',
  * `presets`), so styles saved before the rename and backups stay readable.
  */
 import { create } from 'zustand'
@@ -107,6 +107,6 @@ export const useStyleStore = create<StyleStore>()(
         })),
       remove: (id) => set((s) => ({ presets: s.presets.filter((p) => p.id !== id) })),
     }),
-    { name: 'lu-mobile-create-presets', storage: safeJSONStorage() },
+    { name: 'pny-mobile-create-presets', storage: safeJSONStorage() },
   ),
 )

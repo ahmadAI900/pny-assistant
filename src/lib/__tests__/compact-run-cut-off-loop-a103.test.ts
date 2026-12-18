@@ -126,7 +126,7 @@ async function simulate(steps: number, window = 32768, resultChars = 6000) {
   for (let i = 0; i < steps; i++) {
     const win = trimWorkingHistory(agent, budget, { enabled: true, hysteresis: true }).messages
     const r = await compactRunMidway({
-      messages: win, budgetTokens: budget, modelWindow: window, activeModel: 'lu-cloud::sim', state, decay: { enabled: true },
+      messages: win, budgetTokens: budget, modelWindow: window, activeModel: 'pny-cloud::sim', state, decay: { enabled: true },
     })
     if (r.compacted) {
       agent = r.messages as Msg[]
@@ -215,7 +215,7 @@ describe('A103: a merge that cannot fit is not asked for', () => {
     }
     calls = []
     const turns = Array.from({ length: 24 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: `Turn ${i}: ` + 'words '.repeat(60) }))
-    const r = await runCompactSummary({ turns, activeModel: 'lu-cloud::sim', previous, skipOversizedMerge: true })
+    const r = await runCompactSummary({ turns, activeModel: 'pny-cloud::sim', previous, skipOversizedMerge: true })
     expect(r.ok).toBe(false)
     expect(r.detail).toBe(STATE_TOO_LARGE_DETAIL)
     expect(calls).toHaveLength(0)

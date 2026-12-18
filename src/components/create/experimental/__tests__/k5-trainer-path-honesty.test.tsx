@@ -60,7 +60,7 @@ function baseStatus(overrides: Partial<Record<string, unknown>> = {}) {
     dit: null,
     textEncoder: null,
     vae: null,
-    root: '/data/lu/musubi',
+    root: '/data/pny/musubi',
     customized: false,
     suggestedRoot: null,
     install: { status: 'idle', logs: [] },
@@ -79,16 +79,16 @@ describe('K5 Nachbesserung: Blocker 1, kein Tilde-Platzhalter', () => {
     mockedStatus = baseStatus()
     render(<SpecialControls intent="character" />)
     expect(await screen.findByPlaceholderText(/^e\.g\. \//)).toBeTruthy()
-    expect(screen.queryByPlaceholderText('e.g. ~/LU-Trainer')).toBeNull()
+    expect(screen.queryByPlaceholderText('e.g. ~/PNY-Trainer')).toBeNull()
   })
 })
 
 describe('K5 Nachbesserung: Blocker 2, das Feld zeigt immer den gueltigen Pfad', () => {
   it('THE FIX: ein bereits angepasster Pfad wird ins Feld vorbelegt', async () => {
-    mockedStatus = baseStatus({ root: 'E:\\LU-Trainer', customized: true })
+    mockedStatus = baseStatus({ root: 'E:\\PNY-Trainer', customized: true })
     render(<SpecialControls intent="character" />)
-    const feld = (await screen.findByDisplayValue('E:\\LU-Trainer')) as HTMLInputElement
-    expect(feld.value).toBe('E:\\LU-Trainer')
+    const feld = (await screen.findByDisplayValue('E:\\PNY-Trainer')) as HTMLInputElement
+    expect(feld.value).toBe('E:\\PNY-Trainer')
   })
 
   it('GEGENPROBE: ohne Anpassung bleibt das Feld leer (der bisherige Standardweg aendert sich nicht)', async () => {
@@ -100,17 +100,17 @@ describe('K5 Nachbesserung: Blocker 2, das Feld zeigt immer den gueltigen Pfad',
   })
 
   it('THE FIX: die Bildunterschrift nennt den echten Pfad, nicht die pauschale Standardaussage', async () => {
-    mockedStatus = baseStatus({ root: 'E:\\LU-Trainer', customized: true })
+    mockedStatus = baseStatus({ root: 'E:\\PNY-Trainer', customized: true })
     render(<SpecialControls intent="character" />)
-    await screen.findByDisplayValue('E:\\LU-Trainer')
-    expect(screen.getByText(/Installs to E:\\LU-Trainer/)).toBeTruthy()
+    await screen.findByDisplayValue('E:\\PNY-Trainer')
+    expect(screen.getByText(/Installs to E:\\PNY-Trainer/)).toBeTruthy()
     expect(screen.queryByText(/Installs to your app data folder by default/)).toBeNull()
   })
 
   it('THE FIX: ein geleertes Feld ist der Weg zurueck und installCharacterTrainer erhaelt kein Argument', async () => {
-    mockedStatus = baseStatus({ root: 'E:\\LU-Trainer', customized: true })
+    mockedStatus = baseStatus({ root: 'E:\\PNY-Trainer', customized: true })
     render(<SpecialControls intent="character" />)
-    const feld = await screen.findByDisplayValue('E:\\LU-Trainer')
+    const feld = await screen.findByDisplayValue('E:\\PNY-Trainer')
     fireEvent.change(feld, { target: { value: '' } })
     expect(screen.getByText(/installs to your app data folder instead/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Set up trainer' }))
@@ -136,23 +136,23 @@ describe('K5 Nachbesserung: Blocker 3, ehrliche Zielangabe', () => {
 
 describe('Teil 10, Punkt 3: der Vorschlag fuellt das Feld sichtbar vor, statt nur ein Platzhalter zu sein', () => {
   it('THE FIX: kein Trainer, kein eigener Ordner, ein Vorschlag -- das Feld traegt den echten, editierbaren Wert', async () => {
-    mockedStatus = baseStatus({ suggestedRoot: '/mnt/e/LU-Trainer' })
+    mockedStatus = baseStatus({ suggestedRoot: '/mnt/e/PNY-Trainer' })
     render(<SpecialControls intent="character" />)
-    const feld = (await screen.findByDisplayValue('/mnt/e/LU-Trainer')) as HTMLInputElement
-    expect(feld.value).toBe('/mnt/e/LU-Trainer')
+    const feld = (await screen.findByDisplayValue('/mnt/e/PNY-Trainer')) as HTMLInputElement
+    expect(feld.value).toBe('/mnt/e/PNY-Trainer')
   })
 
   it('THE FIX: darunter steht der Grund fuer den Vorschlag', async () => {
-    mockedStatus = baseStatus({ suggestedRoot: '/mnt/e/LU-Trainer' })
+    mockedStatus = baseStatus({ suggestedRoot: '/mnt/e/PNY-Trainer' })
     render(<SpecialControls intent="character" />)
-    await screen.findByDisplayValue('/mnt/e/LU-Trainer')
+    await screen.findByDisplayValue('/mnt/e/PNY-Trainer')
     expect(screen.getByText(/Your model folder is on another drive/)).toBeTruthy()
   })
 
   it('THE FIX: das vorbelegte Feld ist editierbar und leerbar', async () => {
-    mockedStatus = baseStatus({ suggestedRoot: '/mnt/e/LU-Trainer' })
+    mockedStatus = baseStatus({ suggestedRoot: '/mnt/e/PNY-Trainer' })
     render(<SpecialControls intent="character" />)
-    const feld = (await screen.findByDisplayValue('/mnt/e/LU-Trainer')) as HTMLInputElement
+    const feld = (await screen.findByDisplayValue('/mnt/e/PNY-Trainer')) as HTMLInputElement
     fireEvent.change(feld, { target: { value: '' } })
     expect(feld.value).toBe('')
     fireEvent.click(screen.getByRole('button', { name: 'Set up trainer' }))
@@ -162,11 +162,11 @@ describe('Teil 10, Punkt 3: der Vorschlag fuellt das Feld sichtbar vor, statt nu
   it('GEGENPROBE: ein eigener, bereits angepasster Ordner uebersteuert den Vorschlag', async () => {
     // Punkt (b) der Bedingung: ein gesetzter eigener Trainer-Ordner ist
     // wichtiger als ein Vorschlag, der auf ComfyUI zeigt.
-    mockedStatus = baseStatus({ root: 'E:\\LU-Trainer', customized: true, suggestedRoot: '/mnt/e/LU-Trainer' })
+    mockedStatus = baseStatus({ root: 'E:\\PNY-Trainer', customized: true, suggestedRoot: '/mnt/e/PNY-Trainer' })
     render(<SpecialControls intent="character" />)
-    const feld = (await screen.findByDisplayValue('E:\\LU-Trainer')) as HTMLInputElement
-    expect(feld.value).toBe('E:\\LU-Trainer')
-    expect(screen.queryByDisplayValue('/mnt/e/LU-Trainer')).toBeNull()
+    const feld = (await screen.findByDisplayValue('E:\\PNY-Trainer')) as HTMLInputElement
+    expect(feld.value).toBe('E:\\PNY-Trainer')
+    expect(screen.queryByDisplayValue('/mnt/e/PNY-Trainer')).toBeNull()
   })
 
   it('GEGENPROBE: kein Vorschlag bekannt, das Feld bleibt leer wie zuvor', async () => {
@@ -180,9 +180,9 @@ describe('Teil 10, Punkt 3: der Vorschlag fuellt das Feld sichtbar vor, statt nu
   it('GEGENPROBE: eine bestehende Installation ausser Sicht bleibt unangetastet -- kein stilles Umziehen', async () => {
     // Bedingung (a): ist envReady wahr, rendert dieses Tor ueberhaupt nicht,
     // also gibt es kein Feld, das den Vorschlag je vorbelegen koennte.
-    mockedStatus = baseStatus({ envReady: true, basesReady: true, dit: 'x', textEncoder: 'x', vae: 'x', suggestedRoot: '/mnt/e/LU-Trainer' })
+    mockedStatus = baseStatus({ envReady: true, basesReady: true, dit: 'x', textEncoder: 'x', vae: 'x', suggestedRoot: '/mnt/e/PNY-Trainer' })
     render(<SpecialControls intent="character" />)
-    expect(screen.queryByDisplayValue('/mnt/e/LU-Trainer')).toBeNull()
+    expect(screen.queryByDisplayValue('/mnt/e/PNY-Trainer')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Set up trainer' })).toBeNull()
   })
 })

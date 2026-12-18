@@ -1,5 +1,5 @@
 /**
- * The hook of the acceptance build: window.__LU_TEST__.
+ * The hook of the acceptance build: window.__PNY_TEST__.
  *
  * The acceptance frame (mobile-tests/) drives the app on a device. A few
  * things cannot be reached from outside by a finger: opening a page deep in
@@ -7,7 +7,7 @@
  * those the acceptance build carries this object. It is documented in
  * mobile-tests/TESTIDS.md, section "Testhaken".
  *
- * It exists ONLY in a build made with VITE_LU_ABNAHME=1 (the web half of the
+ * It exists ONLY in a build made with VITE_PNY_ABNAHME=1 (the web half of the
  * Rust feature `abnahme`). boot/index.tsx loads this file behind that
  * constant, so a store build does not even contain it. A guard in
  * src/mobile/__tests__/abnahme-haken.test.ts holds that.
@@ -19,7 +19,7 @@
  *    the fit calculation on every path (it is laid over the answer of the
  *    device AND set as the device of lib/device-fit.ts, which also wins over
  *    the rule for simulators). Screens that already asked are told to ask
- *    again (event lu-test-device).
+ *    again (event pny-test-device).
  *  - speicherVoll and freeBytes act on what the WebView side asks
  *    (getDeviceInfo, getFreeStorageBytes: diagnostics, storage line where the
  *    native check has no folder). They do NOT act on the question before a
@@ -59,11 +59,11 @@ import { previewBlockId } from '../screens/chat/parts/logic/markdown'
 import { parseStorePreset, setStorePresetForTests, storePolicy, type StorePreset } from '../policy/storePolicy'
 
 /** Survives a reload of the page, not a restart of the app. */
-export const TEST_PRESET_KEY = 'lu-test-store-preset'
+export const TEST_PRESET_KEY = 'pny-test-store-preset'
 
 export type TestAnswer = { ok: true; [extra: string]: unknown } | { ok: false; reason: string }
 
-export interface LuTestHook {
+export interface PnyTestHook {
   /** Marks the object, so a flow can tell it from a leftover. */
   readonly version: 2
   /** Every route and sheet the app knows, and where it is right now. */
@@ -144,7 +144,7 @@ function testMemory(): string | null {
     type: 'reference',
     title: TEST_MEMORY_TITLE,
     description: 'Laid down by the acceptance run.',
-    content: 'The acceptance run of LU laid this entry down. It may be deleted.',
+    content: 'The acceptance run of PNY laid this entry down. It may be deleted.',
     tags: ['test'],
     source: 'manual',
   })
@@ -285,7 +285,7 @@ export function applySavedTestPreset(): void {
 }
 
 /** Told to every screen that keeps an answer of the device: ask again. */
-export const TEST_DEVICE_EVENT = 'lu-test-device'
+export const TEST_DEVICE_EVENT = 'pny-test-device'
 
 const GIB = 1_073_741_824
 /** What the hook lays over the device. Memory and storage are set apart, so one does not wipe the other. */
@@ -311,7 +311,7 @@ const usable = (value: unknown): value is number => typeof value === 'number' &&
 /** Where a pretended free storage does not reach. */
 const NOT_THE_DOWNLOAD = 'the question before a download (native check, checkDownloadSpace)'
 
-export function createTestHook(): LuTestHook {
+export function createTestHook(): PnyTestHook {
   return {
     version: 2,
     where() {
@@ -385,7 +385,7 @@ export function createTestHook(): LuTestHook {
         store.setQuota({ ...quota, remaining: { ...quota.remaining, credits: 0 } })
         window.dispatchEvent(new CustomEvent(CREDITS_EXHAUSTED_EVENT, { detail: { reason: 'credits' } }))
       } else {
-        window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+        window.dispatchEvent(new CustomEvent('pny-models-refresh'))
       }
       return { ok: true, empty: !!empty }
     },
@@ -405,14 +405,14 @@ export function createTestHook(): LuTestHook {
 
 declare global {
   interface Window {
-    __LU_TEST__?: LuTestHook
+    __PNY_TEST__?: PnyTestHook
   }
 }
 
 /** Put the hook on the window. Called by the boot of an acceptance build only. */
-export function installTestHook(): LuTestHook {
+export function installTestHook(): PnyTestHook {
   const hook = createTestHook()
-  window.__LU_TEST__ = hook
-  document.documentElement.dataset.luAbnahme = '1'
+  window.__PNY_TEST__ = hook
+  document.documentElement.dataset.pnyAbnahme = '1'
   return hook
 }

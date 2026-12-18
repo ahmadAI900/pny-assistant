@@ -1,12 +1,12 @@
 //! Control vectors as llama.cpp reads them (`--control-vector`), read and
-//! written here so LU can mix several sliders into one file.
+//! written here so PNY can mix several sliders into one file.
 //!
 //! The file is a plain GGUF: `general.architecture = "controlvector"`, a
 //! model hint, a layer count and one F32 tensor `direction.N` of `n_embd`
 //! values per layer. llama.cpp adds `direction.N` to the output of block N
 //! (common.cpp `llama_control_vector_load`, llama-adapter.cpp: layer 1 lands
 //! at index 0, there is never a direction for layer 0). Several files on the
-//! command line are summed with their scales; LU does the sum itself, so the
+//! command line are summed with their scales; PNY does the sum itself, so the
 //! engine always gets exactly one file and each slider keeps the layers it
 //! was meant for.
 //!
@@ -354,7 +354,7 @@ mod tests {
 
     #[test]
     fn reads_a_real_file_of_the_pinned_generator() {
-        // E1 (3.0.9): a real direction from lu-llama-cvector-generator b11960
+        // E1 (3.0.9): a real direction from pny-llama-cvector-generator b11960
         // (Qwen2.5-0.5B-Instruct Q8_0, --method mean, the 18 pairs beside it
         // in fixtures/cvec). Small enough to keep, so an engine bump that
         // changes the generator's layout turns this red instead of the slider.

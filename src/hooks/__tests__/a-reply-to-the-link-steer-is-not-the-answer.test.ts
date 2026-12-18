@@ -57,7 +57,7 @@ import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 import { CHAT_TOOLS } from '../../lib/chat-tool-intent'
 import { steerReplyIsNoAnswer, unbackedLinksNotice } from '../../lib/unbacked-links'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 const ORDER = 'Search the web: what is the current stable version of Python? Open one result page and tell me the version with the source.'
 const FIRST = 'The current stable version of Python is 3.12. The source code and the release notes are at https://www.python.org/versions/'
 const APOLOGY = 'I apologize for the confusion. In my previous answer I cited https://www.python.org/versions/. However, I did not call a tool to fetch this specific URL. Therefore, the part of my answer that cites this link is unverified. I will rephrase my answer without this link.'
@@ -93,7 +93,7 @@ beforeEach(() => {
   useTodoStore.setState({ byConversation: {}, updatedAt: {} })
   useToolAuditStore.setState({ entries: {} })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
-  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
+  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } } }))
   useModelStore.setState({ models: [], activeModel: MODEL })
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input)

@@ -118,8 +118,8 @@ describe('the working tree', () => {
     expect(specs).toHaveLength(declared)
     expect(specs.every((s) => !s.includes(' @ '))).toBe(true)
     expect(specs).toContain('torch==2.10.0')
-    // The two extensions are LU's own wheels in the app, never asked of PyPI;
-    // what LU replaces is not installed at all.
+    // The two extensions are PNY's own wheels in the app, never asked of PyPI;
+    // what PNY replaces is not installed at all.
     for (const never of ['texture-baker', 'uv-unwrapper', 'rembg', 'gpytoolbox', 'pynanoinstantmeshes']) {
       expect(specs.some((s) => s.startsWith(`${never}==`))).toBe(false)
     }

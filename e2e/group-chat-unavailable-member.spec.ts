@@ -16,7 +16,7 @@ import { openNewChat } from './support/ui'
  * Also GH #165: KoboldCpp in Ollama mode reports its model twice, and the
  * group menu showed two identical rows that ticked together.
  *
- * Run: LU_E2E_PORT=5294 CI=1 npx playwright test e2e/group-chat-unavailable-member.spec.ts
+ * Run: PNY_E2E_PORT=5294 CI=1 npx playwright test e2e/group-chat-unavailable-member.spec.ts
  */
 
 const FIRST = 'qwen3:4b'
@@ -68,7 +68,7 @@ test('a member whose model left the list is shown, sits out, and can be removed 
   // GONE's server closes: the next refresh no longer lists it.
   await page.evaluate((still) => {
     Reflect.set(window, '__E2E_OLLAMA_MODELS__', still)
-    window.dispatchEvent(new Event('lu-models-refresh'))
+    window.dispatchEvent(new Event('pny-models-refresh'))
   }, [FIRST, SECOND])
 
   // Still in the menu, marked as unavailable, and counted honestly.

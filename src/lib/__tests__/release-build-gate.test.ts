@@ -282,23 +282,23 @@ describe('build_verdict, executed', () => {
 
   /** A throwaway tree: a bundle dir with one installer, plus two build logs. */
   function fixture() {
-    const dir = mkdtempSync(join(tmpdir(), 'lu-build-gate-'))
+    const dir = mkdtempSync(join(tmpdir(), 'pny-build-gate-'))
     const bundle = join(dir, 'bundle', 'dmg')
     mkdirSync(bundle, { recursive: true })
-    writeFileSync(join(bundle, 'LU Experiment_2.6.7_aarch64.dmg'), 'not really a dmg')
+    writeFileSync(join(bundle, 'PNY Experiment_2.6.7_aarch64.dmg'), 'not really a dmg')
     const failing = join(dir, 'failing.log')
     // The literal tail of the 2026-09-01 measurement.
     writeFileSync(
       failing,
       'Finished 2 bundles at:\n' +
-        '    /x/LU Experiment.app\n' +
-        '    /x/LU Experiment_2.6.7_aarch64.dmg\n' +
-        '    /x/LU Experiment.app.tar.gz (updater)\n' +
+        '    /x/PNY Experiment.app\n' +
+        '    /x/PNY Experiment_2.6.7_aarch64.dmg\n' +
+        '    /x/PNY Experiment.app.tar.gz (updater)\n' +
         'Error A public key has been found, but no private key. ' +
         'Make sure to set `TAURI_SIGNING_PRIVATE_KEY` environment variable.\n',
     )
     const clean = join(dir, 'clean.log')
-    writeFileSync(clean, 'Finished 2 bundles at:\n    /x/LU Experiment.app\n')
+    writeFileSync(clean, 'Finished 2 bundles at:\n    /x/PNY Experiment.app\n')
     return { dir, bundleRoot: join(dir, 'bundle'), empty: join(dir, 'nothing-here'), failing, clean }
   }
 

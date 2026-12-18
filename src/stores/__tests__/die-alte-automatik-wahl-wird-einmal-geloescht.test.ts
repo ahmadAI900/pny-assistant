@@ -32,7 +32,7 @@ import { useSettingsStore } from '../settingsStore'
 import type { AIModel } from '../../types/models'
 
 const KEY = 'chat-models'
-const GLM = 'lu-cloud::glm-5.3'
+const GLM = 'pny-cloud::glm-5.3'
 const LOCAL = 'openai::Qwen3-14B-Q4_K_M'
 
 interface Stored {
@@ -50,7 +50,7 @@ async function startWith(stored: Stored) {
 const onDisk = (): Stored => JSON.parse(localStorage.getItem(KEY)!).state
 
 const cloud = (name: string) => ({
-  name, model: name, size: 0, type: 'text' as const, provider: 'lu-cloud' as const, providerName: 'LU Cloud',
+  name, model: name, size: 0, type: 'text' as const, provider: 'pny-cloud' as const, providerName: 'LU Cloud',
 }) as AIModel
 
 beforeEach(() => {
@@ -63,7 +63,7 @@ beforeEach(() => {
 
 describe('an account that still carries the automatic pick', () => {
   it('the model is the head of the hosted catalogue by its real id', () => {
-    expect(RETIRED_AUTO_CLOUD_PICK).toBe('lu-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo')
+    expect(RETIRED_AUTO_CLOUD_PICK).toBe('pny-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo')
   })
 
   it('THE FIX: the stored pick is cleared, and so is the memory of the Cloud side', async () => {

@@ -1,7 +1,7 @@
 /**
  * The screenshots of computer control, for the user to look at.
  *
- * A card in the conversation shows what LU saw at each step. The pictures
+ * A card in the conversation shows what PNY saw at each step. The pictures
  * are the very ones the model was handed: taken by the guarded capture, with
  * every off limits window already blacked out, and withheld altogether while
  * a password field has the focus. Nothing else ever gets in here.

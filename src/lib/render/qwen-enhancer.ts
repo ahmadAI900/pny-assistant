@@ -263,7 +263,7 @@ export function enhancerLine(p: EnhancerPhase, mode: QwenEnhancerMode, limitMinu
     case 'writing': {
       const rate = p.tokensPerSecond === null ? '' : `, ${p.tokensPerSecond >= 10 ? Math.round(p.tokensPerSecond) : Math.round(p.tokensPerSecond * 10) / 10} tokens/s`
       const slow = p.tokensPerSecond !== null && p.tokensPerSecond < 3
-        ? ` Slow: the enhancer does not fit on the graphics card next to everything else. LU gives up after ${limitMinutes} min and uses your own prompt.`
+        ? ` Slow: the enhancer does not fit on the graphics card next to everything else. PNY gives up after ${limitMinutes} min and uses your own prompt.`
         : ''
       return `Improving your prompt: ${p.tokens} of up to ${p.max} tokens${rate}…${slow}`
     }

@@ -19,7 +19,7 @@ describe('landing on the clicked model', () => {
   it('hands a chat model to the mode rule and opens the chat', () => {
     useCloudGateStore.getState().setPick({ model: 'moonshotai/Kimi-K3', category: 'chat', at: 1_000 })
     expect(landOnGatePick(2_000)).toBe(true)
-    expect(useUIStore.getState().pendingCloudModel).toBe('lu-cloud::moonshotai/Kimi-K3')
+    expect(useUIStore.getState().pendingCloudModel).toBe('pny-cloud::moonshotai/Kimi-K3')
     expect(useUIStore.getState().currentView).toBe('chat')
     expect(useCloudGateStore.getState().pick).toBeNull()
   })

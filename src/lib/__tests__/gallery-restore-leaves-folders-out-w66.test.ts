@@ -17,8 +17,8 @@ const restored = (subfolder: string, filename: string): GalleryItem => ({
   id: restoredId(subfolder, filename), type: 'image', filename, subfolder, comfyType: 'output', prompt: '', negativePrompt: '',
   model: '', modelType: 'unknown', seed: 0, steps: 0, cfgScale: 0, sampler: '', scheduler: '', width: 0, height: 0, batchSize: 1, createdAt: 1,
 })
-// A run of LU's own that happens to sit in the folder.
-const ownRun: GalleryItem = { ...restored('my_workflows', 'lu_00001_.png'), id: 'lu-run-1' }
+// A run of PNY's own that happens to sit in the folder.
+const ownRun: GalleryItem = { ...restored('my_workflows', 'pny_00001_.png'), id: 'pny-run-1' }
 
 const SCAN: ScannedFile[] = [file('', 'a.png'), file('my_workflows', 'w.png'), file('my_workflows/old', 'o.png'), file('video', 'v.png')]
 
@@ -46,7 +46,7 @@ describe('W66: folders left out of the gallery restore', () => {
     expect(r.found).toBe(2)
     expect(r.leftOut).toBe(1)
     const names = useCreateStore.getState().gallery.map((g) => `${g.subfolder}/${g.filename}`).sort()
-    expect(names).toEqual(['/a.png', 'my_workflows/lu_00001_.png', 'video/kept.png', 'video/v.png'])
+    expect(names).toEqual(['/a.png', 'my_workflows/pny_00001_.png', 'video/kept.png', 'video/v.png'])
     expect(restoreLine(r)).toBe('Found 2 files, 2 are back in the gallery. 1 from the left-out folders is out of the gallery.')
   })
 

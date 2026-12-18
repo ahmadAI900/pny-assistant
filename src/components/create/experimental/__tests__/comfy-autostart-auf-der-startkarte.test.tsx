@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * C50 (3.1.0, Discord 06.11.): "Start ComfyUI when LU starts"
+ * C50 (3.1.0, Discord 06.11.): "Start ComfyUI when PNY starts"
  * was only in Settings → AI Backends → ComfyUI, folded away under the port.
  * The Create card that offers "Start ComfyUI" now carries the same switch,
  * reading and writing the setting Settings uses.
@@ -49,7 +49,7 @@ import { useCreateStore } from '../../../../stores/createStore'
 
 const stage = () => render(<Stage onOpenMaskEditor={() => {}} onFullscreen={() => {}} />)
 const settle = () => act(async () => { for (let i = 0; i < 12; i++) await Promise.resolve() })
-const box = () => screen.queryByRole('checkbox', { name: 'Start ComfyUI when LU starts' }) as HTMLInputElement | null
+const box = () => screen.queryByRole('checkbox', { name: 'Start ComfyUI when PNY starts' }) as HTMLInputElement | null
 
 beforeEach(() => {
   connected = false

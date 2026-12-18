@@ -5,7 +5,7 @@ import { gitInstallLine, type GitInstallStatus } from '../../lib/git-missing'
 
 /**
  * "Install Git" (3.1.3): a button and one status line, at the place where
- * LU says that git is missing. Windows fetches LU's own MinGit, a Mac opens
+ * PNY says that git is missing. Windows fetches PNY's own MinGit, a Mac opens
  * the dialog for its Command Line Tools, Linux shows the package command to
  * copy. `onReady` runs once git is there, so the install that needed it can
  * go on by itself.
@@ -73,7 +73,7 @@ export function GitInstallButton({ onReady, className }: { onReady?: () => void;
           </span>
         ) : (
           <>
-            <button onClick={() => void start()} disabled={busy} className="lu-control flex items-center gap-1">
+            <button onClick={() => void start()} disabled={busy} className="pny-control flex items-center gap-1">
               {busy ? <Loader2 size={11} className="animate-spin" /> : <Download size={11} />} Install Git
             </button>
             {line && <span className="t-micro text-gray-500 dark:text-gray-400 whitespace-pre-line">{line}</span>}
@@ -83,8 +83,8 @@ export function GitInstallButton({ onReady, className }: { onReady?: () => void;
       {state?.status === 'manual' && state.command && (
         <div className="flex flex-wrap items-center gap-2">
           <code className="t-micro font-mono select-all">{state.command}</code>
-          <button onClick={() => void navigator.clipboard?.writeText(state.command ?? '')} className="lu-control">Copy</button>
-          <button onClick={() => void check()} className="lu-control">Check again</button>
+          <button onClick={() => void navigator.clipboard?.writeText(state.command ?? '')} className="pny-control">Copy</button>
+          <button onClick={() => void check()} className="pny-control">Check again</button>
         </div>
       )}
     </div>

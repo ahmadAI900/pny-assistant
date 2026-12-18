@@ -1,6 +1,6 @@
 """N1, 30.10.2026: a voice session that hears and speaks through LFM3 Audio.
 
-The app can point a session at Ollama (lfm3-audio, lfm3-omni) or at the LU
+The app can point a session at Ollama (lfm3-audio, lfm3-omni) or at the PNY
 Engine (llama-server b11960 with one of them loaded) instead of the Whisper
 and Pocket TTS models in this process. Before, the session always used its
 own two models and the speech settings of the app did not reach it.
@@ -14,9 +14,9 @@ from pipecat.frames.frames import ErrorFrame, TranscriptionFrame, TTSAudioRawFra
 from pipecat.tests.utils import SleepFrame, run_test
 from pydantic import ValidationError
 
-from lu_voice_loop.config import SessionConfig
-from lu_voice_loop.pipeline import speech_services
-from lu_voice_loop.speech import (
+from pny_voice_loop.config import SessionConfig
+from pny_voice_loop.pipeline import speech_services
+from pny_voice_loop.speech import (
     HttpSTTService,
     HttpTTSService,
     SharedPocketTTSService,
@@ -76,7 +76,7 @@ def test_only_http_services_without_credentials_in_the_address():
         session(tts={"url": "http://user:pw@127.0.0.1:8127/tts", "model": "m"})
 
 
-def test_the_key_of_the_lu_engine_stays_hidden():
+def test_the_key_of_the_pny_engine_stays_hidden():
     parsed = session(stt={"url": "http://127.0.0.1:8127/v1/audio/transcriptions", "model": "x", "api_key": "k" * 64})
     assert "k" * 64 not in repr(parsed)
 
@@ -108,7 +108,7 @@ async def test_an_utterance_goes_to_the_service_as_wav_and_comes_back_as_words(m
     assert "authorization" not in seen[0].headers
 
 
-async def test_the_lu_engine_gets_its_key(monkeypatch):
+async def test_the_pny_engine_gets_its_key(monkeypatch):
     seen = fake_service(monkeypatch, lambda r: httpx.Response(200, json={"text": "ok"}))
     stt = HttpSTTService(url="http://127.0.0.1:8127/v1/audio/transcriptions", model="engine", api_key=session(
         stt={"url": "http://127.0.0.1:8127/v1/audio/transcriptions", "model": "e", "api_key": "secret"}).stt.api_key)

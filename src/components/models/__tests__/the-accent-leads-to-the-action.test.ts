@@ -2,7 +2,7 @@
  * The Model Manager used to be one grey: every tile, every button and every
  * count in the same two tones, so nothing said where to press. Since the
  * redesign of October 2026 the accent stands on the action of a card and
- * nowhere else, as `.lu-tonal`, and the cards share one surface, `.lu-tile`.
+ * nowhere else, as `.pny-tonal`, and the cards share one surface, `.pny-tile`.
  *
  * A tinted button is only an improvement while its word can be read. The
  * numbers quoted next to the recipes in index.css are computed here, from the
@@ -45,21 +45,21 @@ const rgb = (decls: string): string => {
   return `#${m.slice(1, 4).map((n) => Number(n).toString(16).padStart(2, '0')).join('')}`
 }
 
-const ACCENT = token('--color-lu-accent')
-const ACCENT_HOVER = token('--color-lu-accent-hover')
-const INK = token('--color-lu-accent-ink')
+const ACCENT = token('--color-pny-accent')
+const ACCENT_HOVER = token('--color-pny-accent-hover')
+const INK = token('--color-pny-accent-ink')
 
 // The pane the page lies on, read from the shell and not assumed.
 const PANE_DARK = SHELL.match(/<main className="[^"]*dark:bg-\[(#[0-9a-f]{6})\]/)![1]
 const PANE_LIGHT = '#ffffff'
 
-const TILE_DARK = over('#ffffff', PANE_DARK, whiteAlpha(rule('.lu-tile')))
-const TILE_DARK_HOVER = over('#ffffff', PANE_DARK, whiteAlpha(rule('.lu-tile:hover')))
-const TILE_LIGHT = rgb(rule('.light .lu-tile'))
-const TILE_LIGHT_HOVER = rgb(rule('.light .lu-tile:hover'))
+const TILE_DARK = over('#ffffff', PANE_DARK, whiteAlpha(rule('.pny-tile')))
+const TILE_DARK_HOVER = over('#ffffff', PANE_DARK, whiteAlpha(rule('.pny-tile:hover')))
+const TILE_LIGHT = rgb(rule('.light .pny-tile'))
+const TILE_LIGHT_HOVER = rgb(rule('.light .pny-tile:hover'))
 
-const FILL = percent(rule('.lu-tonal'), 'background-color')
-const FILL_HOVER = percent(rule('.lu-tonal:hover:not(:disabled)'), 'background-color')
+const FILL = percent(rule('.pny-tonal'), 'background-color')
+const FILL_HOVER = percent(rule('.pny-tonal:hover:not(:disabled)'), 'background-color')
 
 const AA = 4.5
 
@@ -78,13 +78,13 @@ describe('the word on the tinted button can be read', () => {
   })
 
   it('light: the ink on the fill, on a tile at rest and under the pointer', () => {
-    expect(rule('.light .lu-tonal')).toContain('color: var(--color-lu-accent-ink)')
+    expect(rule('.light .pny-tonal')).toContain('color: var(--color-pny-accent-ink)')
     expect(contrast(INK, over(ACCENT, TILE_LIGHT, FILL))).toBeGreaterThanOrEqual(AA)
     expect(contrast(INK, over(ACCENT, TILE_LIGHT_HOVER, FILL))).toBeGreaterThanOrEqual(AA)
   })
 
   it('light: the hovered button keeps the ink', () => {
-    expect(rule('.light .lu-tonal:hover:not(:disabled)')).toContain('color: var(--color-lu-accent-ink)')
+    expect(rule('.light .pny-tonal:hover:not(:disabled)')).toContain('color: var(--color-pny-accent-ink)')
     expect(contrast(INK, over(ACCENT, TILE_LIGHT_HOVER, FILL_HOVER))).toBeGreaterThanOrEqual(AA)
   })
 
@@ -98,18 +98,18 @@ describe('the word on the tinted button can be read', () => {
 
 describe('one recipe each, and the tiles use them', () => {
   it('the action of a tile is the tonal recipe, the rest is the neutral one', () => {
-    expect(TILES).toMatch(/export const TILE_ACTION = 'lu-tonal'/)
-    expect(TILES).toMatch(/export const TILE_ACTION_QUIET = 'lu-control lu-control--outline'/)
+    expect(TILES).toMatch(/export const TILE_ACTION = 'pny-tonal'/)
+    expect(TILES).toMatch(/export const TILE_ACTION_QUIET = 'pny-control pny-control--outline'/)
   })
 
   it('the tonal button has the height and the corner of the neutral control', () => {
-    const r = rule('.lu-tonal')
+    const r = rule('.pny-tonal')
     expect(r).toContain('height: var(--control-h-sm)')
     expect(r).toContain('border-radius: var(--radius-control)')
   })
 
   it('a disabled tonal button loses its colour', () => {
-    expect(rule('.lu-tonal:disabled')).toMatch(/grayscale/)
+    expect(rule('.pny-tonal:disabled')).toMatch(/grayscale/)
   })
 
   it('the accent is not spelled as a literal in the models folder', () => {
@@ -125,26 +125,26 @@ describe('one recipe each, and the tiles use them', () => {
     // 08.10.2026 (the redesign is the Mac's alone), so the row's surface is
     // read where the Mac face spells it, and the row must really ask the face.
     for (const f of ['ModelTiles.tsx', 'MacMediaTile.tsx', 'skin/mac.tsx', 'LoraManager.tsx']) {
-      expect(readFileSync(resolve(__dirname, '..', f), 'utf8'), f).toContain('lu-tile')
+      expect(readFileSync(resolve(__dirname, '..', f), 'utf8'), f).toContain('pny-tile')
     }
     expect(readFileSync(resolve(__dirname, '..', 'skin', 'mac.tsx'), 'utf8'))
-      .toMatch(/row: \(isActive\) => `lu-tile [^`]*\$\{isActive \? 'lu-tile--active' : ''\}`/)
+      .toMatch(/row: \(isActive\) => `pny-tile [^`]*\$\{isActive \? 'pny-tile--active' : ''\}`/)
     expect(readFileSync(resolve(__dirname, '..', 'ModelCard.tsx'), 'utf8')).toContain('className={look.row(isActive)}')
-    expect(readFileSync(resolve(SRC, 'components', 'layout', 'ViewSkeletons.tsx'), 'utf8')).toContain('lu-tile pointer-events-none')
+    expect(readFileSync(resolve(SRC, 'components', 'layout', 'ViewSkeletons.tsx'), 'utf8')).toContain('pny-tile pointer-events-none')
   })
 
   it('the classic face of Windows and Linux takes its colours from the same recipes', () => {
     // Since 10.10.2026 the classic build wears the Mac's colours. The
-    // contrast figures above are computed on `.lu-tile` and `.lu-tonal`, so
+    // contrast figures above are computed on `.pny-tile` and `.pny-tonal`, so
     // they hold for the classic tile only as long as it really stands on
     // those two and writes no grey chain of its own beside them.
     const code = (f: string) => readFileSync(resolve(__dirname, '..', f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1')
     const tiles = code('skin/ClassicTiles.tsx')
-    expect(tiles).toMatch(/export const TILE_ACTION = 'lu-tonal'/)
-    expect(tiles).toMatch(/export const TILE_CONTROL = 'lu-control lu-control--outline'/)
-    expect((tiles.match(/'lu-tile (?:lu-tile--lead )?relative p-3'|"lu-tile relative p-3 /g) ?? []).length).toBe(3)
-    expect(code('skin/classic.tsx')).toMatch(/row: \(isActive\) => `lu-tile [^`]*\$\{isActive \? 'lu-tile--active' : ''\}`/)
-    expect(code('skin/ClassicLoraManager.tsx')).toContain('lu-tile ')
+    expect(tiles).toMatch(/export const TILE_ACTION = 'pny-tonal'/)
+    expect(tiles).toMatch(/export const TILE_CONTROL = 'pny-control pny-control--outline'/)
+    expect((tiles.match(/'pny-tile (?:pny-tile--lead )?relative p-3'|"pny-tile relative p-3 /g) ?? []).length).toBe(3)
+    expect(code('skin/classic.tsx')).toMatch(/row: \(isActive\) => `pny-tile [^`]*\$\{isActive \? 'pny-tile--active' : ''\}`/)
+    expect(code('skin/ClassicLoraManager.tsx')).toContain('pny-tile ')
     for (const f of ['skin/classic.tsx', 'skin/ClassicTiles.tsx', 'skin/ClassicLoraManager.tsx']) {
       // The colours the classic face used to spell by hand are gone.
       expect(code(f), f).not.toMatch(/blue-\d|purple-\d|green-\d|red-500\/20|hover:text-red-|bg-gray-900|bg-white dark:bg-white\/10|shadow-sm/)

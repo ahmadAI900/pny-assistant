@@ -1,7 +1,7 @@
-/*@@LU_TOOLING_ONLY@@*/
+/*@@PNY_TOOLING_ONLY@@*/
 // Not part of the page. `src-tauri/build.rs` cuts this block out before the
 // file becomes the <script> a phone runs, and splices the three modules in
-// at the three //@@LU_…@@ marker lines below — the result is byte for byte
+// at the three //@@PNY_…@@ marker lines below — the result is byte for byte
 // what this file used to be as a Rust string.
 //
 // The block is here so tsc, eslint and an editor resolve the same names the
@@ -34,17 +34,17 @@ import {
   stripRanges,
   stripThinkTags,
 } from './agent-core.js'
-/*@@LU_END@@*/
+/*@@PNY_END@@*/
 (function(){
-  var TOKEN = localStorage.getItem('lu-remote-token');
+  var TOKEN = localStorage.getItem('pny-remote-token');
   // #73 (ossobucco): the server slides the session — when any authed request
   // comes back with a fresh token header, adopt it so an actively used /
   // open session never hits the 60-minute JWT cliff. The Set-Cookie on the
   // same response keeps /comfyui asset loads working too.
   function absorbRefresh(r){
     try{
-      var t = r && r.headers && r.headers.get ? r.headers.get('x-lu-refreshed-token') : null;
-      if(t){ TOKEN = t; localStorage.setItem('lu-remote-token', t); }
+      var t = r && r.headers && r.headers.get ? r.headers.get('x-pny-refreshed-token') : null;
+      if(t){ TOKEN = t; localStorage.setItem('pny-remote-token', t); }
     }catch(_){}
     return r;
   }
@@ -110,15 +110,15 @@ import {
 
   // ── Das Hauszeichen ──
   //
-  // Zeigt den <symbol id="lu-monogram"> aus index.html. Bis 01.09.2026 stand
-  // an den vier Stellen darunter je ein <img src="/LU-monogram-white.png"> —
+  // Zeigt den <symbol id="pny-monogram"> aus index.html. Bis 01.09.2026 stand
+  // an den vier Stellen darunter je ein <img src="/PNY-monogram-white.png"> —
   // dieselbe 512x512-Bitmap, heruntergerechnet auf 18, 22, 64 und 82 Pixel,
-  // waehrend die Desktop-App laengst public/LU-monogram.svg zeigte (0b9c0f66).
+  // waehrend die Desktop-App laengst public/PNY-monogram.svg zeigte (0b9c0f66).
   //
-  // Warum <use> und kein <img src="/LU-monogram.svg">: der Remote-Server
+  // Warum <use> und kein <img src="/PNY-monogram.svg">: der Remote-Server
   // liefert keine Dateien aus mobile-client/ aus. Er baut EINE Seite
   // (src-tauri/src/mobile_page.rs) und hielt daneben bis KF-33 genau eine Bildroute (jetzt keine),
-  // `/LU-monogram-white.png`. Ein SVG-Pfad waere ein 404 gewesen. Inline
+  // `/PNY-monogram-white.png`. Ein SVG-Pfad waere ein 404 gewesen. Inline
   // gebraucht die Seite gar keine Route mehr.
   //
   // `label` leer heisst dekorativ: das Zeichen steht dann neben einer
@@ -126,10 +126,10 @@ import {
   // vorgelesen.
   function monogram(cls, label){
     var a11y = label ? 'role="img" aria-label="' + label + '"' : 'aria-hidden="true"';
-    return '<svg class="' + cls + '" ' + a11y + ' focusable="false"><use href="#lu-monogram"/></svg>';
+    return '<svg class="' + cls + '" ' + a11y + ' focusable="false"><use href="#pny-monogram"/></svg>';
   }
 
-  //@@LU_CAVEMAN@@
+  //@@PNY_CAVEMAN@@
 
   // Cached copy of the desktop's RemotePermissions (filesystem / downloads /
   // process_control). Read-only: loaded from /remote-api/permissions on
@@ -138,7 +138,7 @@ import {
   // etc.) are NOT exposed here — user explicitly asked for permissions only.
   var remotePerms = { filesystem: false, downloads: false, process_control: false };
 
-  //@@LU_PERSONAS@@
+  //@@PNY_PERSONAS@@
 
   // ── Runtime state ──
   var chats = [];
@@ -157,7 +157,7 @@ import {
   var agentRunning = false;
   var agentAbort = false;
 
-  //@@LU_AGENT_CORE@@
+  //@@PNY_AGENT_CORE@@
 
   // Non-streaming POST to /api/chat with native `tools` array.
   // Returns a Promise that resolves to {content, thinking, toolCalls}.
@@ -348,7 +348,7 @@ import {
   // ── Persistence ──
   function loadPersisted(){
     try{
-      chats = JSON.parse(localStorage.getItem('lu-mobile-chats')||'[]') || [];
+      chats = JSON.parse(localStorage.getItem('pny-mobile-chats')||'[]') || [];
       if(!Array.isArray(chats)) chats = [];
       // Backfill caveman/persona/agent defaults on legacy chats
       for(var i=0;i<chats.length;i++){
@@ -367,17 +367,17 @@ import {
           }
         }
       }
-      currentChatId = localStorage.getItem('lu-mobile-current-chat') || '';
+      currentChatId = localStorage.getItem('pny-mobile-current-chat') || '';
       // `thinking` is always false now (UI toggle removed).
       thinking = false;
     }catch(_){chats=[];currentChatId='';thinking=false;}
   }
   function persistChats(){
-    try{localStorage.setItem('lu-mobile-chats', JSON.stringify(chats));}catch(_){}
+    try{localStorage.setItem('pny-mobile-chats', JSON.stringify(chats));}catch(_){}
   }
   function persistState(){
     try{
-      localStorage.setItem('lu-mobile-current-chat', currentChatId);
+      localStorage.setItem('pny-mobile-current-chat', currentChatId);
     }catch(_){}
   }
   function getCaveman(){var c=findChat(currentChatId); return c && c.caveman ? c.caveman : 'off';}
@@ -402,7 +402,7 @@ import {
     persistChats();
   }
   function createChat(mode){
-    var c = {id:uid(), title: mode==='codex'?'New Code':'New Chat', mode:mode||'lu', caveman:'off', personaId:'unrestricted', personaEnabled:false, agentEnabled:false, createdAt:Date.now(), msgs:[], model: currentModel||''};
+    var c = {id:uid(), title: mode==='codex'?'New Code':'New Chat', mode:mode||'pny', caveman:'off', personaId:'unrestricted', personaEnabled:false, agentEnabled:false, createdAt:Date.now(), msgs:[], model: currentModel||''};
     chats.unshift(c);
     currentChatId = c.id;
     msgs = [];
@@ -424,21 +424,21 @@ import {
     chats = chats.filter(function(c){return c.id!==id;});
     if(currentChatId===id){
       if(chats.length){ currentChatId = chats[0].id; msgs = Array.isArray(chats[0].msgs) ? chats[0].msgs.slice() : []; }
-      else{ createChat('lu'); return; }
+      else{ createChat('pny'); return; }
     }
     persistChats(); persistState();
   }
   function getCurrentMode(){
     var c = findChat(currentChatId);
-    return c ? (c.mode||'lu') : 'lu';
+    return c ? (c.mode||'pny') : 'pny';
   }
 
   // Aggressive AUTONOMY CONTRACT for the regular Agent toggle on mobile.
   // Without this, gemma4 / llama3 / qwen2.5-instruct routinely emit code
   // blocks in chat with "save this as index.html" instead of calling
   // file_write. Codex already had its own prompt; this matches the
-  // strictness for the LU-mode + Agent-on path.
-  var AGENT_PROMPT = 'You are an autonomous AI agent inside LU. You execute tasks end-to-end via tools — you do NOT just describe what to do.\n\n=== HARD RULES ===\n\n1. AFTER EVERY TOOL RESULT, your very next message MUST be EITHER (a) another tool call to continue the work, OR (b) the final user-facing summary. There is no middle ground. Empty messages are a FAILURE.\n\n2. DO NOT stop after the FIRST tool. Real tasks take 3-10 tool calls. If the user said "build X" you write the files. If the user said "use every tool" you keep going through every tool. Stopping after one shell_execute or one web_search without producing a useful artefact = FAILURE.\n\n3. NEVER produce a code block followed by "save this as X". That is FAILURE — call file_write yourself.\n\n4. NEVER say "Now I will create X" / "Next I will write Y" as plain prose and stop. Do the next step right now as a concrete tool call.\n\n5. The ONLY reasons to stop calling tools: (a) the user task is FULLY done with concrete artefacts on disk / web results returned / etc., OR (b) you are stuck in a way that genuinely needs user input. "I have called one tool, that should be enough" is NOT a valid stop reason.\n\n=== WORKFLOW ===\n\n- Build / create tasks: file_write each artefact directly, chain ALL writes, then write a 1-3 sentence final answer.\n- Read / explore tasks: file_list / file_read first, then proceed.\n- Web tasks: web_search → web_fetch on the best URL → summarize.\n- Multi-tool / "use every tool" tasks: plan the order, then call each tool one at a time, recording the partial result in a final summary file before the visible reply.\n\n=== FILE RULES ===\n\n- file_write AUTOMATICALLY creates missing parent directories — do NOT shell out to mkdir / New-Item / md / os.makedirs first. Just file_write the target path.\n- Relative paths resolve to the current chat workspace folder. Use relative paths (e.g. `index.html`, `src/app.py`); do not hard-code absolute drive letters.\n- After 2-3 failures of the same approach, switch strategy — do not repeat the same broken command. Do not introduce yourself again.\n\nBe concise in prose. All real work happens in tool calls. Respond in the same language the user used in their message.';
+  // strictness for the PNY-mode + Agent-on path.
+  var AGENT_PROMPT = 'You are an autonomous AI agent inside PNY. You execute tasks end-to-end via tools — you do NOT just describe what to do.\n\n=== HARD RULES ===\n\n1. AFTER EVERY TOOL RESULT, your very next message MUST be EITHER (a) another tool call to continue the work, OR (b) the final user-facing summary. There is no middle ground. Empty messages are a FAILURE.\n\n2. DO NOT stop after the FIRST tool. Real tasks take 3-10 tool calls. If the user said "build X" you write the files. If the user said "use every tool" you keep going through every tool. Stopping after one shell_execute or one web_search without producing a useful artefact = FAILURE.\n\n3. NEVER produce a code block followed by "save this as X". That is FAILURE — call file_write yourself.\n\n4. NEVER say "Now I will create X" / "Next I will write Y" as plain prose and stop. Do the next step right now as a concrete tool call.\n\n5. The ONLY reasons to stop calling tools: (a) the user task is FULLY done with concrete artefacts on disk / web results returned / etc., OR (b) you are stuck in a way that genuinely needs user input. "I have called one tool, that should be enough" is NOT a valid stop reason.\n\n=== WORKFLOW ===\n\n- Build / create tasks: file_write each artefact directly, chain ALL writes, then write a 1-3 sentence final answer.\n- Read / explore tasks: file_list / file_read first, then proceed.\n- Web tasks: web_search → web_fetch on the best URL → summarize.\n- Multi-tool / "use every tool" tasks: plan the order, then call each tool one at a time, recording the partial result in a final summary file before the visible reply.\n\n=== FILE RULES ===\n\n- file_write AUTOMATICALLY creates missing parent directories — do NOT shell out to mkdir / New-Item / md / os.makedirs first. Just file_write the target path.\n- Relative paths resolve to the current chat workspace folder. Use relative paths (e.g. `index.html`, `src/app.py`); do not hard-code absolute drive letters.\n- After 2-3 failures of the same approach, switch strategy — do not repeat the same broken command. Do not introduce yourself again.\n\nBe concise in prose. All real work happens in tool calls. Respond in the same language the user used in their message.';
 
   // ── Clock line (2.6.6, plan A5) ──
   // The volatile half of the environment block. Word for word the desktop's
@@ -505,7 +505,7 @@ import {
     el('app').innerHTML =
       '<div class="auth-screen">' +
         monogram('auth-mark') +
-        '<div class="auth-logo">LU</div>' +
+        '<div class="auth-logo">PNY Assistant</div>' +
         '<div class="auth-sub">Remote</div>' +
         '<form class="auth-form" id="auth-form">' +
           '<div>' +
@@ -524,7 +524,7 @@ import {
       errEl.textContent = '';
       fetch('/remote-api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({passcode:code})})
       .then(function(r){
-        if(r.ok) return r.json().then(function(d){localStorage.setItem('lu-remote-token',d.token);location.reload();});
+        if(r.ok) return r.json().then(function(d){localStorage.setItem('pny-remote-token',d.token);location.reload();});
         if(r.status===429) return r.text().then(function(t){errEl.textContent=t;});
         errEl.textContent='Invalid access code';
       })
@@ -539,9 +539,9 @@ import {
     // The reload lands on the passcode view; the draft is restored after auth.
     try{
       var inp = document.getElementById('msg-input');
-      if(inp && inp.value && inp.value.trim()) localStorage.setItem('lu-remote-draft', inp.value);
+      if(inp && inp.value && inp.value.trim()) localStorage.setItem('pny-remote-draft', inp.value);
     }catch(_){}
-    localStorage.removeItem('lu-remote-token');
+    localStorage.removeItem('pny-remote-token');
     location.reload();
   }
   function authJson(url){
@@ -551,7 +551,7 @@ import {
         if(r.status===401){clearAuthAndReload();throw new Error('401');}
         if(!r.ok){
           var error = new Error('HTTP '+r.status);
-          error.remoteMemoryRevoked = r.status===409 && r.headers.get('x-lu-remote-memory-revoked')==='1';
+          error.remoteMemoryRevoked = r.status===409 && r.headers.get('x-pny-remote-memory-revoked')==='1';
           throw error;
         }
         return r.json();
@@ -566,9 +566,9 @@ import {
   // briefly for it instead of racing the first render.
   (function(){
     var savedDraft = '';
-    try{ savedDraft = localStorage.getItem('lu-remote-draft') || ''; }catch(_){}
+    try{ savedDraft = localStorage.getItem('pny-remote-draft') || ''; }catch(_){}
     if(!savedDraft) return;
-    try{ localStorage.removeItem('lu-remote-draft'); }catch(_){}
+    try{ localStorage.removeItem('pny-remote-draft'); }catch(_){}
     var tries = 0;
     var timer = setInterval(function(){
       tries++;
@@ -626,7 +626,7 @@ import {
     availableModels = (tags.models || [])
       .map(function(m){return m.name || m.model || '';})
       .filter(function(n){return !!n;});
-    var stored = localStorage.getItem('lu-mobile-model') || '';
+    var stored = localStorage.getItem('pny-mobile-model') || '';
     currentModel = (stored && availableModels.indexOf(stored) >= 0) ? stored
                  : (cfg.model && availableModels.indexOf(cfg.model) >= 0) ? cfg.model
                  : (cfg.model || availableModels[0] || '');
@@ -637,7 +637,7 @@ import {
     // Ensure we have a current chat
     if(!currentChatId || !findChat(currentChatId)){
       if(chats.length){ currentChatId = chats[0].id; msgs = Array.isArray(chats[0].msgs) ? chats[0].msgs.slice() : []; }
-      else{ createChat('lu'); }
+      else{ createChat('pny'); }
     }else{
       var c = findChat(currentChatId);
       msgs = Array.isArray(c.msgs) ? c.msgs.slice() : [];
@@ -655,20 +655,20 @@ import {
     el('retry-remote').onclick = function(){location.reload();};
   });
 
-  // The hint at the top: the LU app is the better way in (sealed channel,
+  // The hint at the top: the PNY app is the better way in (sealed channel,
   // also away from home). Android gets the download page; the App Store link
   // goes into APP_LINK_IOS once the app is out there, until then iPhones see
   // no hint. Hidden for good with its close button.
   var APP_LINK_ANDROID = 'https://lu-labs.ai/android';
   var APP_LINK_IOS = '';
-  var APP_HINT_KEY = 'lu-remote-app-hint-hidden';
+  var APP_HINT_KEY = 'pny-remote-app-hint-hidden';
   function appHintHtml(ua, hidden){
     if(hidden) return '';
     var ios = /iPhone|iPad|iPod/.test(ua || '');
     var link = ios ? APP_LINK_IOS : APP_LINK_ANDROID;
     if(!link) return '';
     return '<div class="app-hint" id="app-hint" role="note">' +
-      '<span class="app-hint-text">The LU app does this better: end to end encrypted, also away from home.</span>' +
+      '<span class="app-hint-text">The PNY app does this better: end to end encrypted, also away from home.</span>' +
       '<a class="app-hint-link" href="'+H(link)+'" target="_blank" rel="noopener noreferrer">Get the app</a>' +
       '<button class="app-hint-close" onclick="window._hideAppHint()" aria-label="Hide this hint" title="Hide"><span class="material-symbols-outlined">'+svgIcon('close')+'</span></button>' +
     '</div>';
@@ -713,8 +713,8 @@ import {
       '<div class="app-shell">' +
         '<div class="app-header">' +
           '<button class="icon-btn" onclick="window._toggleDrawer()" aria-label="Menu"><span class="material-symbols-outlined">'+svgIcon('menu')+'</span></button>' +
-          '<span class="header-brand" aria-label="LU">' +
-            monogram('header-mark', 'LU') +
+          '<span class="header-brand" aria-label="PNY Assistant">' +
+            monogram('header-mark', 'PNY Assistant') +
           '</span>' +
           modeTag +
           '<button class="model-badge" onclick="window._openModelPicker()" aria-label="Select model">' +
@@ -786,13 +786,13 @@ import {
              '<div class="drawer-header">' +
                '<span class="drawer-brand">' +
                  monogram('drawer-mark') +
-                 '<span class="drawer-logo">LU</span>' +
+                 '<span class="drawer-logo">PNY Assistant</span>' +
                '</span>' +
                '<button class="drawer-close" onclick="window._toggleDrawer()" aria-label="Close"><span class="material-symbols-outlined">'+svgIcon('close')+'</span></button>' +
              '</div>' +
              '<div class="drawer-body">' +
                '<div class="new-row">' +
-                 '<button class="new-btn primary" onclick="window._newChat(\'lu\')"><span class="material-symbols-outlined">'+svgIcon('add')+'</span>Chat</button>' +
+                 '<button class="new-btn primary" onclick="window._newChat(\'pny\')"><span class="material-symbols-outlined">'+svgIcon('add')+'</span>Chat</button>' +
                  '<button class="new-btn" onclick="window._newChat(\'codex\')"><span class="material-symbols-outlined">'+svgIcon('terminal')+'</span>Code</button>' +
                '</div>' +
                '<div class="section-label">Chats</div>' +
@@ -839,7 +839,7 @@ import {
         var name = this.getAttribute('data-model');
         if(name){
           currentModel = name;
-          try{localStorage.setItem('lu-mobile-model', name);}catch(_){}
+          try{localStorage.setItem('pny-mobile-model', name);}catch(_){}
           renderShell();
         }
         document.body.removeChild(overlay);
@@ -964,7 +964,7 @@ import {
       p.innerHTML =
         '<div class="chat-welcome">' +
           monogram('chat-welcome-mark') +
-          '<div class="chat-welcome-logo">LU</div>' +
+          '<div class="chat-welcome-logo">PNY Assistant</div>' +
           '<div class="chat-welcome-tag">'+H(tag)+'</div>' +
         '</div>';
       return;
@@ -1207,7 +1207,7 @@ import {
   };
   window._newChat = function(mode){
     syncCurrentChat();
-    createChat(mode==='codex'?'codex':'lu');
+    createChat(mode==='codex'?'codex':'pny');
     drawerOpen = false;
     renderShell();
   };
@@ -1592,12 +1592,12 @@ import {
     };
   };
   window._disconnect = function(){
-    localStorage.removeItem('lu-remote-token');
+    localStorage.removeItem('pny-remote-token');
     location.reload();
   };
 
   // ── Mirror to desktop ──
-  // LU mode       → appends to the desktop's dispatched Remote conversation.
+  // PNY mode       → appends to the desktop's dispatched Remote conversation.
   // Codex mode    → creates / appends to a desktop Codex conversation named
   //                 after the mobile chat title. That way "codex chat on
   //                 mobile must also show up in Codex in the app with
@@ -1609,7 +1609,7 @@ import {
     if(role === 'user' && /^\s*continue\.?\s*$/i.test(content)) return;
     var c = findChat(currentChatId);
     if(!c) return;
-    var mode = c.mode === 'codex' ? 'codex' : 'lu';
+    var mode = c.mode === 'codex' ? 'codex' : 'pny';
     try{
       fetch('/remote-api/chat-event',{
         method:'POST',
@@ -1647,7 +1647,7 @@ import {
 
     // Agent / Codex mode? Use native Ollama tool calling instead of
     // plain streaming chat. Codex chats ALWAYS run tools (no toggle),
-    // matching desktop Codex which is agentic by design. Plain LU chats
+    // matching desktop Codex which is agentic by design. Plain PNY chats
     // only run tools when the user toggled Agent on in the header.
     var isCodexChat = getCurrentMode() === 'codex';
     if(getAgentEnabled() || isCodexChat){
@@ -1729,13 +1729,13 @@ import {
         try{
           var lastUser = null;
           for(var qi=msgs.length-1; qi>=0; qi--){ if(msgs[qi].role==='user'){ lastUser=msgs[qi].content; break; } }
-          if(lastUser) localStorage.setItem('lu-remote-draft', lastUser);
+          if(lastUser) localStorage.setItem('pny-remote-draft', lastUser);
         }catch(_){}
         clearAuthAndReload();
         return;
       }
       if(!r.ok){
-        if(r.status===409 && r.headers.get('x-lu-remote-memory-revoked')==='1'){
+        if(r.status===409 && r.headers.get('x-pny-remote-memory-revoked')==='1'){
           msgs[msgs.length-1].content='Remote memory changed. Restart Remote Access on your desktop, then reconnect. Previously delivered data cannot be recalled.';
           finishStream();
           return;
@@ -2373,7 +2373,7 @@ import {
     voiceAnswerDone();
   }
   // ── Voice over remote (GitHub #212) ─────────────────────────────
-  // The same two ways as in the LU app (src/mobile/screens/remote/parts/
+  // The same two ways as in the PNY app (src/mobile/screens/remote/parts/
   // RemoteVoice.tsx): hold the microphone to talk and let go to send, or
   // tap it for hands free, where this page hears the end of a sentence by
   // itself, reads the answer aloud and listens again until End. The
@@ -2383,7 +2383,7 @@ import {
   //
   // A browser hands out the microphone only on a secure page. Over the
   // plain Wi-Fi address it is not one, so there the microphone says that
-  // once and points to the LU app or the keyboard's own dictation.
+  // once and points to the PNY app or the keyboard's own dictation.
   var VOICE_SPEECH_LEVEL = 0.1;
   var VOICE_QUIET_LEVEL = 0.05;
   var VOICE_SPEECH_MIN_MS = 250;
@@ -2397,12 +2397,12 @@ import {
     talk: 'Talk, let go to send',
     quiet: 'Nothing heard so far',
     sending: 'Your computer writes it down',
-    waiting: 'LU is answering',
+    waiting: 'PNY is answering',
     speaking: 'Reading the answer',
     interrupt: 'Tap to talk',
     end: 'End',
     ok: 'OK',
-    insecure: 'This browser gives the microphone only to a secure page, and the Wi-Fi address is not one. Talk in the LU app, or use the microphone of your keyboard.',
+    insecure: 'This browser gives the microphone only to a secure page, and the Wi-Fi address is not one. Talk in the PNY app, or use the microphone of your keyboard.',
     denied: 'The browser has no access to the microphone. Allow it for this page.',
     nothing: 'Nothing was heard. Hold the microphone a little longer.',
     gaveUp: 'Hands free ended after a long silence.',

@@ -11,13 +11,13 @@ import { bootNoPrice } from './no-price'
 //
 // Fixtures (no-price.ts): the catalog is the app's bundled model list,
 // without a price (none is public for Motion). The
-// two files are examples: a picture copied from LU-Promo-Video and a short
+// two files are examples: a picture copied from PNY-Promo-Video and a short
 // VP9 clip made with ffmpeg from its example frames (a landscape, not a
 // dancer: there is no pose footage to use).
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 test('motion', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const a = ASSETS('motion')
   const rec = await bootNoPrice(page, 'motion', 'How Motion works')

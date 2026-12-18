@@ -24,7 +24,7 @@ export function backupWhen(at: number, now: number = Date.now()): string {
 export function backupFileName(count: number, now: number = Date.now()): string {
   const d = new Date(now)
   const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-  return `lu-chats-${day}-${count}.json`
+  return `pny-chats-${day}-${count}.json`
 }
 
 export type RestoreRead = { ok: true; conversations: Conversation[] } | { ok: false; reason: 'not-json' | 'no-chats' }
@@ -43,7 +43,7 @@ export function readBackupText(text: string): RestoreRead {
   }
 }
 
-/** Above this size a file gets the "keep LU open" line before it is read. */
+/** Above this size a file gets the "keep PNY open" line before it is read. */
 export const LARGE_FILE_BYTES = 25 * 1024 * 1024
 
 export function isLargeFile(bytes: number): boolean {
@@ -52,7 +52,7 @@ export function isLargeFile(bytes: number): boolean {
 
 /**
  * "Delete all" also throws away the unsent draft of Create: its words in
- * localStorage and its photos in IndexedDB, both under `lu-create-draft`.
+ * localStorage and its photos in IndexedDB, both under `pny-create-draft`.
  * The running draft writer of Create is told first, so it does not write the
  * old draft back; the two places are then emptied directly, which also covers
  * a session that never opened Create. Fails soft, a draft is a comfort.

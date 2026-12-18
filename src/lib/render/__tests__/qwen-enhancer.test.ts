@@ -184,20 +184,20 @@ describe('the answer becomes a prompt', () => {
 // Box run, 03.10.2026: "Prompt details" did not say who had rewritten.
 describe('the name the details give the writer', () => {
   it('an enhancer is named by its edition', () => {
-    expect(rewrittenByName('official', 'lu-cloud::glm-5.3')).toBe('Qwen enhancer')
+    expect(rewrittenByName('official', 'pny-cloud::glm-5.3')).toBe('Qwen enhancer')
     expect(rewrittenByName('unfiltered', null)).toBe('Qwen enhancer, No Filter')
   })
 
   it('the chat model is named by its own name, without the provider prefix', () => {
-    expect(rewrittenByName('chat', 'lu-cloud::glm-5.3')).toBe('glm-5.3')
+    expect(rewrittenByName('chat', 'pny-cloud::glm-5.3')).toBe('glm-5.3')
     expect(rewrittenByName('chat', 'llama3.1:8b')).toBe('llama3.1:8b')
   })
 
   // How-to recording 12.10.2026: the details showed the raw id of the model.
   it('the chat model is named as the picker names it', () => {
-    const models = [{ name: 'lu-cloud::moonshotai/Kimi-K2.6', displayName: 'Kimi K2.6' }]
-    expect(rewrittenByName('chat', 'lu-cloud::moonshotai/Kimi-K2.6', models)).toBe('Kimi K2.6')
+    const models = [{ name: 'pny-cloud::moonshotai/Kimi-K2.6', displayName: 'Kimi K2.6' }]
+    expect(rewrittenByName('chat', 'pny-cloud::moonshotai/Kimi-K2.6', models)).toBe('Kimi K2.6')
     // A model the list does not carry: the id without the path in front.
-    expect(rewrittenByName('chat', 'lu-cloud::vendor/Some-Model-24B', models)).toBe('Some-Model-24B')
+    expect(rewrittenByName('chat', 'pny-cloud::vendor/Some-Model-24B', models)).toBe('Some-Model-24B')
   })
 })

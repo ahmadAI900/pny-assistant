@@ -1,7 +1,7 @@
 /**
  * E7 Memory. Route /settings/memory, page, strand 2 (Agent and knowledge).
  *
- * What LU remembers: search, categories, the list, the learning switches,
+ * What PNY remembers: search, categories, the list, the learning switches,
  * sync with the account and export, import and delete. The store and the
  * sync are the desktop ones (stores/memoryStore, lib/memory-sync); this page
  * only lays them out for a phone.

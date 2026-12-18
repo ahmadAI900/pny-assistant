@@ -8,7 +8,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
  * got an answer from the local model. The entry has to read the same in every
  * state. The Rust side is stubbed for the Remote commands only.
  */
-const SHOTS = process.env.LU_REMOTE_SHOTS
+const SHOTS = process.env.PNY_REMOTE_SHOTS
 
 async function boot(page: Page, paired: boolean) {
   await page.addInitScript(tauriMockInit, { assistantReply: DEFAULT_ASSISTANT_REPLY, modelName: DEFAULT_MODEL_NAME, platform: 'windows' as const })
@@ -47,7 +47,7 @@ const remoteButton = (page: Page) => page.getByRole('button', { name: 'Remote', 
 
 async function expectEntry(page: Page) {
   await expect(page.getByTestId('remote-entry')).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Use LU from your phone' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Use PNY from your phone' })).toBeVisible()
   // No composer that would quietly answer from the local model.
   await expect(page.locator('textarea:visible')).toHaveCount(0)
 }

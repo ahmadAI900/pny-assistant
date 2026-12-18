@@ -1,7 +1,7 @@
 /**
  * The WAV the microphone path hands to whisper.
  *
- * The module's own header explains why LU encodes PCM by hand instead of using
+ * The module's own header explains why PNY encodes PCM by hand instead of using
  * MediaRecorder: a malformed blob is the "mic on but no text" bug. Nothing
  * tested the encoder itself.
  */

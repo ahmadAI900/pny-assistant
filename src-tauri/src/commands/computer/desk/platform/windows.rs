@@ -45,7 +45,7 @@ pub struct WindowsDesktop {
 
 impl WindowsDesktop {
     pub fn new(own_pid: u32) -> Self {
-        let worker = Worker::spawn("lu-computer", || unsafe {
+        let worker = Worker::spawn("pny-computer", || unsafe {
             // Per thread, so it does not depend on how the process was set up.
             SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         });
@@ -79,7 +79,7 @@ struct ProcessFacts {
 }
 
 /// What can be read about a process without any special right. A process
-/// that does not even allow that runs above LU and is treated as elevated.
+/// that does not even allow that runs above PNY and is treated as elevated.
 unsafe fn process_facts(pid: u32) -> ProcessFacts {
     let handle: HANDLE = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
     if handle.is_null() {
@@ -159,11 +159,11 @@ fn hwnd_of(id: u64) -> HWND {
 
 unsafe fn window_text(hwnd: HWND) -> String {
     let mut buffer = [0u16; 512];
-    // A window of LU itself is read without a message. GetWindowTextW sends
+    // A window of PNY itself is read without a message. GetWindowTextW sends
     // WM_GETTEXT to a window of the own process and waits for its thread, and
     // that thread may be the one waiting for this answer: the pause asks for
     // the window in front from the main thread, and the window in front can
-    // be LU's own question field. Both threads then wait for each other.
+    // be PNY's own question field. Both threads then wait for each other.
     let len = if window_pid(hwnd) == GetCurrentProcessId() {
         InternalGetWindowText(hwnd, buffer.as_mut_ptr(), buffer.len() as i32)
     } else {
@@ -229,10 +229,10 @@ unsafe fn is_run_dialog(hwnd: HWND, class: &str) -> bool {
 
 const WEBVIEW_HOST: &str = "msedgewebview2.exe";
 
-/// The interface of LU is drawn by a WebView process that LU starts. Its
+/// The interface of PNY is drawn by a WebView process that PNY starts. Its
 /// tooltips and drop down lists are top level windows of that process, not of
-/// LU itself, so they showed up in a look as windows of a foreign app (box,
-/// 07.10.2026). A WebView process below LU belongs to LU.
+/// PNY itself, so they showed up in a look as windows of a foreign app (box,
+/// 07.10.2026). A WebView process below PNY belongs to PNY.
 fn is_own_webview(pid: u32, own_pid: u32) -> bool {
     use crate::commands::install::pip::{descendants_of, process_parents};
     descendants_of(own_pid, &process_parents()).contains(&pid)
@@ -274,7 +274,7 @@ unsafe fn describe(hwnd: HWND, own_pid: u32, cache: &mut HashMap<u32, (AppIdenti
 /// as an ordinary or a blanked one here.
 const EXCLUDED_FROM_CAPTURE: u32 = 0x11;
 
-/// Does the system keep this window of LU out of screen captures? Only a
+/// Does the system keep this window of PNY out of screen captures? Only a
 /// window of the own process can be asked.
 unsafe fn excluded_from_capture(hwnd: HWND) -> bool {
     let mut affinity = 0u32;
@@ -347,7 +347,7 @@ unsafe fn move_pointer(x: i32, y: i32) -> PlatformResult<()> {
 
 /// `VK_NONAME`: a key no keyboard has and no program acts on. Windows still
 /// counts it as input, so the process that sent it may change the foreground
-/// window. LU used to tap Alt for this, which opens the menu bar in many
+/// window. PNY used to tap Alt for this, which opens the menu bar in many
 /// apps and can swallow the next key. The pattern is from Cua Driver
 /// (trycua/cua, MIT licence, `platform-windows/src/input/inject.rs`).
 const VK_NONAME: u16 = 0xFC;
@@ -361,7 +361,7 @@ unsafe fn tap_no_key() {
     SendInput(2, events.as_ptr(), std::mem::size_of::<INPUT>() as i32);
 }
 
-/// How often LU tries to bring a window to the front, and how long it waits
+/// How often PNY tries to bring a window to the front, and how long it waits
 /// each time for Windows to say the window is there.
 const FRONT_ATTEMPTS: usize = 3;
 const FRONT_WAIT: Duration = Duration::from_millis(150);
@@ -386,7 +386,7 @@ unsafe fn is_in_front(hwnd: HWND) -> bool {
 /// only makes the taskbar button flash. So this thread joins the input of
 /// the thread that has the foreground for the moment of the call, which
 /// makes the call count as coming from there. The second try adds a tap of
-/// a key that does nothing (`tap_no_key`), which makes LU the process with
+/// a key that does nothing (`tap_no_key`), which makes PNY the process with
 /// the last input. Nothing is believed until `GetForegroundWindow` names the
 /// window. Both steps follow Cua Driver (trycua/cua, MIT licence).
 unsafe fn bring_to_front(hwnd: HWND) -> PlatformResult<()> {
@@ -413,19 +413,19 @@ unsafe fn bring_to_front(hwnd: HWND) -> PlatformResult<()> {
             return Ok(());
         }
     }
-    Err(PlatformError::failed("Windows did not let LU bring that window to the front. Click the window once yourself, then try again."))
+    Err(PlatformError::failed("Windows did not let PNY bring that window to the front. Click the window once yourself, then try again."))
 }
 
-/// LU's own window has the foreground and is about to become the panel,
+/// PNY's own window has the foreground and is about to become the panel,
 /// which never takes the keyboard. Hand the foreground to the window right
-/// below it: the app the user was in before they typed into LU. Without
-/// this the panel stays the active window, and every key LU presses for the
-/// task would be for LU itself. Returns whether another window is in front
-/// afterwards. `panel` is the handle of LU's main window.
+/// below it: the app the user was in before they typed into PNY. Without
+/// this the panel stays the active window, and every key PNY presses for the
+/// task would be for PNY itself. Returns whether another window is in front
+/// afterwards. `panel` is the handle of PNY's main window.
 pub fn give_up_foreground(panel: usize) -> bool {
     unsafe {
         let own_pid = GetCurrentProcessId();
-        // Only the panel itself: a dialog of LU that is in front stays there.
+        // Only the panel itself: a dialog of PNY that is in front stays there.
         if GetForegroundWindow() != panel as HWND {
             return true;
         }
@@ -698,7 +698,7 @@ impl Desktop for WindowsDesktop {
                 ShowWindow(hwnd, SW_RESTORE);
             }
             if SetWindowPos(hwnd, std::ptr::null_mut(), rect.x, rect.y, rect.width, rect.height, SWP_NOZORDER | SWP_NOACTIVATE) == 0 {
-                return Err(PlatformError::failed("Windows did not let LU move that window."));
+                return Err(PlatformError::failed("Windows did not let PNY move that window."));
             }
             Ok(())
         })
@@ -757,16 +757,16 @@ mod tests {
         text.encode_utf16().chain(std::iter::once(0)).collect()
     }
 
-    /// The title of a window of LU itself is read while the thread that owns
+    /// The title of a window of PNY itself is read while the thread that owns
     /// the window is busy. With a message to that thread the read would wait
     /// for as long as the owner does, and the owner may be waiting for the
-    /// read (the pause from the interface while LU's own field is in front).
+    /// read (the pause from the interface while PNY's own field is in front).
     #[test]
     fn the_title_of_an_own_window_is_read_while_its_thread_is_busy() {
         let (window_tx, window_rx) = mpsc::channel::<usize>();
         let (release_tx, release_rx) = mpsc::channel::<()>();
         let owner = std::thread::spawn(move || unsafe {
-            let hwnd = CreateWindowExW(0, wide("STATIC").as_ptr(), wide("LU own window").as_ptr(), 0, 0, 0, 10, 10, std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null());
+            let hwnd = CreateWindowExW(0, wide("STATIC").as_ptr(), wide("PNY own window").as_ptr(), 0, 0, 0, 10, 10, std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null());
             window_tx.send(hwnd as usize).unwrap();
             // Busy: this thread handles no message until it is released.
             let _ = release_rx.recv();
@@ -784,6 +784,6 @@ mod tests {
         let title = title_rx.recv_timeout(Duration::from_secs(3));
         let _ = release_tx.send(());
         let _ = owner.join();
-        assert_eq!(title.expect("reading the title waited for the busy thread"), "LU own window");
+        assert_eq!(title.expect("reading the title waited for the busy thread"), "PNY own window");
     }
 }

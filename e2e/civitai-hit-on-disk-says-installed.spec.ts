@@ -83,7 +83,7 @@ test('a CivitAI hit already in its folder says Installed and offers no second do
     await expect(row(name).getByText('Installed', { exact: true })).toHaveCount(0)
   }
 
-  if (process.env.LU_SHOTS) await page.screenshot({ path: `${process.env.LU_SHOTS}/civitai-installed.png` })
+  if (process.env.PNY_SHOTS) await page.screenshot({ path: `${process.env.PNY_SHOTS}/civitai-installed.png` })
 
   // Each hit was asked about in the folder its download writes to.
   const checked = await page.evaluate(() => (window as unknown as { __CHECKED__: string[] }).__CHECKED__)

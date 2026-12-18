@@ -36,13 +36,13 @@ import { useSettingsStore } from '../../stores/settingsStore'
 import { useProviderStore } from '../../stores/providerStore'
 import { useDownloadStore } from '../../stores/downloadStore'
 import { useModelStore } from '../../stores/modelStore'
-import { detectProviderModelPath, luEngineDownloadDir, type PlannedDownload } from '../../api/discover'
+import { detectProviderModelPath, pnyEngineDownloadDir, type PlannedDownload } from '../../api/discover'
 import { startPlannedDownload } from '../../api/model-download'
 import { gbOf, imagePartFileName } from '../../lib/image-part'
 import { hfUrlToOllamaRef, hfUrlToLmStudioSubdir } from '../../lib/hf-to-provider'
 import { pullModelTauri, checkConnection as checkOllama } from '../../api/ollama'
 import { activateBuiltinModel, bundledToAIModels, isEmbeddingGgufName, listBundledModels } from '../../api/engine'
-import { LU_ENGINE_NAME } from '../../lib/engine-name'
+import { PNY_ENGINE_NAME } from '../../lib/engine-name'
 import { builtinModelNameFromPath } from '../../lib/builtin-model-identity'
 import { mayEnableFromWizard } from '../../lib/onboarding-provider-gate'
 import { syncOllamaBaseFromRust } from '../../lib/ollama-host-sync'
@@ -83,7 +83,7 @@ interface ModelsStepProps {
 interface InstalledChoice {
   id: string
   label: string
-  engine: 'ollama' | 'lu-engine'
+  engine: 'ollama' | 'pny-engine'
 }
 
 export function onboardingPlan(model: OnboardingModel): PlannedDownload[] {
@@ -166,7 +166,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
     // reuse the LM-Studio-style detection / user override.
     let destDir: string | null = null
     if (useBuiltinPath) {
-      destDir = await luEngineDownloadDir()
+      destDir = await pnyEngineDownloadDir()
       if (!destDir) {
         setDownloadError('Could not create the LU Engine model folder. Check app permissions and retry.')
         return
@@ -212,7 +212,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
 
           // Seed an entry in the download store so the existing onboarding
           // progress UI keeps working. Translation from PullProgress (Ollama)
-          // → DownloadProgress (LU) below.
+          // → DownloadProgress (PNY) below.
           dlStore.getState().setMeta(model.filename, model.downloadUrl, 'ollama')
           useDownloadStore.setState(s => ({
             downloads: {
@@ -309,7 +309,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
     }
     // Tell the rest of the app the model list changed — Model Manager,
     // Chat picker, etc. listen for this and re-fetch.
-    window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+    window.dispatchEvent(new CustomEvent('pny-models-refresh'))
     setStep('embeddings')
   }
 
@@ -375,7 +375,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
   // Die GGUFs der LU Engine stehen seit 3.0.9 mit in der Liste, aus derselben
   // Quelle wie Model Manager und Waehler (`list_bundled_models`, App-Ordner
   // plus der eigene Ordner aus Storage). Befund I1 auf der Box, r2 6545eac24:
-  // wer nur LU-Engine-Modelle hatte, sah hier nichts davon und bekam den
+  // wer nur PNY-Engine-Modelle hatte, sah hier nichts davon und bekam den
   // Starter angeboten, als haette er keins.
   const ollamaOffenbarUnerwuenscht = !mayEnableFromWizard(
     useProviderStore(s => s.providers.ollama),
@@ -402,7 +402,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
     const engineRows: Promise<InstalledChoice[]> = Promise.resolve()
       .then(() => listBundledModels())
       .then(models => bundledToAIModels(models.filter(m => !isEmbeddingGgufName(m.name)))
-        .map(m => ({ id: m.name, label: m.model, engine: 'lu-engine' as const })))
+        .map(m => ({ id: m.name, label: m.model, engine: 'pny-engine' as const })))
       .catch(() => [])
     Promise.all([ollamaRows, engineRows]).then(([ollama, engine]) => {
       if (!cancelled) setInstalledModels([...ollama, ...engine])
@@ -479,7 +479,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
     // Eine GGUF der LU Engine: die Wahl im Store reicht, denn
     // `modelStore.setActiveModel` startet die Engine auf `openai::<name>`
     // selbst um (derselbe Weg wie der Use-Knopf im Model Manager).
-    if (choice.engine === 'lu-engine') { setActiveModel(choice.id); return }
+    if (choice.engine === 'pny-engine') { setActiveModel(choice.id); return }
     // Der Guertel zum Hosentraeger oben: einschalten nur, wenn der Nutzer den
     // Anbieter nicht selbst ausgeschaltet hat. Beides zusammen ist EINE Regel,
     // gefragt an der Stelle, die anbietet, und an der, die schreibt.
@@ -509,7 +509,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
         </h2>
         <p className={`text-[0.7rem] ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
           {hatEigeneModelle
-            ? 'Choose the model LU should open with. You can switch anytime from the picker next to the message box.'
+            ? 'Choose the model PNY should open with. You can switch anytime from the picker next to the message box.'
             : 'One small model to get you running. You can browse and install more from the Models tab once you\'re in.'}
         </p>
       </div>
@@ -539,7 +539,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
                 >
                   <span className="min-w-0 flex flex-col">
                     <span className="t-mono truncate">{choice.label}</span>
-                    <span className={`t-micro ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>{choice.engine === 'lu-engine' ? LU_ENGINE_NAME : 'Ollama'}</span>
+                    <span className={`t-micro ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>{choice.engine === 'pny-engine' ? PNY_ENGINE_NAME : 'Ollama'}</span>
                   </span>
                   {gewaehlt ? (
                     <Check size={14} className="text-green-600 dark:text-green-400 shrink-0" />
@@ -678,7 +678,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
         {selectedModels.length > 0 && !isDownloading ? (
           <button
             onClick={handleDownloadSelected}
-            className="lu-primary flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[0.7rem] transition-all"
+            className="pny-primary flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[0.7rem] transition-all"
           >
             <Download size={14} /> Install {selectedModels.length} model{selectedModels.length > 1 ? 's' : ''}
           </button>

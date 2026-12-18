@@ -72,7 +72,7 @@ import { __resetRunStopsForTests, isRunStopped } from '../../lib/run-stop'
 import { stopAllBackgroundWork } from '../../lib/background-shutdown'
 import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 
 function controllableSSE() {
   let controller!: ReadableStreamDefaultController<Uint8Array>
@@ -120,7 +120,7 @@ beforeEach(() => {
     settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' },
   })
   useProviderStore.setState((s) => ({
-    providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } },
+    providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } },
   }))
   useModelStore.setState({ models: [], activeModel: MODEL })
 })

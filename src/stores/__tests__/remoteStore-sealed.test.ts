@@ -82,7 +82,7 @@ describe('Remote settings: rights for new phones, fingerprint and last seen', ()
   it('the list line names platform, version, fingerprint and last seen', () => {
     const now = 1_000_000_000_000
     expect(deviceDetails({ platform: 'android', app_version: '3.0.8', fingerprint: '3F2A 9C01', last_seen: now / 1000 - 120 }, now))
-      .toBe('android, LU 3.0.8, ID 3F2A 9C01, last seen 2 min ago')
+      .toBe('android, PNY 3.0.8, ID 3F2A 9C01, last seen 2 min ago')
     expect(deviceDetails({ platform: '', app_version: '', fingerprint: '', last_seen: 0 }, now)).toBe('last seen never')
   })
 })

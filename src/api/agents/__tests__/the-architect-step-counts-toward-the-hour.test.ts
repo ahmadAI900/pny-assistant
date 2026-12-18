@@ -10,7 +10,7 @@ vi.mock('../../providers', () => ({
   getProviderForModel: (name: string) => ({ provider: { chatWithTools }, modelId: name }),
 }))
 vi.mock('../../../lib/agent-core/credit-rates', () => ({
-  creditRatesOf: (m: string) => (m === 'lu-cloud::paid' ? { inputPerMillion: 1_000, outputPerMillion: 4_000 } : null),
+  creditRatesOf: (m: string) => (m === 'pny-cloud::paid' ? { inputPerMillion: 1_000, outputPerMillion: 4_000 } : null),
   billingOf: () => undefined,
 }))
 
@@ -25,7 +25,7 @@ beforeEach(() => {
 describe('the Architect plan step', () => {
   it('counts its credits toward the hour on a priced model', async () => {
     chatWithTools.mockResolvedValueOnce({ content: '## Plan', toolCalls: [], promptEvalCount: 20_000, evalCount: 1_000 })
-    await planWithArchitect({ model: 'lu-cloud::paid', userInstruction: 'x', workingDirectory: '/w' })
+    await planWithArchitect({ model: 'pny-cloud::paid', userInstruction: 'x', workingDirectory: '/w' })
     expect(hourCredits()).toBeCloseTo(24, 5) // 20k × 1000/M + 1k × 4000/M
   })
 

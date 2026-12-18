@@ -1,7 +1,7 @@
 //! The first frame of a clip as a small JPEG, for the gallery a paired phone
 //! sees (remote_create.rs, `gallery/{id}/thumb`).
 //!
-//! LU brings no ffmpeg of its own. It looks for one in this order:
+//! PNY brings no ffmpeg of its own. It looks for one in this order:
 //!
 //! 1. an `ffmpeg` on the PATH (the PATH of a terminal, finder_path.rs),
 //! 2. the ffmpeg that `imageio-ffmpeg` brings into the Mac's engine venvs

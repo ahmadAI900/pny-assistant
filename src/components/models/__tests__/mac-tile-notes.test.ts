@@ -28,14 +28,14 @@ function catalogueDescriptions(): string[] {
 
 describe('a description taken apart', () => {
   it('Qwen-Image 2.1: the licence and "experimental" are marks, the text is what the model is', () => {
-    const { text, notes } = splitTileNotes('Qwen-Image 2.1, quantized to 8-bit for the MLX image engine. Generates from a prompt and edits images from a prompt. Strong at text inside images. Research license, non-commercial use only. Experimental: not yet tested in LU.')
+    const { text, notes } = splitTileNotes('Qwen-Image 2.1, quantized to 8-bit for the MLX image engine. Generates from a prompt and edits images from a prompt. Strong at text inside images. Research license, non-commercial use only. Experimental: not yet tested in PNY.')
     expect(notes.map((n) => n.id)).toEqual(['non-commercial', 'experimental'])
     expect(notes.map((n) => n.label)).toEqual(['Non-commercial', 'Experimental'])
     expect(text).toBe('Qwen-Image 2.1, quantized to 8-bit for the MLX image engine. Generates from a prompt and edits images from a prompt. Strong at text inside images.')
   })
 
   it('LTX-2.5: the token is a mark', () => {
-    const { text, notes } = splitTileNotes('The newest LTX generation in 4-bit, with its text encoder in the download. Its repository asks for a free Hugging Face token. Experimental: not yet tested in LU.')
+    const { text, notes } = splitTileNotes('The newest LTX generation in 4-bit, with its text encoder in the download. Its repository asks for a free Hugging Face token. Experimental: not yet tested in PNY.')
     expect(notes.map((n) => n.label)).toEqual(['Needs a Hugging Face token', 'Experimental'])
     expect(text).toBe('The newest LTX generation in 4-bit, with its text encoder in the download.')
   })
@@ -55,12 +55,12 @@ describe('the catalogues in Rust', () => {
 
   it('were read', () => {
     expect(all.length).toBeGreaterThan(50)
-    expect(all.filter((d) => d.includes('Experimental: not yet tested in LU.')).length).toBeGreaterThan(20)
+    expect(all.filter((d) => d.includes('Experimental: not yet tested in PNY.')).length).toBeGreaterThan(20)
     expect(all.some((d) => d.includes('Research license, non-commercial use only.'))).toBe(true)
     expect(all.some((d) => d.includes('Its repository asks for a free Hugging Face token.'))).toBe(true)
   })
 
-  it('the Qwen-Image 2.1 packs have run in LU and are no longer marked experimental', () => {
+  it('the Qwen-Image 2.1 packs have run in PNY and are no longer marked experimental', () => {
     // Real runs, 09.10.2026: text to image and edit on 4-bit, 8-bit and Turbo.
     const qwen = (bits: string) => all.filter((d) => d.startsWith(`Qwen-Image 2.1, quantized to ${bits} for the MLX image engine.`))
     expect(qwen('4-bit')).toHaveLength(1)

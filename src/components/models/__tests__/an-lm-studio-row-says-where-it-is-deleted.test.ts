@@ -3,7 +3,7 @@
  *
  * Discord 2026-09-28: "DELETE BUTTON pls", with three chat rows that
  * had Bench and Details and no bin. They were LM Studio models. LM Studio has
- * no delete in its API or in `lms` and names no file, so LU cannot delete
+ * no delete in its API or in `lms` and names no file, so PNY cannot delete
  * them without guessing. The owner decided on 2026-10-01 that the row says where
  * the model is deleted. Details also asked Ollama about these rows and then
  * showed nothing at all.
@@ -75,17 +75,17 @@ vi.mock('../../../api/engine', async () => {
 const { ModelManager } = await import('../ModelManager')
 const { useModelStore } = await import('../../../stores/modelStore')
 const { useProviderStore } = await import('../../../stores/providerStore')
-const { __resetLuEngineSwapLockForTests } = await import('../../../api/lu-engine-swap-lock')
+const { __resetPnyEngineSwapLockForTests } = await import('../../../api/pny-engine-swap-lock')
 const { displayModelName } = await import('../../../api/providers/model-name')
 
-const LU = 'openai::Phi-4-mini-instruct-Q4_K_M'
+const PNY = 'openai::Phi-4-mini-instruct-Q4_K_M'
 const LMS = 'openai::gemma-3n-e4b'
 const ROUTER = 'openai::meta-llama/llama-3.3-70b-instruct'
 const OLLAMA = 'llama3.2:3b'
 
 function installedList(providerName = 'LM Studio') {
   return [
-    { name: LU, model: 'Phi-4-mini-instruct-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' },
+    { name: PNY, model: 'Phi-4-mini-instruct-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' },
     { name: LMS, model: 'gemma-3n-e4b', size: 1, type: 'text', provider: 'openai', providerName },
     { name: ROUTER, model: 'meta-llama/llama-3.3-70b-instruct', size: 1, type: 'text', provider: 'openai', providerName: 'OpenRouter' },
     { name: OLLAMA, model: OLLAMA, size: 1, type: 'text', provider: 'ollama', providerName: 'Ollama' },
@@ -98,7 +98,7 @@ async function openInstalled(providerName?: string) {
   fireEvent.click(screen.getByText('Installed'))
   await act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve() })
   await act(async () => {
-    useModelStore.setState({ models: installedList(providerName), activeModel: LU })
+    useModelStore.setState({ models: installedList(providerName), activeModel: PNY })
     await Promise.resolve()
   })
 }
@@ -107,8 +107,8 @@ function row(name: string): HTMLElement {
   const el = document.querySelector(`span[title="${displayModelName(name)}"]`)
   if (!el) throw new Error(`no row for ${name}`)
   // The row is found by its surface: the corner radius it spells out in the
-  // classic face, the house surface `.lu-tile` in the Mac face.
-  const surface = el.closest(face.name === 'mac' ? '.lu-tile' : 'div[class*="rounded-lg"]')
+  // classic face, the house surface `.pny-tile` in the Mac face.
+  const surface = el.closest(face.name === 'mac' ? '.pny-tile' : 'div[class*="rounded-lg"]')
   if (!surface) throw new Error(`no row surface for ${name} in the ${face.name} face`)
   return surface as HTMLElement
 }
@@ -116,14 +116,14 @@ const detailsOf = (name: string) => row(name).querySelector('button[title^="Deta
 
 beforeEach(() => {
   showModel.mockClear()
-  __resetLuEngineSwapLockForTests()
+  __resetPnyEngineSwapLockForTests()
   useProviderStore.getState().resetProvidersToDefaults()
   useProviderStore.getState().setProviderConfig('openai', {
     enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
   })
-  useModelStore.setState({ models: installedList(), activeModel: LU, categoryFilter: 'text' })
+  useModelStore.setState({ models: installedList(), activeModel: PNY, categoryFilter: 'text' })
 })
-afterEach(() => { cleanup(); __resetLuEngineSwapLockForTests() })
+afterEach(() => { cleanup(); __resetPnyEngineSwapLockForTests() })
 
 describe.each(['classic', 'mac'] as const)('Fassung %s', (fassung) => {
   beforeEach(() => { face.name = fassung })
@@ -155,7 +155,7 @@ describe.each(['classic', 'mac'] as const)('Fassung %s', (fassung) => {
     it('a cloud row and an LU Engine row get no such line', async () => {
       await openInstalled()
       expect(detailsOf(ROUTER).title).toBe('Details')
-      expect(detailsOf(LU).title).toBe('Details')
+      expect(detailsOf(PNY).title).toBe('Details')
     })
   })
 })

@@ -37,7 +37,7 @@ describe('backupWhen', () => {
 
 describe('backupFileName', () => {
   it('carries the day and the number of chats', () => {
-    expect(backupFileName(42, new Date(2026, 9, 8).getTime())).toBe('lu-chats-2026-10-08-42.json')
+    expect(backupFileName(42, new Date(2026, 9, 8).getTime())).toBe('pny-chats-2026-10-08-42.json')
   })
 })
 
@@ -133,7 +133,7 @@ describe('"Delete all" and the draft of Create', () => {
   it('removes the words of the draft under its one key, and survives a storage that throws', async () => {
     const removed: string[] = []
     await forgetCreateDraftEverywhere({ removeItem: (key) => void removed.push(key) })
-    expect(removed).toEqual(['lu-create-draft'])
+    expect(removed).toEqual(['pny-create-draft'])
     await expect(
       forgetCreateDraftEverywhere({
         removeItem: () => {
@@ -145,7 +145,7 @@ describe('"Delete all" and the draft of Create', () => {
 })
 
 describe('backupNote (M8): the page only names a place it knows', () => {
-  const name = 'lu-chats-2026-10-08-3.json'
+  const name = 'pny-chats-2026-10-08-3.json'
 
   it('a file written through the save dialog is in the folder the user picked', () => {
     const note = backupNote({ how: 'save', saved: true, via: 'native' }, 3, name)

@@ -10,7 +10,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
  * hidden tool pairs, and after a restart. Code offers no branch: a copy of the
  * talk would not copy the files it changed.
  *
- * Run: LU_E2E_PORT=5405 npx playwright test e2e/chat-branch-every-mode.spec.ts
+ * Run: PNY_E2E_PORT=5405 npx playwright test e2e/chat-branch-every-mode.spec.ts
  */
 const CONV = 'seeded-branch'
 const now = Date.now()
@@ -27,7 +27,7 @@ async function boot(page: Page, agent: boolean) {
     msg('u1', 'user', 'Q1 first'), ...(agent ? tools(1) : []), msg('a1', 'assistant', 'A1 middle answer'),
     msg('u2', 'user', 'Q2 second'), ...(agent ? tools(2) : []), msg('a2', 'assistant', 'A2 last answer'),
   ]
-  const seed = JSON.stringify({ state: { conversations: [{ id: CONV, title: 'Story', messages, model: DEFAULT_MODEL_NAME, systemPrompt: '', mode: 'lu', createdAt: now, updatedAt: now }], activeConversationId: CONV }, version: 0 })
+  const seed = JSON.stringify({ state: { conversations: [{ id: CONV, title: 'Story', messages, model: DEFAULT_MODEL_NAME, systemPrompt: '', mode: 'pny', createdAt: now, updatedAt: now }], activeConversationId: CONV }, version: 0 })
   await page.addInitScript((raw: string) => {
     if (sessionStorage.getItem('e2e-seeded')) return
     sessionStorage.setItem('e2e-seeded', '1')
@@ -43,7 +43,7 @@ const bubble = (page: Page, text: string) => said(page, text).first().locator('x
 interface Stored { id: string; title: string; model: string; messages: { id: string; content: string; tool_calls?: { id: string }[]; tool_call_id?: string }[] }
 const stored = (page: Page) => page.evaluate(async () => {
   const raw: string | null = await new Promise((res) => {
-    const req = indexedDB.open('locally-uncensored-store', 1)
+    const req = indexedDB.open('pny-assistant-store', 1)
     req.onsuccess = () => {
       const r = req.result.transaction('kv', 'readonly').objectStore('kv').get('chat-conversations')
       r.onsuccess = () => res(typeof r.result === 'string' ? r.result : null)

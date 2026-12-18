@@ -68,7 +68,7 @@ vi.mock('../agent-context', () => ({
 
 vi.mock('../comfyui-ws', () => ({
   comfyWS: { on: () => () => {}, connect: () => Promise.resolve(), connected: false },
-  CLIENT_ID: 'lu-test-client',
+  CLIENT_ID: 'pny-test-client',
 }))
 
 import {
@@ -173,7 +173,7 @@ describe('two cards, chat and ComfyUI apart', () => {
     expect(callsTo('kv_slot_action')).toHaveLength(0)
   })
 
-  it('LM Studio, whose card LU cannot pick, still makes room', async () => {
+  it('LM Studio, whose card PNY cannot pick, still makes room', async () => {
     roles(CHAT_CARD, VIDEO_CARD)
     backendCall.mockImplementation(async (cmd: unknown) => {
       if (cmd === 'get_comfy_gpu_status') return gpuStatus

@@ -17,18 +17,18 @@
 # Name der Rust-Bibliothek (Cargo.toml, [lib] name). Steht in Modulpfaden von
 # Protokollzeilen, in Symbolnamen und im Dateinamen der Android-Bibliothek.
 # Umbenennen waere ein Eingriff in den Desktop.
-locally_uncensored_lib
+pny_assistant_lib
 
 # Paketname der Android-App. Bleibt, weil 3.0.7 die alte App 2.6.6 ueberspielt.
 # Steht als Kennung in der Tauri-Konfiguration, in JNI-Namen (mit Unterstrich),
 # im Dex (mit Schraegstrich) und im Manifest.
-purpledoubled[._/]locallyuncensored
+purpledoubled[._/]pnyassistant
 
 # Name des Cargo-Pakets (Cargo.toml, [package] name). Tauri legt ihn als
 # crate_name direkt hinter die Beschreibung des Pakets in das Programm. Die
 # App zeigt ihn nirgends und sendet ihn nirgendwohin.
-(?<=Private, local AI chat & image/video generation)locally-uncensored
+(?<=Private, local AI chat & image/video generation)pny-assistant
 
-# Name des Android-Themes in den Ressourcen (Theme.locally_uncensored). Ein
+# Name des Android-Themes in den Ressourcen (Theme.pny_assistant). Ein
 # Bezeichner in der Ressourcentabelle, kein Text.
-Theme\.locally_uncensored
+Theme\.pny_assistant

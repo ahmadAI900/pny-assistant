@@ -125,7 +125,7 @@ describe('ein Absturz nach dem Startfenster erreicht die Oberflaeche', () => {
   })
 
   it('ein Start, der hochkommt, meldet nie einen Absturz', async () => {
-    // Der adoptierte Waise: LU haelt keinen Prozess, also ist `exited` wahr,
+    // Der adoptierte Waise: PNY haelt keinen Prozess, also ist `exited` wahr,
     // obwohl auf dem Port ein einwandfreies ComfyUI antwortet. Ohne die
     // Statusfrage vor der Meldung faerbt das Panel hier rot. Und ohne diesen
     // Test ist der Test darueber auch mit "melde immer" zufrieden.
@@ -138,7 +138,7 @@ describe('ein Absturz nach dem Startfenster erreicht die Oberflaeche', () => {
   })
 
   it('ein Stop erfindet keinen Absturz aus der Ausgabe des vorigen Laufs', async () => {
-    // Nach einem Stop haelt LU keinen Prozess mehr, `exited` ist wahr, und der
+    // Nach einem Stop haelt PNY keinen Prozess mehr, `exited` ist wahr, und der
     // Ringpuffer traegt noch die Zeilen des Laufs, der gerade beendet wurde
     // (geleert wird er erst beim naechsten Start). Ein Beobachter, den der
     // Stop nicht abloest, meldet die als frischen Absturz. Der Restart-Knopf

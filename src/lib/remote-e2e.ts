@@ -6,9 +6,9 @@
  * Wi-Fi by itself, the way "anywhere" starts it (hooks/useRemoteAnywhere.ts);
  * Rust then fixes the code, writes the pairing link and accepts the phones.
  * New chats are shared with the phone, so a device test finds them. With
- * `tunnel: true` (LU_E2E_REMOTE_TUNNEL=1) "reach this computer from anywhere"
+ * `tunnel: true` (PNY_E2E_REMOTE_TUNNEL=1) "reach this computer from anywhere"
  * goes on as well and the tunnel starts, as the real setting does it. With
- * `approvals: "ask"` (LU_E2E_REMOTE_APPROVALS=ask) the desktop asks before
+ * `approvals: "ask"` (PNY_E2E_REMOTE_APPROVALS=ask) the desktop asks before
  * shell commands and file writes (lib/remote-e2e-approvals.ts).
  */
 import { backendCall, isTauri } from '../api/backend'

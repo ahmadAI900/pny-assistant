@@ -145,7 +145,7 @@ export function SwapFramePicker({ max, onCount }: { max: number; onCount: (peopl
             className="absolute grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
             style={{ left: `${f.mark.x * 100}%`, top: `${f.mark.y * 100}%` }}
           >
-            <span className="grid h-[19px] w-[19px] place-items-center rounded-full bg-lu-accent hub-fs-12 font-semibold text-gray-900 shadow-[0_0_0_1.5px_rgba(255,255,255,0.95),0_1px_6px_rgba(0,0,0,0.45)] max-[520px]:h-[23px] max-[520px]:w-[23px]">{i + 1}</span>
+            <span className="grid h-[19px] w-[19px] place-items-center rounded-full bg-pny-accent hub-fs-12 font-semibold text-gray-900 shadow-[0_0_0_1.5px_rgba(255,255,255,0.95),0_1px_6px_rgba(0,0,0,0.45)] max-[520px]:h-[23px] max-[520px]:w-[23px]">{i + 1}</span>
           </button>
         ))}
       </div>
@@ -159,7 +159,7 @@ export function SwapFramePicker({ max, onCount }: { max: number; onCount: (peopl
 }
 
 const QUIET_BUTTON = 't-control inline-flex h-11 shrink-0 items-center gap-1.5 rounded-[var(--radius-control)] border border-white/[0.1] px-3 text-gray-300 hover:border-white/20 hover:text-gray-100 disabled:opacity-40'
-const PRIMARY_BUTTON = 'lu-primary t-control inline-flex h-11 shrink-0 items-center gap-1.5 rounded-[var(--radius-control)] px-4 font-medium disabled:opacity-40'
+const PRIMARY_BUTTON = 'pny-primary t-control inline-flex h-11 shrink-0 items-center gap-1.5 rounded-[var(--radius-control)] px-4 font-medium disabled:opacity-40'
 
 /** Build, check, confirm the frame. Stands below the consent box. */
 export function SwapFrameBuild({ model }: { model: string }) {
@@ -227,7 +227,7 @@ export function SwapFrameBuild({ model }: { model: string }) {
       <div className="flex w-full items-center gap-2 rounded-lg border border-white/[0.08] px-2 py-1.5" data-swap-built="confirmed">
         <img src={current.url} alt="New first frame" className="h-10 w-10 shrink-0 rounded-md object-cover" />
         <span className="flex min-w-0 flex-1 items-center gap-1.5 t-body text-gray-200">
-          <Check size={14} className="shrink-0 text-lu-accent" /> First frame ready. Create starts the video.
+          <Check size={14} className="shrink-0 text-pny-accent" /> First frame ready. Create starts the video.
         </span>
         <button type="button" disabled={isGenerating} onClick={() => setBuilt({ ...current, confirmed: false })}
           className="t-control h-11 shrink-0 rounded-md px-2 text-gray-500 hover:text-gray-200 disabled:opacity-40">

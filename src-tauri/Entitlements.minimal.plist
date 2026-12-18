@@ -3,7 +3,7 @@
 <!--
   CANDIDATE, not in use. tauri.conf.json points at Entitlements.plist.
 
-  The smallest set a Developer ID build of LU is expected to need: the
+  The smallest set a Developer ID build of PNY is expected to need: the
   microphone, and no Hardened Runtime exception at all. Apple runs extra
   Gatekeeper checks on programs that disable library validation, and asks for
   only the entitlements an app cannot work without, so this is where the

@@ -2,7 +2,7 @@
  * An hour into an agent run, the cloud token ages out. The run must not.
  *
  * Review 2026-08-14. LU Cloud's bearer is a Supabase access token with a life
- * of about an hour, and LuCloudProvider.delegate() calls getAccessToken()
+ * of about an hour, and PnyCloudProvider.delegate() calls getAccessToken()
  * afresh on every single call, so the retry IS the refresh. The 4xx guard
  * classified 401 as terminal, which threw that away: the run ended at the
  * first refusal, and the user, who is signed in and watching, read
@@ -23,7 +23,7 @@ import { dirname, resolve } from 'node:path'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const read = (rel: string) => readFileSync(resolve(here, rel), 'utf8')
-const provider = read('../../api/providers/lu-cloud-provider.ts')
+const provider = read('../../api/providers/pny-cloud-provider.ts')
 const agent = read('../useAgentChat.ts')
 const chat = read('../useChat.ts')
 const jobs = read('../../api/cloud/jobs.ts')
@@ -40,7 +40,7 @@ describe('the retry is the refresh', () => {
   })
 
   it('no session at all is tagged apart, that one no retry can fix', () => {
-    expect(provider).toContain("'lu-cloud', 'signed_out', 401")
+    expect(provider).toContain("'pny-cloud', 'signed_out', 401")
   })
 })
 

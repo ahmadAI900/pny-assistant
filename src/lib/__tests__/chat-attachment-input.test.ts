@@ -25,7 +25,7 @@ describe('chat image attachments by number (A12)', () => {
     for (const s of ['attachment 1', 'Attachment #1', 'attachment:1', 'att 1', 'Anhang 1', ' attachment1 ']) {
       expect(parseAttachmentNumber(s)).toBe(1)
     }
-    for (const s of ['attachment 0', 'image.png', 'attachment', 'LU_00001_.png']) {
+    for (const s of ['attachment 0', 'image.png', 'attachment', 'PNY_00001_.png']) {
       expect(parseAttachmentNumber(s)).toBeNull()
     }
   })
@@ -34,15 +34,15 @@ describe('chat image attachments by number (A12)', () => {
     const all = chatImageAttachments(messages)
     expect(pickAttachment('attachment 1', all)).toMatchObject({ entry: { number: 1 } })
     expect(pickAttachment('C:\\Users\\x\\IMAGE.PNG', all)).toMatchObject({ entry: { number: 3 } })
-    expect(pickAttachment('LU_00001_.png', all)).toBeNull()
+    expect(pickAttachment('PNY_00001_.png', all)).toBeNull()
     expect(pickAttachment('attachment 4', all)).toMatchObject({ error: expect.stringContaining('3 attached images') })
     expect(pickAttachment('attachment 1', [])).toMatchObject({ error: expect.stringContaining('No image is attached') })
   })
 
   it('names the upload so two chats do not overwrite each other', () => {
     const [e] = chatImageAttachments(messages)
-    expect(stagedAttachmentName(e, 'abcdef0123456789')).toBe('lu-chat-abcdef012345-cat.png')
-    expect(stagedAttachmentName({ ...e, name: 'my photo (1).jpg' }, 'x')).toBe('lu-chat-x-my_photo_1_.jpg')
+    expect(stagedAttachmentName(e, 'abcdef0123456789')).toBe('pny-chat-abcdef012345-cat.png')
+    expect(stagedAttachmentName({ ...e, name: 'my photo (1).jpg' }, 'x')).toBe('pny-chat-x-my_photo_1_.jpg')
   })
 
   it('does not send a customer away from an edit that works', () => {

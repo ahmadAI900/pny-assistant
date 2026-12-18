@@ -73,7 +73,7 @@ describe('the one classification', () => {
   it('never lets a LAN openai slot speak for another provider', () => {
     slotPointsAt('http://127.0.0.1:8080/v1', true)
     expect(sendsToALanBackend('openai', null)).toBe(true)
-    expect(sendsToALanBackend('lu-cloud', null)).toBe(false)
+    expect(sendsToALanBackend('pny-cloud', null)).toBe(false)
     expect(sendsToALanBackend('anthropic', null)).toBe(false)
   })
 })
@@ -103,9 +103,9 @@ describe('the budget follows it', () => {
     slotPointsAt('http://127.0.0.1:8080/v1', true)
     expect(
       effectiveSendWindow({
-        providerId: 'lu-cloud',
+        providerId: 'pny-cloud',
         modelWindow: LOCAL_MODEL_WINDOW,
-        localBackend: sendsToALanBackend('lu-cloud', null),
+        localBackend: sendsToALanBackend('pny-cloud', null),
       }),
     ).toBe(DEFAULT_SEND_WINDOW_TOKENS)
   })
@@ -113,7 +113,7 @@ describe('the budget follows it', () => {
   it('says so in the cost question itself', () => {
     expect(isPaidProvider('openai')).toBe(true)
     expect(isPaidProvider('openai', true)).toBe(false)
-    expect(isPaidProvider('lu-cloud', true)).toBe(false)
+    expect(isPaidProvider('pny-cloud', true)).toBe(false)
     // Nothing passed is the pre-3.0.0 answer, so no caller that was never
     // touched can change behaviour by accident.
     expect(isPaidProvider('openai', undefined)).toBe(true)

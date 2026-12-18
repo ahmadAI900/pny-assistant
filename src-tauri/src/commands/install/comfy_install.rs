@@ -149,13 +149,13 @@ pub(crate) fn existing_target_refusal(dir: &Path, verdict: ExistingTarget) -> St
         ExistingTarget::ComfyCheckout => String::new(),
         ExistingTarget::ForeignOrIncompleteRepo => format!(
             "{} is a git repository, but it is not a ComfyUI checkout (no main.py). \
-             LU will not install into it — pick an empty folder, or delete this one \
+             PNY will not install into it — pick an empty folder, or delete this one \
              first if it is a failed download.",
             dir.display()
         ),
         ExistingTarget::NotARepo => format!(
             "{} already exists and is not a ComfyUI checkout. git refuses to clone \
-             into a non-empty folder, and LU will not install on top of files it did \
+             into a non-empty folder, and PNY will not install on top of files it did \
              not put there. Pick an empty folder, or move this one aside and retry.",
             dir.display()
         ),
@@ -229,7 +229,7 @@ pub fn install_comfyui(
     // progress card before re-firing `install_comfyui`. The ComfyUI carcass
     // bug (P14) was caused by skipping this check: pip got fed the Microsoft
     // Store stub `python.exe`, which exit-1'd, leaving a half-cloned
-    // ComfyUI dir on disk that LU then mistakenly detected as "installed".
+    // ComfyUI dir on disk that PNY then mistakenly detected as "installed".
     let python_bin = state.python_bin.lock().unwrap().clone();
     if python_bin.is_empty() || !crate::python::is_real_python(&python_bin) {
         // Reset install state so the frontend's polling sees the error
@@ -269,7 +269,7 @@ pub fn install_comfyui(
         };
 
         // Set when `pip install -r requirements.txt` failed and the run carried
-        // on with the packages LU knows about. Folder plus reason, so the live
+        // on with the packages PNY knows about. Folder plus reason, so the live
         // log line and the line the finished run leaves behind agree (A15).
         let mut requirements_fallback: Option<(String, &'static str)> = None;
 
@@ -280,7 +280,7 @@ pub fn install_comfyui(
             return;
         }
 
-        // Runde 6, F12: a crash mid Repair can leave a `venv.lu-old-*` sibling
+        // Runde 6, F12: a crash mid Repair can leave a `venv.pny-old-*` sibling
         // and no usable `venv` behind (see venv.rs's own doc). This used to be
         // adopted back only when the customer next pressed Repair; pressing
         // Install instead (a target directory that already has a ComfyUI
@@ -322,7 +322,7 @@ pub fn install_comfyui(
         println!("[Install] Cloning ComfyUI to {:?}", target_dir);
         update("downloading", "Step 1/4: Downloading ComfyUI repository...");
 
-        // 3.0.9: the release LU tested (comfy_pin.rs), not whatever master
+        // 3.0.9: the release PNY tested (comfy_pin.rs), not whatever master
         // is at this minute. Full history, so a later pin is a local move.
         // 314-PINS: whether the folder was there before the clone, so a clone
         // refused below removes only what the clone itself created.
@@ -413,8 +413,8 @@ pub fn install_comfyui(
             // The marker that lets Update keep exactly this folder on the pin
             // later on, and nothing the customer brought along. Not fatal:
             // an unmarked install still works, it updates the old way.
-            if let Err(e) = super::comfy_pin::mark_lu_installed(&target_dir) {
-                println!("[Install] Could not mark the ComfyUI as installed by LU: {e}");
+            if let Err(e) = super::comfy_pin::mark_pny_installed(&target_dir) {
+                println!("[Install] Could not mark the ComfyUI as installed by PNY: {e}");
             }
         } else {
             let mut stderr = String::new();
@@ -438,10 +438,10 @@ pub fn install_comfyui(
                     update("cancelled", "Install cancelled.");
                     return;
                 }
-                // A ComfyUI LU cloned earlier sits on a tag without a branch,
+                // A ComfyUI PNY cloned earlier sits on a tag without a branch,
                 // so a pull has nothing to update: it is set to the pin
                 // instead. Everything else keeps the pull it always got.
-                if super::comfy_pin::is_lu_installed(&target_dir) {
+                if super::comfy_pin::is_pny_installed(&target_dir) {
                     let tag = super::comfy_pin::COMFYUI_PINNED_TAG;
                     update("installing", &format!("ComfyUI already exists, setting it to the tested release {tag}..."));
                     match super::comfy_pin::checkout_pinned_tag(&target_dir, super::comfy_pin::COMFYUI_PIN, true) {
@@ -559,7 +559,7 @@ pub fn install_comfyui(
             // left THIS branch with no check at all, a regression against
             // Runde 2 and literally the Reddit reporter's case: an
             // externally installed ComfyUI whose own venv sat on Python
-            // 3.14.7. Without this, LU would download 2 GB into that venv
+            // 3.14.7. Without this, PNY would download 2 GB into that venv
             // and fail with pip's generic error, again. The venv itself is
             // still never rebuilt here (it may be hand-built, or carry
             // custom nodes' own state), only checked before the download.
@@ -583,13 +583,13 @@ pub fn install_comfyui(
                 }
             }
         } else {
-            // B1(b): LU picks the interpreter itself, no Settings picker.
+            // B1(b): PNY picks the interpreter itself, no Settings picker.
             // Runs BEFORE `create_comfyui_venv`/PEP-668 detection so a
             // healthy choice never gets discarded for one that cannot serve
             // torch (Nachbesserung 6).
             // No existing venv yet: `create_comfyui_venv` below builds one
             // from this exact interpreter, so the strict probe applies.
-            // Nothing on the machine fits: LU's own Python 3.12 instead of a
+            // Nothing on the machine fits: PNY's own Python 3.12 instead of a
             // dead end (Discord 14.10.2026, a machine with only 3.15).
             let decision = super::torch::choose_torch_python(&python_bin, torch_index.as_deref(), &torch_package_refs, "press Install ComfyUI again", true);
             let decision = super::torch::decide_with_mismatch(&target_dir, decision, &python_bin, &|line| update("installing", line));
@@ -597,7 +597,7 @@ pub fn install_comfyui(
             let chosen_python = match super::torch::base_for_new_venv(decision, &python_bin, &progress, &|line| update("installing", line)) {
                 Ok(path) => path,
                 Err(e) if e == "cancelled" => {
-                    update("cancelled", "Install cancelled while LU's own Python was being set up.");
+                    update("cancelled", "Install cancelled while PNY's own Python was being set up.");
                     return;
                 }
                 Err(msg) => {
@@ -821,8 +821,8 @@ pub fn install_comfyui(
                 .and_then(|s| serde_json::from_str(&s).ok())
                 .unwrap_or_else(|| serde_json::json!({}));
             config["comfyui_path"] = serde_json::json!(dir_str);
-            // An install the user asked LU to make is one LU may start with
-            // itself (comfy_boot_plan). A ComfyUI LU merely found is not.
+            // An install the user asked PNY to make is one PNY may start with
+            // itself (comfy_boot_plan). A ComfyUI PNY merely found is not.
             config["comfyui_autostart"] = serde_json::json!(true);
             let _ = std::fs::write(
                 &config_file,
@@ -998,7 +998,7 @@ mod tests {
         }
     }
 
-    /// Runde 6, F12: a crashed Repair can leave an orphaned `venv.lu-old-*`
+    /// Runde 6, F12: a crashed Repair can leave an orphaned `venv.pny-old-*`
     /// sibling behind (venv.rs's `restore_orphaned_venv_if_needed`). Install
     /// must adopt it back too, before either the "already exists" branch or
     /// the fresh-venv branch looks at the folder, or a customer who presses

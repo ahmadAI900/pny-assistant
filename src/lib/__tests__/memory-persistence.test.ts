@@ -9,7 +9,7 @@ vi.mock('../idbStorage', () => ({
   },
   compareAndSetIdbItem: (_key: string, expected: string, value: string, current: () => boolean) => fixture.confirm(expected, value, current),
 }))
-const KEY = 'locally-uncensored-memory'
+const KEY = 'pny-assistant-memory'
 beforeEach(() => {
   vi.resetModules()
   fixture.value = null

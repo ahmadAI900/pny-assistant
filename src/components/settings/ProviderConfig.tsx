@@ -52,7 +52,7 @@ export interface SlotView {
 /**
  * Decide what a provider row is allowed to promise.
  *
- * `LuCloudProvider` pins the address to CLOUD_BASE and uses the account's
+ * `PnyCloudProvider` pins the address to CLOUD_BASE and uses the account's
  * session token as the bearer, on purpose: a tampered provider store must not
  * be able to redirect that traffic (security review 2.5.7). The pane used to
  * offer an editable Endpoint box and an API Key box anyway, so both ignored
@@ -63,13 +63,13 @@ export interface SlotView {
  * the app owns.
  */
 export function providerSlotView(id: ProviderId, config: ProviderConfig): SlotView {
-  if (id === 'lu-cloud') {
+  if (id === 'pny-cloud') {
     return {
       label: config.name || 'LU Cloud',
       presetId: null,
       endpointEditable: false,
       needsKey: false,
-      note: 'Signed in with your LU account. The address is fixed and needs no key.',
+      note: 'Signed in with your PNY account. The address is fixed and needs no key.',
     }
   }
   const preset =
@@ -109,7 +109,7 @@ export function providerSlotView(id: ProviderId, config: ProviderConfig): SlotVi
 // server toggle is off, etc.), the previous Settings UI offered only
 // `Test` and `Disable`. The clean Plug-and-Play path is to call the
 // existing `start_lmstudio_server` Tauri command, same surface the
-// onboarding's Fix-(d) card uses. This keeps the user inside LU instead
+// onboarding's Fix-(d) card uses. This keeps the user inside PNY instead
 // of forcing them through Re-run-onboarding to recover from a
 // transient server outage.
 type LmStudioServerInfo = { lms_present: boolean; running: boolean }
@@ -390,7 +390,7 @@ export function ProviderSettings() {
   // outgoing key is parked in the OS keychain (parkApiKeyForBackend,
   // survives an app restart) before this function answers, and only a
   // FAILED park still counts as a loss, e.g. no keychain on this device
-  // (Linux, or the LU_NO_KEYCHAIN test switch), in which case F3's warning
+  // (Linux, or the PNY_NO_KEYCHAIN test switch), in which case F3's warning
   // card is shown so the loss is a choice made with eyes open instead of a
   // 401 the next time the backend returns.
   async function wouldLoseApiKeyOnRestart(preset: typeof PROVIDER_PRESETS[0]): Promise<boolean> {
@@ -616,7 +616,7 @@ export function ProviderSettings() {
           </span>
           <button
             onClick={() => selectPreset(PROVIDER_PRESETS.find(p => p.id === 'builtin')!)}
-            className="self-center shrink-0 text-lu-accent underline underline-offset-2"
+            className="self-center shrink-0 text-pny-accent underline underline-offset-2"
           >
             Restore LU Engine
           </button>
@@ -836,7 +836,7 @@ export function ProviderSettings() {
                 )}
 
                 {/* Die Kostenzeile der Erinnerungs-Extraktion stand hier, hinter
-                    `needsKey`. `lu-cloud` braucht keinen Schluessel, also las
+                    `needsKey`. `pny-cloud` braucht keinen Schluessel, also las
                     genau der Kunde sie nie, dem der stille Aufruf wirklich
                     berechnet wird (R5-41). Sie steht jetzt an einer Stelle,
                     neben dem Schalter in Settings > Memory. */}
@@ -973,7 +973,7 @@ export function ProviderSettings() {
             „Active" stand auf Weiss bei 1,74:1 und traegt jetzt green-700
             mit 5,02:1. */}
         {dropdownOpen && (
-          <div ref={dropdownRef} style={dropdown.style} className={`absolute z-50 w-full lu-elevated rounded-lg overflow-y-auto scrollbar-thin ${dropdown.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
+          <div ref={dropdownRef} style={dropdown.style} className={`absolute z-50 w-full pny-elevated rounded-lg overflow-y-auto scrollbar-thin ${dropdown.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
             {/* Local group */}
             <div className="px-2.5 py-1 text-[0.5rem] uppercase tracking-wider text-gray-600 font-semibold">Local</div>
             {localPresets.map(preset => {
@@ -1063,7 +1063,7 @@ export function ProviderSettings() {
       <Modal open={showKeyLossWarning} onClose={() => { setShowKeyLossWarning(false); setPendingPreset(null) }} title="API Key Will Be Lost">
         <div className="space-y-3" data-testid="key-loss-warning-modal">
           <p className="t-control text-gray-400 leading-relaxed">
-            The current OpenAI-compatible backend has an API key set, and this device has no OS keychain LU could safely park it in. Switching backends clears it from this slot, and it will NOT survive an app restart while parked.
+            The current OpenAI-compatible backend has an API key set, and this device has no OS keychain PNY could safely park it in. Switching backends clears it from this slot, and it will NOT survive an app restart while parked.
           </p>
           <p className="t-control text-gray-400 leading-relaxed">
             If you switch back to this backend later, you will need to enter the key again.
@@ -1206,7 +1206,7 @@ function ExtraModelIdsField({ baseUrl, fieldId = 'extra-model-ids' }: { baseUrl:
     else delete all[key]
     useSettingsStore.getState().updateSettings({ extraModelIds: all })
     setDraft(null)
-    window.dispatchEvent(new Event('lu-models-refresh'))
+    window.dispatchEvent(new Event('pny-models-refresh'))
   }
   return (
     <div>
@@ -1303,7 +1303,7 @@ function OpenAIEntryRow({ entry, expanded, onToggleExpanded }: {
     const next = !entry.enabled
     updateOpenAIEntry(entryId, { enabled: next, disabledByUser: !next })
     setStatus('idle')
-    if (next) window.dispatchEvent(new Event('lu-models-refresh'))
+    if (next) window.dispatchEvent(new Event('pny-models-refresh'))
   }
 
   const remove = () => {
@@ -1316,7 +1316,7 @@ function OpenAIEntryRow({ entry, expanded, onToggleExpanded }: {
     if (armTimer.current) window.clearTimeout(armTimer.current)
     setArmed(false)
     removeOpenAIEntry(entryId)
-    window.dispatchEvent(new Event('lu-models-refresh'))
+    window.dispatchEvent(new Event('pny-models-refresh'))
   }
 
   if (!entry.enabled) {

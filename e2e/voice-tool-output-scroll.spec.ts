@@ -13,7 +13,7 @@ import { appModules, type AppWindow } from './support/ui'
  * change of its height, and opening a result is such a change.
  */
 
-const SHOTS = process.env.LU_VOICE_SHOTS
+const SHOTS = process.env.PNY_VOICE_SHOTS
 
 // 180 lines: long enough to need scrolling, short enough that the card keeps all of it.
 const RESULT = Array.from({ length: 180 }, (_, i) => `${i + 1}. Cloud AI subscription result number ${i + 1}: a title, a link and two lines of summary text.`).join('\n')

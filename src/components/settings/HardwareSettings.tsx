@@ -35,11 +35,11 @@ const VENDOR_LABELS: Record<GpuVendor, string> = {
   intel: 'Intel (ONEAPI_DEVICE_SELECTOR)',
 }
 
-/** What a ComfyUI LU does not own gets told when Restart ComfyUI is pressed
- *  here. LU passes --cpu only to a ComfyUI it starts itself, so for that one
+/** What a ComfyUI PNY does not own gets told when Restart ComfyUI is pressed
+ *  here. PNY passes --cpu only to a ComfyUI it starts itself, so for that one
  *  the GPU mode does nothing at all, restart or not. */
-const COMFY_GPU_OUTSIDE_LU =
-  'Your ComfyUI is running outside LU, so LU cannot restart it, and the ComfyUI GPU setting only applies to a ComfyUI that LU starts.'
+const COMFY_GPU_OUTSIDE_PNY =
+  'Your ComfyUI is running outside PNY, so PNY cannot restart it, and the ComfyUI GPU setting only applies to a ComfyUI that PNY starts.'
 
 const VENDOR_HELP: Record<GpuVendor, string> = {
   auto: 'No env-var set. Ollama / ComfyUI use whatever the driver picks first. This matches pre-v2.5.0 behaviour.',
@@ -120,7 +120,7 @@ export function HardwareSettings() {
     setShowRestartHint(true)
   }
 
-  // 3.0.8: what LU installs into a ComfyUI environment on this machine, read
+  // 3.0.8: what PNY installs into a ComfyUI environment on this machine, read
   // from the same plan the installer uses, so the line cannot promise a build
   // the install would not fetch. Desktop only, no network behind it.
   const [torchPlan, setTorchPlan] = useState<{ kind: string; summary: string } | null>(null)
@@ -152,7 +152,7 @@ export function HardwareSettings() {
     setComfyRestart({ busy: true, done: false, error: '' })
     try {
       await backendCall('set_comfy_gpu_mode', { mode: comfyGpuMode })
-      await restartComfyForNewNodes(COMFY_GPU_OUTSIDE_LU)
+      await restartComfyForNewNodes(COMFY_GPU_OUTSIDE_PNY)
       setComfyRestart({ busy: false, done: true, error: '' })
     } catch (e) {
       setComfyRestart({ busy: false, done: false, error: e instanceof Error ? e.message : String(e) })
@@ -253,7 +253,7 @@ export function HardwareSettings() {
                       {` · via ${g.source}`}
                     </div>
                     {/* An honest state beats a silent one: the card is listed
-                        and selectable, and the line says what LU could not
+                        and selectable, and the line says what PNY could not
                         verify, so nobody rebuilds a working install chasing
                         a driver problem that is not there. */}
                     {/* Ein Ton statt zwei. Die Zeile war gelb, sobald der
@@ -261,7 +261,7 @@ export function HardwareSettings() {
                         fragte hypocritical_rj im Hilfe-Chat (26.08.): ob das
                         Gelb ein Problem sei. Es war nie eins. Die eine Meldung
                         nennt ROCm-Version und Architektur, die andere sagt,
-                        dass LU die Rechenschicht nicht pruefen konnte, und die
+                        dass PNY die Rechenschicht nicht pruefen konnte, und die
                         Karte laeuft in beiden Faellen. Beide sind ruhiges Grau,
                         und die Schwere vom Backend wird hier nicht mehr
                         gelesen. Regel: lib/hinweis.ts. */}
@@ -298,8 +298,8 @@ export function HardwareSettings() {
         <div className="text-[0.7rem] text-gray-700 dark:text-gray-300 font-medium mb-1">ComfyUI GPU (image / video)</div>
         <div className="grid grid-cols-1 gap-1">
           {([
-            ['auto', 'Auto (recommended)', 'NVIDIA runs on the GPU. On an AMD, Intel Arc or other card LU checks whether your ComfyUI has a GPU-capable torch (ROCm, ZLUDA or Intel XPU) and uses it, otherwise falls back to CPU.'],
-            ['gpu', 'Force GPU', 'Never fall back to CPU. Use if you run a ComfyUI of your own whose GPU torch LU cannot detect. If your ComfyUI has no working GPU torch it will fail to start. The ComfyUI log then says why and what fixes it.'],
+            ['auto', 'Auto (recommended)', 'NVIDIA runs on the GPU. On an AMD, Intel Arc or other card PNY checks whether your ComfyUI has a GPU-capable torch (ROCm, ZLUDA or Intel XPU) and uses it, otherwise falls back to CPU.'],
+            ['gpu', 'Force GPU', 'Never fall back to CPU. Use if you run a ComfyUI of your own whose GPU torch PNY cannot detect. If your ComfyUI has no working GPU torch it will fail to start. The ComfyUI log then says why and what fixes it.'],
             ['cpu', 'Force CPU', 'Always run image / video on the CPU. Slow but stable, useful if generation crashes your GPU by running out of VRAM.'],
           ] as const).map(([val, label, help]) => (
             <label key={val} className="flex items-start gap-2 cursor-pointer p-1.5 rounded hover:bg-white/[0.04] border border-transparent has-[input:checked]:border-white/10 has-[input:checked]:bg-white/[0.03]">
@@ -317,7 +317,7 @@ export function HardwareSettings() {
             </label>
           ))}
         </div>
-        {/* Written before 2.6.7 and untrue since: LU picks the wheels by card
+        {/* Written before 2.6.7 and untrue since: PNY picks the wheels by card
             now (57196b31, 6d5dc61e, 3570ce53), so "installs an NVIDIA / CPU
             ComfyUI by default" would send an AMD user looking for a ComfyUI of
             his own that the app has already installed for him. The families no
@@ -325,13 +325,13 @@ export function HardwareSettings() {
             processor there is a decision and not a failure. */}
         {torchPlan && (
           <div className="text-[0.55rem] text-gray-400 mt-1 leading-relaxed" data-testid="comfy-torch-plan">
-            <span className="text-gray-300">What LU installs on this machine:</span> {torchPlan.summary}
+            <span className="text-gray-300">What PNY installs on this machine:</span> {torchPlan.summary}
           </div>
         )}
         <div className="text-[0.55rem] text-gray-500 mt-1 leading-relaxed">
-          AMD image / video: on Linux LU installs the ROCm build of PyTorch, except for the cards
+          AMD image / video: on Linux PNY installs the ROCm build of PyTorch, except for the cards
           no ROCm wheel carries kernels for, which stay on the processor build on purpose. On
-          Windows LU installs AMD's own ROCm build for RX 7000 and RX 9000 cards (also Radeon PRO
+          Windows PNY installs AMD's own ROCm build for RX 7000 and RX 9000 cards (also Radeon PRO
           W7000, AI PRO R9700 and Ryzen AI APUs), and the processor build for everything else.
           Intel Arc gets the XPU build of PyTorch. This applies when the ComfyUI environment is
           built: Install ComfyUI, or Repair environment in Settings, ComfyUI for an environment
@@ -396,7 +396,7 @@ export function HardwareSettings() {
 
       {showRestartHint && (vendor !== 'auto' || indices.length > 0) && (
         <Hinweis className="italic">
-          GPU pick takes effect on next Ollama / ComfyUI spawn. Restart ComfyUI under AI Backends, ComfyUI (Image &amp; Video), or close LU to apply it to both.
+          GPU pick takes effect on next Ollama / ComfyUI spawn. Restart ComfyUI under AI Backends, ComfyUI (Image &amp; Video), or close PNY to apply it to both.
         </Hinweis>
       )}
     </div>

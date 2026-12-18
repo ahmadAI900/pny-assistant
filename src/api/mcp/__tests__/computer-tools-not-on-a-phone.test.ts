@@ -58,7 +58,7 @@ describe('the two computer control tools', () => {
 
 describe('the premises this rests on', () => {
   it('the switch is stored and travels in a backup', () => {
-    expect(readFileSync(resolve(ROOT, 'src/lib/store-backup.ts'), 'utf8')).toContain("'locally-uncensored-computer'")
+    expect(readFileSync(resolve(ROOT, 'src/lib/store-backup.ts'), 'utf8')).toContain("'pny-assistant-computer'")
   })
 
   it('every computer command of the Rust side is registered on a desktop only', () => {

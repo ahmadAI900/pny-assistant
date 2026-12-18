@@ -134,7 +134,7 @@ export function ReferenceStrip() {
               className={cn(TILE, 'object-cover border border-white/[0.06]', i >= slots && 'opacity-40')}
             />
             {i >= slots
-              ? <span className="lu-on-dark absolute bottom-1 left-1 t-micro text-gray-300 bg-black/70 px-1 rounded" title="This Mac's memory does not take this image at this size">not sent</span>
+              ? <span className="pny-on-dark absolute bottom-1 left-1 t-micro text-gray-300 bg-black/70 px-1 rounded" title="This Mac's memory does not take this image at this size">not sent</span>
               : (
                 // The name the prompt uses, on the tile itself (Discord help-18,
                 // 23.10.2026: "should i just put image 2, or IMAGE 2.?"). A click
@@ -143,7 +143,7 @@ export function ReferenceStrip() {
                 <button
                   type="button"
                   onClick={() => setPrompt(withImageRef(useCreateStore.getState().prompt, i + 2))}
-                  className="lu-on-dark absolute bottom-1 left-1 t-micro text-gray-200 bg-black/60 hover:bg-black/80 hover:text-white px-1 rounded"
+                  className="pny-on-dark absolute bottom-1 left-1 t-micro text-gray-200 bg-black/60 hover:bg-black/80 hover:text-white px-1 rounded"
                   title={`Refer to it as ${imageRefWords(i + 2)} in your prompt. Click to add it.`}
                   aria-label={`Add ${imageRefWords(i + 2)} to the prompt`}
                 >
@@ -152,7 +152,7 @@ export function ReferenceStrip() {
               )}
             <button
               onClick={() => removeReference(i)}
-              className="lu-on-dark absolute top-1 right-1 w-5 h-5 flex items-center justify-center rounded-md bg-black/60 text-gray-300 hover:text-white"
+              className="pny-on-dark absolute top-1 right-1 w-5 h-5 flex items-center justify-center rounded-md bg-black/60 text-gray-300 hover:text-white"
               title={`Remove ${cloud ? 'photo' : 'image'} ${i + 2}`}
               aria-label={`Remove ${cloud ? 'photo' : 'image'} ${i + 2}`}
             >

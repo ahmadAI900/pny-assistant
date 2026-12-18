@@ -30,7 +30,7 @@ import { Rec, HOWTO_OUT } from './rec'
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 test('mac-mask', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const rec = await Rec.boot(page, 'mac-mask', 'Edit with a mask on a Mac', {
     mode: 'local',

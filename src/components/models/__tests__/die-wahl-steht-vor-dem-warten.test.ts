@@ -31,9 +31,9 @@ const src = readFileSync(
   resolve(__dirname, '..', 'ModelSelector.tsx'), 'utf8',
 )
 
-/** Der Rumpf des Zweigs, der eine LU-Engine-Zeile startet. */
+/** Der Rumpf des Zweigs, der eine PNY-Engine-Zeile startet. */
 const zweig = (() => {
-  const von = src.indexOf('switched = ensureLuEngineIsChatProvider()')
+  const von = src.indexOf('switched = ensurePnyEngineIsChatProvider()')
   const bis = src.indexOf('setSelectingLms(null)', von)
   expect(von).toBeGreaterThan(0)
   expect(bis).toBeGreaterThan(von)

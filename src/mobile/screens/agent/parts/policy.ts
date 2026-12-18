@@ -15,7 +15,7 @@ export type { ReportTarget, StorePolicy } from '../../../policy'
 export function isCloudModel(model: string | null | undefined): boolean {
   if (!model) return false
   try {
-    return getProviderIdFromModel(model) === 'lu-cloud'
+    return getProviderIdFromModel(model) === 'pny-cloud'
   } catch {
     return false
   }

@@ -38,27 +38,27 @@ import { DescriptionDetails } from '../DescriptionDetails'
 //   ANZEIGE   `SizePill`, „Installed", die Fortschrittszeile.
 //             Kein Rand, kein Hover, kein Fokus, kein Zustand.
 //   CONTROL   der Varianten-Aufklapper, „View" und „Clear" →
-//             `.lu-control lu-control--outline`, das neutrale Hausrezept
+//             `.pny-control pny-control--outline`, das neutrale Hausrezept
 //             aus index.css mit sichtbarer Kante. Es liest seinen offenen
 //             Zustand aus `aria-expanded`, die Anzeige des Zustands kann
 //             damit gar nicht mehr neben der Barrierefreiheit herlaufen.
-//   AKTION    genau ein Knopf pro Kachel: „Get" oder „Use" → `.lu-tonal`.
+//   AKTION    genau ein Knopf pro Kachel: „Get" oder „Use" → `.pny-tonal`.
 //
-// Warum die Aktion NICHT `.lu-primary` traegt, obwohl sie die Hauptaktion
+// Warum die Aktion NICHT `.pny-primary` traegt, obwohl sie die Hauptaktion
 // der Kachel ist: es sind 53 Kacheln gleichzeitig sichtbar, und 53 gefuellte
-// Akzentflaechen waeren eine Wand. `.lu-tonal` ist der Akzent als Toenung:
+// Akzentflaechen waeren eine Wand. `.pny-tonal` ist der Akzent als Toenung:
 // er fuehrt zum Knopf und bleibt im Raster ruhig (index.css).
 //
 // Geometrie: alle drei Rollen stehen auf `--control-h-sm` (26px) und
-// `--radius-control` (8px), also in derselben Zeilenhoehe. `.lu-tonal`
+// `--radius-control` (8px), also in derselben Zeilenhoehe. `.pny-tonal`
 // bringt genau die Masse mit, die der Knopf hier schon hatte (26px hoch,
 // 10px Polster, 4px Luecke, die Mikro-Schrift halbfett).
 
 /** AKTION, der eine getoente Knopf einer Kachel. */
-export const TILE_ACTION = 'lu-tonal'
+export const TILE_ACTION = 'pny-tonal'
 
 /** CONTROL, neutral und mit Kante. */
-export const TILE_CONTROL = 'lu-control lu-control--outline'
+export const TILE_CONTROL = 'pny-control pny-control--outline'
 
 /** ANZEIGE, ein Zustand, den man lesen und nicht druecken kann. Gruen sagt
  *  „ist da", ohne Flaeche: eine Flaeche waere wieder ein Knopf. */
@@ -92,7 +92,7 @@ export function ClassicModelTile(props: ModelTileProps) {
 
   return (
     <div
-      className={highlight ? 'lu-tile lu-tile--lead relative p-3' : 'lu-tile relative p-3'}
+      className={highlight ? 'pny-tile pny-tile--lead relative p-3' : 'pny-tile relative p-3'}
       data-model-tile={groupTitle}
     >
       <div className="flex items-start gap-2.5">
@@ -146,7 +146,7 @@ export function ClassicModelTile(props: ModelTileProps) {
                 aria-label={`Size and quality for ${groupTitle}`}
                 ref={variantListRef}
                 style={variantList.style}
-                className={`absolute z-30 left-0 w-56 rounded-lg lu-elevated p-1 overflow-y-auto scrollbar-thin ${variantList.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}
+                className={`absolute z-30 left-0 w-56 rounded-lg pny-elevated p-1 overflow-y-auto scrollbar-thin ${variantList.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}
               >
                 {variants.map(v => {
                   const vFit = computeFit(sizeOf(v), vramGb)
@@ -237,7 +237,7 @@ export function ClassicModelTile(props: ModelTileProps) {
       {downloading && dl && dl.total > 0 && (
         <div className="mt-2">
           <div className="h-1 rounded-full bg-gray-200 dark:bg-white/[0.08] overflow-hidden">
-            <div className="h-full rounded-full bg-lu-accent transition-[width]" style={{ width: `${Math.min(100, (dl.progress / dl.total) * 100)}%` }} />
+            <div className="h-full rounded-full bg-pny-accent transition-[width]" style={{ width: `${Math.min(100, (dl.progress / dl.total) * 100)}%` }} />
           </div>
           <div className={`flex justify-between mt-0.5 ${TILE_META} tabular-nums`}>
             <span className="min-w-0 whitespace-normal break-words" data-testid="tile-transfer">{transferLine(dl)}</span>
@@ -257,7 +257,7 @@ export function ClassicBundleTile(props: BundleTileProps) {
 
   return (
     <div
-      className="lu-tile relative p-3 overflow-hidden"
+      className="pny-tile relative p-3 overflow-hidden"
       data-bundle-tile={bundle.name}
     >
       <div className="flex items-start gap-2.5">
@@ -269,7 +269,7 @@ export function ClassicBundleTile(props: BundleTileProps) {
               <span data-bundle-lane={lane} className="shrink-0 rounded px-1.5 py-0.5 t-micro font-semibold bg-gray-200 text-gray-600 dark:bg-white/10 dark:text-gray-300">{lane}</span>
             )}
             {tierMarks(bundle).map((t) => (
-              <span key={t.label} className={`shrink-0 rounded px-1.5 py-0.5 t-micro font-semibold ${t.tone === 'accent' ? 'bg-lu-accent-soft text-lu-accent-ink dark:text-lu-accent' : 'text-gray-500 dark:text-gray-600'}`}>{t.label}</span>
+              <span key={t.label} className={`shrink-0 rounded px-1.5 py-0.5 t-micro font-semibold ${t.tone === 'accent' ? 'bg-pny-accent-soft text-pny-accent-ink dark:text-pny-accent' : 'text-gray-500 dark:text-gray-600'}`}>{t.label}</span>
             ))}
           </div>
           {bundle.description && (

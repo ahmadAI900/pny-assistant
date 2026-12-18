@@ -26,11 +26,11 @@ pub struct DownloadProgress {
     /// guessing a handful of subfolders.
     #[serde(default)]
     pub dest: String,
-    /// W69: another computer (or another LU) is writing this file into a
+    /// W69: another computer (or another PNY) is writing this file into a
     /// shared folder, and this one waits for it. Its name, for the row.
     #[serde(default, rename = "waitingFor", skip_serializing_if = "Option::is_none")]
     pub waiting_for: Option<String>,
-    /// W69: the one it waits for is another LU on this computer (a second
+    /// W69: the one it waits for is another PNY on this computer (a second
     /// window of the same install), so the row does not call this computer
     /// "another computer".
     #[serde(default, rename = "waitingHere", skip_serializing_if = "std::ops::Not::not")]
@@ -45,7 +45,7 @@ pub struct DownloadProgress {
     /// "Resuming at 11.8 GB". 0 when the file started empty.
     #[serde(default, rename = "resumedFrom", skip_serializing_if = "is_zero")]
     pub resumed_from: u64,
-    /// The line dropped and LU tries again on its own after a short wait.
+    /// The line dropped and PNY tries again on its own after a short wait.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub reconnecting: bool,
 }
@@ -141,7 +141,7 @@ pub struct InstallState {
     /// One sentence a finished run leaves behind, for the cases where "it
     /// worked" is not the whole truth. A15, Windows Nachlauf 02.09.: a
     /// requirements.txt that pip cannot install is skipped and the run carries
-    /// on with the packages LU knows about, which is right, but the run then
+    /// on with the packages PNY knows about, which is right, but the run then
     /// ended on a green panel with no word about the file that was passed over.
     /// The
     /// panel already had a place for a closing line (the cancel notice); this
@@ -219,7 +219,7 @@ fn normalize_ollama_base(raw: &str) -> String {
     }
 }
 
-/// The address Ollama has when LU's own setting is left out: `OLLAMA_HOST`
+/// The address Ollama has when PNY's own setting is left out: `OLLAMA_HOST`
 /// if set, else the default. This is what "Reset AI Backends to defaults"
 /// goes back to. config.json is skipped on purpose: it still holds the
 /// address the user is resetting away from, and a reset that kept it would
@@ -238,7 +238,7 @@ pub(crate) fn ollama_default_base() -> String {
 ///  3. Default `http://localhost:11434`
 ///
 /// Matches Ollama's own OLLAMA_HOST semantics so setting it as an env var
-/// before launching LU "just works".
+/// before launching PNY "just works".
 pub(crate) fn load_ollama_base() -> String {
     // Priority 1: config.json override (GUI takes precedence)
     {
@@ -276,13 +276,13 @@ mod ollama_default_base_tests {
 
 pub struct AppState {
     pub comfy_process: Mutex<Option<Child>>,
-    /// Child handle for an Ollama daemon LU spawned itself (a user bug, Discord
+    /// Child handle for an Ollama daemon PNY spawned itself (a user bug, Discord
     /// 2026-05-23 #help-chat). The Drop impl below kills the tree on shutdown
     /// so `ollama.exe` doesn't linger eating ~200 MB after the tray quit.
     /// IMPORTANT: only populated when `start_ollama` / `auto_start_ollama` /
     /// the Ollama installer actually spawned — if a user-managed
     /// `ollama serve` was already running on the box (detected via tasklist
-    /// before spawn), we leave it alone, so closing LU never kills someone
+    /// before spawn), we leave it alone, so closing PNY never kills someone
     /// else's Ollama.
     ///
     /// `Arc` because `install_ollama` spawns its serve from a worker thread
@@ -311,7 +311,7 @@ pub struct AppState {
     pub comfy_path: Arc<Mutex<Option<String>>>,
     pub comfy_port: Mutex<u16>,
     /// Configurable ComfyUI host. Default "localhost". Setting this to a
-    /// remote hostname/IP lets users point LU at a ComfyUI running on
+    /// remote hostname/IP lets users point PNY at a ComfyUI running on
     /// another machine (homelab, Docker, LAN). Persisted in config.json.
     pub comfy_host: Mutex<String>,
     /// Configurable Ollama base URL. Default `http://localhost:11434`.
@@ -405,7 +405,7 @@ pub struct AppState {
     /// (which on Windows hits the Microsoft Store stub). Wrapped in a
     /// `Mutex` so `install_python` can update it at runtime once Python
     /// finishes installing — without that, the user would have to restart
-    /// LU to pick up the freshly installed Python.
+    /// PNY to pick up the freshly installed Python.
     pub python_bin: Arc<Mutex<String>>,
     // Remote Access
     pub remote: Mutex<RemoteServer>,
@@ -446,7 +446,7 @@ pub struct AppState {
     pub comfy_gpu_mode: Mutex<String>,
     /// Whether the LAST ComfyUI start actually passed `--cpu` (a user,
     /// RX 7900 XTX: gen "timed out after 20 minutes" with zero hint that it
-    /// ran on the CPU). None = LU hasn't started ComfyUI this session.
+    /// ran on the CPU). None = PNY hasn't started ComfyUI this session.
     /// Surfaced to the Create tab via `get_comfy_gpu_status`.
     pub comfy_started_cpu: Mutex<Option<bool>>,
     /// Ring buffer of the last ComfyUI stdout/stderr lines (GH #98). The
@@ -628,7 +628,7 @@ impl AppState {
 }
 
 // On Windows, spawn child processes without flashing a console window.
-// Applied to every taskkill/kill call so LU's process lifecycle stays invisible
+// Applied to every taskkill/kill call so PNY's process lifecycle stays invisible
 // to the user. 0x08000000 = CREATE_NO_WINDOW.
 #[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x08000000;
@@ -691,8 +691,8 @@ impl AppState {
         // `remote::shutdown_tunnel`.
         crate::commands::remote::shutdown_tunnel(&self.remote);
 
-        // Windows: every sandboxed process ends, then LU's saved keys open,
-        // so an older LU reads them after a downgrade (commands/secret.rs,
+        // Windows: every sandboxed process ends, then PNY's saved keys open,
+        // so an older PNY reads them after a downgrade (commands/secret.rs,
         // `open_for_quit`). The next start seals them again. Runs on every
         // quit path: this method, and `RunEvent::Exit`, which Windows also
         // reaches when the user logs off or shuts down (WM_ENDSESSION).
@@ -782,7 +782,7 @@ impl AppState {
         // MLX image sidecar (server.py on MLX_PORT). `mlx_start` deliberately
         // drops the Child handle — the sidecar outlives individual renders and
         // is addressed over loopback — so quitting used to orphan the venv
-        // Python forever (observed live: LU gone, server.py still resident).
+        // Python forever (observed live: PNY gone, server.py still resident).
         // Kill it by its listening port. This is the ONLY thing that stops the
         // sidecar process; `mlx_unload` (the control the UI does have) frees the
         // resident model and leaves the server up. The line used to say "same
@@ -805,7 +805,7 @@ impl AppState {
         // Only a sidecar of THIS app (its server.py, started by this process
         // or orphaned by an earlier run of it), and never from a test: this
         // path also runs in `Drop for AppState`, and `cargo test` ended the
-        // real LU's sidecar through it (N2, 13.11.2026).
+        // real PNY's sidecar through it (N2, 13.11.2026).
         #[cfg(target_os = "macos")]
         {
             if !crate::commands::mlx::sweep_orphaned_sidecar().is_empty() {

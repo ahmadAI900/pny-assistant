@@ -10,7 +10,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
  * returns the same fields as commands/voice_loop.rs.
  */
 
-const SHOTS = process.env.LU_VOICE_SHOTS
+const SHOTS = process.env.PNY_VOICE_SHOTS
 
 async function boot(page: Page, voiceLoop: TauriMockOptions['voiceLoop'] = {}) {
   await page.addInitScript(tauriMockInit, {
@@ -130,7 +130,7 @@ test('settings are a popup with an X that Escape closes, with repair and uninsta
   await expect(startSound).toHaveAttribute('aria-checked', 'true')
   await startSound.click()
   await expect(startSound).toHaveAttribute('aria-checked', 'false')
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('locally-uncensored-voice') ?? '{}').state?.loopStartSound)).toBe(false)
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('pny-assistant-voice') ?? '{}').state?.loopStartSound)).toBe(false)
   await startSound.click()
   if (SHOTS) {
     // The popup fades in.
@@ -151,7 +151,7 @@ test('settings are a popup with an X that Escape closes, with repair and uninsta
   await view.getByRole('button', { name: 'Voice settings' }).click()
   await dialog.getByRole('switch', { name: 'Start with the microphone muted' }).click()
   await expect(dialog.getByRole('switch', { name: 'Start with the microphone muted' })).toHaveAttribute('aria-checked', 'true')
-  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('locally-uncensored-voice') ?? '{}').state)
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('pny-assistant-voice') ?? '{}').state)
   expect(stored.loopStartMuted).toBe(true)
   expect(Object.keys(stored).filter((key) => /token|secret|apikey/i.test(key))).toEqual([])
 

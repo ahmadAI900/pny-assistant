@@ -75,13 +75,13 @@ describe('A38: the token limit per run', () => {
 
 describe('A38: the stop speaks of credits only on LU Cloud', () => {
   it('LU Cloud: credits', () => {
-    const msg = haltMessage(new AgentCostBrake({ paid: true, luCloud: true }))
+    const msg = haltMessage(new AgentCostBrake({ paid: true, pnyCloud: true }))
     expect(msg).toMatch(/^Stopped to protect your credits: this run has sent 2\.0M tokens/)
     expect(msg).toContain('Settings → Agent → Agent Permissions')
   })
 
   it('own key or another provider: the API budget, and where the setting is', () => {
-    const msg = haltMessage(new AgentCostBrake({ paid: true, luCloud: false }))
+    const msg = haltMessage(new AgentCostBrake({ paid: true, pnyCloud: false }))
     expect(msg).toMatch(/^Stopped to protect your API budget: this run has sent 2\.0M tokens/)
     expect(msg).not.toContain('credits')
     expect(msg).toContain('The token limit per run is in Settings → Agent → Agent Permissions.')
@@ -100,7 +100,7 @@ describe('A38: the wiring', () => {
       expect(at).toBeGreaterThan(-1)
       const call = src.slice(at, src.indexOf('})', at))
       expect(call).toContain('runHaltTokens: useSettingsStore.getState().settings.agentRunHaltTokens')
-      expect(call).toContain("luCloud: providerId === 'lu-cloud'")
+      expect(call).toContain("pnyCloud: providerId === 'pny-cloud'")
     })
   }
 

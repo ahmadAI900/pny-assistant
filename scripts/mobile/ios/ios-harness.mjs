@@ -378,11 +378,11 @@ export class IosSitzung {
     // pointerdown statt touchstart: WebKit liefert touchstart erst zuverlaessig, nachdem es die
     // neue Listener-Region uebernommen hat. pointerdown kommt sofort.
     await this.evalJs(`(() => {
-      window.__luKalib = null;
+      window.__pnyKalib = null;
       const schluck = (e) => { e.preventDefault(); e.stopImmediatePropagation(); };
       const namen = ["touchstart", "touchend", "mousedown", "mouseup", "click", "pointerup"];
       const f = (e) => {
-        window.__luKalib = { x: e.clientX, y: e.clientY };
+        window.__pnyKalib = { x: e.clientX, y: e.clientY };
         schluck(e);
         window.removeEventListener("pointerdown", f, true);
         setTimeout(() => namen.forEach((n) => window.removeEventListener(n, schluck, true)), 600);
@@ -397,7 +397,7 @@ export class IosSitzung {
     for (let versuch = 0; versuch < 3 && !k; versuch++) {
       await sleep(300);
       await this.wda.tapPunkt(sx, sy);
-      k = await this.warteAuf("window.__luKalib", { timeoutMs: 1500 }).catch(() => null);
+      k = await this.warteAuf("window.__pnyKalib", { timeoutMs: 1500 }).catch(() => null);
     }
     if (!k) throw new Error("Versatz-Messung: kein echter Tipp kam in der WebView an");
     await sleep(700); // Schluck-Listener sind danach wieder weg
@@ -417,13 +417,13 @@ export class IosSitzung {
     const v = await this._messeVersatz();
     await this.evalJs(`(() => {
       const el = document.querySelector(${JSON.stringify(selector)});
-      window.__luTreffer = false;
-      el.addEventListener("pointerdown", () => { window.__luTreffer = true; }, { capture: true, once: true });
+      window.__pnyTreffer = false;
+      el.addEventListener("pointerdown", () => { window.__pnyTreffer = true; }, { capture: true, once: true });
       return 1;
     })()`);
     await this.wda.tapPunkt(p.x + v.dx, p.y + v.dy);
     await sleep(150);
-    const treffer = await this.evalJs("window.__luTreffer").catch(() => null);
+    const treffer = await this.evalJs("window.__pnyTreffer").catch(() => null);
     if (treffer === false) throw new Error(`tapEcht(${selector}): Tipp bei ${p.x + v.dx},${p.y + v.dy} kam nicht auf dem Element an`);
     return { x: p.x + v.dx, y: p.y + v.dy, versatz: v };
   }
@@ -490,7 +490,7 @@ let standard = null;
 /**
  * Verbindet mit der App im Simulator.
  * @param {object} opts
- * @param {string} opts.bundleId  z.B. "com.purpledoubled.lu"
+ * @param {string} opts.bundleId  z.B. "com.purpledoubled.pny"
  * @param {string} [opts.geraet]  UDID, Simulator-Name oder "booted"
  * @param {boolean} [opts.start]  App starten, auch wenn sie schon laeuft
  * @param {boolean} [opts.neustart] App vorher hart beenden

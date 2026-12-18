@@ -3,7 +3,7 @@
  *
  * "Install Git" (3.1.3, Davids Wunsch 21.11.): on a new, empty Windows PC the
  * ComfyUI install stopped with "Installing ComfyUI did not finish" because git
- * was missing. Where LU says so, it now offers a button, and once git is
+ * was missing. Where PNY says so, it now offers a button, and once git is
  * there the same install starts again by itself.
  *
  * The flow runs through the real Settings panel and the real install store;
@@ -36,7 +36,7 @@ const { useComfyInstallStore } = await import('../../../stores/comfyInstallStore
 const { GitInstallButton } = await import('../../ui/GitInstallButton')
 const { isGitMissing, gitInstallLine } = await import('../../../lib/git-missing')
 
-const GIT_MISSING = 'Git is not installed. Press Install Git and LU sets up its own Git (about 40 MB, no admin rights needed). Or install Git for Windows from https://git-scm.com/download/win and restart LU.'
+const GIT_MISSING = 'Git is not installed. Press Install Git and PNY sets up its own Git (about 40 MB, no admin rights needed). Or install Git for Windows from https://git-scm.com/download/win and restart PNY.'
 
 beforeEach(() => {
   useComfyInstallStore.getState().reset()

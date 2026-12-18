@@ -33,7 +33,7 @@ vi.mock('../ModelBenchmark', () => ({ BenchmarkButton: () => null }))
 const { ModelCard } = await import('../ModelCard')
 
 /** Eine Zeile der eingebauten Engine, so wie `bundledToAIModels` sie stempelt. */
-const LU_ZEILE: AIModel = {
+const PNY_ZEILE: AIModel = {
   name: 'openai::Phi-4-mini-instruct-Q4_K_M',
   model: 'Phi-4-mini-instruct-Q4_K_M',
   size: 1,
@@ -97,14 +97,14 @@ describe('Befund 1: "Not running" gilt nur fuer Zeilen der LU Engine', () => {
   // NEGATIVKONTROLLE: die Meldung selbst bleibt, wo sie hingehoert. Ohne
   // diesen Fall waere der Fix oben mit einem geloeschten Abzeichen zu haben.
   it('die aktive Zeile der LU Engine sagt Not running', () => {
-    zeichne(LU_ZEILE)
+    zeichne(PNY_ZEILE)
     expect(screen.getByTestId('model-card-stopped').textContent).toContain('Not running')
     expect(document.body.textContent).not.toContain('Active')
   })
 
   // NEGATIVKONTROLLE: laeuft die Engine, sagt auch ihre Zeile wieder Active.
   it('und Active, sobald die Engine wieder laeuft', () => {
-    zeichne(LU_ZEILE, { engineStopped: false })
+    zeichne(PNY_ZEILE, { engineStopped: false })
     expect(screen.queryByTestId('model-card-stopped')).toBeNull()
     expect(document.body.textContent).toContain('Active')
   })
@@ -112,7 +112,7 @@ describe('Befund 1: "Not running" gilt nur fuer Zeilen der LU Engine', () => {
   it('der Use-Knopf folgt derselben Regel', () => {
     // Auf der eigenen Zeile ist er der Weg zurueck: die Engine steht, ein
     // Druck startet sie mit diesem Modell (Persona P2).
-    const { unmount } = zeichne(LU_ZEILE, { onUse: () => {} })
+    const { unmount } = zeichne(PNY_ZEILE, { onUse: () => {} })
     expect(screen.queryByTestId('model-card-use')).not.toBeNull()
     unmount()
     // Auf einer fremden Zeile verspraeche er, ein Backend zu starten, das
@@ -124,7 +124,7 @@ describe('Befund 1: "Not running" gilt nur fuer Zeilen der LU Engine', () => {
 
 describe('Befund 2: das Kontextmenue nennt den Namen, den der Kunde sieht', () => {
   it('kein Steckplatz-Praefix im aria-label', () => {
-    const { container } = zeichne(LU_ZEILE)
+    const { container } = zeichne(PNY_ZEILE)
     fireEvent.contextMenu(container.firstElementChild!)
     const menue = screen.getByRole('menu')
     expect(menue.getAttribute('aria-label')).toBe('Actions for Phi-4-mini-instruct-Q4_K_M')

@@ -48,7 +48,7 @@ describe('coldLoadHint', () => {
 
   it('is English, promises nothing it cannot know, and carries no dash', () => {
     expect(COLD_LOAD_HINT).toMatch(/^Loading the model into memory\.\.\.$/)
-    // It must not claim to count jobs. LU has no such counter in this view,
+    // It must not claim to count jobs. PNY has no such counter in this view,
     // so "this is the first job" would be an invention.
     expect(COLD_LOAD_HINT).not.toMatch(/this is the first/i)
     // en dash and em dash, written as escapes so this file carries neither.

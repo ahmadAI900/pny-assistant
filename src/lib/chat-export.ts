@@ -258,11 +258,11 @@ export function missingImagesNote(missing: number | undefined): string {
 
 // ── Bulk backup (a user 2026-06-28: the web build has no store_backup.json,
 // so a tunnel/origin change loses chats). Export ALL conversations to one JSON
-// file the user can re-import into any LU (web or desktop). ─────────────────
+// file the user can re-import into any PNY (web or desktop). ─────────────────
 
 export interface ChatExportBundle {
-  /** 'lu' is what a store build of the phone writes. No reader asks for the field (parseImportedChats). */
-  app: 'locally-uncensored' | 'lu'
+  /** 'pny' is what a store build of the phone writes. No reader asks for the field (parseImportedChats). */
+  app: 'pny-assistant' | 'pny'
   kind: 'chat-export'
   version: 1
   exportedAt: number
@@ -270,7 +270,7 @@ export interface ChatExportBundle {
   conversations: Conversation[]
 }
 
-export function serializeAllConversations(conversations: Conversation[], app: ChatExportBundle['app'] = 'locally-uncensored'): string {
+export function serializeAllConversations(conversations: Conversation[], app: ChatExportBundle['app'] = 'pny-assistant'): string {
   const bundle: ChatExportBundle = {
     app,
     kind: 'chat-export',
@@ -290,7 +290,7 @@ export async function exportAllConversations(
   conversations: Conversation[],
 ): Promise<{ status: 'saved' | 'cancelled' | 'downloaded' | 'error'; path?: string; count: number; error?: string; missing?: number }> {
   const count = conversations.length
-  const filename = `locally-uncensored-chats-${count}.json`
+  const filename = `pny-assistant-chats-${count}.json`
 
   if (isTauri() && !isMobile()) return { ...(await saveNativeExport(serializeAllConversations(conversations), filename)), count }
 
@@ -339,7 +339,7 @@ export function parseImportedChats(json: string): Conversation[] {
   } else if (data && typeof data === 'object' && Array.isArray((data as { messages?: unknown[] }).messages)) {
     raw = [data] // a single per-chat export
   } else {
-    throw new Error('No conversations found in that file. Use an LU chat export (.json).')
+    throw new Error('No conversations found in that file. Use an PNY chat export (.json).')
   }
   const valid = raw.filter(
     (c): c is Conversation =>

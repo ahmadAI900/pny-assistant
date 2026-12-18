@@ -13,7 +13,7 @@
  */
 import { useContext, useEffect } from 'react'
 import { create } from 'zustand'
-import { checkDownloadSpace, luEngineDownloadDir } from '../../../../api/discover'
+import { checkDownloadSpace, pnyEngineDownloadDir } from '../../../../api/discover'
 import { devSwitches } from '../../../boot/dev'
 import { PageContext } from '../../../nav/context'
 import { parseDeviceOverride, setDeviceOverride, type FitDevice, type ResolvedDevice } from '../../../lib/device-fit'
@@ -47,7 +47,7 @@ function applyOverride(): void {
 async function freeStorage(info: DeviceInfo): Promise<{ freeBytes: number | null; modelDir: string | null }> {
   let modelDir: string | null = null
   try {
-    modelDir = await luEngineDownloadDir()
+    modelDir = await pnyEngineDownloadDir()
   } catch {
     modelDir = null
   }

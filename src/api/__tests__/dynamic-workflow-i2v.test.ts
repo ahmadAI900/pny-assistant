@@ -6,7 +6,7 @@
  * output), LTX (LTXVImgToVideo), Cosmos (CosmosImageToVideoLatent,
  * latent-only) — with schema-driven inputs and output mapping. Mochi (t2v
  * only) and a missing family node must reject-and-report, never silently
- * ignore the source image (the lu-labs port regression that hid the lane).
+ * ignore the source image (the pny-labs port regression that hid the lane).
  *
  * Run: npx vitest run src/api/__tests__/dynamic-workflow-i2v.test.ts
  */

@@ -30,12 +30,12 @@ const labels = (rows: { label: string }[]) => rows.map((r) => r.label)
 describe('rows', () => {
   it('carry the catalogue label, with the prefixed id as the name the store keeps', () => {
     expect(ROWS).toHaveLength(PICKER_FIXTURE.length)
-    expect(byLabel('Qwen 3.6 27B').name).toBe('lu-cloud::Qwen/Qwen3.6-27B')
-    expect(byLabel('Qwen 3.6 27B').model).toBe(MODELS.find((m) => m.name === 'lu-cloud::Qwen/Qwen3.6-27B'))
+    expect(byLabel('Qwen 3.6 27B').name).toBe('pny-cloud::Qwen/Qwen3.6-27B')
+    expect(byLabel('Qwen 3.6 27B').model).toBe(MODELS.find((m) => m.name === 'pny-cloud::Qwen/Qwen3.6-27B'))
   })
 
   it('fall back to the id where the server gave no short name', () => {
-    const [row] = pickerRows([cloudModelRow({ id: 'a/model', name: 'a/model', provider: 'lu-cloud', providerName: 'LU Cloud' })], null)
+    const [row] = pickerRows([cloudModelRow({ id: 'a/model', name: 'a/model', provider: 'pny-cloud', providerName: 'LU Cloud' })], null)
     expect(row.label).toBe('a/model')
   })
 
@@ -43,8 +43,8 @@ describe('rows', () => {
     // `contextLength` always holds a number to budget with (a table value or a
     // guess from the name). The picker must not print that as a fact.
     const [guessed, stated] = pickerRows([
-      cloudModelRow({ id: 'a/one', name: 'One', provider: 'lu-cloud', providerName: 'LU Cloud', contextLength: 8192 }),
-      cloudModelRow({ id: 'a/two', name: 'Two', provider: 'lu-cloud', providerName: 'LU Cloud', contextLength: 40960, declaredContext: 40960 }),
+      cloudModelRow({ id: 'a/one', name: 'One', provider: 'pny-cloud', providerName: 'LU Cloud', contextLength: 8192 }),
+      cloudModelRow({ id: 'a/two', name: 'Two', provider: 'pny-cloud', providerName: 'LU Cloud', contextLength: 40960, declaredContext: 40960 }),
     ], null)
     expect(guessed.context).toBeNull()
     expect(stated.context).toBe(40960)
@@ -62,7 +62,7 @@ describe('rows', () => {
     expect(byLabel('Llama 3.1 8B Turbo').vision).toBe(false)
     expect(byLabel('Llama 3.1 8B Turbo').thinking).toBeNull()
     // A name that sounds like a vision model and a server that said nothing.
-    const [row] = pickerRows([cloudModelRow({ id: 'x/llava-next', name: 'Llava', provider: 'lu-cloud', providerName: 'LU Cloud' })], null)
+    const [row] = pickerRows([cloudModelRow({ id: 'x/llava-next', name: 'Llava', provider: 'pny-cloud', providerName: 'LU Cloud' })], null)
     expect(row.vision).toBe(false)
     expect(row.thinking).toBeNull()
   })
@@ -142,7 +142,7 @@ describe('the models the cloud marks as released without a refusal layer', () =>
 
   it('never carry both marks: the statement goes first', () => {
     const [row] = pickerRows([cloudModelRow({
-      id: 'direct/x', name: 'X', provider: 'lu-cloud', providerName: 'LU Cloud', unfiltered: 'full', unrestricted: true,
+      id: 'direct/x', name: 'X', provider: 'pny-cloud', providerName: 'LU Cloud', unfiltered: 'full', unrestricted: true,
     })], true)
     expect(row.mark).toBe('statement')
   })
@@ -202,32 +202,32 @@ describe('search', () => {
 
 describe('families', () => {
   it('reads the family from the id, whatever prefix the store put in front', () => {
-    expect(modelFamily('lu-cloud::Qwen/Qwen3.6-27B')).toBe('Qwen')
-    expect(modelFamily('lu-cloud::deepseek-ai/DeepSeek-V3.2')).toBe('DeepSeek')
-    expect(modelFamily('lu-cloud::moonshotai/Kimi-K3')).toBe('Kimi')
-    expect(modelFamily('lu-cloud::Gryphe/MythoMax-L2-13b')).toBe(OTHER_FAMILY)
+    expect(modelFamily('pny-cloud::Qwen/Qwen3.6-27B')).toBe('Qwen')
+    expect(modelFamily('pny-cloud::deepseek-ai/DeepSeek-V3.2')).toBe('DeepSeek')
+    expect(modelFamily('pny-cloud::moonshotai/Kimi-K3')).toBe('Kimi')
+    expect(modelFamily('pny-cloud::Gryphe/MythoMax-L2-13b')).toBe(OTHER_FAMILY)
   })
 
   // LU Cloud since 14.12.2026: MiMo V2.6 Flash, Hy4 and Hy4 flash.
   it('knows MiMo and Hy', () => {
-    expect(modelFamily('lu-cloud::XiaomiMiMo/MiMo-V2.6-Flash')).toBe('MiMo')
-    expect(modelFamily('lu-cloud::mimo-v2.6-pro')).toBe('MiMo')
-    expect(modelFamily('lu-cloud::tencent/Hy4')).toBe('Hy')
-    expect(modelFamily('lu-cloud::tencent/Hy4-flash')).toBe('Hy')
+    expect(modelFamily('pny-cloud::XiaomiMiMo/MiMo-V2.6-Flash')).toBe('MiMo')
+    expect(modelFamily('pny-cloud::mimo-v2.6-pro')).toBe('MiMo')
+    expect(modelFamily('pny-cloud::tencent/Hy4')).toBe('Hy')
+    expect(modelFamily('pny-cloud::tencent/Hy4-flash')).toBe('Hy')
     expect(modelFamily('openai::hy-4-flash')).toBe('Hy')
     expect(modelFamily('tencent/Hunyuan-A13B-Instruct')).toBe('Hy')
     // Pictures and video of Create are no chat family, and "hy" alone is no model.
     expect(modelFamily('hunyuanvideo-1.5')).toBe(OTHER_FAMILY)
     expect(modelFamily('HunyuanImage-2.1')).toBe(OTHER_FAMILY)
     expect(modelFamily('hydra-7b')).toBe(OTHER_FAMILY)
-    const families = assignFamilies(['lu-cloud::tencent/Hy4', 'lu-cloud::tencent/Hy4-flash', 'lu-cloud::XiaomiMiMo/MiMo-V2.6-Flash'])
-    expect(families.get('lu-cloud::tencent/Hy4-flash')).toBe('Hy')
+    const families = assignFamilies(['pny-cloud::tencent/Hy4', 'pny-cloud::tencent/Hy4-flash', 'pny-cloud::XiaomiMiMo/MiMo-V2.6-Flash'])
+    expect(families.get('pny-cloud::tencent/Hy4-flash')).toBe('Hy')
   })
 
   it('gives a family with a single model no head of its own', () => {
     const families = assignFamilies(MODELS.map((m) => m.name))
-    expect(families.get('lu-cloud::moonshotai/Kimi-K3')).toBe(OTHER_FAMILY)
-    expect(families.get('lu-cloud::Qwen/Qwen3.6-27B')).toBe('Qwen')
+    expect(families.get('pny-cloud::moonshotai/Kimi-K3')).toBe(OTHER_FAMILY)
+    expect(families.get('pny-cloud::Qwen/Qwen3.6-27B')).toBe('Qwen')
   })
 
   it('puts the groups in the fixed order with Other last, rows as given', () => {

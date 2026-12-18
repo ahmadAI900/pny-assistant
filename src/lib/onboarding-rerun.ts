@@ -9,7 +9,7 @@
  * reload.
  *
  * Jaeger B, B6: the store used to flip in every case. Closing the wizard then
- * quit LU, and every later start forced the wizard again, because the store
+ * quit PNY, and every later start forced the wizard again, because the store
  * backup said "not set up" too. Now, when the wizard has its own window, the
  * store stays onboardingDone: true. The wizard there does not read it; Rust
  * restores the marker when that window is closed during a re-run (`on_close`)

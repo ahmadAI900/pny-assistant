@@ -12,7 +12,7 @@ import { PromptDetails } from '../../create/experimental/PromptDetails'
 
 function fileName(media: CreateMediaView): string {
   const ext = media.kind === 'image' ? 'png' : media.kind === 'video' ? 'mp4' : 'mp3'
-  const base = media.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'lu-create'
+  const base = media.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'pny-create'
   return `${base}.${ext}`
 }
 
@@ -28,7 +28,7 @@ function Lightbox({ src, prompt, onClose }: { src: string; prompt?: string; onCl
       aria-modal="true"
       aria-label="Image preview"
       onClick={onClose}
-      className="lu-on-dark fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+      className="pny-on-dark fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
     >
       <img src={src} alt="" className="max-h-full max-w-full rounded-lg object-contain" />
       {prompt && (
@@ -99,7 +99,7 @@ function AudioTrack({ media }: { media: CreateMediaView }) {
         type="button"
         onClick={toggle}
         aria-label={playing ? 'Pause' : 'Play'}
-        className="flex h-[var(--control-h-md)] w-[var(--control-h-md)] shrink-0 items-center justify-center rounded-full bg-lu-accent text-gray-950 transition-colors hover:bg-lu-accent-hover"
+        className="flex h-[var(--control-h-md)] w-[var(--control-h-md)] shrink-0 items-center justify-center rounded-full bg-pny-accent text-gray-950 transition-colors hover:bg-pny-accent-hover"
       >
         {playing ? <Pause size={14} className="fill-current" /> : <Play size={14} className="ml-0.5 fill-current" />}
       </button>
@@ -107,7 +107,7 @@ function AudioTrack({ media }: { media: CreateMediaView }) {
         {bars.map((b, i) => (
           <span
             key={i}
-            className={`flex-1 rounded-full ${i / bars.length < share ? 'bg-lu-accent' : 'bg-white/15'}`}
+            className={`flex-1 rounded-full ${i / bars.length < share ? 'bg-pny-accent' : 'bg-white/15'}`}
             style={{ height: `${Math.round(b * 100)}%` }}
           />
         ))}
@@ -122,7 +122,7 @@ function AudioTrack({ media }: { media: CreateMediaView }) {
 export function CreateMedia({ media }: { media: CreateMediaView }) {
   const [zoom, setZoom] = useState(false)
   return (
-    <figure className="w-full max-w-[440px] overflow-hidden rounded-xl border border-white/[0.06] bg-white dark:bg-lu-panel">
+    <figure className="w-full max-w-[440px] overflow-hidden rounded-xl border border-white/[0.06] bg-white dark:bg-pny-panel">
       {media.kind === 'image' && (
         <button type="button" onClick={() => setZoom(true)} className="block w-full cursor-zoom-in bg-black/40" aria-label="Open image">
           <img src={media.url} alt={media.title} className="mx-auto block max-h-[420px] w-auto max-w-full object-contain" />
@@ -176,7 +176,7 @@ export function CreateMediaPending({
 }) {
   return (
     <div
-      className="lu-develop relative w-full max-w-[440px] overflow-hidden rounded-xl border border-white/[0.06]"
+      className="pny-develop relative w-full max-w-[440px] overflow-hidden rounded-xl border border-white/[0.06]"
       style={{ aspectRatio: String(aspect) }}
       role="status"
       aria-label={`${label}, creating`}

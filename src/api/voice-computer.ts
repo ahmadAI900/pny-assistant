@@ -41,7 +41,7 @@ function voiceChatAsk() {
  *
  * While the task is paused no question is open for the voice: the paused
  * view is answered with a click and nothing else, and the question under it
- * is not on screen. Once the user lets LU continue, the question that still
+ * is not on screen. Once the user lets PNY continue, the question that still
  * waits is asked aloud again.
  */
 export function announceComputerControl(send: Send, taskStarted: () => void): () => void {

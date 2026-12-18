@@ -1,7 +1,7 @@
 /**
  * Screenshots of computer control in the conversation.
  *
- * The owner wants to see what LU saw. The rules this file holds: the user gets
+ * The owner wants to see what PNY saw. The rules this file holds: the user gets
  * exactly the picture the model got, nothing while a password field has the
  * focus, a hard limit on count and bytes, and no picture in anything that is
  * written to disk (pictures in the chat store once ran the app out of memory).

@@ -25,7 +25,7 @@
  *     called then, and rewriting history there would make the notes lie.
  *   - `lib/engine-name.ts`. It holds the old display name on purpose:
  *     `LEGACY_ENGINE_NAME` is what sits in provider configs written before
- *     2.6.8, and `isLuEngineName` has to keep recognising it.
+ *     2.6.8, and `isPnyEngineName` has to keep recognising it.
  *   - The legacy matcher in `commands/download.rs`, for the same reason one
  *     step further down: those spellings are what older callers send, so the
  *     old name IS the data there.
@@ -33,7 +33,7 @@
  *     They are not text on a screen and renaming them would be a large diff
  *     with no reader.
  *   - Other things that are genuinely built in: ComfyUI's own nodes and VAEs,
- *     LU's built-in workflows and personas, the built-in HTTP server behind
+ *     PNY's built-in workflows and personas, the built-in HTTP server behind
  *     Remote Access. Those keep the adjective because it is true of them, and
  *     the pattern below is deliberately narrow enough to walk past them.
  *
@@ -76,7 +76,7 @@ const EXEMPT = [
 const RUST_EXEMPT_LINES = [
   // The legacy provider-id matcher. These strings arrive from configs and
   // callers written before 2.6.8, so the old spelling is input, not output.
-  '"builtin" | "lu engine" | "built-in engine" | "built in engine" =>',
+  '"builtin" | "pny engine" | "built-in engine" | "built in engine" =>',
 ]
 
 function sourceFiles(dir: string, ext: RegExp): string[] {
@@ -177,7 +177,7 @@ describe('the old engine name is gone from everything a user can read', () => {
     ].filter((s) => OLD_NAME.test(s))
     expect(seen).toHaveLength(11)
     // And it is not simply matching everything. These things really are built
-    // in and keep the word: ComfyUI's own nodes, LU's workflows and personas,
+    // in and keep the word: ComfyUI's own nodes, PNY's workflows and personas,
     // and the HTTP server Remote Access runs on.
     for (const innocent of [
       "ComfyUI's built-in inpaint nodes",

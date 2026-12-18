@@ -1,5 +1,5 @@
 /**
- * K6 (3.0.1): GitHub locally-uncensored #132, AppImage/Ubuntu 24.04,
+ * K6 (3.0.1): GitHub pny-assistant #132, AppImage/Ubuntu 24.04,
  * "closing... it looks like it adds models and then breaks the selection
  * field... it's fixed by restarting". A restart-only fix for a component with
  * no error boundary of its own is the signature of an uncaught render throw:
@@ -28,8 +28,8 @@ vi.mock('../../../lib/logger', () => ({
 // hole tomorrow, a freshly downloaded, not-yet-fully-normalized model entry
 // is exactly the kind of value that could reach it).
 let throwOnSplit = false
-vi.mock('../../../lib/lu-engine-rows', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../../../lib/lu-engine-rows')>()
+vi.mock('../../../lib/pny-engine-rows', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../../lib/pny-engine-rows')>()
   return {
     ...actual,
     splitBackendSwitchRows: (...args: Parameters<typeof actual.splitBackendSwitchRows>) => {

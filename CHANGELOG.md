@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Locally Uncensored are documented here.
+All notable changes to PNY Assistant are documented here.
 
 ## [3.1.8] - 2026-12-15
 
@@ -20,7 +20,7 @@ in the cloud catalogue.
   agent stays in its folders and its commands and code run at low integrity
   in a Windows job: they write only in the chat's folder and the sandbox's
   temp folder, not in your other folders or the registry, and your key and
-  token folders stay closed. LU's own saved keys and sign-in are sealed while
+  token folders stay closed. PNY's own saved keys and sign-in are sealed while
   it is on. The settings text says what Windows does not allow: browser
   profiles and the passwords in the Windows Credential Manager stay readable,
   USB sticks and network drives are not covered, and the internet cannot be
@@ -48,15 +48,15 @@ in the cloud catalogue.
   before the answer it belongs to.
 - **HEIC photos in the chat.** An iPhone HEIC photo was refused with "Use a
   valid PNG, JPEG, WebP or GIF image.", and an older chat that held one could
-  fail on every further turn. LU now redraws a HEIC photo as JPEG or PNG
+  fail on every further turn. PNY now redraws a HEIC photo as JPEG or PNG
   before it is sent. Where the system cannot open HEIC (Windows and Linux
   without a HEIC decoder), one short sentence asks you to save it as JPG or
   PNG; nothing is sent. A picture in the history that no model reads is
   redrawn or left out, so old chats answer again.
-- **Linux: no tray, no crash.** On a computer with several users, LU quit at
+- **Linux: no tray, no crash.** On a computer with several users, PNY quit at
   start for the second user when the tray icon could not be written. The icon
   now goes into the user's own cache folder, and a tray that cannot be built
-  is one line in the log: LU starts without it and the close button quits.
+  is one line in the log: PNY starts without it and the close button quits.
 - **The large HTML preview lies over the whole app.** "Open large" was drawn
   inside the chat column, so the sidebar cut it on the left and the text field
   lay over its bottom. It now covers the window, and Esc closes it at once.
@@ -65,7 +65,7 @@ in the cloud catalogue.
 - **A failed step says so.** A failed tool call read "Wrote ..." or "Opened
   ...". It now reads "Could not write ...", and a call you turned down on its
   card reads "Declined: open ...". A command that ran and ended with an error
-  code still reads "Ran", with the code beside it. A step LU stopped at the
+  code still reads "Ran", with the code beside it. A step PNY stopped at the
   edge of the agent's folders reads "Stopped: ...", and a note under it says
   why and offers the way on. A step you stopped with Stop reads "Stopped: ..."
   too, no longer "Declined".
@@ -78,7 +78,7 @@ in the cloud catalogue.
   touched.
 - **Voice installs keep pip's downloads to themselves.** Installing voice
   input or Piper left about 50 MB in your global pip cache. pip now loads into
-  a folder of LU's own, which is removed when the install ends.
+  a folder of PNY's own, which is removed when the install ends.
 - **Benchmark Export writes its time in your local time** instead of UTC.
 
 ### Security
@@ -104,7 +104,7 @@ in the cloud catalogue.
   own provider keys show nothing.
 - **Bypass never asks.** In Bypass (Agent chat switch, Code tab preset) the
   agent no longer stops at the card before an unknown web address or before a
-  risky action in the LU browser (sending a form, a login, a consent box).
+  risky action in the PNY browser (sending a form, a login, a consent box).
   Ask and Auto keep both cards. Key and password folders stay closed, and a
   turn from the paired phone or a watcher never runs as Bypass.
 - **An announced step is no ending in the Code tab either.** A round that only
@@ -130,7 +130,7 @@ in the cloud catalogue.
   the standard installer puts in `%LOCALAPPDATA%\Programs`, `pip --user`,
   `npm -g` and `%TEMP%`. Now only the secret parts stay closed in every mode:
   browser profiles, `Microsoft\Credentials`, `Protect` and `Vault`, password
-  managers, wallets, messenger logins, keys and LU's own data. The same on Mac
+  managers, wallets, messenger logins, keys and PNY's own data. The same on Mac
   (`~/Library/Application Support`) and Linux (`~/.config`). Temp is free by
   the approval mode; changing the installed tools asks under Auto. A call on a
   secret place gets no card any more, the tool refuses it at once with a clear
@@ -173,7 +173,7 @@ in the cloud catalogue.
   twice per run and never twice without a tool call in between, so it cannot
   turn into a loop.
 - **Opening web pages asks far less often.** The agent asked before every page
-  it opened in the LU browser, also with every Agent Permission on Auto. That
+  it opened in the PNY browser, also with every Agent Permission on Auto. That
   card is not the permission level but the check for web addresses the model
   put together itself, which can carry chat text out. It now also lets through
   a site you called by its name ("the Spiegel site" opens spiegel.de), and one
@@ -238,12 +238,12 @@ in the cloud catalogue.
   engine had when the list was read. When the engine was started again with a
   larger one (Agent mode, or a size picked in the header), auto-compaction
   still counted against the old, smaller number and summarised a chat that
-  fit, most often at the first message after an app restart. LU now asks the
+  fit, most often at the first message after an app restart. PNY now asks the
   running engine each time. The mark on the context bar sits where
   auto-compaction really starts in Agent and Code.
 - **The context list reaches the model's own maximum.** The ceiling is read
   from the model file (1M for Qwen 4 35B A3B), but a list opened right after
-  the start was built before LU had read the files and ended at 128K. It now
+  the start was built before PNY had read the files and ended at 128K. It now
   updates once the files are read, shows `1M · max`, and warns under the list
   when the LU Engine says the chosen size does not fit the graphics card or the
   memory.
@@ -271,7 +271,7 @@ in the cloud catalogue.
 - **Create on an AMD card next to the processor graphics.** On a Ryzen
   7000/9000 desktop with a Radeon card, ComfyUI could compute on the graphics
   inside the processor and stopped with "CUDA error: invalid kernel file". When
-  no card is picked, LU now asks the installed PyTorch which cards it sees and
+  no card is picked, PNY now asks the installed PyTorch which cards it sees and
   starts ComfyUI on the dedicated card it has kernels for. The processor
   graphics also no longer adds its own package to the install. Tested on
   simulated cards, not on a real Ryzen with a Radeon
@@ -296,7 +296,7 @@ in the cloud catalogue.
   [#304](https://github.com/PurpleDoubleD/locally-uncensored/pull/304), thanks
   to STiFLeR7).
 - **Auto GPU layers count every graphics card.** On a PC with two cards and no
-  chat card picked, LU planned against one card and left layers on the
+  chat card picked, PNY planned against one card and left layers on the
   processor that both cards together held
   ([#297](https://github.com/PurpleDoubleD/locally-uncensored/issues/297),
   [#305](https://github.com/PurpleDoubleD/locally-uncensored/pull/305), thanks
@@ -309,7 +309,7 @@ in the cloud catalogue.
 ### Security
 - Hardened isolation of the preview and browser windows from the rest of
   the app.
-- Keys, tokens, password stores, browser profiles and LU's own data stay
+- Keys, tokens, password stores, browser profiles and PNY's own data stay
   closed to the agent in every approval mode, Bypass included. A call on such
   a place gets no card to approve; the tool refuses it.
 
@@ -350,7 +350,7 @@ video models and eight image models in the cloud catalogue.
   instead of stopping on it.
 - **Installing an image model on a Mac no longer stops with "exit code 1".**
   When the image engine's Python packages were left in a mixed state, the
-  install failed. LU now installs the engine's packages at fixed versions with
+  install failed. PNY now installs the engine's packages at fixed versions with
   checksums, repairs a mixed package before the next install, and an install
   that still fails names the Python error.
 - Free space is measured where the model folder really is, also behind a link,
@@ -363,7 +363,7 @@ video models and eight image models in the cloud catalogue.
 - The card that asks before an agent runs a command shows everything the
   command runs with: the shell, its arguments and its input. "Always allow"
   covers only plain commands.
-- A model from LU's model list downloads only the file LU's list was checked
+- A model from PNY's model list downloads only the file PNY's list was checked
   against.
 
 ## [3.1.5] - 2026-12-02
@@ -374,21 +374,21 @@ LU Cloud keeps its open models: seventeen video models and eight image models
 in the cloud catalogue.
 
 ### Changed
-- The card that asks before LU changes something is smaller and plainer.
+- The card that asks before PNY changes something is smaller and plainer.
 - A message you write while a run is going sits on the right and reads like
   your other messages.
 
 ### Fixed
 - **Compaction in a long agent run no longer repeats until the run ends.** When
-  the earlier summary and the new steps no longer fit into one answer, LU asked
+  the earlier summary and the new steps no longer fit into one answer, PNY asked
   the model twice for every compaction, and the earlier summary was lost. Now
   your requests, open items and values from it stay. After two such attempts
-  in a row, LU stops asking the model for summaries in that run and only
+  in a row, PNY stops asking the model for summaries in that run and only
   shortens older steps itself, so a very long run can still lose detail. A
   merge that cannot fit is no longer asked for in a run. Compaction between
   your messages works as before.
-- LU's own tools read "LU Service", "LU Models", "LU Download" and "LU Open
-  Settings" instead of "Lu service" and so on, also on the phone.
+- PNY's own tools read "PNY Service", "PNY Models", "PNY Download" and "PNY Open
+  Settings" instead of "PNY service" and so on, also on the phone.
 - **A request for research in a chat reaches the web tools.** "Do a deep
   research on ...", "research this" or "the research tool" now search the web.
   Before, such a request went out without tools after an earlier search in the
@@ -397,22 +397,22 @@ in the cloud catalogue.
   history with its call, and an answer that is only a tool call written as
   text shows a line that says nothing ran and how to start it.
 - A chat message about tools that starts none tells a model that can use
-  tools that the chat has them, so it no longer says LU has none.
-- In Agent mode with Computer Control on, "the browser tool" or "LU's own
-  browser" reaches LU's browser. Before, the agent found only Computer Control.
+  tools that the chat has them, so it no longer says PNY has none.
+- In Agent mode with Computer Control on, "the browser tool" or "PNY's own
+  browser" reaches PNY's browser. Before, the agent found only Computer Control.
   "Open the browser", Chrome, Safari and "my browser" still mean your screen.
 
 ## [3.1.4] - 2026-11-30
 
 Two or three of your trained characters in one picture, long videos from
-scenes, and LU makes room on the graphics card by itself.
+scenes, and PNY makes room on the graphics card by itself.
 LU Cloud keeps its open models: seventeen video models and eight image models
 in the cloud catalogue.
 
 ### Added
 - **Two or three trained characters in one picture.** On the Image tab, the
   character chip has "Add another character to this picture". Each character
-  gets a place (Left, Center or Right) and a prompt of its own. LU first makes
+  gets a place (Left, Center or Right) and a prompt of its own. PNY first makes
   the picture without any character and then paints each one over in its own
   place with only its own LoRA, so the faces no longer blend into one. It needs
   a Z-Image model: Z-Image Turbo on a Mac, Z-Image through ComfyUI on Windows
@@ -431,30 +431,30 @@ in the cloud catalogue.
   your prompt, Style makes a new song that sounds like it, and Redo seconds
   makes the seconds you set again and keeps the rest. On ACE-Step 1.5 Turbo of
   the Mac's own engine.
-- **LU makes room on the graphics card by itself.** Before a chat, an Agent
+- **PNY makes room on the graphics card by itself.** Before a chat, an Agent
   run, a picture, a video, a training or a model change that needs the memory,
-  LU unloads what is not needed at that moment from the LU Engine, ComfyUI,
+  PNY unloads what is not needed at that moment from the LU Engine, ComfyUI,
   Ollama and LM Studio, and waits until the memory is really back before it
   starts. Memory that other programs hold on the card is counted. When a run
-  still does not fit, LU says what it already unloaded and how much other
+  still does not fit, PNY says what it already unloaded and how much other
   programs hold. In Agent mode you can ask the model to free the graphics
   memory, and it does after a card with Accept. The model that is answering
-  stays loaded, and no program outside LU is ever closed.
+  stays loaded, and no program outside PNY is ever closed.
 - **Several computers on one model folder.** Settings, AI Backends, Storage has
-  "Other computers use this folder too", and LU switches it on by itself when
+  "Other computers use this folder too", and PNY switches it on by itself when
   it finds another computer there. The models are shared, while every computer
   keeps its own Python, voice engine and gallery folder, so ComfyUI keeps
   working on each of them. Two computers never write the same file: the second
   waits, shows the progress of the first and uses the finished file, or takes
   over a part the first one stopped. A cancel or an uninstall never removes a
   part another computer is writing.
-- **The agent works in the LU browser on a Mac.** It clicks, types, chooses
-  and sends in LU's own private browser window, with the rights of Desktop
+- **The agent works in the PNY browser on a Mac.** It clicks, types, chooses
+  and sends in PNY's own private browser window, with the rights of Desktop
   Control (Blocked, Ask, Auto). It never types into password, payment or
   one-time code fields, never types card numbers or IBANs, and never uses file
   pickers or downloads. Sending a form, signing in, buying or deleting asks
   first, and Take over hands the browser to you while the agent waits. On
-  Windows the agent reads pages in the LU browser as before and does not act
+  Windows the agent reads pages in the PNY browser as before and does not act
   there.
 - **Character Studio picks the base model** a character trains for: Z-Image and
   FLUX.2 Klein 4B on every computer, and Krea 2 on Windows, Linux and on a Mac
@@ -495,14 +495,14 @@ in the cloud catalogue.
   character.
 - **A sandbox for agent commands on macOS and Linux, off by default.**
   Settings, Agent Permissions, "Run agent commands in a sandbox": commands
-  write only in their folder, key, token and browser folders and LU's own data
+  write only in their folder, key, token and browser folders and PNY's own data
   stay closed, and the internet can be blocked. Loosening it asks in a window of the system.
-  With the sandbox on, MCP servers that LU starts by command (npx, uvx) run
+  With the sandbox on, MCP servers that PNY starts by command (npx, uvx) run
   inside it too, each in a folder of its own. On Linux it needs bubblewrap.
   Windows shows "Not available".
 - **An approval check for agent commands, off by default.** When it is on, a
   terminal command or code the agent runs on this computer runs only with an
-  approval that LU's core gave for exactly that command, once. Loosening it asks in a window of
+  approval that PNY's core gave for exactly that command, once. Loosening it asks in a window of
   the system, and nothing can be loosened from the phone.
 - **The agent looks at pictures in its folder** (GH #274). In Agent and Code
   mode the model opens a png, jpg, webp, gif or bmp from its own folder with
@@ -535,9 +535,9 @@ in the cloud catalogue.
 - Dictation keeps faster-whisper base as the default, now at a pinned version.
   Parakeet in Settings, Voice shows where it comes from, the checksum and a bar
   with speed and time left.
-- LU installs and updates ComfyUI at v0.46.0, checked against its commit. An
+- PNY installs and updates ComfyUI at v0.46.0, checked against its commit. An
   update that fails goes back to the version before.
-- The six video node packs LU installs are pinned to fixed commits.
+- The six video node packs PNY installs are pinned to fixed commits.
 - Remote over the internet downloads cloudflared at one pinned version and
   checks its SHA-256. Apple Silicon and Linux on ARM64 get their own build.
 - The LU Cloud lists shown without a connection no longer name models that
@@ -546,12 +546,12 @@ in the cloud catalogue.
   marked No Filter.
 
 ### Fixed
-- ComfyUI installs and starts on Linux without a graphics card LU can use
+- ComfyUI installs and starts on Linux without a graphics card PNY can use
   (GH #266). The processor plan installs the processor build of PyTorch, and
   the card check names the step where it stopped.
 - An image model on the LU Engine reads a picture also when the graphics card
-  is nearly full. LU frees the memory, waits for it and loads the image part,
-  and when the card is too small, the chat says what LU already unloaded.
+  is nearly full. PNY frees the memory, waits for it and loads the image part,
+  and when the card is too small, the chat says what PNY already unloaded.
 - Wan 2.2 with a start and an end picture no longer stops while it renders,
   because a video run no longer takes the VAE picked for pictures.
 - A ComfyUI that renders on the processor says so before the run, and a run
@@ -571,7 +571,7 @@ in the cloud catalogue.
   those programs use. On Windows, a training that stops while the display
   driver ended work on the card says so and what to do.
 - A model download goes on where it stopped after a lost connection, a stop or
-  a restart of LU. That now holds for the models LU fetches as a whole
+  a restart of PNY. That now holds for the models PNY fetches as a whole
   Hugging Face repository as well: image, video, music and training models on
   a Mac. A lost connection is tried again by itself, and a line under the bar
   says how much was already there. The small Piper voices and Whisper "base"
@@ -597,8 +597,8 @@ in the cloud catalogue.
 - A file dropped on the chat on Linux that does not arrive is named, with the
   paper clip as the way in.
 - With Ollama switched off, no download goes to Ollama.
-- Settings could lose entries when two parts of LU saved at the same moment.
-- A task in the LU browser goes to the browser tools, and a task on your own
+- Settings could lose entries when two parts of PNY saved at the same moment.
+- A task in the PNY browser goes to the browser tools, and a task on your own
   screen to Computer Control.
 - Dictation: Enter and the Send button end the take and send all of it, Shift
   and Enter add a line, and Escape drops the take. The microphone button turns
@@ -631,7 +631,7 @@ in the cloud catalogue.
 
 ### Added
 - **Scene to Video in Create.** Drop in a short video of a scene, for example
-  a grey room from Blender, and a prompt, and LU turns it into a finished
+  a grey room from Blender, and a prompt, and PNY turns it into a finished
   clip that keeps the camera and the layout. On LU Cloud with the same models
   as on lu-labs.ai (Wan 3.0 Scene, Seedance 2.5 Flash, Wan 2.1 VACE, Aleph 2,
   FLUX 3 Video Edit), with an optional first frame of your own or one made from
@@ -641,7 +641,7 @@ in the cloud catalogue.
   LU Cloud.
 - **One rule for the people in a video, for every model.** Each person is a row
   with a number, a place in the frame and a character. What a model cannot do
-  is said at that row and at Create, together with a model that can. LU no
+  is said at that row and at Create, together with a model that can. PNY no
   longer switches the model by itself.
 - **Memory in long story chats (GH #255).** Memories are no longer cut at 500
   characters without a word: the limit is a setting ("Characters per memory",
@@ -667,10 +667,10 @@ in the cloud catalogue.
 - **MiniMax H3 and FastH3 are no longer offered for download.** Their license
   leaves out the EU, the UK, South Korea and the USA. Files you already have
   stay on your computer and keep working.
-- **MiniMax H3 Image runs on LU's own workflow** with the files you already
+- **MiniMax H3 Image runs on PNY's own workflow** with the files you already
   have. Your prompt, the size, the number of pictures and up to four reference
   pictures go in, and Edit works with it. An imported copy of the official
-  template is skipped with a note, because LU could not put your prompt into it.
+  template is skipped with a note, because PNY could not put your prompt into it.
 - **The Character tab** has a short menu behind the three dots of the active
   tab instead of the card on the stage.
 - **The search in Discover** looks through Mainstream and Unfiltered for text,
@@ -772,7 +772,7 @@ in the cloud catalogue.
 
 ## [3.1.0] - 2026-11-16
 
-LU learns to run itself from the chat and to do tasks on a schedule, the
+PNY learns to run itself from the chat and to do tasks on a schedule, the
 coding agent is rebuilt around reviewing, steering and rewinding, and Create
 makes 3D models and gets one place for your characters. Web search reads the
 pages for you with sources, Agent and Code work better with local models, the
@@ -806,22 +806,22 @@ in the cloud catalogue.
   Both limits are in Settings, Agent, and the agent cannot change them.
 - Agents stay inside their working folder, end a search that finds nothing
   with an honest answer, compact a full context by the model's own token
-  count instead of stopping without a word, and keep working while LU's
+  count instead of stopping without a word, and keep working while PNY's
   window is hidden.
 
 **Watchers**
 - Ask the AI for a task at a time or on a schedule, for example "every
-  morning at 8, sum up the news". After you confirm the card, LU runs it as an
+  morning at 8, sum up the news". After you confirm the card, PNY runs it as an
   agent turn at that time, also while its window is closed to the tray, and
   shows a system notification when it ran. Pause, resume or delete it in the
   watcher row of its chat.
 - A watcher does only what its chat allows without asking; everything else
-  is refused. It cannot change LU's settings or make more watchers.
+  is refused. It cannot change PNY's settings or make more watchers.
 
 **Create**
 - 3D: a new 3D tab makes a 3D model from a prompt, a picture or still frames
   of a video. Turn and zoom it, see it in colour, clay or wireframe, and
-  download it as GLB, OBJ, STL or USDZ. With Blender installed, LU opens the
+  download it as GLB, OBJ, STL or USDZ. With Blender installed, PNY opens the
   model in Blender or saves it as .blend or FBX.
   - On a Mac, TripoSR and Stable Fast 3D run on your own machine. Stable Fast
     3D needs your Hugging Face token, because its maker gates the download.
@@ -843,13 +843,13 @@ in the cloud catalogue.
     word.
 - LU Cloud in Create follows the models of the web catalogue, among them
   FLUX 3 Klein, GPT Image 2, Nano Banana Pro, Midjourney and Wan 3.0.
-- Images per run and Batch size are two settings: LU makes the images in
+- Images per run and Batch size are two settings: PNY makes the images in
   batches one after another, so a small graphics card is not handed all of
   them at once.
 
 **Voice**
 - Parakeet TDT 0.6B v3 is a fourth choice for dictation in Settings, Voice
-  (GitHub #233). LU downloads it once, checks it, and runs it on your
+  (GitHub #233). PNY downloads it once, checks it, and runs it on your
   computer without Python.
 - While you dictate, a live trace under the prompt shows that sound arrives,
   with the running time, and says "No sound from mic" after three silent
@@ -857,7 +857,7 @@ in the cloud catalogue.
 
 **LU Cloud**
 - The sign-up window shows a credit pack next to the subscription, "Already
-  bought? Sign in" sits at the top, and LU opens again after the checkout.
+  bought? Sign in" sits at the top, and PNY opens again after the checkout.
 - A click on a way into LU Cloud (a model, a plan, a pack, the sign in) is
   counted anonymously like the Cloud switch already was, never which model.
   Settings, Privacy says so.
@@ -871,7 +871,7 @@ in the cloud catalogue.
 - 3D from LU Cloud on the phone.
 
 **Agent, Code and chat**
-- LU can change its own settings and run its own services from the Agent chat:
+- PNY can change its own settings and run its own services from the Agent chat:
   ask for a lighter theme, a different model or a ComfyUI restart, confirm the
   card, and undo it any time under Settings, Agent.
 - Agent and Code read AGENTS.md, keep facts with a memory tool, find things in
@@ -890,12 +890,12 @@ in the cloud catalogue.
   your own, ComfyUI's templates, CivitAI with your key, GitHub, or a link you
   send. They check it with a traffic light (nodes, models, size, license,
   risks), and install it and use it for a model after you confirm on a card.
-  Node packs come only from LU's own pinned list; anything else you install
+  Node packs come only from PNY's own pinned list; anything else you install
   yourself.
 - Web search reads the best pages for you in one step and answers with
   numbered sources under the reply. No setup needed.
-- New LU browser (macOS, Windows): the agent can open and read pages in a
-  window next to LU while you watch, and you can take over at any time.
+- New PNY browser (macOS, Windows): the agent can open and read pages in a
+  window next to PNY while you watch, and you can take over at any time.
   Reading only; it never types, logs in or downloads.
 - Safer web tools: page text is always treated as data, and a web address the
   AI made up waits for your OK (Settings, Search; can be turned off there, and
@@ -933,7 +933,7 @@ in the cloud catalogue.
 **Models**
 - Filter and sort Get new by what a model is for (agents, vision, coding, edit,
   music, lip sync and more).
-- Uninstall a model with one click, with all its files. LU first shows every
+- Uninstall a model with one click, with all its files. PNY first shows every
   file and the space it frees, and keeps files another model still needs.
 - Pick the version and file you want from CivitAI and Hugging Face (fp16, fp8,
   quants) instead of always the newest.
@@ -946,7 +946,7 @@ in the cloud catalogue.
   download in Get new. With MiniMax H3 already installed, only the model file
   (19.5 GB) is fetched.
 - API models whose server does not report a context window: set the window
-  from the context button. LU shows where the number comes from (server, you,
+  from the context button. PNY shows where the number comes from (server, you,
   or estimated).
 - The two MiniMax H3 downloads say which one is for what.
 - Right-click menus: LoRAs, finished downloads and image and video models can
@@ -958,8 +958,8 @@ in the cloud catalogue.
   and Unload all frees every engine (GitHub #235).
 - Provider presets for MiniMax (GitHub PR #203) and for Magnitude on your own
   computer (GitHub #214).
-- MOSS Image is recognised as an image model. Assign it a workflow and LU runs
-  that workflow; a workflow assigned to any model LU does not know is used too
+- MOSS Image is recognised as an image model. Assign it a workflow and PNY runs
+  that workflow; a workflow assigned to any model PNY does not know is used too
   (GitHub #192).
 
 **Create and gallery**
@@ -977,9 +977,9 @@ in the cloud catalogue.
   ComfyUI's own multi-GPU nodes, no extra custom node.
 - Enhance (local, ComfyUI): any factor from 1x to 8x or a long side in pixels,
   and a choice of upscale model when there is more than one.
-- "Start ComfyUI when LU starts" on the Start ComfyUI card, the same setting as
+- "Start ComfyUI when PNY starts" on the Start ComfyUI card, the same setting as
   in Settings.
-- Install a separate ComfyUI next to one LU already found ("Install a
+- Install a separate ComfyUI next to one PNY already found ("Install a
   separate ComfyUI…" in Settings and the setup). The path field says that only
   Connect applies a typed path.
 - Qwen-Image 2.1 Edit can come out in a size and aspect ratio of your choice;
@@ -1009,22 +1009,22 @@ in the cloud catalogue.
   without a word, and a token brake ends a paid run after 2M input tokens
   (with a notice on any single step over 64k).
 - Voice speaks as the persona of the chat you start it from.
-- A vision model on the LU Engine without its image part: LU reloads the image
+- A vision model on the LU Engine without its image part: PNY reloads the image
   part before it sends a picture, and names the real reason if that fails,
   instead of saying the model can't read images.
-- When the LU Engine stops on its own, LU logs its exit code or signal and its
+- When the LU Engine stops on its own, PNY logs its exit code or signal and its
   last output lines, and tells you what happened (for example that the graphics
   card ran out of memory).
-- Uninstalling LU on Windows also removes the LU Engine's libraries and
+- Uninstalling PNY on Windows also removes the LU Engine's libraries and
   leftovers, and the program folder with them.
-- Linux without pciutils (Distrobox, Toolbox, minimal systems): LU finds AMD,
+- Linux without pciutils (Distrobox, Toolbox, minimal systems): PNY finds AMD,
   NVIDIA and Intel cards through the kernel, so ComfyUI gets the GPU build of
   PyTorch. If no card is visible at all, Settings says to install pciutils.
 - Local API: LU Engine models are listed in `/v1/models` again (all installed
   ones, not just the loaded one), and a request for a model that is not loaded
   loads it first, like Ollama. Fixes SillyTavern showing "no model loaded" since
   3.0.9.
-- Quitting LU with a signal (kill, Ctrl+C, a service stop) now also stops the LU
+- Quitting PNY with a signal (kill, Ctrl+C, a service stop) now also stops the PNY
   Engine instead of leaving it running on macOS and Linux.
 - Linux: the Hugging Face token, provider keys and the LU Cloud session are
   stored in the system keyring (GNOME Keyring, KWallet, KeePassXC); without
@@ -1037,8 +1037,8 @@ in the cloud catalogue.
 - Mac: Chroma1-HD loads again ("`tiktoken` is required"), and the image engine
   updates itself at start when it is out of date.
 - DeepSeek R1 and its distills get no system message, as their makers advise:
-  LU folds a persona, the agent role and tools into the first message, so a
-  plain "hi" gets a short answer instead of the model puzzling over LU's rules.
+  PNY folds a persona, the agent role and tools into the first message, so a
+  plain "hi" gets a short answer instead of the model puzzling over PNY's rules.
 - Edit strength below 1.00 changes the picture again on Qwen-Image 2.1 and
   Qwen-Image-Edit: the strength now steers between the edit and no edit inside
   the sampler. A lighter edit takes longer per step.
@@ -1047,7 +1047,7 @@ in the cloud catalogue.
   message.
 - Chat tools work in any language, not only English and German (GitHub #224).
 - The agent reads the input picture for edits, references and start images
-  through LU instead of the browser ("Failed to fetch" with Qwen-Image 2.1 and
+  through PNY instead of the browser ("Failed to fetch" with Qwen-Image 2.1 and
   MiniMax H3), and finds a picture this chat made by its path on disk.
 - A video retry that never ran no longer reports "video generated".
 - The content filter no longer refuses a harmless prompt because of the
@@ -1063,7 +1063,7 @@ in the cloud catalogue.
 - A chat you deleted on purpose is no longer offered by the restore hint or the
   Restore button; a backup file you pick by hand still brings everything back.
   The Android app gets the same chat rescue as the desktop.
-- REA (agent plugin) installs its dependencies as they were when LU checked the
+- REA (agent plugin) installs its dependencies as they were when PNY checked the
   package, and npm's warnings stay out of the server log.
 - A downloaded model lands in the folder its download names (GitHub #234), and
   checking for a model no longer creates empty model folders (GitHub PR #218).
@@ -1078,7 +1078,7 @@ in the cloud catalogue.
 
 ### Known limits
 - **Two graphics cards:** tested as far as we can without a dual-GPU machine
-  here, with simulated cards and LU's own tests. Feedback from two-card setups
+  here, with simulated cards and PNY's own tests. Feedback from two-card setups
   is very welcome.
   - A diffusion model that alone is bigger than the main card still partly sits
     in system memory, only without the text encoder and VAE next to it.
@@ -1089,18 +1089,18 @@ in the cloud catalogue.
   engine.
 - **Neurons:** very strong slider settings can make a model ignore its task;
   around half strength keeps tools and answers on track.
-- The LU browser reads only; it never types, logs in or downloads. Linux has no
-  LU browser.
+- The PNY browser reads only; it never types, logs in or downloads. Linux has no
+  PNY browser.
 - The Mac image engine (mflux) still takes Edit strength its old way.
 - Enhance on the Mac stays at 2x and 4x, LU Cloud at 2K, 4K and 8K.
 - The phone app's own gallery has no hide or tag buttons.
-- **Watchers** run while LU runs. After LU was quit, a missed time is not
+- **Watchers** run while PNY runs. After PNY was quit, a missed time is not
   caught up.
 - **3D:** LU Cloud 3D models and Swap Character depend on what LU Cloud has
   switched on for your account. TRELLIS.2 asks for a graphics card with
   12 GB or more. On Linux, the 3D view needs WebGL in the system web view; the
   download works without it.
-- **Talking from the phone** works in the LU app. A phone browser on your home
+- **Talking from the phone** works in the PNY app. A phone browser on your home
   network address gets no microphone, because browsers only allow it on secure
   pages.
 
@@ -1135,7 +1135,7 @@ reference pictures for Krea 2, Qwen-Image 2.1 and FLUX.2. Long local videos
 go to 15 seconds without drifting in colour, and a video shows a preview
 while it renders. The trainer learns styles, concepts and poses (Beta), and
 local training uses the full LoRA strength. Hugging Face's "Use this model"
-opens the download in LU. The Linux AppImage starts again without the tray
+opens the download in PNY. The Linux AppImage starts again without the tray
 library. Liquid LFM3 is in, and the LU Engine runs llama.cpp b11960. What
 has only run in automated tests is listed under Known limits. LU Cloud
 keeps its open models: seventeen video models and nine image models in the
@@ -1183,18 +1183,18 @@ cloud catalogue.
   menu move them to a folder, download or delete them; Delete asks first.
   (Discord)
 - **Style, concept and pose training** next to characters (Beta). (Discord)
-- **Hugging Face "Use this model"** opens a checked download dialog in LU
-  (`locallyuncensored://open-model`).
+- **Hugging Face "Use this model"** opens a checked download dialog in PNY
+  (`pnyassistant://open-model`).
 - Remove refusals shows bytes, speed and time left for every download.
 - A note with the working range when CFG or a LoRA strength is far off.
   (Discord)
 - Details button for the shortened description on image, video and Mac media
   tiles. (Discord)
-- Setting "Start ComfyUI when LU starts" (Settings, ComfyUI).
+- Setting "Start ComfyUI when PNY starts" (Settings, ComfyUI).
 - **Status menu in the menu bar and tray**: with LU Cloud "Signed in", the
   plan, credits left and "Plan & Credits…"; locally the engine, the loaded
-  model and its state, memory in use and "Models…"; Open LU and Quit LU.
-- **Liquid LFM3**: Text 1.7B, VL 2B, Omni 2B and Audio 2B as GGUF for the LU
+  model and its state, memory in use and "Models…"; Open PNY and Quit PNY.
+- **Liquid LFM3**: Text 1.7B, VL 2B, Omni 2B and Audio 2B as GGUF for the PNY
   Engine, all four through Ollama 0.40.13 or newer and as MLX builds on a
   Mac, text and pictures in LM Studio (runtime 2.65.1 or newer, else a clear
   note). LFM3 Audio dictates and reads aloud in the chat and the Voice area,
@@ -1212,7 +1212,7 @@ cloud catalogue.
   the colour match stays in YUV.
 - Local training uses the full LoRA strength (network alpha equal to the
   rank).
-- **ComfyUI is not started without being asked**; LU connects to a running one
+- **ComfyUI is not started without being asked**; PNY connects to a running one
   and follows Comfy Desktop on port 8000.
 - **Remove refusals checks knowledge with 1000 questions** and judges the
   difference against chance.
@@ -1227,12 +1227,12 @@ cloud catalogue.
 - A slow first answer from a partly offloaded Ollama model explains itself and
   names a smaller installed model. (Discord)
 - The message field fits 375 px.
-- "Continue on phone" says that shared chats show up with the next LU phone
+- "Continue on phone" says that shared chats show up with the next PNY phone
   app; the current phone app and the browser remote cannot show them yet.
   (Discord)
 - Updates must carry their version in the signature (Tauri CLI 2.11.5, updater
   2.12.0, requireSignedVersion); vite 8.1.6.
-- The LU Engine runs llama.cpp b11960 (v0.8.0) instead of b9949; LU passes
+- The LU Engine runs llama.cpp b11960 (v0.8.0) instead of b9949; PNY passes
   --load-mode instead of the removed --no-mmap and --mlock.
 
 ### Fixed
@@ -1267,13 +1267,13 @@ cloud catalogue.
 - The Edit strength slider for Qwen-Image edits through ComfyUI is back and
   now takes effect; before, its value never reached the workflow. At 1.0,
   the default, an edit comes out as before. (Discord)
-- PyTorch installs with an old pip: before the PyTorch step LU updates a
+- PyTorch installs with an old pip: before the PyTorch step PNY updates a
   pip older than 24 in ComfyUI's environment. (GitHub #211)
-- Character trainer setup with an old pip: LU updates a pip older than 24 in
+- Character trainer setup with an old pip: PNY updates a pip older than 24 in
   the trainer environment before PyTorch. Before, Python 3.11.4 and early
   3.12 ended in "The Python in the trainer environment is one the trainer
   cannot use", although the Python was fine. The setup steps and the final
-  error now also go to LU's log file. (Discord)
+  error now also go to PNY's log file. (Discord)
 - Character trainer setup with a working Python 3.11 or 3.12 that "does not
   start": on Windows the trainer now starts its Python without PYTHONHOME and
   PYTHONPATH (a leftover of a removed Python can make every one die at start-up),
@@ -1286,7 +1286,7 @@ cloud catalogue.
   2.5 workflow is kept. (GitHub #196)
 - A model in two folders is listed once. (Discord)
 - MCP servers with uvx start on Windows, and a first start waits while uv or
-  npm downloads the server; a Mac LU from the Finder finds uvx and npx.
+  npm downloads the server; a Mac PNY from the Finder finds uvx and npx.
   (Discord)
 - MCP arguments with quotes, ghost servers after a cancelled connect, and an
   Ask First row for external MCP tools.
@@ -1301,13 +1301,13 @@ cloud catalogue.
   and says which one and why. The link dialog marks files that won't fit
   fully. An imatrix file is no longer taken for the model. (GitHub #215)
 - Downloading a GGUF chat model no longer fails with "Could not determine
-  model directory" when another OpenAI-compatible server is set up in LU.
+  model directory" when another OpenAI-compatible server is set up in PNY.
   A model goes to the LU Engine then, the chat stays on that server and a
   line says why; a real failure names its real reason. (Discord)
-- Windows: LU opened only "Could not find the WebView2 Runtime" when that
+- Windows: PNY opened only "Could not find the WebView2 Runtime" when that
   runtime was missing for the Windows user. The installer now carries
   Microsoft's WebView2 setup and installs the runtime when it is missing, and
-  LU offers it at start, with Microsoft's download page as the fallback.
+  PNY offers it at start, with Microsoft's download page as the fallback.
 - A split GGUF set with missing parts is not downloaded; a failed Hugging Face
   search says so; only the newest search writes results.
 - Desktop LU Cloud Create checks negative prompt, lyrics and trigger word only
@@ -1360,10 +1360,10 @@ cloud catalogue.
 - The status menu was clicked through on a Mac; on Windows only its memory
   figure was checked, not its entries.
 - The AppImage fix ran in Linux containers, not on a desktop with a panel.
-  Without a loadable tray library LU starts without the tray and its status
+  Without a loadable tray library PNY starts without the tray and its status
   menu.
-- If LU installed your ComfyUI before 3.0.9, it no longer starts by itself
-  when LU opens. Turn on "Start ComfyUI when LU starts" in Settings →
+- If PNY installed your ComfyUI before 3.0.9, it no longer starts by itself
+  when PNY opens. Turn on "Start ComfyUI when PNY starts" in Settings →
   ComfyUI once, or just generate something in Create, which starts it as
   before.
 - LFM3 in LM Studio needs runtime 2.65.1 or newer and has not run there.
@@ -1373,7 +1373,7 @@ cloud catalogue.
 
 ## [3.0.8] - 2026-10-27
 
-Web search in the chat finds an answer again: LU asks five search services in
+Web search in the chat finds an answer again: PNY asks five search services in
 turn, needs no key for any of them and reads a page the way a reader view
 does. A video made in the chat now plays in the chat, Wan 2.1 clips are mp4
 files, and a long video no longer holds the chat: it renders in the
@@ -1385,7 +1385,7 @@ longer keeps a second copy of the model in memory. AMD cards on Windows get
 AMD's current ROCm build, Intel Arc cards get their own. Memories can be
 deleted again, the onboarding no longer runs twice, LU Cloud users see an
 outage notice in the app, and icons stay visible in light mode. New tools:
-the chat can read and change LU's settings with a confirmation card, the
+the chat can read and change PNY's settings with a confirmation card, the
 Model Manager can make a copy of a local model that refuses less, and
 Settings, Storage puts models, gallery and runtime in one folder of your
 choice. The temperature is held to 1.5, where models still write sense.
@@ -1415,7 +1415,7 @@ cloud catalogue.
   setting can switch the background off. (Discord)
 - **A graphics card per task.** With two cards, Settings can put the chat
   model on one and ComfyUI on the other, so a video does not push the chat
-  model out of memory. ComfyUI is started with only its card visible, the LU
+  model out of memory. ComfyUI is started with only its card visible, the PNY
   Engine with its own device.
 - **The LU Engine says what a long context costs.** The start plans layers,
   context and cache from the model file's own header, the way llama.cpp
@@ -1432,7 +1432,7 @@ cloud catalogue.
 - **LoRA stack: search, strength from -20 to 20, copy a name.** The LoRA list
   in Create gets a search field, keeps its place and copies a LoRA's name with
   one click; the strength slider takes -20 to 20. (Discord)
-- **"Start with LU" for the Local API.** The Local API can come up on every
+- **"Start with PNY" for the Local API.** The Local API can come up on every
   launch of the app. (Discord)
 - **Outage notice for LU Cloud.** When LU Cloud announces an outage, the app
   shows a short line you can close, and a failed cloud chat, agent or Create
@@ -1449,7 +1449,7 @@ cloud catalogue.
   voice and workflow steps never get these tools.
 - **Remove refusals from a local model** (Model Manager, Abliteration). A
   button makes a copy of an installed GGUF that refuses fewer requests, next
-  to the original, which stays untouched. LU finds the original weights,
+  to the original, which stays untouched. PNY finds the original weights,
   shows the license (Llama, Gemma and anything not on the open list need
   their note confirmed, 18+ once), plans memory, disk and time before
   anything is downloaded and says when a model is too large for the machine.
@@ -1468,12 +1468,12 @@ cloud catalogue.
   computer from anywhere" is on, over the internet. Chats can be shared with
   the phone and continued there ("Continue on phone"), a phone's turn follows
   the rights you gave that device, and Create can run on this computer for
-  the phone. On Windows LU says when the firewall blocks the wi-fi way and
+  the phone. On Windows PNY says when the firewall blocks the wi-fi way and
   allows it on a click. The phone app that uses this ships in its own
   release.
 - Binary files such as ROMs reach the tools with their full path, and the
   chip says where an attached file goes. (Discord)
-- Docs: which AMD cards run what, and LU on a Linux server without a screen.
+- Docs: which AMD cards run what, and PNY on a Linux server without a screen.
 
 ### Changed
 
@@ -1514,7 +1514,7 @@ cloud catalogue.
   each card (Radeon RX 7000 and 9000, PRO and Ryzen AI chips); Intel Arc cards
   get the XPU build of PyTorch. A setup that runs ComfyUI on DirectML starts
   it on DirectML instead of the processor. Force GPU and the processor notice
-  send cards LU serves to Repair environment. Settings, Hardware shows what LU
+  send cards PNY serves to Repair environment. Settings, Hardware shows what PNY
   installs on this machine. (Discord)
 - **Edit images are named the way the Qwen encoders label them**, so "image
   2", "IMAGE 2." and "picture 2" all reach the model the same way, and each
@@ -1564,9 +1564,9 @@ cloud catalogue.
 - An attached picture is edited also when ComfyUI was not running yet, and a
   picture earlier in the chat no longer makes a model without eyes refuse
   every later message.
-- **Wan 2.2 14B runs from Animate and Video.** LU loaded the 5B model's VAE
+- **Wan 2.2 14B runs from Animate and Video.** PNY loaded the 5B model's VAE
   for the 14B models and the run stopped with a tensor size error. With the
-  high noise and the low noise model in the same folder, LU runs both one
+  high noise and the low noise model in the same folder, PNY runs both one
   after the other like ComfyUI's own template. (GitHub #193)
 - Character Studio finds the Z-Image base files in every folder ComfyUI uses,
   and Download base files always says what happened. It used to call files
@@ -1577,7 +1577,7 @@ cloud catalogue.
   English**, such as "Şaban Yılmaz". The engine stopped with "not a
   directory" for its cache folder. (GitHub #190)
 - On a Mac, the image and video engines pass over a Python their packages do
-  not exist for yet, such as Homebrew's 3.15, and use one that fits or LU's
+  not exist for yet, such as Homebrew's 3.15, and use one that fits or PNY's
   own. A broken environment from such an attempt is built again. (GitHub #188)
 - The Linux AppImage's icon link points inside the AppImage instead of at the
   folder it was built in. (GitHub #191)
@@ -1635,7 +1635,7 @@ cloud catalogue.
   the 53 seconds one user saw on Windows was not in the engine; the app now
   logs where the first wait goes.
 - Kimi K3 and K3.1 Pro do not run in the LU Engine yet; the llama.cpp version
-  LU ships cannot load them.
+  PNY ships cannot load them.
 - A character trained on Flux or Qwen in LU Cloud still runs in LU Cloud only.
 - Settings from the chat ran with a 9B model on a Mac (change, Undo, a
   locked setting refused) and, reading only, in the built app on Windows. A
@@ -1682,7 +1682,7 @@ and nine image models in the cloud catalogue.
   the model chip. On Image and Edit the character's LoRA and trigger word go
   into the run, and the pick sets the Z Image model it was trained for. Edit
   with a mask does not take a character. On Video, Animate, Extend, Multishot,
-  MiniMax H3, Motion Control and Talking Character, LU first makes a picture of
+  MiniMax H3, Motion Control and Talking Character, PNY first makes a picture of
   the character and then starts the clip from it, shown as Step 1 of 2 and Step
   2 of 2. A start image of your own wins. A video model that only takes text, or
   a tab with no video model installed, says so before anything runs. In chat,
@@ -1691,7 +1691,7 @@ and nine image models in the cloud catalogue.
   not run with a real video model yet.
 - **ComfyUI workflows import in the regular save format, and from a folder.**
   The Workflows view now takes a workflow saved with Save or Export in ComfyUI,
-  not only one saved with Save (API Format). LU reads the node settings from the
+  not only one saved with Save (API Format). PNY reads the node settings from the
   running ComfyUI, so ComfyUI has to be started for this, and the import says so
   when it is not. Reroute and Primitive nodes are resolved, notes are left out,
   bypassed nodes pass their input through and muted nodes are left out.
@@ -1709,18 +1709,18 @@ and nine image models in the cloud catalogue.
   on the real Z-Image Turbo and NetaYume Lumina templates, and all 205 subgraph
   templates of the template package unpack without a loose wire. A picture from
   a subgraph template has not been made against ComfyUI yet. (Discussion 124)
-- **ComfyUI node packs, managed from LU.** Settings, AI Backends has a new
+- **ComfyUI node packs, managed from PNY.** Settings, AI Backends has a new
   section ComfyUI node packs on Windows and Linux. It lists every pack in the
   custom_nodes folder with where it came from, its branch, commit and date, and
   marks packs that are switched off. A pack installs from a link to its
-  repository on github.com, gitlab.com or codeberg.org (https only): LU says
+  repository on github.com, gitlab.com or codeberg.org (https only): PNY says
   first that a pack is code that runs inside ComfyUI, then clones it and
   installs its requirements.txt into the Python of your ComfyUI, with the log on
   screen. Update pulls the newest version and installs the requirements again; a
-  pack LU pins to a tested version stays on it. Remove moves the folder to the
+  pack PNY pins to a tested version stays on it. Remove moves the folder to the
   trash, nothing is deleted for good. Restart ComfyUI loads the change. When an
   imported workflow uses nodes ComfyUI does not know, the Workflows view offers
-  the pack for every node LU itself knows the pack of, and names the others with
+  the pack for every node PNY itself knows the pack of, and names the others with
   the way to the link field. A ComfyUI on another machine is not managed from
   here. On Windows we installed a pack from GitHub in the app, ComfyUI knew its
   nodes after Restart ComfyUI, and Remove put it in the Recycle Bin. Update has
@@ -1730,7 +1730,7 @@ and nine image models in the cloud catalogue.
   "Workflow parameters": each node with its values, such as the VAE, CLIP skip,
   LoRA strength, denoise or any value of a custom node. Numbers keep the limits
   ComfyUI states, lists offer the choices ComfyUI has, switches and text fields
-  follow the value. What LU sets on its own (prompt, seed, size, steps, CFG,
+  follow the value. What PNY sets on its own (prompt, seed, size, steps, CFG,
   sampler, scheduler, model) is named per node and not offered twice; the VAE
   and text encoder stay on Auto until you pick one. Changes are kept per
   workflow, go into every run, and Reset goes back to the values in the file.
@@ -1786,8 +1786,8 @@ and nine image models in the cloud catalogue.
   import: beach.jpg]" marks where they were. A conversation imported before is
   marked "Already imported" and is not added twice; one you went on with in
   ChatGPT since then is marked "Updated since last import" and refreshed. A chat
-  you went on with in LU is never replaced: a newer export of it comes in as a
-  second chat whose title ends in "(from export)", marked "Continued in LU,
+  you went on with in PNY is never replaced: a newer export of it comes in as a
+  second chat whose title ends in "(from export)", marked "Continued in PNY,
   imports as a separate chat" in the list. Large exports are read in the
   background with progress on screen, so the window stays usable. Adding the
   conversations to the open chat's documents, the only way before, is still
@@ -1796,8 +1796,8 @@ and nine image models in the cloud catalogue.
   and a second import added nothing twice. A real export from ChatGPT has not
   been tried yet.
 - **A LoRA from a link.** Models, LoRAs, Get new has a field for a CivitAI model
-  link (with or without a version, without one LU takes the newest) or a Hugging
-  Face link to a .safetensors file. LU reads the file's name, base model (SDXL,
+  link (with or without a version, without one PNY takes the newest) or a Hugging
+  Face link to a .safetensors file. PNY reads the file's name, base model (SDXL,
   FLUX, Z-Image, Wan and others) and size from the site before anything is
   downloaded, using your CivitAI key from Settings when one is set. The file
   then downloads with progress and Cancel, is checked against its SHA256 when
@@ -1805,7 +1805,7 @@ and nine image models in the cloud catalogue.
   the LoRA folder of the app. A checkpoint, embedding, VAE or any other model
   that is not a LoRA is refused. A Hugging Face page that does not say LoRA is
   refused too when it is a full diffusers model, a finetune, merge or
-  quantization of a base model, or a file above 4 GB. A base model LU does not
+  quantization of a base model, or a file above 4 GB. A base model PNY does not
   know, a Hugging Face page that does not say it is a LoRA, and on a Mac a LoRA
   for a model the Mac does not run are named before the download, and the button
   then reads Download anyway. A file of the same name in the LoRA folder is
@@ -1848,7 +1848,7 @@ and nine image models in the cloud catalogue.
 - **Enhance Image runs on your own machine.** On Windows and Linux, Enhance
   Image is a local tab that runs on ComfyUI and makes a picture 2x or 4x larger.
   Without an upscale model the stage offers Real-ESRGAN x4plus, a 67 MB download
-  that LU checks against its checksum. The result lands in the gallery with the
+  that PNY checks against its checksum. The result lands in the gallery with the
   model it ran on and its real size. A Mac runs Enhance Image with a model of
   its own, see below.
 - **Character cards become personas, with a greeting and an export.** Import a
@@ -1872,12 +1872,12 @@ and nine image models in the cloud catalogue.
   phone. Left empty, the tab keeps its name AI Terminal.
 - The Model Manager can use a GGUF file from anywhere on your drive as a chat
   model on the LU Engine. On the Chat lane, press GGUF file next to Pull and
-  pick the file. LU links it into the LU Engine folder without copying, so the
+  pick the file. PNY links it into the LU Engine folder without copying, so the
   file must be on the same drive as that folder (Settings, AI Backends, Model
   Storage). The image part of a vision model comes along when it sits next to
   the model.
 - **Use frames of a video for a character.** The lightbox and the large view of
-  a video offer Use frames for a character. LU takes 8 frames spread evenly over
+  a video offer Use frames for a character. PNY takes 8 frames spread evenly over
   the clip, 4 to 20 with the slider. Untick the frames that do not show the
   figure, then train with the rest in Character Studio or save them as a
   character. This has run in automated tests only.
@@ -1887,7 +1887,7 @@ and nine image models in the cloud catalogue.
 - **A Z-Image character trained on LU Cloud can run on your machine.** Use locally on
   the cloud character shelf saves a Z Image character into the LoRA folder of
   this machine, so the local Use character shelf lists it. If a file of that
-  name is already there, LU stops and says so instead of replacing it.
+  name is already there, PNY stops and says so instead of replacing it.
   Characters of other model families are refused with the reason. This has run
   in automated tests only, not yet against the real service.
 - **Edit can use the photos a character was trained on.** The reference strip in
@@ -1898,7 +1898,7 @@ and nine image models in the cloud catalogue.
 - **Animate can start from a reference picture with Wan 2.1 VACE.** With a Wan
   2.1 VACE model installed, Animate uses your picture as the reference for the
   clip. Phantom, MAGREF, the VACE add-on modules, Wan 2.2 VACE Fun and reference
-  files LU does not know are listed in Animate with the reason they do not run
+  files PNY does not know are listed in Animate with the reason they do not run
   yet. Wan 2.1 VACE has not run with a real model yet.
 - **Any file can go into the chat, and a file the model cannot read says so.**
   Attaching a file that is not text, such as a program or an archive, now says
@@ -1934,18 +1934,18 @@ and nine image models in the cloud catalogue.
   not yet with two real servers. Settings, Local API
   still reaches only the LU Engine, Ollama and LM Studio.
 - **The User-Agent of web search can be set.** Settings, Search Provider has a
-  User-Agent field. Empty keeps what LU sent before. A value goes with the
+  User-Agent field. Empty keeps what PNY sent before. A value goes with the
   DuckDuckGo and Wikipedia searches and with every page the agent fetches. A
   value that cannot be sent is replaced by the default, and the field says so.
   Search services with a key and a local SearXNG keep their own requests.
-- **The voice engine and LU's own Python can live on another drive.** Settings,
+- **The voice engine and PNY's own Python can live on another drive.** Settings,
   Model Storage has a new row, Voice and Python folder. New installs of the
-  voice engine, the read-aloud voices and LU's own Python go to the folder you
+  voice engine, the read-aloud voices and PNY's own Python go to the folder you
   choose, and what is installed keeps working where it is. Move to this folder
   copies the files, checks the copy, starts it once and only then puts the old
   files in the Recycle Bin or Trash. Nothing is deleted for good. We moved a
   real voice engine install on Windows and it started from the new folder.
-  Moving LU's own Python has run in automated tests only.
+  Moving PNY's own Python has run in automated tests only.
 - **A model too big for this machine points to LU Cloud.** In the Model Manager,
   a model that does not fit the graphics card, or the memory of a Mac, says so
   on its tile with one Try LU Cloud button, for example: Too big for this
@@ -1980,7 +1980,7 @@ and nine image models in the cloud catalogue.
   This is on macOS only.
 - **On a Mac, Motion Control runs locally.** A motion clip and a start image
   become a video that follows the motion, with LTX-2.3 4-bit and the IC-LoRA
-  Union Control (about 650 MB, offered on the tab). LU turns the motion clip
+  Union Control (about 650 MB, offered on the tab). PNY turns the motion clip
   into edges first. A 2 second clip at 512 x 512 took 103 seconds on an M5 Pro.
   This is on macOS only.
 - **On a Mac, Enhance Image runs with SeedVR2.** Once SeedVR2 3B (7.28 GB) is
@@ -2073,7 +2073,7 @@ and nine image models in the cloud catalogue.
   its depth prompt along as the reminder, and the export writes it back.
 - **REA, a plugin for reverse engineering in Agent and Code.** Plugins has a new
   switch, REA (Reverse Engineer Anything, MIT license), off by default and only
-  in the desktop app. Switched on, LU fetches the official rea-agents 6.5.0
+  in the desktop app. Switched on, PNY fetches the official rea-agents 6.5.0
   package, checks it against the checksum the npm registry publishes, and checks
   it again before every start. REA needs Node.js on this computer, and the row
   says so when none fits. Its tools reach Agent and Code behind the same
@@ -2081,11 +2081,11 @@ and nine image models in the cloud catalogue.
   words point at, so its 207 tools do not fill the context. REA reads
   JavaScript and Electron apps, .NET, Go and Rust programs, Flutter, SQLite and
   WebAssembly by itself; Ghidra, Hopper, JADX and Frida are used where you have
-  them, and LU installs none of them. It works best with a model of about 27B
+  them, and PNY installs none of them. It works best with a model of about 27B
   and a context window of 64K or more. Use it on software you own or are
   allowed to examine. On a Mac, Qwen 3.8 27B on Ollama took a small test app
   apart with REA and wrote a complete answer in 3 minutes 15 seconds. That run
-  used LU's tool code outside the app; a start from the built app has not been
+  used PNY's tool code outside the app; a start from the built app has not been
   tried yet.
 - **Typed faces become emojis.** In the composer of Chat, Agent and Code, a face
   such as :) or :D turns into its emoji once you type a space, a new line or a
@@ -2097,7 +2097,7 @@ and nine image models in the cloud catalogue.
   with an account that cannot use them yet, the window now has one list each for
   Chat, Code and Create (Image, Video, Edit). A model opens a short window with
   the two ways to get it, a plan or a pack, and a model too big for this machine
-  says so. LU keeps the pick for a week and opens that model once your account
+  says so. PNY keeps the pick for a week and opens that model once your account
   can use it.
 - **How it works has films for this release.** The help has new short films for
   characters, Branch and Persona in a local chat, persona sampling, dictation
@@ -2157,7 +2157,7 @@ and nine image models in the cloud catalogue.
   KSampler, an error ComfyUI raises when the card has no more memory for the
   run. With Qwen-Image 2.1 the images now share a budget by the size of the
   card: two at full size on a card with less than 16 GB, three on a 16 GB card,
-  and four on larger cards or when LU cannot read the size. With more images,
+  and four on larger cards or when PNY cannot read the size. With more images,
   each one is made smaller. Qwen-Image-Edit scales every image itself, so past
   what the card carries the run is refused before it starts, with the card's
   size and how many images to remove. The reference strip says the same before
@@ -2192,9 +2192,9 @@ and nine image models in the cloud catalogue.
   a ComfyUI picture the model repeats in its answer. Checked with tests, not
   yet on a Windows machine with ComfyUI Desktop. (Discord)
 - **Your own ComfyUI workflow runs in Motion Control.** Motion Control always
-  used LU's own graph, even with a workflow picked for its model. A workflow
+  used PNY's own graph, even with a workflow picked for its model. A workflow
   imported in the Workflows window and paired with a Wan Animate model now
-  runs there; LU fills in the model, prompt, seed, character picture and
+  runs there; PNY fills in the model, prompt, seed, character picture and
   driving video and leaves everything else as saved. The import reads the
   model from a GGUF loader and the clip from Load Video or Video Helper Suite's
   Load Video, files a Wan Animate graph under that model family, and the
@@ -2225,16 +2225,16 @@ and nine image models in the cloud catalogue.
   recording first, and the microphone button stays usable while an answer runs.
   We checked it in the app on Windows.
 - **Downloads and trained LoRAs go to the folders you set up for ComfyUI
-  (issue 183).** LU put every model it downloaded, every LoRA it trained and
+  (issue 183).** PNY put every model it downloaded, every LoRA it trained and
   every deleted render against the ComfyUI folder itself, even with a shared
-  model folder set up in `extra_model_paths.yaml`. LU now reads that file the
+  model folder set up in `extra_model_paths.yaml`. PNY now reads that file the
   way ComfyUI does (`base_path`, `is_default`, several folders per kind), the
   folders in ComfyUI's start script (`--input-directory`, `--output-directory`,
   `--extra-model-paths-config`) and the setup of ComfyUI Desktop. A model goes
   into the folder marked `is_default`, else the first folder you set for that
-  kind, else the ComfyUI folder as before. A ComfyUI that LU starts gets the
+  kind, else the ComfyUI folder as before. A ComfyUI that PNY starts gets the
   flags of your start script too. Models already in the ComfyUI folder still
-  count as installed. Settings, ComfyUI lists the folder LU uses for each kind
+  count as installed. Settings, ComfyUI lists the folder PNY uses for each kind
   of model and for input and output. A missing or broken file changes nothing.
   We checked it in the app on Windows with a shared folder and a stand-in
   ComfyUI: a download landed in the shared folder and Settings named it.
@@ -2274,7 +2274,7 @@ and nine image models in the cloud catalogue.
 - **Create honours the image and video timeouts from Settings.** A run that
   shows no progress is stopped after the minutes set in Settings, General;
   before, it always waited 20 minutes for images and 60 for video. Before it
-  stops a run, LU now asks ComfyUI whether the run is still going, so a long
+  stops a run, PNY now asks ComfyUI whether the run is still going, so a long
   step that reports nothing, such as the decode at the end, is not cut off, and
   the message says 1 minute instead of 1 minutes. The defaults are unchanged. We
   checked it in the app on Windows with the limit at 1 minute.
@@ -2300,7 +2300,7 @@ and nine image models in the cloud catalogue.
   same model twice, such as KoboldCpp in Ollama mode, gives one row. A turn now
   carries the persona it was written as, so after a persona moves to another
   model its older turns still count as its own. On Windows we checked in the
-  app that a member whose server stopped sits out once LU has read the model
+  app that a member whose server stopped sits out once PNY has read the model
   list again; until then it keeps its turn and shows that server's error under
   its own name, and no other model answers for it.
 - **A former group chat keeps who said what with group chat off (issue 180).**
@@ -2311,7 +2311,7 @@ and nine image models in the cloud catalogue.
   else. Switching group chat off and on keeps every persona tag.
 - **Two turns of one role in a row are merged on every request.** The chat
   templates of Mistral and Devstral refuse two user or two assistant turns in a
-  row. LU merged such turns only on a request without tools, and most requests
+  row. PNY merged such turns only on a request without tools, and most requests
   carry tools now. Two plain turns of one role are now merged on every request,
   in order and with their speaker tags; tool calls and their results keep their
   own pairs.
@@ -2333,7 +2333,7 @@ and nine image models in the cloud catalogue.
   paths and numbers, is put back. The number of recent messages kept word for
   word now follows the model's context, between 4 and 20, and stays 6 where the
   context is unknown. Chats saved before keep sending their chain.
-- **Numbers, hex and Base64 are counted at their real token cost.** LU counted a
+- **Numbers, hex and Base64 are counted at their real token cost.** PNY counted a
   digit at a quarter of a token. Most local models give every digit a token of
   its own, so a chat with a long numeric log, hex or Base64 could send more than
   the model's window holds, and the LU Engine refused it with "exceeds the
@@ -2350,46 +2350,46 @@ and nine image models in the cloud catalogue.
   what the click changes. The plan card wraps its row instead of its words in a
   narrow Explorer. The countdown of a loop never shows more than the pause.
 - **GPU layers -1 lets the LU Engine fit the layers itself.** On AMD and Intel
-  cards on Windows and Linux, LU only knows the total memory of the card and
+  cards on Windows and Linux, PNY only knows the total memory of the card and
   guessed the number of layers from it, so -1 could run as slowly as the
   processor (issue 156). With -1 the LU Engine now fits the layers against the
   free memory it measures itself. On an NVIDIA card through the same Vulkan
   engine, -1 put every layer on the card. We have no AMD or Intel card to check
   it on.
 - **Unreadable answers on older graphics cards first lose Flash Attention, not
-  the card.** When the LU Engine answers in garbage, LU restarts it. For cards
+  the card.** When the LU Engine answers in garbage, PNY restarts it. For cards
   without matrix cores (for example AMD RX 5000 and 6000 on Linux, GTX 10
   series) the first step is to turn Flash Attention off and keep the card. The
   engine never says whether a card has matrix cores, so this step was never
   taken on Windows and Linux and every such card went straight to the
-  processor. LU now tries Flash Attention off first and moves to the processor
+  processor. PNY now tries Flash Attention off first and moves to the processor
   only when that does not help (issue 156). We checked the restart order with
   tests, not on a card that produces garbage.
 - **ComfyUI starts when no Python on your machine has PyTorch.** With Python
   3.15 as the only or the default Python, ComfyUI did not start, and Install,
   Repair environment and Update asked for another Python. Install and Repair
   environment now build ComfyUI's environment from a Python that PyTorch
-  supports, and when there is none, from LU's own Python 3.12, which needs no
+  supports, and when there is none, from PNY's own Python 3.12, which needs no
   administrator rights. A ComfyUI without its own environment starts on the
   Python that holds its PyTorch, and the character trainer takes the same way.
   We checked this on a Windows machine whose only Python was 3.15.
-- **A render no longer starts LM Studio.** Before a picture or a clip, LU asks
+- **A render no longer starts LM Studio.** Before a picture or a clip, PNY asks
   LM Studio to unload its models to free graphics memory. With LM Studio closed,
-  that call started LM Studio in the background. LU now checks first whether LM
+  that call started LM Studio in the background. PNY now checks first whether LM
   Studio is running and skips the call when it is not.
 - **A chat model with image input no longer warns at every render.** Before a
-  render, LU saves where the chat model stands in the conversation, so the next
+  render, PNY saves where the chat model stands in the conversation, so the next
   answer starts faster. The LU Engine cannot do that for a model loaded with its
-  image part, so every render tried, failed and warned. LU now skips it for such
+  image part, so every render tried, failed and warned. PNY now skips it for such
   a model.
 - **Importing a model follows the LU Engine folder you set.** With an LU Engine
   folder set under Model Storage, an import now links the model into that
   folder, and the error for a link across drives names that setting and a copy
-  into the folder as the two ways out. A model imported into LU's own folder
+  into the folder as the two ways out. A model imported into PNY's own folder
   earlier still shows as imported.
 - **Voice and dictation may use the microphone on Linux.** The Linux web view
   refused every request for the microphone, so Voice failed at once (issue 162).
-  LU now lets its own page use the microphone. A camera, a screen share and any
+  PNY now lets its own page use the microphone. A camera, a screen share and any
   other page are still refused. On Linux, the message after a refused
   microphone now points to the sound settings instead of a privacy switch Linux
   does not have. We checked it in a Linux web view with a simulated microphone:
@@ -2402,9 +2402,9 @@ and nine image models in the cloud catalogue.
   permission on the phone points to Settings, Voice & Remote, Remote Access,
   Permissions in the desktop app, and the help says what Dispatch does.
 - **Settings, Privacy names the real data folders on Windows and Linux.** On
-  Windows the data folder is `%LOCALAPPDATA%\lu-labs`. The chat backup and the
-  chat models of the LU Engine sit under `%APPDATA%\Locally Uncensored`, and
-  Privacy now names both instead of saying that LU writes nothing else. Linux
+  Windows the data folder is `%LOCALAPPDATA%\pny-labs`. The chat backup and the
+  chat models of the LU Engine sit under `%APPDATA%\PNY Assistant`, and
+  Privacy now names both instead of saying that PNY writes nothing else. Linux
   gets its own folders named the same way.
 - **A download that already held the whole file no longer fails on every
   Retry.** When the partial file was already complete (the app ended right after
@@ -2416,17 +2416,17 @@ and nine image models in the cloud catalogue.
   Before, a message such as Use locally failed stayed on screen after the switch
   to Local. We checked it in the app on Windows.
 - **A model whose server names no context length is no longer held at 4K.**
-  KoboldCpp behind its Ollama API sends no context length, so LU took 4096 as
+  KoboldCpp behind its Ollama API sends no context length, so PNY took 4096 as
   the model's maximum: the context picker offered only 4K, and the history of a
   long chat was cut to fit 4K while a much larger window from Settings went out
-  with each message. LU now also asks KoboldCpp itself and the list of loaded
+  with each message. PNY now also asks KoboldCpp itself and the list of loaded
   models. When nobody names a length, the picker offers every size, says that
-  LU cannot check them, and shows the value set in Settings. In plain chat, a
+  PNY cannot check them, and shows the value set in Settings. In plain chat, a
   group round and Compare, the history is now trimmed and compacted to the
   window that is sent to Ollama, not to the model's maximum (issue 166). We
   tested this with recorded server answers, not yet against a running KoboldCpp.
 - **LM Studio keeps the context size you picked for a model.** A size picked in
-  the context picker is now saved for that model and used whenever LU loads it,
+  the context picker is now saved for that model and used whenever PNY loads it,
   also after you switch to another model and back, and it no longer changes the
   Ollama context window. A size picked before this update needs to be picked
   once more. Making another model the main model no longer unloads a model that
@@ -2434,7 +2434,7 @@ and nine image models in the cloud catalogue.
   local model is unloaded as before (issue 168). We tested this with a stand in
   for LM Studio, not yet with LM Studio itself.
 - **Japanese, Chinese and Korean text is counted closer to its real token
-  cost.** LU estimated every text at four characters per token. Japanese takes
+  cost.** PNY estimated every text at four characters per token. Japanese takes
   about 1.4 characters per token on Gemma, so a long Japanese chat sent about
   2.8 times more tokens than its budget (41K to 43K real tokens for a 16K
   budget), and the trim and auto compact only started after the server had
@@ -2446,14 +2446,14 @@ and nine image models in the cloud catalogue.
   group chat the context counter no longer switches between speakers without a
   word: it names the speaker it counts for, the one answering or the one who
   opens the next round, and shows that speaker's own prompt over its own window
-  (issue 167). LU does not ask the server to count tokens yet. On Windows a
+  (issue 167). PNY does not ask the server to count tokens yet. On Windows a
   long Japanese text file on the LU Engine was estimated at 22,486 tokens in the
   app, where the engine reported 22,383; the old rule would have said 7,724.
 - **Reset and ask again shows while a permission is missing.** In the computer
   control permissions on a Mac, the link appeared only after Open System
   Settings was clicked in the same view. It now shows whenever a permission is
   missing, and the hint names the case it is for: an entry left by an older test
-  copy of LU. This is on macOS only.
+  copy of PNY. This is on macOS only.
 - **On a Mac, switching from Cloud to Local keeps Talking Character and
   Character Studio open.** It jumped to Video or Image instead. Talking
   Character stays while a model that talks is installed. This is on macOS only.
@@ -2480,7 +2480,7 @@ and nine image models in the cloud catalogue.
 - **Picking the outer folder of a ComfyUI portable build works.** The Windows
   portable builds, the Intel and AMD ones too, unpack as one folder that holds
   ComfyUI and python_embeded. Picking that outer folder said "main.py not
-  found", and the search on the disk only found folders named ComfyUI. LU now
+  found", and the search on the disk only found folders named ComfyUI. PNY now
   takes the ComfyUI folder inside, whatever the outer one is called, and keeps
   using the python_embeded beside it. We checked this in automated tests with
   test folders; a real portable install on Windows has not been picked yet.
@@ -2489,7 +2489,7 @@ and nine image models in the cloud catalogue.
 - **Auto runs ComfyUI on an Intel Arc card.** On a machine without an NVIDIA
   card, Auto asks the PyTorch in the ComfyUI environment whether it has a
   usable GPU, and it only asked about CUDA. A PyTorch built for Intel XPU
-  answered no, so ComfyUI started with --cpu on a working Arc card. LU now asks
+  answered no, so ComfyUI started with --cpu on a working Arc card. PNY now asks
   about XPU too. With Force GPU, the warning about a PyTorch without a GPU is
   no longer shown when XPU is there, and it says how an Arc card gets the XPU
   build. We checked this in automated tests without an Intel card. (Discord)
@@ -2505,10 +2505,10 @@ and nine image models in the cloud catalogue.
 
 ### Security
 
-- **ComfyUI and LM Studio, when LU starts them, answer to LU only.** Other pages
+- **ComfyUI and LM Studio, when PNY starts them, answer to PNY only.** Other pages
   open in your browser can no longer read them.
-- **The LU Engine runs models for LU only.** Each time LU starts the engine, it
-  gets a key that only this run of LU holds, and LU's own features send it.
+- **The LU Engine runs models for PNY only.** Each time PNY starts the engine, it
+  gets a key that only this run of PNY holds, and PNY's own features send it.
   Other pages open in your browser can no longer run its model or read what it
   is doing.
 - **A web page the agent reads reaches the model as page content.** Text from a
@@ -2545,7 +2545,7 @@ and nine image models in the cloud catalogue.
   Animate but do not run yet.
 - The think budget ran against a real LU Engine on Windows; with Anthropic it
   has run in automated tests only. Moving the voice engine to another folder ran
-  on Windows with a real install; moving LU's own Python has run in automated
+  on Windows with a real install; moving PNY's own Python has run in automated
   tests only.
 - The microphone fix for Linux was built for Linux and has not been tried on a
   real machine. GPU layers -1 on AMD and Intel cards has not been checked on
@@ -2564,7 +2564,7 @@ and nine image models in the cloud catalogue.
   (issue 180), the merged turns for Mistral and Devstral, Chat Tools always on,
   typed faces as emojis, the model lists behind the Cloud switch and Installed
   on a CivitAI hit have run in automated tests only.
-- REA has run on a Mac with LU's tool code outside the app, with Qwen 3.8 27B
+- REA has run on a Mac with PNY's tool code outside the app, with Qwen 3.8 27B
   and Qwen 3.5 9B on Ollama. Only the 27B model wrote a complete answer. A start
   from the built app, Windows and Linux, and cloud models have not been tried.
 - The image budget by graphics card for an Edit on ComfyUI has run in automated
@@ -2595,7 +2595,7 @@ and nine image models in the cloud catalogue.
 
 ## [3.0.6] - 2026-10-11
 
-You can talk to LU and hear it answer, and a model can use the mouse and
+You can talk to PNY and hear it answer, and a model can use the mouse and
 keyboard in apps you approve. Local models with image input download with their
 image part, a chat on LU Cloud can order images and clips, dialogs have a new
 look, a running task says what it is doing, and LU Cloud lists ten more chat
@@ -2608,10 +2608,10 @@ yet.
 
 ### Added
 
-- **Voice (Beta): talk to LU and hear it answer.** Voice is a new surface in
+- **Voice (Beta): talk to PNY and hear it answer.** Voice is a new surface in
   the main navigation. Speech recognition, the voice and the turn taking run on
   your own machine, and the model that answers is the chat model you picked.
-  The first time, LU shows what it downloads and where it goes, then installs
+  The first time, PNY shows what it downloads and where it goes, then installs
   its own voice engine with one click. You can interrupt an answer by speaking,
   and the session is saved as a normal conversation. It is English only for
   now. Voice is in beta: it is new, and your computer may still show rough
@@ -2627,10 +2627,10 @@ yet.
   session follows at once. With Agent off, the session is a conversation
   without tools.
 - **You decide how far the tools reach.** Workspace only is the default: files
-  stay inside the folder of the session, LU asks before every command, and
+  stay inside the folder of the session, PNY asks before every command, and
   there is no screen. Whole computer opens files by any path your user account
-  can open, commands in any folder and the screen. LU asks once before that
-  level is used for the first time, and your system asks once more each time LU
+  can open, commands in any folder and the screen. PNY asks once before that
+  level is used for the first time, and your system asks once more each time PNY
   was started. A session that is starting waits for that answer and says so.
   System folders and the folders that hold keys and passwords stay closed at
   both levels.
@@ -2646,9 +2646,9 @@ yet.
   by default. Switched on, the thought appears in the transcript as the folded
   Thinking block you know from the chat. Thinking length in the Voice settings
   limits a thought to between 128 and 4096 tokens, 512 by default. When a
-  thought runs longer, LU ends it and asks the model again for a direct answer.
+  thought runs longer, PNY ends it and asks the model again for a direct answer.
 - **A light switch unloads Voice.** While the voice engine is in memory, a
-  switch next to the title shows how much memory it holds. LU measures that
+  switch next to the title shows how much memory it holds. PNY measures that
   number, and on our Windows test machine it was about 1 GB. One click ends the
   session and stops the engine, and if the voice session loaded the chat model,
   that model is unloaded too. Without the click, the engine shuts down five
@@ -2676,58 +2676,58 @@ yet.
   default.** Computer control is in beta: it is new and not proven in every app
   yet, so watch what it does and stop it when it goes wrong. It stays off until
   you switch it on under Settings, Agent, Agent Permissions, Computer control.
-  In every new chat LU asks once whether it may use computer control there,
+  In every new chat PNY asks once whether it may use computer control there,
   before it looks at the screen or acts. It also asks before it touches an app
   for the first time and, by default, before every action. Autonomous, for one
   session, asks only before sending, buying, deleting or changing permissions.
   Terminals, password managers, system sign-in and permission dialogs, security
   settings, the Run dialog and windows with administrator rights are always off
-  limits, and LU never types into a password field. Ctrl+Alt+Space pauses and
+  limits, and PNY never types into a password field. Ctrl+Alt+Space pauses and
   Ctrl+Alt+Esc stops, from anywhere. Our check in the real app ran on Windows.
   On a Mac it is in the app but not fully tested yet.
 - **Every chat asks once before computer control starts.** The first time a
   chat wants the screen, a card in the conversation asks "Allow computer
-  control in this chat?" with Allow and Deny. Until you click, LU takes no
+  control in this chat?" with Allow and Deny. Until you click, PNY takes no
   screenshot and does nothing. The yes holds for that one chat. A new chat asks
   again, and so does every chat after the app was restarted. No setting and no
-  autonomous session skips the card. In a voice session LU says aloud that it
+  autonomous session skips the card. In a voice session PNY says aloud that it
   waits for your click. A spoken yes does not allow it, and a spoken no or stop
   declines.
-- **LU gets out of the way while it works.** On Windows the LU window shrinks
-  to a small window in the top right corner of the screen LU works on, and
+- **PNY gets out of the way while it works.** On Windows the PNY window shrinks
+  to a small window in the top right corner of the screen PNY works on, and
   comes back at its old size and place when the work is over. The small window
-  shows what LU is doing and names the two shortcuts. The edge of that screen
-  glows softly in purple for as long as LU works there. On Linux the window
-  stays as it is and a bar at the top says "LU is controlling this computer".
+  shows what PNY is doing and names the two shortcuts. The edge of that screen
+  glows softly in purple for as long as PNY works there. On Linux the window
+  stays as it is and a bar at the top says "PNY is controlling this computer".
 - **Questions stand above the input field.** A question about an app or an
   action stands directly above the input field in the chat, and above the
-  session controls in Voice. While the LU window is small, the question appears
+  session controls in Voice. While the PNY window is small, the question appears
   there with a Stop button. You answer it with the mouse. It does not take the
-  keyboard, so the app LU works in keeps the focus.
+  keyboard, so the app PNY works in keeps the focus.
 - **A sensitive action always needs your click.** Anything that sends, buys,
   deletes or changes permissions is asked with the reason in red, in a
   supervised session as in an autonomous one. The same goes for a click whose
-  target LU cannot name, for a button, link or menu item without a name, and
+  target PNY cannot name, for a button, link or menu item without a name, and
   on Windows and Linux for Alt with a letter, which presses a button or opens a
   menu from anywhere in a window. A spoken yes never confirms such an action,
   because speech recognition can mishear and the microphone hears the whole
   room.
-- **A hand on the mouse pauses LU.** In an autonomous session LU pauses when
-  you move the mouse. The paused view shows what LU did so far and asks whether
+- **A hand on the mouse pauses PNY.** In an autonomous session PNY pauses when
+  you move the mouse. The paused view shows what PNY did so far and asks whether
   you take over or let it continue, and you can add an instruction for the rest
-  of the task. After Let it continue, LU brings the window it works in back to
+  of the task. After Let it continue, PNY brings the window it works in back to
   the front and looks at the screen again before it acts. Ctrl+Alt+Esc still
   stops at once, also during a pause.
 - **Ask for something on the screen by voice.** With Where it may work set to
   Whole computer, a voice session can carry out a task on the screen and tell
-  you the result. LU asks its questions aloud, and yes or no answers an
+  you the result. PNY asks its questions aloud, and yes or no answers an
   ordinary action. Say stop or wait and the task pauses. Only the word alone
   does that: "Wait, what is two plus two?" is a question for the model. In our
   test on Windows, typing a note in Notepad by voice took 11 to 22 seconds from
   the end of the command to the spoken result, with a local 9B model that works
   from the list of buttons and fields.
 - **Screen tasks follow what the chat model can see.** The model that looks at
-  the screen is the chat model by default, and LU does not ask how it should
+  the screen is the chat model by default, and PNY does not ask how it should
   run. A model that can see images gets the screenshots, and on Windows the
   list of buttons and fields of the window next to them. A model that cannot
   see images works on Windows from that list alone, without a picture. A local
@@ -2746,7 +2746,7 @@ yet.
   time says so.
 - **Local models with image input download with their image part.** A local
   chat model of the LU Engine takes pictures only when a second file, its image
-  part, lies next to the model. LU now fetches both as one download on the
+  part, lies next to the model. PNY now fetches both as one download on the
   Models page, in onboarding and for a model you find through the hub search,
   with one progress bar and a checksum for each file. The two download dialogs
   have a ticked box, Include image input, with the size it adds. For a model
@@ -2754,7 +2754,7 @@ yet.
   row under Models and at the top of a chat once a picture is attached. The
   catalog lists 42 image parts, each with its exact size and checksum. If the
   graphics memory has no room for the part next to the model, the model loads
-  without it and LU says so.
+  without it and PNY says so.
 - **Create in chat (Beta): ask for an image or a clip in a Cloud chat.** In
   Cloud mode the Plugins menu has a Create switch. With it on, the chat model
   puts together an order from what you ask for, the order appears as a card,
@@ -2799,10 +2799,10 @@ yet.
 - **An Ollama model that runs partly on the processor says so.** A context
   window that is too large for the graphics memory does not fail on Ollama.
   Part of the model moves to the processor, and every answer gets slower with
-  nothing on screen to say why. After a load LU now asks Ollama how much of the
+  nothing on screen to say why. After a load PNY now asks Ollama how much of the
   model sits in graphics memory. It shows the answer in the list where you pick
   the context window and, in short, on the model's row in the model picker,
-  with the numbers in the tooltip. LU shows what Ollama measured after the load
+  with the numbers in the tooltip. PNY shows what Ollama measured after the load
   and predicts nothing before it.
 - **On a Mac, a long local video run is announced and shows its steps.** Where
   we timed a model on a real run, Create says before the start how long a clip
@@ -2817,14 +2817,14 @@ yet.
 - **Choose your microphone in the settings (discussion 152).** Settings, Voice
   & Remote, Speech has a Microphone field that lists the system default and
   your input devices by name. The choice holds for dictation in the chat and
-  for Voice. If the chosen microphone is unplugged, LU records from the system
+  for Voice. If the chosen microphone is unplugged, PNY records from the system
   default and keeps your choice for when the device is back. The names appear
   once the app may use the microphone, and a button under the field asks for
   that. This has run in automated tests and not yet with a real microphone.
 
 ### Changed
 
-- **A running task says what it is doing.** The status line shows the LU mark
+- **A running task says what it is doing.** The status line shows the PNY mark
   and plain words such as Reading, Writing, Searching or Working on the screen
   in place of internal tool names, with the seconds the step has taken. This
   also holds while the model is still writing a tool call. When you scroll up
@@ -2841,7 +2841,7 @@ yet.
   wants to do, such as change a file. The internal tool name is still there as
   a tooltip and in the opened block.
 - **Compare and the background agents panel show the same status mark.** Both
-  use the LU mark with one word per state, like the status line in the chat.
+  use the PNY mark with one word per state, like the status line in the chat.
 - **The No refusals mark is now called No Filter.** The mark keeps its meaning:
   only a model that answered in full in our measurement carries it. It is a
   plain grey tag now, in the cloud picker, the model selector, the Create model
@@ -2854,7 +2854,7 @@ yet.
   in the cloud catalogue.
 - **Settings, Privacy and the README say what the app sends.** The Privacy
   section said "No telemetry" next to a counter and called that counter daily.
-  What the app sends has not changed. The texts now describe it. LU has no
+  What the app sends has not changed. The texts now describe it. PNY has no
   analytics kit and sends no crash reports. On its own it asks GitHub Releases
   for a new version a few seconds after start and at most every six hours after
   that, and it counts each press of the Cloud switch: which way it was pressed,
@@ -2881,7 +2881,7 @@ yet.
   could ask without end.
 
 - **Switching to another Ollama model after a voice session no longer hangs.**
-  After a voice session or a chat turn, LU reads the exchange once more in the
+  After a voice session or a chat turn, PNY reads the exchange once more in the
   background to keep memories. That step asked Ollama for a different context
   window than the one the model was loaded with, so Ollama loaded the model
   again and kept it busy, and a model you picked next waited behind it with
@@ -2895,7 +2895,7 @@ yet.
   for Ollama and not yet against a real one.
 - **Going from Chat to Voice no longer loads an Ollama model again.** Ollama
   keeps a model loaded for one context window and loads it again when a request
-  names another. Chat, Voice and the calls LU makes in the background (a prompt
+  names another. Chat, Voice and the calls PNY makes in the background (a prompt
   rewrite, a compaction, a sub-agent, the comparison view, a benchmark, a
   workflow) each worked that number out for themselves. A voice session now
   asks for the window of the chat, and a background call for the window the
@@ -2903,7 +2903,7 @@ yet.
   the window still wins. The context counter of an agent session now counts
   against the window that session sends.
 - **A message, an instruction in Code and a voice start no longer wait behind
-  the memory step.** After an answer LU reads the exchange once more in the
+  the memory step.** After an answer PNY reads the exchange once more in the
   background to keep memories, and a message sent right after that answer
   waited behind it. Sending now ends the step first when the model runs on your
   own machine. The memories of that one turn are then not kept.
@@ -2914,13 +2914,13 @@ yet.
   sentence LM Studio's own command gave. After an unload the switch shows what
   LM Studio's list of loaded models says, so a model that is still loaded is
   not called unloaded. LM Studio goes on loading after a
-  cancel, so LU now tells it to unload the model right away, and unloads it
+  cancel, so PNY now tells it to unload the model right away, and unloads it
   once it is loaded if LM Studio did not take that. The switch reads
   Cancelling until the model has left memory and does not show On in between.
   On LM Studio 0.4.12 we have seen the unload end a running load in about a
   second.
 - **A stop of the LU Engine while a model loads no longer restarts it on the
-  processor.** A stop during a load was read as a crash, and LU started the
+  processor.** A stop during a load was read as a crash, and PNY started the
   model again without the graphics card. That could happen when you switched to
   the Cloud, picked another backend, started a render that needs the memory or
   quit the app. A stop now ends the start.
@@ -2949,7 +2949,7 @@ yet.
   model that answers.
 - **A spoken yes at the card for computer control gets an answer.** In a voice
   session, a spoken yes while the card "Allow computer control in this chat?"
-  was open went to the model as a new request, and the card stayed. LU now says
+  was open went to the model as a new request, and the card stayed. PNY now says
   aloud that it waits for your click and answers a spoken yes with "This one
   needs your click on the screen." A spoken no or stop declines, like Deny.
 - **A dropdown no longer hangs in the window after its button is scrolled
@@ -2972,7 +2972,7 @@ yet.
   (issue 155).** A fresh speech-to-text install on Python 3.12 or newer got
   PyAV 19, an audio library that dropped an argument the speech recognition
   still passes. Every take then failed with "open() got an unexpected keyword
-  argument 'metadata_errors'". The dictation server that ships with LU now
+  argument 'metadata_errors'". The dictation server that ships with PNY now
   leaves the argument out when PyAV refuses it. The fix comes with the app, so
   an install that was hit needs no reinstall.
 - **Restart Now starts the app again on macOS and Linux (discussion 150).**
@@ -2983,7 +2983,7 @@ yet.
   still leave the app closed on those two systems. We have not checked it on a
   real update yet.
 - **A CUDA "unknown error" in Create comes with an explanation (discussion
-  130).** When ComfyUI stops a run with "CUDA error: unknown error", LU now
+  130).** When ComfyUI stops a run with "CUDA error: unknown error", PNY now
   says that the error comes from the graphics driver and not from the model or
   your prompt, that it usually clears after restarting ComfyUI or the computer,
   and that a driver update is the next step if it keeps coming back. An
@@ -3010,7 +3010,7 @@ yet.
   start alike read the same. A name now takes as many lines as it needs. Where
   a name stays on one line, the tooltip shows it whole.
 - **A compacted conversation keeps its code blocks.** When a long conversation
-  is compacted, LU reads the summary back section by section. A line such as
+  is compacted, PNY reads the summary back section by section. A line such as
   OPEN or TASK inside a code block was taken for a section heading, which tore
   the block and the summary apart. Code blocks now stay whole, a block the
   model left open is closed, and a summary that a model hands back wrapped in
@@ -3027,7 +3027,7 @@ yet.
   Send button without a question. A double click on a program, an installer, a
   script or a shortcut asks first. Sensitive buttons are recognised in eleven
   more languages. The question about an app starts with the focus on Deny.
-  Whole computer keeps token files, mail and browser data and LU's own folders
+  Whole computer keeps token files, mail and browser data and PNY's own folders
   closed, and Workspace only has no screen through any tool. Four Rust
   libraries (rustls, rustls-webpki, h2 and crossbeam-epoch) moved past
   published advisories.
@@ -3036,7 +3036,7 @@ yet.
 - **Computer control asks before two more kinds of action.** A button, link or
   menu item without a name went through without a question in an autonomous
   session, because no sensitive word was found in an empty name. It is now
-  asked like any target LU cannot name. On Windows and Linux, Alt with a letter
+  asked like any target PNY cannot name. On Windows and Linux, Alt with a letter
   is asked too, because it presses a button or opens a menu from anywhere in a
   window. Neither takes a spoken yes.
 - **With Whole computer, the start files of the shell can be read and not
@@ -3045,7 +3045,7 @@ yet.
   settings of git stay readable. The tools no longer write to them outside the
   workspace, because a line written there is a command that runs later without
   a question.
-- **A catalogue search reads at most 16 MB.** When LU searches a model
+- **A catalogue search reads at most 16 MB.** When PNY searches a model
   catalogue or reads a file list from the internet, it stops at 16 MB and says
   so. There was no limit before.
 
@@ -3056,7 +3056,7 @@ yet.
 - Voice is English only, and the voices are fixed.
 - Voice is shown in local mode only. With the Cloud switch on it is hidden,
   because LU Cloud has no voice service yet.
-- Speaking while LU speaks relies on the echo cancellation of the system. With
+- Speaking while PNY speaks relies on the echo cancellation of the system. With
   loud speakers and no headset the first words of an interruption can be quiet
   or missing.
 - The first voice session after setup or after a restart takes much longer to
@@ -3067,15 +3067,15 @@ yet.
 - Computer control works in the foreground with the real pointer. There is no
   background mode.
 - The list of buttons and fields and the autonomous mode exist on Windows only.
-  On Linux and macOS LU cannot name what a click would press, so every click
+  On Linux and macOS PNY cannot name what a click would press, so every click
   there is asked as a sensitive action.
 - Small local models misjudge when a screen task is finished. A task can end as
   stopped although the work is done.
 - Holo 3.1 9B does not fit next to a 9B chat model on a 12 GB card.
-- Text on the screen can try to give the model instructions. LU marks what it
+- Text on the screen can try to give the model instructions. PNY marks what it
   reads from the screen as untrusted and asks before sensitive actions. For
   anything that matters, stay in the supervised mode.
-- The words LU reads on a button to tell a sensitive action from an ordinary
+- The words PNY reads on a button to tell a sensitive action from an ordinary
   one are a list. A wording the list does not know is not recognised. A button
   without any name is asked about.
 - Voice and computer control have not been run in the app on Linux. Computer
@@ -3123,7 +3123,7 @@ yet.
 - Not confirmed on macOS: Remote Access and the automatic update. The update
   has never run there, because there is no older Mac version to update from.
 - Create on a Mac does not use ComfyUI. Most video models in the Mac catalog
-  are marked "Experimental: not yet tested in LU".
+  are marked "Experimental: not yet tested in PNY".
 - The microphone field, the image part placed by hand and the freeing of memory
   before a run on a Mac have run in automated tests only. The microphone field
   has not been tried with a real microphone.
@@ -3360,7 +3360,7 @@ cloud catalogue. It also fixes the bugs reported on GitHub and Discord since
   decoders. With the 8-step turbo LoRA in the stack it runs 8 steps, as the
   official template does.
 - **A download speed limit.** Settings, Model Storage takes a limit in MB/s
-  for the model files LU downloads itself, shared by all downloads at once.
+  for the model files PNY downloads itself, shared by all downloads at once.
   0 means no limit. Ollama pulls and installs are not limited.
 - **The Local API shows what went through it.** While it runs, Settings,
   Local API shows the requests and failures, the requests running now,
@@ -3519,7 +3519,7 @@ cloud catalogue. It also fixes the bugs reported on GitHub and Discord since
   still lands in your gallery. A submit whose answer got lost is sent again with
   the same request id instead of leaving a paid job you never see. The preset
   workshop can generate again after a failed step and after Try again.
-- **The free Flash allowance lasts as long as on the web.** The app asked LU
+- **The free Flash allowance lasts as long as on the web.** The app asked PNY
   Cloud to hold room for 32K answer tokens on every request, so a stopped Flash
   request used four times as much of the daily allowance as the same request
   on the web. LU Cloud now sizes the answer itself.
@@ -3719,7 +3719,7 @@ installs stop losing environment variables to it.
   other programs included. It now takes a bigger safety margin on that weaker
   reading and logs it correctly as total capacity, not free memory, so a start
   plans fewer layers rather than too many.
-- **Linux AppImage stops leaking its own runtime into every program LU
+- **Linux AppImage stops leaking its own runtime into every program PNY
   starts.** git, a system Python, pip, ffmpeg, nvidia-smi, the coding agent
   shell and every program the Character Trainer starts no longer inherit the
   AppImage runtime's own LD_LIBRARY_PATH, PYTHONHOME and related variables.
@@ -3727,7 +3727,7 @@ installs stop losing environment variables to it.
   find its standard library, with a diagnosis that pointed at a broken Python
   install rather than the real cause.
 - **A platform where pip refuses to write into the system Python** (Arch,
-  Debian 12+, Fedora 38+, Ubuntu 23.04+) no longer kills the isolated venv LU
+  Debian 12+, Fedora 38+, Ubuntu 23.04+) no longer kills the isolated venv PNY
   already built there at the first pip call, and the same fix keeps the Coding
   Agent's own terminal from picking up the same poisoned environment for every
   git, pip or python command typed into it.
@@ -3739,7 +3739,7 @@ installs stop losing environment variables to it.
   generic error.
 - **Linux: a ComfyUI install missing python3-venv now says so.** The install
   used to end with "venv creation failed:" and nothing after the colon,
-  because Python prints its python3-venv hint on stdout, and LU only read
+  because Python prints its python3-venv hint on stdout, and PNY only read
   stderr.
 - **Windows: installing to a very long folder path no longer stops the
   bundled engine from starting, and when Windows cannot shorten that path,
@@ -3828,7 +3828,7 @@ installs stop losing environment variables to it.
   asks for confirmation like the first two do.
 - **The first click into the Models folders tab is faster**, since it asks the
   running engine directly instead of falling back to a stale cache, and the
-  onboarding VRAM hint asks LU's own probe first so it works before ComfyUI is
+  onboarding VRAM hint asks PNY's own probe first so it works before ComfyUI is
   installed.
 - **Settings now says when Ollama is reachable but switched off**, instead of
   just Reachable, which read as if it were actually being used.
@@ -3892,7 +3892,7 @@ installs stop losing environment variables to it.
   still-empty chat. Only switching to another tab and back brought it
   around. The greeting now shows for that chat from the first frame, the
   same as before the first message is sent.
-- **Update ComfyUI in Settings now asks before it starts.** It stops LU's own
+- **Update ComfyUI in Settings now asks before it starts.** It stops PNY's own
   running ComfyUI first if there is one, refuses while a ComfyUI this app did
   not start or one that is generating something holds the port, and puts the
   ComfyUI code back to the version it had before if you cancel partway
@@ -4005,7 +4005,7 @@ but no such card exists in the house, so the report stays open.
 - **Every start checks for updates again, and the sentence about being up to
   date carries its date.** The check on startup ran into the six-hour cap and
   was swallowed on a machine that was already current, so someone who restarts
-  the app often never got an automatic check at all. The tester started LU three
+  the app often never got an automatic check at all. The tester started PNY three
   times in a row and nothing went out. Startup now forces a check once the last
   one is more than fifteen minutes old, and the settings panel prints "Last
   checked 3m ago" next to the sentence about being up to date, so you can see
@@ -4078,16 +4078,16 @@ but no such card exists in the house, so the report stays open.
 ### Fixed
 
 - **The update works on Arch, and on every other Linux install the built-in
-  updater could not reach.** LU from the AUR package `locally-uncensored-bin`
+  updater could not reach.** PNY from the AUR package `pny-assistant-bin`
   is our Debian package unpacked into `/usr`, and the updater could not tell
   the two apart: it downloaded a `.deb` and ran `dpkg` on a system that has no
   `dpkg`, so the password prompt arrived and the install failed right after the
-  password was typed. LU now asks the package managers on the machine who owns
+  password was typed. PNY now asks the package managers on the machine who owns
   the running file. Where the answer means the updater cannot install anything
   (a package manager owns the files, nothing owns them, or the AppImage sits in
   a folder you cannot write to), Download and Restart do the work themselves: a
   signed AppImage lands in your own data folder, the start menu entry points at
-  it, and LU starts again from there. After that, updates are the usual one
+  it, and PNY starts again from there. After that, updates are the usual one
   click. Reported by a customer on Arch.
 - **The top navigation and the Create toolbar are back to the 2.6.7 layout
   after feedback on Discord: entries stay where they are.** 2.6.8 turned both
@@ -4151,12 +4151,12 @@ and the built-in engine has a name of its own, the LU Engine.
   always had.
 - **GLM 5.3 (Pro) and GLM 5.3 Flash (Hosted)** in the cloud catalogue.
 - **A Local API.** Settings, Local API starts an OpenAI-compatible server on
-  your machine, port 8129 by default, that lists every local model from the LU
+  your machine, port 8129 by default, that lists every local model from the PNY
   Engine, Ollama and LM Studio under one address and streams the answers
   through, so any tool that talks to OpenAI can talk to your own machine. It
   listens on localhost unless you allow the LAN, always asks for a token, and
   the browser origins that may call it are an allow list that starts empty. A
-  tool on that API can also ask which LU tools this machine has, behind the
+  tool on that API can also ask which PNY tools this machine has, behind the
   same token.
 - **A command palette on Ctrl+K** over the actions the app already has: the
   views, the keyboard shortcuts, switching models, the side panel, and Quit
@@ -4233,7 +4233,7 @@ and the built-in engine has a name of its own, the LU Engine.
 - **On the Mac, picking a model folder under Desktop, Documents or Downloads
   says up front that macOS will ask once for access to it**, instead of letting
   that dialog arrive out of nowhere on the first scan.
-- **LU starts MCP servers through npx and uvx only.** The app window used to
+- **PNY starts MCP servers through npx and uvx only.** The app window used to
   be allowed to launch node, python, deno, bun, docker and the package
   managers as well. Each of those takes a one line script or hands out the
   whole disk, so any scripting bug anywhere in the window was code execution
@@ -4261,7 +4261,7 @@ and the built-in engine has a name of its own, the LU Engine.
   the soft violet border around the whole box in Cloud mode stays. The row
   with Agent, context, memory and export lines up with the box instead of the
   chat edge, the transcript may reach 40% past the box on each side, the
-  "Ask LU anything" landing in Code sits in the middle of the screen, the
+  "Ask PNY anything" landing in Code sits in the middle of the screen, the
   Quality and Aspect row in Create (and Edit strength and the rest) is
   centred over the box, and the Create subcategory row has a little air to
   the main tabs.
@@ -4269,13 +4269,13 @@ and the built-in engine has a name of its own, the LU Engine.
   runtime, or a graphics driver older than the PyTorch that was installed,
   used to arrive as "the Python environment looks broken" next to a Repair
   button, and neither of those lives in the folder Repair rebuilds. The
-  message now says which of the two it is, and LU no longer starts a repair
+  message now says which of the two it is, and PNY no longer starts a repair
   that cannot fix it. Reported on Discord as ticket 0007.
-- **Every Python step LU starts now runs with UTF-8 output.** One step out of
+- **Every Python step PNY starts now runs with UTF-8 output.** One step out of
   eight did before, so on a Windows account whose name falls outside the
   English alphabet, a single character in a path was enough to end an install
   or a probe partway through. Reported on Discord as ticket 0003.
-- **AMD cards on Linux report their memory size without ROCm installed.** LU
+- **AMD cards on Linux report their memory size without ROCm installed.** PNY
   read AMD memory only through rocm-smi, which comes with the ROCm developer
   packages rather than with the driver, so the card was found and its size was
   not. The size comes from the kernel now. An integrated AMD chip is
@@ -4285,13 +4285,13 @@ and the built-in engine has a name of its own, the LU Engine.
   number ComfyUI reports for itself are the same number.
 - **An AMD compute card shows up at all now, and with its name.** A card built
   without a display output reports itself to the system as a processing
-  accelerator rather than as graphics, and LU accepted only the three graphics
+  accelerator rather than as graphics, and PNY accepted only the three graphics
   classes, so an AMD Instinct was missing from the hardware list entirely.
   rocm-smi also names its columns differently from one version to the next, so
   the card that was found came out as "AMD GPU" and its gfx target was thrown
   away, although rocm-smi prints it in a column of its own. Measured on a
   rented AMD Instinct MI325X: the card is listed with its name, its gfx target
-  and 255.7 GiB, PyTorch installs from the ROCm channel LU picks, and Create
+  and 255.7 GiB, PyTorch installs from the ROCm channel PNY picks, and Create
   rendered an image, a video, a song, a 4x upscale and a cutout on it.
 - **When ComfyUI does fall back to the processor, the reason it names is the
   real one.** The only line in the output panel read "No NVIDIA driver
@@ -4345,7 +4345,7 @@ and the built-in engine has a name of its own, the LU Engine.
   button that stops it**, and the trainer setup stopped blaming the network for
   failures that had nothing to do with the network.
 - **Character Studio sets itself up on a machine whose Python is too new.**
-  The trainer needs Python 3.10 to 3.12 and LU built its environment from
+  The trainer needs Python 3.10 to 3.12 and PNY built its environment from
   whatever Python was newest, so a machine with 3.14 failed at step 4 of 4 on
   every update since August, and 2.6.7 called it a network problem. The setup
   now picks a Python from that range on its own, installs 3.12 on Windows when
@@ -4358,7 +4358,7 @@ and the built-in engine has a name of its own, the LU Engine.
   git is needed on the machine; the drive is checked for room before the first
   byte instead of after 2.5 GB; a download that breaks off is retried twice; a
   PyTorch whose Windows runtime library is missing gets the Visual C++ runtime
-  installed by LU instead of a link; the setup proves that PyTorch loads
+  installed by PNY instead of a link; the setup proves that PyTorch loads
   before it calls the environment ready; a card below 12 GB is told so before
   ten minutes of caching; the local chat model is paused for the run and
   comes back afterwards, so it no longer squats the memory the recipe needs;
@@ -4369,7 +4369,7 @@ and the built-in engine has a name of its own, the LU Engine.
   stay out of the note under the button.
 - **AMD on Windows is read from the HIP SDK itself.** The only ROCm probe ran
   rocm-smi, which the Windows SDK does not ship, so an installed ROCm went
-  unseen. LU reads HIP_PATH and hipinfo now and names the card architecture,
+  unseen. PNY reads HIP_PATH and hipinfo now and names the card architecture,
   and an image run that fails names that architecture and get_arch_list instead
   of a HIP traceback. Marked as researched rather than proven, because there is
   no RDNA4 card here.
@@ -4383,7 +4383,7 @@ and the built-in engine has a name of its own, the LU Engine.
   named now, together with the command that installs it. The AppImage needs the
   Vulkan loader from your system as well, because an AppImage cannot carry that
   one itself.
-- **On the Mac, LU stopped searching your whole home folder for a ComfyUI it
+- **On the Mac, PNY stopped searching your whole home folder for a ComfyUI it
   never runs there.** That search touched the Desktop and Music folders, so
   macOS asked for access to Apple Music and to the Desktop at first launch, and
   the window sat on LOADING while the search ran. On Windows and Linux the same
@@ -4394,7 +4394,7 @@ and the built-in engine has a name of its own, the LU Engine.
 - **Character training no longer stops at the first step on a Windows machine
   with more than one GPU.** torch asked for libuv, which the Windows wheels do
   not carry, and the run died with "use_libuv was requested but PyTorch was
-  build without libuv support". LU now sets USE_LIBUV=0 for every trainer
+  build without libuv support". PNY now sets USE_LIBUV=0 for every trainer
   process on Windows. Reported in GitHub #121; nobody here has two GPUs, so
   this is the documented torch workaround rather than a measured fix.
 - **Coming from 2.6.7 you find your conversation list open, as you left it.**
@@ -4540,7 +4540,7 @@ they broke went into the next round. That loop ran seventeen times.
 - **Cards from Turing up use the cu130 channel** with cu126 as the fallback,
   checked live before it is chosen.
 - **The Debian and Ubuntu package stopped fighting llama.cpp over a file name**
-  (#120). The engine ships as lu-llama-server, so both packages can be
+  (#120). The engine ships as pny-llama-server, so both packages can be
   installed in either order.
 - **Updating no longer risks your chats.** The app waits for open chat writes
   before handing over to the installer, saves a fresh copy at that moment, and
@@ -4997,7 +4997,7 @@ A correctness release. Most of it is things that looked like they worked and did
 - **The setup card stopped asking for things you already gave it.** Motion Control kept saying "add a character image and a driving dance/pose video above" while both were loaded and the render was already running.
 - **The Downloads tray closes itself again.** It opens on its own when a download starts, then sat over the app reading "No active downloads" once the download finished or was cancelled.
 - **Auto-approve now works on cloud models.** "Confirm shell & code commands" is off by default, which is how you tell the coding agent to stop asking. On an LU Cloud model it did nothing at all: the confirm dialog was hard-wired on and the switch had no effect. Confirming on a cloud model is still the right default, so it stays the default, but it is now a switch you own: turn the main confirm off and a second option appears for cloud models specifically.
-- **A failed image no longer counts as a delivered one.** When ComfyUI returned a 400 or a 500, the image tool handed the error text back as if it were a result. LU then treated it exactly like a picture: it burned the turn's image budget so the model could not retry, wrote the error into long-term memory, and told the model "the image is now displayed to the user" right next to the error saying it was not. Models believed that line, and the rest of the conversation was built on a picture that never existed. Failures are now marked as failures everywhere, and instead of "Task completed: 1 failed" you get the actual reason and a way to retry.
+- **A failed image no longer counts as a delivered one.** When ComfyUI returned a 400 or a 500, the image tool handed the error text back as if it were a result. PNY then treated it exactly like a picture: it burned the turn's image budget so the model could not retry, wrote the error into long-term memory, and told the model "the image is now displayed to the user" right next to the error saying it was not. Models believed that line, and the rest of the conversation was built on a picture that never existed. Failures are now marked as failures everywhere, and instead of "Task completed: 1 failed" you get the actual reason and a way to retry.
 - **Read-aloud reaches the Piper voice you picked.** A cold-start probe could cache a false result for the whole session, so every read-aloud silently fell back to a Windows SAPI voice no matter which Piper voice was selected.
 - **The Edit tab says what it is.** It is now "Edit / Image to Image", with wording that makes plain image-to-image (source image, no mask) obvious instead of hiding it behind a name that sounded like touch-ups.
 - **Image generation is no longer locked to Ask on desktop, and Video generation has a permission row at all.** Both settings existed in the agent but not in the UI.
@@ -5009,7 +5009,7 @@ A correctness release. Most of it is things that looked like they worked and did
 - **Three video models are gone: CogVideoX (both), Pyramid Flow.** They could never run. Their pipelines were built against ComfyUI node names that no version of the wrappers we pointed you at actually registers, so every generation came back as an error, and the install check looked for an invented node too, which is why a correct install was told to go install what it already had. Between them they offered 46 GB of downloads for that. Wan 2.1 and 2.2, LTX, SVD, FramePack, Hunyuan, Mochi and Cosmos are unaffected. Allegro is closed for the same reason. If you already downloaded a CogVideoX model, nothing is deleted from your disk, it simply is not offered any more.
 - **Cloud renders are kept for seven days.** Cloud mode now says so once, in Create, with a download reminder, so the limit is stated up front instead of surprising you later. Download what you want to keep. Trained characters on your shelf are not on that clock.
 - **Nothing says COMING SOON any more, because nothing was.** AnimateDiff v3, Mochi and Cosmos sat behind a dimmed "COMING SOON" cover while their own download buttons worked fine underneath. The badge came from a flag somebody forgot to set, not from anything being unfinished. Every model in the catalogue downloads, installs and generates.
-- **The interface lost its em-dashes.** Labels, tooltips, errors and onboarding text now read the way the rest of LU is written.
+- **The interface lost its em-dashes.** Labels, tooltips, errors and onboarding text now read the way the rest of PNY is written.
 
 ### Coding agent
 
@@ -5020,7 +5020,7 @@ Rebuilt in the places that were quietly costing you turns:
 - Context compaction stopped truncating code you had just read to 80 characters.
 - `num_ctx` is no longer pinned to 8192, so a 32k model gets its context.
 - The tool router stopped sending "search", "current" and "latest" to the web when you meant the codebase.
-- Diffs show deletions, `.lurules` actually loads, and stage-and-approve applies in a real folder instead of failing silently.
+- Diffs show deletions, `.pnyrules` actually loads, and stage-and-approve applies in a real folder instead of failing silently.
 - Sub-agents no longer collide on tool call ids, which produced a cloud 400 whenever a turn used the same tool twice.
 - Plus: `run_tests` auto-detect, encoding flags, atomic writes, parallel git safety, the iteration cap, and the embedding cache keyed by model.
 
@@ -5064,8 +5064,8 @@ Community fix release: works through every open GitHub issue plus the actionable
 ### Fixed — Node pack installs died on Windows system Python (Motion install card stuck)
 
 - On python.org installs under `Program Files`, site-packages is admin-only: the first node pack whose requirements pull a NEW wheel (the pose extractor for Motion Control) failed with a permission error and stranded the install card — while packs whose dependencies were already present sailed through, which is why this survived earlier install testing. pip now retries the same install into the per-user site automatically (same interpreter imports from there, no admin needed). This is the Windows twin of the Linux PEP 668 `--user` escape elsewhere in this release.
-- **Starting ComfyUI twice could leave an untrackable twin owning the port.** `start_comfyui` only probed the port to decide "already running" — but a booting ComfyUI imports for 20-60 s before it binds the port, so opening a Create tab during that window spawned a second copy and overwrote the tracked process handle. The first copy then won the port bind and became a zombie LU could never stop: every install's restart killed only the tracked twin, the zombie kept serving the stale node list, and the install card span forever with no error (the exact reported chain). The start command now recognises a tracked child that is still booting and reports `starting` instead of spawning; `stop_comfyui` additionally reaps the child before returning so the port is provably free for the restart. Verified end-to-end: pose-extractor card → install → automatic restart → node registered → card cleared in 70 s.
-- If ComfyUI is running outside LU (your own terminal/script), LU cannot restart it to register a freshly installed node pack — the old process keeps serving the stale node list. Instead of polling a misleading 40 seconds, the restart now waits until LU's own engine is provably down and only then blames an external engine, with the real fix in the message: restart your ComfyUI yourself, then come back.
+- **Starting ComfyUI twice could leave an untrackable twin owning the port.** `start_comfyui` only probed the port to decide "already running" — but a booting ComfyUI imports for 20-60 s before it binds the port, so opening a Create tab during that window spawned a second copy and overwrote the tracked process handle. The first copy then won the port bind and became a zombie PNY could never stop: every install's restart killed only the tracked twin, the zombie kept serving the stale node list, and the install card span forever with no error (the exact reported chain). The start command now recognises a tracked child that is still booting and reports `starting` instead of spawning; `stop_comfyui` additionally reaps the child before returning so the port is provably free for the restart. Verified end-to-end: pose-extractor card → install → automatic restart → node registered → card cleared in 70 s.
+- If ComfyUI is running outside PNY (your own terminal/script), PNY cannot restart it to register a freshly installed node pack — the old process keeps serving the stale node list. Instead of polling a misleading 40 seconds, the restart now waits until PNY's own engine is provably down and only then blames an external engine, with the real fix in the message: restart your ComfyUI yourself, then come back.
 
 ### New — Delete image/video models from the Model Hub (Discord)
 
@@ -5073,12 +5073,12 @@ Community fix release: works through every open GitHub issue plus the actionable
 
 ### New — "Update ComfyUI" from inside the app
 
-- When a specialized lane needs core nodes a user-managed ComfyUI is too old to have, LU can `git pull` + reinstall requirements in place (the same streaming, cancellable, retrying installer the bundle downloads use) instead of leaving a cryptic ComfyUI rejection. Gating stays node-presence based (no brittle version-string parsing). LU-managed ComfyUI installs are always current; a user's own install gets the offer, never a forced update.
+- When a specialized lane needs core nodes a user-managed ComfyUI is too old to have, PNY can `git pull` + reinstall requirements in place (the same streaming, cancellable, retrying installer the bundle downloads use) instead of leaving a cryptic ComfyUI rejection. Gating stays node-presence based (no brittle version-string parsing). PNY-managed ComfyUI installs are always current; a user's own install gets the offer, never a forced update.
 
 ### Fixed — Voice: whisper/piper state detection, venv installs, PEP 668 (#77, #78; Discord)
 
 - **Whisper badge no longer resets to "not installed" after every relaunch.** `whisper_status` only reported a *running* server process; after a restart the process is gone, so the UI showed red even though the install was fine. It now also probes the installed `faster_whisper` package on disk.
-- **Transcription lazy-start now uses the same Python that the installer targeted.** `transcribe` spawned `state.python_bin` (system Python) while `install_whisper` had installed into the LU-resolved interpreter — on setups where those differ, a completed install was invisible at runtime.
+- **Transcription lazy-start now uses the same Python that the installer targeted.** `transcribe` spawned `state.python_bin` (system Python) while `install_whisper` had installed into the PNY-resolved interpreter — on setups where those differ, a completed install was invisible at runtime.
 - **TTS status now recognises any downloaded piper voice**, not just the default `en_US-lessac-medium`. Users who picked a different voice were silently dropped to the OS fallback voice because `tts_status` reported piper "not ready".
 - **Voice picker no longer bricks the selection when a voice download fails** — the new voice is only committed after the download succeeds.
 - **Read-aloud on WebView2 no longer stops after the first sentence.** `speakStreaming` queued one utterance per sentence; WebView2's speech synthesis regularly stalled at the chain's first hand-off. Speech now uses a single utterance plus a `resume()` keep-alive interval.
@@ -5092,12 +5092,12 @@ Community fix release: works through every open GitHub issue plus the actionable
 
 - On Windows, a workspace whose stored root carried the `\\?\` verbatim prefix (common when a path came from a native picker or long-path handling) failed every file operation with "path escapes the workspace". The jail normalised the *candidate* path but compared it against the *raw* root — the asymmetry made the root never match itself. Both sides now go through one normaliser (case-fold, slash-fold, verbatim/UNC strip); the error message now includes both the workspace root and the requested path so future reports are diagnosable. Four new regression tests cover the `\\?\` cases.
 
-### Fixed — ComfyUI 0.19+ blocks LU's progress + media unless you pass a CORS flag (#75)
+### Fixed — ComfyUI 0.19+ blocks PNY's progress + media unless you pass a CORS flag (#75)
 
-- ComfyUI 0.19.0 (April 2026) added an origin-check middleware that returns 403 for every cross-site request — including the desktop WebView's requests from `http://tauri.localhost` to a **user-managed** ComfyUI (LU-spawned ComfyUI always passed `--enable-cors-header`, so it was never affected). Control-plane HTTP already went through the Rust proxy and kept working; what broke was the live progress WebSocket and direct `<img>`/`<video>` gallery loads.
+- ComfyUI 0.19.0 (April 2026) added an origin-check middleware that returns 403 for every cross-site request — including the desktop WebView's requests from `http://tauri.localhost` to a **user-managed** ComfyUI (PNY-spawned ComfyUI always passed `--enable-cors-header`, so it was never affected). Control-plane HTTP already went through the Rust proxy and kept working; what broke was the live progress WebSocket and direct `<img>`/`<video>` gallery loads.
 - **Live progress now flows through a Rust-side WebSocket proxy** (`comfy_ws_connect`) whose client handshake carries no browser Origin, so it passes the middleware on any ComfyUI. The web build keeps the raw WebSocket.
 - **Gallery/lightbox media that fails to load direct now falls back to fetching the bytes through the Rust proxy** and displays a blob. Trade-off stated plainly: the fallback holds the whole file in memory and video loses HTTP-Range seeking — fine for short clips, noted in code.
-- **When the fallback engages, the Create tab shows a short dismissible banner with a one-click fix.** "Let me do it for you!" restarts the user-managed ComfyUI under LU's management (which always passes the CORS flag), restoring direct loads and native progress — guarded against firing mid-generation. If LU doesn't know the install's folder (or the host is remote), the banner explains the manual route instead: add `--enable-cors-header http://tauri.localhost` to the launch script. (Community threads suggested `--allow-origin` — that flag does not exist — or `--listen 0.0.0.0`, which needlessly exposes ComfyUI to the LAN.)
+- **When the fallback engages, the Create tab shows a short dismissible banner with a one-click fix.** "Let me do it for you!" restarts the user-managed ComfyUI under PNY's management (which always passes the CORS flag), restoring direct loads and native progress — guarded against firing mid-generation. If PNY doesn't know the install's folder (or the host is remote), the banner explains the manual route instead: add `--enable-cors-header http://tauri.localhost` to the launch script. (Community threads suggested `--allow-origin` — that flag does not exist — or `--listen 0.0.0.0`, which needlessly exposes ComfyUI to the LAN.)
 
 ### Fixed — Remote ComfyUI host: gallery/preview media never displayed (#82 rx422)
 
@@ -5112,9 +5112,9 @@ Community fix release: works through every open GitHub issue plus the actionable
 
 ### Fixed — A model without tool calling now fails with a clear message, not a raw error
 
-- Picking a model that does not support function calling and then using Agent or Code mode (or Chat with tools on) made the hosted inference endpoint answer HTTP 405, which surfaced as an opaque error or an aborted turn with no explanation (a paying user hit exactly this). LU now recognises that case across every OpenAI-compatible backend (LU Cloud / the upstream, LM Studio, custom endpoints) and shows a plain "this model does not support tool calling" note that says what to do: turn tools off, or switch to a tool-capable model.
+- Picking a model that does not support function calling and then using Agent or Code mode (or Chat with tools on) made the hosted inference endpoint answer HTTP 405, which surfaced as an opaque error or an aborted turn with no explanation (a paying user hit exactly this). PNY now recognises that case across every OpenAI-compatible backend (LU Cloud / the upstream, LM Studio, custom endpoints) and shows a plain "this model does not support tool calling" note that says what to do: turn tools off, or switch to a tool-capable model.
 - **LU Cloud now knows up front which models can't do tools.** The `/models` list carries a per-model tool-calling flag, so Agent mode is disabled before you ever send a request on the cloud chat models that lack function calling (Hermes 3, Euryale, MythoMax, Llama 4 Maverick, and friends) — no failed turn required. Plain chatting with those models still works.
-- **Every chat model in the dropdown now shows a tools icon at a glance:** a green wrench for models that support tool calling, an amber marker for models that don't (whether the server declared it, or a run proved it). When the server returns its clean "can't run tools / can't read images" reason, LU surfaces that exact line instead of a generic error.
+- **Every chat model in the dropdown now shows a tools icon at a glance:** a green wrench for models that support tool calling, an amber marker for models that don't (whether the server declared it, or a run proved it). When the server returns its clean "can't run tools / can't read images" reason, PNY surfaces that exact line instead of a generic error.
 
 ### Fixed — Local Create now frees the chat model from VRAM before rendering
 
@@ -5128,7 +5128,7 @@ Community fix release: works through every open GitHub issue plus the actionable
 
 ### New — ComfyUI install location is configurable (Discord)
 
-- The Settings → AI Backends → ComfyUI **Path** field now doubles as the install target: put e.g. `D:\ComfyUI` there before pressing **Install ComfyUI** and the multi-GB install (plus all image/video models, which live inside the ComfyUI folder) lands on that drive instead of filling `C:`. Empty field keeps the previous default (home folder). A completed custom-target install is persisted as the active path, so LU finds it after a restart.
+- The Settings → AI Backends → ComfyUI **Path** field now doubles as the install target: put e.g. `D:\ComfyUI` there before pressing **Install ComfyUI** and the multi-GB install (plus all image/video models, which live inside the ComfyUI folder) lands on that drive instead of filling `C:`. Empty field keeps the previous default (home folder). A completed custom-target install is persisted as the active path, so PNY finds it after a restart.
 
 ### Fixed — Create-tab LoRA picker was a silent no-op (Discord #80)
 
@@ -5179,12 +5179,12 @@ Minor release. 30+ changes — the headline Codex / Agent sprint (Sprint A / B /
 
 ### Fixed — Ollama actually uses the context window you set (Bug AA)
 
-- **`num_ctx` now travels from Settings → Ollama on every chat + tool call** (Discord 2026-05-25/27 thread `1507756765612216411`). Pre-v2.5.0 LU passed `temperature`, `top_p`, `top_k`, and `num_predict` through to `/api/chat` but never `num_ctx`, so Ollama silently defaulted to 2048 regardless of what the user set in the UI. RAG payloads and long-turn chats got clipped on every model regardless of what the loaded model actually supported — a user's "VRAM caps at ~5 GB no matter the token limit" symptom. v2.5.0 adds `contextWindowOverride` to `Settings`, a `Context window (Ollama)` input under Settings → Generation, and threads the value through `ChatOptions.contextWindow` in `src/api/providers/ollama-provider.ts` (chatStream + chatWithTools) and `src/lib/ollama-stream-tools.ts` (agent tool loop). Forwarded to all four consumers — `useChat`, `useABCompare`, `useAgentChat`, `workflow-engine`. 0 = let Ollama decide (default, matches pre-v2.5.0 behaviour). Cloud providers ignore the field — they manage context themselves.
+- **`num_ctx` now travels from Settings → Ollama on every chat + tool call** (Discord 2026-05-25/27 thread `1507756765612216411`). Pre-v2.5.0 PNY passed `temperature`, `top_p`, `top_k`, and `num_predict` through to `/api/chat` but never `num_ctx`, so Ollama silently defaulted to 2048 regardless of what the user set in the UI. RAG payloads and long-turn chats got clipped on every model regardless of what the loaded model actually supported — a user's "VRAM caps at ~5 GB no matter the token limit" symptom. v2.5.0 adds `contextWindowOverride` to `Settings`, a `Context window (Ollama)` input under Settings → Generation, and threads the value through `ChatOptions.contextWindow` in `src/api/providers/ollama-provider.ts` (chatStream + chatWithTools) and `src/lib/ollama-stream-tools.ts` (agent tool loop). Forwarded to all four consumers — `useChat`, `useABCompare`, `useAgentChat`, `workflow-engine`. 0 = let Ollama decide (default, matches pre-v2.5.0 behaviour). Cloud providers ignore the field — they manage context themselves.
 
 ### Fixed — Downloaded but invisible (Bug Y, two-layer)
 
 - **`handleTextDownload` now routes by the *active chat provider*, not by which backend happens to be enabled** (a user Discord 2026-05-25/26, msg `1508875114215899156`). Pre-v2.5.0 the logic was `useOllamaPath = !lmStudioOn && ollamaOn` — whichever was enabled won. A user chatting on LM Studio who clicked Download in Discover got the file pulled into Ollama's store (or vice versa), invisible to the chat side because the chat picker couldn't see the other backend. v2.5.0 derives the target from `getProviderIdFromModel(activeChatModel)` in `src/components/models/DiscoverModels.tsx`, with the old enabled-wins logic as a fallback for first-launch empty-state users. Ollama-only entries (those with `model.ollamaModel`) now refuse with a clear error when the user is on LM Studio ("Switch the chat picker to an Ollama model first") instead of silently pulling somewhere the user can't see.
-- **`isModelFullyInstalled` now also matches LM Studio scanner output** (Y/b). Pre-v2.5.0 the check only looked at `installedModels.filter(m => m.provider === 'ollama')` tags. After a restart, the in-memory `downloads[filename]` flag is gone, so GGUFs that LU itself wrote to LM Studio's scan dir never lit up the INSTALLED badge. v2.5.0 also matches LM Studio entries by filename basename (case-insensitive, with-or-without `.gguf` suffix, with-or-without LM Studio's `<publisher>/<repo>/` prefix), so the badge survives both a restart and a cross-backend download.
+- **`isModelFullyInstalled` now also matches LM Studio scanner output** (Y/b). Pre-v2.5.0 the check only looked at `installedModels.filter(m => m.provider === 'ollama')` tags. After a restart, the in-memory `downloads[filename]` flag is gone, so GGUFs that PNY itself wrote to LM Studio's scan dir never lit up the INSTALLED badge. v2.5.0 also matches LM Studio entries by filename basename (case-insensitive, with-or-without `.gguf` suffix, with-or-without LM Studio's `<publisher>/<repo>/` prefix), so the badge survives both a restart and a cross-backend download.
 
 ### Fixed — Hermes 3 phantom-complete + Hermes 3 repo retarget (Bug Z, GH #48)
 
@@ -5193,7 +5193,7 @@ Minor release. 30+ changes — the headline Codex / Agent sprint (Sprint A / B /
 
 ### New — Hardware: GPU picker (Bug BB)
 
-- **Settings → Hardware now lists every detected GPU and lets you pin a vendor + indices** (Discord 2026-05-26). A user runs AMD RX 6800XT 16 GB + Intel Arc Pro B60 24 GB and wanted to pin the Arc Pro for inference. Pre-v2.5.0 LU had no picker — Ollama and ComfyUI used whatever the driver picked first. v2.5.0 adds `commands::gpu` with `detect_gpus` (probes nvidia-smi / rocm-smi / lspci on Linux / wmic on Windows / system_profiler on macOS), `set_gpu_selection` / `get_gpu_selection` (AppState-backed), and `apply_gpu_env` which forwards the right env-var family on next `start_ollama` / `start_comfyui` spawn: `CUDA_VISIBLE_DEVICES` for NVIDIA, `HIP_VISIBLE_DEVICES + ROCR_VISIBLE_DEVICES` for AMD, `ONEAPI_DEVICE_SELECTOR` (level_zero) for Intel. "Auto" leaves env-vars unset and matches pre-v2.5.0 behaviour. Frontend lives at `src/components/settings/HardwareSettings.tsx`; settings persisted as `gpuVendor` + `gpuIndices` on the existing Settings store. The boot effect in `App.tsx` pushes the persisted pick into AppState at app start so users don't have to open Settings before the first Ollama / ComfyUI spawn.
+- **Settings → Hardware now lists every detected GPU and lets you pin a vendor + indices** (Discord 2026-05-26). A user runs AMD RX 6800XT 16 GB + Intel Arc Pro B60 24 GB and wanted to pin the Arc Pro for inference. Pre-v2.5.0 PNY had no picker — Ollama and ComfyUI used whatever the driver picked first. v2.5.0 adds `commands::gpu` with `detect_gpus` (probes nvidia-smi / rocm-smi / lspci on Linux / wmic on Windows / system_profiler on macOS), `set_gpu_selection` / `get_gpu_selection` (AppState-backed), and `apply_gpu_env` which forwards the right env-var family on next `start_ollama` / `start_comfyui` spawn: `CUDA_VISIBLE_DEVICES` for NVIDIA, `HIP_VISIBLE_DEVICES + ROCR_VISIBLE_DEVICES` for AMD, `ONEAPI_DEVICE_SELECTOR` (level_zero) for Intel. "Auto" leaves env-vars unset and matches pre-v2.5.0 behaviour. Frontend lives at `src/components/settings/HardwareSettings.tsx`; settings persisted as `gpuVendor` + `gpuIndices` on the existing Settings store. The boot effect in `App.tsx` pushes the persisted pick into AppState at app start so users don't have to open Settings before the first Ollama / ComfyUI spawn.
 
 ### New — Chatbot-export importer (Feature CC, MikeS++)
 
@@ -5209,7 +5209,7 @@ Minor release. 30+ changes — the headline Codex / Agent sprint (Sprint A / B /
 - **Code-Review mode** (Sprint B). Toggle (`codexReviewMode`) puts the agent into read-only: every `file_write` and `shell_execute`-style call is blocked with a friendly message and the system prompt is switched to "inline comments only". For PR pre-checks where you don't want the agent touching anything.
 - **Long-running background shell tasks** (Sprint B). Four new tools — `shell_execute_background`, `shell_task_status`, `shell_task_kill`, `shell_task_list` — let the agent kick off long jobs (dev servers, multi-minute builds) without blocking its turn.
 - **Multi-Repo Agent** (Sprint C #8). Per-chat workspaces, with the Agent surface able to hold multiple workspaces in parallel and switch between them.
-- **`.lurules` per-repo configuration**. Per-repo rules file lets a project pin its own agent conventions without leaking into other repos.
+- **`.pnyrules` per-repo configuration**. Per-repo rules file lets a project pin its own agent conventions without leaking into other repos.
 - **`pr_resume`**. Resume an in-flight pull-request workflow from where it stopped — agent rehydrates the PR context instead of starting over.
 - **`project_init`** (System-Wide Setup). Scaffolds a new project — directory layout, README stub, language-appropriate gitignore, optional CI starter.
 - **Parallel sub-agents**. Sub-agent spawn now runs branches concurrently instead of sequentially.
@@ -5227,7 +5227,7 @@ Minor release. 30+ changes — the headline Codex / Agent sprint (Sprint A / B /
 
 ### Stability
 
-- `vitest`: **2501 tests** green (previously 2312; +189 across the new bg_tasks, repo_map, architect-split, stage-mode, code-review-mode, logger, .lurules, pr_resume, project_init paths plus AA num_ctx forwarding (+2) and CC parser (+11)).
+- `vitest`: **2501 tests** green (previously 2312; +189 across the new bg_tasks, repo_map, architect-split, stage-mode, code-review-mode, logger, .pnyrules, pr_resume, project_init paths plus AA num_ctx forwarding (+2) and CC parser (+11)).
 - `cargo test`: **122 passed** (previously 100; +22 across `bg_tasks`, `repo_map`, and `gpu` modules).
 - `tsc --noEmit`: clean. `cargo check`: clean (pre-existing dead-code warnings only).
 - No breaking changes; the new settings fields (`contextWindowOverride`, `gpuVendor`, `gpuIndices`) auto-default to no-op values and the iteration cap bump is purely upward.
@@ -5248,15 +5248,15 @@ Sweep release on top of v2.4.8. Five bug fixes (U — GH #47; V — Discord 2026
 
 ### Fixed — ComfyUI Desktop App detection (Bug U)
 
-- **Onboarding now recognises the ComfyUI Desktop App** (GH #47 2026-05-24). Pre-v2.4.9 both auto-detect (`detect_all_comfyui_installs_sync`) and manual entry (`set_comfyui_path`) required `main.py` to be the path's direct child. a user's ComfyUI Desktop App from comfyanonymous (default install `%LOCALAPPDATA%\Programs\ComfyUI`) ships only `ComfyUI.exe` next to the Electron resources — the actual ComfyUI Working Directory with `main.py`, `models/`, `custom_nodes/` is at `~\Documents\ComfyUI` by default (or wherever the desktop installer's picker pointed at, recorded in `%APPDATA%\ComfyUI\config.json`'s `basePath`). v2.4.9 adds a `resolve_comfyui_path` helper that accepts either layout: if the given dir has `main.py` it's a classic install, if it has `ComfyUI.exe` it's the Desktop App and we walk a probe list (`Documents\ComfyUI`, `Documents\ComfyUI\ComfyUI`, `%APPDATA%\ComfyUI` and its `config.json` `basePath` hint, `%LOCALAPPDATA%\ComfyUI`, `%LOCALAPPDATA%\Programs\ComfyUI\resources\ComfyUI`) until we find `main.py`. The auto-scan picks the same hints. When the binary dir is given but no Working Directory is reachable, the error message tells the user exactly which folder we need ("LU needs the ComfyUI Working Directory with main.py, models/, custom_nodes/ — by default `~\Documents\ComfyUI`") instead of the previous bare "main.py not found".
+- **Onboarding now recognises the ComfyUI Desktop App** (GH #47 2026-05-24). Pre-v2.4.9 both auto-detect (`detect_all_comfyui_installs_sync`) and manual entry (`set_comfyui_path`) required `main.py` to be the path's direct child. a user's ComfyUI Desktop App from comfyanonymous (default install `%LOCALAPPDATA%\Programs\ComfyUI`) ships only `ComfyUI.exe` next to the Electron resources — the actual ComfyUI Working Directory with `main.py`, `models/`, `custom_nodes/` is at `~\Documents\ComfyUI` by default (or wherever the desktop installer's picker pointed at, recorded in `%APPDATA%\ComfyUI\config.json`'s `basePath`). v2.4.9 adds a `resolve_comfyui_path` helper that accepts either layout: if the given dir has `main.py` it's a classic install, if it has `ComfyUI.exe` it's the Desktop App and we walk a probe list (`Documents\ComfyUI`, `Documents\ComfyUI\ComfyUI`, `%APPDATA%\ComfyUI` and its `config.json` `basePath` hint, `%LOCALAPPDATA%\ComfyUI`, `%LOCALAPPDATA%\Programs\ComfyUI\resources\ComfyUI`) until we find `main.py`. The auto-scan picks the same hints. When the binary dir is given but no Working Directory is reachable, the error message tells the user exactly which folder we need ("PNY needs the ComfyUI Working Directory with main.py, models/, custom_nodes/ — by default `~\Documents\ComfyUI`") instead of the previous bare "main.py not found".
 
 ### Fixed — RAG document persistence (Bug V/a)
 
-- **RAG embedding chunks survive an NSIS auto-update / WebView2 data reset** (Discord 2026-05-23 thread `1507756765612216411`, references GH Discussion #26 as "'fixed' but not really fixed"). v2.3.4 closed the chat-message half (3-leg backup of localStorage → `%APPDATA%\Locally Uncensored\store_backup.json`), but the RAG chunks (embedding vectors stored in IndexedDB at `locally-uncensored-rag → chunks` because 768-float vectors blow past localStorage's quota) were never in the backup pipeline. After an NSIS upgrade or WebView2 data wipe, `documents` (the file-metadata localStorage half of `rag-store`) restored fine but the chunks were lost — every RAG-enabled chat would show the document name and silently return no retrievals. v2.4.9 adds two Tauri commands (`backup_rag_chunks`, `restore_rag_chunks`, same atomic-temp-rename pattern as `backup_stores` to `%APPDATA%\Locally Uncensored\rag_chunks_backup.json`) and two `ragDB.ts` helpers (`exportAllChunks` / `importAllChunks`). The backup triad in `AppShell.tsx` now backs up RAG chunks on a 30 s interval + on `beforeunload`, separate cadence from the existing 5 s chat-snapshot triad because chunk payloads are heavy and change rarely (only on document upload/delete). Restore runs alongside `restore_stores` on cold start AND on warm starts where IndexedDB might be empty while localStorage has the doc metadata — and only imports entries the live store is missing, so a stale backup can't clobber newer in-app activity.
+- **RAG embedding chunks survive an NSIS auto-update / WebView2 data reset** (Discord 2026-05-23 thread `1507756765612216411`, references GH Discussion #26 as "'fixed' but not really fixed"). v2.3.4 closed the chat-message half (3-leg backup of localStorage → `%APPDATA%\PNY Assistant\store_backup.json`), but the RAG chunks (embedding vectors stored in IndexedDB at `pny-assistant-rag → chunks` because 768-float vectors blow past localStorage's quota) were never in the backup pipeline. After an NSIS upgrade or WebView2 data wipe, `documents` (the file-metadata localStorage half of `rag-store`) restored fine but the chunks were lost — every RAG-enabled chat would show the document name and silently return no retrievals. v2.4.9 adds two Tauri commands (`backup_rag_chunks`, `restore_rag_chunks`, same atomic-temp-rename pattern as `backup_stores` to `%APPDATA%\PNY Assistant\rag_chunks_backup.json`) and two `ragDB.ts` helpers (`exportAllChunks` / `importAllChunks`). The backup triad in `AppShell.tsx` now backs up RAG chunks on a 30 s interval + on `beforeunload`, separate cadence from the existing 5 s chat-snapshot triad because chunk payloads are heavy and change rarely (only on document upload/delete). Restore runs alongside `restore_stores` on cold start AND on warm starts where IndexedDB might be empty while localStorage has the doc metadata — and only imports entries the live store is missing, so a stale backup can't clobber newer in-app activity.
 
-### Fixed — LU-spawned Ollama is killed on shutdown (Bug V/b)
+### Fixed — PNY-spawned Ollama is killed on shutdown (Bug V/b)
 
-- **Auto-installed `ollama serve` no longer lingers as a 200 MB orphan after LU quits** (same thread). The Drop impl on `AppState` already killed `comfy_process` and `claude_code_process` on shutdown, but Ollama was never stored — `start_ollama` and `auto_start_ollama` spawned `ollama serve` and discarded the `Child` handle, so quitting LU (tray → Quit) left `ollama.exe` running in the background indefinitely. v2.4.9 adds `ollama_process: Mutex<Option<Child>>` to `AppState`, captures the spawn in both call sites, and adds an Ollama kill leg to `Drop` that mirrors the ComfyUI taskkill `/T /F` pattern (kills the process tree). The pre-spawn tasklist check stays in place so we only ever store a `Child` we ourselves started — a user-managed `ollama serve` that was already running when LU launched is left alone, so quitting LU never kills someone else's Ollama. Hide-to-tray (`X` button) is unaffected: the page stays alive, Ollama keeps serving, no Drop runs until the user explicitly Quits from the tray menu. Same release also upgrades `exit_app` (used by the auto-updater to let NSIS swap the binary) from `std::process::exit(0)` to `app.exit(0)` so the Drop chain actually runs during an update — pre-v2.4.9 hard-exit bypassed every destructor and left both Ollama AND ComfyUI orphaned across upgrades.
+- **Auto-installed `ollama serve` no longer lingers as a 200 MB orphan after PNY quits** (same thread). The Drop impl on `AppState` already killed `comfy_process` and `claude_code_process` on shutdown, but Ollama was never stored — `start_ollama` and `auto_start_ollama` spawned `ollama serve` and discarded the `Child` handle, so quitting PNY (tray → Quit) left `ollama.exe` running in the background indefinitely. v2.4.9 adds `ollama_process: Mutex<Option<Child>>` to `AppState`, captures the spawn in both call sites, and adds an Ollama kill leg to `Drop` that mirrors the ComfyUI taskkill `/T /F` pattern (kills the process tree). The pre-spawn tasklist check stays in place so we only ever store a `Child` we ourselves started — a user-managed `ollama serve` that was already running when PNY launched is left alone, so quitting PNY never kills someone else's Ollama. Hide-to-tray (`X` button) is unaffected: the page stays alive, Ollama keeps serving, no Drop runs until the user explicitly Quits from the tray menu. Same release also upgrades `exit_app` (used by the auto-updater to let NSIS swap the binary) from `std::process::exit(0)` to `app.exit(0)` so the Drop chain actually runs during an update — pre-v2.4.9 hard-exit bypassed every destructor and left both Ollama AND ComfyUI orphaned across upgrades.
 
 ### Fixed — Benchmark shows latest run, not running average (Bug W)
 
@@ -5264,7 +5264,7 @@ Sweep release on top of v2.4.8. Five bug fixes (U — GH #47; V — Discord 2026
 
 ### Fixed — Thinking + Agent toggles enable for community-uncensored Gemma 4 (Bug X)
 
-- **`isThinkingCompatible` and `isAgentCompatible` now match dashed-family names (`gemma-4-…`) and multi-segment HF paths (`hf.co/<org>/<repo>:<tag>`)** (Discord #general 2026-05-24). Symptom: A user reported the Thinking + Agent toggles both grayed out for every Gemma 4 community variant LU's Discover tab pulls (TrevorJS, nohurry, Stabhappy, LiconStudio, huihui-ai) while the official `gemma4:e4b` from Ollama had both enabled. Root cause was a two-stage match failure in `model-compatibility.ts`: (1) the prefix strip was non-greedy (`/^[^/]+\//`), so `hf.co/trevorjs/gemma-4-31b-it-uncensored-gguf:q4_k_m` only lost `hf.co/` and kept `trevorjs/` in front of the family token; (2) the family-dash collapse was anchored to start-of-string, so `gemma-4-…` mid-string never normalized to `gemma4`; (3) the final `.startsWith` couldn't see past the community prefix `huihui-` / `mradermacher/Huihui-` etc. v2.4.9 rewrites `normalizeFamily` to (a) greedy-strip the full path prefix (catches `hf.co/<user>/<repo>:<quant>`), (b) drop GGUF repo cruft (`-gguf`, `-imatrix`, `-max`, `-i1`, `-ud`), (c) drop tuning/variant markers (`-abliterated`, `-uncensored`, `-heretic`, `-instruct`, `-it`, `-chat`, `-base`), (d) drop quant suffixes (`-q\d…`, `-iq\d…`, `-mxfp\d`, `-nvfp\d`, `-bf\d+`), (e) collapse `gemma-4` / `qwen-3` / `llama-3.1` / `glm-4` / `phi-4` to the dash-less family form anywhere they appear, then matches via a new `containsFamily(family, normalized)` regex that requires non-alphanumeric boundaries on both sides so `mistral` doesn't collide with `mistralfork` and `gemma3xyz` stays excluded. Six new test cases pin the cases (TrevorJS, nohurry, Stabhappy, LiconStudio uncensored / heretic / abliterated repos, two-slash `hf.co/<user>/<repo>` shape, Huihui-prefixed community uncensored builds). One previous "by design" limitation in `model-compatibility-planner.test.ts` for `hf.co/<bart>/gemma4-…` is flipped: it should match, that was always the bug.
+- **`isThinkingCompatible` and `isAgentCompatible` now match dashed-family names (`gemma-4-…`) and multi-segment HF paths (`hf.co/<org>/<repo>:<tag>`)** (Discord #general 2026-05-24). Symptom: A user reported the Thinking + Agent toggles both grayed out for every Gemma 4 community variant PNY's Discover tab pulls (TrevorJS, nohurry, Stabhappy, LiconStudio, huihui-ai) while the official `gemma4:e4b` from Ollama had both enabled. Root cause was a two-stage match failure in `model-compatibility.ts`: (1) the prefix strip was non-greedy (`/^[^/]+\//`), so `hf.co/trevorjs/gemma-4-31b-it-uncensored-gguf:q4_k_m` only lost `hf.co/` and kept `trevorjs/` in front of the family token; (2) the family-dash collapse was anchored to start-of-string, so `gemma-4-…` mid-string never normalized to `gemma4`; (3) the final `.startsWith` couldn't see past the community prefix `huihui-` / `mradermacher/Huihui-` etc. v2.4.9 rewrites `normalizeFamily` to (a) greedy-strip the full path prefix (catches `hf.co/<user>/<repo>:<quant>`), (b) drop GGUF repo cruft (`-gguf`, `-imatrix`, `-max`, `-i1`, `-ud`), (c) drop tuning/variant markers (`-abliterated`, `-uncensored`, `-heretic`, `-instruct`, `-it`, `-chat`, `-base`), (d) drop quant suffixes (`-q\d…`, `-iq\d…`, `-mxfp\d`, `-nvfp\d`, `-bf\d+`), (e) collapse `gemma-4` / `qwen-3` / `llama-3.1` / `glm-4` / `phi-4` to the dash-less family form anywhere they appear, then matches via a new `containsFamily(family, normalized)` regex that requires non-alphanumeric boundaries on both sides so `mistral` doesn't collide with `mistralfork` and `gemma3xyz` stays excluded. Six new test cases pin the cases (TrevorJS, nohurry, Stabhappy, LiconStudio uncensored / heretic / abliterated repos, two-slash `hf.co/<user>/<repo>` shape, Huihui-prefixed community uncensored builds). One previous "by design" limitation in `model-compatibility-planner.test.ts` for `hf.co/<bart>/gemma4-…` is flipped: it should match, that was always the bug.
 
 ### Feature — Onboarding suggests `nomic-embed-text` for Document Chat (GH #45)
 
@@ -5302,7 +5302,7 @@ Drop-in hotfix on top of v2.4.6. v2.4.7 was tagged but not separately released, 
 
 ### Fixed — LM Studio server-off banner UX polish
 
-- **Dismiss-able with neutral chrome** (Bug Q polish). The v2.4.7 LM Studio server-off banner in the model picker was painted amber/gold and clashed with the surrounding dropdown. v2.4.8 switches to neutral `bg-white/[0.03]` + `text-gray-300/200` and adds a small X in the top-right to dismiss. The dismiss flag lives at module-scope (not React state) so it survives the dropdown unmount/remount cycle inside one LU run, but is not persisted to localStorage — the hint reappears on the next launch if the user forgot to start the LM Studio server.
+- **Dismiss-able with neutral chrome** (Bug Q polish). The v2.4.7 LM Studio server-off banner in the model picker was painted amber/gold and clashed with the surrounding dropdown. v2.4.8 switches to neutral `bg-white/[0.03]` + `text-gray-300/200` and adds a small X in the top-right to dismiss. The dismiss flag lives at module-scope (not React state) so it survives the dropdown unmount/remount cycle inside one PNY run, but is not persisted to localStorage — the hint reappears on the next launch if the user forgot to start the LM Studio server.
 
 ### Included from v2.4.7 (which never shipped as its own release)
 
@@ -5313,7 +5313,7 @@ All six v2.4.7 fixes ride along — see the [2.4.7] section below for full detai
 - **Bug O** — Anthropic provider's `messagesUrl()` collapses a trailing `/v1` so proxy users with `https://proxy.example/v1` baseUrl no longer get `…/v1/v1/messages`.
 - **Bug P** — Image / video generation timeouts now configurable in Settings (defaults 20 min image / 60 min video, range 1–480 min).
 - **Bug Q** — Chat model picker shows "Start LM Studio Server" banner when LM Studio is installed but its HTTP server is off.
-- **Bug R** — Custom ComfyUI save nodes' outputs now surface in LU's gallery (generic extractor accepts any keyed array of file-shaped objects).
+- **Bug R** — Custom ComfyUI save nodes' outputs now surface in PNY's gallery (generic extractor accepts any keyed array of file-shaped objects).
 
 ### Stability
 
@@ -5340,7 +5340,7 @@ Drop-in hotfix on top of v2.4.6. Five bugs: four user-reported (M — Discord; N
 
 ### Fixed — Windows / ComfyUI install
 
-- **`install_comfyui` + `install_custom_node` now probe `git --version` before clone** (Bug N — GH issue #40, 2026-05-18). The existing spawn-error guard catches a flat "git not on PATH" failure, but it can't tell when a WSL / Linux-mounted git binary is first on PATH on a Windows machine — `git --version` succeeds, the clone *starts*, then dies because the Linux binary can't handle Windows-style target paths. The user ends up with a half-cloned ComfyUI directory and no actionable hint. v2.4.7 adds a tri-state `WindowsGitState` probe (Native / NonNative / Missing) in `src-tauri/src/commands/install.rs`. Native (`git version 2.x.x.windows.y` tag) proceeds silently. Missing blocks the install with a clear "install Git for Windows from https://git-scm.com/download/win and restart LU" hint. NonNative (no `.windows` tag — MSYS git, Cygwin git, or a WSL binary mounted into Windows PATH) surfaces a soft warning into the install panel logs but proceeds, since many MSYS/Cygwin gits actually handle Windows paths fine. Eleven new cargo unit tests pin the classification matrix (Git for Windows, WSL git, MSYS git, broken install, empty stdout, garbage stdout, case-insensitive) plus the install-hint copy (must mention `git-scm.com/download/win`, must mention PATH ordering for the WSL case).
+- **`install_comfyui` + `install_custom_node` now probe `git --version` before clone** (Bug N — GH issue #40, 2026-05-18). The existing spawn-error guard catches a flat "git not on PATH" failure, but it can't tell when a WSL / Linux-mounted git binary is first on PATH on a Windows machine — `git --version` succeeds, the clone *starts*, then dies because the Linux binary can't handle Windows-style target paths. The user ends up with a half-cloned ComfyUI directory and no actionable hint. v2.4.7 adds a tri-state `WindowsGitState` probe (Native / NonNative / Missing) in `src-tauri/src/commands/install.rs`. Native (`git version 2.x.x.windows.y` tag) proceeds silently. Missing blocks the install with a clear "install Git for Windows from https://git-scm.com/download/win and restart PNY" hint. NonNative (no `.windows` tag — MSYS git, Cygwin git, or a WSL binary mounted into Windows PATH) surfaces a soft warning into the install panel logs but proceeds, since many MSYS/Cygwin gits actually handle Windows paths fine. Eleven new cargo unit tests pin the classification matrix (Git for Windows, WSL git, MSYS git, broken install, empty stdout, garbage stdout, case-insensitive) plus the install-hint copy (must mention `git-scm.com/download/win`, must mention PATH ordering for the WSL case).
 
 ### Fixed — Anthropic custom-proxy provider
 
@@ -5348,7 +5348,7 @@ Drop-in hotfix on top of v2.4.6. Five bugs: four user-reported (M — Discord; N
 
 ### Fixed — LM Studio model picker
 
-- **Chat model picker now surfaces a "Start LM Studio Server" hint when LM Studio is installed but its server is off** (Bug Q — GH #41, 2026-05-19). Symptom: user has LM Studio installed with models on disk, opens LU's model picker, sees only Ollama models, no clue that LM Studio is missing because its server stopped. Root cause is straightforward: LM Studio's HTTP server doesn't auto-start with the app — the user has to run `lms server start` or click Developer → Start Server in the LM Studio UI. With the server off, LU's openai-compat probe gets no models and silently drops the LM Studio backend from the picker. v2.4.4 added the same hint to onboarding, but onboarding only runs once on first launch — returning users hit a stopped server with no visible signal. v2.4.7 wires the existing `lmstudio_server_status` Tauri command into `ModelSelector`'s dropdown and renders an inline banner with a working "Start LM Studio Server" button when `(lms_present || models_detected) && !running`. The button calls the existing `start_lmstudio_server` Tauri command, polls status for up to ~6 s for the server to bind 1234, then triggers a fresh `fetchModels()` so the LM Studio models appear in the dropdown without an LU restart. Live E2E in release build: with LM Studio server stopped, picker shows the banner with the right on-disk model count ("5 models on disk"). Clicking the button starts the server, the banner replaces itself with the LM Studio models, no app restart required.
+- **Chat model picker now surfaces a "Start LM Studio Server" hint when LM Studio is installed but its server is off** (Bug Q — GH #41, 2026-05-19). Symptom: user has LM Studio installed with models on disk, opens PNY's model picker, sees only Ollama models, no clue that LM Studio is missing because its server stopped. Root cause is straightforward: LM Studio's HTTP server doesn't auto-start with the app — the user has to run `lms server start` or click Developer → Start Server in the LM Studio UI. With the server off, PNY's openai-compat probe gets no models and silently drops the LM Studio backend from the picker. v2.4.4 added the same hint to onboarding, but onboarding only runs once on first launch — returning users hit a stopped server with no visible signal. v2.4.7 wires the existing `lmstudio_server_status` Tauri command into `ModelSelector`'s dropdown and renders an inline banner with a working "Start LM Studio Server" button when `(lms_present || models_detected) && !running`. The button calls the existing `start_lmstudio_server` Tauri command, polls status for up to ~6 s for the server to bind 1234, then triggers a fresh `fetchModels()` so the LM Studio models appear in the dropdown without an PNY restart. Live E2E in release build: with LM Studio server stopped, picker shows the banner with the right on-disk model count ("5 models on disk"). Clicking the button starts the server, the banner replaces itself with the LM Studio models, no app restart required.
 
 ### Fixed — image / video timeouts
 
@@ -5358,7 +5358,7 @@ Drop-in hotfix on top of v2.4.6. Five bugs: four user-reported (M — Discord; N
 
 ### Fixed — ComfyUI output extraction
 
-- **Custom save nodes' outputs now surface in LU's gallery** (Bug R — GH Discussion #6, 2026-05-20). Pre-v2.4.7 `useCreate.ts` only scraped `nodeOutput.images`, `nodeOutput.gifs`, and `nodeOutput.videos` from each entry in ComfyUI's `/history/{promptId}` payload. That worked for the canonical SaveImage / SaveAnimatedWEBP / VHS_VideoCombine nodes, but every community workflow that uses a non-canonical save node — SaveImageWithMetadata posts under `result`, audio save nodes under `audio`, plenty of CivitAI workflows define their own keys — dropped its file on disk in ComfyUI's `output/` folder and never made it into LU's gallery. a user's symptom was exactly that: "I can send a generation request to ComfyUI and I can see the output in ComfyUI itself, but the result never comes back to LU." v2.4.7 extracts the extraction logic into a generic helper `extractComfyOutputFiles(nodeOutput)` in `src/api/comfyui.ts` that scans every key on the node output, accepts any array whose entries have a string `filename`, and fills in safe defaults for `subfolder` (`''`) and `type` (`'output'`) so downstream URL construction still works when a custom node omits them. Wired into all three `useCreate.ts` history-poll sites (WebSocket-branch heartbeat poll, WebSocket-branch completion path, polling-only fallback) so the fix applies regardless of which transport ComfyUI is on. Ten new vitest cases pin canonical-keys, custom-keys, audio, multi-key-on-same-node, missing-subfolder-and-type defaults, non-array values (LATENT, metadata, scalars), invalid array entries (missing filename, non-string filename, null), and the empty/null/undefined input guard.
+- **Custom save nodes' outputs now surface in PNY's gallery** (Bug R — GH Discussion #6, 2026-05-20). Pre-v2.4.7 `useCreate.ts` only scraped `nodeOutput.images`, `nodeOutput.gifs`, and `nodeOutput.videos` from each entry in ComfyUI's `/history/{promptId}` payload. That worked for the canonical SaveImage / SaveAnimatedWEBP / VHS_VideoCombine nodes, but every community workflow that uses a non-canonical save node — SaveImageWithMetadata posts under `result`, audio save nodes under `audio`, plenty of CivitAI workflows define their own keys — dropped its file on disk in ComfyUI's `output/` folder and never made it into PNY's gallery. a user's symptom was exactly that: "I can send a generation request to ComfyUI and I can see the output in ComfyUI itself, but the result never comes back to PNY." v2.4.7 extracts the extraction logic into a generic helper `extractComfyOutputFiles(nodeOutput)` in `src/api/comfyui.ts` that scans every key on the node output, accepts any array whose entries have a string `filename`, and fills in safe defaults for `subfolder` (`''`) and `type` (`'output'`) so downstream URL construction still works when a custom node omits them. Wired into all three `useCreate.ts` history-poll sites (WebSocket-branch heartbeat poll, WebSocket-branch completion path, polling-only fallback) so the fix applies regardless of which transport ComfyUI is on. Ten new vitest cases pin canonical-keys, custom-keys, audio, multi-key-on-same-node, missing-subfolder-and-type defaults, non-array values (LATENT, metadata, scalars), invalid array entries (missing filename, non-string filename, null), and the empty/null/undefined input guard.
 
 ### Tests
 
@@ -5377,7 +5377,7 @@ Drop-in hotfix on top of v2.4.5. **One bug**: A user (Discord 2026-05-18).
 
 ### Fixed — chat throughput on tight VRAM cards
 
-- **Dropped hardcoded `num_gpu: 99` override on every Ollama chat request** (Bug L — Discord #help-chat, 2026-05-18). The override was added in v2.2.1 (commit `ead5673`, april 2026) on the assumption "all desktop users have 16 GB+ cards, Ollama's auto-detect is too conservative, force max GPU offload." That assumption no longer holds with 2026 laptop GPUs (RTX 4070 Laptop ships with 8 GB) and modern model context windows (Gemma 3/4 advertise 128k native context, which materially expands the KV cache footprint). Symptom on a user's RTX 4070 Laptop 8 GB + gemma3:4b: ollama CLI without `num_gpu` ran at **30 tok/s** with sane VRAM use; LU's chat hit **6.9 tok/s** with VRAM saturated and 4 GB spilled to system RAM. The forced 99-layer offload exhausted VRAM, the KV cache had nowhere to live except system RAM, and every generated token thrashed across the PCIe bus. v2.4.6 removes the override from all five chat sites — `chatStream`, `chatStreamWithTools`, and `chatWithTools` in `src/api/ollama.ts`, `chatStream` and `chatWithTools` in `src/api/providers/ollama-provider.ts`, the Agent-Mode tool-call body in `src/lib/ollama-stream-tools.ts`, and both Remote-Access JS-template paths (`nativeToolChat` and the main agent loop) in `src-tauri/src/commands/remote.rs`. Ollama now applies its own VRAM-aware layer-placement logic on every request, which is a no-op on cards with headroom (Ollama already maxes layer count when VRAM allows) and restores CLI parity on tight cards.
+- **Dropped hardcoded `num_gpu: 99` override on every Ollama chat request** (Bug L — Discord #help-chat, 2026-05-18). The override was added in v2.2.1 (commit `ead5673`, april 2026) on the assumption "all desktop users have 16 GB+ cards, Ollama's auto-detect is too conservative, force max GPU offload." That assumption no longer holds with 2026 laptop GPUs (RTX 4070 Laptop ships with 8 GB) and modern model context windows (Gemma 3/4 advertise 128k native context, which materially expands the KV cache footprint). Symptom on a user's RTX 4070 Laptop 8 GB + gemma3:4b: ollama CLI without `num_gpu` ran at **30 tok/s** with sane VRAM use; PNY's chat hit **6.9 tok/s** with VRAM saturated and 4 GB spilled to system RAM. The forced 99-layer offload exhausted VRAM, the KV cache had nowhere to live except system RAM, and every generated token thrashed across the PCIe bus. v2.4.6 removes the override from all five chat sites — `chatStream`, `chatStreamWithTools`, and `chatWithTools` in `src/api/ollama.ts`, `chatStream` and `chatWithTools` in `src/api/providers/ollama-provider.ts`, the Agent-Mode tool-call body in `src/lib/ollama-stream-tools.ts`, and both Remote-Access JS-template paths (`nativeToolChat` and the main agent loop) in `src-tauri/src/commands/remote.rs`. Ollama now applies its own VRAM-aware layer-placement logic on every request, which is a no-op on cards with headroom (Ollama already maxes layer count when VRAM allows) and restores CLI parity on tight cards.
 
 ### Tests
 
@@ -5393,19 +5393,19 @@ Drop-in hotfix on top of v2.4.4. **Fourteen bugs total**: six user-reported (A �
 - **Video output now actually produces `.mp4` files** (Bug A — Discord 14.05. Reddit 10.05.). v2.4.4 added a warning when ComfyUI lacked `VHS_VideoCombine`, but the fallback to `SaveAnimatedWEBP` still produced an animated `.webp` "image" instead of a video. v2.4.5 turns the warning into a blocking modal with three options: install VHS now (one-click git clone + pip + ComfyUI restart, ~30 s), continue with `.webp`, or cancel. New entry `videohelpersuite` added to `CUSTOM_NODE_REGISTRY` in `src/api/discover.ts`, new `VhsInstallModal` component in `CreateView`, and a Promise-resolver bridge in `createStore.vhsInstallPrompt` so `useCreate.generate()` can await the user's choice. The install path re-builds the workflow after ComfyUI comes back, so the user gets a proper MP4 on the same Generate click instead of having to retry.
 
 ### Fixed — onboarding / startup
-- **"ComfyUI loading..." now surfaces actionable UI after 60 s** (Bug B — GH #38). The previous indefinite spinner gave no diagnosis when ComfyUI's process was alive but its web server never responded (CUDA OOM, missing wheels, custom-node import crash). After a 60 s grace period, the banner now shows the elapsed time, an inline log viewer (last 30 lines of `comfyui_status.logs`), a "Kill process" button (calls existing `stop_comfyui` Tauri command), and the existing Restart button — so the user can either fix it from the logs or recover without restarting LU.
+- **"ComfyUI loading..." now surfaces actionable UI after 60 s** (Bug B — GH #38). The previous indefinite spinner gave no diagnosis when ComfyUI's process was alive but its web server never responded (CUDA OOM, missing wheels, custom-node import crash). After a 60 s grace period, the banner now shows the elapsed time, an inline log viewer (last 30 lines of `comfyui_status.logs`), a "Kill process" button (calls existing `stop_comfyui` Tauri command), and the existing Restart button — so the user can either fix it from the logs or recover without restarting PNY.
 
 ### Fixed — chat / Ollama
 - **One-click repair for "unable to load model: …blobs/sha256-…" errors** (Bug C — GH Discussion #39, RTX 4090). Ollama returns HTTP 500 with that error string when the model's manifest references a blob that isn't on disk (manual deletion, external drive offline at pull time, filesystem corruption). v2.4.5 adds a new `OllamaErrorKind = 'missing-blob'` classification in `src/lib/ollama-errors.ts` with a regex matching `unable to load model[:\s].*blobs[\\/]+sha256-[0-9a-f]+`. The error string carries only the blob hash, so `parseOllamaError` accepts an optional `fallbackModel` argument that `loadModel`, `OllamaProvider.chatStream`, and `OllamaProvider.chatWithTools` now pass through. `Header.tsx` treats missing-blob the same way as stale-manifest — the Lichtschalter's existing one-click "Refresh" button now also repairs missing-blob via `ollama pull <name>`.
 
 ### Fixed — context window detection
-- **Dynamic context-window detection for LM Studio + Ollama** (Bug K — Discord #help-coding-agent, 2026-05-04). Pre-fix LU cached an 8k fallback for unknown OpenAI-compatible models and never asked the server what the model actually supports, so the header showed 8k and the settings slider capped there even when the model could do 32k or 128k. `OpenAIProvider.getContextLength` now cascades: (1) `KNOWN_CONTEXT` table (expanded from 9 to 24 entries: gpt-5, o1/o3, deepseek-r1, llama-3.3, Groq + OpenRouter aliases), (2) `probeContextFromServer` for local backends — first the LM Studio Enhanced API `/api/v0/models/<id>` which returns `max_context_length` + `loaded_context_length` directly, then the generic `/v1/models/<id>` returning `context_window` / `max_model_len` / `n_ctx_train` on vLLM, llama.cpp server, others, (3) `guessContextFromName` heuristic for unknown families (llama-3.x → 131072, qwen2.5 → 32768, deepseek-r1 → 64000, etc.), (4) 8k hard fallback only if all three fail. `listModels` enriches contextLength in parallel via `Promise.all` so dropdowns surface real max context immediately. Cloud URLs skip the probe (no N+1, latency cost not warranted). `OllamaProvider.getContextLength` replaces the single `general.context_length` check with the same cascade pattern: tries `model_info["general.context_length"]` first, then any key ending in `.context_length` (Ollama leaves `general.context_length` empty for qwen2.5 and llama3.x and uses architecture-specific keys like `qwen2.context_length`, `llama.context_length`), then `parameters.num_ctx` (object or Modelfile-style string), then 4096 fallback. +13 new vitest cases (7 OpenAI + 4 Ollama + 3 heuristic + 1 fragile-test rewrite). Live verified on Arch + Host with multiple LM Studio + Ollama models.
+- **Dynamic context-window detection for LM Studio + Ollama** (Bug K — Discord #help-coding-agent, 2026-05-04). Pre-fix PNY cached an 8k fallback for unknown OpenAI-compatible models and never asked the server what the model actually supports, so the header showed 8k and the settings slider capped there even when the model could do 32k or 128k. `OpenAIProvider.getContextLength` now cascades: (1) `KNOWN_CONTEXT` table (expanded from 9 to 24 entries: gpt-5, o1/o3, deepseek-r1, llama-3.3, Groq + OpenRouter aliases), (2) `probeContextFromServer` for local backends — first the LM Studio Enhanced API `/api/v0/models/<id>` which returns `max_context_length` + `loaded_context_length` directly, then the generic `/v1/models/<id>` returning `context_window` / `max_model_len` / `n_ctx_train` on vLLM, llama.cpp server, others, (3) `guessContextFromName` heuristic for unknown families (llama-3.x → 131072, qwen2.5 → 32768, deepseek-r1 → 64000, etc.), (4) 8k hard fallback only if all three fail. `listModels` enriches contextLength in parallel via `Promise.all` so dropdowns surface real max context immediately. Cloud URLs skip the probe (no N+1, latency cost not warranted). `OllamaProvider.getContextLength` replaces the single `general.context_length` check with the same cascade pattern: tries `model_info["general.context_length"]` first, then any key ending in `.context_length` (Ollama leaves `general.context_length` empty for qwen2.5 and llama3.x and uses architecture-specific keys like `qwen2.context_length`, `llama.context_length`), then `parameters.num_ctx` (object or Modelfile-style string), then 4096 fallback. +13 new vitest cases (7 OpenAI + 4 Ollama + 3 heuristic + 1 fragile-test rewrite). Live verified on Arch + Host with multiple LM Studio + Ollama models.
 
 ### Fixed — Linux / AppImage
 - **Arch / Wayland AppImage now actually paints content** (Bug D — Discord 11.05.). The "empty window" symptom on Arch is Tauri 2 + webkit2gtk-4.1 silently failing on DMABUF buffer-sharing and DMA-compositing paths on certain Mesa versions (tauri-apps/tauri#9304). `src-tauri/src/main.rs` now sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` and `WEBKIT_DISABLE_COMPOSITING_MODE=1` at startup on Linux, falling back to software composite — same workaround the GNOME and KDE maintainers recommend. Only set when the user hasn't already exported the vars themselves. `tauri.conf.json` also now declares explicit `bundle.linux.deb.depends` and `bundle.linux.rpm.depends` for `webkit2gtk-4.1`, `gtk3`, and `libayatana-appindicator3-1`, and enables `bundleMediaFramework` on AppImage so gstreamer plugins ship inside the AppImage instead of relying on the host distribution.
 
 ### Fixed — Linux / ComfyUI runtime
-- **`start_comfyui` + `auto_start_comfyui` pass `--cpu` on non-NVIDIA systems** (Bug J — discovered during 2026-05-17 Arch real-tester sweep). ComfyUI 0.21.x's `main.py` calls `get_torch_device()` → `torch.cuda.current_device()` unconditionally during import. On every Linux system without an NVIDIA driver (AMD ROCm setups, Intel Arc, pure CPU boxes, any user who hasn't installed `nvidia` yet), `torch.cuda._lazy_init()` raises `RuntimeError: Found no NVIDIA driver on your system` and `main.py` crashes before binding port 8188. The user then sees LU stuck on "ComfyUI loading…" (Bug B's 60-s panel surfaces this correctly, but the underlying spawn-then-crash burns time on every restart). New helper `process::needs_cpu_fallback()` probes `nvidia-smi`; when it's absent (and we're not on macOS, where PyTorch uses MPS and never touches cuda APIs), both ComfyUI spawn paths append `--cpu` to the argv. Live-verified on Arch VirtualBox VM 2026-05-17: pre-fix, `main.py` crashed with the verbatim `Found no NVIDIA driver` traceback; post-fix, ComfyUI 0.21.1 started cleanly in CPU mode and answered `/system_stats` after 15 s. Note: AMD/Intel users CURRENTLY downgrade to CPU too — a follow-up will probe `rocm-smi` and Intel XPU devices to pick the right backend, but the safe default is "no crash."
+- **`start_comfyui` + `auto_start_comfyui` pass `--cpu` on non-NVIDIA systems** (Bug J — discovered during 2026-05-17 Arch real-tester sweep). ComfyUI 0.21.x's `main.py` calls `get_torch_device()` → `torch.cuda.current_device()` unconditionally during import. On every Linux system without an NVIDIA driver (AMD ROCm setups, Intel Arc, pure CPU boxes, any user who hasn't installed `nvidia` yet), `torch.cuda._lazy_init()` raises `RuntimeError: Found no NVIDIA driver on your system` and `main.py` crashes before binding port 8188. The user then sees PNY stuck on "ComfyUI loading…" (Bug B's 60-s panel surfaces this correctly, but the underlying spawn-then-crash burns time on every restart). New helper `process::needs_cpu_fallback()` probes `nvidia-smi`; when it's absent (and we're not on macOS, where PyTorch uses MPS and never touches cuda APIs), both ComfyUI spawn paths append `--cpu` to the argv. Live-verified on Arch VirtualBox VM 2026-05-17: pre-fix, `main.py` crashed with the verbatim `Found no NVIDIA driver` traceback; post-fix, ComfyUI 0.21.1 started cleanly in CPU mode and answered `/system_stats` after 15 s. Note: AMD/Intel users CURRENTLY downgrade to CPU too — a follow-up will probe `rocm-smi` and Intel XPU devices to pick the right backend, but the safe default is "no crash."
 
 ### Fixed — Linux / Ollama install
 - **`install_ollama` now has a proper Linux path** (Bug G — discovered during 2026-05-17 Arch real-tester sweep, then refixed when live testing caught a broken tarball URL the same evening). Pre-fix: `install_ollama` unconditionally downloaded `https://ollama.com/download/OllamaSetup.exe` (a Windows NSIS installer) and tried to execute it with `/S`. On Linux that fails with `Exec format error`; on macOS with the same binary-format mismatch. The user got a cryptic install failure with no actionable path. v2.4.5 dispatches by `target_os`: Windows keeps the existing NSIS flow; **macOS** surfaces a clear pointer at https://ollama.com/download/mac (auto-installing a code-signed `.app` past Gatekeeper from a Tauri process is brittle); **Linux** uses a distro-package hint path. The original v2.4.5 fix tried to download `https://github.com/ollama/ollama/releases/latest/download/ollama-linux-amd64` from GitHub releases, but live testing on a real Arch VM caught that this URL stopped resolving in late 2025 — Ollama removed the raw amd64 binary asset and now ships `ollama-linux-amd64.tar.zst`, a 2–3 GB tarball with bundled CUDA libs that is too large for a click-to-install button. The refix instead checks if `ollama` is already on `$PATH` (e.g. via `pacman -S ollama` on Arch) and if so spawns `ollama serve` directly + waits for the API; otherwise it surfaces a distro-specific install command via the new `linux_ollama_install_hint(os_release)` helper that parses `/etc/os-release` ID + ID_LIKE tokens and routes to: `sudo pacman -S ollama` (Arch family), `sudo apt install ollama` for Debian 12+ / Ubuntu 23.10+ or `curl -fsSL https://ollama.com/install.sh | sh` (Debian family), `curl -fsSL https://ollama.com/install.sh | sh` (RHEL family), `sudo zypper install ollama` Tumbleweed or install.sh (SUSE family), install.sh or manual download (unknown). Both `install_ollama` and `wait_for_ollama_ready()` reuse the existing startup probe. 8 new cargo unit tests cover the full distro matrix.
@@ -5417,7 +5417,7 @@ Drop-in hotfix on top of v2.4.4. **Fourteen bugs total**: six user-reported (A �
 - **`install_python` no longer invokes Windows-only `winget` on Linux + macOS** (Bug I — discovered during 2026-05-17 Arch real-tester sweep). Pre-fix: `install_python` unconditionally called `Command::new("winget")` which on Linux/macOS fails with `winget: command not found`. In practice Python is virtually always pre-installed on Linux (base group on Arch, default on Debian/Ubuntu/Fedora) so the button rarely fires, but the failure path is unhelpful when it does. v2.4.5 detects the distro family from `/etc/os-release` (parses `ID` + `ID_LIKE` tokens correctly across quoted multi-value formats) and surfaces a distro-specific install command: `sudo pacman -S python python-pip` for Arch/Manjaro/EndeavourOS/Garuda; `sudo apt install python3 python3-pip python3-venv` for Debian/Ubuntu/Mint/Pop!/elementary; `sudo dnf install python3 python3-pip` for Fedora/RHEL/CentOS/Rocky/AlmaLinux; `sudo zypper install python3 python3-pip` for openSUSE/SLES. macOS suggests `brew install python` or python.org. Generic fallback for unknown distros points at "your distro's package manager." Tested via 9 cargo unit tests covering the full distro matrix including quoted-multi-value `ID_LIKE="rhel centos fedora"` format that Rocky uses.
 
 ### Fixed — Linux / custom-node install
-- **`install_custom_node` now uses the ComfyUI venv when present** (Bug F — discovered during Arch live verification 2026-05-17). The `install_custom_node` Tauri command (used by Bug A's VHS install path among others) used to call pip against `state.python_bin` (the system Python). On Arch and other PEP 668 distros the requirements install would silently fail with `error: externally-managed-environment` — and since the function did `let _ = pip.output()` and ignored the exit code, the user got a "installed" status while the requirements never actually landed. The next workflow build then crashed with `ModuleNotFoundError`. `install_custom_node` now (1) resolves `<ComfyUI>/venv` via the shared `resolve_comfyui_venv_python()` helper from `src-tauri/src/python.rs`, falling back to `state.python_bin` only when no venv exists, and (2) captures pip's exit status + stderr and runs them through `diagnose_pip_error` so PEP 668 / connection / disk-full / etc. surface actionable messages. This bug only fired on PEP 668 distros (Arch / Debian 12+ / Fedora 38+ / Ubuntu 23.04+) when the user installed ComfyUI through LU's installer (which creates the venv) and then tried to install any custom node afterwards. **LIVE-VERIFIED on REAL Arch 2026-05-17**: in the installed-Arch VM, simulated Bug E's outcome by creating `<ComfyUI>/venv`, then ran the EXACT pip flow `install_custom_node` would issue. (a) venv-python path: `requests>=2.0` installed cleanly into the venv's site-packages, `python -c "import requests; print(requests.__version__)"` returned `2.34.2`; (b) system-python path (what the pre-fix code would have done): pip exited with `error: externally-managed-environment` + Arch's verbatim "If you believe this is a mistake, please contact your Python installation or OS distribution provider … See PEP 668 for the detailed specification" message. Both legs proven empirically.
+- **`install_custom_node` now uses the ComfyUI venv when present** (Bug F — discovered during Arch live verification 2026-05-17). The `install_custom_node` Tauri command (used by Bug A's VHS install path among others) used to call pip against `state.python_bin` (the system Python). On Arch and other PEP 668 distros the requirements install would silently fail with `error: externally-managed-environment` — and since the function did `let _ = pip.output()` and ignored the exit code, the user got a "installed" status while the requirements never actually landed. The next workflow build then crashed with `ModuleNotFoundError`. `install_custom_node` now (1) resolves `<ComfyUI>/venv` via the shared `resolve_comfyui_venv_python()` helper from `src-tauri/src/python.rs`, falling back to `state.python_bin` only when no venv exists, and (2) captures pip's exit status + stderr and runs them through `diagnose_pip_error` so PEP 668 / connection / disk-full / etc. surface actionable messages. This bug only fired on PEP 668 distros (Arch / Debian 12+ / Fedora 38+ / Ubuntu 23.04+) when the user installed ComfyUI through PNY's installer (which creates the venv) and then tried to install any custom node afterwards. **LIVE-VERIFIED on REAL Arch 2026-05-17**: in the installed-Arch VM, simulated Bug E's outcome by creating `<ComfyUI>/venv`, then ran the EXACT pip flow `install_custom_node` would issue. (a) venv-python path: `requests>=2.0` installed cleanly into the venv's site-packages, `python -c "import requests; print(requests.__version__)"` returned `2.34.2`; (b) system-python path (what the pre-fix code would have done): pip exited with `error: externally-managed-environment` + Arch's verbatim "If you believe this is a mistake, please contact your Python installation or OS distribution provider … See PEP 668 for the detailed specification" message. Both legs proven empirically.
 
 ### Fixed — Linux / ComfyUI install
 - **PEP 668 protected Pythons (Arch, Debian 12+, Fedora 38+, Ubuntu 23.04+) no longer brick the ComfyUI install** (Bug E — GH #32 comment 2026-05-08). A bare `python -m pip install torch ...` exits with `error: externally-managed-environment` on those distros because the stdlib carries an `EXTERNALLY-MANAGED` marker file. v2.4.5 detects the marker via `sysconfig.get_path('stdlib')`, then runs `python -m venv <ComfyUI>/venv` and uses the venv's Python for every subsequent pip step. New helpers `is_pep668_protected`, `create_comfyui_venv`, and `venv_python_path` live in `src-tauri/src/commands/install.rs` and `src-tauri/src/python.rs`. `process.rs::start_comfyui` and `auto_start_comfyui` mirror the lookup so ComfyUI launches with the venv Python it was installed against — no `ModuleNotFoundError: torch` on first run. When the system Python's `venv` module is missing (some minimal Arch installs), the error now surfaces a one-line fix: `sudo pacman -S python-virtualenv` (or `apt install python3-venv` / `dnf install python3-virtualenv`). `diagnose_pip_error` also catches the externally-managed string directly as a fallback for anyone whose Python somehow bypasses the venv path.
@@ -5431,9 +5431,9 @@ Drop-in hotfix on top of v2.4.4. **Fourteen bugs total**: six user-reported (A �
 ### Verification — HARDCORE LIVE E2E (Windows 10 + RTX 3060 Ti + ComfyUI 0.12.0 via Computer-Use)
 - **Bug A**: Modal "Install MP4 support?" appears on Generate when `VHS_VideoCombine` missing. **Full install path live-verified** end-to-end: git clone of Kosinkadink/ComfyUI-VideoHelperSuite into `custom_nodes/`, pip install (opencv-python + imageio-ffmpeg), ComfyUI stop+start, reconnect-poll, workflow rebuild, actual Wan-video sampling phase started ("Loading text encoder... 2s"). Cancel path also verified (modal closes cleanly, returns to "Ready to generate").
 - **Bug B**: Suspended ComfyUI via `NtSuspendProcess` while user navigates back to Create tab → triggers `useEffect` re-mount, `pollStatus` re-starts, detects ComfyUI down. Live-verified entire UI sequence: (1) "ComfyUI loading (12s)" elapsed-counter banner, (2) switch to actionable "ComfyUI is taking unusually long (86s)" panel after 60s threshold, (3) failure-mode explanation text rendered, (4) "View logs" toggle works (button label flips to "Hide logs"), (5) empty-logs fallback message renders ("No startup logs captured yet — ComfyUI hasn't emitted anything to stdout."), (6) "Kill process" button actually kills the spawned ComfyUI process (verified via PID gone + port 8188 free), (7) state machine transitions cleanly to "ComfyUI not responding" with Retry, (8) Retry click respawns ComfyUI which comes back online.
-- **Bug C**: Disabled the qwen2.5:0.5b blob (`sha256-c5396e...`) → triggered LU's startup health scan → banner "Ollama 0.20.7 broke 1 of your model. qwen2.5:0.5b" appeared + inline "stale — refresh? ↻ Refresh" chip next to Lichtschalter. Clicked "Refresh all" → `pullModel` triggered → DownloadBadge showed completion within seconds. Note: Ollama 0.20.7 transforms ALL blob errors (missing OR 0-byte corrupted) into the `"X does not support generate"` pattern, so the new `missing-blob` regex primarily protects users on older Ollama versions (a user's exact scenario on RTX 4090). Both error paths route to the same one-click repair UX.
-- **Bug D**: Linux webkit env-var function unit-tested cross-platform via 5 cargo tests (sets-both-when-unset, preserves user DMABUF override, preserves user COMPOSITING override, preserves empty-string as explicit unset, idempotent). **LIVE-VERIFIED on REAL Arch Linux + Wayland 2026-05-17**: installed Arch (kernel 7.0.8) in a VirtualBox VM, booted into a headless `sway` session (WLR_BACKENDS=headless, WLR_RENDERER=pixman, WLR_HEADLESS_OUTPUTS=1), built the LU release binary on the guest (`cargo build --release`, 7m 01s), and ran it twice: (a) defaults — `apply_linux_webkit_workarounds()` auto-sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` + `WEBKIT_DISABLE_COMPOSITING_MODE=1`, LU survives + window opens; (b) user override — `WEBKIT_DISABLE_DMABUF_RENDERER=0 WEBKIT_DISABLE_COMPOSITING_MODE=0`, fix respects the override (still works on this particular Mesa setup, would crash on a user-style broken DMABUF stacks). `grim` screenshots captured the actual LU onboarding screen ("Locally Uncensored", "Private, local AI chat. No servers, no tracking, everything stays on your machine.", "Get Started" button, 5-dot pagination) at 1280x800, **742 unique pixel colors** — definitive proof the window is no longer an empty black rectangle. Screenshots at `LU-E2E-Test-Kit/scripts/arch_live_e2e_screenshots/bugd-scenario1-fix-active.png` + `…-bypassed.png`.
-- **Bug E**: PEP 668 detection + venv creation unit-tested cross-platform via 13 cargo tests across `install.rs::tests` and `python.rs::tests`. Path-layout tests cover both Windows (`venv/Scripts/python.exe`) and Unix (`venv/bin/python`) layouts. Resolver tests use real tempdirs to verify the `Some(path)` vs `None` gating. Diagnose tests cover Arch's exact `error: externally-managed-environment` string from a user's report plus the shorter `error: externally-managed` variant and confirm the suggested distro-install commands (`pacman -S python-virtualenv`, `apt install python3-venv`, `dnf install python3-virtualenv`) appear in the user-facing hint. **Plus a HARDCORE LIVE E2E test (`pep668_e2e_live_detect_and_create_venv`, `#[ignore]`'d so it runs on demand) drives the full flow against a real Python install whose stdlib has a real `EXTERNALLY-MANAGED` marker file. The test verifies: (1) `is_pep668_protected` returns true against the marker-planted Python, (2) `create_comfyui_venv` succeeds and produces the venv-Python at `<ComfyUI>/venv/{Scripts|bin}/python(.exe)`, (3) the nested venv's pip runs without inheriting the PEP 668 block (the whole point of the fix), (4) a second `create_comfyui_venv` call is idempotent. Setup + run scripted in `LU-E2E-Test-Kit/scripts/pep668_live_test.ps1`: robocopies the system Python to a writable temp dir, plants the marker in the copy's stdlib (NOT the real system Python — that would wedge every pip on the box), runs cargo with `LU_PEP668_TEST_PYTHON` set, cleans up. Result: all 4 phases passed against Python 3.11.7 + planted marker on 2026-05-17.** **AND — on top of the Windows simulation — Bug E was ALSO live-verified against a REAL Arch Linux ISO booted in a VirtualBox VM on 2026-05-17. The Arch live ISO ships Python 3.14.4 with the actual `/usr/lib/python3.14/EXTERNALLY-MANAGED` marker (multiline Arch text mentioning `pacman -S python-xyz`, identical to what a user's installer saw). Seven assertions all passed against this real environment: detection logic returns `YES`, `python -m venv` succeeds, venv Python lands at `/tmp/foo/venv/bin/python` (matching the Unix branch of `venv_python_path`), pip inside the venv is unblocked (downloads requests metadata without `externally-managed` error), idempotency holds, and the Rust-side equivalence of the shell probe matches verbatim. See `LU-E2E-Test-Kit/scripts/arch_live_e2e.md` for the full transcript. This live test also uncovered Bug F (separate fix above).**
+- **Bug C**: Disabled the qwen2.5:0.5b blob (`sha256-c5396e...`) → triggered PNY's startup health scan → banner "Ollama 0.20.7 broke 1 of your model. qwen2.5:0.5b" appeared + inline "stale — refresh? ↻ Refresh" chip next to Lichtschalter. Clicked "Refresh all" → `pullModel` triggered → DownloadBadge showed completion within seconds. Note: Ollama 0.20.7 transforms ALL blob errors (missing OR 0-byte corrupted) into the `"X does not support generate"` pattern, so the new `missing-blob` regex primarily protects users on older Ollama versions (a user's exact scenario on RTX 4090). Both error paths route to the same one-click repair UX.
+- **Bug D**: Linux webkit env-var function unit-tested cross-platform via 5 cargo tests (sets-both-when-unset, preserves user DMABUF override, preserves user COMPOSITING override, preserves empty-string as explicit unset, idempotent). **LIVE-VERIFIED on REAL Arch Linux + Wayland 2026-05-17**: installed Arch (kernel 7.0.8) in a VirtualBox VM, booted into a headless `sway` session (WLR_BACKENDS=headless, WLR_RENDERER=pixman, WLR_HEADLESS_OUTPUTS=1), built the PNY release binary on the guest (`cargo build --release`, 7m 01s), and ran it twice: (a) defaults — `apply_linux_webkit_workarounds()` auto-sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` + `WEBKIT_DISABLE_COMPOSITING_MODE=1`, PNY survives + window opens; (b) user override — `WEBKIT_DISABLE_DMABUF_RENDERER=0 WEBKIT_DISABLE_COMPOSITING_MODE=0`, fix respects the override (still works on this particular Mesa setup, would crash on a user-style broken DMABUF stacks). `grim` screenshots captured the actual PNY onboarding screen ("PNY Assistant", "Private, local AI chat. No servers, no tracking, everything stays on your machine.", "Get Started" button, 5-dot pagination) at 1280x800, **742 unique pixel colors** — definitive proof the window is no longer an empty black rectangle. Screenshots at `PNY-E2E-Test-Kit/scripts/arch_live_e2e_screenshots/bugd-scenario1-fix-active.png` + `…-bypassed.png`.
+- **Bug E**: PEP 668 detection + venv creation unit-tested cross-platform via 13 cargo tests across `install.rs::tests` and `python.rs::tests`. Path-layout tests cover both Windows (`venv/Scripts/python.exe`) and Unix (`venv/bin/python`) layouts. Resolver tests use real tempdirs to verify the `Some(path)` vs `None` gating. Diagnose tests cover Arch's exact `error: externally-managed-environment` string from a user's report plus the shorter `error: externally-managed` variant and confirm the suggested distro-install commands (`pacman -S python-virtualenv`, `apt install python3-venv`, `dnf install python3-virtualenv`) appear in the user-facing hint. **Plus a HARDCORE LIVE E2E test (`pep668_e2e_live_detect_and_create_venv`, `#[ignore]`'d so it runs on demand) drives the full flow against a real Python install whose stdlib has a real `EXTERNALLY-MANAGED` marker file. The test verifies: (1) `is_pep668_protected` returns true against the marker-planted Python, (2) `create_comfyui_venv` succeeds and produces the venv-Python at `<ComfyUI>/venv/{Scripts|bin}/python(.exe)`, (3) the nested venv's pip runs without inheriting the PEP 668 block (the whole point of the fix), (4) a second `create_comfyui_venv` call is idempotent. Setup + run scripted in `PNY-E2E-Test-Kit/scripts/pep668_live_test.ps1`: robocopies the system Python to a writable temp dir, plants the marker in the copy's stdlib (NOT the real system Python — that would wedge every pip on the box), runs cargo with `PNY_PEP668_TEST_PYTHON` set, cleans up. Result: all 4 phases passed against Python 3.11.7 + planted marker on 2026-05-17.** **AND — on top of the Windows simulation — Bug E was ALSO live-verified against a REAL Arch Linux ISO booted in a VirtualBox VM on 2026-05-17. The Arch live ISO ships Python 3.14.4 with the actual `/usr/lib/python3.14/EXTERNALLY-MANAGED` marker (multiline Arch text mentioning `pacman -S python-xyz`, identical to what a user's installer saw). Seven assertions all passed against this real environment: detection logic returns `YES`, `python -m venv` succeeds, venv Python lands at `/tmp/foo/venv/bin/python` (matching the Unix branch of `venv_python_path`), pip inside the venv is unblocked (downloads requests metadata without `externally-managed` error), idempotency holds, and the Rust-side equivalence of the shell probe matches verbatim. See `PNY-E2E-Test-Kit/scripts/arch_live_e2e.md` for the full transcript. This live test also uncovered Bug F (separate fix above).**
 
 ## [2.4.4] - 2026-05-11
 
@@ -5461,7 +5461,7 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
 - `tsc --noEmit`: clean.
 
 ### Verification
-- See `LU-E2E-Test-Kit/docs/03-E2E-TEST-PLAN.md` for the per-bug repro recipes used to validate this sweep on Windows 10 + RTX-class hardware.
+- See `PNY-E2E-Test-Kit/docs/03-E2E-TEST-PLAN.md` for the per-bug repro recipes used to validate this sweep on Windows 10 + RTX-class hardware.
 - Phase 1 Live-E2E (`test-results-2026-05-11.md`): 5/8 bugs verified live via Computer-Use (#2, #3, #4, #5, #7). Performance regression discovered + fixed during Phase 1 (`detect_all_comfyui_installs` made async via `tokio::task::spawn_blocking` after the initial sync version blocked the UI for 30+ s on a typical home directory).
 - Phase 2 Re-Verification (`test-results-2026-05-11-phase2.md`): same 5 live bugs re-confirmed in both configured-state and complete-fresh-state runs (AppData + WebView2 user-data dir renamed aside, fresh launch, full onboarding walk-through). 3 remaining bugs (#1 ComfyUI install cancel, #6 wrapper-installed workflows, #10 Blackwell wheels) are code + unit-test verified — invasive to validate live without Blackwell silicon, a slow disk, or CogVideoX wrapper nodes installed.
 
@@ -5498,13 +5498,13 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
 - `cargo check`: clean (one pre-existing dead-code warning on `save_binary_file_dialog`, unrelated to this sweep).
 
 ### Verification
-- **Fresh-fresh-box live trace.** LM Studio uninstall (`Remove-Item $LOCALAPPDATA\Programs\"LM Studio"`) + `~/.lmstudio` purge + LU AppData reset → onboarding shows "No local backend detected" → click "Or install LM Studio" → silent install → "Bootstrapping `lms` CLI" log proves `lmstudio_lms_path()` found the pre-bootstrap path (because `~/.lmstudio/bin/` did not exist yet) → Pass-2 GUI flash proves `lmstudio_gui_exe()` populated `~/.lmstudio/` → "Starting LM Studio server..." → "LM Studio is ready (server on :1234)". Total ~1:35 including the download. Sweep-#3 code died at the `lms.exe not found` step.
+- **Fresh-fresh-box live trace.** LM Studio uninstall (`Remove-Item $LOCALAPPDATA\Programs\"LM Studio"`) + `~/.lmstudio` purge + PNY AppData reset → onboarding shows "No local backend detected" → click "Or install LM Studio" → silent install → "Bootstrapping `lms` CLI" log proves `lmstudio_lms_path()` found the pre-bootstrap path (because `~/.lmstudio/bin/` did not exist yet) → Pass-2 GUI flash proves `lmstudio_gui_exe()` populated `~/.lmstudio/` → "Starting LM Studio server..." → "LM Studio is ready (server on :1234)". Total ~1:35 including the download. Sweep-#3 code died at the `lms.exe not found` step.
 - **Skip-download path.** With LM Studio already installed: `install_lmstudio` log shows "LM Studio is already installed — skipping download. Bootstrapping CLI and starting server…", server up at `:1234` in 8 s, zero MB downloaded.
 - **Onboarding offline-detection card.** AppData reset → Backends step shows the new "LM Studio detected" headline + "is installed but its server isn't currently running…" paragraph + primary button "Start LM Studio server". Ollama-install button hidden.
 - **Models step starter card.** Qwen 2.5 0.5B card visible with "Recommended" badge, "0.4 GB · VRAM: 1 GB". Pre-fix the step rendered with only "Skip for now".
 - **GGUF download path.** File lands at `~/.lmstudio/models/bartowski/Qwen2.5-0.5B-Instruct-GGUF/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf` (379.4 MB).
 - **Picker filters embeddings.** With LM Studio's default embedding model present, only `qwen2.5-0.5b-instruct (LM Studio)` shows in the chat picker.
-- **End-to-end inference.** Chat prompt "Hello! Reply with exactly: pong" via LM Studio :1234 + Qwen 2.5 0.5B → "Pong!" (20/8.2k tokens). Full pipe: LU → Rust proxy → LM Studio → Qwen → back.
+- **End-to-end inference.** Chat prompt "Hello! Reply with exactly: pong" via LM Studio :1234 + Qwen 2.5 0.5B → "Pong!" (20/8.2k tokens). Full pipe: PNY → Rust proxy → LM Studio → Qwen → back.
 - **Settings inline Start-Server button.** With server stopped: Settings → AI Backends → LM Studio expand → green ▶ Start Server button renders → click → "Connected" in 8 s.
 - **Theme dark from frame 1.** Post-AppData-reset launch: dark from frame 1, 5 step indicators (was 6), Welcome → Backends direct, no white flash.
 - **Scrollbar visual.** 20-line test input → 6 px thumb, no arrow buttons. Zoom-verified.
@@ -5519,7 +5519,7 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
 ### Fixed
 - **Updates tab no longer shows a stale "Latest Version" after a manual binary upgrade** — reported on Discord by a user: "I tried and failed to auto-update from the .deb package in i think 2.3.7, and now the updates tab says `Current Version: 2.4.1 | Latest Version: 2.3.8`." Root cause: zustand's `persist` middleware partializes `latestVersion` into localStorage, so when a user updates the binary out-of-band the persisted "latest" snapshot survives even though it's now older than what they're running. `checkForUpdate()` has a 6h cooldown, so the stale value lingers for hours. Fix: added `onRehydrateStorage` to `updateStore` that compares persisted `latestVersion` against `currentVersion` via the existing `isNewerVersion` helper and resets `latestVersion = null, updateAvailable = false, releaseNotes = null, lastChecked = null` when the persisted snapshot isn't strictly newer. Plus a UI hardening pass in `SettingsPage`'s `UpdateSection`: the "Latest Version" row now only renders when the persisted value really is newer than current, so even a missed rehydration can't display the inversion.
 - **Agent toggle now correctly enables for uncensored / abliterated variants of agent-capable bases** — reported by a user on Discord with `LEONW24/Qwen3.5-9B-Uncensored:Q4_K_M`. The previous `isAgentCompatible` carried a deliberately narrow allow-list for abliterated/uncensored model names (`['qwen3-coder', 'hermes3', 'hermes-3', 'hermes']`) that over-rejected popular Qwen 3.x, Llama 3.x, Gemma 4, Mistral, and Qwen 2.5 abliterations even though those families retain native tool-calling weights through abliteration. Fix: the abliterated/uncensored branch now strips the `-abliterated` / `-uncensored` / `-instruct` / `-chat` / `:tag` suffixes and checks the remaining base name against the same canonical `AGENT_COMPATIBLE` list as the vanilla path. Three regression tests added in `model-compatibility.test.ts` covering the case + `mannix/llama3.1-8b-abliterated` + `huihui_ai/qwen2.5-abliterated`.
-- **CivitAI model search now uses the API key from the Workflow finder + shows a clear empty-state hint** — reported by a user: "CivitAI model search doesn't seem to work — i think it's because the api-key was only accepted for the Workflow finder under the Create Tab, but i'm not finding any errors in the console or network tab, just says it's getting back an empty model list." Fix: `searchCivitaiModels(query, type, apiKey?)` in `discover.ts` now appends `&token=<apiKey>` when set and adds `nsfw=true` to surface adult content (matching LU's positioning). The DiscoverModels CivitAI panel reads the same key the Workflow finder writes via `workflowStore.civitaiApiKey`. New `civitaiSearched` state distinguishes "before-first-search" from "search-returned-zero" and renders an empty-state hint — `No matches for "<query>". Try a broader query, or add your CivitAI API key in the Workflow finder for the full catalog.` — instead of leaving the user staring at a silent empty list.
+- **CivitAI model search now uses the API key from the Workflow finder + shows a clear empty-state hint** — reported by a user: "CivitAI model search doesn't seem to work — i think it's because the api-key was only accepted for the Workflow finder under the Create Tab, but i'm not finding any errors in the console or network tab, just says it's getting back an empty model list." Fix: `searchCivitaiModels(query, type, apiKey?)` in `discover.ts` now appends `&token=<apiKey>` when set and adds `nsfw=true` to surface adult content (matching PNY's positioning). The DiscoverModels CivitAI panel reads the same key the Workflow finder writes via `workflowStore.civitaiApiKey`. New `civitaiSearched` state distinguishes "before-first-search" from "search-returned-zero" and renders an empty-state hint — `No matches for "<query>". Try a broader query, or add your CivitAI API key in the Workflow finder for the full catalog.` — instead of leaving the user staring at a silent empty list.
 - **Import Workflow now shows a visible success confirmation** — reported by a user: "doesn't seem to persist manually entered json, and doesn't document where the file would be stored. There's no feedback or console output when clicking the 'Import' button." The import was actually persisting fine, but the UI cleared the inputs on success and emitted zero feedback, so the click looked like a no-op. Fix: added `importSuccess` state to `WorkflowSearchModal` and an emerald-green confirmation row that reads `Imported "<name>" and assigned to <modelName>.` after a successful URL or JSON paste; auto-clears after 4s.
 - **Newly downloaded ComfyUI models surface in the dropdown more reliably** — reported on GitHub Discussion #22 by two users. Two timing-related races were stacking: (1) `refreshComfyModels` was single-shot and silently returned `false` if ComfyUI was mid-startup or busy, leaving the cache stale; (2) the `comfyui-model-downloaded` event handler in `useCreate` called `fetchModels()` exactly once, so if ComfyUI's directory scan took longer than the `/api/refresh` round-trip the immediate fetch saw the pre-scan list. Fix: `refreshComfyModels(maxAttempts = 3)` retries with 1s + 2s backoff on transient failure, and the post-download handler now schedules `fetchModels()` immediately + at +2s + at +6s with proper timer cleanup on unmount. Live-traced in DevTools: a single dispatched event now produces 8 `/api/refresh` calls inside 8s, where pre-fix it produced 1. Doesn't address adjacent root causes like file-permission issues (running ComfyUI as admin to access models) or a misconfigured `Settings → ComfyUI → Path` — those are separate problems.
 
@@ -5528,7 +5528,7 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
 - **Anti-Virus false-positive groundwork** — reported on issue #33 by a user. Bundle metadata + signed installer carry forward; v2.4.1 already addressed most ESET / Avast hits.
 
 ### Docs
-- **Blog correction: SillyTavern image generation** — reported by a user. The "Best local AI apps 2026" comparison and the "Locally Uncensored vs SillyTavern" deep-dive both incorrectly listed SillyTavern as having no image generation support. SillyTavern does support image generation through its Stable Diffusion / ComfyUI extension; the table cell + descriptive text now reflect that, while keeping the built-in vs extension distinction honest.
+- **Blog correction: SillyTavern image generation** — reported by a user. The "Best local AI apps 2026" comparison and the "PNY Assistant vs SillyTavern" deep-dive both incorrectly listed SillyTavern as having no image generation support. SillyTavern does support image generation through its Stable Diffusion / ComfyUI extension; the table cell + descriptive text now reflect that, while keeping the built-in vs extension distinction honest.
 
 ### Tests
 - Test suite 2244 → 2246 (+2 regression assertions in `updateStore.test.ts` pinning the a user 2.3.8/2.4.1 inversion case).
@@ -5562,7 +5562,7 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
 - Bundled JS contains the fix (grep-confirmed `Array.isArray(h)?h:[]` in the minified `index-*.js`)
 - Dev-preview E2E: injected undefined / null / `{}` / `"corrupted"` / `42` / populated-array into the store and clicked the picker — zero errors across all six scenarios
 - Installed-binary E2E, happy-path: Ollama + ComfyUI running with 3 image + 3 video models — picker shows all 6 models, no crash in either mode
-- Installed-binary E2E, true fresh-user simulation: Ollama folder renamed, ComfyUI folder renamed, LU AppData wiped — picker shows "Start ComfyUI to load models" empty-state, no crash in either mode; Chat / Create / Compare / Benchmark / Models / Settings all load cleanly from fresh install
+- Installed-binary E2E, true fresh-user simulation: Ollama folder renamed, ComfyUI folder renamed, PNY AppData wiped — picker shows "Start ComfyUI to load models" empty-state, no crash in either mode; Chat / Create / Compare / Benchmark / Models / Settings all load cleanly from fresh install
 
 ### Notes
 - Drop-in upgrade from v2.4.0. No breaking changes, no localStorage migration. Existing users auto-update on next launch.
@@ -5571,7 +5571,7 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
 ## [2.4.0] - 2026-04-23
 
 ### Fixed
-- **Double-launch no longer spawns a second LU process** — clicking the shortcut twice (or "Run" in the NSIS installer after install) used to produce two `locally-uncensored.exe` PIDs. Both triads wrote to `%APPDATA%/Locally Uncensored/store_backup.json` racing each other, occasionally overwriting a just-flushed backup mid-write. Fixed with `tauri-plugin-single-instance`: the 2nd launch now focuses + un-minimizes the existing window instead of creating a new process. Found during the internal 2.3.9 Ultra E2E pass.
+- **Double-launch no longer spawns a second PNY process** — clicking the shortcut twice (or "Run" in the NSIS installer after install) used to produce two `pny-assistant.exe` PIDs. Both triads wrote to `%APPDATA%/PNY Assistant/store_backup.json` racing each other, occasionally overwriting a just-flushed backup mid-write. Fixed with `tauri-plugin-single-instance`: the 2nd launch now focuses + un-minimizes the existing window instead of creating a new process. Found during the internal 2.3.9 Ultra E2E pass.
 - **Settings → Agent Permissions → "Reset tutorial" button actually resets the tutorial now** — the onClick called `setTutorialCompleted()` which unconditionally sets `tutorialCompleted: true`. Clicking it on a fresh install silently *skipped* the tour, and clicking it after seeing the tour did nothing at all. Added a new `resetTutorial()` action in `agentModeStore` that sets `tutorialCompleted: false`, wired the button to it, added a regression test in `stores.test.ts`.
 - **Discover tab no longer shows the HuggingFace download path twice** — both the section subtitle and a second `<p>` below the download grid rendered "Saves to: …" / "Downloads save to: …". Removed the duplicate.
 - **Linux window can be dragged again** — on Ubuntu 24.04 the title-bar drag threw `Unhandled Promise Rejection: window.start_dragging not allowed. Permissions associated with this command: core:window:allow-start-dragging` and left the window anchored in place (keyboard tiling still worked, so nobody noticed on tile-first setups). Reported on Discord by a user. Added `core:window:allow-start-dragging` to `src-tauri/capabilities/default.json`.
@@ -5579,10 +5579,10 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
 - **HuggingFace search filename heuristic no longer doubles quant suffixes** — typing "tinyllama Q4" into Model Manager → Discover → Text → (search) returned repos like `hieupt/TinyLlama-1.1B-Chat-v1.0-Q4_K_M-GGUF`, and the client then guessed the inner filename as `TinyLlama-1.1B-Chat-v1.0-Q4_K_M-Q4_K_M.gguf` — doubled tag, guaranteed 404 when you clicked download. Extracted the guess into `deriveQ4FilenameFromRepo()`, added a case-insensitive quant-suffix detector (`Q[0-9]+_K_[MSL]`, `Q[0-9]_[0-9]+`, `IQ[0-9]_[A-Z]+`, `UD-Q/-IQ`, `BF16/FP16/F16/F32`). If the suffix is already in the repo name, the `.gguf` is appended directly; otherwise `-Q4_K_M.gguf` stays as before. Full E2E with a curated model (Gemma 4 E4B @ 4.6 GB) confirmed the Model Storage override path is honored — bytes land in the picked folder, LM Studio's default folder is not touched. 9 new regression tests in `discover-hf-filename.test.ts`.
 
 ### Added
-- **Settings → Privacy section** — explicit in-app statement of what the app does and doesn't do with your data. Until 2.3.9 this only existed in the README, which meant if you couldn't be bothered to open GitHub you were taking the claim on faith. Now Settings lists: 100% local by default, no telemetry/analytics, only network calls are the GitHub updater and cloud-provider APIs you configure yourself; + where your data lives on disk (`%APPDATA%/Locally Uncensored`).
+- **Settings → Privacy section** — explicit in-app statement of what the app does and doesn't do with your data. Until 2.3.9 this only existed in the README, which meant if you couldn't be bothered to open GitHub you were taking the claim on faith. Now Settings lists: 100% local by default, no telemetry/analytics, only network calls are the GitHub updater and cloud-provider APIs you configure yourself; + where your data lives on disk (`%APPDATA%/PNY Assistant`).
 - **Settings → Onboarding → "Re-run onboarding" button** — once you'd clicked through the first-launch wizard it was gone forever unless you hit "Reset to Defaults" (which wipes every other preference). Now Settings has a dedicated "Onboarding" section with a button that clears the `onboarding_done` marker on disk + resets the in-app flag + reloads. Useful when you want to redo the hardware scan, show the app to a friend, or just re-read the agent-mode tour. The `set_onboarding_done` Rust command now accepts `Option<bool>` so callers can also clear the marker, not only set it.
-- **Settings → Model Storage: configurable HuggingFace GGUF download path** — requested in Discord by a user (dual-boot Ubuntu user wanting the HF downloads on a shared partition instead of `/home/$USER/locally-uncensored/models`). New `hfDownloadPathOverride` in settings — leave empty to keep the previous auto-detect-from-provider behaviour, or pick a folder via the native picker. `DiscoverModels.tsx` now prefers the override over the auto-detected LM-Studio path. Takes effect immediately without restart.
-- **CONTRIBUTING.md — ComfyUI CORS note for contributors bringing their own instance** — LU's auto-started ComfyUI already passes `--enable-cors-header "*"`, but contributors who point `npm run tauri:dev` at their own long-running ComfyUI see a `403` + `request with non matching host and origin localhost:8188 != localhost:5173` warning. Flagged on Discord by a user after they self-diagnosed + self-fixed. Docs now spell out the workaround.
+- **Settings → Model Storage: configurable HuggingFace GGUF download path** — requested in Discord by a user (dual-boot Ubuntu user wanting the HF downloads on a shared partition instead of `/home/$USER/pny-assistant/models`). New `hfDownloadPathOverride` in settings — leave empty to keep the previous auto-detect-from-provider behaviour, or pick a folder via the native picker. `DiscoverModels.tsx` now prefers the override over the auto-detected LM-Studio path. Takes effect immediately without restart.
+- **CONTRIBUTING.md — ComfyUI CORS note for contributors bringing their own instance** — PNY's auto-started ComfyUI already passes `--enable-cors-header "*"`, but contributors who point `npm run tauri:dev` at their own long-running ComfyUI see a `403` + `request with non matching host and origin localhost:8188 != localhost:5173` warning. Flagged on Discord by a user after they self-diagnosed + self-fixed. Docs now spell out the workaround.
 
 ### Changed
 - Test suite 2205 → 2216 (+11 regression tests: `resetTutorial` flips `tutorialCompleted` back to `false`, AppShell onboarding-marker migration is gated on `onboardingDone`, 9 cases for `deriveQ4FilenameFromRepo` covering Q-tag / IQ-tag / UD- / BF16 / lowercase / mid-string / no-GGUF variants).
@@ -5595,14 +5595,14 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
 ## [2.3.9] - 2026-04-23
 
 ### Fixed
-- **Create view no longer takes down the whole app when no image or video model is installed** — reported on Discord by a user on a fresh Windows install. Observable symptom: open Create with an empty ComfyUI `models/` tree, app unresponsive → hard shutdown → a "duplicate" LU process opens. Two layered root causes, both fixed:
+- **Create view no longer takes down the whole app when no image or video model is installed** — reported on Discord by a user on a fresh Windows install. Observable symptom: open Create with an empty ComfyUI `models/` tree, app unresponsive → hard shutdown → a "duplicate" PNY process opens. Two layered root causes, both fixed:
   - (1) `classifyModel()` in `src/api/comfyui.ts` used to happily dereference `name.toLowerCase()` without checking `name` first; a stale persisted model string (from a previous install that got deleted) was carried into every Create render path and bubbled through `useCreate.generate`, `ParamPanel`, and the dynamic-workflow builder. Now `classifyModel(name: string | null | undefined)` returns `'unknown'` when `!name`.
   - (2) `src/hooks/useCreate.ts:fetchModels` only cleared the persisted image/video model names when ComfyUI returned a non-empty list. With 0 models, the stale strings stayed alive forever. Now fetchModels explicitly `state.setImageModel('', 'unknown')` + `state.setVideoModel('')` when the corresponding list is empty after the startup-race retries expire.
   - (3) `src/components/create/CreateView.tsx` renders a dedicated empty-state card when `connected === true && modelsLoaded && currentModeModels.length === 0`. The card shows `PackageOpen` icon + "No {image|video} models installed" + a **Go to Model Manager** primary button (calls `useUIStore.getState().setView('models')`) + a **Refresh list** secondary action (calls `fetchModels()`). `OutputDisplay` / `PromptInput` / `ParamPanel` / I2V + I2I uploads / preflight banners all suppress during the empty state so no downstream code can hit the old crash path. The Mode switcher (Image / Video) stays so the user can switch sides and get a matching empty-state.
 
 - **CreateTopControls no longer crashes the Create header toggle + dropdown** — the header-level model picker + ComfyUI Lichtschalter lives at `src/components/create/CreateTopControls.tsx` and used to destructure four fields (`imageModelList`, `videoModelList`, `comfyRunning`, `setComfyRunning`) from `useCreateStore()` that were never added to the store. Clicking the dropdown threw `TypeError: can't access property "length", activeList is undefined`; clicking the Lichtschalter during starting/stopping threw `setComfyRunning is not a function`. Reported on Discord by a user (with a precise console-log dump, bless them — Ubuntu 24.04 + `npm run dev`). Fix: the four missing fields are now part of `createStore` as runtime-only (not persisted) state; `useCreate.fetchModels` + `useCreate.checkConnection` mirror their values into the store so the header control always has a live list + the right toggle state.
 - **Backend Selector modal no longer spams on repeat** — users with multiple local backends (Ollama + LM Studio, Ollama + vLLM, etc) reported on Discord that the "N local backends detected" modal kept re-appearing every 5-10 seconds, regardless of whether they clicked Skip or Use selected. The pre-existing `sessionStorage` guard wasn't enough in the face of WebView2 reloads (which the backup-restore triad can trigger) or cache evictions. Fix: (1) added a persistent `hideBackendSelector` flag in `providerStore` so the user's opt-out survives reloads; (2) the modal now has a pre-checked "Don't show this again" tickbox; (3) a permanent explanatory line "You can add, remove, or switch backends anytime in **Settings → Providers**" (with the link clickable — it navigates you there); (4) dismissing the modal with the tickbox checked persists the opt-out. Users who want the modal back at some point can uncheck the box before dismissing.
-- **LU always starts in the Chat sidebar tab, not Code** — on a fresh install or an NSIS update, the left-sidebar tab (Chat / Code / Remote) could land on Code because `codexStore`'s persist middleware saved `chatMode` between sessions. Newcomers clicking around Code without any conversations got an empty screen. `codexStore` now excludes `chatMode` from `partialize` so the default (`'lu'`) is used on every fresh boot. If a user wants to stay in Codex or Claude Code mid-session, they pick it from the sidebar each time; `workingDirectory` still persists so Codex remembers the last project path.
+- **PNY always starts in the Chat sidebar tab, not Code** — on a fresh install or an NSIS update, the left-sidebar tab (Chat / Code / Remote) could land on Code because `codexStore`'s persist middleware saved `chatMode` between sessions. Newcomers clicking around Code without any conversations got an empty screen. `codexStore` now excludes `chatMode` from `partialize` so the default (`'pny'`) is used on every fresh boot. If a user wants to stay in Codex or Claude Code mid-session, they pick it from the sidebar each time; `workingDirectory` still persists so Codex remembers the last project path.
 - Tiny grammar fix in the Create empty-state copy: "Install **an image** model" / "Install **a video** model" (was "Install a image model" in both branches).
 
 ### Added
@@ -5650,7 +5650,7 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
 ## [2.3.7] - 2026-04-22
 
 ### Added
-- **Configurable Ollama endpoint (remote Ollama + `OLLAMA_HOST` env var support)** — GitHub Issue #31 by a user. The pre-2.3.7 app hardcoded `http://localhost:11434` in four places (the frontend `ollamaUrl()` helper used by every `/tags`/`/chat`/`/show`/`/pull`/`/generate` call, the Vite dev-proxy target, the Ollama provider's dev-mode `apiUrl()`, and the Rust `pull_model_stream` URL), so setting `OLLAMA_HOST=0.0.0.0:11434`, `192.168.1.x:11434` or any non-default port was silently ignored — the app reported "No local backend detected", model dropdowns stayed empty, Settings → Providers → Ollama → Endpoint field had zero effect, and the Test button always said Failed even when `curl` against the configured endpoint returned data. Now all four layers flow from a single `ollama_base` field that reads, in priority order, the persisted GUI value from `%APPDATA%/locally-uncensored/config.json`, the `OLLAMA_HOST` env var at startup (same semantics as Ollama itself), then the default. Accepts bare `host:port`, scheme-less host, or full URL. The Vite dev-proxy target is computed from `OLLAMA_HOST` at server startup so `OLLAMA_HOST=… npm run dev` also just works. The Rust SSRF allow-list in `proxy_localhost` was widened to accept the configured Ollama + ComfyUI hosts (everything else still blocked). 19 regression tests in `backend-urls.test.ts`.
+- **Configurable Ollama endpoint (remote Ollama + `OLLAMA_HOST` env var support)** — GitHub Issue #31 by a user. The pre-2.3.7 app hardcoded `http://localhost:11434` in four places (the frontend `ollamaUrl()` helper used by every `/tags`/`/chat`/`/show`/`/pull`/`/generate` call, the Vite dev-proxy target, the Ollama provider's dev-mode `apiUrl()`, and the Rust `pull_model_stream` URL), so setting `OLLAMA_HOST=0.0.0.0:11434`, `192.168.1.x:11434` or any non-default port was silently ignored — the app reported "No local backend detected", model dropdowns stayed empty, Settings → Providers → Ollama → Endpoint field had zero effect, and the Test button always said Failed even when `curl` against the configured endpoint returned data. Now all four layers flow from a single `ollama_base` field that reads, in priority order, the persisted GUI value from `%APPDATA%/pny-assistant/config.json`, the `OLLAMA_HOST` env var at startup (same semantics as Ollama itself), then the default. Accepts bare `host:port`, scheme-less host, or full URL. The Vite dev-proxy target is computed from `OLLAMA_HOST` at server startup so `OLLAMA_HOST=… npm run dev` also just works. The Rust SSRF allow-list in `proxy_localhost` was widened to accept the configured Ollama + ComfyUI hosts (everything else still blocked). 19 regression tests in `backend-urls.test.ts`.
 
 ### Fixed
 - **`pull_model_stream` Rust command was hardcoded to `http://localhost:11434/api/pull`** — same root cause as Issue #31 but in a second place. Model-pull downloads ignored any user-configured Ollama endpoint. Now reads from `state.ollama_base`.
@@ -5664,11 +5664,11 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
 ## [2.3.6] - 2026-04-21
 
 ### Added
-- **Configurable ComfyUI host (remote ComfyUI support)** — Settings → ComfyUI → Host. Previously only the port was configurable; the host was hardcoded `localhost`, which meant users running ComfyUI in Docker, on a LAN machine, or on a headless homelab server couldn't point LU at it. The Host field accepts any hostname or IP. When the host resolves to the local machine (`localhost`, `127.0.0.1`, `::1`, `0.0.0.0`) the Start/Stop/Restart/Install/Path controls stay visible; when it's remote LU hides those controls and shows an amber hint that you manage the Python process on the server yourself. Requested in GitHub Discussion #1 by a user (desktop LU + Ollama on server-1 + ComfyUI on server-1 docker). The mobile Remote proxy also honors the new host so mobile-dispatched ComfyUI calls reach the configured backend. 17 regression tests in `backend-urls.test.ts`.
+- **Configurable ComfyUI host (remote ComfyUI support)** — Settings → ComfyUI → Host. Previously only the port was configurable; the host was hardcoded `localhost`, which meant users running ComfyUI in Docker, on a LAN machine, or on a headless homelab server couldn't point PNY at it. The Host field accepts any hostname or IP. When the host resolves to the local machine (`localhost`, `127.0.0.1`, `::1`, `0.0.0.0`) the Start/Stop/Restart/Install/Path controls stay visible; when it's remote PNY hides those controls and shows an amber hint that you manage the Python process on the server yourself. Requested in GitHub Discussion #1 by a user (desktop PNY + Ollama on server-1 + ComfyUI on server-1 docker). The mobile Remote proxy also honors the new host so mobile-dispatched ComfyUI calls reach the configured backend. 17 regression tests in `backend-urls.test.ts`.
 
 ### Fixed
-- **ComfyUI port now actually persists across restarts** — pre-existing bug: `set_comfyui_port` wrote `comfyui_port` to `%APPDATA%/locally-uncensored/config.json`, but `AppState::new()` never read it back on startup. Users who set a custom port (e.g. because 8188 was taken) got their change reverted to 8188 on the next launch. New `load_comfy_config_values()` helper runs at startup and applies persisted port + host. Bundled with the host feature since they share the same config-load path.
-- **OpenAI-compat local backends (LM Studio, vLLM, llama.cpp server, KoboldCpp, oobabooga, Jan, GPT4All, Aphrodite, SGLang, TGI, LocalAI, TabbyAPI) can actually be reached from LU's Tauri webview** — `openai-provider.ts` used plain `fetch()` for `/v1/models`, `/v1/chat/completions`, and `checkConnection`, which CORS-blocks localhost requests inside the Tauri WebView (only Ollama had CORS open). The "Test" button in Settings → Providers always showed **Failed** and models never appeared in the dropdown even when the backend was obviously reachable via curl. Fix: each HTTP call now picks `localFetch`/`localFetchStream` when the provider baseUrl hostname is local (`localhost`/`127.0.0.1`/`::1`/`0.0.0.0`), which routes through the Rust proxy with a direct-fetch fallback. Cloud endpoints (OpenAI proper, OpenRouter, Groq, Together, DeepSeek, Mistral, etc.) skip the proxy since they don't have the localhost CORS issue. Surfaced during v2.3.6 live E2E against a real LM Studio server on :1234; the Djoks auto-detection fix (v2.3.5) was detecting + pre-enabling the provider correctly, but the actual /v1/* calls were silently CORS-rejected.
+- **ComfyUI port now actually persists across restarts** — pre-existing bug: `set_comfyui_port` wrote `comfyui_port` to `%APPDATA%/pny-assistant/config.json`, but `AppState::new()` never read it back on startup. Users who set a custom port (e.g. because 8188 was taken) got their change reverted to 8188 on the next launch. New `load_comfy_config_values()` helper runs at startup and applies persisted port + host. Bundled with the host feature since they share the same config-load path.
+- **OpenAI-compat local backends (LM Studio, vLLM, llama.cpp server, KoboldCpp, oobabooga, Jan, GPT4All, Aphrodite, SGLang, TGI, LocalAI, TabbyAPI) can actually be reached from PNY's Tauri webview** — `openai-provider.ts` used plain `fetch()` for `/v1/models`, `/v1/chat/completions`, and `checkConnection`, which CORS-blocks localhost requests inside the Tauri WebView (only Ollama had CORS open). The "Test" button in Settings → Providers always showed **Failed** and models never appeared in the dropdown even when the backend was obviously reachable via curl. Fix: each HTTP call now picks `localFetch`/`localFetchStream` when the provider baseUrl hostname is local (`localhost`/`127.0.0.1`/`::1`/`0.0.0.0`), which routes through the Rust proxy with a direct-fetch fallback. Cloud endpoints (OpenAI proper, OpenRouter, Groq, Together, DeepSeek, Mistral, etc.) skip the proxy since they don't have the localhost CORS issue. Surfaced during v2.3.6 live E2E against a real LM Studio server on :1234; the Djoks auto-detection fix (v2.3.5) was detecting + pre-enabling the provider correctly, but the actual /v1/* calls were silently CORS-rejected.
 
 ### Changed
 - Test suite 2166 → 2183 green (+17 regression tests for `setComfyHost` / `isComfyLocal` / `comfyuiUrl` / `comfyuiWsUrl` with custom hosts).
@@ -5679,8 +5679,8 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
 ## [2.3.5] - 2026-04-21
 
 ### Fixed
-- **LM Studio (and other openai-compat backends) now show up when Ollama is also running** — `AppShell`'s post-onboarding detection only auto-enabled a backend when exactly one was detected. With two or more (the very common Ollama + LM Studio setup) it showed the `BackendSelector` modal but pre-enabled nothing. Users who dismissed the modal saw zero LM Studio models in the chat dropdown even though LM Studio was clearly running — looked from the outside like "LU doesn't recognize my models". Reported via Discord `#help-chat` on 2026-04-21. Fix: the first non-Ollama detected backend is always pre-enabled (Ollama is left untouched since it has its own provider slot); the selector stays as an educational picker so you can change which openai-compat backend is primary. Reproduced live with a mock LM Studio endpoint on port 1234 with Ollama also running, verified the fix against the same setup on the release binary. Five regression tests in `AppShell-backend-autoenable.test.ts`.
-- **No more terminal flashes on Windows when LU kills subprocesses** — two Windows-branch `Command::new` spawns were missing `CREATE_NO_WINDOW`: the `taskkill` calls in `AppState::Drop` that tear down ComfyUI + Claude Code process trees on LU shutdown, and the `docker pull` / `docker run` in `search.rs` that installs SearXNG. Both briefly flashed a console window at the user. Now 100% of Windows-branch subprocess spawns carry the flag. LU itself never spawns LM Studio (only talks HTTP to a user-run instance), so the "no terminal when using LM Studio" guarantee was already true on that path; this tightens the peripheral surface.
+- **LM Studio (and other openai-compat backends) now show up when Ollama is also running** — `AppShell`'s post-onboarding detection only auto-enabled a backend when exactly one was detected. With two or more (the very common Ollama + LM Studio setup) it showed the `BackendSelector` modal but pre-enabled nothing. Users who dismissed the modal saw zero LM Studio models in the chat dropdown even though LM Studio was clearly running — looked from the outside like "PNY doesn't recognize my models". Reported via Discord `#help-chat` on 2026-04-21. Fix: the first non-Ollama detected backend is always pre-enabled (Ollama is left untouched since it has its own provider slot); the selector stays as an educational picker so you can change which openai-compat backend is primary. Reproduced live with a mock LM Studio endpoint on port 1234 with Ollama also running, verified the fix against the same setup on the release binary. Five regression tests in `AppShell-backend-autoenable.test.ts`.
+- **No more terminal flashes on Windows when PNY kills subprocesses** — two Windows-branch `Command::new` spawns were missing `CREATE_NO_WINDOW`: the `taskkill` calls in `AppState::Drop` that tear down ComfyUI + Claude Code process trees on PNY shutdown, and the `docker pull` / `docker run` in `search.rs` that installs SearXNG. Both briefly flashed a console window at the user. Now 100% of Windows-branch subprocess spawns carry the flag. PNY itself never spawns LM Studio (only talks HTTP to a user-run instance), so the "no terminal when using LM Studio" guarantee was already true on that path; this tightens the peripheral surface.
 - **`setup.bat` / `setup.ps1` / `setup.sh` no longer mislead end-users into dev mode** — the scripts launched `npm run dev` (Vite + browser), which has fewer features than the installed Tauri app and produced confusing `[vite] http proxy error: /system_stats ECONNREFUSED` when ComfyUI wasn't installed yet. Reported via GitHub issue #30. Fix: all three setup scripts now start with a clear dev-mode banner, a link to the installer in Releases, and a one-key prompt to continue or exit. The README's "Windows One-Click Setup" section was also reframed as "For Contributors — Dev-Mode Setup" with an explicit pointer to the installer for end-users.
 
 ### Changed
@@ -5738,7 +5738,7 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
 - **Sidebar** — narrower, minimal hover states, smaller text
 - **Settings** — collapsible sections, inline sliders, compact toggles
 - **Model Manager** — list layout instead of card grid
-- **Start screen** — clean LU logo only, smooth transition to chat
+- **Start screen** — clean PNY logo only, smooth transition to chat
 - **Header** — renamed to LUncensored, removed old Agents tab
 - **Tool call display** — inline colored text instead of colored boxes
 
@@ -5766,10 +5766,10 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
   - Video: Wan 2.1 1.3B, Wan 2.1 14B FP8, HunyuanVideo 1.5 T2V FP8
 - **RAG IndexedDB Persistence**: Chunk embeddings survive page reload (no more data loss)
 - **ErrorBoundary** around RAG panel (prevents white page on errors)
-- **Splash Screen**: LU logo on startup, window shows only after React renders (no blank screen)
+- **Splash Screen**: PNY logo on startup, window shows only after React renders (no blank screen)
 - **CI/CD Pipeline**: GitHub Actions workflow for PR validation
 - **Accessibility**: aria-label on 48 icon-only buttons across 16 components
-- **LU Monogram Branding**: New logo across app icon, favicon, social preview, README
+- **PNY Monogram Branding**: New logo across app icon, favicon, social preview, README
 
 ### Fixed
 - **Tauri .exe fully working**: CORS proxy through Rust, Ollama /api prefix, CSP for IPC, download ID sync, ComfyUI auto-start deadlock
@@ -5866,9 +5866,9 @@ Hotfix sweep covering the v2.4.3 follow-up reports collected on Discord, Reddit,
 Until 3.1.0 the README carried a short paragraph for each release. They are
 kept here word for word; the full entries are in the sections above.
 
-3.0.9 brings Liquid's LFM3 models for small machines: 1.7B and 2B, about 1 to 1.7 GB each, for text, pictures and speech, on the LU Engine, on Ollama or as MLX builds on a Mac; the LU Engine moves to llama.cpp b11960 for them. A group chat now sends every speaker the context you picked, can redo one speaker and lets you set who speaks when. A compaction is one quiet line in the chat, and the conversation before it stays one click away. Animate takes an end image and, with MiniMax H3, up to nine reference pictures, and Krea 2, Qwen-Image 2.1 and FLUX.2 take reference pictures for a style, a person or a pose. Local videos run up to 15 seconds without drifting in colour, and a video shows a rough preview while it renders. The trainer learns a style, a concept or a pose next to a character (Beta). "Use this model" on Hugging Face opens the download in LU, and a model from the search comes in a quant that fits your graphics card. A status menu sits in the Mac menu bar and the Windows and Linux tray, and the Linux AppImage starts again on systems without the tray library. What has only run in automated tests is listed under Known limits in the [release notes](https://github.com/PurpleDoubleD/locally-uncensored/releases/tag/v3.0.9).
+3.0.9 brings Liquid's LFM3 models for small machines: 1.7B and 2B, about 1 to 1.7 GB each, for text, pictures and speech, on the LU Engine, on Ollama or as MLX builds on a Mac; the LU Engine moves to llama.cpp b11960 for them. A group chat now sends every speaker the context you picked, can redo one speaker and lets you set who speaks when. A compaction is one quiet line in the chat, and the conversation before it stays one click away. Animate takes an end image and, with MiniMax H3, up to nine reference pictures, and Krea 2, Qwen-Image 2.1 and FLUX.2 take reference pictures for a style, a person or a pose. Local videos run up to 15 seconds without drifting in colour, and a video shows a rough preview while it renders. The trainer learns a style, a concept or a pose next to a character (Beta). "Use this model" on Hugging Face opens the download in PNY, and a model from the search comes in a quant that fits your graphics card. A status menu sits in the Mac menu bar and the Windows and Linux tray, and the Linux AppImage starts again on systems without the tray library. What has only run in automated tests is listed under Known limits in the [release notes](https://github.com/PurpleDoubleD/locally-uncensored/releases/tag/v3.0.9).
 
-3.0.8 makes web search in the chat work again: LU asks five search services in turn and needs no key for any of them. A video made in the chat plays in the chat, and a long one renders in the background while you write on. A picture attached in the chat reaches the image tool, and with two graphics cards chat and ComfyUI can each get their own. The LU Engine plans a model's memory from the file itself and offers a shorter context with one click. AMD cards on Windows get AMD's current ROCm build. New: the chat can read and change LU's settings with a confirmation card, the Model Manager can make a copy of a local model that refuses less, and Settings, Storage puts models, gallery and runtime in one folder of your choice. What has only run in automated tests is listed under Known limits in the [CHANGELOG](CHANGELOG.md).
+3.0.8 makes web search in the chat work again: PNY asks five search services in turn and needs no key for any of them. A video made in the chat plays in the chat, and a long one renders in the background while you write on. A picture attached in the chat reaches the image tool, and with two graphics cards chat and ComfyUI can each get their own. The LU Engine plans a model's memory from the file itself and offers a shorter context with one click. AMD cards on Windows get AMD's current ROCm build. New: the chat can read and change PNY's settings with a confirmation card, the Model Manager can make a copy of a local model that refuses less, and Settings, Storage puts models, gallery and runtime in one folder of your choice. What has only run in automated tests is listed under Known limits in the [CHANGELOG](CHANGELOG.md).
 
 3.0.5 was about Create: LTX 2.5, FastH3 and YuE2 run on your own machine, Qwen-Image 2.1 gets a transparent background and its prompt enhancer, Edit, Remove Background and Enhance Image take up to 50 images in one go, and LU Cloud adds Qwen Image 2.1, LTX 2.5, MiniMax H3 and Wan 3.0 Reference. Chat takes any file, each model in a group chat can have its own persona, dropdowns stay inside the window (issue 149), and the speech install works again on Ubuntu 24.04.
 
@@ -5883,7 +5883,7 @@ kept here word for word; the full entries are in the sections above.
 - **Qwen-Image 2.1 runs locally on Windows and Linux.** One model generates a picture from a prompt and edits one from a reference image, with no mask to paint. About 16 GB of files, ComfyUI 0.37.0 or newer, and a research license that does not allow commercial use.
 - **Models has a LoRAs tab of its own.** Search CivitAI, download into ComfyUI's `models/loras` folder, see what is installed with its size and trigger word, and delete what you no longer want.
 - **A GPU whose free memory could not be measured is planned more carefully**, and the log now says total capacity instead of calling it free.
-- **The Linux AppImage stops handing its own runtime to every program LU starts**, so a healthy system Python, pip, git or ffmpeg keeps working, and a distribution that blocks pip in the system Python keeps the isolated environment LU built.
+- **The Linux AppImage stops handing its own runtime to every program PNY starts**, so a healthy system Python, pip, git or ffmpeg keeps working, and a distribution that blocks pip in the system Python keeps the isolated environment PNY built.
 - **The local model runs one conversation at a time and says so**, with a line showing how many chats are ahead. Stop works while a chat is still waiting.
 - **Temperature, Top P and Max tokens belong to the conversation you moved them in**, instead of every open chat sharing one value.
 - **Cloud video renders offer the clip lengths the picked model really supports**, read from the live catalog.

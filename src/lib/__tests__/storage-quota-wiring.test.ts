@@ -43,7 +43,7 @@ function isSyncLocalStorageStore(file: string): boolean {
  * package (another workstream owns codexStore.ts this cycle), and it is named
  * here so that wiring it makes this list wrong and this test say so.
  */
-const KNOWN_UNWIRED = ['locally-uncensored-codex']
+const KNOWN_UNWIRED = ['pny-assistant-codex']
 
 function throwingLocalStorage() {
   return {
@@ -105,7 +105,7 @@ describe('quota-safe storage is actually wired up', () => {
 
     // StorageQuotaToast listens for exactly this event; before the wiring it
     // could never fire because nothing dispatched from a real store write.
-    expect(quotaEvents).toContain('lu:storage-quota-exceeded')
+    expect(quotaEvents).toContain('pny:storage-quota-exceeded')
   })
 
   it('a real store write also reaches the toast', async () => {
@@ -114,7 +114,7 @@ describe('quota-safe storage is actually wired up', () => {
     const { useUIStore } = await import('../../stores/uiStore')
 
     expect(() => useUIStore.getState().setExplorerCollapsed(true)).not.toThrow()
-    expect(quotaEvents).toContain('lu:storage-quota-exceeded')
+    expect(quotaEvents).toContain('pny:storage-quota-exceeded')
   })
 
   it('an error that is NOT a quota error still propagates', async () => {

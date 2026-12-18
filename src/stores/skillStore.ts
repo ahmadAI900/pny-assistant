@@ -111,6 +111,6 @@ export const useSkillStore = create<SkillState>()(
       getSkill: (name) => get().skills.find((s) => s.name === normaliseSkillName(name) && s.enabled),
       activeSkills: () => get().skills.filter((s) => s.enabled),
     }),
-    { name: 'lu-skills', storage: safeJSONStorage() },
+    { name: 'pny-skills', storage: safeJSONStorage() },
   ),
 )

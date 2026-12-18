@@ -15,7 +15,7 @@ from pipecat.observers.base_observer import FramePushed
 from pipecat.observers.user_bot_latency_observer import UserBotLatencyObserver
 from pipecat.processors.frame_processor import FrameDirection
 
-from lu_voice_loop.latency import LatencyReport
+from pny_voice_loop.latency import LatencyReport
 
 STOP_SECS = 0.2
 

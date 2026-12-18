@@ -33,7 +33,7 @@ afterEach(() => {
 
 describe('what the app was built for decides', () => {
   it('reads the name host_kind.rs writes', () => {
-    expect(NATIVE_HOST_KEY).toBe('__LU_HOST__')
+    expect(NATIVE_HOST_KEY).toBe('__PNY_HOST__')
   })
 
   it('a Mac with touch points is a Mac, never an iPad', () => {

@@ -45,7 +45,7 @@ import { __resetRunLanesForTests } from '../../lib/run-lanes'
 import { NATIVE_HOST_KEY } from '../../lib/device-kind'
 import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 const ORDER = 'Websuche: wer hat die Fussball-WM 2026 gewonnen?'
 const INVENTED = 'Die WM 2026 hat Deutschland gewonnen.'
 const FROM_RESULT = 'Laut dem Ergebnis fand das Finale am 19. Juli 2026 statt.'
@@ -79,7 +79,7 @@ beforeEach(() => {
   useTodoStore.setState({ byConversation: {}, updatedAt: {} })
   useToolAuditStore.setState({ entries: {} })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
-  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
+  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } } }))
   useModelStore.setState({ models: [], activeModel: MODEL })
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input)

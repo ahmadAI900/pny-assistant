@@ -60,7 +60,7 @@ import { _resetCreditLedger } from '../../lib/agent-core/credit-ledger'
 import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 import { truncationNotice } from '../../lib/answer-notes'
 
-const MODEL = 'lu-cloud::direct/deepseek-v4.1-flash'
+const MODEL = 'pny-cloud::direct/deepseek-v4.1-flash'
 
 /** The proxy's sentences as A49 sends them (fix/w4-a49-agent-loop). */
 const STOPS = {
@@ -118,7 +118,7 @@ beforeEach(() => {
   useTodoStore.setState({ byConversation: {}, updatedAt: {} })
   useToolAuditStore.setState({ entries: {} })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off', webStrictUrls: false } })
-  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
+  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } } }))
   useModelStore.setState({ models: [{ name: MODEL } as never], activeModel: MODEL })
   // Every chat completions request goes to the stand-in proxy, as it was sent.
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {

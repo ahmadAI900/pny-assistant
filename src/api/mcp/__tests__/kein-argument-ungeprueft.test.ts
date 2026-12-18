@@ -66,8 +66,8 @@ registerBuiltinTools(registry)
 
 /** Jede Pflichtangabe vom Typ string, mit einem Wert, der durchginge. */
 const PFLICHT: Record<string, Record<string, string>> = {
-  web_search: { query: 'lu experiment' },
-  web_research: { query: 'lu experiment' },
+  web_search: { query: 'pny experiment' },
+  web_research: { query: 'pny experiment' },
   browser_open: { url: 'https://example.com/a' },
   browser_click_link: { link: 'L1' },
   browser_click: { element: 'E1' },
@@ -93,10 +93,10 @@ const PFLICHT: Record<string, Record<string, string>> = {
   set_setting: { key: 'theme' },
   // C60: die Aktionen sagen ohne ihre Pflichtangabe, was fehlt, und beruehren
   // dabei kein Backend.
-  lu_models: { action: 'list' },
-  lu_service: { service: 'comfyui', action: 'status' },
-  lu_download: { action: 'status' },
-  lu_open_settings: { area: 'keys' },
+  pny_models: { action: 'list' },
+  pny_service: { service: 'comfyui', action: 'status' },
+  pny_download: { action: 'status' },
+  pny_open_settings: { area: 'keys' },
   // C60-S5: ohne Fund keine Pruefung, ohne Fund und Modell keine Karte.
   workflow_inspect: { id: 'civ1' },
   workflow_install: { id: 'civ1' },
@@ -151,7 +151,7 @@ describe('die Tabelle deckt den Katalog ab', () => {
 })
 
 describe('eine Anfrage ohne ihre Pflichtangabe geht gar nicht erst hinaus', () => {
-  // The LU browser is registered only inside the app on macOS and Windows.
+  // The PNY browser is registered only inside the app on macOS and Windows.
   for (const [tool, voll] of Object.entries(PFLICHT).filter(([t]) => !t.startsWith('browser_') || registry.getToolByName(t))) {
     for (const fehlt of Object.keys(voll)) {
       it(`${tool} ohne \`${fehlt}\``, async () => {
@@ -242,7 +242,7 @@ describe('die Pruefung sperrt nicht aus, was gemeint sein kann', () => {
     await registry.execute('file_read', { path: 'a.ts' })
     await registry.execute('file_list', { path: '.' })
     await registry.execute('file_search', { path: '.', pattern: 'alt' })
-    await registry.execute('web_search', { query: 'lu' })
+    await registry.execute('web_search', { query: 'pny' })
     expect(befehle()).toEqual(expect.arrayContaining(['fs_read', 'fs_list', 'fs_search', 'web_search']))
   })
 

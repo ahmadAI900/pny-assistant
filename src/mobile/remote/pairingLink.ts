@@ -7,7 +7,7 @@
  *   - ueber Tunnel  https://<zufall>.trycloudflare.com/mobile
  *   - daneben, getrennt, den sechsstelligen Code. Er steht NICHT im QR-Bild.
  *
- * Zusaetzlich wird das Format `lu://remote?url=...&code=...` verstanden. Der
+ * Zusaetzlich wird das Format `pny://remote?url=...&code=...` verstanden. Der
  * Desktop erzeugt es heute nicht; es ist die Form, in der ein kuenftiger
  * Desktop Adresse und Code in einem Bild uebergeben kann, und die Form, in der
  * das Betriebssystem der App einen Link zustellt.
@@ -41,7 +41,7 @@ export interface PairingTarget {
   /** Woraus die Angaben stammen, fuer die Anzeige "Link erkannt". */
   source: 'deep-link' | 'url' | 'address'
   /**
-   * Nur beim QR-Code von 3.0.7 (`lu://remote?v=2&...`): der versiegelte
+   * Nur beim QR-Code von 3.0.7 (`pny://remote?v=2&...`): der versiegelte
    * Kanal mit festgenageltem Schluessel. `baseUrl` ist dann die WLAN-Adresse,
    * sonst die Tunnel-Adresse.
    */
@@ -230,13 +230,13 @@ function parseDeepLink(text: string): PairingTarget | null {
   } catch {
     return null
   }
-  if (u.protocol !== 'lu:') return null
-  // lu://remote?url=... (Host-Form) und lu:///remote?url=... oder lu:remote?... (Pfad-Form).
+  if (u.protocol !== 'pny:') return null
+  // pny://remote?url=... (Host-Form) und pny:///remote?url=... oder pny:remote?... (Pfad-Form).
   const where = (u.hostname || u.pathname.replace(/^\/+/, '')).toLowerCase()
   if (where !== 'remote' && !where.startsWith('remote/')) return null
   const q = u.searchParams
   // QR v2 (3.0.7): nur die Host-Form, genau so, wie der Desktop sie schreibt.
-  if (q.has('v')) return q.get('v') === '2' && /^lu:\/\/remote\?/i.test(text) ? parseSealedLink(text, q) : null
+  if (q.has('v')) return q.get('v') === '2' && /^pny:\/\/remote\?/i.test(text) ? parseSealedLink(text, q) : null
   let base: string | null = null
   // `address` is the name an older form of the link used. One reader for all of them (review N3).
   const target = q.get('url') ?? q.get('u') ?? q.get('address')
@@ -254,7 +254,7 @@ function parseDeepLink(text: string): PairingTarget | null {
 
 /**
  * Alles lesen, was bei der Kopplung hereinkommen kann: QR-Inhalt, eingefuegter
- * Link, getippte Adresse, `lu://remote`-Link. Gibt null zurueck, wenn daraus
+ * Link, getippte Adresse, `pny://remote`-Link. Gibt null zurueck, wenn daraus
  * keine Adresse wird. Stellt nie eine Verbindung her.
  *
  * Auch "Adresse und Code in einer Zeile" wird verstanden, weil Menschen genau
@@ -264,7 +264,7 @@ export function parsePairingInput(input: string): PairingTarget | null {
   const text = (input || '').trim()
   if (!text) return null
 
-  if (/^lu:/i.test(text)) return parseDeepLink(text)
+  if (/^pny:/i.test(text)) return parseDeepLink(text)
 
   // Adresse und Code in einem Text: genau ein Stueck ist die Adresse, der Rest
   // ergibt zusammen die sechs Ziffern ("123456" oder "123 456").

@@ -2,8 +2,8 @@
  * The traffic light check of a ComfyUI workflow from elsewhere (C60-S5).
  *
  * Pure and deterministic: no model reads the file, nothing is fetched here.
- * The caller (api/workflow-find.ts) gathers what ComfyUI, LU's own pack list,
- * the Comfy Registry and LU's catalog know about it and hands that in; this
+ * The caller (api/workflow-find.ts) gathers what ComfyUI, PNY's own pack list,
+ * the Comfy Registry and PNY's catalog know about it and hands that in; this
  * module only weighs it.
  *
  * A workflow from the net is DATA (David's hard rule of 24.10.2026):
@@ -14,12 +14,12 @@
  *    node types and file names only, cleaned to a short identifier, and a note
  *    only by its length.
  *
- * Green  : only core, installed and LU-known nodes; every model is here or in
- *          LU's catalog; nothing risky.
- * Yellow : a pack from LU's pinned list still has to be installed; a model
+ * Green  : only core, installed and PNY-known nodes; every model is here or in
+ *          PNY's catalog; nothing risky.
+ * Yellow : a pack from PNY's pinned list still has to be installed; a model
  *          comes from Hugging Face or CivitAI with a checksum; a model is
  *          missing and the user has to get it; a node is listed in the Comfy
- *          Registry but not in LU's list (the user installs it, never the chat).
+ *          Registry but not in PNY's list (the user installs it, never the chat).
  * Red    : unknown, banned or flagged nodes, nodes that run code, call an API
  *          or load from the net, fields with code or outside paths, pickle
  *          files to download, hosts other than Hugging Face and CivitAI,
@@ -67,7 +67,7 @@ export interface InstalledNode {
   options: Record<string, string[]>
 }
 
-export interface LuPackHit { key: string; name: string; repo: string; commit?: string; types: string[] }
+export interface PnyPackHit { key: string; name: string; repo: string; commit?: string; types: string[] }
 
 /** What the Comfy Registry says about a node type it lists. */
 export interface RegistryHit {
@@ -82,7 +82,7 @@ export interface RegistryHit {
   license?: string
 }
 
-/** A file LU's own catalog knows by name. */
+/** A file PNY's own catalog knows by name. */
 export interface CatalogFile {
   filename: string
   subfolder: string
@@ -101,9 +101,9 @@ export interface InspectInput {
   models: DeclaredModel[]
   /** `null` when ComfyUI could not be asked: then nothing can be green. */
   installed: Record<string, InstalledNode> | null
-  /** LU's pinned list for the types ComfyUI lacks (custom-node-packs.ts). */
-  luPacks: LuPackHit[]
-  /** Comfy Registry answers for the types neither ComfyUI nor LU know.
+  /** PNY's pinned list for the types ComfyUI lacks (custom-node-packs.ts). */
+  pnyPacks: PnyPackHit[]
+  /** Comfy Registry answers for the types neither ComfyUI nor PNY know.
    *  `null` per type: the registry does not list it. */
   registry: Record<string, RegistryHit | null>
   catalog: (filename: string) => CatalogFile | null
@@ -111,7 +111,7 @@ export interface InspectInput {
 }
 
 export interface WorkflowSourceInfo {
-  kind: 'lu' | 'comfy-template' | 'civitai' | 'github' | 'user-link' | 'user-file'
+  kind: 'pny' | 'comfy-template' | 'civitai' | 'github' | 'user-link' | 'user-file'
   /** Host the file came from, when it came from the net. */
   host?: string
   url?: string
@@ -124,7 +124,7 @@ export interface WorkflowSourceInfo {
 
 // ── What comes out ──────────────────────────────────────────────────────────
 
-export type NodeClass = 'core' | 'installed' | 'lu-pack' | 'registry' | 'unknown' | 'api' | 'danger'
+export type NodeClass = 'core' | 'installed' | 'pny-pack' | 'registry' | 'unknown' | 'api' | 'danger'
 
 export interface NodeFinding { type: string; count: number; cls: NodeClass; pack?: string; why?: string }
 
@@ -135,7 +135,7 @@ export interface ModelFinding {
   state: ModelState
   folder?: string
   sizeGB?: number
-  /** Exact byte count from LU's catalog, checked after the download. */
+  /** Exact byte count from PNY's catalog, checked after the download. */
   bytes?: number
   host?: string
   sha256?: string
@@ -150,14 +150,14 @@ export interface InspectReport {
   /** False when ComfyUI could not be asked: nodes and models are unchecked,
    *  and nothing is installed from the chat until it can be. */
   comfyChecked: boolean
-  /** Short reasons, most serious first, written by LU, never quoted from the file. */
+  /** Short reasons, most serious first, written by PNY, never quoted from the file. */
   reasons: string[]
   nodes: NodeFinding[]
   models: ModelFinding[]
   fields: FieldFinding[]
-  /** Packs of LU's list the install would add (yellow). */
-  installPacks: LuPackHit[]
-  /** Node packs only the user can install (Comfy Registry, not LU's list). */
+  /** Packs of PNY's list the install would add (yellow). */
+  installPacks: PnyPackHit[]
+  /** Node packs only the user can install (Comfy Registry, not PNY's list). */
   userPacks: { pack: string; repository?: string; types: string[] }[]
   size: { kb: number; nodes: number; downloadGB: number }
   license: string[]
@@ -293,11 +293,11 @@ export function inspectWorkflow(input: InspectInput): InspectReport {
   const runs = input.nodes.filter((n) => !n.note && !HELPER_TYPES.has(n.type) && !NOTE_TYPES.has(n.type))
   const counts = new Map<string, number>()
   for (const n of runs) counts.set(n.type, (counts.get(n.type) ?? 0) + 1)
-  const packOf = new Map<string, LuPackHit>()
-  for (const p of input.luPacks) for (const t of p.types) packOf.set(t, p)
+  const packOf = new Map<string, PnyPackHit>()
+  for (const p of input.pnyPacks) for (const t of p.types) packOf.set(t, p)
 
   if (input.installed === null) {
-    flag('yellow', 'ComfyUI was not running, so LU could not check which nodes and models are there.')
+    flag('yellow', 'ComfyUI was not running, so PNY could not check which nodes and models are there.')
   }
 
   const nodes: NodeFinding[] = []
@@ -325,10 +325,10 @@ export function inspectWorkflow(input: InspectInput): InspectReport {
       flag('red', `${name} looks like a node that runs code or loads from the net.`)
       continue
     }
-    const lu = packOf.get(type)
-    if (lu) {
-      nodes.push({ type: name, count, cls: 'lu-pack', pack: lu.name })
-      flag('yellow', `${lu.name} from LU's own pack list has to be installed.`)
+    const pny = packOf.get(type)
+    if (pny) {
+      nodes.push({ type: name, count, cls: 'pny-pack', pack: pny.name })
+      flag('yellow', `${pny.name} from PNY's own pack list has to be installed.`)
       continue
     }
     const reg = input.registry[type]
@@ -344,11 +344,11 @@ export function inspectWorkflow(input: InspectInput): InspectReport {
       const entry = userPacks.get(key) ?? { pack: key, repository: reg.repository, types: [] }
       entry.types.push(name)
       userPacks.set(key, entry)
-      flag('yellow', `${key} is not in LU's list. LU does not install it, the user installs it in Settings, ComfyUI node packs.`)
+      flag('yellow', `${key} is not in PNY's list. PNY does not install it, the user installs it in Settings, ComfyUI node packs.`)
       continue
     }
     nodes.push({ type: name, count, cls: 'unknown' })
-    flag(input.installed === null ? 'yellow' : 'red', `${name} is a node neither ComfyUI, LU's pack list nor the Comfy Registry knows.`)
+    flag(input.installed === null ? 'yellow' : 'red', `${name} is a node neither ComfyUI, PNY's pack list nor the Comfy Registry knows.`)
   }
 
   // ── Fields ──
@@ -412,11 +412,11 @@ export function inspectWorkflow(input: InspectInput): InspectReport {
       // The user picks a .safetensors model instead (an assignment replaces
       // the loader's file). A pickle the file wants FETCHED stays red below.
       if (d?.url) {
-        models.push({ name, state: 'refused', why: 'a pickle file (.ckpt/.pt/.pth/.bin) can run code when loaded, LU does not fetch one' })
-        flag('red', `${name} would be downloaded as a pickle file (.ckpt, .pt, .pth, .bin); LU never fetches those.`)
+        models.push({ name, state: 'refused', why: 'a pickle file (.ckpt/.pt/.pth/.bin) can run code when loaded, PNY does not fetch one' })
+        flag('red', `${name} would be downloaded as a pickle file (.ckpt, .pt, .pth, .bin); PNY never fetches those.`)
       } else {
-        models.push({ name, state: 'missing', why: 'a pickle file LU never fetches; use a .safetensors model instead' })
-        flag('yellow', `${name} is missing. LU never fetches pickle files (.ckpt, .pt, .pth, .bin); use a .safetensors model for it, e.g. by assigning the workflow to one.`)
+        models.push({ name, state: 'missing', why: 'a pickle file PNY never fetches; use a .safetensors model instead' })
+        flag('yellow', `${name} is missing. PNY never fetches pickle files (.ckpt, .pt, .pth, .bin); use a .safetensors model for it, e.g. by assigning the workflow to one.`)
       }
       continue
     }
@@ -444,13 +444,13 @@ export function inspectWorkflow(input: InspectInput): InspectReport {
         models.push({ name, state: 'download', folder: d.directory, host, sha256: sha, url: d.url })
         flag('yellow', `${name} is downloaded from ${host} and checked against its SHA-256.`)
       } else {
-        models.push({ name, state: 'missing', folder: d.directory, host, why: 'no checksum, so LU does not download it; the user gets it' })
-        flag('yellow', `${name} is missing. It has no checksum, so LU does not download it; the user gets it from ${host}.`)
+        models.push({ name, state: 'missing', folder: d.directory, host, why: 'no checksum, so PNY does not download it; the user gets it' })
+        flag('yellow', `${name} is missing. It has no checksum, so PNY does not download it; the user gets it from ${host}.`)
       }
       continue
     }
-    models.push({ name, state: 'missing', why: 'LU knows no source for it; the user gets it' })
-    flag('yellow', `${name} is missing and LU knows no checked source for it.`)
+    models.push({ name, state: 'missing', why: 'PNY knows no source for it; the user gets it' })
+    flag('yellow', `${name} is missing and PNY knows no checked source for it.`)
   }
 
   // ── License ──
@@ -464,7 +464,7 @@ export function inspectWorkflow(input: InspectInput): InspectReport {
   }
 
   const ordered = reasons.sort((a, b) => RANK[b.light] - RANK[a.light]).map((r) => r.text)
-  if (ordered.length === 0) ordered.push('Only core and installed nodes, every model is here or in LU\'s catalog, nothing risky found.')
+  if (ordered.length === 0) ordered.push('Only core and installed nodes, every model is here or in PNY\'s catalog, nothing risky found.')
 
   return {
     light,
@@ -473,7 +473,7 @@ export function inspectWorkflow(input: InspectInput): InspectReport {
     nodes,
     models,
     fields,
-    installPacks: input.luPacks,
+    installPacks: input.pnyPacks,
     userPacks: [...userPacks.values()],
     size: { kb, nodes: runs.length, downloadGB: Math.round(downloadGB * 10) / 10 },
     license,
@@ -570,7 +570,7 @@ const LIGHT_WORD: Record<Light, string> = { green: 'GREEN', yellow: 'YELLOW', re
 
 /**
  * The report as the agent reads it. Built from the report's own fields, which
- * hold cleaned names and LU's sentences only; no text of the file is in it.
+ * hold cleaned names and PNY's sentences only; no text of the file is in it.
  */
 export function reportForAgent(r: InspectReport, id: string, title: string): string {
   const lines: string[] = []
@@ -579,7 +579,7 @@ export function reportForAgent(r: InspectReport, id: string, title: string): str
   lines.push(`Source: ${r.source.kind}${r.source.host ? ` (${r.source.host})` : ''}`)
   lines.push(`Size: ${r.size.kb} KB, ${r.size.nodes} nodes${r.size.downloadGB ? `, ${r.size.downloadGB} GB to download` : ''}`)
   const byCls = (c: NodeClass) => r.nodes.filter((n) => n.cls === c).map((n) => n.type)
-  const nodeLine = ([['core', 'core'], ['installed', 'installed packs'], ['lu-pack', 'from LU\'s list, to install'], ['registry', 'user must install'], ['unknown', 'unknown'], ['api', 'online API'], ['danger', 'risky']] as const)
+  const nodeLine = ([['core', 'core'], ['installed', 'installed packs'], ['pny-pack', 'from PNY\'s list, to install'], ['registry', 'user must install'], ['unknown', 'unknown'], ['api', 'online API'], ['danger', 'risky']] as const)
     .map(([c, label]) => { const t = byCls(c); return t.length ? `${label}: ${t.slice(0, 12).join(', ')}${t.length > 12 ? ` (+${t.length - 12})` : ''}` : '' })
     .filter(Boolean)
   lines.push(`Nodes: ${nodeLine.join(' | ') || 'none'}`)

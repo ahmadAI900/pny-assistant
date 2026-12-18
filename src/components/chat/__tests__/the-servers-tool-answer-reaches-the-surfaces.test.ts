@@ -53,17 +53,17 @@ const CLOUD_BASE = 'https://lu-labs.ai/api/inference/v1'
  */
 const CATALOGUE = [
   {
-    id: 'zai-org/GLM-5.3', object: 'model', owned_by: 'lu-labs', name: 'GLM 5.3',
+    id: 'zai-org/GLM-5.3', object: 'model', owned_by: 'pny-labs', name: 'GLM 5.3',
     context_length: 200000, input_modalities: ['text'], supports_tools: true,
   },
   {
-    id: 'Sao10K/L3.3-70B-Euryale-v2.3', object: 'model', owned_by: 'lu-labs', name: 'Euryale 70B',
+    id: 'Sao10K/L3.3-70B-Euryale-v2.3', object: 'model', owned_by: 'pny-labs', name: 'Euryale 70B',
     context_length: 131072, input_modalities: ['text'], supports_tools: false,
   },
   {
     // An older deployment that does not carry the field at all. Optimistic on
     // purpose: nobody should lose tools because a server predates a key.
-    id: 'legacy/no-field', object: 'model', owned_by: 'lu-labs', name: 'Legacy',
+    id: 'legacy/no-field', object: 'model', owned_by: 'pny-labs', name: 'Legacy',
     context_length: 32768, input_modalities: ['text'],
   },
 ]
@@ -84,11 +84,11 @@ function serveCatalogue() {
 /** HTTP, provider, rebrand, row mapper, store. The whole road. */
 async function loadCatalogue(): Promise<CloudModel[]> {
   const provider = new OpenAIProvider({
-    id: 'lu-cloud', name: 'LU Cloud', enabled: true,
+    id: 'pny-cloud', name: 'LU Cloud', enabled: true,
     baseUrl: CLOUD_BASE, apiKey: 'test-token', isLocal: false,
   })
   const listed = await provider.listModels()
-  const rows = listed.map((pm) => cloudModelRow({ ...pm, provider: 'lu-cloud', providerName: 'LU Cloud' }))
+  const rows = listed.map((pm) => cloudModelRow({ ...pm, provider: 'pny-cloud', providerName: 'LU Cloud' }))
   useModelStore.setState({ models: rows, activeModel: rows[0].name })
   return rows
 }
@@ -104,7 +104,7 @@ beforeEach(() => {
   serveCatalogue()
   useChatStore.setState({
     conversations: [{
-      id: 'c1', title: 'x', messages: [], model: 'lu-cloud::zai-org/GLM-5.3',
+      id: 'c1', title: 'x', messages: [], model: 'pny-cloud::zai-org/GLM-5.3',
       systemPrompt: '', createdAt: Date.now(), updatedAt: Date.now(),
     }],
     activeConversationId: 'c1',

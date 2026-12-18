@@ -19,7 +19,7 @@ use crate::os_error;
 //   cancel_character_training()              cooperative cancel + child kill
 //
 // Security stance: no user-supplied URLs anywhere — repo + tag are hardcoded,
-// base models resolve only from known filenames inside LU-managed dirs, and
+// base models resolve only from known filenames inside PNY-managed dirs, and
 // the training-set id / names are sanitized before any path join.
 
 use crate::process_util::foreign_system_command;
@@ -238,7 +238,7 @@ impl TrainKind {
 ///
 /// Qwen-Image 2.1 has no trainer in any musubi release: its scripts
 /// (`qwen_image_21_*`) are on the development branch only (PR #1145 and
-/// #1165, Oct 2026). Ideogram 4 trains with v0.3.4, but LU has no image path
+/// #1165, Oct 2026). Ideogram 4 trains with v0.3.4, but PNY has no image path
 /// for it yet, so a run would end in a file nothing here can use. Both are
 /// refused with the reason (`refusal`) rather than forced.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -291,8 +291,8 @@ impl TrainBase {
     /// Why this trainer does not train the base, or None when it does.
     pub(crate) fn refusal(self) -> Option<&'static str> {
         match self {
-            TrainBase::Qwen21 => Some("Qwen-Image 2.1 cannot be trained locally: the trainer LU uses (musubi-tuner) has it only in its development branch, not in a release."),
-            TrainBase::Ideogram4 => Some("Ideogram 4 cannot be trained locally: LU has no Ideogram 4 image model to use the result with."),
+            TrainBase::Qwen21 => Some("Qwen-Image 2.1 cannot be trained locally: the trainer PNY uses (musubi-tuner) has it only in its development branch, not in a release."),
+            TrainBase::Ideogram4 => Some("Ideogram 4 cannot be trained locally: PNY has no Ideogram 4 image model to use the result with."),
             _ => None,
         }
     }
@@ -614,7 +614,7 @@ fn write_config_value(key: &str, value: &str) {
 /// Whether a candidate path starts with `~`. `~` is a SHELL expansion, and
 /// nothing on the Rust side of the trainer ever resolves it: the value goes
 /// straight into `PathBuf::from`. K5 Blocker 1 (Opus review of `4fda5a0a`):
-/// the old placeholder suggested `~/LU-Trainer` on Mac and Linux, so typing
+/// the old placeholder suggested `~/PNY-Trainer` on Mac and Linux, so typing
 /// exactly what the field offered created a literal folder named `~` next to
 /// the app's working directory, not a folder in the user's home. Refusing
 /// beats silently expanding it ourselves: there is no shell context here to
@@ -631,11 +631,11 @@ fn starts_with_tilde(p: &str) -> bool {
 /// `trainer-path-placeholder.test.ts`/`k5-trainer-path-honesty.test.tsx`).
 fn example_trainer_path() -> &'static str {
     if cfg!(target_os = "windows") {
-        "D:\\LU-Trainer"
+        "D:\\PNY-Trainer"
     } else if cfg!(target_os = "macos") {
-        "/Users/you/LU-Trainer"
+        "/Users/you/PNY-Trainer"
     } else {
-        "/home/you/LU-Trainer"
+        "/home/you/PNY-Trainer"
     }
 }
 
@@ -683,7 +683,7 @@ fn validate_trainer_root_candidate_with(
         }
     }
     fs::create_dir_all(&path).map_err(|e| format!("Could not create \"{p}\": {}", os_error::english(&e)))?;
-    let probe = path.join(".lu-write-check");
+    let probe = path.join(".pny-write-check");
     fs::write(&probe, b"ok").map_err(|e| format!("\"{p}\" is not writable: {}", os_error::english(&e)))?;
     let _ = fs::remove_file(&probe);
     Ok(path)
@@ -761,7 +761,7 @@ fn suggested_trainer_root_with(
     if same_drive(comfy, default_root)? {
         return None;
     }
-    Some(parent.join("LU-Trainer").to_string_lossy().to_string())
+    Some(parent.join("PNY-Trainer").to_string_lossy().to_string())
 }
 
 /// Trainer root: persisted override (config `trainer_root`) else
@@ -847,7 +847,7 @@ fn apply_trainer_cache_env(cmd: &mut Command, root: &Path, customized: bool) {
 /// Unlike the Hugging Face and torch caches, pip's cache is worth nothing once
 /// the setup is through: it holds the wheels that are now installed in the
 /// venv, torch alone about 2.5 GB. Left at pip's OS default it stayed behind
-/// in the user's profile for good, even after LU was removed (purple test
+/// in the user's profile for good, even after PNY was removed (purple test
 /// 3.1.7, F3: 2.8 GB in `%LOCALAPPDATA%\pip\cache`). So the two setup pip
 /// calls write here, whatever the root, and [`clear_setup_pip_cache`] empties
 /// it once the setup has been proven to load. A failed setup keeps it, so the
@@ -904,9 +904,9 @@ fn repo_dir(root: &Path) -> PathBuf {
     root.join("musubi-tuner")
 }
 
-/// A line LU itself says about the setup or a run. It also goes to the log
+/// A line PNY itself says about the setup or a run. It also goes to the log
 /// file: C31 (Discord, 03.11.2026) sent a log that ended at "character
-/// trainer install start", because every later step, the Python LU picked
+/// trainer install start", because every later step, the Python PNY picked
 /// and the final error lived only in this in-memory list.
 fn push_log(state: &Arc<Mutex<crate::state::InstallState>>, msg: &str) {
     info!("trainer: {msg}");
@@ -1050,12 +1050,12 @@ pub(crate) fn active_comfy_dir(state: &AppState) -> Option<PathBuf> {
 /// (Tesla P100 has no display output, so a Windows box built around one
 /// commonly has a second card for the screen), but that is a plausible read
 /// of the report, not a measurement; see the question drafted in
-/// `lu-301/bau/trainer.md`.
+/// `pny-301/bau/trainer.md`.
 ///
 /// C31 (Discord, 03.11.2026, Windows): `PYTHONHOME` and `PYTHONPATH` are
-/// dropped on Windows, the way LU's own Python (`private_python`) already
-/// does. A `PYTHONHOME` left on a removed Python, or one LU still carries
-/// from before the user changed it, makes every Python LU starts die with
+/// dropped on Windows, the way PNY's own Python (`private_python`) already
+/// does. A `PYTHONHOME` left on a removed Python, or one PNY still carries
+/// from before the user changed it, makes every Python PNY starts die with
 /// "init_fs_encoding" and exit code 1, while the same Python runs fine in a
 /// new cmd window. The trainer then found "none that starts" on a machine
 /// with 3.11 and 3.12. Trainer children only: ComfyUI keeps its own rules.
@@ -1071,7 +1071,7 @@ fn trainer_child_env(cmd: &mut Command) {
 /// why it did not answer. Until C31 this was `python::python_version_and_arch`
 /// (and `python_version` off Windows); now it is asked with `trainer_child_env`, and a failure keeps its exit code and
 /// stderr: before C31 a Python that did not start was dropped without a
-/// line, so "this machine has none that starts" never said which Pythons LU
+/// line, so "this machine has none that starts" never said which Pythons PNY
 /// had tried or why they failed. `arch_ok` is always true off Windows, where
 /// the trainer does not check the architecture.
 fn trainer_python_probe(exe: &str) -> Result<(String, bool), String> {
@@ -1120,7 +1120,7 @@ pub(crate) fn probe_failure_detail(code: Option<i32>, stderr: &str) -> String {
     }
 }
 
-/// One line when LU itself carries `PYTHONHOME` or `PYTHONPATH`, which
+/// One line when PNY itself carries `PYTHONHOME` or `PYTHONPATH`, which
 /// `trainer_child_env` drops for the trainer's Pythons: the log then says
 /// what was set, and that a Python failing elsewhere may be this.
 #[cfg(target_os = "windows")]
@@ -1130,7 +1130,7 @@ fn python_env_note() -> Option<String> {
         .filter_map(|k| std::env::var(k).ok().filter(|v| !v.trim().is_empty()).map(|v| format!("{k}={v}")))
         .collect();
     (!set.is_empty()).then(|| {
-        format!("LU's environment sets {}. The trainer starts its Pythons without it.", set.join(" and "))
+        format!("PNY's environment sets {}. The trainer starts its Pythons without it.", set.join(" and "))
     })
 }
 
@@ -1140,8 +1140,8 @@ fn python_env_note() -> Option<String> {
 /// torch itself installs fine and musubi then refuses the interpreter).
 ///
 /// Ticket 0004 (2026-09-05, after the same wall in August):
-/// LU built the venv from the newest Python on the machine, 3.14.6, because
-/// nothing between "which Python does LU use" and "which Python can the
+/// PNY built the venv from the newest Python on the machine, 3.14.6, because
+/// nothing between "which Python does PNY use" and "which Python can the
 /// trainer use" existed. The setup now chooses its own interpreter from this
 /// range, and a venv built from the wrong one is rebuilt, not kept.
 const TRAINER_PYTHON_MINORS: std::ops::RangeInclusive<u32> = 10..=12;
@@ -1160,7 +1160,7 @@ pub(crate) fn trainer_supports_python(version: &str) -> bool {
 }
 
 /// Which interpreter builds the trainer venv, from `(path, version)` pairs
-/// with LU's default first. The default wins when it fits, so a working
+/// with PNY's default first. The default wins when it fits, so a working
 /// environment is never rebuilt just because a newer Python appeared; otherwise
 /// the newest supported one. None when nothing on the list fits.
 pub(crate) fn choose_trainer_python(candidates: &[(String, String)]) -> Option<(String, String)> {
@@ -1286,7 +1286,7 @@ fn amd_uncovered_linux_refusal(names: &[&str]) -> String {
         "{} Training on the processor is not a way out either: a LoRA run would take days \
          there, and the 8 bit optimizer the trainer uses has only ever been proven on CUDA. \
          So this machine needs an NVIDIA card, or an AMD card the ROCm wheels carry kernels \
-         for, to train. Everything else in LU keeps running on your card, and nothing was \
+         for, to train. Everything else in PNY keeps running on your card, and nothing was \
          downloaded.",
         crate::commands::torch_wheels::AMD_UNCOVERED_GFX_FACT,
     );
@@ -1305,7 +1305,7 @@ fn amd_uncovered_linux_refusal(names: &[&str]) -> String {
 /// channels, which have moved on, and it said there was no Windows ROCm PyTorch
 /// at all. The first half is stale, the second half is wrong: the round 12
 /// research found AMD publishing win_amd64 ROCm wheels from its own indexes,
-/// and LU's ComfyUI installer uses one of them since 6d5dc61e. A customer who
+/// and PNY's ComfyUI installer uses one of them since 6d5dc61e. A customer who
 /// reads ComfyUI's README finds that channel in a minute, so a refusal that
 /// denies it exists loses the whole answer. What is still true is the reason
 /// the TRAINER does not go there.
@@ -1315,11 +1315,11 @@ fn amd_no_trainer_wheels_note(os: &str) -> String {
                 wheel in the rocm7.2, rocm7.1 and rocm6.4 channels is a Linux wheel).";
     let tail = "ZLUDA does not close the gap either, it stands in for the CUDA runtime and \
                 not for the CUDA PyTorch build. So this machine needs an NVIDIA card or \
-                Linux with ROCm to train. Everything else in LU keeps running on your AMD \
+                Linux with ROCm to train. Everything else in PNY keeps running on your AMD \
                 card, and nothing was downloaded.";
     if os == "windows" {
         format!(
-            "{head} AMD publishes its own Windows ROCm wheels, and LU installs those for \
+            "{head} AMD publishes its own Windows ROCm wheels, and PNY installs those for \
              ComfyUI on the RDNA 3, 3.5 and 4 cards AMD publishes them for, but the trainer \
              does not use them: the training step runs an 8 bit optimizer that exists as a \
              CUDA build only, so the environment would install and then stop at exactly \
@@ -1376,9 +1376,9 @@ pub(crate) struct TrainerGpuChoice {
 /// `CUDA_DEVICE_ORDER=PCI_BUS_ID` sorts fastest-first, and a user's RTX
 /// 3090 Ti and RTX 3050 share compute capability 8.6, so the heuristic
 /// tie-breaks on something neither promised nor measured -- and (b) silently
-/// overrides both LU's own Hardware-tab GPU picker (`gpu.rs::GpuSelection`,
+/// overrides both PNY's own Hardware-tab GPU picker (`gpu.rs::GpuSelection`,
 /// already wired into Ollama and ComfyUI via `apply_gpu_env`) and a
-/// `CUDA_VISIBLE_DEVICES` the user set outside LU on purpose.
+/// `CUDA_VISIBLE_DEVICES` the user set outside PNY on purpose.
 ///
 /// Order: the Hardware tab's own pick first (narrowed to its highest-memory
 /// entry if the user selected more than one card there); failing that, a
@@ -1405,7 +1405,7 @@ pub(crate) fn choose_trainer_gpu(
     }
     if let Some(existing) = existing_cuda_visible_devices {
         // Tokens may be plain indices OR `GPU-<uuid>` forms -- a user who set
-        // this themselves outside LU is just as entitled to the UUID form
+        // this themselves outside PNY is just as entitled to the UUID form
         // this module now prefers internally (GPU-UUID Nachzug, review
         // 2026-09-18 Runde 2). Try a uuid match per token first, then a
         // numeric index, so either spelling of the user's own choice is
@@ -1518,7 +1518,7 @@ fn torch_installed(root: &Path) -> bool {
 /// torch, until pip has finished. A cancel, a crash or a closed app in between
 /// leaves files that pass `torch_installed` and do not work, and only this
 /// marker still says so after a restart.
-const SETUP_UNFINISHED_MARKER: &str = ".lu-setup-unfinished";
+const SETUP_UNFINISHED_MARKER: &str = ".pny-setup-unfinished";
 
 fn setup_was_interrupted(root: &Path) -> bool {
     root.join(SETUP_UNFINISHED_MARKER).exists()
@@ -1591,7 +1591,7 @@ fn installed_dist_version(root: &Path, dist: &str) -> Option<String> {
 }
 
 /// A torch version without a local tag is PyPI's build, not one of the
-/// channels LU installs from (they all tag theirs, `+cu121`, `+cu128`,
+/// channels PNY installs from (they all tag theirs, `+cu121`, `+cu128`,
 /// `+rocm6.4`). See `torch_needs_replacing`.
 pub(crate) fn torch_is_off_channel(version: Option<&str>) -> bool {
     version.is_some_and(|v| !v.contains('+'))
@@ -1600,7 +1600,7 @@ pub(crate) fn torch_is_off_channel(version: Option<&str>) -> bool {
 /// Exact pins for the trainer package step that musubi-tuner v0.3.4 leaves
 /// open. bitsandbytes is the one that broke (A138): 0.51.0 came out on
 /// 11.12.2026 18:34Z, wants torch>=2.6, and the cu121 channel ends at 2.5.1,
-/// so pip swapped LU's CUDA torch for PyPI's and the trainer lost the card.
+/// so pip swapped PNY's CUDA torch for PyPI's and the trainer lost the card.
 /// 0.50.2 is the release every working trainer ran on since 27.08.2026 (and
 /// the one the abliterate tool pins). Raise it only together with a measured
 /// run on cu121 and cu128.
@@ -1611,7 +1611,7 @@ const TRAINER_PINS: &[&str] = &["bitsandbytes==0.50.2"];
 /// torch held, no package can pull another torch in again; pip has to find a
 /// version of it that fits, or stop with a conflict that names it.
 pub(crate) fn trainer_constraints(torch: Option<&str>, torchvision: Option<&str>) -> String {
-    let mut out = String::from("# Written by LU before each install of the trainer package.\n");
+    let mut out = String::from("# Written by PNY before each install of the trainer package.\n");
     if let Some(v) = torch {
         out.push_str(&format!("torch=={v}\n"));
     }
@@ -1625,7 +1625,7 @@ pub(crate) fn trainer_constraints(torch: Option<&str>, torchvision: Option<&str>
     out
 }
 
-const TRAINER_CONSTRAINTS_FILE: &str = ".lu-trainer-constraints.txt";
+const TRAINER_CONSTRAINTS_FILE: &str = ".pny-trainer-constraints.txt";
 
 /// Whether pip has to replace the torch that is there.
 ///
@@ -1636,7 +1636,7 @@ const TRAINER_CONSTRAINTS_FILE: &str = ".lu-trainer-constraints.txt";
 /// channel this card needs are the three cases that really need it.
 ///
 /// A fourth case since A138 (11.12.2026): a torch without a `+cu…`/`+rocm…`
-/// tag did not come from any channel LU installs from. It is PyPI's build,
+/// tag did not come from any channel PNY installs from. It is PyPI's build,
 /// pulled in when a later package wanted a newer torch, and on Windows that
 /// build is CPU only. It is replaced on every card, not only on Blackwell,
 /// so the Set up button heals such a venv as well as a repair does.
@@ -1861,7 +1861,7 @@ fn python_version_next_step() -> String {
                 let arch = if arch_ok { "64-bit x86" } else { "not 64-bit x86, no PyTorch wheel exists for it" };
                 found.push(format!("Python {v} at {p} ({arch})"));
             }
-            Err(why) => found.push(format!("Python at {p} (does not start from LU: {why})")),
+            Err(why) => found.push(format!("Python at {p} (does not start from PNY: {why})")),
         }
     }
     let have = if found.is_empty() {
@@ -1870,7 +1870,7 @@ fn python_version_next_step() -> String {
         found.join(", ")
     };
     format!(
-        "The Python in the trainer environment is one the trainer cannot use (it needs {TRAINER_PYTHON_RANGE}). This machine has: {have}. Press Set up trainer in Character Studio: the setup looks for a matching Python on this machine on its own, sets up LU's own Python 3.12 when there is none, and rebuilds the environment with it."
+        "The Python in the trainer environment is one the trainer cannot use (it needs {TRAINER_PYTHON_RANGE}). This machine has: {have}. Press Set up trainer in Character Studio: the setup looks for a matching Python on this machine on its own, sets up PNY's own Python 3.12 when there is none, and rebuilds the environment with it."
     )
 }
 
@@ -1929,7 +1929,7 @@ pub(crate) fn repair_failed_message(after: &Preflight, tail: &str) -> String {
 /// tail. `no_trainer_python_message` is the first such case, and it points at
 /// python.org rather than at the button every other failure here names.
 fn already_explained(err: &str) -> bool {
-    err.contains("LU finds it on its own")
+    err.contains("PNY finds it on its own")
         // The room check answers before a byte is downloaded and names the
         // drive; wrapping it would add "check that you are online" on top.
         || err.contains("before anything is downloaded")
@@ -2059,7 +2059,7 @@ fn preflight_verdict(exit_ok: bool, stdout: &str, stderr: &str, gpu: Option<&str
 /// non-zero exit (with the last stderr lines) or on cancel.
 /// Whether a child's own lines go into the log the note under the button
 /// reads. winget prints in the language of the Windows it runs on, and on
-/// the box the note read "Download läuft ..." in an English app while LU
+/// the box the note read "Download läuft ..." in an English app while PNY
 /// fetched Python 3.12 (06.09.2026). Quiet keeps the tail for the failure
 /// message and lets the caller narrate in English.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -2108,7 +2108,7 @@ fn run_quiet(
     run_child(cmd, label, run, cancel, pid_slot, Echo::Quiet, None)
 }
 
-/// winget as LU runs it: silent, both agreements accepted so it never waits
+/// winget as PNY runs it: silent, both agreements accepted so it never waits
 /// for a keypress inside our thread, and quiet (see Echo). A per user package
 /// takes `--scope user` and needs no elevation; a machine wide one (the Visual
 /// C++ runtime) is left without a scope, its installer asks Windows for
@@ -2494,7 +2494,7 @@ pub fn install_character_trainer(
     let root = trainer_root(&app);
     // An empty or unusable default Python is no longer a reason to stop here:
     // trainer_base_python surveys the machine and, when nothing fits, sets up
-    // LU's own Python 3.12 itself. The old guard sent the customer to Settings for the one case
+    // PNY's own Python 3.12 itself. The old guard sent the customer to Settings for the one case
     // the setup can now handle on its own.
     let python_bin = state.python_bin.lock().unwrap().clone();
 
@@ -2589,8 +2589,8 @@ pub(crate) fn venv_create_args(action: VenvAction) -> &'static [&'static str] {
 }
 
 /// Why we are stopping when no Python on this machine can build the trainer
-/// venv and LU has no Python of its own for this system either (an Intel
-/// Mac, an ARM machine; everywhere else LU sets up its own 3.12 instead, see
+/// venv and PNY has no Python of its own for this system either (an Intel
+/// Mac, an ARM machine; everywhere else PNY sets up its own 3.12 instead, see
 /// `trainer_base_python`). `found` is every version that runs here, so the
 /// sentence can say what IS installed instead of asking the customer to
 /// guess. Settings > Install Python is deliberately not the pointer: it
@@ -2599,7 +2599,7 @@ pub(crate) fn venv_create_args(action: VenvAction) -> &'static [&'static str] {
 /// `already_explained` looks for.
 ///
 /// K4, 2026-09-18: `found` used to be versions alone, so the message named
-/// what version was on the machine but not where LU looked or which install
+/// what version was on the machine but not where PNY looked or which install
 /// it was reading. a user's rebuild loop (see `trainer_python_probe`)
 /// is exactly the case where two Pythons report the same version and only
 /// one of them is real; the path is what lets the customer, or us reading a
@@ -2620,7 +2620,7 @@ pub(crate) fn no_trainer_python_message(found: &[(String, String)], os: &str) ->
         _ => "Install it with your package manager (python3.12 on Debian, Ubuntu and Fedora, python312 from the AUR on Arch)",
     };
     format!(
-        "The trainer needs Python {TRAINER_PYTHON_RANGE} and this machine has {have}. {get}, then press Set up trainer in Character Studio. LU finds it on its own."
+        "The trainer needs Python {TRAINER_PYTHON_RANGE} and this machine has {have}. {get}, then press Set up trainer in Character Studio. PNY finds it on its own."
     )
 }
 
@@ -2630,10 +2630,10 @@ fn trainer_accepts(version: (u32, u32)) -> bool {
 }
 
 /// The interpreter that builds `<root>/venv`, decided before a clone and 2.5
-/// GB of wheels. LU's default first, then every other Python on the machine,
-/// each asked for its version. When none fits, LU's own Python 3.12, the
+/// GB of wheels. PNY's default first, then every other Python on the machine,
+/// each asked for its version. When none fits, PNY's own Python 3.12, the
 /// same one ComfyUI falls back to, through the same function
-/// (`base_python::machine_or_own`): downloaded once into LU's data folder,
+/// (`base_python::machine_or_own`): downloaded once into PNY's data folder,
 /// on every system the pin carries, without administrator rights. Until
 /// 3.0.7 this was a winget install of Python.Python.3.12, on Windows only.
 fn trainer_base_python(
@@ -2664,7 +2664,7 @@ fn trainer_base_python(
                     state,
                     &format!("Skipping {p} (Python {v}): not a 64-bit x86 build, the trainer's PyTorch wheels do not exist for it."),
                 ),
-                Err(why) => push_log(state, &format!("Skipping {p}: it did not start from LU ({why}).")),
+                Err(why) => push_log(state, &format!("Skipping {p}: it did not start from PNY ({why}).")),
             }
         }
         seen
@@ -2679,7 +2679,7 @@ fn trainer_base_python(
     let machine = choose_trainer_python(&found);
     if machine.is_none() && crate::private_python::version_here().is_some_and(trainer_accepts) {
         set_status(state, status_kind, &format!(
-            "Setting up LU's own Python 3.12 for the trainer (this machine has {}, the trainer needs {TRAINER_PYTHON_RANGE}). The Pythons already installed stay as they are...",
+            "Setting up PNY's own Python 3.12 for the trainer (this machine has {}, the trainer needs {TRAINER_PYTHON_RANGE}). The Pythons already installed stay as they are...",
             if found.is_empty() {
                 "none that starts".to_string()
             } else {
@@ -2699,7 +2699,7 @@ fn trainer_base_python(
     let version = match machine {
         Some((_, v)) => v,
         None => own_version(&path)
-            .ok_or_else(|| format!("LU's own Python at {path} did not start. A security program may be blocking it: allow LU's folder, then press Set up trainer in Character Studio."))?,
+            .ok_or_else(|| format!("PNY's own Python at {path} did not start. A security program may be blocking it: allow PNY's folder, then press Set up trainer in Character Studio."))?,
     };
     if path != python_bin {
         let default = found
@@ -2707,19 +2707,19 @@ fn trainer_base_python(
             .filter(|(p, _)| p == python_bin)
             .map_or("none".to_string(), |(_, v)| v.clone());
         push_log(state, &format!(
-            "Building the trainer environment with Python {version} at {path}: the trainer needs {TRAINER_PYTHON_RANGE}, and LU's default Python here is {default}."
+            "Building the trainer environment with Python {version} at {path}: the trainer needs {TRAINER_PYTHON_RANGE}, and PNY's default Python here is {default}."
         ));
     }
     Ok((path, version))
 }
 
 fn musubi_source_marker(root: &Path) -> PathBuf {
-    repo_dir(root).join(".lu-source")
+    repo_dir(root).join(".pny-source")
 }
 
 /// The trainer source is there and is the pinned tag: either the archive this
 /// version unpacks (marker file carrying the tag) or a git checkout from an
-/// older LU, which is kept as it is.
+/// older PNY, which is kept as it is.
 pub(crate) fn musubi_source_present(root: &Path) -> bool {
     let repo = repo_dir(root);
     if !repo.join("src").join("musubi_tuner").exists() {
@@ -3226,7 +3226,7 @@ fn probe_trainer_env(root: &Path, vpy: &Path, gpu: Option<&str>, device: Option<
 /// the floor itself: compute capability 8.0, Ampere, the generation bf16
 /// tensor cores start at.
 ///
-/// This is currently a Z-Image-specific floor, not a general LU one: this
+/// This is currently a Z-Image-specific floor, not a general PNY one: this
 /// trainer drives exactly one local model (`zimage_train_network.py`, see
 /// `training_command`), so one constant is enough today. A second local
 /// trainer with its own dtype requirements would need its own floor, not a
@@ -3314,7 +3314,7 @@ fn provision_trainer_env(
     let wheel_note = format!("{wheel_note} (wheel index: {torch_index})");
 
     // Decided second, for the same reason: the interpreter the venv is built
-    // from must be one the wheels and musubi accept, and LU's default Python
+    // from must be one the wheels and musubi accept, and PNY's default Python
     // is whatever is newest on the machine.
     let (python_bin, base_version) = trainer_base_python(python_bin, state, status_kind, cancel)?;
     let python_bin = python_bin.as_str();
@@ -3366,7 +3366,7 @@ fn provision_trainer_env(
         (None, true)
     } else {
         // Asked the way the trainer starts it (C31): a venv that only fails
-        // under LU's PYTHONHOME is not dead and must not be rebuilt for it.
+        // under PNY's PYTHONHOME is not dead and must not be rebuilt for it.
         match trainer_python_probe(&vpy_path.to_string_lossy()) {
             Ok((v, ok)) => (Some(v), ok),
             Err(_) => (None, true),
@@ -3496,7 +3496,7 @@ fn provision_trainer_env(
             match winget_install("Microsoft.VCRedist.2015+.x64", false, state, cancel, pid_slot) {
                 Ok(()) => push_log(state, "The Visual C++ runtime is installed."),
                 Err(e) if e == "cancelled" => return Err(e),
-                Err(e) => push_log(state, &format!("LU could not install the Visual C++ runtime: {}", useful_tail(&e))),
+                Err(e) => push_log(state, &format!("PNY could not install the Visual C++ runtime: {}", useful_tail(&e))),
             }
             match probe_trainer_env(root, &venv_exe, gpu, device, "after the runtime install").verdict {
                 Preflight::TorchBroken(again) => tail = again,
@@ -3810,7 +3810,7 @@ struct TrainStep<'a> {
 ///
 /// `accelerate launch` with no `--num_processes` sets `num_processes =
 /// torch.cuda.device_count()` and turns multi-GPU on by itself as soon as that
-/// is more than one. A second card therefore silently swapped LU's one-card
+/// is more than one. A second card therefore silently swapped PNY's one-card
 /// recipe onto torch's elastic launcher, which opens a rendezvous TCPStore,
 /// and the Windows wheels carry no libuv. That store is built from rendezvous
 /// parameters and never reads the USE_LIBUV environment variable, so no
@@ -4157,7 +4157,7 @@ fn start_character_training_blocking(
             )
         };
         let mut short = ram_short();
-        // ComfyUI keeps its models in RAM as well. LU asks it to let go
+        // ComfyUI keeps its models in RAM as well. PNY asks it to let go
         // before it refuses, and gives it a few seconds.
         if let (true, Ok(target)) = (short.is_some(), &comfy_vram_target) {
             if crate::commands::process::free_comfyui_memory_at(target).released() {
@@ -4244,7 +4244,7 @@ fn start_character_training_blocking(
                     push_log(&run, "Freed ComfyUI's cached models to make room for training.");
                 } else if let Some((target, why)) = outcome.not_responsible() {
                     // Used to be a silent `false`. On a 12 GB card the user is
-                    // about to hit CUDA OOM, and "LU could not ask" is the one
+                    // about to hit CUDA OOM, and "PNY could not ask" is the one
                     // sentence that explains it.
                     push_log(
                         &run,
@@ -4408,7 +4408,7 @@ mod tests {
     /// folder, and a base model downloaded there is found for the next run.
     #[test]
     fn training_reads_and_writes_the_configured_folders() {
-        let root = std::env::temp_dir().join(format!("lu-train-183-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("pny-train-183-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let comfy = root.join("ComfyUI");
         let shared = root.join("shared");
@@ -4433,11 +4433,11 @@ mod tests {
 
     /// Discord 25.10.2026 (Comfy Desktop): the base files sat in a folder the
     /// running ComfyUI scans and the downloader writes to, outside
-    /// `<ComfyUI>/models` and outside any config LU reads. The panel called all
+    /// `<ComfyUI>/models` and outside any config PNY reads. The panel called all
     /// three missing and the download answered "exists" for each.
     #[test]
     fn base_files_in_a_folder_the_running_comfyui_reports_are_found() {
-        let root = std::env::temp_dir().join(format!("lu-train-engine-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("pny-train-engine-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let comfy = root.join("ComfyUI-Installs").join("ComfyUI").join("ComfyUI");
         let shared = root.join("shared-models");
@@ -4445,7 +4445,7 @@ mod tests {
         std::fs::create_dir_all(shared.join("text_encoders")).unwrap();
         std::fs::write(shared.join("text_encoders").join("qwen_3_4b.safetensors"), b"x").unwrap();
         let trainer_root = root.join("trainer");
-        // What LU knew before: nothing in the instance folder, no config.
+        // What PNY knew before: nothing in the instance folder, no config.
         assert_eq!(super::resolve_base_file(&trainer_root, Some(&comfy), None, super::TE_CANDIDATES, "text_encoders"), None);
         let engine = crate::commands::comfy_folders::ComfyFolders::parse(&serde_json::json!({
             "text_encoders": [
@@ -4623,7 +4623,7 @@ mod tests {
         // at them, and the sentence names the trainer rather than ComfyUI.
         assert!(why(RX_6700).contains("HSA_OVERRIDE_GFX_VERSION=10.3.0"));
         assert!(why(RX_6700).contains("before starting the trainer"));
-        assert!(why(RX_6700).contains("LU does not do that for you"));
+        assert!(why(RX_6700).contains("PNY does not do that for you"));
         // RDNA 1 has no neighbour and must not be sent chasing one.
         assert!(!why(RX_5700).contains("HSA_OVERRIDE"));
     }
@@ -4911,7 +4911,7 @@ mod tests {
     fn env_is_not_ready_until_the_trainer_package_is_there_too() {
         use super::{musubi_installed, torch_installed};
         use std::fs;
-        let root = std::env::temp_dir().join(format!("lu-trainer-musubi-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("pny-trainer-musubi-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         let sp = root.join("venv").join("Lib").join("site-packages");
         fs::create_dir_all(&sp).unwrap();
@@ -4928,7 +4928,7 @@ mod tests {
         fs::create_dir_all(sp.join("musubi_tuner-0.1.0.dist-info")).unwrap();
         assert!(musubi_installed(&root));
 
-        let root2 = std::env::temp_dir().join(format!("lu-trainer-musubi-pth-{}", std::process::id()));
+        let root2 = std::env::temp_dir().join(format!("pny-trainer-musubi-pth-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root2);
         let sp2 = root2.join("venv").join("lib").join("python3.11").join("site-packages");
         fs::create_dir_all(&sp2).unwrap();
@@ -4944,7 +4944,7 @@ mod tests {
     fn a_half_install_is_not_ready_until_torch_lands() {
         use super::torch_installed;
         use std::fs;
-        let root = std::env::temp_dir().join(format!("lu-trainer-torch-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("pny-trainer-torch-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
 
         // venv exists, torch does not: the case.
@@ -4959,7 +4959,7 @@ mod tests {
         assert!(torch_installed(&root));
 
         // windows layout on its own
-        let root2 = std::env::temp_dir().join(format!("lu-trainer-torch-win-{}", std::process::id()));
+        let root2 = std::env::temp_dir().join(format!("pny-trainer-torch-win-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root2);
         let win_torch = root2.join("venv").join("Lib").join("site-packages").join("torch");
         fs::create_dir_all(&win_torch).unwrap();
@@ -5228,10 +5228,10 @@ mod tests {
 
     #[test]
     fn a_leading_tilde_is_never_accepted() {
-        assert!(super::starts_with_tilde("~/LU-Trainer"));
+        assert!(super::starts_with_tilde("~/PNY-Trainer"));
         assert!(super::starts_with_tilde("~"));
-        assert!(!super::starts_with_tilde("/home/alex/LU-Trainer"), "an absolute path must not be flagged");
-        assert!(!super::starts_with_tilde("D:\\LU-Trainer"), "a drive path must not be flagged");
+        assert!(!super::starts_with_tilde("/home/alex/PNY-Trainer"), "an absolute path must not be flagged");
+        assert!(!super::starts_with_tilde("D:\\PNY-Trainer"), "a drive path must not be flagged");
     }
 
     /// BLOCKER 1: the field's own example must be an absolute path on every
@@ -5246,7 +5246,7 @@ mod tests {
     /// named `~`) cannot happen any more.
     #[test]
     fn validate_trainer_root_candidate_rejects_a_leading_tilde() {
-        let err = super::validate_trainer_root_candidate("~/LU-Trainer").expect_err("a tilde must be refused");
+        let err = super::validate_trainer_root_candidate("~/PNY-Trainer").expect_err("a tilde must be refused");
         assert!(err.contains('~'), "the message must name the actual problem: {err}");
         assert!(!Path::new("~").exists(), "no literal ~ folder must have been created");
     }
@@ -5255,7 +5255,7 @@ mod tests {
     /// resolved against the process's current directory.
     #[test]
     fn validate_trainer_root_candidate_rejects_a_relative_path() {
-        let err = super::validate_trainer_root_candidate("LU-Trainer").expect_err("a relative path must be refused");
+        let err = super::validate_trainer_root_candidate("PNY-Trainer").expect_err("a relative path must be refused");
         assert!(err.contains("absolute"), "the message must say why: {err}");
     }
 
@@ -5264,7 +5264,7 @@ mod tests {
     /// function used to prove writability is cleaned up again.
     #[test]
     fn validate_trainer_root_candidate_accepts_a_real_absolute_folder() {
-        let root = std::env::temp_dir().join(format!("lu-trainer-validate-ok-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("pny-trainer-validate-ok-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         // Room is given, not measured: a build machine with a nearly full
         // drive refused this folder for a reason the test is not about.
@@ -5273,7 +5273,7 @@ mod tests {
             .expect("a real, writable folder must be accepted");
         assert_eq!(accepted, root);
         assert!(root.is_dir(), "the folder must exist after validation");
-        assert!(!root.join(".lu-write-check").exists(), "the write probe must be cleaned up, not left behind");
+        assert!(!root.join(".pny-write-check").exists(), "the write probe must be cleaned up, not left behind");
         fs::remove_dir_all(&root).unwrap();
     }
 
@@ -5281,7 +5281,7 @@ mod tests {
     /// rejection leaves no empty folder behind.
     #[test]
     fn validate_trainer_root_candidate_refuses_a_full_drive_and_creates_nothing() {
-        let root = std::env::temp_dir().join(format!("lu-trainer-validate-full-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("pny-trainer-validate-full-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         let full = |_: &Path| Some(1024 * 1024 * 1024);
         let err = super::validate_trainer_root_candidate_with(&root.to_string_lossy(), full)
@@ -5296,7 +5296,7 @@ mod tests {
     /// instead of silently writing the probe next to an unrelated file.
     #[test]
     fn validate_trainer_root_candidate_rejects_a_path_that_is_already_a_file() {
-        let file = std::env::temp_dir().join(format!("lu-trainer-validate-file-{}", std::process::id()));
+        let file = std::env::temp_dir().join(format!("pny-trainer-validate-file-{}", std::process::id()));
         fs::write(&file, b"not a folder").unwrap();
         let err = super::validate_trainer_root_candidate(&file.to_string_lossy());
         assert!(err.is_err(), "a path that is already a file must be refused, not treated as an installable folder");
@@ -5313,14 +5313,14 @@ mod tests {
     /// The paths are the ones the platform reading this actually has. The
     /// suggestion is built with `Path::join`, so it carries the separator of
     /// the platform it was built on, and a Unix-shaped literal claimed a
-    /// mixed `E:/...\LU-Trainer` was wrong when Windows had written the only
+    /// mixed `E:/...\PNY-Trainer` was wrong when Windows had written the only
     /// correct answer it could.
     #[test]
     fn suggested_trainer_root_proposes_a_sibling_of_comfyui_when_the_drive_really_differs() {
         let (comfy, default_root, expected) = if cfg!(windows) {
-            ("E:\\ComfyUI", "C:\\AppData\\musubi", "E:\\LU-Trainer")
+            ("E:\\ComfyUI", "C:\\AppData\\musubi", "E:\\PNY-Trainer")
         } else {
-            ("/mnt/e/ComfyUI", "/mnt/c/AppData/musubi", "/mnt/e/LU-Trainer")
+            ("/mnt/e/ComfyUI", "/mnt/c/AppData/musubi", "/mnt/e/PNY-Trainer")
         };
         let suggestion = super::suggested_trainer_root_with(
             Some(Path::new(comfy)),
@@ -5400,7 +5400,7 @@ mod tests {
     #[test]
     #[cfg(unix)]
     fn suggested_trainer_root_real_same_drive_check_suppresses_a_same_drive_suggestion() {
-        let base = std::env::temp_dir().join(format!("lu-trainer-same-drive-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("pny-trainer-same-drive-{}", std::process::id()));
         let comfy = base.join("ComfyUI");
         let default_root = base.join("AppData").join("musubi");
         fs::create_dir_all(&comfy).unwrap();
@@ -5419,13 +5419,13 @@ mod tests {
     #[cfg(windows)]
     fn suggested_trainer_root_real_same_drive_check_on_windows() {
         let comfy_same = Path::new(r"C:\ComfyUI");
-        let default_root = Path::new(r"C:\Users\kunde\AppData\Roaming\lu\musubi");
+        let default_root = Path::new(r"C:\Users\kunde\AppData\Roaming\pny\musubi");
         assert_eq!(super::suggested_trainer_root(Some(comfy_same), default_root), None);
 
         let comfy_other = Path::new(r"E:\ComfyUI");
         assert_eq!(
             super::suggested_trainer_root(Some(comfy_other), default_root),
-            Some(r"E:\LU-Trainer".to_string())
+            Some(r"E:\PNY-Trainer".to_string())
         );
 
         // Case must not matter: lowercase drive letter, same drive as above.
@@ -5444,7 +5444,7 @@ mod tests {
         let comfy_unc = Path::new(r"\\nas\media\ComfyUI");
         assert_eq!(
             super::suggested_trainer_root(Some(comfy_unc), default_root),
-            Some(r"\\nas\media\LU-Trainer".to_string())
+            Some(r"\\nas\media\PNY-Trainer".to_string())
         );
     }
 
@@ -5669,7 +5669,7 @@ mod tests {
     }
 
     /// GPU-UUID Nachzug: a user who set `CUDA_VISIBLE_DEVICES` to a
-    /// `GPU-<uuid>` themselves (outside LU) is honoured exactly the same as
+    /// `GPU-<uuid>` themselves (outside PNY) is honoured exactly the same as
     /// one who used a plain index -- the uuid form is not a second, unread
     /// spelling.
     #[test]
@@ -5939,7 +5939,7 @@ mod tests {
     fn a_second_photo_never_overwrites_the_first() {
         use super::free_stem;
         use std::fs;
-        let dir = std::env::temp_dir().join(format!("lu-trainer-stem-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-trainer-stem-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
 
@@ -6051,7 +6051,7 @@ mod shutdown_tests {
 
     // ── ticket 0004: the venv from the wrong Python ─────────
     //
-    // His machine has Python 3.14.6 and nothing older. LU used it for the
+    // His machine has Python 3.14.6 and nothing older. PNY used it for the
     // venv, torch from cu128 installed fine, and step 4 died on "Package
     // 'musubi-tuner' requires a different Python: 3.14.6 not in
     // '<3.13,>=3.10'", which 2.6.7 reported as "check that you are online".
@@ -6104,7 +6104,7 @@ mod shutdown_tests {
     fn the_setup_keeps_lus_python_when_it_fits_and_otherwise_takes_the_newest_that_does() {
         use super::choose_trainer_python;
         let pair = |p: &str, v: &str| (p.to_string(), v.to_string());
-        // LU's default fits: kept, even though a newer supported one exists,
+        // PNY's default fits: kept, even though a newer supported one exists,
         // so a working venv is never rebuilt because a Python appeared.
         let got = choose_trainer_python(&[pair("C:\\py311", "3.11.7"), pair("C:\\py312", "3.12.1")]);
         assert_eq!(got, Some(pair("C:\\py311", "3.11.7")));
@@ -6132,7 +6132,7 @@ mod shutdown_tests {
         // K4: the path is what tells two same-version Pythons apart.
         assert!(win.contains("at C:\\Python314\\python.exe"), "{win}");
         assert!(win.contains("python.org/downloads/windows"), "{win}");
-        // Since 3.0.7 LU sets up its own Python instead of running winget;
+        // Since 3.0.7 PNY sets up its own Python instead of running winget;
         // this sentence is only reached where it has none for the system.
         assert!(!win.contains("winget"), "{win}");
         assert!(win.contains("Set up trainer"), "{win}");
@@ -6163,7 +6163,7 @@ mod shutdown_tests {
 
     /// The probe directory is per-process now (`test_dir` puts the pid and the
     /// thread id in the name and sweeps up on `Drop`). It used to be the FIXED
-    /// `<temp>/lu-trainer-venv-probe/python-not-an-interpreter`, deleted at the
+    /// `<temp>/pny-trainer-venv-probe/python-not-an-interpreter`, deleted at the
     /// end of the test — so a concurrent copy of this binary removed the file
     /// between this copy's `write` and its `exists`. Measured on 01.09.2026
     /// under six concurrent copies of the suite, ten rounds: 1 of 60 runs, and
@@ -6616,7 +6616,7 @@ mod journey_tests {
         assert!(musubi_source_present(&dir), "the archive of this tag");
         fs::remove_file(musubi_source_marker(&dir)).unwrap();
         fs::create_dir_all(repo_dir(&dir).join(".git")).unwrap();
-        assert!(musubi_source_present(&dir), "a git checkout from an older LU is kept");
+        assert!(musubi_source_present(&dir), "a git checkout from an older PNY is kept");
         fs::remove_dir_all(&pkg).unwrap();
         assert!(!musubi_source_present(&dir), "a checkout without the package is not usable");
     }
@@ -6734,7 +6734,7 @@ mod journey_tests {
         assert!(at("preset = TrainPreset::LowVram;") < check, "the need depends on the preset that really runs");
         let asks_comfy = check + run[check..].find("free_comfyui_memory_at(").expect("ComfyUI is asked before the refusal");
         let refuses = check + run[check..].find("short.filter(").expect("the refusal");
-        assert!(asks_comfy < refuses, "ComfyUI lets go before LU refuses");
+        assert!(asks_comfy < refuses, "ComfyUI lets go before PNY refuses");
         assert!(refuses < at("Step 1/4: Caching image latents"), "nothing is cached before the check");
     }
 
@@ -6798,7 +6798,7 @@ mod journey_tests {
         assert!(body.contains("winget_install(\"Microsoft.VCRedist.2015+.x64\", false"), "the runtime is installed, not linked");
         let base = &src[src.find("fn trainer_base_python(").expect("base")..];
         let base = &base[..base.find("fn musubi_source_marker").expect("end of base")];
-        // 3.0.7: no winget for Python any more, LU's own Python through the
+        // 3.0.7: no winget for Python any more, PNY's own Python through the
         // function ComfyUI uses too, on every system the pin carries.
         assert!(base.contains("crate::commands::install::machine_or_own("), "Python comes through the shared own-Python path");
         assert!(!base.contains("winget_install(\"Python.Python.3.12\""), "the second, Windows-only way is gone");
@@ -6958,7 +6958,7 @@ mod captions_and_low_vram_tests {
     use super::*;
 
     fn temp_set(tag: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("lu-trainer-{tag}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-trainer-{tag}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         dir
     }
@@ -7371,7 +7371,7 @@ mod c31_old_pip_and_log_guard {
 
     #[test]
     fn the_lift_asks_for_pip_24_from_pypi() {
-        let line = "pip 23.1.2 from C:\\Users\\a\\AppData\\Roaming\\com.purpledoubled.locally-uncensored\\musubi\\venv\\Lib\\site-packages\\pip (python 3.11)";
+        let line = "pip 23.1.2 from C:\\Users\\a\\AppData\\Roaming\\com.purpledoubled.pny-assistant\\musubi\\venv\\Lib\\site-packages\\pip (python 3.11)";
         let args = crate::commands::install::pip_upgrade_before_torch_args(Some(line)).expect("pip 23.1.2 from Python 3.11.4 is lifted");
         assert_eq!(args.last().map(String::as_str), Some("pip>=24.0"));
         assert!(!args.iter().any(|a| a.contains("index-url")), "pip comes from PyPI: {args:?}");
@@ -7382,7 +7382,7 @@ mod c31_old_pip_and_log_guard {
     fn the_setup_steps_and_the_error_reach_the_log_file() {
         let src = include_str!("trainer.rs");
         let push = body_of(src, "fn push_log(", "\n}\n");
-        assert!(push.contains("info!("), "LU's own lines go to the log file");
+        assert!(push.contains("info!("), "PNY's own lines go to the log file");
         let status = body_of(src, "fn set_status(", "\n}\n");
         assert!(status.contains("warn!(") && status.contains("info!("), "headlines go there, an error as a warning");
         // pip, musubi and tqdm stay in the panel only.
@@ -7442,13 +7442,13 @@ mod c31_python_that_does_not_start {
         let src = include_str!("trainer.rs");
         let base = body_of(src, "fn trainer_base_python(", "\n}\n");
         assert!(base.contains("trainer_python_probe(&p)"));
-        assert!(base.contains("it did not start from LU ({why})"), "a skipped Python says why");
+        assert!(base.contains("it did not start from PNY ({why})"), "a skipped Python says why");
         assert!(!base.contains("None => {}"), "nothing is dropped without a line");
         assert!(!base.contains("python_version_and_arch"));
         let provision = body_of(src, "fn provision_trainer_env(", "\n}\n");
         assert!(provision.contains("trainer_python_probe(&vpy_path.to_string_lossy())"), "the venv check too");
         let listing = body_of(src, "fn python_version_next_step(", "\n}\n");
-        assert!(listing.contains("does not start from LU: {why}"));
+        assert!(listing.contains("does not start from PNY: {why}"));
         let probe = body_of(src, "fn trainer_python_probe(", "\n}\n");
         assert!(probe.contains("trainer_child_env(&mut cmd)"));
     }
@@ -7532,7 +7532,7 @@ mod setup_tests {
 
     #[test]
     fn the_installed_versions_are_read_from_the_dist_info_names() {
-        let root = std::env::temp_dir().join(format!("lu-a138-dist-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("pny-a138-dist-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         let sp = root.join("venv").join("lib").join("python3.12").join("site-packages");
         fs::create_dir_all(sp.join("torch-2.5.1+cu121.dist-info")).unwrap();
@@ -7605,7 +7605,7 @@ mod setup_tests {
 }
 
 /// purple test 3.1.7, F3: the setup left about 2.8 GB of pip downloads in the
-/// global pip cache of the user's profile, and they stayed there after LU was
+/// global pip cache of the user's profile, and they stayed there after PNY was
 /// removed. The setup now keeps pip's cache in the trainer folder and empties
 /// that one folder once the environment loads.
 #[cfg(test)]
@@ -7613,7 +7613,7 @@ mod f3_the_setup_cleans_its_own_pip_cache {
     use super::*;
 
     fn scratch(name: &str) -> PathBuf {
-        let root = std::env::temp_dir().join(format!("lu-trainer-f3-{name}-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("pny-trainer-f3-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         fs::create_dir_all(&root).unwrap();
         root

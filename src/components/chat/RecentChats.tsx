@@ -23,13 +23,13 @@ const MAX_ROWS = 8
  *  like the expanded panel does (Sidebar.tsx filters its rows by chatMode).
  *  It used to show plain chats under Code and Remote too. */
 const HEADING: Record<string, string> = {
-  lu: 'Recent chats',
+  pny: 'Recent chats',
   codex: 'Recent code chats',
   remote: 'Recent remote chats',
   openclaw: 'Recent agent chats',
 }
 const EMPTY: Record<string, string> = {
-  lu: 'No chats yet.',
+  pny: 'No chats yet.',
   codex: 'No code chats yet.',
   remote: 'No remote chats yet.',
   openclaw: 'No agent chats yet.',
@@ -38,7 +38,7 @@ const EMPTY: Record<string, string> = {
  *  not listed (it is where the user already is). "No chats yet" above the
  *  composer of that very chat read as wrong (how-it-works session, 3.0.7). */
 const NO_OTHER: Record<string, string> = {
-  lu: 'No other chats yet.',
+  pny: 'No other chats yet.',
   codex: 'No other code chats yet.',
   remote: 'No other remote chats yet.',
   openclaw: 'No other agent chats yet.',
@@ -69,7 +69,7 @@ export function RecentChats() {
 
   if (recents.length === 0) {
     const openOneOnly = conversations.some((c) => c.id === activeConversationId && conversationMode(c) === chatMode)
-    const line = openOneOnly ? (NO_OTHER[chatMode] ?? NO_OTHER.lu) : (EMPTY[chatMode] ?? EMPTY.lu)
+    const line = openOneOnly ? (NO_OTHER[chatMode] ?? NO_OTHER.pny) : (EMPTY[chatMode] ?? EMPTY.pny)
     return (
       <p data-testid="home-recent-chats" className="t-micro text-gray-400 dark:text-gray-500">
         {line}
@@ -86,7 +86,7 @@ export function RecentChats() {
       transition={{ duration: MOTION_S.base, ease: 'easeOut' }}
     >
       <div className="mb-1 px-1 t-label font-medium text-gray-400 dark:text-gray-600">
-        {HEADING[chatMode] ?? HEADING.lu}
+        {HEADING[chatMode] ?? HEADING.pny}
       </div>
       <ul>
         {recents.map((c, i) => (

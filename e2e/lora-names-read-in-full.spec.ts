@@ -37,10 +37,10 @@ test('two LoRAs that start alike are both readable to their last letter', async 
   await boot(page)
   await expect(page.getByRole('button', { name: stem(TWINS[0]) })).toBeVisible()
   await page.getByRole('button', { name: stem(SHORT) }).scrollIntoViewIfNeeded()
-  if (process.env.LU_SHOTS) {
+  if (process.env.PNY_SHOTS) {
     // The Expert group is still unfolding: the picture waits, the checks below do not need to.
     await page.waitForTimeout(600)
-    await page.screenshot({ path: `${process.env.LU_SHOTS}/lora-names-${process.env.LU_SHOT_TAG ?? 'after'}.png` })
+    await page.screenshot({ path: `${process.env.PNY_SHOTS}/lora-names-${process.env.PNY_SHOT_TAG ?? 'after'}.png` })
   }
   for (const file of TWINS) {
     const row = page.getByRole('button', { name: stem(file) })

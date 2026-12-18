@@ -1,4 +1,4 @@
-// GH #235 follow-up (LU-Admin, 15.11.2026): "Unload all models" in the model
+// GH #235 follow-up (PNY-Admin, 15.11.2026): "Unload all models" in the model
 // picker unloaded Ollama and nothing else, and it was only there when the list
 // had an Ollama model. It now frees whatever is loaded: Ollama, the LU Engine,
 // LM Studio and ComfyUI's memory, and says per engine what did not go.
@@ -84,7 +84,7 @@ export async function unloadEverything(scope: UnloadScope, deps: UnloadDeps = de
       const comfy = (reply.notOurs ?? []).find((n) => n.backend === 'comfyui')
       const why = comfy?.why ?? ''
       if (comfy && /another host/i.test(why)) {
-        outcomes.push({ engine: 'comfyui', freed: false, problem: 'ComfyUI runs on another computer, so LU cannot free its memory from here.' })
+        outcomes.push({ engine: 'comfyui', freed: false, problem: 'ComfyUI runs on another computer, so PNY cannot free its memory from here.' })
       } else if (comfy && !/nothing answered/i.test(why)) {
         outcomes.push({ engine: 'comfyui', freed: false, problem: 'ComfyUI did not free its memory.' })
       } else {

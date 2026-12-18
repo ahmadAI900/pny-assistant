@@ -71,7 +71,7 @@ describe('Ref2V detection', () => {
     expect(ref2vFamily('ace_step_v1_3.5b.safetensors')).toBeNull()
     expect(ref2vFamily(undefined)).toBeNull()
   })
-  it('runs Wan 2.1 VACE and refuses the families LU has no graph for', () => {
+  it('runs Wan 2.1 VACE and refuses the families PNY has no graph for', () => {
     expect(isRunnableRef2V(VACE)).toBe(true)
     expect(isRunnableRef2V(VACE_GGUF)).toBe(true)
     for (const name of [PHANTOM, MAGREF, MODULE, FUN, 'Wan2.2-Fun-5B-VACE.safetensors', 'wan_r2v.safetensors']) {

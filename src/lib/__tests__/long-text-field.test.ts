@@ -45,7 +45,7 @@ describe('the kept height', () => {
     expect(readFieldHeight('persona-reminder')).toBeUndefined()
     writeFieldHeight('persona-prompt', 5)
     expect(readFieldHeight('persona-prompt')).toBe(412)
-    localStorage.setItem('lu-long-text-height:x', 'abc')
+    localStorage.setItem('pny-long-text-height:x', 'abc')
     expect(readFieldHeight('x')).toBeUndefined()
   })
 })

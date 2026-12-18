@@ -1,9 +1,9 @@
-// W33 (Discord, 15.11.2026): a right click anywhere in LU opened the web
+// W33 (Discord, 15.11.2026): a right click anywhere in PNY opened the web
 // view's own menu (Print, Reload, Save page as ...). In a release build that
-// menu is off. Where there is text to work with, LU shows a plain menu of its
+// menu is off. Where there is text to work with, PNY shows a plain menu of its
 // own, the same on Mac, Windows and Linux: in a text field Cut, Copy, Paste,
 // Delete and Select all; on selected text elsewhere Copy. A dev build keeps the web
-// view's menu for Inspect. A part of LU with a menu of its own (a chat
+// view's menu for Inspect. A part of PNY with a menu of its own (a chat
 // message, a model, a gallery tile) handles the click first and is left alone.
 
 export type TextAction = 'cut' | 'copy' | 'paste' | 'delete' | 'selectAll'
@@ -72,7 +72,7 @@ export function keepsNativeMenu(dev: boolean): boolean {
 }
 
 // A33 (Discord, 17.11.2026): the web view's menu carried the spelling
-// suggestions of the word under the click, and they went with it. LU's menu
+// suggestions of the word under the click, and they went with it. PNY's menu
 // asks the system's checker (src-tauri/src/commands/spell.rs) and puts them
 // on top, as the web view did.
 

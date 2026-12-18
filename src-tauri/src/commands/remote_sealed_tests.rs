@@ -69,7 +69,7 @@ struct DeskState {
     bad_reveal: bool,
     /// Result pieces name the wrong offset.
     wrong_piece_offset: bool,
-    /// Result pieces come without one of the three x-lu headers: 0 none, 1 offset, 2 total, 3 sha256, 4 all.
+    /// Result pieces come without one of the three x-pny headers: 0 none, 1 offset, 2 total, 3 sha256, 4 all.
     drop_piece_header: u8,
     /// Answer of `POST /remote-api/signin/request`: (status, body), deferred
     /// once (202) before it comes.
@@ -269,9 +269,9 @@ impl FakeDesk {
             let named_offset = if st.wrong_piece_offset { offset + 1 } else { offset };
             let drop = st.drop_piece_header;
             let headers: Vec<(String, String)> = vec![
-                ("x-lu-offset".to_string(), named_offset.to_string()),
-                ("x-lu-total-bytes".to_string(), total),
-                ("x-lu-sha256".to_string(), sum),
+                ("x-pny-offset".to_string(), named_offset.to_string()),
+                ("x-pny-total-bytes".to_string(), total),
+                ("x-pny-sha256".to_string(), sum),
             ]
             .into_iter()
             .enumerate()
@@ -514,7 +514,7 @@ async fn only_safe_headers_enter_the_channel_and_no_plain_text_leaves_the_phone(
         headers: vec![
             ("Authorization".into(), "Bearer secret.jwt".into()),
             ("Content-Type".into(), "application/json".into()),
-            ("x-lu-device".into(), "spoofed".into()),
+            ("x-pny-device".into(), "spoofed".into()),
             ("Cookie".into(), "a=b".into()),
         ],
         body: br#"{"messages":[{"role":"user","content":"the secret question"}]}"#.to_vec(),
@@ -528,7 +528,7 @@ async fn only_safe_headers_enter_the_channel_and_no_plain_text_leaves_the_phone(
         seen.3,
         vec![
             ("content-type".to_string(), "application/json".to_string()),
-            ("x-lu-device".to_string(), phone_secret().device_id())
+            ("x-pny-device".to_string(), phone_secret().device_id())
         ]
     );
     for body in &desk.st().bodies {
@@ -775,7 +775,7 @@ fn wifi_and_internet_addresses_are_told_apart() {
 #[test]
 fn the_protocol_vector_link_is_read_like_the_desktop_writes_it() {
     // PROTOKOLL.md section 18.
-    let link = "lu://remote?v=2&id=or24zD2Qk4Z7byxTVSh6WQ&k=BfxuiDY3CQ1PxDDevIm115xptCqC1tiwC6DVMShSvy4&t=MzMzMzMzMzMzMzMzMzMzMw&n=Studio+PC&lan=http%3A%2F%2F192.0.2.10%3A11435&net=https%3A%2F%2Fquiet-river-lamp.trycloudflare.com";
+    let link = "pny://remote?v=2&id=or24zD2Qk4Z7byxTVSh6WQ&k=BfxuiDY3CQ1PxDDevIm115xptCqC1tiwC6DVMShSvy4&t=MzMzMzMzMzMzMzMzMzMzMw&n=Studio+PC&lan=http%3A%2F%2F192.0.2.10%3A11435&net=https%3A%2F%2Fquiet-river-lamp.trycloudflare.com";
     let p = PairingLink::parse(link).unwrap();
     assert_eq!(p.desktop_id, desk_secret().desktop_id());
     assert_eq!(p.desktop_x25519, desk_secret().x25519_public());
@@ -817,7 +817,7 @@ async fn signin_refusals_come_back_as_the_desktop_said_without_a_proof() {
     paired(&desk, &client, LAN).await;
     for (status, body) in [
         (403, "{\"error\":\"signin_denied\"}"),
-        (409, "{\"error\":\"desktop_signed_out\",\"message\":\"LU on your computer is not signed in.\"}"),
+        (409, "{\"error\":\"desktop_signed_out\",\"message\":\"PNY on your computer is not signed in.\"}"),
         (409, "{\"error\":\"signin_pending\"}"),
         (502, "{\"error\":\"signin_unavailable\"}"),
     ] {
@@ -873,7 +873,7 @@ async fn an_upload_goes_through_the_channel_as_raw_bytes() {
 }
 
 #[tokio::test]
-async fn a_piece_without_its_x_lu_headers_is_refused() {
+async fn a_piece_without_its_x_pny_headers_is_refused() {
     for drop in 1..=4u8 {
         let desk = FakeDesk::new();
         let wire = DeskWire(desk.clone());

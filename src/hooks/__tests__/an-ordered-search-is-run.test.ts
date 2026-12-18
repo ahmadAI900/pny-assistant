@@ -52,7 +52,7 @@ import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 import { CHAT_TOOLS } from '../../lib/chat-tool-intent'
 import { claimsResultsWithoutTool } from '../../mobile/screens/agent/parts/blocks'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 const ORDER = 'Search the web: who won the 2026 FIFA World Cup?'
 const INVENTED = 'The 2026 FIFA World Cup was won by the United States.'
 const FROM_RESULT = 'According to the result, the final was played on 19 July 2026.'
@@ -85,7 +85,7 @@ beforeEach(() => {
   useToolAuditStore.setState({ entries: {} })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
   useProviderStore.setState((s) => ({
-    providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } },
+    providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } },
   }))
   useModelStore.setState({ models: [], activeModel: MODEL })
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {

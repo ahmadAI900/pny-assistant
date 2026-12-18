@@ -361,7 +361,7 @@ describe('no target leaves the app or opens a sensor without a mark', () => {
   it('the second line of a link row is a sentence that names the browser', async () => {
     const { SETTINGS_STRINGS } = await import('../strings/settings')
     const { MODELS_STRINGS } = await import('../strings/models')
-    for (const line of [SETTINGS_STRINGS.common.onLuLabs, SETTINGS_STRINGS.about.sourceOpens, MODELS_STRINGS.detail.viewHfOpens]) {
+    for (const line of [SETTINGS_STRINGS.common.onPnyLabs, SETTINGS_STRINGS.about.sourceOpens, MODELS_STRINGS.detail.viewHfOpens]) {
       expect(line).toMatch(/^Opens .*in your browser$/)
       expect(line).not.toMatch(/[–—]/)
     }

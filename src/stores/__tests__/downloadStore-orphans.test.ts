@@ -89,7 +89,7 @@ describe('download meta survives a restart', () => {
     // beim Schliessen der App wird genauso geflusht.
     await flushDownloadPersist()
 
-    const raw = localStorage.getItem('locally-uncensored-downloads')
+    const raw = localStorage.getItem('pny-assistant-downloads')
     expect(raw, 'nichts geschrieben — der Neustart verliert alles').toBeTruthy()
     const stored = JSON.parse(raw as string)
     expect(stored.state.downloadMeta['m.gguf']).toEqual({

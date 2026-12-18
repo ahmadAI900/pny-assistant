@@ -337,7 +337,7 @@ pub(crate) fn stem(name: &str) -> &str {
 /// backslash), ending in `.safetensors`, and after every link is followed
 /// still a file inside the folder.
 pub(crate) fn resolve(root: &Path, name: &str) -> Result<PathBuf, String> {
-    const NOT_OURS: &str = "This LoRA is not a .safetensors file in LU's LoRA folder.";
+    const NOT_OURS: &str = "This LoRA is not a .safetensors file in PNY's LoRA folder.";
     if name.is_empty() || name.contains(['\\', '\0']) || !is_safetensors(name) {
         return Err(NOT_OURS.to_string());
     }

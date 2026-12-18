@@ -155,8 +155,8 @@ describe('a later section continues the clip so far (core nodes only)', () => {
   beforeEach(() => serve(base([LORA_HIGH, LORA_LOW])))
 
   it('Wan A14B: last 5 frames in, grey padding, whole clip out', async () => {
-    const wf = await buildDynamicWorkflow(run(HIGH, { continueFrom: { video: 'lu_long_1.mp4', overlap: 5 } }))
-    expect(nodeOf(wf, 'LoadVideo')![1].inputs.file).toBe('lu_long_1.mp4')
+    const wf = await buildDynamicWorkflow(run(HIGH, { continueFrom: { video: 'pny_long_1.mp4', overlap: 5 } }))
+    expect(nodeOf(wf, 'LoadVideo')![1].inputs.file).toBe('pny_long_1.mp4')
     expect(classTypes(wf)).not.toContain('LoadImage')
     const i2v = nodeOf(wf, 'WanImageToVideo')![1]
     const tail = nodeAt(wf, (i2v.inputs.start_image as [string, number])[0])!

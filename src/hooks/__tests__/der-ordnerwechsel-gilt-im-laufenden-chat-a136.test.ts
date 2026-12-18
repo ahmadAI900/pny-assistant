@@ -43,7 +43,7 @@ import { DEFAULT_SETTINGS } from '../../lib/constants'
 import { __resetRunStopsForTests } from '../../lib/run-stop'
 import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 const OLD = 'C:\\Users\\me\\alt'
 const NEW = 'D:\\code\\neu'
 const EXTRA = 'D:\\code\\repo-b'
@@ -90,7 +90,7 @@ beforeEach(() => {
   useChatNoticeStore.getState().clear()
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
   useProviderStore.setState((s) => ({
-    providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } },
+    providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } },
   }))
   useModelStore.setState({ models: [], activeModel: MODEL })
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {

@@ -51,7 +51,7 @@ export function localTrainingFamilyNote(kind: 'character' | 'style', base: Train
 /** The line under a saved import, or null when nothing needs saying. */
 export function keyFormatNote(format: KeyFormat): string | null {
   if (format === 'unknown') {
-    return 'The file is laid out differently from the characters LU trains on this computer. The image model may ignore it. If the character does not show, use it in LU Cloud.'
+    return 'The file is laid out differently from the characters PNY trains on this computer. The image model may ignore it. If the character does not show, use it in LU Cloud.'
   }
   return null
 }

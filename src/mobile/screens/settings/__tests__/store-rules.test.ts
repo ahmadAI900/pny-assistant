@@ -95,7 +95,7 @@ describe('content levels, per value', () => {
 // Every surface that touches buying, in each of the three modes of storePolicy().purchase.
 describe.each(['links', 'text-only', 'none'] as const)('buying surfaces with purchase = %s', (purchase) => {
   const count = (n: number) => String(n)
-  const BUY_WORDS = /\bplan\b|\bplans\b|bought|\bpack|pricing|renew|subscri|top up|lu-labs\.ai/i
+  const BUY_WORDS = /\bplan\b|\bplans\b|bought|\bpack|pricing|renew|subscri|top up|pny-labs\.ai/i
 
   const views: PriceView[] = [
     { kind: 'none' },

@@ -1,13 +1,13 @@
-//! Der Python, in den LU installiert, und was sonst noch darin wohnt.
+//! Der Python, in den PNY installiert, und was sonst noch darin wohnt.
 //!
 //! Der geteilte Zustand ist ein Verzeichnis auf der Platte: `ComfyUI/venv`.
-//! `resolve_lu_python` zeigt darauf, `create_comfyui_venv` legt es an,
+//! `resolve_pny_python` zeigt darauf, `create_comfyui_venv` legt es an,
 //! `venv_site_packages` findet seine `site-packages` in beiden
 //! Plattform-Layouts, und `detect_venv_passengers` liest ab, welche
-//! LU-eigenen Pakete darin liegen, die ComfyUI nicht gehören.
+//! PNY-eigenen Pakete darin liegen, die ComfyUI nicht gehören.
 //!
 //! Genau diese Mitfahrer sind der Grund für die Naht. faster-whisper und
-//! Piper landen in ComfyUIs venv, weil das "LUs Python" ist; die Reparatur
+//! Piper landen in ComfyUIs venv, weil das "PNYs Python" ist; die Reparatur
 //! löscht dieses venv im Ganzen. Wer eines von beidem ändert, muss das
 //! andere vor Augen haben, also stehen sie in einer Datei. `probe_python_site`
 //! gehört dazu, weil es die Frage beantwortet, in was für einen Python pip
@@ -128,7 +128,7 @@ pub(crate) fn is_venv_python(python_bin: &str) -> bool {
 }
 
 /// The pip flags to append for `python_bin`: one place for every installer
-/// that targets "LU's Python", which is the ComfyUI venv when one exists and
+/// that targets "PNY's Python", which is the ComfyUI venv when one exists and
 /// the system Python otherwise. A failed probe gives no flags at all.
 pub(crate) fn pip_escape_args_for(python_bin: &str) -> Vec<&'static str> {
     probe_python_site(python_bin)
@@ -312,17 +312,17 @@ pub fn create_comfyui_venv(
 /// anybody reading the folder, and it is NOT `venv` or `.venv`, which is the
 /// whole point: `python.rs::resolve_comfyui_venv_python` looks at exactly
 /// those two names, so a retired folder is invisible to the launcher, to
-/// autostart and to `resolve_lu_python`.
-pub(crate) const RETIRED_VENV_PREFIX: &str = "venv.lu-old-";
+/// autostart and to `resolve_pny_python`.
+pub(crate) const RETIRED_VENV_PREFIX: &str = "venv.pny-old-";
 
 /// Runde 5, B7(c), superseded by Runde 6's B9 fix: the name a NEW venv used
-/// to be built under while the old `venv` was still live. Nothing this LU
+/// to be built under while the old `venv` was still live. Nothing this PNY
 /// version writes carries this prefix any more (see [`retire_for_rebuild`]'s
 /// doc for why that approach broke every console script's shebang), but
 /// `sweep_retired_venvs` still recognizes and clears it, because a customer
 /// upgrading FROM a version that used it can still have one sitting in their
 /// ComfyUI folder from an interrupted repair.
-pub(crate) const STAGING_VENV_PREFIX: &str = "venv.lu-new-";
+pub(crate) const STAGING_VENV_PREFIX: &str = "venv.pny-new-";
 
 /// Nanoseconds plus our own process id, so two runs (or a retired venv and a
 /// discarded failed-build venv from the same rebuild) never land on the same
@@ -367,12 +367,12 @@ pub(crate) fn retire_venv(venv_dir: &Path) -> std::io::Result<PathBuf> {
 ///
 /// ```text
 /// head -1 venv/bin/pip
-///   #!/.../venvtest/venv.lu-new-123/bin/python3
+///   #!/.../venvtest/venv.pny-new-123/bin/python3
 /// venv/bin/pip --version
-///   bad interpreter: /.../venv.lu-new-12: no such file or directory
+///   bad interpreter: /.../venv.pny-new-12: no such file or directory
 /// ```
 ///
-/// LU never noticed, because every one of ITS OWN pip calls goes through
+/// PNY never noticed, because every one of ITS OWN pip calls goes through
 /// `<python> -m pip` (`venv/bin/python` survives the rename fine, since its own
 /// `pyvenv.cfg` only points at the BASE interpreter, never at itself), and
 /// the last verification ran against the staging name, before the rename.
@@ -402,7 +402,7 @@ pub(crate) fn retire_for_rebuild(venv_dir: &Path) -> Result<Option<PathBuf>, Str
 }
 
 /// Runde 6, B9: on Windows, a process still holding any file inside the old
-/// venv open (a ComfyUI process, including one started OUTSIDE LU, exactly
+/// venv open (a ComfyUI process, including one started OUTSIDE PNY, exactly
 /// the K14 shape this task is measured against) makes `retire_venv`'s
 /// rename fail with `ERROR_ACCESS_DENIED` (raw code 5) or
 /// `ERROR_SHARING_VIOLATION` (32). The rename itself is one atomic metadata
@@ -416,7 +416,7 @@ fn windows_lock_aware_retire_error(venv_dir: &Path, e: &std::io::Error) -> Strin
         return format!(
             "Could not rebuild the environment: something is still using the existing venv \
              folder at {}. This usually means ComfyUI is still running, including a copy \
-             started outside LU. Close ComfyUI first, then retry. Nothing was changed.",
+             started outside PNY. Close ComfyUI first, then retry. Nothing was changed.",
             venv_dir.display(),
         );
     }
@@ -444,7 +444,7 @@ fn windows_lock_aware_retire_error(venv_dir: &Path, e: &std::io::Error) -> Strin
 /// temp directories instead of a real ComfyUI checkout.
 pub(crate) fn restore_after_failed_rebuild(comfy_dir: &Path, venv_dir: &Path, retired: Option<PathBuf>) -> Result<(), String> {
     if venv_dir.exists() {
-        let discard = comfy_dir.join(stamped_sibling_name("venv.lu-failed-"));
+        let discard = comfy_dir.join(stamped_sibling_name("venv.pny-failed-"));
         std::fs::rename(venv_dir, &discard).map_err(|e| venv_removal_error(venv_dir, &e))?;
         std::thread::spawn(move || {
             if let Err(e) = std::fs::remove_dir_all(&discard) {
@@ -485,7 +485,7 @@ pub(crate) fn finish_rebuild(comfy_dir: &Path, retired: Option<PathBuf>) {
 /// Runde 6, B9, "Wiederanlauf": if a previous rebuild died between
 /// `retire_for_rebuild` and the new venv passing verification (a crash, a
 /// power loss, the process being killed), the customer's ComfyUI folder can
-/// be left with a `venv.lu-old-*` sibling and NO working `venv` at all
+/// be left with a `venv.pny-old-*` sibling and NO working `venv` at all
 /// (`restore_after_failed_rebuild` never got to run). Runde 6, F12 (review
 /// Runde 6): called at the START of every entry point that reads or writes
 /// this venv, not only Repair, where it was originally called alone. Install
@@ -535,7 +535,7 @@ pub(crate) fn restore_orphaned_venv_if_needed(comfy_dir: &Path) {
     }
     // Always swept, even when there was no retired folder at all: a
     // customer upgrading FROM the Runde 5 staging approach can still have a
-    // `venv.lu-new-*` leftover with nothing to restore it FROM, and that
+    // `venv.pny-new-*` leftover with nothing to restore it FROM, and that
     // must not be left sitting there just because this run found no
     // RETIRED_VENV_PREFIX folder to act on.
     sweep_retired_venvs(comfy_dir);
@@ -575,10 +575,10 @@ pub(crate) fn sweep_retired_venvs(comfy_dir: &Path) {
 
 // ── OI-3: the repair must not silently uninstall Voice ──────────────────────
 
-/// A package LU installs into the ComfyUI venv that is NOT ComfyUI's.
+/// A package PNY installs into the ComfyUI venv that is NOT ComfyUI's.
 ///
-/// `resolve_lu_python` sends faster-whisper (STT) and Piper (TTS) into
-/// `ComfyUI/venv` whenever one exists, because that is "LU's Python". The
+/// `resolve_pny_python` sends faster-whisper (STT) and Piper (TTS) into
+/// `ComfyUI/venv` whenever one exists, because that is "PNY's Python". The
 /// repair then deletes that venv wholesale and rebuilds it with PyTorch and
 /// ComfyUI's requirements — and nothing else. Two features the user paid
 /// bandwidth for disappear as a side effect of a repair they did not ask for
@@ -586,9 +586,9 @@ pub(crate) fn sweep_retired_venvs(comfy_dir: &Path) {
 /// startup crash), with not one log line connecting the two. What the user
 /// experiences is "Voice just stopped".
 ///
-/// Keeping them out of the venv was the other option and it is worse: LU
+/// Keeping them out of the venv was the other option and it is worse: PNY
 /// would have to maintain a second interpreter, and the TTS synthesizer and
-/// whisper server both start with whatever `resolve_lu_python` returns, so
+/// whisper server both start with whatever `resolve_pny_python` returns, so
 /// they would then be started from an env they were not installed into. The
 /// venv stays the one Python; the repair takes responsibility for refilling it.
 pub(crate) struct VenvPassenger {
@@ -643,7 +643,7 @@ pub(crate) fn venv_site_packages(venv_dir: &Path) -> Vec<PathBuf> {
     out
 }
 
-/// Which LU-owned passengers are in this venv right now. Read BEFORE the venv
+/// Which PNY-owned passengers are in this venv right now. Read BEFORE the venv
 /// is deleted; the result is what the repair has to put back.
 pub(crate) fn detect_venv_passengers(venv_dir: &Path) -> Vec<&'static VenvPassenger> {
     let site_dirs = venv_site_packages(venv_dir);
@@ -655,10 +655,10 @@ pub(crate) fn detect_venv_passengers(venv_dir: &Path) -> Vec<&'static VenvPassen
 
 // ── Piper neural TTS installer (2026-06-06 — local neural TTS) ──────────
 
-/// Resolve the Python LU's tooling uses: the ComfyUI venv when present, else
+/// Resolve the Python PNY's tooling uses: the ComfyUI venv when present, else
 /// the resolved system Python. Shared by the faster-whisper + Piper-TTS
 /// installers and the TTS synthesizer so they all target the same interpreter.
-pub fn resolve_lu_python(state: &AppState) -> String {
+pub fn resolve_pny_python(state: &AppState) -> String {
     let comfy_dir: Option<PathBuf> = {
         let p = state.comfy_path.lock().unwrap().clone();
         p.map(PathBuf::from)
@@ -709,7 +709,7 @@ mod tests {
 
     // ── OI-3: the repair must not silently uninstall Voice ────────────────
     //
-    // `resolve_lu_python` puts faster-whisper and Piper into ComfyUI's venv,
+    // `resolve_pny_python` puts faster-whisper and Piper into ComfyUI's venv,
     // and `repair_comfyui_env` deletes that venv — automatically, after a
     // ComfyUI startup crash the user did not connect to Voice at all.
     // Detection is pure path work, so it is fully testable; the reinstall
@@ -743,7 +743,7 @@ mod tests {
 
     #[test]
     fn both_voice_packages_are_seen_in_a_windows_venv() {
-        // The layout LU's own Windows installs use, checked from a Unix box.
+        // The layout PNY's own Windows installs use, checked from a Unix box.
         let tmp = venv_with_packages(&["faster_whisper", "piper"], "windows");
         let found = detect_venv_passengers(&tmp.path().join("venv"));
         assert_eq!(found.len(), 2);
@@ -1110,9 +1110,9 @@ mod tests {
     //
     // Runs against a real Python install with a real EXTERNALLY-MANAGED
     // marker planted in its stdlib. Requires the caller to point
-    // `LU_PEP668_TEST_PYTHON` env var at a Python whose stdlib is writable
+    // `PNY_PEP668_TEST_PYTHON` env var at a Python whose stdlib is writable
     // (typically a temp copy of system Python — see
-    // `LU-E2E-Test-Kit/scripts/pep668_live_test.ps1` for the setup helper).
+    // `PNY-E2E-Test-Kit/scripts/pep668_live_test.ps1` for the setup helper).
     //
     // Skipped by default via `#[ignore]` because:
     // 1. needs a real, modifiable Python install (not safe to mutate the
@@ -1124,11 +1124,11 @@ mod tests {
     #[test]
     #[ignore]
     fn pep668_e2e_live_detect_and_create_venv() {
-        let fake_python = std::env::var("LU_PEP668_TEST_PYTHON")
-            .expect("set LU_PEP668_TEST_PYTHON to the fake-python path before running");
+        let fake_python = std::env::var("PNY_PEP668_TEST_PYTHON")
+            .expect("set PNY_PEP668_TEST_PYTHON to the fake-python path before running");
         assert!(
             std::path::Path::new(&fake_python).exists(),
-            "LU_PEP668_TEST_PYTHON does not exist: {}",
+            "PNY_PEP668_TEST_PYTHON does not exist: {}",
             fake_python
         );
 
@@ -1148,7 +1148,7 @@ mod tests {
         println!("[live E2E] ✓ probe_python_site detected the marker");
 
         // ── Phase 2: create_comfyui_venv ──
-        let comfy_root = std::env::temp_dir().join("lu-pep668-live-comfyui");
+        let comfy_root = std::env::temp_dir().join("pny-pep668-live-comfyui");
         let _ = std::fs::remove_dir_all(&comfy_root);
         std::fs::create_dir_all(&comfy_root).expect("temp dir create");
 
@@ -1519,7 +1519,7 @@ mod tests {
             let leftover_discard = std::fs::read_dir(&comfy)
                 .unwrap()
                 .flatten()
-                .any(|e| e.file_name().to_str().is_some_and(|n| n.starts_with("venv.lu-failed-")));
+                .any(|e| e.file_name().to_str().is_some_and(|n| n.starts_with("venv.pny-failed-")));
             if !leftover_discard {
                 break;
             }
@@ -1529,7 +1529,7 @@ mod tests {
             std::fs::read_dir(&comfy)
                 .unwrap()
                 .flatten()
-                .all(|e| !e.file_name().to_str().is_some_and(|n| n.starts_with("venv.lu-failed-"))),
+                .all(|e| !e.file_name().to_str().is_some_and(|n| n.starts_with("venv.pny-failed-"))),
             "the discarded half-built venv is still on disk"
         );
     }
@@ -1620,16 +1620,16 @@ mod tests {
     }
 
     #[test]
-    fn wiederanlauf_sweeps_an_abandoned_staging_folder_from_an_older_lu_version() {
-        // Ein Kunde, der von einer aelteren LU-Version mit dem
+    fn wiederanlauf_sweeps_an_abandoned_staging_folder_from_an_older_pny_version() {
+        // Ein Kunde, der von einer aelteren PNY-Version mit dem
         // Staging-Ansatz (Runde 5) aktualisiert, kann noch einen
-        // `venv.lu-new-*`-Ordner liegen haben. Der neue Wiederanlauf muss
+        // `venv.pny-new-*`-Ordner liegen haben. Der neue Wiederanlauf muss
         // ihn wegraeumen statt ihn stehen zu lassen.
         let tmp = tempfile::tempdir().unwrap();
         let comfy = tmp.path().join("ComfyUI");
         std::fs::create_dir_all(&comfy).unwrap();
         let abandoned = comfy.join(format!("{STAGING_VENV_PREFIX}1"));
-        marked_dir(&abandoned, "old-lu-version-staging-leftover");
+        marked_dir(&abandoned, "old-pny-version-staging-leftover");
 
         restore_orphaned_venv_if_needed(&comfy);
 

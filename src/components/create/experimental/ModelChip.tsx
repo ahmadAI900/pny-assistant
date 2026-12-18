@@ -64,7 +64,7 @@ const noRefusalsBadge = (policyOff: boolean): SelectTag =>
 // picker as teaser rows — picking one opens the Cloud sheet instead of
 // changing the selection. Value prefix keeps them apart from real checkpoints.
 
-const TEASER_PREFIX = 'lu-cloud-teaser:'
+const TEASER_PREFIX = 'pny-cloud-teaser:'
 const TEASER_ROWS = 4
 /** The heading over the hosted rows at the end of the local picker. The list
  *  draws a heading only where the group changes, so rows without one ran on

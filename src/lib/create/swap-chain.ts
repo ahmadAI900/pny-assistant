@@ -68,7 +68,7 @@ export interface SwapChainState {
   error: string | null
 }
 
-export const SWAP_CHAIN_STORAGE_KEY = 'lu.swapChain.v1'
+export const SWAP_CHAIN_STORAGE_KEY = 'pny.swapChain.v1'
 
 function readStored(): SwapChainState | null {
   try {

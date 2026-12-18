@@ -24,12 +24,12 @@
 //!
 //! ── The two marker shapes ──
 //!
-//! `/*@@LU_TOOLING_ONLY@@*/ … /*@@LU_END@@*/` wraps the `import` / `export`
+//! `/*@@PNY_TOOLING_ONLY@@*/ … /*@@PNY_END@@*/` wraps the `import` / `export`
 //! statements that make the four `.js` files a real module graph for tsc,
 //! eslint and vitest. A classic `<script>` cannot carry those, so the
 //! assembler cuts every such block out.
 //!
-//! `//@@LU_CAVEMAN@@` and friends are single marker lines that name where one
+//! `//@@PNY_CAVEMAN@@` and friends are single marker lines that name where one
 //! file is spliced into another. The spliced text lands at exactly the offset
 //! the marker line occupied, which is what keeps the assembled page byte for
 //! byte identical to the string it replaces.
@@ -56,19 +56,19 @@ pub const SOURCES: &[&str] = &[
     "client.js",
 ];
 
-const TOOLING_START: &str = "/*@@LU_TOOLING_ONLY@@*/";
-const TOOLING_END: &str = "/*@@LU_END@@*/";
+const TOOLING_START: &str = "/*@@PNY_TOOLING_ONLY@@*/";
+const TOOLING_END: &str = "/*@@PNY_END@@*/";
 
 /// `(marker line, file spliced in its place)`, in the order the assembler
 /// applies them. The first three build the page's `<script>`; the last two
 /// drop the stylesheet and that script into the document.
 const SCRIPT_SPLICES: &[(&str, &str)] = &[
-    ("  //@@LU_CAVEMAN@@", "caveman.js"),
-    ("  //@@LU_PERSONAS@@", "personas.js"),
-    ("  //@@LU_AGENT_CORE@@", "agent-core.js"),
+    ("  //@@PNY_CAVEMAN@@", "caveman.js"),
+    ("  //@@PNY_PERSONAS@@", "personas.js"),
+    ("  //@@PNY_AGENT_CORE@@", "agent-core.js"),
 ];
-const STYLE_MARKER: &str = "/*@@LU_STYLES@@*/";
-const SCRIPT_MARKER: &str = "//@@LU_SCRIPT@@";
+const STYLE_MARKER: &str = "/*@@PNY_STYLES@@*/";
+const SCRIPT_MARKER: &str = "//@@PNY_SCRIPT@@";
 
 /// `<repo>/mobile-client`, derived from the crate's own manifest directory so
 /// it follows a checkout wherever it sits.
@@ -117,7 +117,7 @@ fn body(dir: &Path, name: &str) -> Result<String, String> {
         .to_string())
 }
 
-/// Removes every `/*@@LU_TOOLING_ONLY@@*/ … /*@@LU_END@@*/` region, marker
+/// Removes every `/*@@PNY_TOOLING_ONLY@@*/ … /*@@PNY_END@@*/` region, marker
 /// lines included.
 ///
 /// Unbalanced markers are an error rather than a best-effort cut: a stray
@@ -193,7 +193,7 @@ mod tests {
     impl Scratch {
         fn new(tag: &str) -> Self {
             let dir = std::env::temp_dir().join(format!(
-                "lu-mobile-page-{}-{}-{:?}",
+                "pny-mobile-page-{}-{}-{:?}",
                 tag,
                 std::process::id(),
                 std::thread::current().id()
@@ -299,12 +299,12 @@ mod tests {
     #[test]
     fn a_missing_splice_marker_stops_the_build() {
         let scratch = Scratch::new("nomarker");
-        scratch.edit("client.js", |s| s.replace("  //@@LU_PERSONAS@@", ""));
+        scratch.edit("client.js", |s| s.replace("  //@@PNY_PERSONAS@@", ""));
         let err = assemble(scratch.path()).expect_err(
             "client.js lost its personas.js splice marker and the page assembled anyway — \
              the phone would have received a script without PERSONAS",
         );
-        assert!(err.contains("LU_PERSONAS"), "{err}");
+        assert!(err.contains("PNY_PERSONAS"), "{err}");
         assert!(err.contains("appears 0 times"), "{err}");
     }
 
@@ -312,7 +312,7 @@ mod tests {
     fn a_duplicated_splice_marker_stops_the_build() {
         let scratch = Scratch::new("dupmarker");
         scratch.edit("client.js", |s| {
-            s.replace("  //@@LU_CAVEMAN@@", "  //@@LU_CAVEMAN@@\n  //@@LU_CAVEMAN@@")
+            s.replace("  //@@PNY_CAVEMAN@@", "  //@@PNY_CAVEMAN@@\n  //@@PNY_CAVEMAN@@")
         });
         let err = assemble(scratch.path()).expect_err("a duplicated marker assembled anyway");
         assert!(err.contains("appears 2 times"), "{err}");

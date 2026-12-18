@@ -67,11 +67,11 @@ vi.mock('../../api/engine', async () => {
 const { useModels } = await import('../useModels')
 const { useModelStore } = await import('../../stores/modelStore')
 const { useProviderStore } = await import('../../stores/providerStore')
-const { useLuEngineSwitchStore } = await import('../../stores/luEngineSwitchStore')
-const { LU_ENGINE_SWAP_BUSY_NOTE } = await import('../../api/lu-engine-switch')
+const { usePnyEngineSwitchStore } = await import('../../stores/pnyEngineSwitchStore')
+const { PNY_ENGINE_SWAP_BUSY_NOTE } = await import('../../api/pny-engine-switch')
 const {
-  tryAcquireLuEngineSwap, releaseLuEngineSwap, __resetLuEngineSwapLockForTests,
-} = await import('../../api/lu-engine-swap-lock')
+  tryAcquirePnyEngineSwap, releasePnyEngineSwap, __resetPnyEngineSwapLockForTests,
+} = await import('../../api/pny-engine-swap-lock')
 
 const GGUF = 'openai::Qwen2.5-0.5B-Instruct-Q8_0'
 const SECOND_GGUF = 'openai::gemma-3-4b-it-Q4_K_M'
@@ -99,10 +99,10 @@ beforeEach(() => {
   activateBuiltinModel.mockReset()
   activateBuiltinModel.mockResolvedValue(true)
   unloadModel.mockClear()
-  useLuEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
+  usePnyEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
   // The bolt is app state, not hook state, so a test that leaves it shut would
   // silently block every test after it.
-  __resetLuEngineSwapLockForTests()
+  __resetPnyEngineSwapLockForTests()
   useProviderStore.getState().resetProvidersToDefaults()
   // Ollama in front, the openai slot parked, which is what onboarding leaves
   // behind when the user picks Ollama.
@@ -127,8 +127,8 @@ describe('clicking an LU Engine card while Ollama holds the chat', () => {
 
   it('says on screen that the chat backend moved', async () => {
     await clickCard(GGUF)
-    expect(useLuEngineSwitchStore.getState().note).toBe(SWITCH_NOTE)
-    expect(useLuEngineSwitchStore.getState().tone, 'nothing went wrong yet').toBe('info')
+    expect(usePnyEngineSwitchStore.getState().note).toBe(SWITCH_NOTE)
+    expect(usePnyEngineSwitchStore.getState().tone, 'nothing went wrong yet').toBe('info')
   })
 
   it('and the model really is the active one afterwards', async () => {
@@ -144,7 +144,7 @@ describe('clicking an LU Engine card while Ollama holds the chat', () => {
     await clickCard(OLLAMA)
     expect(useProviderStore.getState().providers.openai.managed).not.toBe(true)
     expect(activateBuiltinModel).not.toHaveBeenCalled()
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 
   // NEGATIVE CONTROL: with the LU Engine already in front there is no switch,
@@ -153,7 +153,7 @@ describe('clicking an LU Engine card while Ollama holds the chat', () => {
     useProviderStore.getState().setProviderConfig('openai', { enabled: true, managed: true, name: 'LU Engine' })
     await clickCard(GGUF)
     expect(activateBuiltinModel).toHaveBeenCalledWith(GGUF)
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 
   // NEGATIVE CONTROL: an LM Studio row shares provider id 'openai' with ours.
@@ -167,7 +167,7 @@ describe('clicking an LU Engine card while Ollama holds the chat', () => {
     useProviderStore.getState().setProviderConfig('openai', { enabled: true, managed: false, name: 'LM Studio', baseUrl: 'http://localhost:1234/v1' })
     await clickCard(LMS)
     expect(useProviderStore.getState().providers.openai.name).toBe('LM Studio')
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 })
 
@@ -177,7 +177,7 @@ describe('when the engine does not come up for the card that was clicked', () =>
   it('names the real reason instead of swallowing it', async () => {
     activateBuiltinModel.mockRejectedValue(new Error('llama-server exited: unknown model architecture'))
     await clickCard(GGUF)
-    const { note, tone } = useLuEngineSwitchStore.getState()
+    const { note, tone } = usePnyEngineSwitchStore.getState()
     // The picker's sentence, word for word, from the shared helper.
     expect(note).toContain('Couldn\'t start the LU Engine with "Qwen2.5-0.5B-Instruct-Q8_0"')
     // Including the tail Rust appends, which is the whole point of showing it.
@@ -191,7 +191,7 @@ describe('when the engine does not come up for the card that was clicked', () =>
     // the user guessing what he is talking to now.
     activateBuiltinModel.mockRejectedValue(new Error('port 8127 is taken'))
     await clickCard(GGUF)
-    const note = useLuEngineSwitchStore.getState().note
+    const note = usePnyEngineSwitchStore.getState().note
     expect(note, 'the switch sentence has to survive the failure').toContain(SWITCH_NOTE)
     expect(note, 'and stand beside the failure, not instead of it').toContain('port 8127 is taken')
     expect(useProviderStore.getState().providers.openai.managed).toBe(true)
@@ -228,7 +228,7 @@ describe('when the engine does not come up for the card that was clicked', () =>
     // even after refreshing the list once. Nothing was started.
     activateBuiltinModel.mockResolvedValue(false)
     await clickCard(GGUF)
-    const { note, tone } = useLuEngineSwitchStore.getState()
+    const { note, tone } = usePnyEngineSwitchStore.getState()
     expect(note).toContain('Couldn\'t start the LU Engine with "Qwen2.5-0.5B-Instruct-Q8_0"')
     expect(note).toContain('not in the LU Engine folder any more')
     expect(tone).toBe('error')
@@ -238,8 +238,8 @@ describe('when the engine does not come up for the card that was clicked', () =>
   // line stays the quiet one.
   it('says nothing of the sort when the start works', async () => {
     await clickCard(GGUF)
-    expect(useLuEngineSwitchStore.getState().note).toBe(SWITCH_NOTE)
-    expect(useLuEngineSwitchStore.getState().tone).toBe('info')
+    expect(usePnyEngineSwitchStore.getState().note).toBe(SWITCH_NOTE)
+    expect(usePnyEngineSwitchStore.getState().tone).toBe('info')
   })
 })
 
@@ -299,7 +299,7 @@ describe('the bolt is shared with the composer picker', () => {
     // activateBuiltinModel. Before the bolt was shared, the card knew nothing
     // about this and sent a second swap_bundled_model at a llama-server the
     // picker's swap was still restarting.
-    expect(tryAcquireLuEngineSwap(), 'the picker holds it').toBe(true)
+    expect(tryAcquirePnyEngineSwap(), 'the picker holds it').toBe(true)
     await clickCard(GGUF)
     expect(activateBuiltinModel, 'one engine, one swap').not.toHaveBeenCalled()
     // And the blocked click left the chat exactly where it was: the bolt is
@@ -312,10 +312,10 @@ describe('the bolt is shared with the composer picker', () => {
   // A14 fourth review, the small half: the blocked click returned in silence,
   // and a button that does nothing gets clicked again.
   it('and says so instead of doing nothing', async () => {
-    tryAcquireLuEngineSwap()
+    tryAcquirePnyEngineSwap()
     await clickCard(GGUF)
-    expect(useLuEngineSwitchStore.getState().note).toBe(LU_ENGINE_SWAP_BUSY_NOTE)
-    expect(useLuEngineSwitchStore.getState().tone, 'a wait is not a failure').toBe('info')
+    expect(usePnyEngineSwitchStore.getState().note).toBe(PNY_ENGINE_SWAP_BUSY_NOTE)
+    expect(usePnyEngineSwitchStore.getState().tone, 'a wait is not a failure').toBe('info')
   })
 
   it('and a card swap blocks the picker the same way round', async () => {
@@ -323,13 +323,13 @@ describe('the bolt is shared with the composer picker', () => {
     activateBuiltinModel.mockImplementation(() => new Promise<boolean>((r) => { release = r }))
     const { result } = renderHook(() => useModels())
     await act(async () => { result.current.setActiveModel(GGUF) })
-    expect(tryAcquireLuEngineSwap(), 'the picker asks this before it swaps').toBe(false)
+    expect(tryAcquirePnyEngineSwap(), 'the picker asks this before it swaps').toBe(false)
 
     // NEGATIVE CONTROL in the same frame: a bolt that never opens is a lock.
     await act(async () => { release(true) })
     await act(async () => { await new Promise((r) => setTimeout(r, 0)) })
-    expect(tryAcquireLuEngineSwap(), 'the card is done, the picker may go').toBe(true)
-    releaseLuEngineSwap()
+    expect(tryAcquirePnyEngineSwap(), 'the card is done, the picker may go').toBe(true)
+    releasePnyEngineSwap()
   })
 
   // NEGATIVE CONTROL: an engine that refuses to start must free the next
@@ -337,8 +337,8 @@ describe('the bolt is shared with the composer picker', () => {
   it('frees the bolt after a swap that was rejected', async () => {
     activateBuiltinModel.mockRejectedValue(new Error('llama-server exited'))
     await clickCard(GGUF)
-    expect(tryAcquireLuEngineSwap(), 'a failed start is a finished start').toBe(true)
-    releaseLuEngineSwap()
+    expect(tryAcquirePnyEngineSwap(), 'a failed start is a finished start').toBe(true)
+    releasePnyEngineSwap()
   })
 
   // The picker itself has no render harness (see model-selector-lms.test.ts),
@@ -353,12 +353,12 @@ describe('the bolt is shared with the composer picker', () => {
       resolve(dirname(fileURLToPath(import.meta.url)), '../../components/models/ModelSelector.tsx'),
       'utf8',
     )
-    expect(src).toContain("from '../../api/lu-engine-swap-lock'")
+    expect(src).toContain("from '../../api/pny-engine-swap-lock'")
     // A16: the picker's own in-flight state and the shared bolt are one
     // condition now, with the bolt asked last so it is only taken when the
     // other two are clear.
-    expect(src).toContain('if (selectingLms || togglingLms || !tryAcquireLuEngineSwap()) {')
-    expect(src, 'and a blocked pick says so on both surfaces').toContain('announceLuEngineSwapBusy()')
-    expect(src, 'and gives it back in a finally').toContain('releaseLuEngineSwap()')
+    expect(src).toContain('if (selectingLms || togglingLms || !tryAcquirePnyEngineSwap()) {')
+    expect(src, 'and a blocked pick says so on both surfaces').toContain('announcePnyEngineSwapBusy()')
+    expect(src, 'and gives it back in a finally').toContain('releasePnyEngineSwap()')
   })
 })

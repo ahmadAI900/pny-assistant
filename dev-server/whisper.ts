@@ -196,7 +196,7 @@ export function registerWhisperRoutes(routes: RouteMount, onClose: (cb: () => vo
     res.writeHead(200, { 'Content-Type': 'application/json' })
     res.end(JSON.stringify({
       status: 'error',
-      error: 'Neural TTS install is only available in the desktop app. Run the packaged Locally Uncensored to install Piper TTS.',
+      error: 'Neural TTS install is only available in the desktop app. Run the packaged PNY Assistant to install Piper TTS.',
       logs: [],
     }))
   })

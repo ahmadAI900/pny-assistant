@@ -1,6 +1,6 @@
 // Unit tests for scripts/win-isa-guard.mjs against small, checked-in fixture
 // excerpts (scripts/__fixtures__/win-isa/), not the multi-MB real dumpbin
-// dumps from lu-301/e2e/k1-avx/, which stay out of the repo. Run with:
+// dumps from pny-301/e2e/k1-avx/, which stay out of the repo. Run with:
 //   node --test scripts/win-isa-guard.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -188,7 +188,7 @@ test('form (i): movs between the bound cmp/test and the jump are followed across
     '  000000018007AA4E: 48 89 5C 24 20     mov         qword ptr [rsp+20h],rbx',
   ].join('\n'));
   const dom = checkDominance(lines, [0x18020b990], 0x18007a970, 0x18007ab80, 0x18007aa0d);
-  assert.equal(dom.protected, true, 'the real MSVC 14.51 shape from llama.dll, lu-301/bau/isa-review-1451.md section 2');
+  assert.equal(dom.protected, true, 'the real MSVC 14.51 shape from llama.dll, pny-301/bau/isa-review-1451.md section 2');
 });
 
 test('form (i) is not a free pass: the same shape without the conditional jump stays unprotected', () => {
@@ -423,7 +423,7 @@ test('RED PROBE: unprotected-own-code MUST come out UNPROTECTED (review-k1-avx.m
 
 test('CLI: the script actually runs main() as a real subprocess and exits 1 on the red probe', () => {
   // Regression test for a real bug found running this exact guard on the
-  // Windows box (lu-301/bau/waechter-windows.md): the old entry-point check
+  // Windows box (pny-301/bau/waechter-windows.md): the old entry-point check
   // compared `import.meta.url` (a file:// URL, forward slashes) against
   // `'file://' + process.argv[1]` (a native path, backslashes on Windows),
   // never equal there, so main() silently never ran and `node

@@ -149,7 +149,7 @@ export function installTextZoom(): void {
     refreshTextZoom()
   }
   // platform/font-scale.ts says so when the measured scale moved.
-  window.addEventListener('lu:font-scale', again)
+  window.addEventListener('pny:font-scale', again)
   window.addEventListener('pageshow', again)
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'hidden') again()

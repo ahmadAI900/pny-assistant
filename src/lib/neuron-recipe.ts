@@ -1,9 +1,9 @@
 // Neuron recipes (3.0.9, N2): what people share as "coordinates", read and
-// written by LU.
+// written by PNY.
 //
 // Since late October 2026 people pass single MLP neurons around as short
 // codes, "L13N7956-1.0 L14N8949+1.0" (neuronary.org, neuron-explorer),
-// "14:8949:+1.0" (gguf-neuron-explorer) or "L9 N9009 +0.7". LU reads those,
+// "14:8949:+1.0" (gguf-neuron-explorer) or "L9 N9009 +0.7". PNY reads those,
 // and writes its own sliders the same way:
 //
 //   @cheerful+0.60     a ready slider, by its id
@@ -11,8 +11,8 @@
 //   L13N7956-1.00      layer 13, MLP neuron 7956, dose −1
 //   own sliders        only in the link, as their example lines
 //
-// One line to copy: "LU neurons · <model> · <coordinates>", and a link
-// "locallyuncensored://neuron?v=1&model=…&c=…&o=…" that also carries own
+// One line to copy: "PNY neurons · <model> · <coordinates>", and a link
+// "pnyassistant://neuron?v=1&model=…&c=…&o=…" that also carries own
 // sliders. A recipe holds numbers and example sentences, nothing else: no
 // path, no address, no command. Everything is checked strictly; whatever
 // does not fit is refused with the reason, never guessed.
@@ -33,7 +33,7 @@ export type RecipeParse =
   | { ok: true; recipe: Recipe; notes: string[] }
   | { ok: false; error: string }
 
-export const RECIPE_SCHEME = 'locallyuncensored'
+export const RECIPE_SCHEME = 'pnyassistant'
 export const RECIPE_HOST = 'neuron'
 export const RECIPE_MAX_CHARS = 8000
 export const RECIPE_MAX_ENTRIES = 24
@@ -93,11 +93,11 @@ function glue(tokens: string[]): string[] {
   return out
 }
 
-/** Why a code that looks like a coordinate is not one LU can use. */
+/** Why a code that looks like a coordinate is not one PNY can use. */
 function unsupported(t: string): string | null {
-  if (/^L\d+E\d+N\d+/i.test(t) || /^\d+:E\d+:/i.test(t)) return `“${short(t)}” is a neuron inside a mixture-of-experts layer. LU can only push neurons of dense layers.`
-  if (/^\d+:\d+:x/i.test(t) || /^\d+:H\d+/i.test(t)) return `“${short(t)}” scales a neuron or head (gain). LU only adds directions, so it cannot apply this one.`
-  if (/^\d+:dir:/i.test(t)) return `“${short(t)}” names a direction file from another program. Make it in LU from examples instead.`
+  if (/^L\d+E\d+N\d+/i.test(t) || /^\d+:E\d+:/i.test(t)) return `“${short(t)}” is a neuron inside a mixture-of-experts layer. PNY can only push neurons of dense layers.`
+  if (/^\d+:\d+:x/i.test(t) || /^\d+:H\d+/i.test(t)) return `“${short(t)}” scales a neuron or head (gain). PNY only adds directions, so it cannot apply this one.`
+  if (/^\d+:dir:/i.test(t)) return `“${short(t)}” names a direction file from another program. Make it in PNY from examples instead.`
   return null
 }
 
@@ -112,7 +112,7 @@ export function parseToken(raw: string, presetIds: ReadonlySet<string>): RecipeE
   const t = raw.trim().replace(/,$/, '')
   let m = RE_PRESET.exec(t)
   if (m) {
-    if (!presetIds.has(m[1])) return `“${short(t)}”: LU has no ready slider called “${m[1]}”.`
+    if (!presetIds.has(m[1])) return `“${short(t)}”: PNY has no ready slider called “${m[1]}”.`
     const s = num(m[2])
     return checkStrength(t, s, 1) ?? { kind: 'preset', id: m[1], strength: s }
   }
@@ -131,7 +131,7 @@ export function parseToken(raw: string, presetIds: ReadonlySet<string>): RecipeE
     const d = num(m[3])
     return checkStrength(t, d, NEURON_MAX_DOSE) ?? { kind: 'neuron', layer, neuron, dose: d }
   }
-  return unsupported(t) ?? `“${short(t)}” is not a coordinate LU knows. Examples: L14N8949+1.0, @cheerful+0.5, F11690+0.8.`
+  return unsupported(t) ?? `“${short(t)}” is not a coordinate PNY knows. Examples: L14N8949+1.0, @cheerful+0.5, F11690+0.8.`
 }
 
 function cleanLines(v: unknown): string[] | null {
@@ -160,7 +160,7 @@ function parseOwn(json: string): RecipeEntry[] | string {
   for (const d of data) {
     if (!d || typeof d !== 'object' || Array.isArray(d)) return 'The own sliders in this link are damaged.'
     const keys = Object.keys(d)
-    if (keys.some((k) => !['n', 's', 'm', 'l'].includes(k))) return 'The own sliders in this link carry fields LU does not read.'
+    if (keys.some((k) => !['n', 's', 'm', 'l'].includes(k))) return 'The own sliders in this link carry fields PNY does not read.'
     const { n, s, m, l } = d as Record<string, unknown>
     if (typeof n !== 'string' || !n.trim() || n.trim().length > OWN_MAX_NAME || hasControl(n)) return 'An own slider in this link has no usable name.'
     if (typeof s !== 'number' || !Number.isFinite(s) || Math.abs(s) > 1) return `Own slider “${short(n)}”: strength outside −1 … +1.`
@@ -182,7 +182,7 @@ function entryKey(e: RecipeEntry): string {
 }
 
 function finish(model: string | null, entries: RecipeEntry[], extra: string[] = []): RecipeParse {
-  if (entries.length === 0) return { ok: false, error: 'No coordinates found. Paste a line like “L14N8949+1.0 @cheerful+0.5”, or an LU link.' }
+  if (entries.length === 0) return { ok: false, error: 'No coordinates found. Paste a line like “L14N8949+1.0 @cheerful+0.5”, or an PNY link.' }
   const notes: string[] = [...extra]
   const byKey = new Map<string, RecipeEntry>()
   for (const e of entries) {
@@ -190,8 +190,8 @@ function finish(model: string | null, entries: RecipeEntry[], extra: string[] = 
     if (byKey.has(k)) notes.push(`${k.startsWith('n:') ? 'A neuron' : 'A slider'} appears twice; the last value counts.`)
     byKey.set(k, e)
   }
-  if (byKey.size > RECIPE_MAX_ENTRIES) return { ok: false, error: `More than ${RECIPE_MAX_ENTRIES} coordinates. LU takes at most ${RECIPE_MAX_ENTRIES} at once.` }
-  if (model !== null && (model.length > MODEL_MAX || !RE_MODEL.test(model))) return { ok: false, error: 'The model name in this recipe has characters LU does not accept.' }
+  if (byKey.size > RECIPE_MAX_ENTRIES) return { ok: false, error: `More than ${RECIPE_MAX_ENTRIES} coordinates. PNY takes at most ${RECIPE_MAX_ENTRIES} at once.` }
+  if (model !== null && (model.length > MODEL_MAX || !RE_MODEL.test(model))) return { ok: false, error: 'The model name in this recipe has characters PNY does not accept.' }
   return { ok: true, recipe: { model, entries: [...byKey.values()] }, notes: [...new Set(notes)] }
 }
 
@@ -209,7 +209,7 @@ function parseCoords(text: string, presetIds: ReadonlySet<string>, notes: string
       const neuron = Number(bare[2])
       if (layer > MAX_LAYER || neuron >= MAX_INDEX) return `“${short(t)}”: layer or neuron number too large.`
       out.push({ kind: 'neuron', layer, neuron, dose: NEURON_DEFAULT_DOSE })
-      notes.push(`No strength given for ${t.toUpperCase()}: LU uses +1.0, the usual dose. Change it on the slider.`)
+      notes.push(`No strength given for ${t.toUpperCase()}: PNY uses +1.0, the usual dose. Change it on the slider.`)
       continue
     }
     const e = parseToken(t, presetIds)
@@ -226,13 +226,13 @@ function parseLink(link: string, presetIds: ReadonlySet<string>): RecipeParse {
   } catch {
     return { ok: false, error: 'This link is damaged.' }
   }
-  if (url.protocol !== `${RECIPE_SCHEME}:`) return { ok: false, error: 'Only LU neuron links are read here.' }
-  // `locallyuncensored://neuron?…`: the host is "neuron" (some engines put
+  if (url.protocol !== `${RECIPE_SCHEME}:`) return { ok: false, error: 'Only PNY neuron links are read here.' }
+  // `pnyassistant://neuron?…`: the host is "neuron" (some engines put
   // it into the path for unknown schemes).
   const host = url.host || url.pathname.replace(/^\/\//, '').split('/')[0]
   const rest = url.host ? url.pathname : url.pathname.replace(/^\/\/[^/?]*/, '')
   if (host !== RECIPE_HOST || (rest && rest !== '/') || url.hash || url.username || url.password || url.port) {
-    return { ok: false, error: 'This is not an LU neuron link.' }
+    return { ok: false, error: 'This is not an PNY neuron link.' }
   }
   const seen = new Set<string>()
   for (const k of url.searchParams.keys()) {
@@ -240,7 +240,7 @@ function parseLink(link: string, presetIds: ReadonlySet<string>): RecipeParse {
     if (seen.has(k)) return { ok: false, error: `The link carries “${k}” twice. Nothing was read.` }
     seen.add(k)
   }
-  if (url.searchParams.get('v') !== '1') return { ok: false, error: 'This link is from a newer LU. Update LU to read it.' }
+  if (url.searchParams.get('v') !== '1') return { ok: false, error: 'This link is from a newer PNY. Update PNY to read it.' }
   const model = url.searchParams.get('model')
   const entries: RecipeEntry[] = []
   const linkNotes: string[] = []
@@ -261,26 +261,26 @@ function parseLink(link: string, presetIds: ReadonlySet<string>): RecipeParse {
 }
 
 /**
- * Reads what someone pasted: an LU link, LU's own copy line, or plain
+ * Reads what someone pasted: an PNY link, PNY's own copy line, or plain
  * coordinates from elsewhere ("Qwen3.5-4B: L13N7956-1.0 L14N8949+1.0").
  */
 export function parseRecipe(input: string, presetIds: ReadonlySet<string>): RecipeParse {
   const text = input.trim()
-  if (!text) return { ok: false, error: 'Paste coordinates or an LU neuron link first.' }
-  if (text.length > RECIPE_MAX_CHARS) return { ok: false, error: `Too long: LU reads recipes up to ${RECIPE_MAX_CHARS} characters.` }
+  if (!text) return { ok: false, error: 'Paste coordinates or an PNY neuron link first.' }
+  if (text.length > RECIPE_MAX_CHARS) return { ok: false, error: `Too long: PNY reads recipes up to ${RECIPE_MAX_CHARS} characters.` }
   if (hasControl(text)) return { ok: false, error: 'The text has hidden characters. Nothing was read.' }
 
-  // A link anywhere in the text wins: LU's copy puts it on the second line.
-  const link = /locallyuncensored:\/\/\S+/i.exec(text)
+  // A link anywhere in the text wins: PNY's copy puts it on the second line.
+  const link = /pnyassistant:\/\/\S+/i.exec(text)
   if (link) return parseLink(link[0], presetIds)
-  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(text)) return { ok: false, error: 'LU reads only its own neuron links and plain coordinates, no other web addresses.' }
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(text)) return { ok: false, error: 'PNY reads only its own neuron links and plain coordinates, no other web addresses.' }
 
-  // "LU neurons · Model · coords", "Model: coords" or just coords.
+  // "PNY neurons · Model · coords", "Model: coords" or just coords.
   let model: string | null = null
   let coords = text
   const parts = text.split(/\s+[·|]\s+/)
   if (parts.length > 1) {
-    const kept = parts.filter((p) => !/^LU neurons$/i.test(p.trim()))
+    const kept = parts.filter((p) => !/^PNY neurons$/i.test(p.trim()))
     if (kept.length >= 2) {
       model = kept[0].trim()
       coords = kept.slice(1).join(' ')
@@ -337,7 +337,7 @@ export function recipeLink(recipe: Recipe): string {
 /** What "Copy" puts on the clipboard: a line people can read and type, and
  *  under it the link that carries everything. */
 export function recipeText(recipe: Recipe): string {
-  const head = ['LU neurons', recipe.model ? recipeModelName(recipe.model) : null, coordsLine(recipe) || null].filter(Boolean).join(' · ')
+  const head = ['PNY neurons', recipe.model ? recipeModelName(recipe.model) : null, coordsLine(recipe) || null].filter(Boolean).join(' · ')
   return `${head}\n${recipeLink(recipe)}`
 }
 

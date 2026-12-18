@@ -1,6 +1,6 @@
 /**
  * A44 (Discord, 19.11.2026, glitter_fart): an own workflow ran on the Steps
- * and CFG of Create when the picture was made in Create, and on LU's
+ * and CFG of Create when the picture was made in Create, and on PNY's
  * per-model defaults when it was made from Chat or Agent. Same model, same
  * workflow, two results. Now a chat run takes Create's values for the model
  * Create has picked; a value the call names itself still wins.
@@ -61,7 +61,7 @@ vi.mock('../agent-context', () => ({
 
 vi.mock('../comfyui-ws', () => ({
   comfyWS: { on: () => () => {}, connect: () => Promise.resolve(), connected: false },
-  CLIENT_ID: 'lu-test-client',
+  CLIENT_ID: 'pny-test-client',
 }))
 
 import {

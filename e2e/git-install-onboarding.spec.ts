@@ -22,7 +22,7 @@ async function installMock(page: Page) {
     const invoke = bridge.invoke
     const state = { installs: 0, git: false, gitCalls: 0 }
     w.__E2E_GIT__ = state
-    const missing = 'Git is not installed. Press Install Git and LU sets up its own Git (about 40 MB, no admin rights needed). Or install Git for Windows from https://git-scm.com/download/win and restart LU.'
+    const missing = 'Git is not installed. Press Install Git and PNY sets up its own Git (about 40 MB, no admin rights needed). Or install Git for Windows from https://git-scm.com/download/win and restart PNY.'
     bridge.invoke = (command, args) => {
       switch (command) {
         case 'python_check':

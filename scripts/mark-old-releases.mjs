@@ -16,7 +16,7 @@
 
 import { MARKER, BANNER, withoutBanner, shouldCarryBanner } from './release-rules.mjs'
 
-const repo = process.env.GITHUB_REPOSITORY ?? 'PurpleDoubleD/locally-uncensored'
+const repo = process.env.GITHUB_REPOSITORY ?? 'PurpleDoubleD/pny-assistant'
 const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN
 if (!token) {
   console.error('GITHUB_TOKEN missing')
@@ -29,7 +29,7 @@ const api = async (path, init = {}) => {
     headers: {
       Accept: 'application/vnd.github+json',
       Authorization: `Bearer ${token}`,
-      'User-Agent': 'lu-mark-old-releases',
+      'User-Agent': 'pny-mark-old-releases',
       ...(init.headers ?? {}),
     },
   })

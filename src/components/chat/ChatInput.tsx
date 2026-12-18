@@ -972,7 +972,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
           isDragOver
             ? 'bg-blue-500/5 border-blue-500/30'
             : cloudMode
-              ? 'bg-lu-cloud/[0.04] border-lu-cloud/40 focus-within:border-lu-cloud/70'
+              ? 'bg-pny-cloud/[0.04] border-pny-cloud/40 focus-within:border-pny-cloud/70'
               : 'bg-gray-50 dark:bg-white/[0.03] border-gray-200 dark:border-white/[0.06] focus-within:border-gray-400 dark:focus-within:border-white/15'
         }`}
         onDragOver={handleDragOver}
@@ -981,7 +981,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
       >
         {/* Slash-command autocomplete, floats above the composer */}
         {cmdMenu.length > 0 && (
-          <div ref={cmdMenuRef} style={cmdMenuPlatz.style} className={`absolute left-0 right-0 z-50 overflow-y-auto scrollbar-thin rounded-lg lu-elevated py-1 ${cmdMenuPlatz.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5'}`}>
+          <div ref={cmdMenuRef} style={cmdMenuPlatz.style} className={`absolute left-0 right-0 z-50 overflow-y-auto scrollbar-thin rounded-lg pny-elevated py-1 ${cmdMenuPlatz.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5'}`}>
             <div className="px-2.5 py-1 flex items-center gap-1 text-[0.5rem] uppercase tracking-widest text-gray-400 dark:text-gray-600">
               <Terminal size={9} /> Agent commands
             </div>
@@ -1010,7 +1010,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
             role="listbox"
             aria-label="Files"
             style={mentionMenuPlatz.style}
-            className={`absolute left-0 right-0 z-50 overflow-y-auto scrollbar-thin rounded-lg lu-elevated py-1 ${mentionMenuPlatz.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5'}`}
+            className={`absolute left-0 right-0 z-50 overflow-y-auto scrollbar-thin rounded-lg pny-elevated py-1 ${mentionMenuPlatz.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5'}`}
           >
             <div className="px-2.5 py-1 flex items-center gap-1 text-[0.5rem] uppercase tracking-widest text-gray-400 dark:text-gray-600">
               <AtSign size={9} /> Files
@@ -1096,7 +1096,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
           <ApprovalDialog toolCall={pendingApproval} onApprove={onApprove} onReject={onReject} />
         )}
 
-        {/* A question of computer control (may LU use this app, may it run
+        {/* A question of computer control (may PNY use this app, may it run
             this action). The owner's one exception to "nothing above the input
             field" (08.10.2026): it stands here, as a surface of its own. */}
         <ComputerQuestionSlot className="mb-1.5" />
@@ -1140,7 +1140,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
                   >
                     <X size={8} />
                   </button>
-                  <span className="lu-on-dark absolute bottom-0 left-0 right-0 bg-black/60 text-[0.45rem] text-gray-300 text-center rounded-b-lg truncate px-0.5">
+                  <span className="pny-on-dark absolute bottom-0 left-0 right-0 bg-black/60 text-[0.45rem] text-gray-300 text-center rounded-b-lg truncate px-0.5">
                     {img.name}
                   </span>
                 </div>
@@ -1172,10 +1172,10 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
             </div>
           )}
 
-          {/* `data-lu-composer`: der stabile Erkennungspunkt DIESES Feldes,
+          {/* `data-pny-composer`: der stabile Erkennungspunkt DIESES Feldes,
               gelesen von `useKeyboardShortcuts.ts` (Ctrl/Cmd+N aus dem
               Composer heraus setzt die Fokusfahne, aus einem Suchfeld nicht).
-              Er hiess bis zum 21.09.2026 `data-lu-quiet-focus` und schaltete
+              Er hiess bis zum 21.09.2026 `data-pny-quiet-focus` und schaltete
               nebenbei den Fokusring ab; beides in einem Attribut war schon
               falsch, als das Attribut an sechs Feldern hing, denn damit
               meldete auch eine Preset-Werkstatt-Textarea „ich bin der
@@ -1198,7 +1198,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
               alten Knoten mehr, an dem ein verspaetetes Ereignis noch landen
               koennte. */}
           <textarea
-            data-lu-composer
+            data-pny-composer
             key={conversationId ?? 'none'}
             aria-label="Message"
             ref={textareaRef}
@@ -1210,7 +1210,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
             placeholder={disabled ? "Unavailable" : isGenerating && onSteer ? "Add to the task, the agent reads it after this step…" : isDragOver ? "Drop files here..." : isTranscribing ? "Transcribing..." : isVoiceRecording ? (micLiveAt === null ? "Starting microphone..." : "Recording...") : composerPlaceholder(enterMode, isMacOS())}
             disabled={disabled}
             rows={1}
-            className="lu-fokus-am-kasten w-full bg-transparent resize-none text-gray-800 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none text-[12px] leading-relaxed max-h-[200px] disabled:opacity-50 scrollbar-thin"
+            className="pny-fokus-am-kasten w-full bg-transparent resize-none text-gray-800 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none text-[12px] leading-relaxed max-h-[200px] disabled:opacity-50 scrollbar-thin"
           />
         </div>
 
@@ -1227,7 +1227,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
             Knopf oeffnet eine weitere Zeile, alles sieht asymmetrisch aus".
             No wrapping, a fixed-height row, and every control shrink-0 with
             only the middle spacer giving way, das `flex: 0 0 auto` steckt
-            seit der Composer-Grammatik im Rezept `.lu-control` (index.css),
+            seit der Composer-Grammatik im Rezept `.pny-control` (index.css),
             nicht mehr als `shrink-0` an jedem einzelnen Knopf. */}
         {/* Narrow (a phone-wide window, 375 px with the rail open): the row
             had 470 px of controls in 253, and Sampling, the model and Send
@@ -1248,7 +1248,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
           <button
             onClick={() => fileInputRef.current?.click()}
             disabled={isGenerating || preparingImages || preparingFiles}
-            className="lu-control lu-control--icon"
+            className="pny-control pny-control--icon"
             title={createOn ? 'Attach images, clips, audio or files' : 'Attach images or files'}
           >
             <Paperclip size={14} />
@@ -1301,7 +1301,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
             }}
             disabled={!canThink && !thinkLockedOn}
             aria-pressed={(thinkingEnabled && canThink) || thinkLockedOn}
-            className="lu-control"
+            className="pny-control"
             title={
               thinkLockedOn
                 ? 'Thinking is always on for this model'
@@ -1333,7 +1333,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
               data-testid="effort-toggle"
               onClick={cycleEffort}
               aria-label={`Reasoning effort: ${effortText}`}
-              className="lu-control"
+              className="pny-control"
               title={effortHint}
             >
               <Gauge size={11} />
@@ -1345,7 +1345,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
               data-testid="effort-toggle-unsupported"
               disabled
               aria-label={`Reasoning effort: ${effortNote}`}
-              className="lu-control"
+              className="pny-control"
               title={`Reasoning effort: ${effortNote}`}
             >
               <Gauge size={11} />
@@ -1363,8 +1363,8 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
           {cloudMode && (
             <span
               data-testid="composer-cloud-state"
-              title="Cloud mode: this message runs on LU's hosted GPUs and is billed to your lu-labs.ai credits. The Cloud switch up in the header turns it off."
-              className="flex items-center gap-1 px-1.5 py-1.5 rounded-md shrink-0 t-micro font-medium bg-lu-cloud/15 text-lu-cloud dark:text-lu-cloud-lift border border-lu-cloud/30"
+              title="Cloud mode: this message runs on PNY's hosted GPUs and is billed to your lu-labs.ai credits. The Cloud switch up in the header turns it off."
+              className="flex items-center gap-1 px-1.5 py-1.5 rounded-md shrink-0 t-micro font-medium bg-pny-cloud/15 text-pny-cloud dark:text-pny-cloud-lift border border-pny-cloud/30"
             >
               <img
                 src={MONOGRAM}
@@ -1408,7 +1408,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
           {/* Send und Stop hatten hier je ein `whileTap` aus framer-motion,
               zwei von den sechs, die der Audit als „6 von 462" zaehlt. Der
               Druck steht jetzt als eine Regel in index.css und laeuft ueber
-              die `transition` von `.lu-control` weich aus; die beiden
+              die `transition` von `.pny-control` weich aus; die beiden
               Knoepfe brauchen framer-motion dafuer nicht mehr. */}
           <div className="shrink-0 w-[var(--control-h-sm)] h-[var(--control-h-sm)]" data-testid="composer-send-slot">
             {isGenerating ? (
@@ -1420,7 +1420,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
                 // gibt ihm den Behaelter des neutralen Rezepts, damit er
                 // auffindbar bleibt, ohne die Fehlerfarbe zu tragen.
                 data-active="true"
-                className="lu-control lu-control--icon w-full h-full"
+                className="pny-control pny-control--icon w-full h-full"
                 aria-label="Stop generation"
               >
                 <Square size={13} />
@@ -1431,7 +1431,7 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
                 // While a take records the field may still be empty: its words
                 // come when the take ends, so Send is live then too.
                 disabled={preparingImages || preparingFiles || (!input.trim() && images.length === 0 && files.length === 0 && media.length === 0 && !isVoiceRecording) || isTranscribing || !!waitingForLocalLane}
-                className="lu-control lu-control--icon lu-primary w-full h-full"
+                className="pny-control pny-control--icon pny-primary w-full h-full"
                 aria-label="Send message"
                 title={composerHint(enterMode, isMacOS())}
               >

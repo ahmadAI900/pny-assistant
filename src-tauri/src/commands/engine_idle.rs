@@ -33,7 +33,7 @@ static WATCH_STARTED: AtomicBool = AtomicBool::new(false);
 const IDLE_WATCH_INTERVAL: Duration = Duration::from_secs(30);
 
 /// The event an unload raises. Payload: `{ minutes, model }`.
-pub const ENGINE_IDLE_UNLOADED_EVENT: &str = "lu-engine-idle-unloaded";
+pub const ENGINE_IDLE_UNLOADED_EVENT: &str = "pny-engine-idle-unloaded";
 
 /// What `/slots` says about use: the highest task number any slot carries,
 /// and whether a slot is at work right now.

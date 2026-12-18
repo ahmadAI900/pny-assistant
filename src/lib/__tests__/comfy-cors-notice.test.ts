@@ -139,10 +139,10 @@ describe('the Create tab actually uses the rule', () => {
 })
 
 describe('the dismissal is persisted like the other one-time notices', () => {
-  it('lu_comfy_notice is a resettable settings key and survives an update', async () => {
+  it('pny_comfy_notice is a resettable settings key and survives an update', async () => {
     const { SETTINGS_STORAGE_KEYS } = await import('../fatal-error')
     const { STORE_KEYS } = await import('../store-backup')
-    expect(SETTINGS_STORAGE_KEYS).toContain('lu_comfy_notice')
-    expect(STORE_KEYS).toContain('lu_comfy_notice')
+    expect(SETTINGS_STORAGE_KEYS).toContain('pny_comfy_notice')
+    expect(STORE_KEYS).toContain('pny_comfy_notice')
   })
 })

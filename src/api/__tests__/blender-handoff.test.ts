@@ -59,8 +59,8 @@ describe('calls', () => {
     const [cmd, body, opts] = invoke.mock.calls[0]
     expect(cmd).toBe('blender_open')
     expect(body).toBe(GLB)
-    expect(opts.headers['x-lu-name']).toBe(encodeURIComponent('a red mug, "café"'))
-    expect(decodeURIComponent(opts.headers['x-lu-name'])).toBe('a red mug, "café"')
+    expect(opts.headers['x-pny-name']).toBe(encodeURIComponent('a red mug, "café"'))
+    expect(decodeURIComponent(opts.headers['x-pny-name'])).toBe('a red mug, "café"')
   })
 
   it('a .blend or FBX comes back as bytes', async () => {
@@ -70,7 +70,7 @@ describe('calls', () => {
     const [cmd, body, opts] = invoke.mock.calls[0]
     expect(cmd).toBe('blender_convert')
     expect(body).toBe(GLB)
-    expect(opts.headers).toEqual({ 'x-lu-name': 'Mug', 'x-lu-format': 'fbx', 'x-lu-job': 'job-1' })
+    expect(opts.headers).toEqual({ 'x-pny-name': 'Mug', 'x-pny-format': 'fbx', 'x-pny-job': 'job-1' })
   })
 
   it('stop names the job and never throws', async () => {
@@ -80,7 +80,7 @@ describe('calls', () => {
   })
 
   it('headers are plain ASCII whatever the name holds', () => {
-    const h = blenderHeaders('ロボット\nnew line', { 'x-lu-format': 'blend' })
+    const h = blenderHeaders('ロボット\nnew line', { 'x-pny-format': 'blend' })
     for (const v of Object.values(h)) expect(v).toMatch(/^[\x20-\x7e]*$/)
   })
 })
@@ -115,6 +115,6 @@ describe('name', () => {
     expect(blenderModelName({ prompt: 'a small friendly robot, toy style' })).toBe('a small friendly robot, toy style')
     expect(blenderModelName({ prompt: 'a very old wooden chair with carved legs and a red velvet seat' })).toBe('a very old wooden chair with carved legs')
     expect(blenderModelName({ prompt: '', label: 'From a picture' })).toBe('From a picture')
-    expect(blenderModelName({ prompt: '  ' })).toBe('LU model')
+    expect(blenderModelName({ prompt: '  ' })).toBe('PNY model')
   })
 })

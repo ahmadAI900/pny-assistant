@@ -2,7 +2,7 @@
  * 3D on the phone (3.1.0, cloud only). What the picked model takes, the
  * detail step, and the still frames of a video.
  *
- * The video never leaves the phone. LU reads still frames of it here; the
+ * The video never leaves the phone. PNY reads still frames of it here; the
  * picked moments in order become the source (the "Front") and the further
  * sides of the create store, and from there "From video" runs exactly like
  * "From image". Built after the desktop row (ThreeDControls.tsx), not taken

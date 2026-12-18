@@ -552,10 +552,10 @@ function InputSlot() {
             drag ? 'border-blue-400 bg-blue-500/10' : 'border-white/10 bg-white/[0.02] hover:border-white/20',
           )}
         >
-          {loading ? <Loader2 className="animate-spin text-lu-accent" size={30} /> : (
+          {loading ? <Loader2 className="animate-spin text-pny-accent" size={30} /> : (
             meta.id === 'removebg'
-              ? <Scissors className="text-lu-accent drop-shadow-[0_0_7px_var(--color-lu-accent-ring)]" size={30} strokeWidth={ICON_STROKE_MARK} />
-              : <UploadCloud className="text-lu-accent drop-shadow-[0_0_7px_var(--color-lu-accent-ring)]" size={30} strokeWidth={ICON_STROKE_MARK} />
+              ? <Scissors className="text-pny-accent drop-shadow-[0_0_7px_var(--color-pny-accent-ring)]" size={30} strokeWidth={ICON_STROKE_MARK} />
+              : <UploadCloud className="text-pny-accent drop-shadow-[0_0_7px_var(--color-pny-accent-ring)]" size={30} strokeWidth={ICON_STROKE_MARK} />
           )}
           <div className="text-center">
             <div className="t-title text-gray-300">{meta.id === '3d' ? THREE_D_TEXT.dropImage : meta.id === 'removebg' ? 'Drop an image to cut out' : meta.id === 'animate' ? 'Drop an image to animate' : meta.id === 'upscale' ? 'Drop an image to enhance' : 'Drop an image to edit'}</div>
@@ -600,7 +600,7 @@ function InputSlot() {
               {original && (
                 <button
                   onClick={() => { if (!loading) setSource(original) }}
-                  className="relative shrink-0 w-12 h-12 rounded-md overflow-hidden border border-lu-accent/60 hover:border-lu-accent transition-colors"
+                  className="relative shrink-0 w-12 h-12 rounded-md overflow-hidden border border-pny-accent/60 hover:border-pny-accent transition-colors"
                   title={`Use ${original.name || 'the original image'} again`}
                   aria-label="Use the original image as the source"
                   data-testid="pick-original"
@@ -685,7 +685,7 @@ function SourcePreview({ onOpenMaskEditor }: { onOpenMaskEditor: () => void }) {
           <img
             src={source.url}
             alt="source"
-            className={cn(!maxHeight && 'max-h-[52vh]', 'max-w-full object-contain rounded-[var(--radius-panel)] border border-white/[0.06]', intent === 'removebg' && 'lu-checker')}
+            className={cn(!maxHeight && 'max-h-[52vh]', 'max-w-full object-contain rounded-[var(--radius-panel)] border border-white/[0.06]', intent === 'removebg' && 'pny-checker')}
             style={maxHeight ? { maxHeight } : undefined}
           />
           {/* C76: the mask itself, not only a word for it. Same box and the
@@ -701,11 +701,11 @@ function SourcePreview({ onOpenMaskEditor }: { onOpenMaskEditor: () => void }) {
             />
           )}
           {mask && !noMask && (
-            <div className="lu-on-dark absolute top-2 left-2 t-label text-gray-300 bg-black/50 px-2 py-1 rounded-md">mask painted</div>
+            <div className="pny-on-dark absolute top-2 left-2 t-label text-gray-300 bg-black/50 px-2 py-1 rounded-md">mask painted</div>
           )}
           <button
             onClick={() => { setSource(null); setMask(null) }}
-            className="lu-on-dark absolute top-2 right-2 w-7 h-7 flex items-center justify-center rounded-lg bg-black/50 text-gray-300 hover:text-white"
+            className="pny-on-dark absolute top-2 right-2 w-7 h-7 flex items-center justify-center rounded-lg bg-black/50 text-gray-300 hover:text-white"
             title="Remove image"
           >
             <X size={14} />
@@ -1007,7 +1007,7 @@ const MAC_BUNDLE_COPY = {
  *  card says that and offers to start it. Asked only in that situation. */
 const ALREADY_ON_DISK_COPY = {
   title: 'Your model files are already here',
-  description: 'ComfyUI is not running, so nothing can render yet. Start ComfyUI and LU picks up the files you have, nothing on disk is downloaded again.',
+  description: 'ComfyUI is not running, so nothing can render yet. Start ComfyUI and PNY picks up the files you have, nothing on disk is downloaded again.',
 }
 
 /** Whether the lane's bundle is complete on disk. null while that is not
@@ -1333,7 +1333,7 @@ export function TrainSetBoard({ compact = false }: { compact?: boolean } = {}) {
               <img src={img.url} alt="" />
               <button
                 onClick={() => removeTrainImage(img.name)}
-                className="lu-on-dark absolute right-0.5 top-0.5 grid h-4 w-4 place-items-center rounded-full bg-black/60 text-white opacity-0 transition-opacity focus:opacity-100 group-hover:opacity-100"
+                className="pny-on-dark absolute right-0.5 top-0.5 grid h-4 w-4 place-items-center rounded-full bg-black/60 text-white opacity-0 transition-opacity focus:opacity-100 group-hover:opacity-100"
                 title="Remove"
                 aria-label={`Remove ${img.name}`}
               >
@@ -1445,7 +1445,7 @@ export function TrainSetBoard({ compact = false }: { compact?: boolean } = {}) {
                     <img src={img.url} alt="" className="w-full h-full object-cover" />
                     <button
                       onClick={() => removeTrainImage(img.name)}
-                      className="lu-on-dark absolute top-1 right-1 p-1 rounded-md bg-black/60 text-gray-300 opacity-0 group-hover:opacity-100 hover:text-white transition-opacity"
+                      className="pny-on-dark absolute top-1 right-1 p-1 rounded-md bg-black/60 text-gray-300 opacity-0 group-hover:opacity-100 hover:text-white transition-opacity"
                       title="Remove"
                       aria-label="Remove"
                     >

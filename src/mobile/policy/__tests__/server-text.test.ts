@@ -24,7 +24,7 @@ const FROM_SERVER = [
   'Only $9 per month.',
   'Your credits renew on the first.',
   'Model e2e-lab/Llama-3-Uncensored-8B is not available.',
-  'lu-cloud::e2e-lab/Atlas-8B could not answer.',
+  'pny-cloud::e2e-lab/Atlas-8B could not answer.',
   'The uncensored models are busy.',
   'Manage your account in the dashboard.',
 ]
@@ -39,14 +39,14 @@ describe('a sentence of the server', () => {
       for (const text of FROM_SERVER) {
         const alone = storeSentence(text, policy)
         expect(storeFindings(alone, name), text).toEqual([])
-        expect(alone, text).not.toMatch(/lu-labs|https?:|top up|upgrade|subscri|invoice|\$\d|::|uncensored|dashboard|website/i)
+        expect(alone, text).not.toMatch(/pny-labs|https?:|top up|upgrade|subscri|invoice|\$\d|::|uncensored|dashboard|website/i)
         const mixed = storeSentence(`The request was refused. ${text} Try again in a moment.`, policy)
         expect(storeFindings(mixed, name), text).toEqual([])
         expect(mixed.startsWith('The request was refused.'), text).toBe(true)
         expect(mixed.endsWith('Try again in a moment.'), text).toBe(true)
       }
       // A sentence that is one piece is gone as a whole.
-      for (const text of ['Buy more credits to use this model.', 'Only $9 per month.', 'Your credits renew on the first.', 'The uncensored models are busy.', 'lu-cloud::e2e-lab/Atlas-8B could not answer.']) expect(storeSentence(text, policy), text).toBe('')
+      for (const text of ['Buy more credits to use this model.', 'Only $9 per month.', 'Your credits renew on the first.', 'The uncensored models are busy.', 'pny-cloud::e2e-lab/Atlas-8B could not answer.']) expect(storeSentence(text, policy), text).toBe('')
     })
 
     it(`${name}: what is shown of any mix passes the rules of the store guard, and a harmless sentence stays`, () => {

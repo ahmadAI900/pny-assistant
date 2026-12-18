@@ -74,13 +74,13 @@ describe('the Hugging Face token field', () => {
   // GitHub #226: Linux without a Secret Service. Rust saves into a 0600 file
   // and the field has to say so and where, not pretend it is in a keyring.
   it('names the file when a Linux without a keyring stored the token there', async () => {
-    secretStoreInfo.mockResolvedValue({ kind: 'file', path: '/home/u/.local/share/lu-labs/secrets.json' })
+    secretStoreInfo.mockResolvedValue({ kind: 'file', path: '/home/u/.local/share/pny-labs/secrets.json' })
     render(createElement(HfTokenSetting))
     fireEvent.change(screen.getByLabelText('Hugging Face token'), { target: { value: 'hf_abc' } })
     fireEvent.click(screen.getByText('Save'))
     const note = await screen.findByRole('status')
     expect(note.textContent).toContain('No system keyring answered')
-    expect(note.textContent).toContain('/home/u/.local/share/lu-labs/secrets.json')
+    expect(note.textContent).toContain('/home/u/.local/share/pny-labs/secrets.json')
     expect(screen.queryByRole('alert')).toBeNull()
   })
 

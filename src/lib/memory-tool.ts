@@ -1,5 +1,5 @@
 /**
- * The `memory` tool (C59 A6): the agent writes to LU's existing memory
+ * The `memory` tool (C59 A6): the agent writes to PNY's existing memory
  * (stores/memoryStore.ts), the same entries the automatic extraction writes
  * and Settings → Memory shows. No new files, no second store.
  *
@@ -93,7 +93,7 @@ export function runMemoryTool(args: Record<string, unknown>, port: MemoryPort, c
   if (action !== 'add' && action !== 'replace') return { text: 'Error: action must be add, replace, remove or search.' }
   if (!content) return { text: `Error: ${action} needs \`content\`.` }
   if (looksLikeSecret(content)) {
-    return { text: 'Error: Refused: this looks like a password, key or token. LU never keeps secrets in memory, because memory goes into later prompts. Nothing was saved.' }
+    return { text: 'Error: Refused: this looks like a password, key or token. PNY never keeps secrets in memory, because memory goes into later prompts. Nothing was saved.' }
   }
   if (content.length > MEMORY_ENTRY_MAX) return { text: `Error: an entry is at most ${MEMORY_ENTRY_MAX} characters. Keep the durable fact, not the whole text.` }
   if (action === 'replace') {

@@ -1,4 +1,4 @@
-# LU Mobile: Bauen
+# PNY Mobile: Bauen
 
 Stand: 08.10.2026, Branch `feat/mobile`, Basis `v3.0.5`.
 Vorher lesen: `MOBILE-ZIEL.md`. Hintergruende: `INVENTUR-UEBERNAHME.md`, `IOS-MACHBARKEIT.md`.
@@ -43,10 +43,10 @@ npm ci
 rustup target add aarch64-linux-android aarch64-apple-ios aarch64-apple-ios-sim
 ```
 
-Der Desktop-Bau braucht die Sidecar-Datei `src-tauri/bin/lu-llama-server-aarch64-apple-darwin`. Sie ist nicht eingecheckt. Ohne sie bricht schon `cargo check` ab ("resource path ... doesn't exist"). Entweder mit `scripts/build-llama.sh` bauen oder aus einem anderen Checkout kopieren, zum Beispiel:
+Der Desktop-Bau braucht die Sidecar-Datei `src-tauri/bin/pny-llama-server-aarch64-apple-darwin`. Sie ist nicht eingecheckt. Ohne sie bricht schon `cargo check` ab ("resource path ... doesn't exist"). Entweder mit `scripts/build-llama.sh` bauen oder aus einem anderen Checkout kopieren, zum Beispiel:
 
 ```sh
-cp -p ../lu-300-desktop/src-tauri/bin/lu-llama-server-aarch64-apple-darwin src-tauri/bin/
+cp -p ../pny-300-desktop/src-tauri/bin/pny-llama-server-aarch64-apple-darwin src-tauri/bin/
 ```
 
 Android zusaetzlich (auf diesem Mac vorhanden): JDK 17, Android SDK mit `platform-tools`, `platforms;android-34`, `build-tools;34.0.0`, `ndk;27.2.12479018`, `emulator`, ein Abbild `system-images;android-34;google_apis;arm64-v8a`, und `cmake`.
@@ -102,20 +102,20 @@ npx tauri android build --debug --target aarch64
 # src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk
 ```
 
-Release. Die Signatur kommt nur ueber die Umgebungsvariable `LU_ANDROID_KEY_PROPERTIES`, die auf eine `key.properties` ausserhalb des Repos zeigt. Ohne die Variable ist der Release unsigniert und laesst sich nicht installieren. Eine `key.properties` im Projektordner liest Gradle nicht von selbst.
+Release. Die Signatur kommt nur ueber die Umgebungsvariable `PNY_ANDROID_KEY_PROPERTIES`, die auf eine `key.properties` ausserhalb des Repos zeigt. Ohne die Variable ist der Release unsigniert und laesst sich nicht installieren. Eine `key.properties` im Projektordner liest Gradle nicht von selbst.
 
 ```sh
-# einmalig: Wegwerf-Schluessel unter ~/.lu-mobile-signing/wegwerf (nie fuer eine Veroeffentlichung)
+# einmalig: Wegwerf-Schluessel unter ~/.pny-mobile-signing/wegwerf (nie fuer eine Veroeffentlichung)
 sh scripts/mobile/release/make-wegwerf-keystore.sh
 
-export LU_ANDROID_KEY_PROPERTIES="$HOME/.lu-mobile-signing/wegwerf/key.properties"
+export PNY_ANDROID_KEY_PROPERTIES="$HOME/.pny-mobile-signing/wegwerf/key.properties"
 touch src-tauri/tauri.conf.json
 npx tauri android build --apk --target aarch64
 # src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk
 
 "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs \
   src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk
-# erwartet: CN=LU WEGWERF NICHT VEROEFFENTLICHEN
+# erwartet: CN=PNY WEGWERF NICHT VEROEFFENTLICHEN
 ```
 
 Fuer die echte Signatur zeigt dieselbe Variable auf die echte Datei. Das macht David.
@@ -127,21 +127,21 @@ Dasselbe als ein Aufruf, mit Umgebung, `touch` und der Regel fuer den Testhaken:
 ```sh
 scripts/mobile/android-bauen.sh debug                    # Debug, nur arm64-v8a
 # Ein Release verlangt das Store-Preset ausdruecklich, sonst bricht das Skript ab (Runde 3, M5).
-# play und appstore verlangen dazu VITE_LU_REPORT_URL (M4). Pruefung: scripts/mobile/store-bau-pruefen.sh
-VITE_LU_STORE_PRESET=play VITE_LU_REPORT_URL=https://... scripts/mobile/android-bauen.sh release   # fuer den Store
-VITE_LU_STORE_PRESET=open scripts/mobile/android-bauen.sh release abnahme          # Release mit inspizierbarer WebView und Testhaken, NIE fuer den Store
-VITE_LU_STORE_PRESET=open scripts/mobile/android-bauen.sh release "" aarch64 armv7 # weitere ABIs nur auf ausdruecklichen Wunsch
+# play und appstore verlangen dazu VITE_PNY_REPORT_URL (M4). Pruefung: scripts/mobile/store-bau-pruefen.sh
+VITE_PNY_STORE_PRESET=play VITE_PNY_REPORT_URL=https://... scripts/mobile/android-bauen.sh release   # fuer den Store
+VITE_PNY_STORE_PRESET=open scripts/mobile/android-bauen.sh release abnahme          # Release mit inspizierbarer WebView und Testhaken, NIE fuer den Store
+VITE_PNY_STORE_PRESET=open scripts/mobile/android-bauen.sh release "" aarch64 armv7 # weitere ABIs nur auf ausdruecklichen Wunsch
 ```
 
 Jedes Bauskript (Android, iOS-Simulator, iOS-Geraet) legt am Ende neben das Paket einen Baubeleg `<paket>.bau.json` (`scripts/mobile/bau-beleg.sh`): Art, Preset, ob ein Meldedienst gesetzt war, Features, Fingerabdruck des Pakets. Die Abnahme (`mobile-tests/checks/release.mjs`, Punkt 8) liest das Preset dort, weil es sich am Paket selbst nicht ablesen laesst. Ein Paket ohne Beleg, also eines, das an den Skripten vorbei gebaut wurde, gilt dort als Bau ohne genanntes Preset.
 
-Das Skript loescht `VITE_LU_ABNAHME` immer zuerst und setzt es nur, wenn das Feature genannt ist. Beide Baeue schreiben nach demselben Pfad, wer beide braucht, kopiert den ersten weg.
+Das Skript loescht `VITE_PNY_ABNAHME` immer zuerst und setzt es nur, wenn das Feature genannt ist. Beide Baeue schreiben nach demselben Pfad, wer beide braucht, kopiert den ersten weg.
 
 **ABIs.** Gebaut wird nur `arm64-v8a` (`--target aarch64`). Ohne `--target` baut die CLI vier ABIs (arm64, armv7, x86, x86_64) und das Paket wird viermal so gross. Kein Handy, auf dem ein lokales Modell sinnvoll laeuft, braucht armv7 oder x86, und der Emulator auf einem Apple-Mac ist selbst arm64.
 
 **Groessen, gemessen am 08.10.2026 am zusammengefuehrten Stand:**
 
-| Paket | Groesse | davon `liblocally_uncensored_lib.so` |
+| Paket | Groesse | davon `libpny_assistant_lib.so` |
 |---|---|---|
 | Release, gewoehnlich | 25,1 MB (25 124 540 Bytes) | 22,5 MB |
 | Release mit `abnahme` | 25,1 MB (25 141 860 Bytes) | 22,5 MB |
@@ -167,19 +167,19 @@ Bei jedem Versionssprung setzt `scripts/mobile/release/version-setzen.sh <versio
 
 ```sh
 emulator -list-avds
-emulator -avd LU_Bauer -port 5558 -no-snapshot -no-audio -no-boot-anim &
+emulator -avd PNY_Bauer -port 5558 -no-snapshot -no-audio -no-boot-anim &
 adb wait-for-device
 adb install -r src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk
-adb shell am start -n com.purpledoubled.locallyuncensored/.MainActivity
-adb logcat -s LU
-adb exec-out screencap -p > /tmp/lu.png
+adb shell am start -n com.purpledoubled.pnyassistant/.MainActivity
+adb logcat -s PNY
+adb exec-out screencap -p > /tmp/pny.png
 ```
 
-`LU_Bauer` ist ein leeres Geraet nur fuer diese Bauten (angelegt am 08.10.2026 mit `avdmanager create avd -n LU_Bauer -k "system-images;android-34;google_apis;arm64-v8a" -d pixel_7`, danach `hw.ramSize=4096` in `~/.android/avd/LU_Bauer.avd/config.ini`). Auf `LU_Phone` und `LU_Fresh` liegt je eine aeltere, anders signierte Installation mit Daten. Die nicht deinstallieren.
+`PNY_Bauer` ist ein leeres Geraet nur fuer diese Bauten (angelegt am 08.10.2026 mit `avdmanager create avd -n PNY_Bauer -k "system-images;android-34;google_apis;arm64-v8a" -d pixel_7`, danach `hw.ramSize=4096` in `~/.android/avd/PNY_Bauer.avd/config.ini`). Auf `PNY_Phone` und `PNY_Fresh` liegt je eine aeltere, anders signierte Installation mit Daten. Die nicht deinstallieren.
 
 Laufen zwei Emulatoren, bekommt jeder `adb`-Aufruf `-s emulator-5558`, oder man setzt `export ANDROID_SERIAL=emulator-5558`.
 
-Ein APK mit anderer Signatur laesst sich nicht ueber ein vorhandenes installieren (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`). Dann zuerst `adb uninstall com.purpledoubled.locallyuncensored`. Das loescht die Daten der alten Installation auf diesem Geraet.
+Ein APK mit anderer Signatur laesst sich nicht ueber ein vorhandenes installieren (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`). Dann zuerst `adb uninstall com.purpledoubled.pnyassistant`. Das loescht die Daten der alten Installation auf diesem Geraet.
 
 Wartezeiten in Skripten mit `adb shell sleep N`.
 
@@ -188,7 +188,7 @@ Wartezeiten in Skripten mit `adb shell sleep N`.
 Modell in den Modellordner der App legen (geht bei einem Debug-Bau ueber `run-as`):
 
 ```sh
-PKG=com.purpledoubled.locallyuncensored
+PKG=com.purpledoubled.pnyassistant
 adb push /pfad/zum/modell.gguf /data/local/tmp/modell.gguf
 adb shell run-as $PKG mkdir -p models
 adb shell run-as $PKG cp /data/local/tmp/modell.gguf models/modell.gguf
@@ -200,7 +200,7 @@ Engine ueber das echte Tauri-Kommando starten und ihren Status lesen (nur Debug-
 ```sh
 node scripts/mobile/android-webview-eval.mjs --invoke list_bundled_models
 node scripts/mobile/android-webview-eval.mjs --invoke start_bundled_engine \
-  '{"modelPath":"/data/user/0/com.purpledoubled.locallyuncensored/models/modell.gguf"}'
+  '{"modelPath":"/data/user/0/com.purpledoubled.pnyassistant/models/modell.gguf"}'
 node scripts/mobile/android-webview-eval.mjs --invoke bundled_engine_status
 ```
 
@@ -226,17 +226,17 @@ Das Emulator-Abbild (android-34, google_apis) hat kein `curl`, der Weg fuehrt ue
 - `app/src/main/AndroidManifest.xml` (Mikrofon-Rechte, `allowBackup=false`, `configChanges`, `adjustResize`, `singleTask`)
 - `app/src/main/java/.../MainActivity.kt` (Edge-to-Edge, Insets als Padding)
 
-Abweichung vom alten Manifest: die drei Intent-Filter fuer `lu://oauth` und `lu://remote` sind NICHT dabei. Sie gehoeren zum Deep-Link-Plugin und kommen mit ihm in einem Schritt (Fahrplan Commit 7 und 11).
+Abweichung vom alten Manifest: die drei Intent-Filter fuer `pny://oauth` und `pny://remote` sind NICHT dabei. Sie gehoeren zum Deep-Link-Plugin und kommen mit ihm in einem Schritt (Fahrplan Commit 7 und 11).
 
 Seit dem Beiwerk (08.10.2026) zusaetzlich von Hand gepflegt:
 
 - `app/src/main/res/mipmap-*` und `mipmap-anydpi-v26`: adaptives Icon mit Monochrom (themed icons ab Android 13). Neu erzeugen mit `python3 scripts/mobile/release/make_icons.py` (braucht Pillow, schreibt in einen Ausgabeordner, von dort kopieren).
-- `res/values/themes.xml`, `res/values-v31/themes.xml`, `res/values/lu_colors.xml`, `res/values-night/lu_colors.xml`, `res/drawable-*/lu_splash_icon.png` (dunkles Motiv) und `res/drawable-night-*/lu_splash_icon.png` (weisses Motiv): Startbild und Fensterfarbe. Folgen dem System, hell `#F3F4F6`, dunkel `#141414`, das ist `--m-canvas` der Handy-Shell. `MainActivity.kt` setzt Fenster, Leistensymbole und die leere WebView vor dem ersten eigenen Bild (`StartTheme` im Plugin lu-native, auch fuer eine feste Themenwahl des Nutzers). Hintergrund und Pruefschritte: `mobile-docs/r5/start.md`. Waechter: `src/mobile/platform/__tests__/start-colours.test.ts`.
+- `res/values/themes.xml`, `res/values-v31/themes.xml`, `res/values/pny_colors.xml`, `res/values-night/pny_colors.xml`, `res/drawable-*/pny_splash_icon.png` (dunkles Motiv) und `res/drawable-night-*/pny_splash_icon.png` (weisses Motiv): Startbild und Fensterfarbe. Folgen dem System, hell `#F3F4F6`, dunkel `#141414`, das ist `--m-canvas` der Handy-Shell. `MainActivity.kt` setzt Fenster, Leistensymbole und die leere WebView vor dem ersten eigenen Bild (`StartTheme` im Plugin pny-native, auch fuer eine feste Themenwahl des Nutzers). Hintergrund und Pruefschritte: `mobile-docs/r5/start.md`. Waechter: `src/mobile/platform/__tests__/start-colours.test.ts`.
 - `res/xml/network_security_config.xml`: Klartext nur zu `127.0.0.1` und `localhost`. `app/src/debug/res/xml/network_security_config.xml` oeffnet das fuer den Dev-Server, nur im Debug-Bau.
 - Manifest: `ACCESS_NETWORK_STATE`, `<queries>` fuer Browser und Systemkamera, `roundIcon`, `networkSecurityConfig`, und in `configChanges` zusaetzlich `assetsPaths|touchscreen|navigation|colorMode|grammaticalGender` (Abschnitt 7, Falle 13).
 - `MainActivity.kt`: `onDestroy` startet die App in einem frischen Prozess, falls Android die Activity doch neu erzeugt (Falle 13).
 
-Bewusst NICHT im Manifest, das bringt der Native-Strang mit dem Plugin, das es benutzt: die Intent-Filter fuer `lu://oauth/callback` und `lu://remote`, der Download-Dienst mit `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, `POST_NOTIFICATIONS` und `WAKE_LOCK`, die `<queries>` fuer das Teilen-Blatt und Custom Tabs.
+Bewusst NICHT im Manifest, das bringt der Native-Strang mit dem Plugin, das es benutzt: die Intent-Filter fuer `pny://oauth/callback` und `pny://remote`, der Download-Dienst mit `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, `POST_NOTIFICATIONS` und `WAKE_LOCK`, die `<queries>` fuer das Teilen-Blatt und Custom Tabs.
 
 `key.properties.example` ist die leere Vorlage. `key.properties`, `keystore.properties`, `local.properties`, `*.jks`, `*.keystore`, `build/`, `.gradle/` und die generierten Dateien sind ignoriert, doppelt (Wurzel-`.gitignore` und die zwei im Projekt).
 
@@ -248,21 +248,21 @@ BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail 
 "$BT/apksigner" verify --print-certs "$APK" | head -1
 "$BT/aapt2" dump badging "$APK" | grep -E "^package|uses-permission|native-code"
 "$BT/aapt2" dump xmltree --file AndroidManifest.xml "$APK" | grep -E "debuggable|usesCleartext|allowBackup|exported"
-unzip -o -q "$APK" 'lib/*' -d /tmp/lu-apk && strings -a /tmp/lu-apk/lib/arm64-v8a/*.so | grep -c setWebContentsDebuggingEnabled
+unzip -o -q "$APK" 'lib/*' -d /tmp/pny-apk && strings -a /tmp/pny-apk/lib/arm64-v8a/*.so | grep -c setWebContentsDebuggingEnabled
 ```
 
 Gemessen am 08.10.2026 am gewoehnlichen Release:
 
 | Frage | Befund |
 |---|---|
-| Signatur | `CN=LU WEGWERF NICHT VEROEFFENTLICHEN` (Platzhalter) |
+| Signatur | `CN=PNY WEGWERF NICHT VEROEFFENTLICHEN` (Platzhalter) |
 | ABIs | nur `arm64-v8a` |
 | WebView inspizierbar | nein. Die Zeichenkette `setWebContentsDebuggingEnabled` (der Aufruf von wry) kommt in der Bibliothek 0-mal vor, im Abnahmebau 1-mal. `android:debuggable` fehlt. Der Socket, den der Emulator trotzdem zeigt, kommt vom Abbild (Falle 23). Auf einem Geraet mit `user`-Abbild ist das noch nicht nachgemessen. |
-| Testhaken | `typeof window.__LU_TEST__` ist `undefined` (am Emulator ausgelesen, der wegen Falle 23 hineinsehen laesst), im Abnahmebau `object`. `dist/` nach einem gewoehnlichen Bau: 0 Dateien mit `__LU_TEST__`. Im Paket selbst laesst sich nicht suchen, die Seite liegt komprimiert in der Bibliothek. |
+| Testhaken | `typeof window.__PNY_TEST__` ist `undefined` (am Emulator ausgelesen, der wegen Falle 23 hineinsehen laesst), im Abnahmebau `object`. `dist/` nach einem gewoehnlichen Bau: 0 Dateien mit `__PNY_TEST__`. Im Paket selbst laesst sich nicht suchen, die Seite liegt komprimiert in der Bibliothek. |
 | Abnahme-Schalter in Rust | `device_info` meldet `acceptanceBuild: false`, ein Download von `http://127.0.0.1` wird abgelehnt |
 | Klartext | `usesCleartextTraffic=false`, `network_security_config`: Klartext nur zu `127.0.0.1` und `localhost`. Begruendung: dort lauscht die eigene Engine (8127, 8128), die Seite spricht sie direkt an. Alles andere geht ueber https oder ueber Rust. |
 | `allowBackup` | `false` |
-| Exportiert | nur `MainActivity` (Start und `lu://`). Der `FileProvider` ist nicht exportiert. |
+| Exportiert | nur `MainActivity` (Start und `pny://`). Der `FileProvider` ist nicht exportiert. |
 
 Rechte im zusammengefuehrten Manifest und wozu:
 
@@ -283,14 +283,14 @@ iOS, `Info.plist` des gewoehnlichen Simulator-Release, jede Angabe mit Text:
 
 | Schluessel | Text |
 |---|---|
-| `NSCameraUsageDescription` | "LU uses the camera when you choose to take a photo for a chat or an image request." Mit Fernzugriff verlaengert um ", and to scan the QR code that pairs this phone with LU on your computer." |
-| `NSMicrophoneUsageDescription` | "LU records your voice when you start dictation or voice chat. The recording is sent to LU Cloud to be turned into text." |
-| `NSPhotoLibraryAddUsageDescription` | "LU saves images and videos to your photo library when you choose to save them." |
-| `NSLocalNetworkUsageDescription` | nur mit Fernzugriff: "LU connects to LU on your own computer over your local network when you set up Remote." |
+| `NSCameraUsageDescription` | "PNY uses the camera when you choose to take a photo for a chat or an image request." Mit Fernzugriff verlaengert um ", and to scan the QR code that pairs this phone with PNY on your computer." |
+| `NSMicrophoneUsageDescription` | "PNY records your voice when you start dictation or voice chat. The recording is sent to LU Cloud to be turned into text." |
+| `NSPhotoLibraryAddUsageDescription` | "PNY saves images and videos to your photo library when you choose to save them." |
+| `NSLocalNetworkUsageDescription` | nur mit Fernzugriff: "PNY connects to PNY on your own computer over your local network when you set up Remote." |
 
 Die Berechtigungstexte haengen am Store-Preset (seit Runde 11). `src-tauri/Info.ios.plist` gilt fuer jeden Bau und nennt keinen Fernzugriff. Was der Fernzugriff braucht (der Schluessel fuer das lokale Netz, der QR-Satz im Kameratext), steht in `src-tauri/Info.ios.fernzugriff.plist` und kommt nur in einen Bau, dessen Preset den Schalter `remoteDesktop` hat (`open`, `play`), nicht in `appstore`. Die Bauskripte rufen dafuer `scripts/mobile/ios/preset-plist.mjs vorbereiten <preset>`: der Aufruf nimmt zuerst aus der Info.plist des Xcode-Projekts heraus, was ein frueherer Bau hineingemischt hat (die CLI nimmt nie einen Schluessel heraus), und nennt dann das Argument fuer `--config` (`bundle.iOS.infoPlist`). `pruefe-paket.sh` prueft am fertigen Paket beides je Preset. Wer die CLI von Hand startet (`npx tauri ios dev`), bekommt den Stand ohne Fernzugriff.
 
-Dazu `NSAppTransportSecurity` mit nur `NSAllowsLocalNetworking` (Klartext nur im eigenen Netz: Engine auf der Schleife, Remote zum eigenen Rechner), `ITSAppUsesNonExemptEncryption=false`, das Schema `lu`, `UIFileSharingEnabled` und `LSSupportsOpeningDocumentsInPlace` (der Ordner Dokumente der App ist in der Dateien-App sichtbar). Kein Lesezugriff auf die Fotomediathek, kein Standort, keine Kontakte, kein Tracking. Inspizierbar: der Treiber findet am gewoehnlichen Bau keine Seite ("Die WKWebView erlaubt kein Debugging"), die Zeichenkette `isInspectable` kommt im Programm 0-mal vor, im Abnahmebau 1-mal.
+Dazu `NSAppTransportSecurity` mit nur `NSAllowsLocalNetworking` (Klartext nur im eigenen Netz: Engine auf der Schleife, Remote zum eigenen Rechner), `ITSAppUsesNonExemptEncryption=false`, das Schema `pny`, `UIFileSharingEnabled` und `LSSupportsOpeningDocumentsInPlace` (der Ordner Dokumente der App ist in der Dateien-App sichtbar). Kein Lesezugriff auf die Fotomediathek, kein Standort, keine Kontakte, kein Tracking. Inspizierbar: der Treiber findet am gewoehnlichen Bau keine Seite ("Die WKWebView erlaubt kein Debugging"), die Zeichenkette `isInspectable` kommt im Programm 0-mal vor, im Abnahmebau 1-mal.
 
 ## 5. iOS
 
@@ -310,10 +310,10 @@ rustup target add aarch64-apple-ios aarch64-apple-ios-sim
 ```sh
 scripts/mobile/ios/bauen.sh debug              # rund 25 s nach einer kleinen Aenderung
 # Wie auf Android: ein Release nennt sein Preset, appstore braucht die Meldeadresse.
-VITE_LU_STORE_PRESET=appstore VITE_LU_REPORT_URL=https://... scripts/mobile/ios/bauen.sh release   # rund 3 min (lto), Paket 19 MB
-VITE_LU_STORE_PRESET=open scripts/mobile/ios/bauen.sh release abnahme    # Release mit inspizierbarer WebView, NIE fuer den Store
-                                               # setzt auch VITE_LU_ABNAHME=1: der Testhaken window.__LU_TEST__ ist drin (mobile-tests/TESTIDS.md)
-# Ergebnis immer: src-tauri/gen/apple/build/arm64-sim/LU.app
+VITE_PNY_STORE_PRESET=appstore VITE_PNY_REPORT_URL=https://... scripts/mobile/ios/bauen.sh release   # rund 3 min (lto), Paket 19 MB
+VITE_PNY_STORE_PRESET=open scripts/mobile/ios/bauen.sh release abnahme    # Release mit inspizierbarer WebView, NIE fuer den Store
+                                               # setzt auch VITE_PNY_ABNAHME=1: der Testhaken window.__PNY_TEST__ ist drin (mobile-tests/TESTIDS.md)
+# Ergebnis immer: src-tauri/gen/apple/build/arm64-sim/PNY.app
 ```
 
 Das Skript setzt `LANG=en_US.UTF-8`, `IPHONEOS_DEPLOYMENT_TARGET=17.0`, legt node aus nvm in den PATH, beruehrt `tauri.conf.json` und raeumt das alte Paket weg. Der Simulator-Bau ist ad hoc signiert, ein Team oder Zertifikat braucht er nicht. Ein Team steht nie im Repo, es kommt nur ueber `APPLE_DEVELOPMENT_TEAM` aus der Umgebung.
@@ -324,15 +324,15 @@ Nach jedem Handy-Bau: `git checkout -- src-tauri/gen/schemas` (Falle 6).
 
 ### 5.3 Simulatoren
 
-Eigene Geraete mit festen Namen, damit niemand fremde anfasst: `LU-iOS-klein` (iPhone SE, 3. Generation, 375 x 667) und `LU-iOS-gross` (iPhone 17 Pro Max, 440 x 956), beide iOS 26.5. Sie laufen ohne Simulator-Fenster.
+Eigene Geraete mit festen Namen, damit niemand fremde anfasst: `PNY-iOS-klein` (iPhone SE, 3. Generation, 375 x 667) und `PNY-iOS-gross` (iPhone 17 Pro Max, 440 x 956), beide iOS 26.5. Sie laufen ohne Simulator-Fenster.
 
 ```sh
 scripts/mobile/ios/simulator.sh anlegen                 # legt beide an, falls sie fehlen
 scripts/mobile/ios/simulator.sh hoch beide              # booten und warten
-scripts/mobile/ios/simulator.sh einspielen src-tauri/gen/apple/build/arm64-sim/LU.app \
-  com.purpledoubled.lu beide            # beenden, installieren, starten
+scripts/mobile/ios/simulator.sh einspielen src-tauri/gen/apple/build/arm64-sim/PNY.app \
+  com.purpledoubled.pny beide            # beenden, installieren, starten
 scripts/mobile/ios/simulator.sh runter beide            # herunterfahren, nicht loeschen
-xcrun simctl io LU-iOS-klein screenshot /tmp/lu.png
+xcrun simctl io PNY-iOS-klein screenshot /tmp/pny.png
 ```
 
 Weitere Griffe (Dunkel, Schrift, Deeplink, Hintergrund, Statusleiste): `scripts/mobile/ios/steuerung.sh`.
@@ -342,9 +342,9 @@ Weitere Griffe (Dunkel, Schrift, Deeplink, Hintergrund, Statusleiste): `scripts/
 Geht nur, wenn die WebView inspizierbar ist: Debug-Bau, oder Release mit dem Feature `abnahme`.
 
 ```sh
-node scripts/mobile/ios/eval.mjs LU-iOS-klein 'document.title'
-node scripts/mobile/ios/eval.mjs LU-iOS-klein --invoke bundled_engine_status
-node scripts/mobile/ios/startbeleg.mjs LU-iOS-klein /tmp/start.png --neustart
+node scripts/mobile/ios/eval.mjs PNY-iOS-klein 'document.title'
+node scripts/mobile/ios/eval.mjs PNY-iOS-klein --invoke bundled_engine_status
+node scripts/mobile/ios/startbeleg.mjs PNY-iOS-klein /tmp/start.png --neustart
 ```
 
 `startbeleg.mjs` liest die Startseite aus dem DOM, sammelt Konsole und Netzfehler und endet nur dann mit 0, wenn die Konsole keinen Fehler ausser den dokumentierten zeigt. Dokumentiert ist genau einer: `Command sync_custom_model_paths not found`. Der Desktop-Code meldet beim Start seine Modellordner an ComfyUI, das Kommando gibt es auf dem Handy nicht (Abschnitt 8), der Aufruf wird abgelehnt und ueber `console.error` als Warnung protokolliert. Ohne Folgen, verschwindet mit der Mobile-Shell.
@@ -353,26 +353,26 @@ Echte Finger und System-Dialoge gehen ueber WebDriverAgent: `scripts/mobile/ios/
 
 ### 5.5 Engine im Simulator belegen
 
-Ein GGUF liegt im Modellordner der App, wenn es unter `Library/Application Support/com.purpledoubled.lu/models` im Daten-Container liegt. Der Container ist ein normaler Ordner auf dem Mac:
+Ein GGUF liegt im Modellordner der App, wenn es unter `Library/Application Support/com.purpledoubled.pny/models` im Daten-Container liegt. Der Container ist ein normaler Ordner auf dem Mac:
 
 ```sh
-xcrun simctl get_app_container LU-iOS-klein com.purpledoubled.lu data
+xcrun simctl get_app_container PNY-iOS-klein com.purpledoubled.pny data
 ```
 
 Das Belegskript kopiert die Modelle selbst dorthin, startet die Engine ueber `start_bundled_engine`, fragt sie aus der WebView per `fetch` (am Stueck und als Strom), prueft die Einbettung (768 Werte auf 8128) und loescht am Ende das geladene Modell:
 
 ```sh
-node scripts/mobile/ios/engine-beleg.mjs LU-iOS-klein /pfad/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
+node scripts/mobile/ios/engine-beleg.mjs PNY-iOS-klein /pfad/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
   /pfad/nomic-embed-text-v1.5.Q4_K_M.gguf
 
 # Metal im Simulator erzwingen: der Selbsttest muss den Unsinn fangen und auf den Prozessor zurueckfallen
-node scripts/mobile/ios/engine-beleg.mjs LU-iOS-klein /pfad/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf --gpu-erzwingen
+node scripts/mobile/ios/engine-beleg.mjs PNY-iOS-klein /pfad/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf --gpu-erzwingen
 
 # Modell am Ende behalten, fuer Messungen am Lebenszyklus
-node scripts/mobile/ios/engine-beleg.mjs LU-iOS-klein /pfad/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf --behalten
+node scripts/mobile/ios/engine-beleg.mjs PNY-iOS-klein /pfad/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf --behalten
 ```
 
-Eine Umgebungsvariable erreicht die App im Simulator ueber das Praefix `SIMCTL_CHILD_`, zum Beispiel `SIMCTL_CHILD_LU_INPROC_FORCE_GPU=1 xcrun simctl launch <udid> <kennung>`.
+Eine Umgebungsvariable erreicht die App im Simulator ueber das Praefix `SIMCTL_CHILD_`, zum Beispiel `SIMCTL_CHILD_PNY_INPROC_FORCE_GPU=1 xcrun simctl launch <udid> <kennung>`.
 
 Vom Mac aus ist der Server der App direkt erreichbar, weil der Simulator das Netz des Macs teilt: `curl http://127.0.0.1:8127/health`. Das gilt nur im Simulator. Laufen zwei Simulatoren mit geladener Engine zugleich, streiten sie um denselben Port.
 
@@ -381,13 +381,13 @@ Tokens pro Sekunde aus diesen Laeufen sind **Simulatorwerte**: der Simulator rec
 ### 5.6 Release-Paket pruefen
 
 ```sh
-APP=src-tauri/gen/apple/build/arm64-sim/LU.app
+APP=src-tauri/gen/apple/build/arm64-sim/PNY.app
 /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' -c 'Print :CFBundleVersion' \
   -c 'Print :MinimumOSVersion' -c 'Print :NSMicrophoneUsageDescription' "$APP/Info.plist"
 ls "$APP"                                    # Assets.car, LaunchScreen.storyboardc, PrivacyInfo.xcprivacy
 codesign -dv "$APP" 2>&1 | grep -E 'Signature|TeamIdentifier'   # adhoc, not set
 codesign -d --entitlements - "$APP" 2>&1 | grep -c increased-memory   # 0 im Simulator-Bau
-otool -L "$APP/LU" | grep -E 'Accelerate|Metal'
+otool -L "$APP/PNY" | grep -E 'Accelerate|Metal'
 scripts/mobile/check-ios-minos.sh aarch64-apple-ios-sim release 17.0
 ```
 
@@ -396,24 +396,24 @@ Ein Simulator-Paket laeuft auf keinem iPhone und laesst sich nicht hochladen. Ei
 Dass das Geraeteziel ueberhaupt baut und linkt (andere Bibliotheken, Metal an, eigenes Entitlement), belegt ein unsignierter Bau ohne Konto:
 
 ```sh
-# Immer ein Release: ohne VITE_LU_STORE_PRESET bricht das Skript ab.
-VITE_LU_STORE_PRESET=appstore VITE_LU_REPORT_URL=https://... scripts/mobile/ios/geraet-bauen.sh   # gewoehnlicher Release fuer aarch64-apple-ios, unsigniert
-VITE_LU_STORE_PRESET=open scripts/mobile/ios/geraet-bauen.sh abnahme     # dasselbe inspizierbar, NIE fuer den Store
-# Ergebnis: src-tauri/gen/apple/build/geraet-unsigniert/LU.app
+# Immer ein Release: ohne VITE_PNY_STORE_PRESET bricht das Skript ab.
+VITE_PNY_STORE_PRESET=appstore VITE_PNY_REPORT_URL=https://... scripts/mobile/ios/geraet-bauen.sh   # gewoehnlicher Release fuer aarch64-apple-ios, unsigniert
+VITE_PNY_STORE_PRESET=open scripts/mobile/ios/geraet-bauen.sh abnahme     # dasselbe inspizierbar, NIE fuer den Store
+# Ergebnis: src-tauri/gen/apple/build/geraet-unsigniert/PNY.app
 ```
 
 Gemessen am 08.10.2026: 232 s beim ersten Mal, Paket 20 MB, `platform IOS`, `minos 17.0`, `arm64`, `code object is not signed at all`. Die CLI endet dabei mit Fehler, weil ihr Export eine Signatur braucht. Das Skript erwartet genau das, nimmt die App aus dem Archiv und bricht ab, wenn das Paket doch eine Signatur traegt. Das Paket laeuft auf keinem Geraet. Der Weg: ein Vorschalter vor `xcodebuild` haengt `CODE_SIGNING_ALLOWED=NO` an die Kommandozeile. Eine xcconfig-Datei ueber `XCODE_XCCONFIG_FILE` reicht nicht, die Einstellungen des Ziels gewinnen ("requires a development team").
 
-Der Bau schreibt `gen/apple/locally-uncensored_iOS/Info.plist` und die Entitlements um. Vor einem Commit: `git checkout -- src-tauri/gen/apple`.
+Der Bau schreibt `gen/apple/pny-assistant_iOS/Info.plist` und die Entitlements um. Vor einem Commit: `git checkout -- src-tauri/gen/apple`.
 
 ### 5.7 Was in `gen/apple` von Hand gepflegt ist
 
 Das Projekt ist das Ergebnis von `npx tauri ios init` auf v3.0.5, plus:
 
-- `Assets.xcassets/AppIcon.appiconset` (18 PNG ohne Alpha), `LaunchLogo.imageset` (je Massstab ein dunkles und ein weisses Motiv), `LaunchBackground.colorset` (Any `#F3F4F6`, Dark `#141414`), `LaunchScreen.storyboard`: Icon und Startbild. Das Startbild folgt dem System wie auf Android. Fenster und WKWebView nehmen denselben Farbsatz (`StartTheme.swift` im Plugin lu-native), siehe `mobile-docs/r5/start.md`. iOS haelt das Startbild einer installierten App im Zwischenspeicher: nach einer Aenderung die App loeschen und neu einspielen, sonst zeigt das Geraet das alte.
-- `locally-uncensored_iOS/PrivacyInfo.xcprivacy`: Datenschutz-Manifest, Entwurf. Vor dem ersten Upload mit `scripts/mobile/release/pruefe-required-reason-apis.sh` gegen den echten Bau pruefen.
-- `locally-uncensored_iOS/LU-Geraet.entitlements` mit `com.apple.developer.kernel.increased-memory-limit`, und in `project.yml` die Zeile `"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]"`. Nur der Geraete-Bau bekommt das Entitlement, es braucht ein Profil. Die Standarddatei `locally-uncensored_iOS.entitlements`, die der Simulator-Bau nimmt, bleibt leer.
-- `locally-uncensored_iOS/Info.plist` ist das Ergebnis des Einmischens von `src-tauri/Info.ios.plist` und aendert sich bei jedem Bau nur, wenn sich die Quelle aendert.
+- `Assets.xcassets/AppIcon.appiconset` (18 PNG ohne Alpha), `LaunchLogo.imageset` (je Massstab ein dunkles und ein weisses Motiv), `LaunchBackground.colorset` (Any `#F3F4F6`, Dark `#141414`), `LaunchScreen.storyboard`: Icon und Startbild. Das Startbild folgt dem System wie auf Android. Fenster und WKWebView nehmen denselben Farbsatz (`StartTheme.swift` im Plugin pny-native), siehe `mobile-docs/r5/start.md`. iOS haelt das Startbild einer installierten App im Zwischenspeicher: nach einer Aenderung die App loeschen und neu einspielen, sonst zeigt das Geraet das alte.
+- `pny-assistant_iOS/PrivacyInfo.xcprivacy`: Datenschutz-Manifest, Entwurf. Vor dem ersten Upload mit `scripts/mobile/release/pruefe-required-reason-apis.sh` gegen den echten Bau pruefen.
+- `pny-assistant_iOS/PNY-Geraet.entitlements` mit `com.apple.developer.kernel.increased-memory-limit`, und in `project.yml` die Zeile `"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]"`. Nur der Geraete-Bau bekommt das Entitlement, es braucht ein Profil. Die Standarddatei `pny-assistant_iOS.entitlements`, die der Simulator-Bau nimmt, bleibt leer.
+- `pny-assistant_iOS/Info.plist` ist das Ergebnis des Einmischens von `src-tauri/Info.ios.plist` und aendert sich bei jedem Bau nur, wenn sich die Quelle aendert.
 
 Nach einer Aenderung an `project.yml` das Xcode-Projekt neu schreiben, **mit leerem `Externals`**:
 
@@ -452,22 +452,22 @@ Dieselbe Datei `engine_inproc.rs` wie auf dem iPhone, als macOS-Bau mit dem Feat
 
 ```sh
 cd src-tauri
-LU_TEST_GGUF=/pfad/zum/modell.gguf \
+PNY_TEST_GGUF=/pfad/zum/modell.gguf \
   cargo test --features inproc-engine inproc -- --nocapture --test-threads=1
 
 # Zweiter Lauf auf dem Kernpfad der aelteren Chips (A14 bis A18):
-LU_TEST_GGUF=/pfad/zum/modell.gguf GGML_METAL_TENSOR_DISABLE=1 \
+PNY_TEST_GGUF=/pfad/zum/modell.gguf GGML_METAL_TENSOR_DISABLE=1 \
   cargo test --features inproc-engine inproc -- --nocapture --test-threads=1
 ```
 
-Ohne `LU_TEST_GGUF` laufen nur die Tests, die kein Modell brauchen, die zwei Modelltests melden "skipped". Der zweite Modelltest spielt eine Karte, die Unsinn rechnet, und belegt den Rueckfall auf den Prozessor.
+Ohne `PNY_TEST_GGUF` laufen nur die Tests, die kein Modell brauchen, die zwei Modelltests melden "skipped". Der zweite Modelltest spielt eine Karte, die Unsinn rechnet, und belegt den Rueckfall auf den Prozessor.
 
 Schalter der Engine (Umgebungsvariablen, nur zum Testen):
 
 | Variable | Wirkung |
 |---|---|
-| `LU_INPROC_FORCE_GPU=1` | laesst auch den iOS-Simulator die Karte nehmen, damit der Selbsttest dort den Rueckfall ausloest |
-| `LU_INPROC_AVAILABLE_MB=<zahl>` | gibt der Speicherwache einen festen Wert, sonst ist im Simulator nie etwas zu gross |
+| `PNY_INPROC_FORCE_GPU=1` | laesst auch den iOS-Simulator die Karte nehmen, damit der Selbsttest dort den Rueckfall ausloest |
+| `PNY_INPROC_AVAILABLE_MB=<zahl>` | gibt der Speicherwache einen festen Wert, sonst ist im Simulator nie etwas zu gross |
 
 ## 7. Bekannte Fallen
 
@@ -487,7 +487,7 @@ Schalter der Engine (Umgebungsvariablen, nur zum Testen):
 9. **Tauri npm und Crate** muessen auf derselben major.minor liegen. Waechter: `tauri-versions-agree.test.ts`.
 10. **Pfade.** Auf dem Handy nie `dirs::` fuer app-eigene Pfade. Alles ueber `os_paths`. Vor `setup` kennt die App ihren Datenordner noch nicht.
 11. **Zwei cargo-Laeufe zugleich** im selben `src-tauri/target` warten aufeinander. Einen Handy-Bau nicht neben `cargo test` starten.
-12. **`key.properties`** kann lokal in `src-tauri/gen/android/` liegen. Nie lesen lassen, nie committen. Der Bau liest sie nicht von selbst, nur ueber `LU_ANDROID_KEY_PROPERTIES` (4.3). Vor jedem Commit `git status` und `git diff --cached --stat`, nie `git add -A`.
+12. **`key.properties`** kann lokal in `src-tauri/gen/android/` liegen. Nie lesen lassen, nie committen. Der Bau liest sie nicht von selbst, nur ueber `PNY_ANDROID_KEY_PROPERTIES` (4.3). Vor jedem Commit `git status` und `git diff --cached --stat`, nie `git add -A`.
 
 13. **Android erzeugt die Activity neu, und tao startet die App dann ein zweites Mal im selben Prozess.** tao 0.34.8 ruft `run()` aus jedem `Activity.onCreate`. Android erzeugt die Activity im laufenden Prozess neu, wenn sich eine Konfiguration aendert, die das Manifest nicht fuer sich beansprucht. Getroffen hat die Aenderung der Ressourcen-Overlays (`Config changes=80000000`): das System wendet Overlays direkt nach dem ersten Hochfahren eines Geraets an. Folge war ein Absturz mit Dialog, je nach Wettlauf `FORTIFY: pthread_mutex_lock called on a destroyed mutex` oder ein wry-`Timeout` nach 10 s. Nachstellen (vor der Behebung):
     ```sh
@@ -500,9 +500,9 @@ Schalter der Engine (Umgebungsvariablen, nur zum Testen):
 17. **iOS: Mindestversion friert beim `init` ein.** Sie steht an fuenf Stellen (`tauri.ios.conf.json`, `project.yml`, `project.pbxproj`, `Podfile`, `.cargo/config.toml`). Alle zusammen aendern, danach Falle 2.
 18. **iOS: CSP braucht `ipc:`.** Die WebView ruft Kommandos auf iOS ueber `ipc://localhost`. Die CSP in `tauri.ios.conf.json` ist die des Desktops plus `ipc:`. Bekommt der Desktop einen neuen Host, muss er dort mit hinein, der Waechter vergleicht beide.
 19. **Die WebView ist cross-origin zur Engine.** `tauri://localhost` (iOS) und `http://tauri.localhost` (Android) gegen `http://127.0.0.1:8127`. Der eingebaute Server laesst genau diese Herkuenfte zu (`WEBVIEW_ORIGINS` in `engine_inproc.rs`), nie `*`.
-20. **Weisser Blitz nach dem Startbild.** Ohne Hintergrundfarbe ist die WebView bis zum ersten Bild weiss, auf iOS und auf Android. iOS: `backgroundColor` in `tauri.ios.conf.json` macht die WKWebView durchsichtig, das Plugin lu-native legt den Farbsatz des Startbilds dahinter (`StartTheme.swift`). Android: `tauri.android.conf.json` setzt bewusst KEINE Farbe, weil wry sie nach `MainActivity.onWebViewCreate` anwenden und die dort gesetzte Farbe ueberschreiben wuerde. Die Werte sind hell `#F3F4F6` und dunkel `#141414` und stehen in Startbild, Fenster, WebView und `public/first-paint.js` gleich (Waechter `start-colours.test.ts`).
+20. **Weisser Blitz nach dem Startbild.** Ohne Hintergrundfarbe ist die WebView bis zum ersten Bild weiss, auf iOS und auf Android. iOS: `backgroundColor` in `tauri.ios.conf.json` macht die WKWebView durchsichtig, das Plugin pny-native legt den Farbsatz des Startbilds dahinter (`StartTheme.swift`). Android: `tauri.android.conf.json` setzt bewusst KEINE Farbe, weil wry sie nach `MainActivity.onWebViewCreate` anwenden und die dort gesetzte Farbe ueberschreiben wuerde. Die Werte sind hell `#F3F4F6` und dunkel `#141414` und stehen in Startbild, Fenster, WebView und `public/first-paint.js` gleich (Waechter `start-colours.test.ts`).
 21. **Feature `abnahme` nie ausliefern.** Es macht die WebView eines Release-Baus inspizierbar (iOS: privater Schluessel `developerExtrasEnabled`, Android: Debug-Socket).
-22. **`target` von einem anderen Arbeitsbaum geklont: iOS bricht am Swift-Modulcache.** Die `.pcm`-Dateien unter `target/*/build/*/out/swift-rs` tragen absolute Pfade des alten Ordners. Abhilfe: diese `swift-rs`-Ordner loeschen und `cargo clean --target aarch64-apple-ios-sim -p tauri -p tauri-plugin-shell -p tauri-plugin-lu-native -p tauri-plugin-deep-link` (fuer `--release` noch einmal).
+22. **`target` von einem anderen Arbeitsbaum geklont: iOS bricht am Swift-Modulcache.** Die `.pcm`-Dateien unter `target/*/build/*/out/swift-rs` tragen absolute Pfade des alten Ordners. Abhilfe: diese `swift-rs`-Ordner loeschen und `cargo clean --target aarch64-apple-ios-sim -p tauri -p tauri-plugin-shell -p tauri-plugin-pny-native -p tauri-plugin-deep-link` (fuer `--release` noch einmal).
 23. **Der Emulator zeigt einen Debug-Socket, auch beim gewoehnlichen Bau.** Die Abbilder `google_apis` sind `userdebug` (`ro.debuggable=1`), dort oeffnet die WebView des Systems `@webview_devtools_remote_<pid>` fuer jede App. Das sagt nichts ueber das Paket. Der Beleg fuer das Paket steht in 4.7.
 24. **Testserver am Emulator: `adb reverse`, nicht `10.0.2.2`.** Klartext ist im Release ausser zu `127.0.0.1` und `localhost` verboten, auch im Abnahmebau. Ein Download von `http://10.0.2.2:...` bleibt auf "waiting" haengen (`Cleartext HTTP traffic to 10.0.2.2 not permitted` im logcat). Mit `adb reverse tcp:8799 tcp:8799` ist der Server des Macs unter `http://127.0.0.1:8799` zu erreichen. Der iOS-Simulator teilt das Netz des Macs und braucht nichts.
 25. **Kein `null_glob` in den zsh-Skripten.** Trifft ein Muster nichts, wird aus `ls -d <muster>` ein `ls -d` des aktuellen Ordners. `geraet-bauen.sh` hat so am 08.10.2026 den ganzen Arbeitsbaum in sich selbst kopiert, bis die Platte fast voll war. Dateien mit `find` suchen und das Ergebnis pruefen, bevor kopiert wird.
@@ -535,17 +535,17 @@ Zwei Werkzeuge, beide ueber die Treiber aus `mobile-tests/driver/` und damit mit
 ```sh
 # der ganze Ablauf: Onboarding, kleinstes Modell laden (echter Download), eine lokale Antwort,
 # Teilen-Blatt aus dem Chat-Export, Deep Link warm und kalt, Hintergrund und zurueck, Abschuss und Neustart
-PLATFORM=android ANDROID_SERIAL=emulator-5572 APP_PKG=com.purpledoubled.locallyuncensored \
+PLATFORM=android ANDROID_SERIAL=emulator-5572 APP_PKG=com.purpledoubled.pnyassistant \
   node scripts/mobile/erster-start.mjs merge-android-klein
-APPIUM_PORT=4751 PLATFORM=ios IOS_UDID=<udid> APP_PKG=com.purpledoubled.lu \
+APPIUM_PORT=4751 PLATFORM=ios IOS_UDID=<udid> APP_PKG=com.purpledoubled.pny \
   node scripts/mobile/erster-start.mjs merge-ios-klein
 
 # ein einzelner Schritt, zum Erkunden. --ohne verbindet nicht mit der WebView (gewoehnlicher Bau)
-PLATFORM=android ANDROID_SERIAL=emulator-5572 APP_PKG=com.purpledoubled.locallyuncensored \
+PLATFORM=android ANDROID_SERIAL=emulator-5572 APP_PKG=com.purpledoubled.pnyassistant \
   node scripts/mobile/geraet-schritt.mjs 'return d.viewport()'
 ```
 
-Voraussetzung fuer `erster-start.mjs`: ein Abnahmebau, frisch installiert (Android: `adb shell pm clear <paket>`, iOS: `simctl uninstall` und `install`), die App laeuft nicht. Ergebnis ist ein JSON mit jedem Schritt, die Bilder liegen unter `mobile-docs/belege/<praefix>-NN-<name>.png`. iOS braucht einen laufenden Appium-Server (`mobile-tests/ios/appium.sh start`, eigener Port ueber `APPIUM_PORT`). Der Deep Link im Ablauf ist `lu://remote?url=...&code=...` mit einer Adresse, die es nicht gibt. Das Angebot wird gezeigt und abgelehnt, nie angenommen. Ein nacktes `lu://remote` ohne Adresse holt die App nur nach vorn und zeigt nichts, das ist so gewollt (`src/mobile/nav/deeplink.ts`).
+Voraussetzung fuer `erster-start.mjs`: ein Abnahmebau, frisch installiert (Android: `adb shell pm clear <paket>`, iOS: `simctl uninstall` und `install`), die App laeuft nicht. Ergebnis ist ein JSON mit jedem Schritt, die Bilder liegen unter `mobile-docs/belege/<praefix>-NN-<name>.png`. iOS braucht einen laufenden Appium-Server (`mobile-tests/ios/appium.sh start`, eigener Port ueber `APPIUM_PORT`). Der Deep Link im Ablauf ist `pny://remote?url=...&code=...` mit einer Adresse, die es nicht gibt. Das Angebot wird gezeigt und abgelehnt, nie angenommen. Ein nacktes `pny://remote` ohne Adresse holt die App nur nach vorn und zeigt nichts, das ist so gewollt (`src/mobile/nav/deeplink.ts`).
 
 Stand 08.10.2026, Abnahmebau des zusammengefuehrten Stands, alle neun Schritte gruen:
 
@@ -573,4 +573,4 @@ scripts/mobile/native-guard-tests.sh kotlin    # dazu Kotlin ueber Gradle (5 Tes
 
 Am Geraet belegt mit einem Testserver auf dem Mac, der auf `http://169.254.169.254/` umleitet, direkt und ueber eine zweite Station: beide Plattformen lehnen ab, kein Byte wird gespeichert, eine Umleitung auf eine erlaubte Adresse laeuft durch (6 MB vollstaendig).
 
-**Kopfzeilen auf der Platte.** Beide Plattformen versiegeln die Kopfzeilen eines laufenden Downloads, iOS auch die Fortsetzungsdaten. Belegt im Simulator: ein Download mit `Authorization: Bearer <Marke>` laeuft, die Marke steht in keiner Datei des App-Containers (`grep -r`, 0 Treffer), die Liste traegt nur `headersSealed`, die Fortsetzungsdatei beginnt mit `LUS1`. Nach Pause, Abschuss, Neustart und Fortsetzen kommt beim Server wieder `Authorization` an, mit `Range: bytes=2162688-`.
+**Kopfzeilen auf der Platte.** Beide Plattformen versiegeln die Kopfzeilen eines laufenden Downloads, iOS auch die Fortsetzungsdaten. Belegt im Simulator: ein Download mit `Authorization: Bearer <Marke>` laeuft, die Marke steht in keiner Datei des App-Containers (`grep -r`, 0 Treffer), die Liste traegt nur `headersSealed`, die Fortsetzungsdatei beginnt mit `PNY1`. Nach Pause, Abschuss, Neustart und Fortsetzen kommt beim Server wieder `Authorization` an, mit `Range: bytes=2162688-`.

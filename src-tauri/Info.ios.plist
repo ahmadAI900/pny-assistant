@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  LU Mobile, iOS. Die Tauri-CLI mischt diese Datei bei jedem Bau in
-  gen/apple/locally-uncensored_iOS/Info.plist. Version und Baunummer stehen
+  PNY Mobile, iOS. Die Tauri-CLI mischt diese Datei bei jedem Bau in
+  gen/apple/pny-assistant_iOS/Info.plist. Version und Baunummer stehen
   NICHT hier, die kommen aus tauri.conf.json und tauri.ios.conf.json.
   Alle Texte sind Nutzertexte: Englisch, ohne Gedankenstriche.
 
@@ -16,23 +16,23 @@
 <dict>
     <!-- Diktat und Sprachchat. Auf dem Handy laeuft Sprache ueber LU Cloud, das sagt der Text. -->
     <key>NSMicrophoneUsageDescription</key>
-    <string>LU records your voice when you start dictation or voice chat. The recording is sent to LU Cloud to be turned into text.</string>
+    <string>PNY records your voice when you start dictation or voice chat. The recording is sent to LU Cloud to be turned into text.</string>
 
     <!-- Die Dateiauswahl bietet "Foto aufnehmen" an. Ohne diesen Text beendet iOS die App beim Zugriff.
          Ein Bau mit Fernzugriff nennt dazu den QR-Code der Kopplung (Info.ios.fernzugriff.plist). -->
     <key>NSCameraUsageDescription</key>
-    <string>LU uses the camera when you choose to take a photo for a chat or an image request.</string>
+    <string>PNY uses the camera when you choose to take a photo for a chat or an image request.</string>
 
     <!-- Erzeugte Bilder und Videos in Fotos sichern, auch ueber "Bild sichern" im Teilen-Blatt. -->
     <key>NSPhotoLibraryAddUsageDescription</key>
-    <string>LU saves images and videos to your photo library when you choose to save them.</string>
+    <string>PNY saves images and videos to your photo library when you choose to save them.</string>
 
     <!-- Kein Text fuer das lokale Netz in dieser Datei: ohne Fernzugriff spricht die App kein
          Geraet im WLAN an (die Engine laeuft auf 127.0.0.1, dafuer fragt iOS nicht).
          Der Schluessel steht in Info.ios.fernzugriff.plist. -->
 
     <!-- Enge Ausnahme: http zu lokalen Zielen (Engine auf 127.0.0.1, mit Fernzugriff das
-         Desktop-LU im WLAN). Kein NSAllowsArbitraryLoads. Alles andere bleibt bei https. -->
+         Desktop-PNY im WLAN). Kein NSAllowsArbitraryLoads. Alles andere bleibt bei https. -->
     <key>NSAppTransportSecurity</key>
     <dict>
         <key>NSAllowsLocalNetworking</key>
@@ -76,14 +76,14 @@
     <key>UILaunchStoryboardName</key>
     <string>LaunchScreen</string>
 
-    <!-- Schema lu:// (lu://oauth/... und lu://remote?...). Quelle der Wahrheit ist DIESE Datei:
+    <!-- Schema pny:// (pny://oauth/... und pny://remote?...). Quelle der Wahrheit ist DIESE Datei:
          die CLI mischt sie bei jedem Bau ein. tauri-plugin-deep-link schreibt denselben
          Schluessel aus plugins.deep-link.mobile, aber nur, wenn cargo sein Bauskript neu
          ausfuehrt. Nach einem Zuruecksetzen von gen/apple fehlte der Eintrag deshalb im
          Paket (iOS-Abnahme 09.10.2026: simctl openurl scheiterte mit Fehler 115).
          Das Plugin ersetzt den Schluessel als Ganzes und schreibt je Eintrag von
          plugins.deep-link.mobile einen Eintrag. iOS kennt bei einem eigenen Schema keinen Host:
-         jede Adresse lu://... oeffnet die App, und die Seite verwirft alles ausser oauth und
+         jede Adresse pny://... oeffnet die App, und die Seite verwirft alles ausser oauth und
          remote (parseDeepLink). Deshalb nennt tauri.ios.conf.json das Schema EINMAL, ohne Host,
          und hier steht dieselbe Form, damit ein Bau die eingecheckte Info.plist nicht aendert.
          Bis Runde 6 standen zwei gleiche Eintraege da (einer je Host).
@@ -94,10 +94,10 @@
         <dict>
             <key>CFBundleURLSchemes</key>
             <array>
-                <string>lu</string>
+                <string>pny</string>
             </array>
             <key>CFBundleURLName</key>
-            <string>lu</string>
+            <string>pny</string>
         </dict>
     </array>
 
@@ -107,7 +107,7 @@
     Fotoauswahl: Der System-Picker (PHPicker hinter <input type="file">) braucht keine Erlaubnis.
     Nur noetig, wenn die App die Mediathek selbst liest.
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>LU reads the photos you pick so you can attach them to a chat or an image request.</string>
+    <string>PNY reads the photos you pick so you can attach them to a chat or an image request.</string>
 
     Hintergrundmodi. Hintergrund-Downloads ueber URLSession brauchen KEINEN Eintrag.
     "audio" nur, wenn Vorlesen bei gesperrtem Geraet weiterlaufen soll (nicht vorgesehen).

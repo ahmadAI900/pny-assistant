@@ -40,7 +40,7 @@ export function improveAvailabilityFor(activeModel: string | null, appMode?: App
   const writer = helperModelFor(activeModel, appMode)
   if (!writer) return { available: false, hint: 'Pick a chat model in Chat first.' }
   if (!activeModel) return { available: true, hint: HINT_CLOUD_HELPER }
-  const cloud = getProviderIdFromModel(writer) === 'lu-cloud'
+  const cloud = getProviderIdFromModel(writer) === 'pny-cloud'
   return { available: true, hint: cloud ? HINT_CLOUD : HINT_LOCAL }
 }
 

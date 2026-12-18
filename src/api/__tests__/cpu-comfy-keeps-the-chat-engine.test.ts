@@ -1,7 +1,7 @@
 /**
  * R14 Nebenbefund 1 (2026-08-30, ergebnis-r14-nachmessung.md): every image
  * generation evicted the chat engine, including generations on a ComfyUI that
- * LU had started with `--cpu`.
+ * PNY had started with `--cpu`.
  *
  * Measured on the Windows box, Force CPU run: engine PID 4420 was alive before
  * the render, PID 16896 after it, started 20:19:32, the moment the CPU render
@@ -70,7 +70,7 @@ vi.mock('../agent-context', () => ({
 
 vi.mock('../comfyui-ws', () => ({
   comfyWS: { on: () => () => {}, connect: () => Promise.resolve(), connected: false },
-  CLIENT_ID: 'lu-test-client',
+  CLIENT_ID: 'pny-test-client',
 }))
 
 import {
@@ -150,7 +150,7 @@ beforeEach(() => {
 // ── The rule itself ───────────────────────────────────────────────
 
 describe('comfyHoldsNoVram', () => {
-  it('a --cpu start LU performed is proof, whichever pick led to it', () => {
+  it('a --cpu start PNY performed is proof, whichever pick led to it', () => {
     expect(comfyHoldsNoVram({ startedCpu: true, mode: 'cpu' })).toBe(true)
     // Auto that fell back to the processor holds no VRAM either.
     expect(comfyHoldsNoVram({ startedCpu: true, mode: 'auto' })).toBe(true)

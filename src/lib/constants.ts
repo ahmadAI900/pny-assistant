@@ -462,8 +462,8 @@ export const ONBOARDING_MODELS: OnboardingModel[] = [
   // pins the two together so they cannot drift apart.
   //
   // NINE_B_VRAM_GB is measured, not guessed: a Windows test machine, RTX 3060 12 GB, all 32
-  // layers offloaded to the GPU (lu-301/STAND-BAU.md:258, "32 Schichten auf
-  // GPU, 6,1 GB VRAM"; corroborated by lu-301/e2e/box-modelle/MODELL-UND-
+  // layers offloaded to the GPU (pny-301/STAND-BAU.md:258, "32 Schichten auf
+  // GPU, 6,1 GB VRAM"; corroborated by pny-301/e2e/box-modelle/MODELL-UND-
   // SKRIPT.md, nvidia-smi read 6149 MiB of 12288 MiB right after load). The
   // number lives here once; the `vram` and `description` text below read it
   // back rather than repeating a hand-typed copy.

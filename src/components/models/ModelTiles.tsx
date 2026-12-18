@@ -128,19 +128,19 @@ export function FitHint({ fit, compact = false, sharedMemory = false, partly = f
 //             a flat grey chip; a chip is a shape, and a shape next to the
 //             picker is exactly what D-S23 was about.
 //   CONTROL   the variant picker, "View", "Stop", "Remove", "Clear":
-//             `.lu-control lu-control--outline`, the neutral recipe of the
+//             `.pny-control pny-control--outline`, the neutral recipe of the
 //             house with its edge showing, because on a card a control stands
 //             alone and without an edge it reads as a label. Open and pressed
 //             still come from ARIA, so the look cannot drift from the state.
-//   ACTION    exactly one per tile, "Get" or "Use": `.lu-tonal`.
+//   ACTION    exactly one per tile, "Get" or "Use": `.pny-tonal`.
 //
 // Why the action is tinted. Until this redesign Get was neutral, filled and
 // edged, and the reasoning stood here: 53 tiles are on screen at once, 53
 // accent surfaces would be the traffic light wall `FIT_META` avoids, so the
 // rank came from fill, edge and weight instead of colour. The owner's verdict on
 // the result, 08.10.2026: "Man weiss nicht, wo man draufklicken soll." Rank
-// without colour did not carry. The answer is not `.lu-primary` 53 times, it
-// is the tint between the two (index.css, `.lu-tonal`): the accent at 12 %
+// without colour did not carry. The answer is not `.pny-primary` 53 times, it
+// is the tint between the two (index.css, `.pny-tonal`): the accent at 12 %
 // with the accent as its word. A model that does not fit this machine keeps
 // a neutral Get, so the tint also says which cards are worth the download.
 //
@@ -152,15 +152,15 @@ export function FitHint({ fit, compact = false, sharedMemory = false, partly = f
  *  tiles cannot each grow a copy of it (D-S24). It carries no shadow: on the
  *  dark tile a shadow is invisible, the edge of the recipe does the lifting.
  *  Real shadows stay with what really floats, the picker's list takes
- *  `.lu-elevated`. */
-export const TILE_ACTION = 'lu-tonal'
+ *  `.pny-elevated`. */
+export const TILE_ACTION = 'pny-tonal'
 
 /** The same slot on a tile whose model does not fit this machine. Still a
  *  button and still Get, without the tint that recommends it. */
-export const TILE_ACTION_QUIET = 'lu-control lu-control--outline'
+export const TILE_ACTION_QUIET = 'pny-control pny-control--outline'
 
 /** CONTROL: what stands alone in a tile footer and is not its action. */
-export const TILE_CONTROL = 'lu-control lu-control--outline'
+export const TILE_CONTROL = 'pny-control pny-control--outline'
 
 /** DISPLAY: a state to read, not to press. Green is the one state colour a
  *  tile spends on text, and only on this word. Computed on the tile surface:
@@ -187,7 +187,7 @@ export const TILE_TEXT = 'mt-1 text-xs leading-snug line-clamp-2 text-gray-500 d
 /** The track and fill of a download in a tile. The fill is the accent: a
  *  running download is the one thing on the page that moves. */
 export const TILE_BAR = 'h-1 rounded-full overflow-hidden bg-gray-200 dark:bg-white/[0.08]'
-export const TILE_BAR_FILL = 'h-full rounded-full bg-lu-accent transition-[width] duration-[var(--motion-slow)]'
+export const TILE_BAR_FILL = 'h-full rounded-full bg-pny-accent transition-[width] duration-[var(--motion-slow)]'
 
 // ─── Small pieces ───────────────────────────────────────────────────
 
@@ -503,7 +503,7 @@ export function ModelTile(props: ModelTileProps) {
 
   return (
     <div
-      className={`lu-tile relative flex h-full flex-col p-3.5 ${highlight ? 'lu-tile--lead' : ''}`}
+      className={`pny-tile relative flex h-full flex-col p-3.5 ${highlight ? 'pny-tile--lead' : ''}`}
       data-model-tile={groupTitle}
     >
       <div className="flex items-start gap-2">
@@ -516,7 +516,7 @@ export function ModelTile(props: ModelTileProps) {
         </div>
         <button
           onClick={() => onInfo(sel)}
-          className="lu-control lu-control--icon -mr-1.5 -mt-1"
+          className="pny-control pny-control--icon -mr-1.5 -mt-1"
           title="Details"
           aria-label={`Details for ${groupTitle}`}
         >
@@ -559,7 +559,7 @@ export function ModelTile(props: ModelTileProps) {
           <div className="relative" ref={pickerRef}>
             <button
               onClick={() => setPickerOpen(o => !o)}
-              className="lu-control lu-control--outline tabular-nums"
+              className="pny-control pny-control--outline tabular-nums"
               aria-haspopup="listbox"
               aria-expanded={pickerOpen}
               aria-label={`Size and quality for ${groupTitle}`}
@@ -574,7 +574,7 @@ export function ModelTile(props: ModelTileProps) {
                 aria-label={`Size and quality for ${groupTitle}`}
                 ref={variantListRef}
                 style={variantList.style}
-                className={`absolute z-30 left-0 w-56 rounded-lg lu-elevated p-1 overflow-y-auto scrollbar-thin ${variantList.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}
+                className={`absolute z-30 left-0 w-56 rounded-lg pny-elevated p-1 overflow-y-auto scrollbar-thin ${variantList.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}
               >
                 {variants.map(v => {
                   const vFit = computeFit(sizeOf(v), vramGb)
@@ -723,7 +723,7 @@ export function UninstallButton({ onClick, name, className = TILE_CONTROL }: { o
   return (
     <button
       onClick={onClick}
-      className={`${className} lu-control--icon`}
+      className={`${className} pny-control--icon`}
       title="Uninstall: shows every file and the space it frees before anything is deleted"
       aria-label={`Uninstall ${name}`}
       data-testid="bundle-uninstall"
@@ -756,7 +756,7 @@ export function CheckFilesButton({ onClick, label, name, className = TILE_CONTRO
   return (
     <button
       onClick={onClick}
-      className={label ? className : 'lu-control lu-control--icon'}
+      className={label ? className : 'pny-control pny-control--icon'}
       title="Check files: compare every file with the catalog and repair the broken ones"
       aria-label={`Check files of ${name}`}
       data-check-files={name}
@@ -811,7 +811,7 @@ export function BundleTile(props: BundleTileProps) {
   const fitsHere = fit !== 'big'
 
   return (
-    <div className="lu-tile relative flex h-full flex-col p-3.5" data-bundle-tile={bundle.name}>
+    <div className="pny-tile relative flex h-full flex-col p-3.5" data-bundle-tile={bundle.name}>
       <div className="flex items-start gap-2">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 min-w-0">
@@ -823,7 +823,7 @@ export function BundleTile(props: BundleTileProps) {
             {/* The accent mark takes the ink in the light: the accent itself
                 stands 2.60:1 on a light tile and cannot carry a word there. */}
             {tierMarks(bundle).map((t) => (
-              <span key={t.label} className={`shrink-0 rounded px-1.5 py-0.5 t-micro font-semibold ${t.tone === 'accent' ? 'bg-lu-accent-soft text-lu-accent-ink dark:text-lu-accent' : 'text-gray-500 dark:text-gray-600'}`}>{t.label}</span>
+              <span key={t.label} className={`shrink-0 rounded px-1.5 py-0.5 t-micro font-semibold ${t.tone === 'accent' ? 'bg-pny-accent-soft text-pny-accent-ink dark:text-pny-accent' : 'text-gray-500 dark:text-gray-600'}`}>{t.label}</span>
             ))}
           </div>
           {bundle.description && (
@@ -852,12 +852,12 @@ export function BundleTile(props: BundleTileProps) {
           {bundleOffersCloud(fit, props) && <CloudOfferLine task={props.cloudTask!} sharedMemory={props.sharedMemory} />}
         </div>
         {bundle.description && (
-          <DescriptionDetails name={bundle.name} description={bundle.description} className="lu-control lu-control--icon -mt-1" />
+          <DescriptionDetails name={bundle.name} description={bundle.description} className="pny-control pny-control--icon -mt-1" />
         )}
         {bundle.url && (
           <button
             onClick={() => onOpenUrl(bundle.url!)}
-            className="lu-control lu-control--icon -mr-1.5 -mt-1"
+            className="pny-control pny-control--icon -mr-1.5 -mt-1"
             title="View on HuggingFace"
             aria-label={`View ${bundle.name} on HuggingFace`}
           >

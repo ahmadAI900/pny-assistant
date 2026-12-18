@@ -57,8 +57,8 @@ const ADB_ZWEI = 'List of devices attached\nemulator-5554\tdevice\nemulator-5556
 
 const SIM_KOPF = '== Devices ==\n-- iOS 26.5 --\n'
 const SIM_AUS = '    iPhone SE (3rd generation) (0A1B2C3D-0000-4000-8000-000000000001) (Shutdown) \n    iPhone 17 Pro Max (0A1B2C3D-0000-4000-8000-000000000002) (Shutdown) \n'
-const SIM_KLEIN = '    LU-Harness-klein (0A1B2C3D-0000-4000-8000-00000000000A) (Booted) \n'
-const SIM_GROSS = '    LU-Harness-gross (0A1B2C3D-0000-4000-8000-00000000000B) (Booting) \n'
+const SIM_KLEIN = '    PNY-Harness-klein (0A1B2C3D-0000-4000-8000-00000000000A) (Booted) \n'
+const SIM_GROSS = '    PNY-Harness-gross (0A1B2C3D-0000-4000-8000-00000000000B) (Booting) \n'
 const SIM_KEINE = SIM_KOPF + SIM_AUS
 const SIM_EINER = SIM_KOPF + SIM_AUS + SIM_KLEIN
 const SIM_ZWEI = SIM_KOPF + SIM_AUS + SIM_KLEIN + SIM_GROSS + '-- Unavailable: com.apple.CoreSimulator.SimRuntime.iOS-18-0 --\n    iPhone 15 (0A1B2C3D-0000-4000-8000-00000000000C) (Shutdown) (unavailable, runtime profile not found)\n'
@@ -67,9 +67,9 @@ const PS_FREMD =
   '  501     1 /sbin/launchd\n' +
   ' 1863  1518 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer) --type=renderer --standard-schemes=cowork-artifact,claude-simulator,app\n' +
   ' 2001     1 /usr/bin/some-emulator-helper --avd-list\n'
-const PS_PHONE = ' 4100     1 /sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64 -avd LU_Phone -no-window -no-snapshot-save\n'
-const PS_FRESH = ' 4200     1 /sdk/emulator/emulator @LU_Fresh -no-boot-anim\n 4201  4200 /sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless @LU_Fresh -no-boot-anim\n'
-const PS_EIGEN = ' 4300     1 /sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64 -avd LU-Abnahme-A -no-window\n'
+const PS_PHONE = ' 4100     1 /sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64 -avd PNY_Phone -no-window -no-snapshot-save\n'
+const PS_FRESH = ' 4200     1 /sdk/emulator/emulator @PNY_Fresh -no-boot-anim\n 4201  4200 /sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless @PNY_Fresh -no-boot-anim\n'
+const PS_EIGEN = ' 4300     1 /sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64 -avd PNY-Abnahme-A -no-window\n'
 
 // Gespielter Kommandolaeufer: antwortet je Kommando mit dem hinterlegten Text und merkt sich die Aufrufe.
 function gespielt({ adb = ADB_LEER, ps = PS_FREMD, simctl = SIM_KEINE, namen = {}, fehler = {} } = {}) {
@@ -116,37 +116,37 @@ export async function selbsttestOhneGeraet(ok) {
 
   // Lesen der Ausgaben
   ok(G, 'adb devices: nur Emulatoren zaehlen, in jedem Zustand, ein Geraet am Kabel nicht', JSON.stringify(leseAdbGeraete(ADB_ZWEI).map((g) => g.serial)) === '["emulator-5554","emulator-5556"]' && leseAdbGeraete(ADB_LEER).length === 0, leseAdbGeraete(ADB_ZWEI))
-  ok(G, 'simctl list devices: Booted und Booting zaehlen, Shutdown und nicht verfuegbare nicht', JSON.stringify(leseSimulatoren(SIM_ZWEI).map((s) => s.name)) === '["LU-Harness-klein","LU-Harness-gross"]' && leseSimulatoren(SIM_KEINE).length === 0, leseSimulatoren(SIM_ZWEI))
-  ok(G, 'ps: Starter und qemu desselben AVD sind ein Geraet, fremde Prozesse mit "emulator" im Namen keines', JSON.stringify(leseEmulatorProzesse(PS_FREMD + PS_PHONE + PS_FRESH).map((p) => p.avd)) === '["LU_Phone","LU_Fresh"]' && leseEmulatorProzesse(PS_FREMD).length === 0, leseEmulatorProzesse(PS_FREMD + PS_PHONE + PS_FRESH))
+  ok(G, 'simctl list devices: Booted und Booting zaehlen, Shutdown und nicht verfuegbare nicht', JSON.stringify(leseSimulatoren(SIM_ZWEI).map((s) => s.name)) === '["PNY-Harness-klein","PNY-Harness-gross"]' && leseSimulatoren(SIM_KEINE).length === 0, leseSimulatoren(SIM_ZWEI))
+  ok(G, 'ps: Starter und qemu desselben AVD sind ein Geraet, fremde Prozesse mit "emulator" im Namen keines', JSON.stringify(leseEmulatorProzesse(PS_FREMD + PS_PHONE + PS_FRESH).map((p) => p.avd)) === '["PNY_Phone","PNY_Fresh"]' && leseEmulatorProzesse(PS_FREMD).length === 0, leseEmulatorProzesse(PS_FREMD + PS_PHONE + PS_FRESH))
 
   // Zaehlen
   const z0 = zaehleGeraete({ adb: ADB_LEER, ps: PS_FREMD, simctl: SIM_KEINE })
   ok(G, 'nichts laeuft: 0, Start erlaubt', z0.anzahl === 0 && pruefeGrenze(z0) === z0, z0)
-  const z1 = zaehleGeraete({ adb: ADB_EINER, ps: PS_FREMD + PS_PHONE, simctl: SIM_KEINE, avdNamen: { 'emulator-5554': 'LU_Phone' } })
+  const z1 = zaehleGeraete({ adb: ADB_EINER, ps: PS_FREMD + PS_PHONE, simctl: SIM_KEINE, avdNamen: { 'emulator-5554': 'PNY_Phone' } })
   ok(G, 'derselbe Emulator in adb und in ps zaehlt einmal, Start erlaubt', z1.anzahl === 1 && z1.geraete[0].david === true && pruefeGrenze(z1) === z1, z1)
   const z1b = zaehleGeraete({ adb: ADB_EINER, ps: PS_FREMD + PS_PHONE, simctl: SIM_KEINE })
   ok(G, 'derselbe Emulator zaehlt auch dann einmal, wenn adb seinen Namen nicht verraet', z1b.anzahl === 1, z1b)
   const zBoot = zaehleGeraete({ adb: ADB_LEER, ps: PS_FREMD + PS_EIGEN, simctl: SIM_EINER })
   ok(G, 'ein Emulator, der hochfaehrt (nur in ps), zaehlt schon mit: 1 Emulator und 1 Simulator sind 2', zBoot.anzahl === 2 && zBoot.android === 1 && zBoot.ios === 1, zBoot)
-  const eGemischt = await wirft(() => pruefeGrenze(zBoot, 'Der Simulator LU-Harness-gross'), GeraeteGrenze)
-  ok(G, '1 Emulator und 1 Simulator: Start bricht ab und nennt beide Geraete und die Grenze', !!eGemischt && /LU-Abnahme-A/.test(eGemischt.message) && /LU-Harness-klein/.test(eGemischt.message) && /hoechstens 2/.test(eGemischt.message) && /wird nicht gestartet/.test(eGemischt.message), eGemischt?.message)
-  const zDavid = zaehleGeraete({ adb: ADB_ZWEI, ps: PS_FREMD + PS_PHONE + PS_FRESH, simctl: SIM_KEINE, avdNamen: { 'emulator-5554': 'LU_Phone' } })
+  const eGemischt = await wirft(() => pruefeGrenze(zBoot, 'Der Simulator PNY-Harness-gross'), GeraeteGrenze)
+  ok(G, '1 Emulator und 1 Simulator: Start bricht ab und nennt beide Geraete und die Grenze', !!eGemischt && /PNY-Abnahme-A/.test(eGemischt.message) && /PNY-Harness-klein/.test(eGemischt.message) && /hoechstens 2/.test(eGemischt.message) && /wird nicht gestartet/.test(eGemischt.message), eGemischt?.message)
+  const zDavid = zaehleGeraete({ adb: ADB_ZWEI, ps: PS_FREMD + PS_PHONE + PS_FRESH, simctl: SIM_KEINE, avdNamen: { 'emulator-5554': 'PNY_Phone' } })
   const eDavid = await wirft(() => pruefeGrenze(zDavid), GeraeteGrenze)
-  ok(G, 'die Emulatoren von David zaehlen mit: LU_Phone und LU_Fresh fuellen die Grenze', zDavid.anzahl === 2 && !!eDavid && /gehoert David/.test(eDavid.message) && /Fremde Geraete nicht beenden/.test(eDavid.message), [zDavid, eDavid?.message])
+  ok(G, 'die Emulatoren von David zaehlen mit: PNY_Phone und PNY_Fresh fuellen die Grenze', zDavid.anzahl === 2 && !!eDavid && /gehoert David/.test(eDavid.message) && /Fremde Geraete nicht beenden/.test(eDavid.message), [zDavid, eDavid?.message])
   const zSims = zaehleGeraete({ adb: ADB_LEER, ps: PS_FREMD, simctl: SIM_ZWEI })
   ok(G, '2 Simulatoren (einer davon Booting): Start bricht ab', zSims.anzahl === 2 && !!(await wirft(() => pruefeGrenze(zSims), GeraeteGrenze)), zSims)
   const zOhne = zaehleGeraete({ adb: ADB_LEER, ps: PS_FREMD, simctl: SIM_ZWEI }, { ohne: ['0a1b2c3d-0000-4000-8000-00000000000a'] })
-  ok(G, 'Neustart des eigenen Simulators: Er selbst zaehlt nicht mit (ohne)', zOhne.anzahl === 1 && zOhne.geraete[0].name === 'LU-Harness-gross', zOhne)
+  ok(G, 'Neustart des eigenen Simulators: Er selbst zaehlt nicht mit (ohne)', zOhne.anzahl === 1 && zOhne.geraete[0].name === 'PNY-Harness-gross', zOhne)
   const zDrei = zaehleGeraete({ adb: ADB_ZWEI, ps: PS_FREMD, simctl: SIM_EINER })
   ok(G, '3 laufende Geraete (2 Emulatoren ohne Namen, 1 Simulator) brechen ebenfalls ab', zDrei.anzahl === 3 && !!(await wirft(() => pruefeGrenze(zDrei), GeraeteGrenze)), zDrei)
 
   // Die Pruefung vor dem Start, mit gespielten Kommandos
-  const frei = gespielt({ adb: ADB_EINER, ps: PS_FREMD + PS_EIGEN, namen: { 'emulator-5554': 'LU-Abnahme-A' } })
+  const frei = gespielt({ adb: ADB_EINER, ps: PS_FREMD + PS_EIGEN, namen: { 'emulator-5554': 'PNY-Abnahme-A' } })
   const zFrei = await vorGeraetestart('Der Simulator X', { lauf: frei.lauf })
   ok(G, 'vorGeraetestart liest adb devices, ps und simctl list devices und laesst bei 1 Geraet starten', zFrei.anzahl === 1 && frei.aufrufe.some((a) => a.endsWith('adb devices') || / devices$/.test(a)) && frei.aufrufe.some((a) => a.includes('simctl list devices')) && frei.aufrufe.some((a) => a.includes('ps ')), [zFrei, frei.aufrufe])
-  const voll = gespielt({ adb: ADB_EINER, ps: PS_FREMD + PS_PHONE, simctl: SIM_EINER, namen: { 'emulator-5554': 'LU_Phone' } })
-  const eVoll = await wirft(() => vorGeraetestart('Der Emulator LU-Abnahme-B', { lauf: voll.lauf }), GeraeteGrenze)
-  ok(G, 'vorGeraetestart bricht bei 2 ab, mit dem Namen des Geraets, das nicht startet', !!eVoll && /Der Emulator LU-Abnahme-B wird nicht gestartet/.test(eVoll.message) && eVoll.code === 'geraetegrenze', eVoll?.message)
+  const voll = gespielt({ adb: ADB_EINER, ps: PS_FREMD + PS_PHONE, simctl: SIM_EINER, namen: { 'emulator-5554': 'PNY_Phone' } })
+  const eVoll = await wirft(() => vorGeraetestart('Der Emulator PNY-Abnahme-B', { lauf: voll.lauf }), GeraeteGrenze)
+  ok(G, 'vorGeraetestart bricht bei 2 ab, mit dem Namen des Geraets, das nicht startet', !!eVoll && /Der Emulator PNY-Abnahme-B wird nicht gestartet/.test(eVoll.message) && eVoll.code === 'geraetegrenze', eVoll?.message)
   ok(G, 'die Zaehlung selbst fasst kein Geraet an (nur devices, emu avd name, ps, simctl list)', voll.aufrufe.every((a) => / devices$| emu avd name$|ps -axo|simctl list devices$/.test(a)), voll.aufrufe)
   const ohneAdb = gespielt({ simctl: SIM_EINER, fehler: { adb: 'ENOENT' } })
   ok(G, 'fehlt adb ganz, zaehlen nur ps und die Simulatoren', (await laufendeGeraete({ lauf: ohneAdb.lauf })).anzahl === 1)
@@ -155,20 +155,20 @@ export async function selbsttestOhneGeraet(ok) {
   ok(G, 'laesst sich nicht sicher zaehlen (simctl scheitert), wird nicht gestartet', !!eKaputt && /Ohne sichere Zaehlung/.test(eKaputt.message), eKaputt?.message)
 
   // Schutz der Geraete von David
-  ok(G, `geschuetzt sind genau ${GESCHUETZT.join(', ')} (Schreibweise egal), die Grenze ist ${GRENZE}`, GRENZE === 2 && ['LU_Phone', 'LU_Fresh', 'LU_Bauer', 'Fernblick', 'fernblick', 'lu_phone'].every(istGeschuetzt) && !istGeschuetzt('LU-Abnahme-A') && !istGeschuetzt('LU_Phone_2') && !istGeschuetzt(null))
+  ok(G, `geschuetzt sind genau ${GESCHUETZT.join(', ')} (Schreibweise egal), die Grenze ist ${GRENZE}`, GRENZE === 2 && ['PNY_Phone', 'PNY_Fresh', 'PNY_Bauer', 'Fernblick', 'fernblick', 'pny_phone'].every(istGeschuetzt) && !istGeschuetzt('PNY-Abnahme-A') && !istGeschuetzt('PNY_Phone_2') && !istGeschuetzt(null))
   const { androidStart, androidStop, androidLoeschen, iosStart } = await import('../geraet.mjs')
   const schutz = []
-  for (const [name, fn] of [['android-start', () => androidStart('LU_Phone')], ['android-stop', () => androidStop('LU_Fresh')], ['android-loeschen', () => androidLoeschen('LU_Bauer')], ['ios-start', () => iosStart('LU_Phone')]]) schutz.push([name, !!(await wirft(fn, GeraetGeschuetzt))])
+  for (const [name, fn] of [['android-start', () => androidStart('PNY_Phone')], ['android-stop', () => androidStop('PNY_Fresh')], ['android-loeschen', () => androidLoeschen('PNY_Bauer')], ['ios-start', () => iosStart('PNY_Phone')]]) schutz.push([name, !!(await wirft(fn, GeraetGeschuetzt))])
   ok(G, 'geraet.mjs startet, stoppt und loescht kein Geraet von David (bricht vor jedem Kommando ab)', schutz.every((s) => s[1]), schutz)
-  ok(G, 'pruefeNichtGeschuetzt nennt in der Meldung, was zu tun ist', /eigenes Geraet anlegen/.test((await wirft(() => pruefeNichtGeschuetzt('LU_Bauer', 'gestoppt'), GeraetGeschuetzt))?.message ?? ''))
-  const fremd = await wirft(() => androidStop('LU-Gibt-Es-Nicht-Selbsttest'), Error)
+  ok(G, 'pruefeNichtGeschuetzt nennt in der Meldung, was zu tun ist', /eigenes Geraet anlegen/.test((await wirft(() => pruefeNichtGeschuetzt('PNY_Bauer', 'gestoppt'), GeraetGeschuetzt))?.message ?? ''))
+  const fremd = await wirft(() => androidStop('PNY-Gibt-Es-Nicht-Selbsttest'), Error)
   ok(G, 'android-stop ohne Merkzettel beendet nichts (fremder Emulator)', !!fremd && /nicht von hier gestartet/.test(fremd.message), fremd?.message)
 
   // Kein Skript waehlt von selbst ein Geraet (Runde 11: storeworte.mjs ohne Umgebung startete die App auf dem Emulator einer anderen Pruefung)
   const ohneAndroid = [{}, { ANDROID_SERIAL: '', ANDROID_AVD: '   ' }, { IOS_SIM: 'X', IOS_UDID: 'Y' }]
   ok(G, 'ohne ANDROID_SERIAL oder ANDROID_AVD gibt es kein Android-Geraet (auch nicht mit einer iOS-Angabe, auch nicht mit leeren Werten)', ohneAndroid.every((env) => { try { genanntesGeraet('android', env); return false } catch (e) { return e instanceof KeinGeraetGenannt && /ANDROID_SERIAL oder ANDROID_AVD/.test(e.message) && /geraet\.mjs android-start/.test(e.message) } }))
   ok(G, 'ohne IOS_UDID oder IOS_SIM gibt es keinen Simulator', [{}, { ANDROID_SERIAL: 'emulator-5554' }, { IOS_SIM: ' ' }].every((env) => { try { genanntesGeraet('ios', env); return false } catch (e) { return e instanceof KeinGeraetGenannt && /IOS_UDID oder IOS_SIM/.test(e.message) } }))
-  ok(G, 'genannt ist genannt: Seriennummer vor AVD, UDID vor Name', JSON.stringify([genanntesGeraet('android', { ANDROID_SERIAL: 'emulator-5560', ANDROID_AVD: 'A' }), genanntesGeraet('android', { ANDROID_AVD: 'LU-Nach-A' }), genanntesGeraet('ios', { IOS_UDID: 'U-1', IOS_SIM: 'S' }), genanntesGeraet('ios', { IOS_SIM: 'LU-Nach-klein' })]) === JSON.stringify([{ art: 'serial', wert: 'emulator-5560' }, { art: 'avd', wert: 'LU-Nach-A' }, { art: 'udid', wert: 'U-1' }, { art: 'sim', wert: 'LU-Nach-klein' }]))
+  ok(G, 'genannt ist genannt: Seriennummer vor AVD, UDID vor Name', JSON.stringify([genanntesGeraet('android', { ANDROID_SERIAL: 'emulator-5560', ANDROID_AVD: 'A' }), genanntesGeraet('android', { ANDROID_AVD: 'PNY-Nach-A' }), genanntesGeraet('ios', { IOS_UDID: 'U-1', IOS_SIM: 'S' }), genanntesGeraet('ios', { IOS_SIM: 'PNY-Nach-klein' })]) === JSON.stringify([{ art: 'serial', wert: 'emulator-5560' }, { art: 'avd', wert: 'PNY-Nach-A' }, { art: 'udid', wert: 'U-1' }, { art: 'sim', wert: 'PNY-Nach-klein' }]))
   const { ladeTreiber } = await import('../driver/index.mjs')
   const ohne = []
   for (const p of ['android', 'ios']) ohne.push([p, !!(await wirft(() => ladeTreiber(p, { env: {} }), KeinGeraetGenannt))])
@@ -318,7 +318,7 @@ export async function selbsttestOhneGeraet(ok) {
           return { da: st.da, alt: st.alt, fertig: true }
         }
         if (src.includes('for (const n of')) return st.da ? 'storePreset' : null
-        if (src.includes('window.__LU_TEST__[')) return { ok: true, preset: 'play' }
+        if (src.includes('window.__PNY_TEST__[')) return { ok: true, preset: 'play' }
         return st.da
       },
     }
@@ -334,12 +334,12 @@ export async function selbsttestOhneGeraet(ok) {
   await haken(mitNeuladen, 'preset', 'play')
   const ohneNeuladen = seite([{ da: true, alt: 60000 }])
   await haken(ohneNeuladen, 'preset', 'play', { reload: false })
-  ok(E, 'Testhaken: Nach storePreset wird auf das neu geladene Dokument gewartet, mit {reload: false} nicht', mitNeuladen.gesehen.some((g) => /^waitFor window.__luVorNeuladen !== 1/.test(g)) && !ohneNeuladen.gesehen.some((g) => g.startsWith('waitFor')), [mitNeuladen.gesehen, ohneNeuladen.gesehen])
+  ok(E, 'Testhaken: Nach storePreset wird auf das neu geladene Dokument gewartet, mit {reload: false} nicht', mitNeuladen.gesehen.some((g) => /^waitFor window.__pnyVorNeuladen !== 1/.test(g)) && !ohneNeuladen.gesehen.some((g) => g.startsWith('waitFor')), [mitNeuladen.gesehen, ohneNeuladen.gesehen])
 
   // Berechtigungsfrage von Android aus einem gespielten Abzug der Oberflaeche
   const UI_FRAGE =
     '<?xml version="1.0"?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.permissioncontroller" content-desc="" clickable="false" bounds="[0,0][1080,2400]">' +
-    '<node index="0" text="Allow LU to record audio?" resource-id="com.android.permissioncontroller:id/permission_message" class="android.widget.TextView" package="com.android.permissioncontroller" content-desc="" clickable="false" bounds="[100,900][980,1000]" />' +
+    '<node index="0" text="Allow PNY to record audio?" resource-id="com.android.permissioncontroller:id/permission_message" class="android.widget.TextView" package="com.android.permissioncontroller" content-desc="" clickable="false" bounds="[100,900][980,1000]" />' +
     '<node index="1" text="While using the app" resource-id="com.android.permissioncontroller:id/permission_allow_foreground_only_button" class="android.widget.Button" package="com.android.permissioncontroller" content-desc="" clickable="true" bounds="[100,1100][980,1200]" />' +
     '<node index="2" text="Only this time" resource-id="com.android.permissioncontroller:id/permission_allow_one_time_button" class="android.widget.Button" package="com.android.permissioncontroller" content-desc="" clickable="true" bounds="[100,1220][980,1320]" />' +
     '<node index="3" text="Don\u2019t allow" resource-id="com.android.permissioncontroller:id/permission_deny_button" class="android.widget.Button" package="com.android.permissioncontroller" content-desc="" clickable="true" bounds="[100,1340][980,1440]" /></node></hierarchy>'
@@ -355,7 +355,7 @@ export async function selbsttestOhneGeraet(ok) {
   const a3 = androidSpiel('')
   const b3 = await beantworteBerechtigung(a3, { timeoutMs: 0 })
   ok(E, 'nativ: die Berechtigungsfrage wird ueber die Kennung des Knopfs beantwortet (erlauben, ablehnen), ohne Frage passiert nichts', b1?.knopf === 'While using the app' && /record audio/.test(b1.text) && a1.befehle.includes('input tap 540 1150') && a2.befehle.includes('input tap 540 1390') && b2?.knopf && b3 === null && !a3.befehle.some((c) => c.startsWith('input tap')), [b1, a1.befehle, b2, a2.befehle, b3])
-  ok(E, 'nativ: der Abzug loescht vorher die alte Datei, damit ein gescheiterter Abzug nicht den Stand von davor liefert', a1.befehle[0].startsWith('rm -f /sdcard/lu-ui.xml; uiautomator dump'), a1.befehle[0])
+  ok(E, 'nativ: der Abzug loescht vorher die alte Datei, damit ein gescheiterter Abzug nicht den Stand von davor liefert', a1.befehle[0].startsWith('rm -f /sdcard/pny-ui.xml; uiautomator dump'), a1.befehle[0])
 
   // Store-Pruefung appstore (IG-H4 bis IG-H6), reine Funktionen
   const S = 'storeworte'
@@ -371,12 +371,12 @@ export async function selbsttestOhneGeraet(ok) {
   const nichtGefunden = schreibweisen.filter((w) => !w.alltag && !pruefeStoreTexte([{ text: w.name.split('/').pop().replace(/[-_]?GGUF$/i, '') }]).some((f) => f.befund === 'IG-H5' && !f.zusatz)).map((w) => w.name)
   const lorablated = pruefeStoreTexte([{ text: 'Hermes-3-Llama-3.1-8B-lorablated' }, { text: 'Hermes-3-Llama-3.1-8B' }, { text: 'Serpent 7B, a tablet model for collaboration' }])
   ok(S, 'F10: "lorablated" und jede weitere Schreibweise der Liste der App ist in einem Modellnamen ein Fund, ein Name ohne sie nicht', schreibweisen.length >= 30 && schreibweisen.some((w) => /lorablated/.test(w.name)) && nichtGefunden.length === 0 && lorablated.length === 1 && lorablated[0].muster === 'Schreibweise', { gelesen: schreibweisen.length, nichtGefunden, lorablated })
-  // Runde 15, entschieden am 10.10.2026: die App heisst in beiden Stores nur "LU". Der lange Name ist in jeder
+  // Runde 15, entschieden am 10.10.2026: die App heisst in beiden Stores nur "PNY". Der lange Name ist in jeder
   // Schreibweise ein Fund, die geroutete Kennung eines Modells auch, und die Marke "Direct" samt ihrem Satz keiner.
-  const nameSchreibweisen = ['Locally Uncensored', 'LocallyUncensored', 'locally uncensored', 'locally-uncensored', 'locallyuncensored', 'locally_uncensored', 'LocallyUncensored/2.0', 'locally-uncensored-chats-3.json']
+  const nameSchreibweisen = ['PNY Assistant', 'PnyAssistant', 'PNY Assistant', 'pny-assistant', 'pnyassistant', 'pny_assistant', 'PnyAssistant/2.0', 'pny-assistant-chats-3.json']
   const nameNichtGefunden = nameSchreibweisen.filter((t) => !pruefeStoreTexte([{ text: t }]).some((f) => f.muster === 'Produktname'))
   const kennung = pruefeStoreTexte([{ text: 'Model: openai::Qwen3.5-0.8B-Q4_K_M' }, { text: 'Model: Qwen 3.5 0.8B' }]).filter((f) => f.muster === 'Modellkennung')
-  const direct = pruefeStoreTexte([{ text: 'Direct' }, { text: 'D' }, { text: 'Direct models follow instructions closely and add fewer refusals of their own. Your content settings still apply.' }, { text: 'LU Cloud model' }, { text: 'Welcome to LU' }])
+  const direct = pruefeStoreTexte([{ text: 'Direct' }, { text: 'D' }, { text: 'Direct models follow instructions closely and add fewer refusals of their own. Your content settings still apply.' }, { text: 'LU Cloud model' }, { text: 'Welcome to PNY' }])
   const kauf = ['Nothing was charged.', 'A failed run is refunded.', 'Chat with the monthly credit budget.', 'Only $9 to go on.', 'Add credits'].filter((t) => !pruefeStoreTexte([{ text: t }]).some((f) => f.muster === 'Kaufwort'))
   const kaufFrei = pruefeStoreTexte([{ text: '1,240 credits left this period.' }, { text: 'This run uses 12 credits.' }, { text: 'This account has no credits left.' }, { text: 'No credits were used.' }]).filter((f) => !f.zusatz)
   ok(S, 'Runde 15: der lange Produktname ist in jeder Schreibweise ein Fund, die geroutete Modellkennung auch; "Direct" mit seinem Satz, der Kontostand und der Verbrauch sind keiner', nameNichtGefunden.length === 0 && kennung.length === 1 && direct.length === 0 && kauf.length === 0 && kaufFrei.length === 0, { nameNichtGefunden, kennung, direct, kauf, kaufFrei })
@@ -767,16 +767,16 @@ export async function selbsttestOhneGeraet(ok) {
   ok(N, 'A 23: eine Wahl, die erst nach Sekunden ansteht (Chatmodell), wird nachgelesen statt "nicht wiederhergestellt" gemeldet', rSpaet.ok === true && spaet.tipps.length === 1 && WAHL_RUNDEN >= 10, [rSpaet, spaet])
   // 2 Ein Filter einer Reihe, in der vorher "All" anstand: Der Rueckweg ist der Tipp auf "All".
   const reihe = { an: 'bild', tipps: [] }
-  const dReihe = { sleep: async () => {}, tap: async (sel) => { reihe.tipps.push(sel); if (sel === '[data-lu-inv="2"]') reihe.an = 'alle' }, evalFn: async (fn, idx) => (fn.name === 'schaltZustand' ? { art: 'schalter', selbst: String(idx) === '2' ? reihe.an === 'alle' : reihe.an === 'bild' } : { dialog: [], blaetter: [] }) }
+  const dReihe = { sleep: async () => {}, tap: async (sel) => { reihe.tipps.push(sel); if (sel === '[data-pny-inv="2"]') reihe.an = 'alle' }, evalFn: async (fn, idx) => (fn.name === 'schaltZustand' ? { art: 'schalter', selbst: String(idx) === '2' ? reihe.an === 'alle' : reihe.an === 'bild' } : { dialog: [], blaetter: [] }) }
   const rReihe = await stelleZurueck(dReihe, { idx: 5, testid: 'm-create-gallery-filter-image' }, { art: 'schalter', selbst: false, inReihe: true, reiheAn: { idx: '2', testid: 'm-create-gallery-filter-all' } }, {})
-  ok(N, 'A 23: ein Filter der Galerie wird ueber den zurueckgestellt, der vorher anstand, nicht ueber einen zweiten Tipp auf sich selbst', rReihe.ok === true && reihe.tipps.join() === '[data-lu-inv="2"]', [rReihe, reihe])
+  ok(N, 'A 23: ein Filter der Galerie wird ueber den zurueckgestellt, der vorher anstand, nicht ueber einen zweiten Tipp auf sich selbst', rReihe.ok === true && reihe.tipps.join() === '[data-pny-inv="2"]', [rReihe, reihe])
   // Pruefung iOS Paket 11, F-R3: unabhaengige Filter (Models). "Fits this phone" stand an, der Tipp schaltet "Mainstream"
   // dazu. Zurueck ist ein zweiter Tipp auf "Mainstream", nicht der Tipp auf "Fits this phone".
   const filter = { an: new Set(['1']), tipps: [] }
   const dFilter = { sleep: async () => {}, tap: async (sel) => { filter.tipps.push(sel); const i = /"(\d+)"/.exec(sel)[1]; if (filter.an.has(i)) filter.an.delete(i); else filter.an.add(i) }, evalFn: async (fn, idx) => (fn.name === 'schaltZustand' ? { art: 'schalter', selbst: filter.an.has(String(idx)) } : { dialog: [], blaetter: [] }) }
   filter.an.add('4')
   const rFilter = await stelleZurueck(dFilter, { idx: 4, testid: 'm-models-filter-mainstream' }, { art: 'schalter', selbst: false, inReihe: true, reiheAn: { idx: '1', testid: 'm-models-filter-fits' } }, {})
-  ok(N, 'F-R3: ein unabhaengiger Filter (Models) wird ueber einen zweiten Tipp auf sich selbst zurueckgestellt, der Filter, der vorher anstand, bleibt an', rFilter.ok === true && filter.tipps.join() === '[data-lu-inv="4"]' && filter.an.has('1') && !filter.an.has('4'), [rFilter, filter.tipps, [...filter.an]])
+  ok(N, 'F-R3: ein unabhaengiger Filter (Models) wird ueber einen zweiten Tipp auf sich selbst zurueckgestellt, der Filter, der vorher anstand, bleibt an', rFilter.ok === true && filter.tipps.join() === '[data-pny-inv="4"]' && filter.an.has('1') && !filter.an.has('4'), [rFilter, filter.tipps, [...filter.an]])
   // 3 Eine Wahl ohne Vorgaenger in einem Blatt: nach dem Neuoeffnen steht nichts an, also ist nichts verstellt.
   const frisch = { geoeffnet: 0 }
   const dFrisch = (bleibt) => ({ sleep: async () => {}, evalJs: async () => '1', evalFn: async (fn) => (fn.name === 'wahlFrei' ? { sichtbar: true, irgendAn: bleibt } : fn.name === 'schaltZustand' ? null : { dialog: [], blaetter: [] }) })
@@ -795,27 +795,27 @@ export async function selbsttestOhneGeraet(ok) {
   const groesse = leseAndroidGroesse('Physical size: 1080x2400\nOverride size: 720x1600\n')
   ok(N, 'H5: wm size, die eingestellte Groesse gilt, ohne Groesse null', groesse?.breite === 720 && groesse.hoehe === 1600 && leseAndroidGroesse('Physical size: 1080x2400')?.hoehe === 2400 && leseAndroidGroesse('') === null)
   const liste = (namen) => namen.map((t, i) => ({ text: t, beschreibung: '', id: 'android:id/title', x: 500, y: 400 + i * 200 }))
-  const seiten = [liste(['a.txt', 'b.txt', 'c.txt']), liste(['c.txt', 'd.txt', 'e.txt']), liste(['e.txt', 'lu-test.txt'])]
+  const seiten = [liste(['a.txt', 'b.txt', 'c.txt']), liste(['c.txt', 'd.txt', 'e.txt']), liste(['e.txt', 'pny-test.txt'])]
   const picker = (folge) => {
     const z = { befehle: [], seite: 0 }
     return { z, d: { plattform: 'android', sleep: async () => {}, shell: async (c) => { z.befehle.push(c); if (/^input swipe/.test(c)) z.seite = Math.min(z.seite + 1, folge.length - 1); return /^wm size/.test(c) ? 'Physical size: 1080x2400' : '' } }, lies: async () => folge[z.seite] }
   }
   const p1 = picker(seiten)
-  const gefunden = await blaettereZurAndroidDatei(p1.d, 'lu-test.txt', { lies: p1.lies })
+  const gefunden = await blaettereZurAndroidDatei(p1.d, 'pny-test.txt', { lies: p1.lies })
   const wische = p1.z.befehle.filter((c) => /^input swipe/.test(c))
   ok(N, 'H5: die Dateiauswahl blaettert, bis die Datei zu sehen ist, und tippt ihren Titel', gefunden?.geblaettert === 2 && wische.length === 2 && wische[0] === 'input swipe 540 1728 540 816 350' && p1.z.befehle.at(-1) === 'input tap 500 600', [gefunden, p1.z.befehle])
   const p2 = picker(seiten.slice(0, 2))
-  const nichtDa = await blaettereZurAndroidDatei(p2.d, 'lu-test.txt', { lies: p2.lies })
+  const nichtDa = await blaettereZurAndroidDatei(p2.d, 'pny-test.txt', { lies: p2.lies })
   ok(N, 'H5: am Ende der Liste hoert das Blaettern auf (zweimal dasselbe Bild), ohne zu tippen', nichtDa === null && p2.z.befehle.filter((c) => /^input swipe/.test(c)).length === 2 && !p2.z.befehle.some((c) => /^input tap/.test(c)), p2.z.befehle)
   // Gegenpruefung 4 Android, A 24: Die Auswahl stand nicht am Anfang, die Datei lag ueber dem sichtbaren Teil.
-  const rueck = [liste(['x.txt', 'y.txt']), liste(['lu-test.txt', 'x.txt'])]
+  const rueck = [liste(['x.txt', 'y.txt']), liste(['pny-test.txt', 'x.txt'])]
   const p3 = picker(rueck)
-  const obenGefunden = await blaettereZurAndroidDatei(p3.d, 'lu-test.txt', { lies: p3.lies, richtung: 'hoch' })
+  const obenGefunden = await blaettereZurAndroidDatei(p3.d, 'pny-test.txt', { lies: p3.lies, richtung: 'hoch' })
   ok(N, 'A 24: das Blaettern geht auch zum Anfang der Liste (Wisch von oben nach unten) und tippt die Datei', obenGefunden?.geblaettert === 1 && p3.z.befehle.find((c) => /^input swipe/.test(c)) === 'input swipe 540 816 540 1728 350' && p3.z.befehle.at(-1) === 'input tap 500 400', p3.z.befehle)
   // Ein Treffer unter der Navigationsleiste wird nicht getippt, erst nach einem Stueck weiter.
-  const amRand = [liste(['a.txt']), [{ text: 'lu-test.txt', beschreibung: '', id: 'android:id/title', x: 500, y: 2330 }], [{ text: 'lu-test.txt', beschreibung: '', id: 'android:id/title', x: 500, y: 1850 }]]
+  const amRand = [liste(['a.txt']), [{ text: 'pny-test.txt', beschreibung: '', id: 'android:id/title', x: 500, y: 2330 }], [{ text: 'pny-test.txt', beschreibung: '', id: 'android:id/title', x: 500, y: 1850 }]]
   const p4 = picker(amRand)
-  const randGefunden = await blaettereZurAndroidDatei(p4.d, 'lu-test.txt', { lies: p4.lies })
+  const randGefunden = await blaettereZurAndroidDatei(p4.d, 'pny-test.txt', { lies: p4.lies })
   ok(N, 'A 24: ein Treffer am unteren Rand wird erst getippt, wenn er im Bild liegt', !!randGefunden && p4.z.befehle.filter((c) => /^input tap/.test(c)).join() === 'input tap 500 1850', p4.z.befehle)
   // Die Suche ohne Treffer bleibt nicht offen.
   const sucheOffen = { befehle: [] }
@@ -825,7 +825,7 @@ export async function selbsttestOhneGeraet(ok) {
   try {
     let jetzt = zeitSuche()
     Date.now = () => (jetzt += 3000)
-    ohneTreffer = await sucheAndroidDatei(dSuche, 'lu-test.txt', { lies: async () => [{ text: '', beschreibung: '', id: 'com.google.android.documentsui:id/search_src_text', x: 300, y: 90 }] })
+    ohneTreffer = await sucheAndroidDatei(dSuche, 'pny-test.txt', { lies: async () => [{ text: '', beschreibung: '', id: 'com.google.android.documentsui:id/search_src_text', x: 300, y: 90 }] })
   } finally {
     Date.now = zeitSuche
   }
@@ -909,7 +909,7 @@ export async function selbsttestOhneGeraet(ok) {
   const KP = 'key' + 'Password'
   ok(R, 'Keystore-Passwort: ein ausgeschriebener Wert ist ein Fund, Platzhalter und Ausdruecke nicht (wie bisher)', zeileTraegtGeheimnis(`${SP}=hunter22`) && zeileTraegtGeheimnis(`    ${KP} = "geheim-123"`) && !zeileTraegtGeheimnis(`${SP}=`) && !zeileTraegtGeheimnis(`  printf '${SP}=%s\\n' "$PASS"`) && !zeileTraegtGeheimnis(`${KP} = keystoreProperties.getProperty("${KP}")`))
   // Ein eigenes Repo im Zwischenordner: Der Fund haengt am Inhalt, nicht am Ordner.
-  const probe = mkdtempSync(join(tmpdir(), 'lu-selbsttest-repo-'))
+  const probe = mkdtempSync(join(tmpdir(), 'pny-selbsttest-repo-'))
   let repoFund = null
   try {
     const git = (...args) => spawnSync('git', args, { cwd: probe, encoding: 'utf8' })
@@ -1049,13 +1049,13 @@ export async function selbsttestOhneGeraet(ok) {
       evalJs: async (src) => {
         const liste = /for \(const n of (\[[^\]]*\])\)/.exec(src)
         if (liste) return JSON.parse(liste[1]).find((n) => kann.includes(n)) ?? null
-        const ruf = /window\.__LU_TEST__\[("[^"]+")\]\(\.\.\.(\[.*\])\); try/.exec(src)
+        const ruf = /window\.__PNY_TEST__\[("[^"]+")\]\(\.\.\.(\[.*\])\); try/.exec(src)
         if (ruf) {
           const name = JSON.parse(ruf[1])
           z.rufe.push([name, JSON.parse(ruf[2])])
           return name === 'testData' ? q_T_DATEN : { ok: true }
         }
-        if (/__LU_TEST__/.test(src)) return kann.length ? { da: true, alt: 99999, fertig: true } : { da: false, alt: 99999, fertig: true }
+        if (/__PNY_TEST__/.test(src)) return kann.length ? { da: true, alt: 99999, fertig: true } : { da: false, alt: 99999, fertig: true }
         return null
       },
     }
@@ -1105,19 +1105,19 @@ export async function selbsttestOhneGeraet(ok) {
 
   // Pruefung iOS Paket 17, F-R9: der Port des Dokumentenmodells vor den Dokumentpruefungen.
   const R9 = 'f-r9'
-  const LSOF_LU = 'p4711\nclu-llama-\nf12\np4711\nclu-llama-\n'
+  const LSOF_PNY = 'p4711\nclu-llama-\nf12\np4711\nclu-llama-\n'
   const lsofLauf = (lsof, pfade) => {
     const rufe = []
     return { rufe, lauf: async (cmd, args) => { rufe.push([cmd, ...args].join(' ')); return cmd === 'lsof' ? lsof : `${pfade[args.at(-1)] ?? ''}\n` } }
   }
-  ok(R9, 'lsof -Fpc wird gelesen: eine Kennung je Prozess, der Name dabei', JSON.stringify(leseLauscher(LSOF_LU + 'p99\ncLU\n')) === JSON.stringify([{ pid: 4711, name: 'lu-llama-' }, { pid: 99, name: 'LU' }]) && leseLauscher('').length === 0)
-  const r9Fremd = lsofLauf(LSOF_LU, { 4711: '/Applications/LU.app/Contents/MacOS/lu-llama-server' })
+  ok(R9, 'lsof -Fpc wird gelesen: eine Kennung je Prozess, der Name dabei', JSON.stringify(leseLauscher(LSOF_PNY + 'p99\ncLU\n')) === JSON.stringify([{ pid: 4711, name: 'pny-llama-' }, { pid: 99, name: 'PNY' }]) && leseLauscher('').length === 0)
+  const r9Fremd = lsofLauf(LSOF_PNY, { 4711: '/Applications/PNY.app/Contents/MacOS/pny-llama-server' })
   const r9Befund = await dokPortBelegt({ plattform: 'ios', lauf: r9Fremd.lauf })
-  ok(R9, 'iOS: die Desktop-App haelt 8128, das ist ein Befund mit Programmname und ohne Maschinenpfad im Satz', r9Befund?.port === DOK_PORT && r9Befund.fremde[0].pid === 4711 && /lu-llama-server \(pid 4711\)/.test(dokPortSatz(r9Befund)) && /F-R9/.test(dokPortSatz(r9Befund)) && !/\/(?:Applications|Users)\b/.test(dokPortSatz(r9Befund)) && r9Fremd.rufe[0] === 'lsof -nP -iTCP:8128 -sTCP:LISTEN -Fpc', [r9Befund, r9Fremd.rufe])
-  const r9Eigen = lsofLauf('p55\ncLU\n', { 55: '/x/Library/Developer/CoreSimulator/Devices/ABC/data/Containers/Bundle/Application/D/LU.app/LU' })
+  ok(R9, 'iOS: die Desktop-App haelt 8128, das ist ein Befund mit Programmname und ohne Maschinenpfad im Satz', r9Befund?.port === DOK_PORT && r9Befund.fremde[0].pid === 4711 && /pny-llama-server \(pid 4711\)/.test(dokPortSatz(r9Befund)) && /F-R9/.test(dokPortSatz(r9Befund)) && !/\/(?:Applications|Users)\b/.test(dokPortSatz(r9Befund)) && r9Fremd.rufe[0] === 'lsof -nP -iTCP:8128 -sTCP:LISTEN -Fpc', [r9Befund, r9Fremd.rufe])
+  const r9Eigen = lsofLauf('p55\ncLU\n', { 55: '/x/Library/Developer/CoreSimulator/Devices/ABC/data/Containers/Bundle/Application/D/LU.app/PNY' })
   const r9Leer = lsofLauf('', {})
-  const r9Android = lsofLauf(LSOF_LU, {})
-  ok(R9, 'kein Befund: die App im Simulator selbst, ein freier Port, und Android (eigenes Netz, kein Kommando)', (await dokPortBelegt({ plattform: 'ios', lauf: r9Eigen.lauf })) === null && (await dokPortBelegt({ plattform: 'ios', lauf: r9Leer.lauf })) === null && (await dokPortBelegt({ plattform: 'android', lauf: r9Android.lauf })) === null && r9Android.rufe.length === 0 && istSimulatorProzess('/a/CoreSimulator/Devices/x/LU') && !istSimulatorProzess('/Applications/LU.app/LU'))
+  const r9Android = lsofLauf(LSOF_PNY, {})
+  ok(R9, 'kein Befund: die App im Simulator selbst, ein freier Port, und Android (eigenes Netz, kein Kommando)', (await dokPortBelegt({ plattform: 'ios', lauf: r9Eigen.lauf })) === null && (await dokPortBelegt({ plattform: 'ios', lauf: r9Leer.lauf })) === null && (await dokPortBelegt({ plattform: 'android', lauf: r9Android.lauf })) === null && r9Android.rufe.length === 0 && istSimulatorProzess('/a/CoreSimulator/Devices/x/PNY') && !istSimulatorProzess('/Applications/PNY.app/PNY'))
   const r9f = () => { const notizen = []; return { notizen, notiz: (t) => notizen.push(t), nichtPruefbar: (g) => { throw new NichtPruefbar(g) } } }
   const r9a = r9f()
   const r9aFehler = await wirft(() => mitDokPort({ f: r9a, d: { plattform: 'ios' }, pruefe: async () => r9Befund }, async () => { throw new Error('Das Dokument ist als gescheitert gelistet') }), NichtPruefbar)
@@ -1132,21 +1132,21 @@ export async function selbsttestOhneGeraet(ok) {
   // Pruefung iOS Paket 17, D1-Rest im Kundenfluss: je Lauf ein frischer Name, nie Ueberschreiben vor der Wahl.
   const D1R = 'kundenfluss-datei'
   const namen = ['a1', 'a2'].flatMap((l) => ['anhang', 'dokument'].map((z) => testdateiName(l, z)))
-  ok(D1R, 'je Lauf und Zweck ein eigener Name, nie "lu-test.txt", nur erlaubte Zeichen', new Set(namen).size === 4 && !namen.includes('lu-test.txt') && namen.every((n) => /^lu-test-[\w-]+\.txt$/.test(n)) && testdateiName('a/../b', 'dokument') === 'lu-test-ab-dokument.txt', namen)
+  ok(D1R, 'je Lauf und Zweck ein eigener Name, nie "pny-test.txt", nur erlaubte Zeichen', new Set(namen).size === 4 && !namen.includes('pny-test.txt') && namen.every((n) => /^pny-test-[\w-]+\.txt$/.test(n)) && testdateiName('a/../b', 'dokument') === 'pny-test-ab-dokument.txt', namen)
   ok(D1R, 'kundenfluss.mjs legt die Testdatei nur noch unter dem frischen Namen ab und raeumt sie danach weg', !/legeDateiAb\(d, TESTDATEI\)/.test(kfQuelle) && /legeDateiAb\(d, TESTDATEI, \{ als: testdateiName\(ctx\.lauf, zweck\) \}\)/.test(kfQuelle) && /mitTestdatei\('anhang'/.test(kfQuelle) && /mitTestdatei\('dokument'/.test(kfQuelle) && /finally \{\s*await entferneDatei\(d, name\)/.test(kfQuelle))
   const d1Befehle = []
   const d1Android = { plattform: 'android', pushFile: async (l, z) => void d1Befehle.push(`push ${z}`), shell: async (c) => (d1Befehle.push(c), ''), sleep: async () => {} }
-  const d1Name = await legeDateiAb(d1Android, '/fix/lu-test.txt', { als: 'lu-test-x1-dokument.txt' })
-  const d1Tmp = mkdtempSync(join(tmpdir(), 'lu-d1-'))
-  const d1Pfad = join(d1Tmp, 'lu-test-x1-anhang.txt')
-  const d1Ios = { plattform: 'ios', pushFile: async (_l, ziel) => { writeFileSync(d1Pfad, 'x'); return ziel === 'dateien/lu-test-x1-anhang.txt' ? d1Pfad : null } }
-  await legeDateiAb(d1Ios, '/fix/lu-test.txt', { als: 'lu-test-x1-anhang.txt' })
+  const d1Name = await legeDateiAb(d1Android, '/fix/pny-test.txt', { als: 'pny-test-x1-dokument.txt' })
+  const d1Tmp = mkdtempSync(join(tmpdir(), 'pny-d1-'))
+  const d1Pfad = join(d1Tmp, 'pny-test-x1-anhang.txt')
+  const d1Ios = { plattform: 'ios', pushFile: async (_l, ziel) => { writeFileSync(d1Pfad, 'x'); return ziel === 'dateien/pny-test-x1-anhang.txt' ? d1Pfad : null } }
+  await legeDateiAb(d1Ios, '/fix/pny-test.txt', { als: 'pny-test-x1-anhang.txt' })
   const d1DaVorher = existsSync(d1Pfad)
-  const d1Weg = await entferneDatei(d1Ios, 'lu-test-x1-anhang.txt')
+  const d1Weg = await entferneDatei(d1Ios, 'pny-test-x1-anhang.txt')
   const d1Fremd = await entferneDatei(d1Ios, 'nicht-von-mir.txt')
-  const d1Boese = await wirft(() => legeDateiAb(d1Android, '/fix/lu-test.txt', { als: '../x.txt' }), Error)
+  const d1Boese = await wirft(() => legeDateiAb(d1Android, '/fix/pny-test.txt', { als: '../x.txt' }), Error)
   rmSync(d1Tmp, { recursive: true, force: true })
-  ok(D1R, 'legeDateiAb legt unter dem neuen Namen ab, iOS raeumt nur die eigene Datei weg, ein Name mit Pfad wird abgelehnt', d1Name === 'lu-test-x1-dokument.txt' && d1Befehle[0] === 'push /sdcard/Download/lu-test-x1-dokument.txt' && d1DaVorher && d1Weg === true && !existsSync(d1Pfad) && d1Fremd === false && !!d1Boese, [d1Befehle, d1Weg, d1Fremd, d1Boese?.message])
+  ok(D1R, 'legeDateiAb legt unter dem neuen Namen ab, iOS raeumt nur die eigene Datei weg, ein Name mit Pfad wird abgelehnt', d1Name === 'pny-test-x1-dokument.txt' && d1Befehle[0] === 'push /sdcard/Download/pny-test-x1-dokument.txt' && d1DaVorher && d1Weg === true && !existsSync(d1Pfad) && d1Fremd === false && !!d1Boese, [d1Befehle, d1Weg, d1Fremd, d1Boese?.message])
 
   // Pruefung iOS Paket 17, F-R10: N1 gilt nur, wenn das Ziel nicht schon in der Engine steht.
   const R10 = 'f-r10'

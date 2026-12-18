@@ -12,7 +12,7 @@ import { mkdirSync } from 'node:fs'
  * every booking call names the chat as its origin.
  */
 const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }
-const PROOF = process.env.LU_CREATE_CHAT_PROOF
+const PROOF = process.env.PNY_CREATE_CHAT_PROOF
 
 interface Wire { chats: Array<Record<string, unknown>>; jobs: Array<{ origin: string | null; body: Record<string, unknown> }>; cancels: number }
 
@@ -250,7 +250,7 @@ test('Local mode has no Create switch', async ({ page }) => {
   await expect(createSwitch(page)).toHaveCount(0)
 })
 
-// Proof pictures for the build book. Only with LU_CREATE_CHAT_PROOF set.
+// Proof pictures for the build book. Only with PNY_CREATE_CHAT_PROOF set.
 for (const theme of ['dark', 'light'] as const) {
   for (const [label, width, height] of [['wide', 1440, 900], ['narrow', 760, 820]] as const) {
     test(`proof ${theme} ${label}`, async ({ page }) => {

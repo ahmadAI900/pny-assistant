@@ -19,7 +19,7 @@
 import type { Conversation } from '../types/chat'
 
 /** The ids of chats deleted on purpose, newest last. In the native backup (lib/store-backup.ts STORE_KEYS). */
-export const DELETED_CHATS_KEY = 'lu-chats-deleted'
+export const DELETED_CHATS_KEY = 'pny-chats-deleted'
 /** More would only grow the value: a chat deleted that long ago is no longer in the ring or the archives. */
 export const DELETED_CHATS_MAX = 500
 

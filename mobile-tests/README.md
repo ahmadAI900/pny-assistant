@@ -1,4 +1,4 @@
-# mobile-tests: Abnahmerahmen fuer LU Mobile
+# mobile-tests: Abnahmerahmen fuer PNY Mobile
 
 Werkzeuge, mit denen die acht Abnahmepunkte aus `MOBILE-ZIEL.md`, Abschnitt 3, am Geraet belegt werden.
 Reine `.mjs`-Module, keine Abhaengigkeiten, kein `npm install`. Braucht Node 22 oder neuer (WebSocket und fetch sind eingebaut).
@@ -30,7 +30,7 @@ Zuerst lesen: `MOBILE-ZIEL.md`, `mobile-docs/ABNAHME.md`, dann `driver/INTERFACE
 | `flows/selektoren.mjs`, `flows/freigaben.mjs` | Die Kennungen der Fluesse und die Freigaben fuer gesperrte Knoepfe im Sweep | 2, 3, 4 |
 | `tabelle/`, `TABELLE.md`, `ABWEICHUNGEN.md` | Routen, Blaetter, Tippwege und Kennungen aus den Quellen der Shell gelesen. Abweichungen von der Regel `m-<screen>-<element>` | 2 |
 | `trocken/`, `driver/vorschau.mjs` | Trockenlauf ohne Geraet: statische Pruefung und Lauf gegen die Vite-Vorschau der Shell | |
-| `lib/shell.mjs`, `lib/haken.mjs`, `lib/nativ.mjs` | Aufbau der Shell (Seitenstapel, Blaetter, Rueckfragen), Testhaken `window.__LU_TEST__`, native Fenster (Dateiauswahl) | alle |
+| `lib/shell.mjs`, `lib/haken.mjs`, `lib/nativ.mjs` | Aufbau der Shell (Seitenstapel, Blaetter, Rueckfragen), Testhaken `window.__PNY_TEST__`, native Fenster (Dateiauswahl) | alle |
 | `kosten.mjs` | Kostenregel: `ALLOW_PAID=1`, je Lauf 1 Bild, 1 STT, 1 TTS, billigstes Modell | 3, 4 |
 | `lib/sperre.mjs` | Sperrliste fuer kostenpflichtige und zerstoerende Knoepfe | 2 |
 | `report.mjs` | `BERICHT.md` mit einer Zeile je Abnahmepunkt | alle |
@@ -56,7 +56,7 @@ QUELLEN=<ordner> VORSCHAU_WT=<pfad zum worktree> npm run tabelle
 QUELLEN=<ordner> VORSCHAU_WT=<pfad zum worktree> npm run aufnahme
 ```
 
-`<ordner>` ist der Name des Worktree-Ordners neben `shell`. Die Vorschau startet den Entwicklungsserver mit `VITE_LU_BUILD_TARGET=mobile` (`trocken/server.mjs`); ohne die Variable zeigt er seit der Zusammenfuehrung mit 3.0.6 den Desktop.
+`<ordner>` ist der Name des Worktree-Ordners neben `shell`. Die Vorschau startet den Entwicklungsserver mit `VITE_PNY_BUILD_TARGET=mobile` (`trocken/server.mjs`); ohne die Variable zeigt er seit der Zusammenfuehrung mit 3.0.6 den Desktop.
 
 Die drei Teile:
 
@@ -67,7 +67,7 @@ Die drei Teile:
 - Die Vorschau ist die Shell im Vite-Entwicklungsserver (`/?mobile=1&dev=1`), gesteuert in einem kopflosen Chromium mit echten Touch-Ereignissen (`driver/vorschau.mjs`, `PLATFORM=vorschau`). Der Server laeuft mit eigener Konfiguration und eigenem Cache unter `out/trocken/` und schreibt nichts in den Worktree der Shell.
 - Braucht `npm ci` im Worktree der Shell und ein Chromium aus dem Playwright-Cache (`CHROME_BIN` nennt ein anderes).
 - Jede Adresse ausser der Vorschau ist gesperrt. Es gibt keinen Cloud-Aufruf, der Kostenzaehler muss auf 0 bleiben, sonst ist der Trockenlauf rot.
-- Der Testhaken ist in der Vorschau an (`VITE_LU_ABNAHME=1`), `OHNE_HAKEN=1` laesst ihn weg.
+- Der Testhaken ist in der Vorschau an (`VITE_PNY_ABNAHME=1`), `OHNE_HAKEN=1` laesst ihn weg.
 - Was die native Seite braucht (Engine, Download, Dateiauswahl), endet in der Vorschau als "nicht pruefbar". Was eine Anmeldung braucht, auch.
 - Der Trockenlauf belegt nichts ueber die App auf dem Geraet. Er zeigt, dass Kennungen, Tippwege und Ablauf des Rahmens zu diesem Stand der Shell passen. Der Bericht schreibt fuer einen Lauf in der Vorschau nie "belegt".
 
@@ -78,7 +78,7 @@ Nach jeder Aenderung an der Shell: `npm run tabelle && npm run aufnahme && npm r
 Auf der Maschine laufen die Geraete mehrerer Agenten. Es gilt (`mobile-docs/regeln/AGENTEN-REGELN.md`):
 
 - Hoechstens 2 Emulatoren oder Simulatoren gleichzeitig. Jeder Start laeuft ueber `node geraet.mjs android-start <avd>` bzw. `ios-start <name>`. Das Werkzeug zaehlt vorher `adb devices`, Emulatorprozesse und gebootete Simulatoren und bricht bei 2 mit einer klaren Meldung ab (`lib/geraete.mjs`). `node geraet.mjs zaehlen` zeigt den Stand.
-- `LU_Phone`, `LU_Fresh`, `LU_Bauer` und `Fernblick` gehoeren David. Sie zaehlen mit, werden aber nie gestartet, gestoppt oder geloescht, und die Treiber lehnen sie als Testgeraet ab.
+- `PNY_Phone`, `PNY_Fresh`, `PNY_Bauer` und `Fernblick` gehoeren David. Sie zaehlen mit, werden aber nie gestartet, gestoppt oder geloescht, und die Treiber lehnen sie als Testgeraet ab.
 - Gestoppt und geloescht wird nur, was `geraet.mjs` in diesem Arbeitsverzeichnis selbst gestartet hat, ueber die gemerkte Prozessnummer (`lib/prozess.mjs`). Kein `pkill`, kein `killall`: Ein Namensmuster trifft auch die Laeufe anderer.
 - `node selbsttest.mjs` ohne genanntes Geraet laeuft nur Teil 0 (Geraetegrenze, Aufraeumen, Erholung des Sweeps, mit gespielten Kommandoausgaben). `node trocken/rahmen.mjs` prueft dazu den echten Sweep mit gespielten Stoerungen im kopflosen Browser.
 
@@ -94,8 +94,8 @@ Mit `LAUF_DIR` schreiben mehrere Werkzeuge in denselben Lauf und teilen sich Ber
 ```
 export PLATFORM=android
 node geraet.mjs android-start <eigenes-avd>   # zaehlt vorher, bricht bei 2 laufenden Geraeten ab
-export ANDROID_AVD=<eigenes-avd>       # oder ANDROID_SERIAL. Nie LU_Phone, LU_Fresh, LU_Bauer: Die gehoeren David
-export APP_PKG=com.purpledoubled.locallyuncensored
+export ANDROID_AVD=<eigenes-avd>       # oder ANDROID_SERIAL. Nie PNY_Phone, PNY_Fresh, PNY_Bauer: Die gehoeren David
+export APP_PKG=com.purpledoubled.pnyassistant
 export MT_CONFIG=$PWD/config.mjs       # Routen, Sperrliste, billigste Modelle
 export LAUF_DIR=$PWD/out/android/$(date +%F_%H-%M-%S)
 
@@ -126,8 +126,8 @@ ios/appium.sh einrichten                          # appium und xcuitest-Treiber 
 
 # Zwei eigene Simulatoren, ein kleiner und ein grosser:
 RT=com.apple.CoreSimulator.SimRuntime.iOS-26-5
-xcrun simctl create LU-Harness-klein com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation $RT
-xcrun simctl create LU-Harness-gross com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max $RT
+xcrun simctl create PNY-Harness-klein com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation $RT
+xcrun simctl create PNY-Harness-gross com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max $RT
 ```
 
 `ios/appium.sh einrichten` macht nichts anderes als:
@@ -144,12 +144,12 @@ Der Ordner `.werkzeug/` steht in `.gitignore`. Er haelt `node_modules`, den Trei
 ### Ein Lauf
 
 ```
-node geraet.mjs ios-start LU-Harness-klein   # zaehlt vorher, bricht bei 2 laufenden Geraeten ab
-xcrun simctl install LU-Harness-klein <pfad zur .app fuer den Simulator>
+node geraet.mjs ios-start PNY-Harness-klein   # zaehlt vorher, bricht bei 2 laufenden Geraeten ab
+xcrun simctl install PNY-Harness-klein <pfad zur .app fuer den Simulator>
 ios/appium.sh start                    # der Treiber startet den Server auch selbst, wenn er fehlt
 
 export PLATFORM=ios
-export IOS_SIM=LU-Harness-klein        # oder IOS_UDID=<udid>
+export IOS_SIM=PNY-Harness-klein        # oder IOS_UDID=<udid>
 export APP_PKG=<bundle-id>              # Bundle-ID, wie sie im Paket steht (CFBundleIdentifier)
 export MT_CONFIG=$PWD/config.mjs
 export LAUF_DIR=$PWD/out/ios/$(date +%F_%H-%M-%S)
@@ -164,12 +164,12 @@ node flows/fehlerfaelle.mjs
 node report.mjs $LAUF_DIR
 
 ios/appium.sh stop
-node geraet.mjs ios-stop LU-Harness-klein   # Simulatoren nie laufen lassen, sie kosten Akku
+node geraet.mjs ios-stop PNY-Harness-klein   # Simulatoren nie laufen lassen, sie kosten Akku
 ```
 
-Danach dasselbe mit `IOS_SIM=LU-Harness-gross`.
+Danach dasselbe mit `IOS_SIM=PNY-Harness-gross`.
 
-Die App muss fuer den Simulator gebaut sein und ihre WebView muss inspizierbar sein: Debug-Bau (`scripts/mobile/ios/bauen.sh debug abnahme`), oder Release-Bau mit dem Pruef-Feature, das `tauri/devtools` einschaltet (`VITE_LU_STORE_PRESET=open scripts/mobile/ios/bauen.sh release abnahme`). Ein Release ohne `VITE_LU_STORE_PRESET` bricht ab.
+Die App muss fuer den Simulator gebaut sein und ihre WebView muss inspizierbar sein: Debug-Bau (`scripts/mobile/ios/bauen.sh debug abnahme`), oder Release-Bau mit dem Pruef-Feature, das `tauri/devtools` einschaltet (`VITE_PNY_STORE_PRESET=open scripts/mobile/ios/bauen.sh release abnahme`). Ein Release ohne `VITE_PNY_STORE_PRESET` bricht ab.
 
 ### Umgebungsvariablen
 
@@ -192,7 +192,7 @@ Die App muss fuer den Simulator gebaut sein und ihre WebView muss inspizierbar s
 | `UPDATE_PAKET`, `VARIANTEN`, `STROM_URL` | Persistenzpruefung: Paket der neuen Version, Auswahl, Adresse eines Streams | alle Varianten |
 | `RELEASE_APK`, `RELEASE_IOS_APP` | Release-Pruefung: wo die Pakete liegen | Ausgabeordner von Tauri |
 | `PROJEKT`, `NUR`, `MIT_E2E` | Messlatte: Projektwurzel, Auswahl der Schritte, Playwright mitlaufen lassen | Repo, alle, aus |
-| `FIXTURE_PORT`, `IOS_TESTBETT_APP`, `IOS_TESTBETT_PKG`, `NUR` | Selbsttest | `8765`, keines, `de.lu.harness.testbett`, beide Teile |
+| `FIXTURE_PORT`, `IOS_TESTBETT_APP`, `IOS_TESTBETT_PKG`, `NUR` | Selbsttest | `8765`, keines, `de.pny.harness.testbett`, beide Teile |
 
 ### Was auf iOS anders ist
 
@@ -214,7 +214,7 @@ node messlatte.mjs                     # Punkt 7: tsc, vitest, vite build, cargo
 node checks/release.mjs                # Punkt 8: Pakete und Repo
 ```
 
-- Punkt 8 verlangt neben jedem Paket den Baubeleg `<paket>.bau.json`, den die Bauskripte unter `scripts/mobile/` schreiben. Ein Release nennt sein Preset: fuer die Abnahme `VITE_LU_STORE_PRESET=open scripts/mobile/android-bauen.sh release abnahme` und `VITE_LU_STORE_PRESET=open scripts/mobile/ios/bauen.sh release abnahme`. Ein Paket mit `play` oder `appstore` braucht dazu den Meldedienst und darf den Testhaken nicht tragen. Ein Paket ohne Beleg zaehlt als Bau ohne genanntes Preset.
+- Punkt 8 verlangt neben jedem Paket den Baubeleg `<paket>.bau.json`, den die Bauskripte unter `scripts/mobile/` schreiben. Ein Release nennt sein Preset: fuer die Abnahme `VITE_PNY_STORE_PRESET=open scripts/mobile/android-bauen.sh release abnahme` und `VITE_PNY_STORE_PRESET=open scripts/mobile/ios/bauen.sh release abnahme`. Ein Paket mit `play` oder `appstore` braucht dazu den Meldedienst und darf den Testhaken nicht tragen. Ein Paket ohne Beleg zaehlt als Bau ohne genanntes Preset.
 - Punkt 1 prueft die Form, nicht ob ein Urteil richtig ist.
 - Punkt 7 gilt als belegt, wenn alle vier Schritte und die Playwright-Suiten (`MIT_E2E=1`) gruen sind und der Stand zum aktuellen Commit gehoert. Ob jeder behobene Fehler einen Waechtertest hat, misst das Skript nicht.
 - Punkt 8 braucht die fertigen Pakete. `apksigner` braucht Java, das Skript sucht `JAVA_HOME` und die Homebrew-Installation.
@@ -246,7 +246,7 @@ node selbsttest.mjs                                    # nur Teil 0, kein Geraet
 ANDROID_AVD=<eigenes-avd> node selbsttest.mjs          # Teil 0, dann Android
 ```
 
-Ohne genanntes Geraet (`ANDROID_AVD`, `ANDROID_SERIAL`, `IOS_SIM`, `IOS_UDID`) laeuft nur Teil 0 und der Lauf endet danach. Frueher nahm der Selbsttest ohne Angabe `LU_Phone`. Das Geraet gehoert David und ist kein Testgeraet mehr. Mit Geraet laeuft er etwa vier Minuten.
+Ohne genanntes Geraet (`ANDROID_AVD`, `ANDROID_SERIAL`, `IOS_SIM`, `IOS_UDID`) laeuft nur Teil 0 und der Lauf endet danach. Frueher nahm der Selbsttest ohne Angabe `PNY_Phone`. Das Geraet gehoert David und ist kein Testgeraet mehr. Mit Geraet laeuft er etwa vier Minuten.
 
 - Teil 0: ohne Geraet, mit gespielten Ausgaben von `adb`, `simctl` und `ps` und gespielten Treibern (`lib/selbsttest-ohne-geraet.mjs`): Geraetegrenze, Schutz der Geraete von David, Beenden nur ueber die Prozessnummer, Erholung des Sweeps, Warten auf den Testhaken, Berechtigungsfrage, Store-Woerter. Dazu eine Durchsicht der Quellen: kein `pkill`, kein Geraetestart an der Grenze vorbei.
 - Teil 1: Testseite `fixture/index.html` in Chrome auf dem Geraet. Die Seite hat absichtliche Fehler (toter Knopf, Knopf mit Ausnahme, 404, Knopf ohne Namen, zu kleine Ziele, zu breite Box, abgeschnittener Text, Desktop-Texte, Gedankenstriche, Bezahlknopf). Jeder muss gefunden werden, und die Bezahlknoepfe duerfen nicht ausgeloest werden (der Server zaehlt mit).
@@ -256,10 +256,10 @@ Ohne genanntes Geraet (`ANDROID_AVD`, `ANDROID_SERIAL`, `IOS_SIM`, `IOS_UDID`) l
 Der Selbsttest installiert und loescht auf Android nichts und stellt Schrift, Dunkelmodus, Drehung und Netz am Ende zurueck. `clearData` und `installApk` fuehrt er dort nicht aus.
 
 ```
-fixture/ios-testbett/bauen.sh /tmp/lu-ios-testbett     # baut die Wegwerf-App, erster Bau rund 3 Minuten, mehrere GB
-node geraet.mjs ios-start LU-Harness-klein
-PLATFORM=ios IOS_SIM=LU-Harness-klein \
-  IOS_TESTBETT_APP=/tmp/lu-ios-testbett/src-tauri/gen/apple/build/arm64-sim/testbett.app \
+fixture/ios-testbett/bauen.sh /tmp/pny-ios-testbett     # baut die Wegwerf-App, erster Bau rund 3 Minuten, mehrere GB
+node geraet.mjs ios-start PNY-Harness-klein
+PLATFORM=ios IOS_SIM=PNY-Harness-klein \
+  IOS_TESTBETT_APP=/tmp/pny-ios-testbett/src-tauri/gen/apple/build/arm64-sim/testbett.app \
   node selbsttest.mjs                                  # iOS, etwa fuenf Minuten
 ```
 

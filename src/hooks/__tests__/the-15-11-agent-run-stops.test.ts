@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * The case of 15.11.2026 (LU-Admin Wecker, web-1 metadata only, no chat
+ * The case of 15.11.2026 (PNY-Admin Wecker, web-1 metadata only, no chat
  * content): a desktop agent on direct/deepseek-v4.1-flash ran 70 minutes,
  * 535 requests, 524 of them ending in tool calls, 8 finished answers, about
  * 125k input per request (peak 298k), ~729k credits. LU Cloud cut two steps
@@ -64,7 +64,7 @@ import { _resetCreditLedger, hourCredits } from '../../lib/agent-core/credit-led
 import { SERVER_LOOP_MESSAGE } from '../../lib/agent-core/server-loop-cut'
 import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 
-const MODEL = 'lu-cloud::direct/deepseek-v4.1-flash'
+const MODEL = 'pny-cloud::direct/deepseek-v4.1-flash'
 const RATES = { inputPerMillion: 20_000, outputPerMillion: 60_000 }
 
 let requests = 0
@@ -116,7 +116,7 @@ beforeEach(() => {
   useTodoStore.setState({ byConversation: {}, updatedAt: {} })
   useToolAuditStore.setState({ entries: {} })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off', webStrictUrls: false } })
-  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
+  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } } }))
   useModelStore.setState({ models: [{ name: MODEL, creditRates: RATES } as never], activeModel: MODEL })
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input)

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * What computer control says while LU is its ordinary window stands as one
+ * What computer control says while PNY is its ordinary window stands as one
  * small line in the middle, directly above the input field: the short note
  * after the first yes in a chat, which takes itself down, and a stop with
  * its reason, which stays until the user writes on, sends or closes it.
@@ -42,12 +42,12 @@ afterEach(() => {
 })
 
 describe('the note after the first yes in a chat', () => {
-  it('says that LU controls the computer and how to stop, and takes itself down after about two and a half seconds', () => {
+  it('says that PNY controls the computer and how to stop, and takes itself down after about two and a half seconds', () => {
     render(createElement(ComputerNote))
     expect(note()).toBeNull()
     act(() => { useComputerStore.getState().setStartNote(Date.now()) })
     expect(note()!.dataset.kind).toBe('start')
-    expect(note()!.textContent).toContain('LU is controlling this computer')
+    expect(note()!.textContent).toContain('PNY is controlling this computer')
     expect(note()!.textContent).toContain('Stop: Ctrl+Alt+Esc')
     expect(note()!.querySelector('button')).toBeNull()
     act(() => { vi.advanceTimersByTime(START_NOTE_MS - 100) })
@@ -83,7 +83,7 @@ describe('the note after the first yes in a chat', () => {
     expect(over).toBe(true)
   })
 
-  it('is not shown while LU is the small panel, and not where the bar with Stop says the same', () => {
+  it('is not shown while PNY is the small panel, and not where the bar with Stop says the same', () => {
     useComputerStore.setState({ startNote: Date.now(), surface: 'panel' })
     render(createElement(ComputerNote))
     expect(note()).toBeNull()
@@ -142,13 +142,13 @@ describe('the shape and the place', () => {
     expect(note()!.getAttribute('role')).toBe('status')
     expect(document.querySelector('[data-testid="computer-note-place"]')!.className).toContain('h-0')
     const css = read('index.css')
-    const rule = css.slice(css.indexOf('.lu-computer-note {'), css.indexOf('.light .lu-computer-note {'))
+    const rule = css.slice(css.indexOf('.pny-computer-note {'), css.indexOf('.light .pny-computer-note {'))
     expect(rule).toContain('position: absolute')
     expect(rule).toContain('left: 50%')
     expect(rule).toContain('bottom: calc(100% + 6px)')
     expect(rule).toContain('font-size: 11px')
     // Less motion asked for: it is simply there and gone.
-    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.lu-computer-note,\s*\.lu-computer-note--passing \{\s*animation: none;/)
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.pny-computer-note,\s*\.pny-computer-note--passing \{\s*animation: none;/)
   })
 
   it('stands directly above the input field of the chat and on the voice surface, and the old place is gone', () => {
@@ -203,7 +203,7 @@ describe('the note gives way, the strip of the session does not', () => {
     expect(source).toContain("document.querySelectorAll('[data-computer-note-yields]')")
     expect(source).toContain('bottom: `calc(100% + ${NOTE_GAP_PX + lift}px)`')
     const css = read('index.css')
-    const rule = css.slice(css.indexOf('.lu-computer-note {'), css.indexOf('.light .lu-computer-note {'))
+    const rule = css.slice(css.indexOf('.pny-computer-note {'), css.indexOf('.light .pny-computer-note {'))
     expect(rule).toContain('max-width: min(94%, 30rem)')
   })
 

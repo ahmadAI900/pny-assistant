@@ -25,7 +25,7 @@ import {
 } from '../phone-sub-agents'
 
 const LOCAL = 'openai::Qwen3.5-2B-Q4_K_M'
-const CLOUD = 'lu-cloud::glm-5.3'
+const CLOUD = 'pny-cloud::glm-5.3'
 const OWN = ['anthropic::claude-sonnet', 'openai-myhost::some-model']
 const SUB = [...SUB_AGENT_TOOLS]
 

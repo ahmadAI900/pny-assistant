@@ -21,7 +21,7 @@ afterAll(() => temps.forEach((dir) => rmSync(dir, { recursive: true, force: true
 
 /** A tree with only the three configurations, each with the version given (or none). */
 function tree(versions: { base: string; android?: string; ios?: string }): string {
-  const dir = mkdtempSync(join(tmpdir(), 'lu-phone-version-'))
+  const dir = mkdtempSync(join(tmpdir(), 'pny-phone-version-'))
   temps.push(dir)
   mkdirSync(join(dir, 'src-tauri'))
   writeFileSync(join(dir, 'src-tauri/tauri.conf.json'), JSON.stringify({ version: versions.base }))
@@ -73,7 +73,7 @@ describe('the version the phone packages carry today', () => {
 
   it('the first release of the phone app is 3.0.7, and its notes say so', async () => {
     const { mobileReleaseNoteFor } = await import('../../mobile/strings/release-notes')
-    expect(mobileReleaseNoteFor('3.0.7')?.headline).toBe('LU is on your phone.')
+    expect(mobileReleaseNoteFor('3.0.7')?.headline).toBe('PNY is on your phone.')
     expect(mobileReleaseNoteFor('3.0.5')).toBeUndefined()
   })
 })
@@ -82,21 +82,21 @@ describe('phoneVersionDefine: only the phone bundle gets the constant', () => {
   const dir = tree({ base: '3.0.5', android: '3.0.7', ios: '3.0.7' })
 
   it('the phone bundle gets the version as a string literal', () => {
-    expect(phoneVersionDefine(dir, { VITE_LU_BUILD_TARGET: 'mobile' })).toEqual({ [PHONE_VERSION_CONSTANT]: '"3.0.7"' })
-    expect(phoneVersionDefine(dir, { VITE_LU_BUILD_TARGET: 'mobile', TAURI_ENV_PLATFORM: 'ios' })).toEqual({ __LU_PHONE_VERSION__: '"3.0.7"' })
+    expect(phoneVersionDefine(dir, { VITE_PNY_BUILD_TARGET: 'mobile' })).toEqual({ [PHONE_VERSION_CONSTANT]: '"3.0.7"' })
+    expect(phoneVersionDefine(dir, { VITE_PNY_BUILD_TARGET: 'mobile', TAURI_ENV_PLATFORM: 'ios' })).toEqual({ __PNY_PHONE_VERSION__: '"3.0.7"' })
   })
 
   it('a build without the variable, or with another value, gets nothing at all', () => {
     expect(phoneVersionDefine(dir, {})).toEqual({})
-    expect(phoneVersionDefine(dir, { VITE_LU_BUILD_TARGET: 'desktop' })).toEqual({})
+    expect(phoneVersionDefine(dir, { VITE_PNY_BUILD_TARGET: 'desktop' })).toEqual({})
     expect(phoneVersionDefine(dir, { TAURI_ENV_PLATFORM: 'darwin' })).toEqual({})
     // And it does not even read the files: a desktop build must not fail over a phone configuration.
-    expect(phoneVersionDefine(join(dir, 'nowhere'), { VITE_LU_BUILD_TARGET: 'desktop' })).toEqual({})
+    expect(phoneVersionDefine(join(dir, 'nowhere'), { VITE_PNY_BUILD_TARGET: 'desktop' })).toEqual({})
   })
 
   it('vite.config.ts defines it for the phone bundle only, from the same variable as the rest', () => {
     const config = read('vite.config.ts')
-    expect(config).toContain('const PHONE_DEFINE = phoneVersionDefine(__dirname, { VITE_LU_BUILD_TARGET: process.env.VITE_LU_BUILD_TARGET, TAURI_ENV_PLATFORM: process.env.TAURI_ENV_PLATFORM })')
+    expect(config).toContain('const PHONE_DEFINE = phoneVersionDefine(__dirname, { VITE_PNY_BUILD_TARGET: process.env.VITE_PNY_BUILD_TARGET, TAURI_ENV_PLATFORM: process.env.TAURI_ENV_PLATFORM })')
     expect(config).toContain('...(PHONE_BUNDLE ? { build: { target: WEBVIEW_BUILD_TARGET }, define: PHONE_DEFINE } : {}),')
     // No second `define` that the desktop would get.
     expect([...config.matchAll(/\bdefine:/g)].length).toBe(1)
@@ -105,8 +105,8 @@ describe('phoneVersionDefine: only the phone bundle gets the constant', () => {
 
 describe('withPhoneVersionMeta: the built page says which version it was built with', () => {
   it('writes one tag into the head', () => {
-    const html = withPhoneVersionMeta('<!doctype html><html><head><title>LU</title></head><body></body></html>', '3.0.7')
-    expect(html).toContain(`<head><meta name="${PHONE_VERSION_META}" content="3.0.7"><title>LU</title>`)
+    const html = withPhoneVersionMeta('<!doctype html><html><head><title>PNY</title></head><body></body></html>', '3.0.7')
+    expect(html).toContain(`<head><meta name="${PHONE_VERSION_META}" content="3.0.7"><title>PNY</title>`)
   })
 
   it('refuses anything that is not a version, and a page without a head', () => {

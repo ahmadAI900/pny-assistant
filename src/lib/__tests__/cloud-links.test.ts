@@ -34,7 +34,7 @@ describe('checkoutStartUrl', () => {
     })
     const pack = params(checkoutStartUrl({ order: 'pack', src: 'gpu8', medium: 'create-sheet', base: BASE }))
     expect(pack).toEqual({
-      pack: 'pack-15', src: 'gpu8', return: 'app', scheme: 'locallyuncensored', utm_source: 'desktop', utm_medium: 'create-sheet',
+      pack: 'pack-15', src: 'gpu8', return: 'app', scheme: 'pnyassistant', utm_source: 'desktop', utm_medium: 'create-sheet',
     })
   })
 
@@ -74,7 +74,7 @@ describe('the desktop opens lu-labs.ai only through cloudLink', () => {
       const src = readFileSync(f, 'utf8')
       return [...src.matchAll(/openExternal\(([^)\n]*)\)/g)]
         .map((m) => m[1])
-        .filter((arg) => /CLOUD_BASE|PRICING_URL|lu-labs\.ai/.test(arg))
+        .filter((arg) => /CLOUD_BASE|PRICING_URL|pny-labs\.ai/.test(arg))
         // The gate's model checkout builds its link in lib/cloud-links too.
         .filter((arg) => !/^(gateCheckoutUrl|cloudLink|checkoutStartUrl)\(/.test(arg))
         .map((arg) => `${f.slice(root.length)}: ${arg}`)

@@ -128,6 +128,6 @@ describe('the video catalogue of the browser mock', () => {
     // its own to quote.
     const adult = rust.find((r) => r.id === 'nsfw-wan21-1.3b')!
     expect(adult).toMatchObject({ minRamGB: 16, recommendedRamGB: 32 })
-    expect(adult.description).toMatch(/Experimental: not yet tested in LU\.$/)
+    expect(adult.description).toMatch(/Experimental: not yet tested in PNY\.$/)
   })
 })

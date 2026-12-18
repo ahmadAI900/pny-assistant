@@ -48,9 +48,9 @@ function asRouteInfo(v: unknown): McpRouteInfo | null {
   return { route, sandboxOn: v.sandboxOn === true, exempt: v.exempt === true, blockNetwork: v.blockNetwork === true }
 }
 
-/** The error line of a server whose way LU could not settle. */
+/** The error line of a server whose way PNY could not settle. */
 export const ROUTE_UNKNOWN_MESSAGE =
-  'LU could not tell whether this server belongs in the agent sandbox, so it did not start it. Quit and reopen LU, then connect again.'
+  'PNY could not tell whether this server belongs in the agent sandbox, so it did not start it. Quit and reopen PNY, then connect again.'
 
 /**
  * Which way this server starts.
@@ -117,7 +117,7 @@ export async function setMcpSandboxExempt(
   if (!isTauri()) return SHELL_ROUTE
   const { invoke } = await import('@tauri-apps/api/core')
   const info = asRouteInfo(await invoke('mcp_sandbox_exempt', { ...routeArgs(config), name: config.name, exempt }))
-  if (!info) throw new Error('LU could not change where this server runs.')
+  if (!info) throw new Error('PNY could not change where this server runs.')
   return info
 }
 
@@ -182,7 +182,7 @@ export async function startSandboxed(
   })
   const handle = asNumber(prop(started, 'handle'))
   const pid = asNumber(prop(started, 'pid'))
-  if (handle === undefined || pid === undefined) throw new Error('LU could not start this server in the sandbox.')
+  if (handle === undefined || pid === undefined) throw new Error('PNY could not start this server in the sandbox.')
   return {
     pid,
     write: async (data) => { await invoke('mcp_stdio_write', { handle, data }) },

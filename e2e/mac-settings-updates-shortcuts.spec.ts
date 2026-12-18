@@ -27,14 +27,14 @@ const MAC_BOOK: Machine = {
   // the probe's shared_memory_mib, as the Rust side now reports it.
   ramGb: 15,
   chip: { vendor: 'apple', name: 'Apple M2 Pro', memory_mib: null, shared_memory_mib: 16 * 1024 },
-  logDir: '/Users/ada/Library/Application Support/lu-labs/logs',
+  logDir: '/Users/ada/Library/Application Support/pny-labs/logs',
   updaterError: noBuildFor('darwin-aarch64'),
 }
 
 const WINDOWS_BOX: Machine = {
   ramGb: 32,
   chip: { vendor: 'nvidia', name: 'NVIDIA GeForce RTX 3060', memory_mib: 12288, shared_memory_mib: null },
-  logDir: 'C:\\Users\\ada\\AppData\\Local\\lu-labs\\logs',
+  logDir: 'C:\\Users\\ada\\AppData\\Local\\pny-labs\\logs',
   updaterError: noBuildFor('windows-x86_64'),
 }
 
@@ -51,7 +51,7 @@ async function giveMachine(page: Page, machine: Machine) {
     internals.invoke = (cmd: string, args?: unknown, o?: unknown) => {
       if (cmd === 'system_info') return Promise.resolve({ totalMemory: m.ramGb * 1_073_741_824 })
       if (cmd === 'detect_gpus') return Promise.resolve(m.chip ? [{ index: 0, source: 'e2e', ...m.chip }] : [])
-      if (cmd === 'log_file_path') return Promise.resolve({ dir: m.logDir, file: `${m.logDir}/lu.log`, exists: false, size_bytes: 0 })
+      if (cmd === 'log_file_path') return Promise.resolve({ dir: m.logDir, file: `${m.logDir}/pny.log`, exists: false, size_bytes: 0 })
       if (cmd === 'plugin:updater|check') return Promise.reject(m.updaterError)
       return inner(cmd, args, o)
     }
@@ -102,8 +102,8 @@ test.describe('a Mac', () => {
     await openApp(page, 'mac')
     await openSettings(page)
     const body = await openSection(page, 'Privacy')
-    await expect(body.getByTestId('data-folder-path')).toHaveText('/Users/ada/Library/Application Support/lu-labs')
-    await expect(body.getByTestId('data-folder-models')).toHaveText('Locally Uncensored/models')
+    await expect(body.getByTestId('data-folder-path')).toHaveText('/Users/ada/Library/Application Support/pny-labs')
+    await expect(body.getByTestId('data-folder-models')).toHaveText('PNY Assistant/models')
     await expect(body).not.toContainText('%APPDATA%')
     await expect(body).not.toContainText('on Windows')
   })
@@ -166,19 +166,19 @@ test.describe('WINDOWS CONTROL: the same screens read what they always did', () 
     await expect(body.locator('input[name="gpu-vendor"]')).toHaveCount(4)
   })
 
-  // Until 3.0.7 this sentence named %APPDATA%/Locally Uncensored as the one
-  // folder and said "LU writes nothing else". Neither held: os_paths::data_dir()
-  // is data_local_dir() joined with lu-labs, and only the chat backup
+  // Until 3.0.7 this sentence named %APPDATA%/PNY Assistant as the one
+  // folder and said "PNY writes nothing else". Neither held: os_paths::data_dir()
+  // is data_local_dir() joined with pny-labs, and only the chat backup
   // (system::persistent_dir) and the engine's chat models
-  // (os_paths::builtin_models_dir) sit under %APPDATA%\Locally Uncensored.
+  // (os_paths::builtin_models_dir) sit under %APPDATA%\PNY Assistant.
   test('Privacy names the Windows folders', async ({ page }) => {
     await openApp(page, 'windows')
     await openSettings(page)
     const body = await openSection(page, 'Privacy')
-    await expect(body).toContainText('Conversations, memories, and generated media live in %LOCALAPPDATA%\\lu-labs on Windows. Back up the folder, move it between machines, or delete it.')
-    await expect(body.getByTestId('data-folder-path')).toHaveText('%LOCALAPPDATA%\\lu-labs')
-    await expect(body.getByTestId('data-folder-models')).toHaveText('%APPDATA%\\Locally Uncensored')
-    await expect(body).not.toContainText('LU writes nothing else')
+    await expect(body).toContainText('Conversations, memories, and generated media live in %LOCALAPPDATA%\\pny-labs on Windows. Back up the folder, move it between machines, or delete it.')
+    await expect(body.getByTestId('data-folder-path')).toHaveText('%LOCALAPPDATA%\\pny-labs')
+    await expect(body.getByTestId('data-folder-models')).toHaveText('%APPDATA%\\PNY Assistant')
+    await expect(body).not.toContainText('PNY writes nothing else')
     await expect(body).not.toContainText('Application Support')
   })
 

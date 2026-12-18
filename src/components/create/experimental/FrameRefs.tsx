@@ -106,10 +106,10 @@ export function EndImageSlot() {
         {endImage ? (
           <div className={cn(TILE, 'relative')} data-not-sent={supported ? undefined : 'true'}>
             <img src={endImage.url} alt="end image" className={cn(TILE, 'object-cover border border-white/[0.06]', !supported && 'opacity-40')} />
-            <span className="lu-on-dark absolute bottom-1 left-1 t-micro text-gray-200 bg-black/60 px-1 rounded">{supported ? 'End' : 'not sent'}</span>
+            <span className="pny-on-dark absolute bottom-1 left-1 t-micro text-gray-200 bg-black/60 px-1 rounded">{supported ? 'End' : 'not sent'}</span>
             <button
               onClick={() => setEndImage(null)}
-              className="lu-on-dark absolute top-1 right-1 w-5 h-5 flex items-center justify-center rounded-md bg-black/60 text-gray-300 hover:text-white"
+              className="pny-on-dark absolute top-1 right-1 w-5 h-5 flex items-center justify-center rounded-md bg-black/60 text-gray-300 hover:text-white"
               title="Remove the end image"
               aria-label="Remove the end image"
             >
@@ -223,17 +223,17 @@ export function ImageReferenceStrip() {
                 <button
                   type="button"
                   onClick={() => setPrompt(withImageRef(useCreateStore.getState().prompt, i + 1))}
-                  className="lu-on-dark absolute bottom-1 left-1 t-micro text-gray-200 bg-black/60 hover:bg-black/80 hover:text-white px-1 rounded"
+                  className="pny-on-dark absolute bottom-1 left-1 t-micro text-gray-200 bg-black/60 hover:bg-black/80 hover:text-white px-1 rounded"
                   title={`Refer to it as ${imageRefWords(i + 1)} in your prompt. Click to add it.`}
                 >
                   Image {i + 1}
                 </button>
               ) : !sent ? (
-                <span className="lu-on-dark absolute bottom-1 left-1 t-micro text-gray-300 bg-black/70 px-1 rounded">not sent</span>
+                <span className="pny-on-dark absolute bottom-1 left-1 t-micro text-gray-300 bg-black/70 px-1 rounded">not sent</span>
               ) : null}
               <button
                 onClick={() => remove(i)}
-                className="lu-on-dark absolute top-1 right-1 w-5 h-5 flex items-center justify-center rounded-md bg-black/60 text-gray-300 hover:text-white"
+                className="pny-on-dark absolute top-1 right-1 w-5 h-5 flex items-center justify-center rounded-md bg-black/60 text-gray-300 hover:text-white"
                 title={`Remove reference ${i + 1}`}
                 aria-label={`Remove reference ${i + 1}`}
               >

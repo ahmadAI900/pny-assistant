@@ -1,4 +1,4 @@
-//! `locallyuncensored://open-model?repo=<owner/name>&file=<path.gguf>`: the
+//! `pnyassistant://open-model?repo=<owner/name>&file=<path.gguf>`: the
 //! link behind Hugging Face's "Use this model" button (B17, 3.0.9).
 //!
 //! A link is something any web page can fire at the app, so nothing here
@@ -14,7 +14,7 @@
 //! through `hf_link_take` and nothing else.
 //!
 //! Since 3.1.0 the same door takes a second link,
-//! `locallyuncensored://cloud/open?status=paid|cancelled`: the way back from a
+//! `pnyassistant://cloud/open?status=paid|cancelled`: the way back from a
 //! checkout on lu-labs.ai into the app (funnel Nr. 11). It carries no account
 //! and no order, only whether the payment went through. The app then opens the
 //! Cloud gate on the sign in; it never treats the link as proof of a purchase,
@@ -24,7 +24,7 @@ use serde::Serialize;
 use std::sync::Mutex;
 
 /// The scheme registered with the system (tauri.<platform>.conf.json).
-pub const SCHEME: &str = "locallyuncensored";
+pub const SCHEME: &str = "pnyassistant";
 /// The one action a link can name.
 const ACTION: &str = "open-model";
 /// Longer than any real link: two names of at most 96 characters and a path.
@@ -151,7 +151,7 @@ pub fn parse(raw: &str) -> Result<HfModelLink, String> {
     Ok(HfModelLink { repo, file })
 }
 
-/// The checkout's way back: `locallyuncensored://cloud/open?status=…`, with
+/// The checkout's way back: `pnyassistant://cloud/open?status=…`, with
 /// the gate model and its category the web page may add (both checked, then
 /// dropped: the app keeps its own pick). Err carries a sentence for the user.
 pub fn parse_cloud_return(raw: &str) -> Result<String, String> {
@@ -283,30 +283,30 @@ mod tests {
     #[test]
     fn reads_a_link_with_and_without_file() {
         assert_eq!(
-            ok("locallyuncensored://open-model?repo=bartowski/Qwen2.5-0.5B-Instruct-GGUF&file=Qwen2.5-0.5B-Instruct-Q4_K_M.gguf"),
+            ok("pnyassistant://open-model?repo=bartowski/Qwen2.5-0.5B-Instruct-GGUF&file=Qwen2.5-0.5B-Instruct-Q4_K_M.gguf"),
             HfModelLink {
                 repo: "bartowski/Qwen2.5-0.5B-Instruct-GGUF".into(),
                 file: Some("Qwen2.5-0.5B-Instruct-Q4_K_M.gguf".into()),
             }
         );
-        assert_eq!(ok("locallyuncensored://open-model/?repo=a/b").file, None);
-        assert_eq!(ok("locallyuncensored://open-model?repo=unsloth/x&file=Q4_K_M/x-Q4_K_M-00001-of-00002.gguf").file.as_deref(), Some("Q4_K_M/x-Q4_K_M-00001-of-00002.gguf"));
+        assert_eq!(ok("pnyassistant://open-model/?repo=a/b").file, None);
+        assert_eq!(ok("pnyassistant://open-model?repo=unsloth/x&file=Q4_K_M/x-Q4_K_M-00001-of-00002.gguf").file.as_deref(), Some("Q4_K_M/x-Q4_K_M-00001-of-00002.gguf"));
         // Encoded slashes are what URLSearchParams writes.
-        assert_eq!(ok("locallyuncensored://open-model?repo=a%2Fb&file=dir%2Fm.GGUF").file.as_deref(), Some("dir/m.GGUF"));
+        assert_eq!(ok("pnyassistant://open-model?repo=a%2Fb&file=dir%2Fm.GGUF").file.as_deref(), Some("dir/m.GGUF"));
     }
 
     #[test]
     fn refuses_other_schemes_actions_and_url_parts() {
         for raw in [
             "https://open-model?repo=a/b",
-            "lu://open-model?repo=a/b",
-            "locallyuncensored://run?repo=a/b",
-            "locallyuncensored://open-model.evil.com?repo=a/b",
-            "locallyuncensored://user:pw@open-model?repo=a/b",
-            "locallyuncensored://open-model:8080?repo=a/b",
-            "locallyuncensored://open-model/etc/passwd?repo=a/b",
-            "locallyuncensored://open-model?repo=a/b#frag",
-            "locallyuncensored:open-model?repo=a/b",
+            "pny://open-model?repo=a/b",
+            "pnyassistant://run?repo=a/b",
+            "pnyassistant://open-model.evil.com?repo=a/b",
+            "pnyassistant://user:pw@open-model?repo=a/b",
+            "pnyassistant://open-model:8080?repo=a/b",
+            "pnyassistant://open-model/etc/passwd?repo=a/b",
+            "pnyassistant://open-model?repo=a/b#frag",
+            "pnyassistant:open-model?repo=a/b",
             "not a url",
             "",
         ] {
@@ -317,13 +317,13 @@ mod tests {
     #[test]
     fn refuses_unknown_repeated_and_missing_parameters() {
         for raw in [
-            "locallyuncensored://open-model",
-            "locallyuncensored://open-model?file=m.gguf",
-            "locallyuncensored://open-model?repo=a/b&repo=c/d",
-            "locallyuncensored://open-model?repo=a/b&file=m.gguf&file=n.gguf",
-            "locallyuncensored://open-model?repo=a/b&url=https://evil.example/m.gguf",
-            "locallyuncensored://open-model?repo=a/b&run=1",
-            "locallyuncensored://open-model?repo=a/b&endpoint=https://evil.example",
+            "pnyassistant://open-model",
+            "pnyassistant://open-model?file=m.gguf",
+            "pnyassistant://open-model?repo=a/b&repo=c/d",
+            "pnyassistant://open-model?repo=a/b&file=m.gguf&file=n.gguf",
+            "pnyassistant://open-model?repo=a/b&url=https://evil.example/m.gguf",
+            "pnyassistant://open-model?repo=a/b&run=1",
+            "pnyassistant://open-model?repo=a/b&endpoint=https://evil.example",
         ] {
             assert!(parse(raw).is_err(), "accepted {raw}");
         }
@@ -353,12 +353,12 @@ mod tests {
             "a/b?x=1",
             "a/%E2%80%AEb",
         ] {
-            let raw = format!("locallyuncensored://open-model?repo={repo}");
+            let raw = format!("pnyassistant://open-model?repo={repo}");
             assert!(parse(&raw).is_err(), "accepted repo {repo}");
         }
         let long = "a".repeat(97);
-        assert!(parse(&format!("locallyuncensored://open-model?repo={long}/b")).is_err());
-        assert!(parse(&format!("locallyuncensored://open-model?repo={}/b", "a".repeat(96))).is_ok());
+        assert!(parse(&format!("pnyassistant://open-model?repo={long}/b")).is_err());
+        assert!(parse(&format!("pnyassistant://open-model?repo={}/b", "a".repeat(96))).is_ok());
     }
 
     #[test]
@@ -386,17 +386,17 @@ mod tests {
             "mod%C3%A9l.gguf",
             "a/b/c/d/e/f/g/h/i.gguf",
         ] {
-            let raw = format!("locallyuncensored://open-model?repo=a/b&file={file}");
+            let raw = format!("pnyassistant://open-model?repo=a/b&file={file}");
             assert!(parse(&raw).is_err(), "accepted file {file}");
         }
-        assert!(parse(&format!("locallyuncensored://open-model?repo=a/b&file={}.gguf", "m".repeat(250))).is_ok());
-        assert!(parse(&format!("locallyuncensored://open-model?repo=a/b&file={}.gguf", "m".repeat(251))).is_err());
-        assert!(parse(&format!("locallyuncensored://open-model?repo=a/b&file={}", "m".repeat(3000))).is_err());
+        assert!(parse(&format!("pnyassistant://open-model?repo=a/b&file={}.gguf", "m".repeat(250))).is_ok());
+        assert!(parse(&format!("pnyassistant://open-model?repo=a/b&file={}.gguf", "m".repeat(251))).is_err());
+        assert!(parse(&format!("pnyassistant://open-model?repo=a/b&file={}", "m".repeat(3000))).is_err());
     }
 
     #[test]
     fn a_rejection_never_echoes_the_link() {
-        let raw = "locallyuncensored://open-model?repo=<script>alert(1)</script>/b";
+        let raw = "pnyassistant://open-model?repo=<script>alert(1)</script>/b";
         let reason = parse(raw).unwrap_err();
         assert!(!reason.contains("script"), "{reason}");
     }
@@ -404,14 +404,14 @@ mod tests {
     #[test]
     fn the_inbox_hands_a_link_out_once() {
         let inbox = HfLinkInbox::default();
-        *inbox.0.lock().unwrap() = Some(Inbound::Model(ok("locallyuncensored://open-model?repo=a/b")));
+        *inbox.0.lock().unwrap() = Some(Inbound::Model(ok("pnyassistant://open-model?repo=a/b")));
         assert!(inbox.0.lock().unwrap().take().is_some());
         assert!(inbox.0.lock().unwrap().take().is_none());
     }
 
     #[test]
     fn the_page_reads_the_shape_it_expects() {
-        let model = Inbound::Model(ok("locallyuncensored://open-model?repo=a/b&file=m.gguf"));
+        let model = Inbound::Model(ok("pnyassistant://open-model?repo=a/b&file=m.gguf"));
         assert_eq!(
             serde_json::to_value(model).unwrap(),
             serde_json::json!({ "kind": "model", "repo": "a/b", "file": "m.gguf" })
@@ -422,42 +422,42 @@ mod tests {
 
     #[test]
     fn reads_the_way_back_from_a_checkout() {
-        assert_eq!(parse_cloud_return("locallyuncensored://cloud/open?status=paid").unwrap(), "paid");
-        assert_eq!(parse_cloud_return("locallyuncensored://cloud/open?status=cancelled").unwrap(), "cancelled");
+        assert_eq!(parse_cloud_return("pnyassistant://cloud/open?status=paid").unwrap(), "paid");
+        assert_eq!(parse_cloud_return("pnyassistant://cloud/open?status=cancelled").unwrap(), "cancelled");
         // What the web page builds (appReturnLink), with model and category.
         assert_eq!(
-            parse_cloud_return("locallyuncensored://cloud/open?model=direct%2Fv-1.2&category=chat&status=paid").unwrap(),
+            parse_cloud_return("pnyassistant://cloud/open?model=direct%2Fv-1.2&category=chat&status=paid").unwrap(),
             "paid"
         );
         assert!(matches!(
-            parse_inbound("locallyuncensored://cloud/open?status=paid"),
+            parse_inbound("pnyassistant://cloud/open?status=paid"),
             Inbound::CloudReturn { ref status } if status == "paid"
         ));
         // The model link still goes its own way.
-        assert!(matches!(parse_inbound("locallyuncensored://open-model?repo=a/b"), Inbound::Model(_)));
+        assert!(matches!(parse_inbound("pnyassistant://open-model?repo=a/b"), Inbound::Model(_)));
     }
 
     #[test]
     fn refuses_every_other_cloud_link() {
         for raw in [
-            "locallyuncensored://cloud/open",
-            "locallyuncensored://cloud/open?status=",
-            "locallyuncensored://cloud/open?status=refunded",
-            "locallyuncensored://cloud/open?status=paid&status=paid",
-            "locallyuncensored://cloud/open?status=paid&token=abc",
-            "locallyuncensored://cloud/open?status=paid&next=https://evil.example",
-            "locallyuncensored://cloud/open?status=paid&category=admin",
-            "locallyuncensored://cloud/open?status=paid&model=a%20b",
-            "locallyuncensored://cloud/open?status=paid#x",
-            "locallyuncensored://cloud/buy?status=paid",
-            "locallyuncensored://cloud/open/../x?status=paid",
-            "locallyuncensored://user@cloud/open?status=paid",
-            "locallyuncensored://cloud:9/open?status=paid",
-            "lu://cloud/open?status=paid",
+            "pnyassistant://cloud/open",
+            "pnyassistant://cloud/open?status=",
+            "pnyassistant://cloud/open?status=refunded",
+            "pnyassistant://cloud/open?status=paid&status=paid",
+            "pnyassistant://cloud/open?status=paid&token=abc",
+            "pnyassistant://cloud/open?status=paid&next=https://evil.example",
+            "pnyassistant://cloud/open?status=paid&category=admin",
+            "pnyassistant://cloud/open?status=paid&model=a%20b",
+            "pnyassistant://cloud/open?status=paid#x",
+            "pnyassistant://cloud/buy?status=paid",
+            "pnyassistant://cloud/open/../x?status=paid",
+            "pnyassistant://user@cloud/open?status=paid",
+            "pnyassistant://cloud:9/open?status=paid",
+            "pny://cloud/open?status=paid",
         ] {
             assert!(parse_cloud_return(raw).is_err(), "accepted {raw}");
         }
-        assert!(matches!(parse_inbound("locallyuncensored://cloud/open?status=x"), Inbound::Rejected { .. }));
+        assert!(matches!(parse_inbound("pnyassistant://cloud/open?status=x"), Inbound::Rejected { .. }));
         let cloud = Inbound::CloudReturn { status: "paid".into() };
         assert_eq!(serde_json::to_value(cloud).unwrap(), serde_json::json!({ "kind": "cloudReturn", "status": "paid" }));
     }

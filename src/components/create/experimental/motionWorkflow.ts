@@ -15,7 +15,7 @@ import { useCreateStore } from '../../../stores/createStore'
 import { useWorkflowStore } from '../../../stores/workflowStore'
 import type { WorkflowTemplate } from '../../../types/workflows'
 
-/** The workflow a Motion Control run would take in place of LU's graph, or null. */
+/** The workflow a Motion Control run would take in place of PNY's graph, or null. */
 export function useMotionOwnWorkflow(): WorkflowTemplate | null {
   const intent = useCreateStore((s) => s.intent())
   const backend = useCreateStore((s) => s.backend)

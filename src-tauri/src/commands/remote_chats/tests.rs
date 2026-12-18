@@ -149,7 +149,7 @@ fn the_buffer_keeps_2000_events_and_an_older_cursor_is_410() {
         let tail = r.hub.stream("a", last - 3).await.unwrap();
         assert_eq!(tail["events"].as_array().unwrap().len(), 3);
         assert_eq!(tail["next"], last);
-        // A cursor from before a restart of LU (past the end) is 410 too.
+        // A cursor from before a restart of PNY (past the end) is 410 too.
         assert_eq!(r.hub.stream("a", last + 10).await, Err(ChatsError::Gone));
     });
 }

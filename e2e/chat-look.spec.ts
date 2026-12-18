@@ -14,7 +14,7 @@ import { gradientPng } from './support/png'
  *  - A background picture from a file shows under a scrim and survives a reload.
  *  - A long memory opens in full and can be edited in place.
  *
- * Run: LU_E2E_PORT=5391 CI=1 npx playwright test e2e/chat-look.spec.ts --project=chromium
+ * Run: PNY_E2E_PORT=5391 CI=1 npx playwright test e2e/chat-look.spec.ts --project=chromium
  */
 
 const CONV = 'look-chat'
@@ -25,7 +25,7 @@ function seed(): string {
   return JSON.stringify({
     state: {
       conversations: [{
-        id: CONV, title: 'Harbour', model: DEFAULT_MODEL_NAME, systemPrompt: '', mode: 'lu',
+        id: CONV, title: 'Harbour', model: DEFAULT_MODEL_NAME, systemPrompt: '', mode: 'pny',
         createdAt: now - 20_000, updatedAt: now - 10_000, personaEnabled: false,
         messages: [
           { id: 'u1', role: 'user', content: '*I wave.* "Hello!"', timestamp: now - 10_000 },
@@ -48,7 +48,7 @@ async function boot(page: Page) {
     sessionStorage.setItem('e2e-seeded', '1')
     localStorage.setItem('chat-conversations', raw)
     const now = Date.now()
-    localStorage.setItem('locally-uncensored-memory', JSON.stringify({ state: { entries: [
+    localStorage.setItem('pny-assistant-memory', JSON.stringify({ state: { entries: [
       { id: 'mem1', type: 'user', title: 'Roleplay setting', description: mem.slice(0, 120), content: mem, tags: [], createdAt: now, updatedAt: now, source: 'manual' },
     ] }, version: 0 }))
   }, { raw: seed(), mem: LONG })
@@ -61,7 +61,7 @@ function reply(page: Page) {
 }
 
 async function zoomOf(page: Page): Promise<number> {
-  return page.getByTestId('chat-look-chat').evaluate((el) => Number(getComputedStyle(el).getPropertyValue('--lu-chat-zoom')))
+  return page.getByTestId('chat-look-chat').evaluate((el) => Number(getComputedStyle(el).getPropertyValue('--pny-chat-zoom')))
 }
 
 test('Ctrl + wheel zooms the messages only, and the zoom stays', async ({ page }) => {
@@ -98,7 +98,7 @@ test('a trackpad pinch zooms in WebKit, where it arrives as gesture events', asy
     const fire = (type: string, scale: number) => {
       const e = new Event(type, { bubbles: true, cancelable: true })
       Object.defineProperty(e, 'scale', { value: scale })
-      el.querySelector('.lu-chat-zoom')!.dispatchEvent(e)
+      el.querySelector('.pny-chat-zoom')!.dispatchEvent(e)
       return e.defaultPrevented
     }
     return [fire('gesturestart', 1), fire('gesturechange', 1.25), fire('gesturechange', 1.5), fire('gestureend', 1.5)]
@@ -111,7 +111,7 @@ test('a trackpad pinch zooms in WebKit, where it arrives as gesture events', asy
 
 test('a right click in a zoomed transcript opens the menu at the pointer', async ({ page }) => {
   await boot(page)
-  await page.evaluate(() => localStorage.setItem('lu-chat-look', JSON.stringify({ state: { look: {}, zoom: 1.5, backgrounds: {} }, version: 0 })))
+  await page.evaluate(() => localStorage.setItem('pny-chat-look', JSON.stringify({ state: { look: {}, zoom: 1.5, backgrounds: {} }, version: 0 })))
   await page.reload()
   await expect(reply(page)).toBeVisible({ timeout: 30_000 })
   // The chat view slides in (y 20 -> 0, 250 ms). While it moves, its
@@ -139,15 +139,15 @@ test('the Roleplay preset colours quotes; custom CSS with url() loads nothing', 
   await page.getByTestId('chat-look-button').click()
   const panel = page.getByTestId('chat-look-panel')
   await panel.getByRole('button', { name: 'Roleplay' }).click()
-  const quote = page.locator('.lu-msg-model-text .lu-quote').first()
+  const quote = page.locator('.pny-msg-model-text .pny-quote').first()
   await expect(quote).toHaveText('"Welcome back,"')
   const colours = await quote.evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el.parentElement!).color])
   expect(colours[0]).not.toBe(colours[1])
-  await expect(page.locator('.lu-msg-user-text .lu-action')).toHaveText('*I wave.*')
+  await expect(page.locator('.pny-msg-user-text .pny-action')).toHaveText('*I wave.*')
 
   await panel.getByRole('button', { name: /Custom CSS/ }).click()
   await panel.getByLabel('Use custom CSS').click()
-  await panel.getByRole('textbox', { name: 'Custom CSS' }).fill('.lu-quote { font-weight: 700; background: url(https://evil.example/t.png) }\n@import url(https://evil.example/x.css);\nbody { display: none }')
+  await panel.getByRole('textbox', { name: 'Custom CSS' }).fill('.pny-quote { font-weight: 700; background: url(https://evil.example/t.png) }\n@import url(https://evil.example/x.css);\nbody { display: none }')
   await expect(panel.getByTestId('chat-css-dropped')).toBeVisible()
   await expect(quote).toHaveCSS('font-weight', '700')
   await expect(page.locator('body')).toBeVisible()
@@ -165,7 +165,7 @@ test('a background from a file shows under a scrim and stays after a reload', as
   const bg = page.getByTestId('chat-background')
   await expect(bg.locator('img')).toHaveAttribute('src', /^data:image\/jpeg/)
   await expect(panel.getByLabel('Background dimming')).toBeVisible()
-  const shots = process.env.LU_SHOTS_DIR
+  const shots = process.env.PNY_SHOTS_DIR
   if (shots) {
     await page.keyboard.press('Escape')
     await expect(panel).toBeHidden()
@@ -189,12 +189,12 @@ test('the Memory quick menu opens a long memory in full and edits it', async ({ 
   // Playwright 1.65 (Chromium 158) the reload came before the IndexedDB put
   // and the old text came back (v3.1.2 itself fails 3 of 3 that way).
   await expect.poll(() => page.evaluate(() => new Promise<boolean>((resolve) => {
-    const open = indexedDB.open('locally-uncensored-store')
+    const open = indexedDB.open('pny-assistant-store')
     open.onerror = () => resolve(false)
     open.onsuccess = () => {
       const db = open.result
       if (!db.objectStoreNames.contains('kv')) { db.close(); return resolve(false) }
-      const get = db.transaction('kv', 'readonly').objectStore('kv').get('locally-uncensored-memory')
+      const get = db.transaction('kv', 'readonly').objectStore('kv').get('pny-assistant-memory')
       get.onerror = () => { db.close(); resolve(false) }
       get.onsuccess = () => { db.close(); resolve(typeof get.result === 'string' && get.result.includes('Arin carries a brass key.')) }
     }
@@ -214,26 +214,26 @@ test('the line spacing slider spaces lines, paragraphs and messages, in Chat and
     return parseFloat(getComputedStyle(t).lineHeight) / parseFloat(getComputedStyle(t).fontSize)
   })
   const gap = (sel: string) => page.locator(sel).first().evaluate((el) => parseFloat(getComputedStyle(el).paddingTop))
-  const before = { model: await lineRatio('.lu-msg-model-text'), user: await lineRatio('.lu-msg-user-text'), row: await gap('.lu-msg-row') }
+  const before = { model: await lineRatio('.pny-msg-model-text'), user: await lineRatio('.pny-msg-user-text'), row: await gap('.pny-msg-row') }
 
   await page.getByTestId('chat-look-button').click()
   const slider = page.getByTestId('chat-look-panel').getByRole('slider', { name: 'Line spacing' })
   // One step from the default: nothing jumps, the gaps match the classes they replace.
   await slider.focus()
   await page.keyboard.press('ArrowRight')
-  await expect(page.getByTestId('chat-look-chat')).toHaveClass(/lu-look-leading/)
-  expect(Math.abs((await gap('.lu-msg-row')) - before.row)).toBeLessThan(1)
+  await expect(page.getByTestId('chat-look-chat')).toHaveClass(/pny-look-leading/)
+  expect(Math.abs((await gap('.pny-msg-row')) - before.row)).toBeLessThan(1)
   // All the way up: every line and every gap opens.
   for (let i = 0; i < 20; i++) await page.keyboard.press('ArrowRight')
-  await expect.poll(() => lineRatio('.lu-msg-model-text')).toBeGreaterThan(before.model + 0.4)
-  expect(await lineRatio('.lu-msg-user-text')).toBeGreaterThan(before.user + 0.4)
-  expect(await gap('.lu-msg-row')).toBeGreaterThan(before.row * 1.25)
+  await expect.poll(() => lineRatio('.pny-msg-model-text')).toBeGreaterThan(before.model + 0.4)
+  expect(await lineRatio('.pny-msg-user-text')).toBeGreaterThan(before.user + 0.4)
+  expect(await gap('.pny-msg-row')).toBeGreaterThan(before.row * 1.25)
 
   // The Code transcript reads with the same spacing (prose, not code blocks).
   await page.keyboard.press('Escape')
   await expect(page.getByTestId('chat-look-code')).toHaveCount(0)
   await page.getByRole('button', { name: 'Code', exact: true }).first().click()
   const code = page.getByTestId('chat-look-code')
-  await expect(code).toHaveClass(/lu-look-leading/)
-  expect(await code.evaluate((el) => getComputedStyle(el).getPropertyValue('--lu-look-leading'))).toBe('2.2')
+  await expect(code).toHaveClass(/pny-look-leading/)
+  expect(await code.evaluate((el) => getComputedStyle(el).getPropertyValue('--pny-look-leading'))).toBe('2.2')
 })

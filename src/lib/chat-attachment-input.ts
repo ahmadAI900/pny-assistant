@@ -20,7 +20,7 @@ export interface ChatImageEntry {
   number: number
   name: string
   mimeType: string
-  /** Inline base64 or an lu-attachment:v1 reference (lib/chat-attachments). */
+  /** Inline base64 or an pny-attachment:v1 reference (lib/chat-attachments). */
   data: string
 }
 
@@ -108,7 +108,7 @@ export function pickAttachment(ref: string, entries: readonly ChatImageEntry[]):
  *  content id) keeps two chats' "image.png" apart. */
 export function stagedAttachmentName(entry: ChatImageEntry, tag: string): string {
   const clean = entry.name.replace(/[^\w.-]+/g, '_').replace(/^\.+/, '') || 'image.png'
-  return `lu-chat-${tag.replace(/\W+/g, '').slice(0, 12)}-${clean}`
+  return `pny-chat-${tag.replace(/\W+/g, '').slice(0, 12)}-${clean}`
 }
 
 /** The line over the composer when the model cannot see the attached picture. */

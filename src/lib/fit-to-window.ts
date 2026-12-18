@@ -5,7 +5,7 @@
  * Compaction and the mechanical trim run before this, in every path. Neither
  * promised the result fits: compaction keeps the newest turns whole and needs
  * enough of them to summarise, the trim always keeps the newest four. A chat of
- * a few very long turns stayed over the window, and nothing checked. On LU's
+ * a few very long turns stayed over the window, and nothing checked. On PNY's
  * own engine that is a 400 the paths explain; on Ollama it is silent: Ollama
  * cuts the start of the prompt and the model answers a conversation it never
  * saw whole, or, as David saw with a local 27B in Agent mode, not at all.

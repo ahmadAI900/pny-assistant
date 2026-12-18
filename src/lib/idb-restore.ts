@@ -4,7 +4,7 @@
  * A user, 2.6.5, Discord #general 18.08.: "has anyone lost their
  * chats after a restart??", then "My code chats are vaporised".
  *
- * LU keeps chat-conversations and locally-uncensored-memory in IndexedDB
+ * PNY keeps chat-conversations and pny-assistant-memory in IndexedDB
  * (2.5.0, the 5 MB localStorage cap could not hold a real history) and every
  * other store in localStorage. Those are different storage layers with
  * different lifetimes: a hard process kill mid write, which is what a self
@@ -51,7 +51,7 @@ export function idbKeysToRestore(
  * refuses every write would otherwise restore, reload, find nothing, and go
  * round again forever.
  */
-export const IDB_RESTORE_ONCE_KEY = 'lu-idb-restored'
+export const IDB_RESTORE_ONCE_KEY = 'pny-idb-restored'
 
 export function mayReloadForIdbRestore(session: Pick<Storage, 'getItem' | 'setItem'> | null): boolean {
   if (!session) return false
@@ -123,8 +123,8 @@ export function mergeRecordLists(live: readonly unknown[], backup: readonly unkn
 /** Where each store keeps its records inside the persisted `state`. */
 const RECORD_LISTS: Record<string, string> = {
   'chat-conversations': 'conversations',
-  'locally-uncensored-memory': 'entries',
-  'lu-mobile-remote': 'chats',
+  'pny-assistant-memory': 'entries',
+  'pny-mobile-remote': 'chats',
 }
 
 /**

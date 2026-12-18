@@ -3,7 +3,7 @@
  * of the phone shell for everything that leaves the app.
  *
  * Inside the native app there is exactly one way: the bridge of the plugin
- * lu-native (`open_external`: UIApplication.open on iOS, an Intent
+ * pny-native (`open_external`: UIApplication.open on iOS, an Intent
  * ACTION_VIEW on Android). It is the way the rows of About take, and it is
  * the one that was seen working on both systems.
  *

@@ -30,7 +30,7 @@ const world = vi.hoisted(() => ({
   starts: [] as string[],
   startGate: null as Promise<void> | null,
   startFails: null as string | null,
-  props: { lu: { thinking: true } } as unknown,
+  props: { pny: { thinking: true } } as unknown,
   propsAsked: 0,
   activate: vi.fn(async (_name: string) => true),
   announce: vi.fn(),
@@ -38,7 +38,7 @@ const world = vi.hoisted(() => ({
 
 vi.mock('../capabilities', async (orig) => ({ ...((await orig()) as object), singleModelSlot: () => world.phone }))
 vi.mock('../logger', () => ({ log: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() } }))
-vi.mock('../../api/lu-engine-switch', () => ({ announceLuEngineStartFailure: (...a: unknown[]) => world.announce(...a) }))
+vi.mock('../../api/pny-engine-switch', () => ({ announcePnyEngineStartFailure: (...a: unknown[]) => world.announce(...a) }))
 vi.mock('../../api/engine', () => ({
   activateBuiltinModel: (name: string) => world.activate(name),
   bundledEngineStatus: async () => world.status,
@@ -73,7 +73,7 @@ vi.mock('../../api/backend', async (orig) => ({
 }))
 
 import { ensureBuiltinEngineAlive } from '../../api/builtin-ensure'
-import { useLuEngineSwitchStore } from '../../stores/luEngineSwitchStore'
+import { usePnyEngineSwitchStore } from '../../stores/pnyEngineSwitchStore'
 import { useModelStore } from '../../stores/modelStore'
 import { useProviderStore } from '../../stores/providerStore'
 import { useSettingsStore } from '../../stores/settingsStore'
@@ -111,13 +111,13 @@ beforeEach(() => {
   world.starts = []
   world.startGate = null
   world.startFails = null
-  world.props = { lu: { thinking: true } }
+  world.props = { pny: { thinking: true } }
   world.propsAsked = 0
   world.activate.mockClear()
   world.activate.mockImplementation(async () => true)
   world.announce.mockClear()
   __resetEngineViewForTests()
-  useLuEngineSwitchStore.getState().dismiss()
+  usePnyEngineSwitchStore.getState().dismiss()
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'local' } })
   useModelStore.setState({ models: [], activeModel: QWEN, isModelLoading: false })
   managedSlot()
@@ -141,7 +141,7 @@ describe('engineViewFrom: every source in one answer', () => {
     expect(engineViewFrom(base)).toEqual({ state: 'ready', note: null, loadedModel: 'Qwen3-0.6B-Q4_K_M' })
   })
   it('is none for a model that does not run on the engine, and still says what is loaded', () => {
-    expect(engineViewFrom({ ...base, activeIsEngine: false, activeModel: 'lu-cloud::x' })).toEqual({ state: 'none', note: null, loadedModel: 'Qwen3-0.6B-Q4_K_M' })
+    expect(engineViewFrom({ ...base, activeIsEngine: false, activeModel: 'pny-cloud::x' })).toEqual({ state: 'none', note: null, loadedModel: 'Qwen3-0.6B-Q4_K_M' })
   })
   it('is loading while a load ahead or a swap runs, and hides an old error meanwhile', () => {
     expect(engineViewFrom({ ...base, loadedName: null, preloading: true, errorNote: 'old' })).toEqual({ state: 'loading', note: null, loadedModel: null })
@@ -169,7 +169,7 @@ describe('engineViewFrom: every source in one answer', () => {
 describe('isEngineModel', () => {
   it('is true only for a row of the managed built-in slot', () => {
     expect(isEngineModel(QWEN)).toBe(true)
-    expect(isEngineModel('lu-cloud::x')).toBe(false)
+    expect(isEngineModel('pny-cloud::x')).toBe(false)
     expect(isEngineModel('plain')).toBe(false)
     expect(isEngineModel(null)).toBe(false)
     managedSlot(false)
@@ -264,7 +264,7 @@ describe('a phone loads the chosen model ahead', () => {
     useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud' } })
     expect(await preloadChatModel('chat-open')).toBe('not-eligible')
     useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'local' } })
-    useModelStore.setState({ activeModel: 'lu-cloud::zai-org/GLM-5.3' })
+    useModelStore.setState({ activeModel: 'pny-cloud::zai-org/GLM-5.3' })
     expect(await preloadChatModel('chat-open')).toBe('not-eligible')
     useModelStore.setState({ activeModel: null })
     expect(await preloadChatModel('chat-open')).toBe('not-eligible')
@@ -363,13 +363,13 @@ describe('the thinking switch of the engine lands on its own row', () => {
   const rows = () => [
     { name: QWEN, provider: 'openai' as const, providerName: 'LU Engine', type: 'text' as const },
     { name: GEMMA, provider: 'openai' as const, providerName: 'LU Engine', type: 'text' as const },
-    { name: 'lu-cloud::x', provider: 'lu-cloud' as const, providerName: 'LU Cloud', type: 'text' as const },
+    { name: 'pny-cloud::x', provider: 'pny-cloud' as const, providerName: 'LU Cloud', type: 'text' as const },
   ]
-  it('reads lu.thinking, and nothing from a server without that block', () => {
-    expect(thinkingFromProps({ lu: { thinking: true, chat_format: 'chatml' } })).toBe(true)
-    expect(thinkingFromProps({ lu: { thinking: false } })).toBe(false)
+  it('reads pny.thinking, and nothing from a server without that block', () => {
+    expect(thinkingFromProps({ pny: { thinking: true, chat_format: 'chatml' } })).toBe(true)
+    expect(thinkingFromProps({ pny: { thinking: false } })).toBe(false)
     expect(thinkingFromProps({ default_generation_settings: { n_ctx: 4096 } })).toBeNull()
-    expect(thinkingFromProps({ lu: { thinking: 'yes' } })).toBeNull()
+    expect(thinkingFromProps({ pny: { thinking: 'yes' } })).toBeNull()
     expect(thinkingFromProps(null)).toBeNull()
   })
   it('true shows the switch, false hides it, an unknown row keeps its guess', () => {
@@ -391,7 +391,7 @@ describe('the thinking switch of the engine lands on its own row', () => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- as above
     useModelStore.setState({ models: rows() as any, activeModel: GEMMA })
     world.status = { running: true, healthy: true, model_path: '/data/models/Gemma-4-E2B-Q4_K_M.gguf' }
-    world.props = { lu: { thinking: true } }
+    world.props = { pny: { thinking: true } }
     await refreshEngineView()
     await vi.waitFor(() => expect(__engineFactsForTests().thinking).toEqual({ 'Gemma-4-E2B-Q4_K_M': true }))
     const row = useModelStore.getState().models.find((m) => m.name === GEMMA) as { thinkMode?: string }
@@ -401,7 +401,7 @@ describe('the thinking switch of the engine lands on its own row', () => {
     await refreshEngineView()
     expect(world.propsAsked).toBe(asked)
   })
-  it('a desktop llama-server has no lu block and no row is touched', async () => {
+  it('a desktop llama-server has no pny block and no row is touched', async () => {
     const list = rows()
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- as above
     useModelStore.setState({ models: list as any })

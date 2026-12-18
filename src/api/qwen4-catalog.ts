@@ -16,7 +16,7 @@
  *
  * Why bartowski: every quant is one file, and the repository carries its own
  * vision projector. unsloth/Qwen4-35B-A3B-GGUF splits each quant into two
- * parts, and LU fetches no projector for a split set, so Qwen 4 would lose its
+ * parts, and PNY fetches no projector for a split set, so Qwen 4 would lose its
  * image input there. Left out: the split quants (Q6_K_L, Q8_0, bf16), the
  * imatrix file, and the separate MTP draft file (the LU Engine starts no
  * draft model). Not listed: orcarouter/Qwen4-35B-A3B-abliterated-GGUF, which

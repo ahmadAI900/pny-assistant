@@ -47,8 +47,8 @@ describe('mobile page › the shell is a whole HTML document', () => {
     // The assembler fills these in; a shell that lost one would ship a page
     // with no stylesheet or no script, and src-tauri/build.rs stops the build
     // over exactly that.
-    expect(HTML).toContain('/*@@LU_STYLES@@*/')
-    expect(HTML).toContain('//@@LU_SCRIPT@@')
+    expect(HTML).toContain('/*@@PNY_STYLES@@*/')
+    expect(HTML).toContain('//@@PNY_SCRIPT@@')
   })
 
   it('contains <html>, <head>, <body>, </html>', () => {
@@ -77,9 +77,9 @@ describe('mobile page › the shell is a whole HTML document', () => {
     // both stay a neutral "AI Terminal".
     expect(HTML).toContain('<title>AI Terminal</title>')
     expect(HTML).toContain('name="apple-mobile-web-app-title" content="AI Terminal"')
-    expect(HTML).not.toContain('<title>LU</title>')
+    expect(HTML).not.toContain('<title>PNY</title>')
     expect(HTML).not.toContain('LUncensored')
-    expect(HTML).not.toContain('Locally Uncensored')
+    expect(HTML).not.toContain('PNY Assistant')
   })
 })
 
@@ -102,7 +102,7 @@ describe('mobile page › no third-party requests (Bug #5)', () => {
     ] as const) {
       // Data and blob URLs are fine — thumbnails and the QR code use them.
       // The one exception is a link the user taps, never a request: the
-      // download page of the LU app in the hint at the top (client.js).
+      // download page of the PNY app in the hint at the top (client.js).
       const external = (src.match(/https?:\/\/[^\s"'()]+/g) ?? []).filter((u) => !(name === 'client.js' && APP_LINKS.includes(u)))
       expect(external, `${name} names an external host`).toEqual([])
     }
@@ -118,8 +118,8 @@ describe('mobile page › no third-party requests (Bug #5)', () => {
  * ── 01.09.2026: der Pin wurde umgedreht ──
  *
  * Bis hierher stand an dieser Stelle `expect(JS).toContain(
- * '/LU-monogram-white.png')` — der Pfad WOERTLICH gefordert. Das war die
- * Falle: die Desktop-App war mit 0b9c0f66 komplett auf `public/LU-monogram.svg`
+ * '/PNY-monogram-white.png')` — der Pfad WOERTLICH gefordert. Das war die
+ * Falle: die Desktop-App war mit 0b9c0f66 komplett auf `public/PNY-monogram.svg`
  * umgestellt und durch `kein-raster-als-hauszeichen.test.ts` verriegelt, und
  * diese Zeile hielt den Mobile-Client als letzte Stelle beim 512px-Raster
  * fest. Wer ihn umgestellt haette, waere hier rot geworden.
@@ -128,16 +128,16 @@ describe('mobile page › no third-party requests (Bug #5)', () => {
  * dorthin ist ein <symbol> in index.html plus vier <use>: der Remote-Server
  * liefert keine Datei aus mobile-client/ aus — er baut EINE Seite und hielt
  * daneben genau eine Bildroute, die seit KF-33 auch weg ist, weil sie
- * niemand mehr rief. Ein <img src="/LU-monogram.svg"> waere also ein 404.
+ * niemand mehr rief. Ein <img src="/PNY-monogram.svg"> waere also ein 404.
  */
-describe('mobile page › LU branding assets', () => {
+describe('mobile page › PNY branding assets', () => {
   // Kommentare raus — die Begruendungen NENNEN den alten Rasterpfad.
   const JS_CODE = codeOnly(JS)
   const HTML_CODE = codeOnly(HTML)
 
   it('das Zeichen liegt EINMAL im Dokument, als <symbol>', () => {
-    expect(HTML_CODE).toContain('<symbol id="lu-monogram"')
-    expect(HTML_CODE.match(/<symbol id="lu-monogram"/g)).toHaveLength(1)
+    expect(HTML_CODE).toContain('<symbol id="pny-monogram"')
+    expect(HTML_CODE.match(/<symbol id="pny-monogram"/g)).toHaveLength(1)
     // Und der Traeger ist wirklich ein Traeger, kein sichtbares Bild.
     expect(HTML_CODE).toContain('class="svg-sprite"')
     expect(CSS).toContain('.svg-sprite{')
@@ -164,12 +164,12 @@ describe('mobile page › LU branding assets', () => {
       // Die Groessenregel bleibt, wo sie war — nur der Traeger ist jetzt <svg>.
       expect(CSS).toContain(`.${m}{`)
     }
-    expect(JS_CODE.match(/<use href="#lu-monogram"\/>/g)).toHaveLength(1)
+    expect(JS_CODE.match(/<use href="#pny-monogram"\/>/g)).toHaveLength(1)
     expect(JS_CODE.match(/monogram\('/g)).toHaveLength(4)
   })
 
-  it('the in-page wordmark is LU', () => {
-    expect(JS).toContain('class="auth-logo">LU<')
+  it('the in-page wordmark is PNY Assistant', () => {
+    expect(JS).toContain('class="auth-logo">PNY Assistant<')
   })
 })
 
@@ -186,7 +186,7 @@ describe('mobile page › feature markers', () => {
   it('has _newChat handler for Chat + Codex', () => {
     expect(JS).toContain('_newChat')
     expect(JS).toContain("'codex'")
-    expect(JS).toContain("'lu'")
+    expect(JS).toContain("'pny'")
   })
 
   it('exposes _openModelPicker and _openPluginsPicker', () => {

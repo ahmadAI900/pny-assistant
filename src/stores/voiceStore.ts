@@ -169,7 +169,7 @@ export const DEFAULT_TTS_MODE: TtsMode = "pocket";
 export const VOICE_STORE_VERSION = 1;
 
 /**
- * Settings saved by an older LU, brought to this version.
+ * Settings saved by an older PNY, brought to this version.
  *
  * Before 3.1.4 every install stored ttsMode "piper", because that was the
  * default and the whole engine choice is saved (GitHub #58). A stored "piper"
@@ -293,7 +293,7 @@ export const useVoiceStore = create<VoiceState>()(
         }),
     }),
     {
-      name: "locally-uncensored-voice",
+      name: "pny-assistant-voice",
       storage: safeJSONStorage(),
       version: VOICE_STORE_VERSION,
       migrate: (persisted, version) => migrateVoiceSettings(persisted, version) as VoiceState,

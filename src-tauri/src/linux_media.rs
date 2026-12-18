@@ -1,15 +1,15 @@
 //! The microphone in the Linux web view.
 //!
 //! GitHub #162 (KDE Wayland, AppImage): every voice session failed at once
-//! with "LU is not allowed to use the microphone", while other apps recorded
+//! with "PNY is not allowed to use the microphone", while other apps recorded
 //! from the same PipeWire source. The web view is WebKitGTK, and WebKitGTK
 //! turns down every request for a camera or a microphone that the app does not
 //! answer itself (the `permission-request` signal; neither Tauri nor wry
 //! answers it). Desktop Linux has no system question for an unsandboxed app,
 //! so nobody else ever would.
 //!
-//! LU answers it here, narrowly: a request for audio alone, from LU's own page.
-//! A camera, a screen share or any page that is not LU's is still refused, as
+//! PNY answers it here, narrowly: a request for audio alone, from PNY's own page.
+//! A camera, a screen share or any page that is not PNY's is still refused, as
 //! WebKitGTK would have done. Windows and macOS ask the user through their own
 //! privacy settings and never reach this file.
 //!
@@ -34,8 +34,8 @@ use webkit2gtk::{
 };
 use webkit2gtk::glib::prelude::Cast;
 
-/// Origins of LU's own page in a release and in a dev run (tauri.conf.json).
-fn is_lu_page(uri: &str) -> bool {
+/// Origins of PNY's own page in a release and in a dev run (tauri.conf.json).
+fn is_pny_page(uri: &str) -> bool {
     let uri = uri.to_ascii_lowercase();
     uri.starts_with("tauri://localhost/")
         || uri == "tauri://localhost"
@@ -43,10 +43,10 @@ fn is_lu_page(uri: &str) -> bool {
         || uri.starts_with("http://localhost:5273/")
 }
 
-/// The decision, without GTK: allow a microphone request from LU's own page,
+/// The decision, without GTK: allow a microphone request from PNY's own page,
 /// refuse anything that also wants a camera.
 pub(crate) fn allows(uri: Option<&str>, audio: bool, video: bool) -> bool {
-    audio && !video && uri.is_some_and(is_lu_page)
+    audio && !video && uri.is_some_and(is_pny_page)
 }
 
 /// Switches media capture on in `view` and answers its microphone requests
@@ -79,7 +79,7 @@ mod tests {
     use super::allows;
 
     #[test]
-    fn lu_page_gets_the_microphone_and_nothing_else_does() {
+    fn pny_page_gets_the_microphone_and_nothing_else_does() {
         for page in ["tauri://localhost/", "tauri://localhost/voice", "http://tauri.localhost/", "http://localhost:5273/"] {
             assert!(allows(Some(page), true, false), "{page}");
             assert!(!allows(Some(page), true, true), "camera with it: {page}");

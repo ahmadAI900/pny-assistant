@@ -45,7 +45,7 @@ export function isLanOpenAiBackend(entryId?: string | null): boolean {
  * bezahlt?
  *
  * Nur fuer den `openai`-Steckplatz eine echte Frage. `ollama` und `lmstudio`
- * sind ohnehin lokal und stehen gar nicht erst auf der Bezahlliste, `lu-cloud`
+ * sind ohnehin lokal und stehen gar nicht erst auf der Bezahlliste, `pny-cloud`
  * und `anthropic` sind immer fern. Die Antwort darf NICHT ohne den
  * Anbieternamen gegeben werden: ein eigener Server im `openai`-Steckplatz
  * macht eine Sendung an LU Cloud nicht kostenlos.

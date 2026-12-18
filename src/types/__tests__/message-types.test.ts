@@ -87,7 +87,7 @@ describe('Message interface — field support', () => {
 
 describe('Conversation interface', () => {
   it('supports all 4 chat modes', () => {
-    const modes: Conversation['mode'][] = ['lu', 'codex', 'openclaw', 'remote']
+    const modes: Conversation['mode'][] = ['pny', 'codex', 'openclaw', 'remote']
     for (const mode of modes) {
       const c: Conversation = {
         id: `conv-${mode}`, title: 'Test', messages: [],
@@ -128,7 +128,7 @@ describe('Message type source integrity', () => {
   })
 
   it('Conversation has mode with all 4 options', () => {
-    expect(src).toContain("'lu'")
+    expect(src).toContain("'pny'")
     expect(src).toContain("'codex'")
     expect(src).toContain("'openclaw'")
     expect(src).toContain("'remote'")

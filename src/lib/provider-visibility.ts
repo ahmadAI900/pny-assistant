@@ -25,7 +25,7 @@ export interface ProviderVisibilityConfig {
 
 /** Providers whose models never show in local mode, and are the only ones that
  *  show in cloud mode. */
-const CLOUD_ONLY_IDS = ['lu-cloud']
+const CLOUD_ONLY_IDS = ['pny-cloud']
 
 /**
  * The rows the providers list renders, in store order: everything enabled,

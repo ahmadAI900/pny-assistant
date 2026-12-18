@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Remote-Access smoke harness — talks to the LU desktop app's local
+ * Remote-Access smoke harness — talks to the PNY desktop app's local
  * remote server (the same one the mobile page uses). Lets us exercise
  * the file/agent endpoints from a Node script so we can reproduce + fix
  * Remote bugs without burning the user's time on phone clicks.
  *
  * Bootstrap (one-time per session):
- *   1. Launch the LU desktop exe.
+ *   1. Launch the PNY desktop exe.
  *   2. Open Remote drawer → click "LAN" → click Dispatch on a chat → pick a folder.
  *   3. The drawer shows a URL like `http://192.168.1.42:8765` and a 6-digit code.
  *   4. Run this script with both:
@@ -185,11 +185,11 @@ async function main() {
   console.log('\n— file_search —')
   await agentTool(base, token, chatId, 'file_write', {
     path: 'remote-smoke/grepme.txt',
-    content: 'GREP_MARKER_LU_REMOTE_SMOKE\nsecond line\n',
+    content: 'GREP_MARKER_PNY_REMOTE_SMOKE\nsecond line\n',
   })
   const searchRes = await agentTool(base, token, chatId, 'file_search', {
     path: 'remote-smoke',
-    query: 'GREP_MARKER_LU_REMOTE_SMOKE',
+    query: 'GREP_MARKER_PNY_REMOTE_SMOKE',
   })
   check('file_search returns results array',
     Array.isArray(searchRes?.results),

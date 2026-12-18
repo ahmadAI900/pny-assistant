@@ -4,9 +4,9 @@
  * The one source for these on the phone. The desktop listens to
  * `beforeunload` and to a tray event; neither comes reliably on a handheld,
  * so the shell goes by visibilitychange and pagehide, by the events of the
- * plugin lu-native (app-background, app-foreground, memory-warning, taken in
- * through platform/bridge.ts) and by the DOM events lu:background,
- * lu:foreground and lu:memory-warning (platform/contract.ts), which a test
+ * plugin pny-native (app-background, app-foreground, memory-warning, taken in
+ * through platform/bridge.ts) and by the DOM events pny:background,
+ * pny:foreground and pny:memory-warning (platform/contract.ts), which a test
  * or an older native layer can dispatch.
  *
  * Measured in the iOS simulator: about 3 s after leaving the screen the
@@ -88,7 +88,7 @@ export function installLifecycle(): void {
   window.addEventListener(NATIVE_EVENTS.background, emitBackground)
   window.addEventListener(NATIVE_EVENTS.foreground, emitForeground)
   window.addEventListener(NATIVE_EVENTS.memoryWarning, emitMemoryWarning)
-  // The plugin lu-native reports pause and resume as Tauri events, earlier
+  // The plugin pny-native reports pause and resume as Tauri events, earlier
   // and more reliably than the WebView. A departure that both report is one
   // departure: emitBackground and emitForeground swallow the second call.
   void onBridgeEvent(BRIDGE_EVENTS.background, emitBackground)

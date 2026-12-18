@@ -71,7 +71,7 @@ import {
   freeMemory,
   checkComfyConnection,
   abandonPrompt,
-  sweepOrphanedLuJobs,
+  sweepOrphanedPnyJobs,
   extractComfyOutputFiles,
   getImageUrl,
   classifyModel,
@@ -107,7 +107,7 @@ import { lmsTtlArg } from '../lib/idle-unload'
  * every render, including renders on a ComfyUI started with `--cpu`, which
  * holds no VRAM at all. Same reply `cpuRenderFacts` reads, asked separately so
  * this decision never disturbs the cached facts the failure notices use, and
- * so a missing reply (web build, ComfyUI never started by LU) answers `false`
+ * so a missing reply (web build, ComfyUI never started by PNY) answers `false`
  * and leaves the hand-off exactly as it was.
  */
 async function comfyRendersOnCpu(): Promise<boolean> {
@@ -183,7 +183,7 @@ export interface HandoffEventDetail {
 // unavailable, so we guard creation and swallow any failure. The orchestrator
 // must keep working with or without a UI listening.
 
-export const HANDOFF_EVENT = 'lu-vram-handoff'
+export const HANDOFF_EVENT = 'pny-vram-handoff'
 
 let _channel: EventTarget | null = null
 function getChannel(): EventTarget | null {
@@ -363,7 +363,7 @@ export function decideUnload(input: DecideUnloadInput): DecideUnloadResult {
     // user sees the verbatim ComfyUI error and can switch to 'always'.
     return { unload: false, reason: 'auto: unknown footprint or system VRAM, not unloading on a guess' }
   }
-  // 3.1.4: the card is not LU's alone. What other programs hold counts,
+  // 3.1.4: the card is not PNY's alone. What other programs hold counts,
   // or two models that fit on paper fill a card a video is playing on.
   const othersGB = input.heldByOthersGB != null && input.heldByOthersGB > 0 ? input.heldByOthersGB : 0
   const others = othersGB > 0 ? ` + other programs ${othersGB.toFixed(1)}GB` : ''
@@ -381,8 +381,8 @@ export function decideUnload(input: DecideUnloadInput): DecideUnloadResult {
 }
 
 /**
- * What programs that are not LU's hold on the card, in GB: everything in use
- * minus the chat models LU knows of and minus what ComfyUI holds. Null when
+ * What programs that are not PNY's hold on the card, in GB: everything in use
+ * minus the chat models PNY knows of and minus what ComfyUI holds. Null when
  * the card was not measured. Never negative: sizes of chat models are
  * estimates, and an estimate that is too high must read as "nothing known
  * about others", which is the rule before 3.1.4.
@@ -656,7 +656,7 @@ let _inFlight: Promise<unknown> = Promise.resolve()
 // also clear the ComfyUI queue, not just /interrupt, so a queued item can't
 // start after the running one is interrupted. runHandoff's finally still
 // restores the text model into VRAM exactly as before.
-const CANCELLED = '__lu_cancelled__' as const
+const CANCELLED = '__pny_cancelled__' as const
 
 let _genCancelRequested = false
 let _cancelNotify: (() => void) | null = null
@@ -874,7 +874,7 @@ export interface VramHandoffArgs {
   frames?: number
   fps?: number
   // Desired clip length in seconds. Preferred over raw frames for the agent —
-  // LU converts it to frames/fps per model (honoring the duration even when a
+  // PNY converts it to frames/fps per model (honoring the duration even when a
   // model like SVD caps the frame count).
   seconds?: number
   [k: string]: unknown
@@ -1177,7 +1177,7 @@ async function runHandoff(
   let willUnload = false
   let willUnloadLms = false
   let willUnloadBundled = false
-  // R14 Nebenbefund 1: a ComfyUI LU started with `--cpu` never touches the
+  // R14 Nebenbefund 1: a ComfyUI PNY started with `--cpu` never touches the
   // card, so there is no VRAM to hand over. Evicting the chat engine for it
   // buys nothing and costs a full cold reload after every picture. Asked once
   // per generation, and only when there is something that WOULD be evicted.
@@ -1206,10 +1206,10 @@ async function runHandoff(
         mode,
         heldByOthersGB: await othersOnCardGB(residentBytes),
       })
-      // Two cards, one per service (3.0.8, A2): the chat engine LU starts
+      // Two cards, one per service (3.0.8, A2): the chat engine PNY starts
       // (LU Engine, Ollama) is pinned to another card than ComfyUI, so taking
       // it off its card frees nothing the render can use and only costs the
-      // chat its model. LM Studio picks its card itself, LU cannot pin it, so
+      // chat its model. LM Studio picks its card itself, PNY cannot pin it, so
       // it keeps the old rule.
       const apart = chatAndComfyApart()
       willUnload = decision.unload && !!textModel && !apart
@@ -1358,11 +1358,11 @@ async function runHandoff(
       return 'Error: ComfyUI did not start within 90s. Start it from the Create tab and try again.'
     }
 
-    // A dead LU session cannot cancel its render, so clean its leftovers out
+    // A dead PNY session cannot cancel its render, so clean its leftovers out
     // of the queue BEFORE we submit ours (G19-3): otherwise our job waits
     // behind an ownerless render burning the GPU (R32 sat at position 4).
     // Best effort and cheap (one GET /queue when nothing is stale).
-    await sweepOrphanedLuJobs(CLIENT_ID)
+    await sweepOrphanedPnyJobs(CLIENT_ID)
 
     emitHandoff('generating', { kind, detail: targetModel })
 
@@ -1532,7 +1532,7 @@ async function generateImage(
     // A44 (Discord, 19.11.2026): an image from Chat or Agent ran on these
     // defaults while Create ran on the Steps, CFG, sampler and scheduler the
     // user set there, so the same model (and the same own workflow, whose
-    // steps and cfg LU fills in) gave two different results. When Create has
+    // steps and cfg PNY fills in) gave two different results. When Create has
     // this very model picked, its values are the user's values for it and the
     // chat run takes them. A value the call names itself still wins.
     const { useCreateStore } = await import('../stores/createStore')
@@ -1614,7 +1614,7 @@ async function generateImage(
     // GH #192 part 3, C29: a workflow the user assigned to this model runs in
     // the chat as it does in Create (useCreate), with the values set under
     // "Workflow parameters"; one whose loader does not fit the model is set
-    // aside the same way. Before, the chat always built LU's own graph, so a
+    // aside the same way. Before, the chat always built PNY's own graph, so a
     // model that only runs with its own workflow could not be used here.
     const own = await ownWorkflowFor(model, type, listed?.source)
     const workflow = own
@@ -1644,7 +1644,7 @@ async function generateImage(
 /**
  * The workflow the user assigned to `model` (workflowStore), when its loader
  * fits the model (lib/own-workflow-fit, the same check as Create), with the
- * values the user set under "Workflow parameters". Null: LU builds the graph.
+ * values the user set under "Workflow parameters". Null: PNY builds the graph.
  */
 export async function ownWorkflowFor(model: string, type: ModelType, source?: ComfyModelSource) {
   const { useWorkflowStore } = await import('../stores/workflowStore')
@@ -1871,7 +1871,7 @@ async function generateVideo(
 let _cpuRenderFacts: CpuRenderFacts | null = null
 
 /**
- * Which device LU's ComfyUI is actually on, for the failure messages.
+ * Which device PNY's ComfyUI is actually on, for the failure messages.
  *
  * Asked only when a render is about to fail, so a healthy render never pays for
  * the call. `null` on any error and on the web build, where the notice simply
@@ -2078,7 +2078,7 @@ async function pollAndExtract(promptId: string, prompt: string, kindLabel: strin
 
 // ── Small helpers ─────────────────────────────────────────────────
 
-/** Whether LU's ComfyUI process is gone, and the line it died with: the
+/** Whether PNY's ComfyUI process is gone, and the line it died with: the
  *  last fatal or error line of its output (comfyui_last_output). Null when
  *  that cannot be asked (web build, a ComfyUI the user started himself). */
 async function comfyCrash(): Promise<{ exited: boolean; line: string | null } | null> {
@@ -2127,10 +2127,10 @@ export function comfyErrorHint(
   // FramePack wrapper version mismatch (2026-06-11, RTX 3060): the
   // installed ComfyUI-FramePackWrapper's LoadFramePackModel produces a
   // HyVideoModel its OWN FramePackSampler can't consume. Upstream custom-node
-  // bug — independent of LU's workflow (which now loads without OOM).
+  // bug — independent of PNY's workflow (which now loads without OOM).
   if ((nodeType === 'FramePackSampler' || /framepack/i.test(nodeType ?? '')) &&
       m.includes('hyvideomodel') && m.includes('diffusion_model')) {
-    return 'This is a bug in the installed ComfyUI-FramePackWrapper custom node (its model loader and sampler are out of sync), not in LU. Update the node from ComfyUI Manager (search "FramePack"), or pick a different image-to-video model (SVD works on 12 GB; Wan 2.2 5B is the recommended higher-quality option).'
+    return 'This is a bug in the installed ComfyUI-FramePackWrapper custom node (its model loader and sampler are out of sync), not in PNY. Update the node from ComfyUI Manager (search "FramePack"), or pick a different image-to-video model (SVD works on 12 GB; Wan 2.2 5B is the recommended higher-quality option).'
   }
   // An AMD card the ROCm wheels have no kernels for (Runde 12). The install
   // succeeded, torch imported, HIP enumerated the device, and the FIRST kernel
@@ -2143,7 +2143,7 @@ export function comfyErrorHint(
   if (m.includes('invalid device function') ||
       m.includes('hiperrornobinaryforgpu') ||
       m.includes('tensilelibrary')) {
-    return 'Your AMD card was found and used, but the ROCm build of PyTorch in this ComfyUI environment carries no compute kernels for this particular chip, so the first step of the render had nothing to run. Rebuilding the environment installs the same wheels and will not change this. Set Settings → Hardware → ComfyUI GPU to Force CPU to render on the processor instead: much slower, but it completes. Running ComfyUI with HSA_OVERRIDE_GFX_VERSION=10.3.0 is the community workaround for RDNA 2 cards; it is not supported by AMD and LU does not set it for you.'
+    return 'Your AMD card was found and used, but the ROCm build of PyTorch in this ComfyUI environment carries no compute kernels for this particular chip, so the first step of the render had nothing to run. Rebuilding the environment installs the same wheels and will not change this. Set Settings → Hardware → ComfyUI GPU to Force CPU to render on the processor instead: much slower, but it completes. Running ComfyUI with HSA_OVERRIDE_GFX_VERSION=10.3.0 is the community workaround for RDNA 2 cards; it is not supported by AMD and PNY does not set it for you.'
   }
   // A12 (Discord 2026-09-02, RX 9070 XT): image generation
   // dies on `CUDA error: invalid argument / Search for 'hipErrorInvalidValue'`
@@ -2185,9 +2185,9 @@ export function comfyErrorHint(
   // Windows "paging file is too small" (os error 1455, GH #61):
   // ComfyUI couldn't commit enough memory while loading a node (often the text
   // encoder / CLIPLoader) because the OS ran out of RAM + pagefile. This is a
-  // Windows virtual-memory setting, not an LU bug — point the user at the fix.
+  // Windows virtual-memory setting, not an PNY bug — point the user at the fix.
   if (m.includes('paging file') || m.includes('os error 1455')) {
-    return 'Windows ran out of virtual memory while loading the model (its paging file is too small). This is a Windows setting, not an LU bug. Let Windows manage the page file, or raise it: Settings → System → About → Advanced system settings → Performance → Settings → Advanced → Virtual memory → Change, set a larger custom size, then reboot. Closing other heavy apps or picking a smaller model also helps.'
+    return 'Windows ran out of virtual memory while loading the model (its paging file is too small). This is a Windows setting, not an PNY bug. Let Windows manage the page file, or raise it: Settings → System → About → Advanced system settings → Performance → Settings → Advanced → Virtual memory → Change, set a larger custom size, then reboot. Closing other heavy apps or picking a smaller model also helps.'
   }
   return ''
 }
@@ -2411,7 +2411,7 @@ export async function resolveInputImage(ref: string): Promise<ResolvedInputImage
     url = getImageUrl(view.filename, view.subfolder, view.type)
   } else if (/^https?:\/\//i.test(ref)) {
     url = ref
-    name = 'lu_input.png'
+    name = 'pny_input.png'
   } else {
     name = ref.replace(/^.*[\\/]/, '')
     url = getImageUrl(name, '', 'output')
@@ -2449,7 +2449,7 @@ export async function resolveInputImage(ref: string): Promise<ResolvedInputImage
  * the app's localhost proxy, like every other ComfyUI read (D4, Discord
  * 07.11.2026): the plain `fetch` this used before is a cross-origin request
  * from the app's window, and against a ComfyUI that sends no CORS header for
- * it (one LU did not start, or started without `--enable-cors-header`) it
+ * it (one PNY did not start, or started without `--enable-cors-header`) it
  * ended as "Image generation failed: Failed to fetch" on every edit and every
  * start or reference image in the chat. A web address keeps the browser fetch.
  */
@@ -2742,7 +2742,7 @@ async function evictBody(options: EvictOptions = {}): Promise<RenderEviction> {
     return inherited ?? { ...EMPTY_EVICTION }
   }
 
-  // R14 Nebenbefund 1: a ComfyUI LU started with `--cpu` renders without ever
+  // R14 Nebenbefund 1: a ComfyUI PNY started with `--cpu` renders without ever
   // claiming the card, so the eager eviction above has nothing to make room
   // for. On the box this cost a full reload of the chat model after every
   // picture. An inherited haul still gets restored after this render.
@@ -2753,8 +2753,8 @@ async function evictBody(options: EvictOptions = {}): Promise<RenderEviction> {
 
   const result: RenderEviction = { ...EMPTY_EVICTION }
 
-  // Two cards, one per service (3.0.8, A2): what LU starts for the chat sits
-  // on another card than ComfyUI, so only LM Studio, whose card LU cannot
+  // Two cards, one per service (3.0.8, A2): what PNY starts for the chat sits
+  // on another card than ComfyUI, so only LM Studio, whose card PNY cannot
   // choose, still has to make room.
   if (chatAndComfyApart()) {
     try {
@@ -2896,7 +2896,7 @@ async function restoreParked(): Promise<void> {
   // spent 69 s to 75 s reading it back in before the first sampling step.
   //
   // Where that unload comes from: `/free {unload_models, free_memory}` is the
-  // only such call in LU, ComfyUI is started with no memory flags at all
+  // only such call in PNY, ComfyUI is started with no memory flags at all
   // (process.rs, `--cpu` and `--use-flash-attention` are the only conditional
   // ones), and smart memory is left on. So this line is the prime suspect, but
   // it only fires when a local chat backend was actually resident to evict,

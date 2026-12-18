@@ -2,7 +2,7 @@
  * W58 (Discord feature-requests, 23./25.11.2026): Animate with a size and a
  * length of one's own. ComfyUI's Wan nodes take width and height in steps of
  * 16 and the length in steps of 4 from 1 (ComfyUI 0.44 nodes_wan.py), and
- * made an off-grid value into another one without a word. LU now puts the
+ * made an off-grid value into another one without a word. PNY now puts the
  * run on the nearest valid value and says which.
  *
  * Run: npx vitest run src/lib/__tests__/animate-size-and-length-on-comfy-grid-w58.test.ts
@@ -36,7 +36,7 @@ beforeEach(() => {
 })
 
 describe('W58: Animate size and length on the grid ComfyUI takes', () => {
-  it('Wan and Hunyuan have a grid, families LU already snaps itself have none here', () => {
+  it('Wan and Hunyuan have a grid, families PNY already snaps itself have none here', () => {
     expect(comfyVideoGrid('wan')).toEqual(WAN)
     expect(comfyVideoGrid('hunyuan')).toEqual(WAN)
     expect(comfyVideoGrid('minimaxh3')).toBeNull()

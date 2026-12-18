@@ -26,6 +26,6 @@ export const useCharacterNames = create<CharacterNames>()(
           return { names: rest }
         }),
     }),
-    { name: 'lu-mobile-character-names', storage: safeJSONStorage() },
+    { name: 'pny-mobile-character-names', storage: safeJSONStorage() },
   ),
 )

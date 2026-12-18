@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * Discord, 15.10.2026: a reporter had a Wan 2.2 Animate workflow running in
- * ComfyUI and did not know LU can run his own workflows. The only way in was a
+ * ComfyUI and did not know PNY can run his own workflows. The only way in was a
  * bare icon. On Video, Animate and Motion Control the button now says what it
  * is for and opens the Workflows window.
  *

@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  *
  * GitHub wish #14 on the real Workflows view: a regular ComfyUI save that
- * uses node types ComfyUI does not know names them, offers the pack LU's own
+ * uses node types ComfyUI does not know names them, offers the pack PNY's own
  * registry knows for a type, and sends the rest to the Git link field. On the
  * Mac, which has no ComfyUI, nothing is offered.
  *
@@ -51,7 +51,7 @@ const { WorkflowsModal } = await import('../WorkflowsModal')
 const { useWorkflowStore } = await import('../../../stores/workflowStore')
 const { useUIStore } = await import('../../../stores/uiStore')
 
-/** The SDXL save with its SaveImage turned into VHS_VideoCombine (a pack LU
+/** The SDXL save with its SaveImage turned into VHS_VideoCombine (a pack PNY
  *  knows) and its KSampler into a type nobody lists. Both stay wired. */
 function withMissingNodes(): string {
   const ui = JSON.parse(fixture('sdxl-txt2img.ui.json'))
@@ -82,7 +82,7 @@ describe('Workflows view, missing node packs', () => {
     const panel = await screen.findByTestId('missing-node-packs')
     expect(panel.textContent).toContain('ComfyUI-VideoHelperSuite for VHS_VideoCombine')
     expect(panel.textContent).toContain('install only packs you trust')
-    expect(panel.textContent).toContain('LU does not know which pack brings this node: MysterySampler')
+    expect(panel.textContent).toContain('PNY does not know which pack brings this node: MysterySampler')
 
     fireEvent.click(screen.getByText('Install ComfyUI-VideoHelperSuite'))
     await screen.findByText(/Installed. Restart ComfyUI to load the new nodes/)

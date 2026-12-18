@@ -201,10 +201,10 @@ export function bericht(laufDir) {
     return `| ${nr} | ${titel} | ${status} | ${z.text.replace(/\|/g, '/')} | ${gezeigt} |`
   }
   const kopf = [
-    `# LU Mobile: Bericht ${meta.plattform ?? ''} ${basename(laufDir)}`,
+    `# PNY Mobile: Bericht ${meta.plattform ?? ''} ${basename(laufDir)}`,
     '',
     ersatz
-      ? `**${meta.selbsttest ? 'SELBSTTEST DES RAHMENS' : 'LAUF GEGEN ERSATZZIEL'}. Kein Abnahmebeleg fuer LU Mobile.** ${meta.hinweis ?? ''}`
+      ? `**${meta.selbsttest ? 'SELBSTTEST DES RAHMENS' : 'LAUF GEGEN ERSATZZIEL'}. Kein Abnahmebeleg fuer PNY Mobile.** ${meta.hinweis ?? ''}`
       : 'Gehoert zu `MOBILE-ZIEL.md`, Abschnitt 3. Ein Beleg ist ein Pfad zu Screenshot, Log oder Test.',
     '',
     `- Plattform: ${meta.plattform ?? 'unbekannt'}`,

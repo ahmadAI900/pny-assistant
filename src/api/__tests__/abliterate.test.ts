@@ -29,7 +29,7 @@ describe('numbers in the dialog', () => {
 })
 
 describe('the model list', () => {
-  it('carries where the original is and whether LU made the copy', async () => {
+  it('carries where the original is and whether PNY made the copy', async () => {
     const { bundledToAIModels } = await import('../engine')
     const [orig, copy, older] = bundledToAIModels([
       { name: 'Qwen2.5-0.5B-Instruct-Q8_0', path: '/m/a.gguf', size: 1, loaded: false, sourceRepo: 'Qwen/Qwen2.5-0.5B-Instruct', refusalsRemoved: false },

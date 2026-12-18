@@ -13,14 +13,14 @@ import { appModules, type AppWindow } from './support/ui'
  *  - B24: a LoRA picked on Video is off on Image and back on Video.
  *  - B48: "Improve my prompt" rewrites an Edit instruction as an instruction.
  * The stand-in records every graph posted to /prompt and answers /history
- * with as many pictures as the graph makes. LU_SHOTS=<folder> writes the
+ * with as many pictures as the graph makes. PNY_SHOTS=<folder> writes the
  * screenshots there.
  */
 
 const MODEL = 'juggernautXL.safetensors'
 const VIDEO = 'wan2.2_t2v_14B_fp8.safetensors'
 const LORAS = ['film_grain_xl.safetensors', 'wan22_motion_boost.safetensors']
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 const PNG = gradientPng(512, 384).toString('base64')
 
 type Posted = { prompt: Record<string, { class_type: string; inputs: Record<string, unknown> }> }

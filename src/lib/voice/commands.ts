@@ -1,6 +1,6 @@
 // Spoken yes, no, stop and wait, as the voice loop matches them.
 //
-// The voice loop decides (resources/voice_loop/lu_voice_loop/commands.py): it
+// The voice loop decides (resources/voice_loop/pny_voice_loop/commands.py): it
 // takes such an utterance out before the model hears it and tells the app.
 // The app still receives the transcript of every utterance, so it needs the
 // same answer to one question only: was this a command, or did the user ask

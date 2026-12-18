@@ -340,7 +340,7 @@ function TabMenu({ name, items }: { name: string; items: MenuItem[] }) {
           <div
             ref={sheet}
             style={place.style}
-            className={cn('lu-elevated lu-picker fixed z-[100] min-w-0 flex-col overflow-hidden', open ? 'flex' : 'hidden')}
+            className={cn('pny-elevated pny-picker fixed z-[100] min-w-0 flex-col overflow-hidden', open ? 'flex' : 'hidden')}
             data-hub-menu-sheet
           >
             <div
@@ -348,7 +348,7 @@ function TabMenu({ name, items }: { name: string; items: MenuItem[] }) {
               role="menu"
               aria-label={`More for ${name}`}
               onKeyDown={move}
-              className="lu-picker-list min-h-0 overflow-y-auto scrollbar-thin py-1"
+              className="pny-picker-list min-h-0 overflow-y-auto scrollbar-thin py-1"
               data-hub-menu-list
             >
               {items.map((item) => (
@@ -366,13 +366,13 @@ function TabMenu({ name, items }: { name: string; items: MenuItem[] }) {
                     e.preventDefault()
                     choose(item, e.currentTarget)
                   }}
-                  className="lu-picker-row min-w-[132px] cursor-pointer pr-2.5 outline-none focus-visible:bg-[var(--pk-hover)]"
+                  className="pny-picker-row min-w-[132px] cursor-pointer pr-2.5 outline-none focus-visible:bg-[var(--pk-hover)]"
                   {...{ [item.data]: '' }}
                 >
-                  <span className="lu-picker-name">{item.label}</span>
+                  <span className="pny-picker-name">{item.label}</span>
                   {item.trailing && (
                     <>
-                      <span className="lu-picker-fill" />
+                      <span className="pny-picker-fill" />
                       <span className="inline-flex items-center [&_button]:p-0.5 [&_button]:text-current" data-hub-menu-part>{item.trailing}</span>
                     </>
                   )}

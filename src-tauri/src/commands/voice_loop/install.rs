@@ -60,7 +60,7 @@ fn packages_meter(done: u64, announced: u64, unpacking: bool) -> (u64, u64) {
 
 /// Bytes done, bytes in all and speed while pip downloads.
 ///
-/// pip's own count moves only where LU can read what the process took off the
+/// pip's own count moves only where PNY can read what the process took off the
 /// network (Windows, Linux). On macOS there is no such counter and the step
 /// stood at "0 B of 319.5 MB" for minutes while pip fetched (test app,
 /// 25.11.2026). pip writes each wheel into its cache as it comes in, so the
@@ -540,7 +540,7 @@ pub struct Requirements {
     pub models_bytes: u64,
     /// The voice the answers are spoken in.
     pub voice: String,
-    /// Every voice LU offers.
+    /// Every voice PNY offers.
     pub voices: Vec<VoiceChoice>,
     /// The other languages read-aloud can speak, with the chosen voice.
     pub languages: Vec<LanguageChoice>,
@@ -565,7 +565,7 @@ pub fn requirements(
     let all_models = ModelManifest::load(sidecar_dir)?;
     let python_manifest = PythonManifest::load(sidecar_dir)?;
     let lock = std::fs::read_to_string(requirements_path(sidecar_dir)).map_err(|e| {
-        format!("The voice loop file requirements.txt could not be read: {}. Reinstall LU to restore it.", os_error::io_english(&e))
+        format!("The voice loop file requirements.txt could not be read: {}. Reinstall PNY to restore it.", os_error::io_english(&e))
     })?;
     let marker = Marker::load(dirs);
     let have = installed(dirs, sidecar_dir);
@@ -1184,7 +1184,7 @@ fn select_voice_from(
 ) -> Result<(), String> {
     let entry = all_models
         .voice_entry(voice)
-        .ok_or_else(|| format!("LU has no voice named {voice}. Pick one from the list."))?;
+        .ok_or_else(|| format!("PNY has no voice named {voice}. Pick one from the list."))?;
     let mut marker = Marker::load(dirs);
     if engine_installed {
         let runtime = tokio::runtime::Builder::new_current_thread()
@@ -1263,7 +1263,7 @@ fn install_language_from(
     let voice = all_models.resolve_voice(&marker.voice);
     let parts = all_models
         .language_parts(language, &voice)
-        .ok_or_else(|| format!("LU has no read-aloud language named {language}."))?;
+        .ok_or_else(|| format!("PNY has no read-aloud language named {language}."))?;
     let need: u64 = parts.files().map(|f| missing_bytes(dirs, &marker, f)).sum();
     if need > 0 {
         if let Some(free) = free_space(dirs) {
@@ -1841,7 +1841,7 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         let dirs = VoiceDirs::at(tmp.path().join("voice"));
         let err = select_voice(&dirs, sidecar.path(), "nobody", &InstallJob::default()).unwrap_err();
-        assert_eq!(err, "LU has no voice named nobody. Pick one from the list.");
+        assert_eq!(err, "PNY has no voice named nobody. Pick one from the list.");
         assert!(!dirs.root.exists());
         assert_eq!(chosen_voice(&dirs, sidecar.path()), "alba");
     }

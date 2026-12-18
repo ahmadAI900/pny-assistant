@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
- * G4, the error screen: one title, and the right one. "LU could not start."
- * for a start that failed, "LU ran into a problem." for an error while the
+ * G4, the error screen: one title, and the right one. "PNY could not start."
+ * for a start that failed, "PNY ran into a problem." for an error while the
  * app was running (wish 10 in mobile-docs/geruest-wuensche/remote.md). The
  * risk mark of the reset sits on the button itself (find M2b).
  *

@@ -12,14 +12,14 @@ import { appModules, type AppWindow } from './support/ui'
  *   C75  a Qwen-Image 2.1 edit in a shape of its own ("Custom size")
  *   C72  a workflow of the user's own takes the LoRA stack, and one whose
  *        loader does not fit the model says so before and after the run
- *   C79  the LoRA list under Workflow parameters has a search and is LU's
- *        own list, readable in LU Dark
+ *   C79  the LoRA list under Workflow parameters has a search and is PNY's
+ *        own list, readable in PNY Dark
  *
- * LU_SHOTS=<folder> writes the screenshots and the posted graphs there.
+ * PNY_SHOTS=<folder> writes the screenshots and the posted graphs there.
  */
 
 const QWEN = 'qwen_image_2.1_int8_convrot.safetensors'
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 const PNG = gradientPng(768, 512).toString('base64')
 const LORAS = ['detail_slider.safetensors', ...Array.from({ length: 30 }, (_, i) => `style_${String(i).padStart(2, '0')}.safetensors`)]
 
@@ -201,7 +201,7 @@ test('C72 + C79: an own workflow takes the LoRA stack, and its LoRA list has a s
   // The workflow's own LoRA, with the file picked in the list.
   expect(graph['2'].inputs.lora_name).toBe('style_12.safetensors')
   // The stack's LoRA, chained in behind the model loader.
-  const [addedId, added] = Object.entries(graph).find(([, n]) => n._meta?.title === 'LoRA (LU): style_07.safetensors')!
+  const [addedId, added] = Object.entries(graph).find(([, n]) => n._meta?.title === 'LoRA (PNY): style_07.safetensors')!
   expect(added.class_type).toBe('LoraLoader')
   expect(added.inputs).toMatchObject({ model: ['1', 0], clip: ['4', 0], strength_model: 0.7, strength_clip: 0.7 })
   expect(graph['2'].inputs.model).toEqual([addedId, 0])
@@ -223,7 +223,7 @@ test('C72: a workflow whose loader does not fit the model says so in the setting
   await page.getByRole('textbox').filter({ hasText: '' }).first().fill('a cat on a sofa')
   await page.getByRole('button', { name: /^Create$/ }).last().click()
   await expect.poll(async () => (await posted(page)).length, { timeout: 20_000 }).toBe(1)
-  // LU's own graph ran, and the result says why.
+  // PNY's own graph ran, and the result says why.
   const graph = (await posted(page))[0]
   expect(Object.values(graph).some((n) => n.class_type === 'TextEncodeQwenImage21')).toBe(true)
   expect(Object.values(graph).some((n) => n.class_type === 'CheckpointLoaderSimple')).toBe(false)

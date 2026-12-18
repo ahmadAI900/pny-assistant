@@ -76,7 +76,7 @@ const flush = () => act(async () => { for (let i = 0; i < 12; i++) await new Pro
 function Panel() {
   return (
     <>
-      <div className="lu-hub flex flex-col"><SwapOneClick onChangeCharacter={() => {}} /></div>
+      <div className="pny-hub flex flex-col"><SwapOneClick onChangeCharacter={() => {}} /></div>
       <Composer hub onOpenAdvanced={() => {}} onOpenWorkflows={() => {}} />
     </>
   )

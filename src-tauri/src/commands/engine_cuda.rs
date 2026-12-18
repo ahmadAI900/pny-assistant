@@ -1,7 +1,7 @@
 //! CUDA for the LU Engine on NVIDIA cards, as a pack loaded on request
 //! (314-CUDA).
 //!
-//! The engine LU ships on Windows and Linux is one llama-server built with
+//! The engine PNY ships on Windows and Linux is one llama-server built with
 //! `GGML_BACKEND_DL`: its CPU kernels and Vulkan are modules next to it. This
 //! adds one more module, `ggml-cuda`, built from the same llama.cpp commit,
 //! plus NVIDIA's runtime libraries. Nothing of it is in the installer and
@@ -29,14 +29,14 @@
 //! (src/llama.cpp, `llama_prepare_model_devices`) skips a second device with
 //! the same `device_id` (PCI bus id) and keeps the FIRST one, and the module
 //! from `GGML_BACKEND_PATH` is registered after Vulkan, so without help the
-//! model would stay on Vulkan. LU therefore always names the CUDA devices
+//! model would stay on Vulkan. PNY therefore always names the CUDA devices
 //! with `--device` when it starts on CUDA; the image part follows `--device`
 //! (common/arg.cpp, `-mmdev`: "default: follows --device").
 //!
 //! Safe by default: `auto` starts on CUDA only when the pack is installed and
 //! checked, the card the chat runs on is NVIDIA and fit for this CUDA, and
 //! the engine itself lists a CUDA device for it. Anything else is exactly the
-//! start LU did before. A CUDA start that fails is retried once on Vulkan at
+//! start PNY did before. A CUDA start that fails is retried once on Vulkan at
 //! once, and CUDA is left alone for the rest of the session with the reason
 //! shown.
 
@@ -185,7 +185,7 @@ pub fn fit_sentence(card: &NvidiaCard) -> Option<String> {
             card.name,
             pin::CUDA_VERSION
         )),
-        Fit::Unknown => Some(format!("{}: LU could not read the NVIDIA driver version, so it stays on Vulkan.", card.name)),
+        Fit::Unknown => Some(format!("{}: PNY could not read the NVIDIA driver version, so it stays on Vulkan.", card.name)),
     }
 }
 
@@ -624,7 +624,7 @@ async fn fetch_one(client: &reqwest::Client, f: &Fetch, downloads: &Path, before
             if have + chunk.len() as u64 > f.bytes {
                 drop(out);
                 let _ = std::fs::remove_file(&part);
-                return Err(format!("{} is larger than the pinned {} bytes, so LU did not keep it.", f.label, f.bytes));
+                return Err(format!("{} is larger than the pinned {} bytes, so PNY did not keep it.", f.label, f.bytes));
             }
             out.write_all(&chunk).map_err(|e| io("Could not write the download", &e))?;
             have += chunk.len() as u64;
@@ -649,7 +649,7 @@ async fn fetch_one(client: &reqwest::Client, f: &Fetch, downloads: &Path, before
     if !got.eq_ignore_ascii_case(&f.sha256) {
         tracing::warn!(target: "engine", file = %f.label, got = %got, want = %f.sha256, "CUDA pack download does not match its pin");
         let _ = std::fs::remove_file(&part);
-        return Err(format!("{} did not match the expected file, so LU did not use it. Download again.", f.label));
+        return Err(format!("{} did not match the expected file, so PNY did not use it. Download again.", f.label));
     }
     std::fs::rename(&part, &done_path).map_err(|e| io("Could not keep the download", &e))?;
     Ok(done_path)
@@ -1292,14 +1292,14 @@ mod tests {
 
     /// The real NVIDIA archives through the real installer, with the real
     /// pins, from a local server. Needs the four archives in the folder named
-    /// by LU_CUDA_REAL_ARCHIVES (downloaded from NVIDIA by hand); the module is
+    /// by PNY_CUDA_REAL_ARCHIVES (downloaded from NVIDIA by hand); the module is
     /// a stand-in. `cargo test --lib engine_cuda -- --ignored`.
     #[tokio::test]
     #[ignore]
     async fn the_real_nvidia_archives_install_with_the_real_pins() {
         let _g = SERIAL.lock().await;
         CANCEL.store(false, Ordering::SeqCst);
-        let dir = PathBuf::from(std::env::var("LU_CUDA_REAL_ARCHIVES").expect("LU_CUDA_REAL_ARCHIVES"));
+        let dir = PathBuf::from(std::env::var("PNY_CUDA_REAL_ARCHIVES").expect("PNY_CUDA_REAL_ARCHIVES"));
         for pin in [&pin::PACK_WINDOWS_X64, &pin::PACK_LINUX_X64] {
             let module = zip_of(&[(pin.module_file, b"stand-in module")]);
             let mut files: Vec<(String, Vec<u8>)> = vec![("/module.zip".into(), module.clone())];
@@ -1330,7 +1330,7 @@ mod tests {
         let _g = SERIAL.lock().await;
         CANCEL.store(false, Ordering::SeqCst);
         // Build a real .tar.xz with the system tar, the way NVIDIA's look:
-        // the soname is a link to the real file, LU takes the real file.
+        // the soname is a link to the real file, PNY takes the real file.
         let src = tempfile::tempdir().unwrap();
         let lib = src.path().join("cuda_cudart-linux-x86_64-13.5.37-archive").join("lib");
         std::fs::create_dir_all(&lib).unwrap();

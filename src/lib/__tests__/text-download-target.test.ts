@@ -37,7 +37,7 @@ describe('resolveTextDownloadTarget: the fresh install from #118', () => {
       resolveTextDownloadTarget({ activeChatModel: 'anthropic::claude-sonnet-4', ...SHIPPED_DEFAULTS }),
     ).toBe('builtin')
     expect(
-      resolveTextDownloadTarget({ activeChatModel: 'lu-cloud::glm-5.3', ...SHIPPED_DEFAULTS }),
+      resolveTextDownloadTarget({ activeChatModel: 'pny-cloud::glm-5.3', ...SHIPPED_DEFAULTS }),
     ).toBe('builtin')
   })
 })

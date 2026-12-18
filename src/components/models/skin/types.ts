@@ -93,7 +93,7 @@ export interface CardLook {
   name: string
   stopped: string
   active: string
-  /** A14: the quiet mark of a copy LU removed the refusals from. */
+  /** A14: the quiet mark of a copy PNY removed the refusals from. */
   mark: string
   meta: string
   use: string

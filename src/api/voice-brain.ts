@@ -125,7 +125,7 @@ export function voiceThinkingExtra(input: VoiceThinkingInput): Record<string, un
   if (input.providerId === 'ollama') return { reasoning_effort: 'none' }
   const canSwitchOff = input.thinkMode === 'toggle' || input.reasons
   if (!canSwitchOff) return {}
-  if (input.providerId === 'lu-cloud') return { reasoning_effort: 'none' }
+  if (input.providerId === 'pny-cloud') return { reasoning_effort: 'none' }
   if (input.providerId === 'openai' && input.local) {
     return { reasoning_effort: 'none', extra_body: { chat_template_kwargs: { enable_thinking: false } } }
   }
@@ -213,7 +213,7 @@ export async function resolveVoiceBrain(activeModel: string | null | undefined, 
   let restore: (() => Promise<void>) | undefined
   let ollamaNumCtxForVoice: number | undefined
 
-  if (providerId === 'lu-cloud') {
+  if (providerId === 'pny-cloud') {
     let token: string | null
     try {
       token = await getAccessToken()
@@ -222,7 +222,7 @@ export async function resolveVoiceBrain(activeModel: string | null | undefined, 
     }
     if (!token) throw new VoiceBrainError('signed-out', 'Sign in to your LU Cloud account to use a cloud model for voice.')
     // Pinned, never read from the provider store: the token is a live bearer
-    // and must not follow a tampered base URL (same rule as LuCloudProvider).
+    // and must not follow a tampered base URL (same rule as PnyCloudProvider).
     baseUrl = `${CLOUD_BASE}/api/inference/v1`
     apiKey = token
     local = false

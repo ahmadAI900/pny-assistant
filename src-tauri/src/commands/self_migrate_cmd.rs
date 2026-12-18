@@ -83,7 +83,7 @@ fn only_where_it_is_needed() -> Result<Layout, String> {
 
 /// Fetch the manifest, download the AppImage and check its signature.
 ///
-/// Nothing outside `<data home>/locally-uncensored` is touched, and a file
+/// Nothing outside `<data home>/pny-assistant` is touched, and a file
 /// that fails the signature check is deleted before this returns.
 #[tauri::command]
 pub async fn self_migrate_stage(app: tauri::AppHandle) -> Result<serde_json::Value, String> {

@@ -1,6 +1,6 @@
 //! Cross-platform path helpers — Python lookup, LM Studio CLI, common
 //! install destinations. Mirrors the path-resolution logic from the old
-//! Locally Uncensored Tauri binary.
+//! PNY Assistant Tauri binary.
 //!
 //! Jeder app-eigene Verzeichnisname kommt aus [`crate::app_identity`] und wird
 //! hier NICHT noch einmal als Literal geschrieben. Auf diesem Branch trägt er
@@ -250,7 +250,7 @@ pub(crate) mod test_storage {
         ROOT.get_or_init(|| {
             let parent = test_scratch_root();
             std::fs::create_dir_all(&parent).expect("create native test scratch parent");
-            tempfile::Builder::new().prefix("lu-native-test-storage-")
+            tempfile::Builder::new().prefix("pny-native-test-storage-")
                 .tempdir_in(parent).expect("create isolated native test storage")
         }).path()
     }
@@ -279,14 +279,14 @@ pub(crate) mod test_storage {
                 .filter(|a| !a.starts_with('-') && a.parse::<u64>().is_err())
                 .collect();
             cfg!(target_os = "macos")
-                && std::env::var("LU_REAL_RUN").as_deref() == Ok("1")
+                && std::env::var("PNY_REAL_RUN").as_deref() == Ok("1")
                 && !filters.is_empty()
                 && filters.iter().all(|f| f.contains("real_run_mac"))
         })
     }
 
     /// A folder of its own for the real run instead of the app's folders on
-    /// this Mac: `LU_REAL_RUN_HOME`, an absolute path. Read only in the real
+    /// this Mac: `PNY_REAL_RUN_HOME`, an absolute path. Read only in the real
     /// run, and only in a test build: a release build has no such switch.
     /// The data and the config folder are one there, as on a Mac, the cache
     /// is beside them.
@@ -294,11 +294,11 @@ pub(crate) mod test_storage {
         if !real_run() {
             return None;
         }
-        std::env::var_os("LU_REAL_RUN_HOME").map(PathBuf::from).filter(|p| p.is_absolute())
+        std::env::var_os("PNY_REAL_RUN_HOME").map(PathBuf::from).filter(|p| p.is_absolute())
     }
 
     /// The three folders the media engines live in are the app's own in the
-    /// real run, or those under `LU_REAL_RUN_HOME` when it names one.
+    /// real run, or those under `PNY_REAL_RUN_HOME` when it names one.
     /// Everything else (settings, stores, workspace) stays scratch.
     fn real(dir: Option<PathBuf>, kind: &str) -> Option<PathBuf> {
         if !real_run() {
@@ -347,7 +347,7 @@ pub(crate) mod test_storage {
         assert!(persistent.starts_with(root()));
         if !cfg!(windows) { assert_eq!(persistent, data_dir().join("stores")); }
         assert!(model_paths.starts_with(root()));
-        assert!(model_paths.ends_with("lu_extra_model_paths.yaml"));
+        assert!(model_paths.ends_with("pny_extra_model_paths.yaml"));
         let fixture = r#"{"native-isolation-fixture":"owned"}"#.to_string();
         crate::commands::system::backup_stores(fixture.clone()).unwrap();
         assert_eq!(std::fs::read_to_string(persistent.join("store_backup.json")).unwrap(), fixture);
@@ -375,7 +375,7 @@ pub(crate) mod test_storage {
 /// Windows: %LOCALAPPDATA%\<APP_DIR>\logs
 /// Linux:   ~/.local/share/<APP_DIR>/logs
 ///
-/// `<APP_DIR>` ist `lu-labs` in der echten App und trägt auf diesem Branch
+/// `<APP_DIR>` ist `pny-labs` in der echten App und trägt auf diesem Branch
 /// einen Suffix — siehe [`crate::app_identity`].
 pub fn log_dir() -> PathBuf {
     data_dir().join("logs")
@@ -707,7 +707,7 @@ pub(crate) fn test_scratch_root() -> PathBuf {
     {
         PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("target")
-            .join("lu-test-scratch")
+            .join("pny-test-scratch")
     }
     #[cfg(not(windows))]
     {
@@ -749,7 +749,7 @@ impl Drop for TestDir {
 /// Legt ein frisches, leeres Testverzeichnis unter [`test_scratch_root`] an.
 ///
 /// Der Name trägt Prozess-ID und ThreadId — dieselbe Machart wie die
-/// `lu-…-<pid>-<thread>`-Namen, die im Bestand schon so gebaut waren —, damit
+/// `pny-…-<pid>-<thread>`-Namen, die im Bestand schon so gebaut waren —, damit
 /// parallel laufende Tests sich nicht in dasselbe Verzeichnis setzen.
 #[cfg(test)]
 pub(crate) fn test_dir(tag: &str) -> TestDir {
@@ -757,7 +757,7 @@ pub(crate) fn test_dir(tag: &str) -> TestDir {
         .chars()
         .filter(|c| c.is_ascii_digit())
         .collect();
-    let path = test_scratch_root().join(format!("lu-{}-{}-{}", tag, std::process::id(), thread));
+    let path = test_scratch_root().join(format!("pny-{}-{}-{}", tag, std::process::id(), thread));
     let _ = std::fs::remove_dir_all(&path);
     std::fs::create_dir_all(&path).expect("Testverzeichnis anlegen");
     TestDir(path)

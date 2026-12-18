@@ -11,7 +11,7 @@
 // After each section the new frames are matched to the first section when the
 // backend can do it (a numpy step in ComfyUI's own Python, Rust command
 // video_color_settle): the next section then starts from settled frames, so a
-// drift cannot carry over and add up. Without it (a ComfyUI LU does not manage) the run goes on
+// drift cannot carry over and add up. Without it (a ComfyUI PNY does not manage) the run goes on
 // unsettled.
 
 import type { ModelType } from '../api/comfyui'
@@ -153,7 +153,7 @@ export async function runLongVideo(plan: LongVideoPlan, start: LongRunStart, dep
     if (deps.aborted()) throw new LongRunStopped('Stopped.')
     if (current) blob = await deps.fetchBlob(current)
     if (!blob) throw new LongRunStopped('The clip so far could not be read.')
-    const name = await deps.upload(blob, `lu_long_${Date.now()}_${index + 1}.mp4`)
+    const name = await deps.upload(blob, `pny_long_${Date.now()}_${index + 1}.mp4`)
     const sectionFrames = plan.sections[index]
     deps.onStep?.(index)
     const made = await runAndTake(

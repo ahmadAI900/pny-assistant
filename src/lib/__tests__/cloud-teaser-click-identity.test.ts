@@ -45,13 +45,13 @@ const read = (rel: string) => readFileSync(resolve(repo, rel), 'utf8')
  * came back with.
  */
 const HOSTED = [
-  { name: 'kimi-k3', displayName: 'Kimi K3', provider: 'lu-cloud', type: 'text' },
-  { name: 'deepseek-v4-flash-0731', displayName: 'DeepSeek V4 Flash 0731', provider: 'lu-cloud', type: 'text' },
-  { name: 'deepseek-r1', displayName: 'DeepSeek R1', provider: 'lu-cloud', type: 'text' },
-  { name: 'deepseek-v3.2', displayName: 'DeepSeek V3.2', provider: 'lu-cloud', type: 'text' },
-  { name: 'deepseek-v3.1', displayName: 'DeepSeek V3.1', provider: 'lu-cloud', type: 'text' },
-  { name: 'deepseek-v4-pro-0813', displayName: 'DeepSeek V4 Pro 0813', provider: 'lu-cloud', type: 'text' },
-  { name: 'glm-5', displayName: 'GLM 5', provider: 'lu-cloud', type: 'text' },
+  { name: 'kimi-k3', displayName: 'Kimi K3', provider: 'pny-cloud', type: 'text' },
+  { name: 'deepseek-v4-flash-0731', displayName: 'DeepSeek V4 Flash 0731', provider: 'pny-cloud', type: 'text' },
+  { name: 'deepseek-r1', displayName: 'DeepSeek R1', provider: 'pny-cloud', type: 'text' },
+  { name: 'deepseek-v3.2', displayName: 'DeepSeek V3.2', provider: 'pny-cloud', type: 'text' },
+  { name: 'deepseek-v3.1', displayName: 'DeepSeek V3.1', provider: 'pny-cloud', type: 'text' },
+  { name: 'deepseek-v4-pro-0813', displayName: 'DeepSeek V4 Pro 0813', provider: 'pny-cloud', type: 'text' },
+  { name: 'glm-5', displayName: 'GLM 5', provider: 'pny-cloud', type: 'text' },
 ]
 
 /** The same catalogue, arriving in a different order, which is the whole
@@ -88,7 +88,7 @@ describe('THE FIX: the clicked LU Cloud row is the model that comes out', () => 
     // Walks the actual five rows the strip draws, through the same rule the
     // component uses, so a row is never a label without a working click.
     const { shown } = cloudTeaserModels(
-      HOSTED.filter((m) => m.provider === 'lu-cloud' && m.type === 'text'),
+      HOSTED.filter((m) => m.provider === 'pny-cloud' && m.type === 'text'),
       (m) => m.displayName,
     )
     expect(shown.length).toBe(5)
@@ -132,7 +132,7 @@ describe('automatic choice requires verified size, named requests retain identit
   })
 
   it('a hosted request cannot pull a hosted model into LOCAL mode', () => {
-    // The rule that stopped a lu-cloud model from billing credits under a
+    // The rule that stopped a pny-cloud model from billing credits under a
     // switch that said Local (Discord 2026-08-09) still wins.
     const pick = pickForMode(LOCAL.name, [LOCAL, ...HOSTED], 'local', 'deepseek-v3.2')
     expect(pick.next).toBe(LOCAL.name)
@@ -146,7 +146,7 @@ describe('automatic choice requires verified size, named requests retain identit
   })
 
   it('an image checkpoint stays out, request or no request', () => {
-    const checkpoint = { name: 'flux.safetensors', provider: 'lu-cloud', type: 'image' }
+    const checkpoint = { name: 'flux.safetensors', provider: 'pny-cloud', type: 'image' }
     const pick = pickForMode(null, [checkpoint], 'cloud', 'flux.safetensors')
     expect(pick.next).toBe(null)
     expect(pick.usedRequest).toBe(false)

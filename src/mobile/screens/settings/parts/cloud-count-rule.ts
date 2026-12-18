@@ -1,7 +1,7 @@
 /**
  * The one rule that says what counts as a model on the LU Cloud page (E3).
  *
- * Decision D1 of mobile-docs/plaene/LU-CLOUD-SEITE.md (David, 17.10.2026):
+ * Decision D1 of mobile-docs/plaene/PNY-CLOUD-SEITE.md (David, 17.10.2026):
  * the models a customer can pick for chat, image and video. A model that
  * stands in the catalogue twice under another name counts once, and a tool
  * that works on a finished result (extend, upscale, edit, lip sync, motion,

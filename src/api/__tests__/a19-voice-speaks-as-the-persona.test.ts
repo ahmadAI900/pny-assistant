@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('../voice-media', () => {
   class VoiceMicError extends Error {}
-  class LuVoiceMediaManager {
+  class PnyVoiceMediaManager {
     selectedMic = {}
     updateMic = vi.fn(async () => {})
     initialize() { return Promise.resolve() }
@@ -21,7 +21,7 @@ vi.mock('../voice-media', () => {
     enableMic() {}
     levels() { return { mic: 0, bot: 0 } }
   }
-  return { LuVoiceMediaManager, VoiceMicError }
+  return { PnyVoiceMediaManager, VoiceMicError }
 })
 vi.mock('../microphone', () => ({ listMicrophones: vi.fn(async () => []), onMicrophoneChosen: () => () => {} }))
 vi.mock('../voice-loop', () => ({

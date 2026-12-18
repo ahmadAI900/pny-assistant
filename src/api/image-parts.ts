@@ -78,7 +78,7 @@ export const IMAGE_PART = {
   'Youssofal/Qwen3.6-35B-A3B-Abliterated-Heretic-GGUF/mmproj-Qwen3.6-35B-A3B-Abliterated-Heretic.gguf': part('Youssofal/Qwen3.6-35B-A3B-Abliterated-Heretic-GGUF', 'mmproj-Qwen3.6-35B-A3B-Abliterated-Heretic.gguf', 902822624, '42ef6d5f3564946163628d28ce1380b729ff3634dc37482506bb1eb951138f8c'),
   // LFM3 VL and Omni (N1, 30.10.2026). Q8_0, not F16, on purpose: E1 measured
   // these two parts with the b11960 engine on the Mac (AN-N1-E1.md), and Q8_0
-  // halves them. The Omni part carries the audio encoder as well; LU passes
+  // halves them. The Omni part carries the audio encoder as well; PNY passes
   // it as --mmproj and uses it for images.
   'LiquidAI/LFM3-VL-2B-GGUF/mmproj-LFM3-VL-2B-Q8_0.gguf': part('LiquidAI/LFM3-VL-2B-GGUF', 'mmproj-LFM3-VL-2B-Q8_0.gguf', 203031872, 'c5c5b58d544a18da919172d2d0368090ea1a4a351b6feb7f8a326a264a5918ab'),
   // LFM3 Audio's part is an audio encoder only (clip.has_audio_encoder): the

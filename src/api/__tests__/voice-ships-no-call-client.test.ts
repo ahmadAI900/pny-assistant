@@ -1,5 +1,5 @@
 /**
- * LU is local and private. `@pipecat-ai/websocket-transport` depends on
+ * PNY is local and private. `@pipecat-ai/websocket-transport` depends on
  * `@daily-co/daily-js`, the client of a video call service, which brings the
  * Sentry browser client and loads its call code from c.daily.co. Before this
  * test existed that code sat in the Voice chunk of every build, unused.
@@ -31,7 +31,7 @@ const DAILY = /daily\.co|DailyIframe|call-machine/
  */
 const SENTRY = /@sentry|sentry\.io|__SENTRY__|sentry-trace|SENTRY_RELEASE|sentry_key|getCurrentHub/
 
-describe('the Daily call client is not part of LU', () => {
+describe('the Daily call client is not part of PNY', () => {
   it('resolves the package to our stand-in', () => {
     expect(Daily).toBe(absentCallClient)
     expect(ABSENT_PACKAGES.some((entry) => entry.find.test('@daily-co/daily-js'))).toBe(true)
@@ -40,8 +40,8 @@ describe('the Daily call client is not part of LU', () => {
     for (const entry of ABSENT_PACKAGES) expect(existsSync(entry.replacement), entry.replacement).toBe(true)
   })
 
-  it('fails loudly when a transport is built without the media manager of LU', () => {
-    expect(() => new WebSocketTransport()).toThrow('The Daily call client is not part of LU')
+  it('fails loudly when a transport is built without the media manager of PNY', () => {
+    expect(() => new WebSocketTransport()).toThrow('The Daily call client is not part of PNY')
   })
 
   it('uses the one list in the build, the dev server and the tests', () => {
@@ -77,6 +77,6 @@ describe('the Daily call client is not part of LU', () => {
     expect(scripts.filter((file) => DAILY.test(text(file))).map((file) => file.fileName)).toEqual([])
     expect(scripts.filter((file) => SENTRY.test(text(file))).map((file) => file.fileName)).toEqual([])
     // The stand-in is what the transport got instead.
-    expect(scripts.some((file) => text(file).includes('The Daily call client is not part of LU'))).toBe(true)
+    expect(scripts.some((file) => text(file).includes('The Daily call client is not part of PNY'))).toBe(true)
   }, 180_000)
 })

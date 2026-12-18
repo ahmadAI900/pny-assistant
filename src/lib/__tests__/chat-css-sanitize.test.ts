@@ -5,7 +5,7 @@ const clean = (s: string) => sanitizeChatCss(s).css
 
 describe('chat CSS: what is allowed comes out scoped', () => {
   it('scopes every selector to the transcript', () => {
-    expect(clean('.lu-quote { color: red }')).toBe(`${CSS_SCOPE} .lu-quote { color: red }`)
+    expect(clean('.pny-quote { color: red }')).toBe(`${CSS_SCOPE} .pny-quote { color: red }`)
     expect(clean('p, li { font-weight: 600 }')).toBe(`${CSS_SCOPE} p, ${CSS_SCOPE} li { font-weight: 600 }`)
   })
   it(':scope names the transcript itself', () => {
@@ -20,8 +20,8 @@ describe('chat CSS: what is allowed comes out scoped', () => {
   it('keeps @media and renames keyframes so they cannot replace the app\'s', () => {
     const out = clean('@media (max-width: 600px) { p { margin: 0 } } @keyframes pulse { from { opacity: 0 } to { opacity: 1 } } .x { animation: pulse 1s }')
     expect(out).toContain(`@media (max-width: 600px) { ${CSS_SCOPE} p { margin: 0 } }`)
-    expect(out).toContain('@keyframes lu-pulse')
-    expect(out).toContain('animation: lu-pulse 1s')
+    expect(out).toContain('@keyframes pny-pulse')
+    expect(out).toContain('animation: pny-pulse 1s')
   })
   it('keeps !important', () => {
     expect(clean('p { color: red !important }')).toBe(`${CSS_SCOPE} p { color: red !important }`)

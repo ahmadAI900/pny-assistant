@@ -27,7 +27,7 @@ import { Rec, HOWTO_OUT } from './rec'
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
 
 test('beginners', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const rec = await Rec.boot(page, 'beginners', 'First start: setup wizard', {
     onboarding: true,

@@ -15,7 +15,7 @@
 //   clearData, installApk und die Persistenzpruefung.
 //
 // Android: Der Test installiert nichts, loescht nichts und fasst keine App-Daten
-// der LU-App an. Nicht ausgefuehrt: clearData, installApk (auf dem geteilten
+// der PNY-App an. Nicht ausgefuehrt: clearData, installApk (auf dem geteilten
 // Geraet verboten).
 // Beide: Systemeinstellungen (Schrift, Dunkel, Drehung, Netz) werden am Ende
 // zurueckgestellt und das wird geprueft.
@@ -27,7 +27,7 @@
 // Aufruf:  node selbsttest.mjs                 nur Teil 0 (kein Geraet noetig, auch NUR=rahmen)
 //          ANDROID_AVD=<eigenes avd> node selbsttest.mjs     (Umgebung: APP_PKG, NUR=rahmen|fixture|app, ANDROID_SERIAL oder ANDROID_AVD)
 //          PLATFORM=ios IOS_SIM=<name> node selbsttest.mjs   (Umgebung: IOS_TESTBETT_APP=<pfad zur testbett.app>, IOS_TESTBETT_PKG, NUR)
-// Die Emulatoren LU_Phone, LU_Fresh und LU_Bauer gehoeren David und sind kein Testgeraet.
+// Die Emulatoren PNY_Phone, PNY_Fresh und PNY_Bauer gehoeren David und sind kein Testgeraet.
 
 import { join } from 'node:path'
 import { writeFileSync, readFileSync, mkdirSync, rmSync, cpSync } from 'node:fs'
@@ -52,9 +52,9 @@ import { selbsttestOhneGeraet } from './lib/selbsttest-ohne-geraet.mjs'
 
 const P = plattform()
 const IOS = P === 'ios'
-const TESTBETT = process.env.IOS_TESTBETT_PKG ?? 'de.lu.harness.testbett'
+const TESTBETT = process.env.IOS_TESTBETT_PKG ?? 'de.pny.harness.testbett'
 const TESTBETT_APP = process.env.IOS_TESTBETT_APP ?? null
-const APP = IOS ? TESTBETT : (process.env.APP_PKG ?? 'com.purpledoubled.locallyuncensored')
+const APP = IOS ? TESTBETT : (process.env.APP_PKG ?? 'com.purpledoubled.pnyassistant')
 const CHROME = 'com.android.chrome'
 // Wirt der Testseite: Chrome auf Android, das Testbett auf iOS.
 const WIRT = IOS ? TESTBETT : CHROME
@@ -72,8 +72,8 @@ function ok(teil, name, bedingung, detail) {
 if (NUR === '' || NUR === 'rahmen') await selbsttestOhneGeraet(ok)
 
 // Die Teile 1 und 2 brauchen ein Geraet, und zwar ein ausdruecklich genanntes: Auf der Maschine
-// laufen die Geraete mehrerer Agenten, und LU_Phone, LU_Fresh, LU_Bauer gehoeren David. Frueher
-// nahm der Selbsttest ohne Angabe LU_Phone, das ist seit dem 09.10.2026 verboten. Ohne Angabe
+// laufen die Geraete mehrerer Agenten, und PNY_Phone, PNY_Fresh, PNY_Bauer gehoeren David. Frueher
+// nahm der Selbsttest ohne Angabe PNY_Phone, das ist seit dem 09.10.2026 verboten. Ohne Angabe
 // endet der Lauf nach Teil 0.
 const GERAET_GENANNT = IOS ? !!(process.env.IOS_SIM || process.env.IOS_UDID) : !!(process.env.ANDROID_SERIAL || process.env.ANDROID_AVD)
 if (NUR === 'rahmen' || !GERAET_GENANNT) {
@@ -125,7 +125,7 @@ let flagDateiAngelegt = false
 async function iosLebenslauf(T) {
   const frisch = async () => {
     await d.launch()
-    await d.waitFor('document.readyState === "complete" && !!window.__LU_TEST__', 15000)
+    await d.waitFor('document.readyState === "complete" && !!window.__PNY_TEST__', 15000)
   }
   await versuch(T, 'lowMemory', async () => {
     await frisch()
@@ -198,7 +198,7 @@ async function iosLebenslauf(T) {
   })
   await versuch(T, 'clearData', async () => {
     await frisch()
-    await d.evalJs('localStorage.setItem("lu-harness-rest", "1")')
+    await d.evalJs('localStorage.setItem("pny-harness-rest", "1")')
     const r = await d.clearData()
     await frisch()
     const rest = await d.evalFn(async () => ({ ls: localStorage.length, idb: indexedDB.databases ? (await indexedDB.databases()).length : null }))
@@ -378,13 +378,13 @@ try {
     await versuch(T, 'pushFile, lowMemory', async () => {
       const lokal = join(laufDir, 'treiber/push.txt')
       mkdirSync(join(laufDir, 'treiber'), { recursive: true })
-      writeFileSync(lokal, 'lu-harness-selbsttest\n')
+      writeFileSync(lokal, 'pny-harness-selbsttest\n')
       if (IOS) {
-        const imContainer = await d.pushFile(lokal, 'app/Documents/lu-harness-selbsttest.txt')
-        const inDateien = await d.pushFile(lokal, 'dateien/lu-harness-selbsttest.txt')
+        const imContainer = await d.pushFile(lokal, 'app/Documents/pny-harness-selbsttest.txt')
+        const inDateien = await d.pushFile(lokal, 'dateien/pny-harness-selbsttest.txt')
         const lies = (p) => { try { return readFileSync(p, 'utf8').trim() } catch { return null } }
-        ok(T, 'pushFile legt die Datei in den Daten-Container der App', lies(imContainer) === 'lu-harness-selbsttest' && imContainer.includes('/Documents/'), imContainer)
-        ok(T, 'pushFile legt die Datei in die Dateien-App', lies(inDateien) === 'lu-harness-selbsttest' && inDateien.includes('File Provider Storage'), inDateien)
+        ok(T, 'pushFile legt die Datei in den Daten-Container der App', lies(imContainer) === 'pny-harness-selbsttest' && imContainer.includes('/Documents/'), imContainer)
+        ok(T, 'pushFile legt die Datei in die Dateien-App', lies(inDateien) === 'pny-harness-selbsttest' && inDateien.includes('File Provider Storage'), inDateien)
         rmSync(imContainer, { force: true })
         rmSync(inDateien, { force: true })
         const e = await d.pushFile(lokal, '/sdcard/Download/x.txt').then(() => null, (x) => x)
@@ -394,9 +394,9 @@ try {
         ok(T, 'lowMemory ohne Naht meldet nicht-unterstuetzt mit Begruendung', lm?.code === 'nicht-unterstuetzt' && /speicherWarnung/.test(lm.message), lm?.message)
         return
       }
-      await d.pushFile(lokal, '/data/local/tmp/lu-harness-selbsttest.txt')
-      const zurueckGelesen = await d.shell('cat /data/local/tmp/lu-harness-selbsttest.txt; rm -f /data/local/tmp/lu-harness-selbsttest.txt')
-      ok(T, 'pushFile legt die Datei auf das Geraet', zurueckGelesen === 'lu-harness-selbsttest', zurueckGelesen)
+      await d.pushFile(lokal, '/data/local/tmp/pny-harness-selbsttest.txt')
+      const zurueckGelesen = await d.shell('cat /data/local/tmp/pny-harness-selbsttest.txt; rm -f /data/local/tmp/pny-harness-selbsttest.txt')
+      ok(T, 'pushFile legt die Datei auf das Geraet', zurueckGelesen === 'pny-harness-selbsttest', zurueckGelesen)
       const lm = await d.lowMemory('RUNNING_CRITICAL')
       ok(T, 'lowMemory (am send-trim-memory) wird vom System angenommen', !/Exception|Error|Unknown/i.test(lm), lm)
     })
@@ -422,7 +422,7 @@ try {
       ok(T, 'Bounding-Box in CSS-px', el('m-start-save').box.w > 40 && el('m-start-save').box.h >= 48, el('m-start-save').box)
       const gesperrt = inv.befunde.gesperrt.map((g) => g.schluessel).join(' ')
       ok(T, 'Sperrliste erkennt Generate, Delete account und data-m-risk', /m-start-generate/.test(gesperrt) && /Delete account/.test(gesperrt) && /Make it/.test(gesperrt), gesperrt)
-      ok(T, 'Marken sind wieder entfernt', (await d.evalJs('document.querySelectorAll("[data-lu-inv]").length')) === 0)
+      ok(T, 'Marken sind wieder entfernt', (await d.evalJs('document.querySelectorAll("[data-pny-inv]").length')) === 0)
     })
 
     // ---------- Sweep ----------
@@ -519,7 +519,7 @@ try {
       ok(T, 'Kosten: Zaehler liegt im Lauf', mit.stand().zaehler.bild === 1 && mit.stand().abgelehnt.length === 5, mit.stand().zaehler)
     })
 
-    // ---------- kill und launch (an Chrome bzw. am Testbett, nicht an der LU-App) ----------
+    // ---------- kill und launch (an Chrome bzw. am Testbett, nicht an der PNY-App) ----------
     await versuch(T, 'kill, launch', async () => {
       if (IOS) {
         const pidVorher = d.info().pid
@@ -529,7 +529,7 @@ try {
         ok(T, 'kill() beendet den Prozess (simctl terminate)', !laeuft)
         const c2 = await d.launch({ timeoutMs: 25000 })
         // Nach dem Neustart zeigt das Testbett wieder seine eigene Seite.
-        ok(T, 'launch() startet neu und verbindet wieder', !!c2.pid && c2.pid !== pidVorher && (await d.evalJs('document.title')) === 'LU Harness Testbett', c2)
+        ok(T, 'launch() startet neu und verbindet wieder', !!c2.pid && c2.pid !== pidVorher && (await d.evalJs('document.title')) === 'PNY Harness Testbett', c2)
         return
       }
       await d.kill()
@@ -537,7 +537,7 @@ try {
       ok(T, 'kill() beendet den Prozess (am force-stop)', (await d.shell(`pidof ${CHROME} || true`)) === '')
       await starteChrome()
       const c2 = await d.launch({ timeoutMs: 25000 })
-      ok(T, 'launch() startet neu und verbindet wieder', !!c2.pid && c2.url.startsWith(URL0) && (await d.evalJs('document.title')) === 'LU Harness Fixture', c2)
+      ok(T, 'launch() startet neu und verbindet wieder', !!c2.pid && c2.url.startsWith(URL0) && (await d.evalJs('document.title')) === 'PNY Harness Fixture', c2)
     })
     // Alle Tabs der Testseite schliessen (jeder Start oeffnet einen neuen).
     if (!IOS) await versuch(T, 'Tabs schliessen', async () => {
@@ -572,8 +572,8 @@ try {
             for (let x = 12; x < innerWidth - 12; x += 12) {
               const el = document.elementFromPoint(x, y)
               if (el && !bed.some((b) => b === el || b.contains(el))) {
-                window.__luProbe = []
-                const h = (e) => window.__luProbe.push({ typ: e.type, vertraut: e.isTrusted, zeiger: e.pointerType || null, x: Math.round(e.clientX ?? (e.touches[0] || e.changedTouches[0]).clientX) })
+                window.__pnyProbe = []
+                const h = (e) => window.__pnyProbe.push({ typ: e.type, vertraut: e.isTrusted, zeiger: e.pointerType || null, x: Math.round(e.clientX ?? (e.touches[0] || e.changedTouches[0]).clientX) })
                 for (const t of ['touchstart', 'pointerdown']) document.addEventListener(t, h, { capture: true, once: true })
                 return { x, y }
               }
@@ -585,7 +585,7 @@ try {
         if (p) {
           await d.tap(p)
           await d.sleep(300)
-          const ev = await d.evalJs('(() => { const e = window.__luProbe; delete window.__luProbe; return e })()')
+          const ev = await d.evalJs('(() => { const e = window.__pnyProbe; delete window.__pnyProbe; return e })()')
           ok(T, 'tap loest in der Tauri-WebView echtes touchstart aus (isTrusted)', ev.some((e) => e.typ === 'touchstart' && e.vertraut && Math.abs(e.x - p.x) <= 1), ev)
           ok(T, 'tap erzeugt pointerdown mit pointerType touch', ev.some((e) => e.typ === 'pointerdown' && e.zeiger === 'touch'), ev)
         }
@@ -600,7 +600,7 @@ try {
         // darf der Selbsttest keine Maengel verlangen: Die alte App hatte welche, die Shell hat keine, und die
         // Pruefung wurde rot, weil die App in Ordnung war (Nachpruefung Android 8 GB, H4). Hier zaehlt, dass gemessen wurde.
         else ok(T, 'Inventar der echten App misst die Touch-Ziele (die Zahl der zu kleinen steht im Ergebnis)', Number.isInteger(inv.zahlen.zuKlein) && inv.zahlen.sichtbar > 0, inv.zahlen)
-        ok(T, 'Marken sind wieder entfernt', (await d.evalJs('document.querySelectorAll("[data-lu-inv]").length')) === 0)
+        ok(T, 'Marken sind wieder entfernt', (await d.evalJs('document.querySelectorAll("[data-pny-inv]").length')) === 0)
         console.log('   Inventar App', JSON.stringify(inv.zahlen))
       })
       await versuch(T, 'copy', async () => {

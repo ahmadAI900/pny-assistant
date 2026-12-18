@@ -50,7 +50,7 @@ function docsFiles(dir, out = []) {
   return out
 }
 // fileURLToPath, not .pathname: the URL keeps a space as %20, and a
-// checkout under "Locally Uncensored" then has no docs folder.
+// checkout under "PNY Assistant" then has no docs folder.
 const docsRoot = fileURLToPath(new URL('../docs', import.meta.url))
 
 const page = new JSDOM(readFileSync(new URL('../docs/cloud/index.html', import.meta.url), 'utf8')).window.document
@@ -226,7 +226,7 @@ const zahlenseiten = [['docs/pricing/index.html', pricing], ['docs/cloud/index.h
 // wird, was sie darf.
 // Entscheid vom 05.10.2026: fuenf der 24 haben im Drei-Runden-Test in
 // Runde zwei oder drei abgelehnt und tragen die Marke nicht mehr, seither 19
-// (Bericht lu-305/mail/MARKIERUNGEN-TEST-2026-10-05.md).
+// (Bericht pny-305/mail/MARKIERUNGEN-TEST-2026-10-05.md).
 // 08.11.2026: sechs der 19 hat der Anbieter abgekuendigt und unter der alten
 // Id ein anderes Modell geliefert. Sie stehen im Web unter RETIRED_MODELS und
 // sind aus Katalog und Messtabelle heraus, seither 13. An der Messung der
@@ -376,11 +376,11 @@ console.log(`Cloud switch guard passed: ${pitch.unfilteredChatModels}/${pitch.ch
 
 console.log(`Pricing guard passed: ${tiers.filter((t) => typeof t.monthlyEUR === 'number').length} plans, ${packs.length} packs, ${unfilteredFull}/${catalogSize} models and the ${daily.toLocaleString('en-US')} token ceiling match the web source.`)
 
-// ── Die sechs Erwachsenen-Videomodelle auf der LUC-Preisseite ────────
+// ── Die sechs Erwachsenen-Videomodelle auf der PNYC-Preisseite ────────
 //
 // Entscheid des Inhabers (R3-8, 12.09.2026): die sechs Endpunkte ohne eingebaute
 // Inhaltsbeschraenkung stehen mit Namen und Credit-Preis je Clip auf der
-// LUC-Preisseite. lu-labs.ai bleibt unberuehrt; dort haelt keptOffThisDomain
+// PNYC-Preisseite. lu-labs.ai bleibt unberuehrt; dort haelt keptOffThisDomain
 // sie weiter von der Zahlungsdomain fern, und genau deshalb darf diese Seite
 // nicht von der Kaufseite abgeschrieben werden. Namen und Preise kommen aus
 // dem Katalog: cloud-models.ts liefert Id und Etikett, credits.ts den
@@ -525,7 +525,7 @@ console.log(`Backend guard passed: both language-model files name the same ${bac
 // ── Eine Installergroesse fuer den ganzen Baum ──────────────────────
 //
 // Gemessen am Release-Artefakt, nicht geschaetzt: am 09.10.2026 hat
-// Locally.Uncensored_3.0.5_x64-setup.exe am GitHub-Release 18.763.351 Bytes
+// PNY.Assistant_3.0.5_x64-setup.exe am GitHub-Release 18.763.351 Bytes
 // (zu 3.0.0 waren es 14.075.397). Im Repo haelt das Handbuch diese Zahl, und
 // jede Seite, die eine Installergroesse nennt, nennt dieselbe. Mit jedem
 // Release am neuen Artefakt nachmessen und zuerst das Handbuch aendern.
@@ -558,7 +558,7 @@ assert.ok(
 // Was eine Seite ueber den Mac nicht sagen darf. Ein Release-Beitrag darf
 // von seinem eigenen Release sagen, dass es keinen Mac-Bau hatte ("This
 // release has no macOS build", "3.0.1 was built for Windows and Linux only").
-const macDenials = /\bno (native )?(Mac|macOS)( desktop)? build\b|never (been|was) one|macOS is not supported|\b(is|are) Windows and Linux only\b|Locally Uncensored currently does not/i
+const macDenials = /\bno (native )?(Mac|macOS)( desktop)? build\b|never (been|was) one|macOS is not supported|\b(is|are) Windows and Linux only\b|PNY Assistant currently does not/i
 const macOverclaims = /roadmap[^.]*\bmac(os)?\b|\bmac(os)?\b[^.]*roadmap|notari[sz]ed|Intel Macs? (is|are) supported|universal (binary|build)/i
 const macWrong = []
 for (const path of docsFiles(docsRoot)) {
@@ -705,7 +705,7 @@ console.log(`Tier-gate guard passed: 0 model-behind-a-plan claims in docs/, and 
 // `planPays` im Web verlangt seit dem Entscheid V3 vom 12.09.2026 ein
 // LAUFENDES Abo: die Funktion nimmt genau ein Argument, den Rang der aktiven
 // Lizenz, und antwortet nur fuer die drei Abo-Raenge ja. Solange das so ist,
-// darf keine LU-Spalte einer Vergleichsseite einen kostenlosen Flash-Pfad
+// darf keine PNY-Spalte einer Vergleichsseite einen kostenlosen Flash-Pfad
 // versprechen. Gebunden ist hier die Regel, nicht ihr Wortlaut: faellt
 // `isSubscriptionTier` aus `planPays` heraus, faellt auch dieses Verbot. Nur
 // die letzte Spalte wird geprueft, denn die Gegenseite darf ihren eigenen
@@ -722,24 +722,24 @@ const freePathOffences = []
 
 for (const slug of ['ollama-cloud', 'featherless', 'venice', 'chutes', 'infermatic', 'arliai', 'cerebras-code', 'backyard-ai', 'sillyhost']) {
   const comparison = new JSDOM(readFileSync(new URL(`../docs/vs/${slug}/index.html`, import.meta.url), 'utf8')).window.document
-  const luFacts = [...comparison.querySelectorAll('[data-comparison-row] td:last-child')].map((cell) => cell.textContent).join(' ')
-  assert.ok(luFacts.includes(`EUR ${catalogPack.eurCents / 100} for ${catalogPack.credits.toLocaleString('en-US')} credits`), `${slug}: pack claim drift`)
-  assert.ok(luFacts.includes(daily.toLocaleString('en-US')), `${slug}: allowance claim drift`)
+  const pnyFacts = [...comparison.querySelectorAll('[data-comparison-row] td:last-child')].map((cell) => cell.textContent).join(' ')
+  assert.ok(pnyFacts.includes(`EUR ${catalogPack.eurCents / 100} for ${catalogPack.credits.toLocaleString('en-US')} credits`), `${slug}: pack claim drift`)
+  assert.ok(pnyFacts.includes(daily.toLocaleString('en-US')), `${slug}: allowance claim drift`)
   if (flashNeedsActivePlan) {
-    for (const hit of luFacts.match(/free Flash|free allowance|competing free/gi) ?? []) {
+    for (const hit of pnyFacts.match(/free Flash|free allowance|competing free/gi) ?? []) {
       freePathOffences.push(`${slug}: "${hit}"`)
     }
   }
-  console.log(`${slug}: LU pack and allowance claims match the web source.`)
+  console.log(`${slug}: PNY pack and allowance claims match the web source.`)
 }
 
 const freePathPages = new Set(freePathOffences.map((entry) => entry.split(':')[0])).size
 assert.equal(
   freePathOffences.length,
   0,
-  `planPays requires an active paid plan, so no LU column may promise a free Flash path: ${freePathOffences.length} claim(s) on ${freePathPages} page(s) [${freePathOffences.join(', ')}]`,
+  `planPays requires an active paid plan, so no PNY column may promise a free Flash path: ${freePathOffences.length} claim(s) on ${freePathPages} page(s) [${freePathOffences.join(', ')}]`,
 )
-console.log('Comparison guard passed: 0 free-path claims in the LU column of 9 comparison pages, and planPays still requires an active paid plan.')
+console.log('Comparison guard passed: 0 free-path claims in the PNY column of 9 comparison pages, and planPays still requires an active paid plan.')
 
 // ── Entscheid V3: die Freimenge haengt an einem laufenden Abo ───────
 //
@@ -896,7 +896,7 @@ console.log(`Measurement-date guard passed: both sales pages cite ${factsDate} a
 const linkedCountClaims = []
 for (const path of docsFiles(`${docsRoot}/blog`)) {
   for (const satz of readFileSync(path, 'utf8').split(/(?<=\.)\s+/)) {
-    if (/\d+ video models?/i.test(satz) && /lu-labs\.ai\/pricing/.test(satz)) {
+    if (/\d+ video models?/i.test(satz) && /pny-labs\.ai\/pricing/.test(satz)) {
       linkedCountClaims.push(path.slice(docsRoot.length + 1))
     }
   }
@@ -960,10 +960,10 @@ assert.equal(
 const homeText = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8')
 const downloadFile = { win: /_x64-setup\.exe$/, mac: /_aarch64\.dmg$/, linux: /_amd64\.AppImage$/ }
 const downloadDrift = []
-for (const [was, anzahl] of [['class="dl-btn" data-dl-for', 2], ['class="lu-nav-dl" data-dl-for', 1], ['data-dl-os', 2]]) {
+for (const [was, anzahl] of [['class="dl-btn" data-dl-for', 2], ['class="pny-nav-dl" data-dl-for', 1], ['data-dl-os', 2]]) {
   for (const [os, datei] of Object.entries(downloadFile)) {
     // Extra data attributes may sit before href, e.g. data-mac-latest on the
-    // Mac buttons (lu.js moves that link to the newest release with a .dmg).
+    // Mac buttons (pny.js moves that link to the newest release with a .dmg).
     const links = [...homeText.matchAll(new RegExp(`<a ${was}="${os}"(?: data-[a-z-]+(?:="[^"]*")?)* href="([^"]+)"`, 'g'))].map((m) => m[1])
     if (links.length !== anzahl) downloadDrift.push(`${was}="${os}": ${links.length} instead of ${anzahl}`)
     for (const link of links) if (!datei.test(link)) downloadDrift.push(`${was}="${os}": ${link}`)
@@ -976,7 +976,7 @@ assert.equal(downloadDrift.length, 0, `docs/index.html offers every system its o
 // Der Abschnitt "What's new" der Startseite nennt seit dem 09.10.2026 keine
 // Version mehr: er verweist auf releases/latest, den Changelog und den Blog.
 // Davor stand dort "New in 3.0.1" und blieb seit 3.0.2 stehen. Kommt wieder
-// ein Abschnitt "New in X" (lu-306-texte/website-changes.md, braucht
+// ein Abschnitt "New in X" (pny-306-texte/website-changes.md, braucht
 // Ueberschrift und Bilder), gilt weiter: Ueberschrift, Sprungmarke und
 // Changelog-Verweis nennen dieselbe Version, die ist nicht neuer als die
 // laufende, und ein Rueckstand wird bei jedem Lauf laut genannt.

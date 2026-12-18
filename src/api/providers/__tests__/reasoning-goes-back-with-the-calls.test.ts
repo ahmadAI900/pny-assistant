@@ -1,6 +1,6 @@
 /**
  * CA, cloud loops (13.11.2026): an agent step's own reasoning goes back with
- * its tool calls as `reasoning_content`, where the provider asks for it (LU
+ * its tool calls as `reasoning_content`, where the provider asks for it (PNY
  * Cloud), and nowhere else. lib/agent-core/reasoning-replay.ts says why.
  *
  * Driven through a real provider call with a stubbed fetch: the request body
@@ -81,7 +81,7 @@ describe('replayableReasoning', () => {
 describe('LU Cloud asks for it', () => {
   it('its provider sets replayReasoning', async () => {
     const { readFileSync } = await import('node:fs')
-    const src = readFileSync(new URL('../lu-cloud-provider.ts', import.meta.url), 'utf8')
+    const src = readFileSync(new URL('../pny-cloud-provider.ts', import.meta.url), 'utf8')
     expect(src).toMatch(/replayReasoning: true/)
   })
 

@@ -1,9 +1,9 @@
 //! The agent sandbox on Windows (3.1.7).
 //!
 //! macOS has Seatbelt and Linux has bubblewrap: one program in front of the
-//! command and a profile. Windows has no such program, so LU is its own:
-//! the confined command starts as `LU.exe --lu-agent-sandbox <pid> -- program
-//! args`, and that copy of LU (the launcher) does three things before it
+//! command and a profile. Windows has no such program, so PNY is its own:
+//! the confined command starts as `PNY.exe --pny-agent-sandbox <pid> -- program
+//! args`, and that copy of PNY (the launcher) does three things before it
 //! starts the program and waits for it:
 //!
 //! 1. It puts itself into a new Job Object that ends every process in it when
@@ -11,7 +11,7 @@
 //!    desktop switch, window handles of other programs, system settings and
 //!    logoff closed (UI restrictions). Everything the command starts is in
 //!    the job and cannot leave it. Stop and the timeout end the launcher, and
-//!    with it the whole tree; so does the end of LU (the launcher watches its
+//!    with it the whole tree; so does the end of PNY (the launcher watches its
 //!    parent).
 //! 2. It lowers its own token to Low integrity and drops every privilege but
 //!    the one to walk folders. Windows lets a Low process write only into
@@ -19,7 +19,7 @@
 //!    of the user carry the Medium label and stay closed for writing.
 //! 3. It starts the program, which inherits the Low token and the job.
 //!
-//! LU (Medium, before the start) labels the folders the command may write:
+//! PNY (Medium, before the start) labels the folders the command may write:
 //! the workspace, the sandbox's own temp and cache folder (inheritable Low
 //! label, set once, children included). Key and token folders get a Medium
 //! label with "no read up": a Low process cannot read them, every normal
@@ -29,14 +29,14 @@
 //!
 //! * The network stays open. Blocking it per process needs the Windows
 //!   firewall and administrator rights; the switch is refused on Windows.
-//! * Browser profiles (and LU's own WebView storage) stay readable. Their
+//! * Browser profiles (and PNY's own WebView storage) stay readable. Their
 //!   sandboxed helper processes run at Low integrity themselves, and a
 //!   "no read up" label would break the browser.
 //! * Drives without NTFS permissions (FAT32 and exFAT USB sticks) and network
 //!   shares have no integrity labels: a Low process can write there.
 //! * The Windows Credential Manager answers by user, not by integrity level
 //!   (a restricted token did not change that either): a command can read
-//!   what other programs keep there (Git passwords, for one). LU's own
+//!   what other programs keep there (Git passwords, for one). PNY's own
 //!   entries (provider keys, the cloud session) are sealed while the sandbox
 //!   is on, with the key in a file a Low process cannot read
 //!   (commands/secret_seal.rs, 3.1.8).
@@ -51,8 +51,8 @@
 use super::Fence;
 use std::path::{Path, PathBuf};
 
-/// The first argument of LU's own executable that makes it the launcher.
-pub const LAUNCH_FLAG: &str = "--lu-agent-sandbox";
+/// The first argument of PNY's own executable that makes it the launcher.
+pub const LAUNCH_FLAG: &str = "--pny-agent-sandbox";
 
 /// Key and token places of Windows programs, relative to the home folder, on
 /// top of [`super::HOME_SECRETS`] (whose dot folders `.ssh`, `.aws`, `.azure`,
@@ -109,7 +109,7 @@ fn under(home: &Path, rel: &str) -> PathBuf {
     rel.split('/').fold(home.to_path_buf(), |p, part| p.join(part))
 }
 
-/// What LU labels before a confined start.
+/// What PNY labels before a confined start.
 #[derive(Debug, PartialEq, Eq)]
 pub struct Plan {
     /// Folders that get the inheritable Low label: the command writes here.
@@ -152,7 +152,7 @@ pub fn plan(
         closed.push(s);
     }
     // The Low label is inherited: a writable folder that holds a key folder
-    // or one of LU's own would open it for writing (and the inherited label
+    // or one of PNY's own would open it for writing (and the inherited label
     // would replace the closed one).
     for w in &writable {
         if let Some(inside) = closed.iter().chain(f.no_write.iter()).find(|s| s.starts_with(w)) {
@@ -196,10 +196,10 @@ pub fn parse_launch_args(args: &[std::ffi::OsString]) -> Option<(u32, Vec<std::f
     Some((parent, args[3..].to_vec()))
 }
 
-/// The event LU sets when it quits: every launcher of it ends its job, and a
+/// The event PNY sets when it quits: every launcher of it ends its job, and a
 /// launcher that starts after that runs nothing (`end_all_sandboxed`).
 pub fn stop_event_name(parent: u32) -> String {
-    format!("Local\\lu-agent-sandbox-stop-{parent}")
+    format!("Local\\pny-agent-sandbox-stop-{parent}")
 }
 
 /// A process counts as started by `parent` only if it is not older than it:
@@ -272,7 +272,7 @@ mod imp {
         crate::os_error::english(&std::io::Error::from_raw_os_error(code as i32))
     }
 
-    // ─── Labels (LU's side, Medium) ───
+    // ─── Labels (PNY's side, Medium) ───
 
     /// The label of `path` as SDDL, or None when it cannot be read.
     pub fn label_of(path: &Path) -> Option<String> {
@@ -357,7 +357,7 @@ mod imp {
         Ok(())
     }
 
-    /// Folders labeled in this run of LU. A folder labeled in an earlier run
+    /// Folders labeled in this run of PNY. A folder labeled in an earlier run
     /// is found by its label and left alone: the label is inherited by what
     /// is created in it later, and walking a big project again on every
     /// command would cost seconds each time.
@@ -402,13 +402,13 @@ mod imp {
 
     fn refusal(workspace: &Path, why: &str) -> String {
         format!(
-            "The agent sandbox cannot run this command in {} ({}). Pick a project folder in LU's folder picker, or turn the sandbox off in Settings > Agent > Agent Permissions.",
+            "The agent sandbox cannot run this command in {} ({}). Pick a project folder in PNY's folder picker, or turn the sandbox off in Settings > Agent > Agent Permissions.",
             workspace.display(),
             why
         )
     }
 
-    // ─── The wrapper (LU's side) ───
+    // ─── The wrapper (PNY's side) ───
 
     /// The program and the arguments in front of `-- program args` that make
     /// a launcher. In a test build the test binary is the launcher (see the
@@ -444,15 +444,15 @@ mod imp {
     }
 
     /// Set it, and the launcher says on stderr what holds.
-    pub const REPORT_ENV: &str = "LU_AGENT_SANDBOX_REPORT";
+    pub const REPORT_ENV: &str = "PNY_AGENT_SANDBOX_REPORT";
 
     /// The test build's way to hand the launcher its orders.
-    pub const TEST_LAUNCH_ENV: &str = "LU_AGENT_SANDBOX_TEST_LAUNCH";
+    pub const TEST_LAUNCH_ENV: &str = "PNY_AGENT_SANDBOX_TEST_LAUNCH";
 
     /// `cmd` behind the launcher, with the fence labeled.
     pub fn wrap(cmd: Command, fence: &Fence, reopen: &[PathBuf]) -> Result<Confined, String> {
         if crate::agent_sandbox::quitting() {
-            return Err("LU is quitting: the agent sandbox starts no new command.".into());
+            return Err("PNY is quitting: the agent sandbox starts no new command.".into());
         }
         stop_event()?;
         let fence = &plain_fence(fence);
@@ -465,10 +465,10 @@ mod imp {
                 return Err("The agent sandbox cannot pass an argument that is not valid Unicode.".into());
             }
         }
-        // LU's own entries in the Credential Manager, which the command
+        // PNY's own entries in the Credential Manager, which the command
         // could read otherwise (commands/secret.rs, vault_seal).
         crate::commands::secret::vault_seal::seal_all()
-            .map_err(|why| refusal(&fence.workspace, &format!("LU's saved keys could not be sealed: {why}")))?;
+            .map_err(|why| refusal(&fence.workspace, &format!("PNY's saved keys could not be sealed: {why}")))?;
         let p = plan(fence, &reopen, &exists, &holds_webview).map_err(|why| refusal(&fence.workspace, &why))?;
         apply(&p).map_err(|why| refusal(&fence.workspace, &why))?;
         let out = launcher_command(&cmd, fence, std::process::id())?;
@@ -489,9 +489,9 @@ mod imp {
         wrap(cmd, fence, reopen)
     }
 
-    // ─── Quit: every sandboxed process ends before LU opens its vault ───
+    // ─── Quit: every sandboxed process ends before PNY opens its vault ───
 
-    /// LU's stop event, made before its first launcher starts.
+    /// PNY's stop event, made before its first launcher starts.
     static STOP_EVENT: Mutex<Option<usize>> = Mutex::new(None);
 
     fn stop_event() -> Result<(), String> {
@@ -499,7 +499,7 @@ mod imp {
         if slot.is_none() {
             let name = wide(OsStr::new(&super::stop_event_name(std::process::id())));
             // SAFETY: the name is NUL terminated; the handle stays open for
-            // the life of LU, which is what keeps the event alive.
+            // the life of PNY, which is what keeps the event alive.
             let h = unsafe { CreateEventW(null(), 1, 0, name.as_ptr()) };
             if h.is_null() {
                 return Err(format!("Agent sandbox: cannot make its stop event: {}", last_error()));
@@ -513,7 +513,7 @@ mod imp {
     /// the event set.
     fn set_stop_event() {
         if let Some(h) = *STOP_EVENT.lock().unwrap_or_else(|p| p.into_inner()) {
-            // SAFETY: the handle is LU's own and never closed.
+            // SAFETY: the handle is PNY's own and never closed.
             unsafe { SetEvent(h as HANDLE) };
         }
     }
@@ -583,7 +583,7 @@ mod imp {
         }
     }
 
-    /// The launchers of LU: its children that are LU's own program.
+    /// The launchers of PNY: its children that are PNY's own program.
     fn own_launchers(all: &[Proc]) -> Vec<u32> {
         let me = std::process::id();
         let own = std::env::current_exe()
@@ -635,7 +635,7 @@ mod imp {
         true
     }
 
-    /// LU quits: the stop event goes up (a launcher starting now runs
+    /// PNY quits: the stop event goes up (a launcher starting now runs
     /// nothing), every launcher ends with its job, and this waits up to
     /// `timeout` until all of them and their children are gone. True when
     /// no sandboxed process is left.
@@ -690,7 +690,7 @@ mod imp {
             if AssignProcessToJobObject(job, GetCurrentProcess()) != 0 {
                 return Ok((job, ui_set));
             }
-            // A process that is in a job already (LU puts a command that may
+            // A process that is in a job already (PNY puts a command that may
             // run on into its own kill-on-close job) can join a nested job
             // only when that one has no UI restrictions.
             if ui_set {
@@ -827,20 +827,20 @@ mod imp {
     }
 
     /// End this launcher (and with it the job) when `parent` ends or sets
-    /// its stop event (LU quits): the command must not outlive LU, and none
-    /// may run while LU opens its vault. Runs before the token is lowered,
+    /// its stop event (PNY quits): the command must not outlive PNY, and none
+    /// may run while PNY opens its vault. Runs before the token is lowered,
     /// so the event opens.
     fn watch_parent(parent: u32) -> Result<(), String> {
         // SAFETY: the handles are owned by the thread, which waits on them.
         let h = unsafe { OpenProcess(PROCESS_SYNCHRONIZE, 0, parent) };
         if h.is_null() {
-            return Err(format!("cannot watch LU (process {parent}): {}", last_error()));
+            return Err(format!("cannot watch PNY (process {parent}): {}", last_error()));
         }
         let name = wide(OsStr::new(&super::stop_event_name(parent)));
-        // SAFETY: the name is NUL terminated. No event: an LU without one.
+        // SAFETY: the name is NUL terminated. No event: an PNY without one.
         let ev = unsafe { OpenEventW(windows_sys::Win32::Storage::FileSystem::SYNCHRONIZE, 0, name.as_ptr()) };
         if !ev.is_null() && unsafe { WaitForSingleObject(ev, 0) } == WAIT_OBJECT_0 {
-            return Err("LU is quitting".into());
+            return Err("PNY is quitting".into());
         }
         let (h, ev) = (h as usize, ev as usize);
         std::thread::spawn(move || {
@@ -861,7 +861,7 @@ mod imp {
     /// The launcher: job, Low token, then the program. Returns its exit code.
     pub fn run_confined(parent: u32, argv: Vec<OsString>) -> i32 {
         let fail = |why: String| {
-            eprintln!("[LU sandbox] The agent sandbox could not start this command: {why}");
+            eprintln!("[PNY sandbox] The agent sandbox could not start this command: {why}");
             1
         };
         let Some((program, args)) = argv.split_first() else {
@@ -882,9 +882,9 @@ mod imp {
         if std::env::var_os(REPORT_ENV).is_some() {
             std::env::remove_var(REPORT_ENV);
             eprintln!(
-                "[LU sandbox] integrity: {}, job: kill on close, ui limits: {}",
+                "[PNY sandbox] integrity: {}, job: kill on close, ui limits: {}",
                 if own_integrity_rid() == Some(LOW_RID) { "low" } else { "NOT LOW" },
-                if ui_limits { "on" } else { "off (LU runs inside a job of its own)" }
+                if ui_limits { "on" } else { "off (PNY runs inside a job of its own)" }
             );
         }
         let mut cmd = crate::process_util::hidden_command(program);
@@ -897,7 +897,7 @@ mod imp {
         // everything the program left running with it.
     }
 
-    /// The start of LU.exe: `Some(exit code)` when it was started as the
+    /// The start of PNY.exe: `Some(exit code)` when it was started as the
     /// launcher, None for a normal start.
     pub fn launcher_main() -> Option<i32> {
         let args: Vec<OsString> = std::env::args_os().skip(1).collect();
@@ -907,7 +907,7 @@ mod imp {
         Some(match super::parse_launch_args(&args) {
             Some((parent, argv)) => run_confined(parent, argv),
             None => {
-                eprintln!("[LU sandbox] usage: {LAUNCH_FLAG} <pid> -- program [args]");
+                eprintln!("[PNY sandbox] usage: {LAUNCH_FLAG} <pid> -- program [args]");
                 2
             }
         })
@@ -960,9 +960,9 @@ mod imp {
             }
         }
 
-        const CRED_PROBE_ENV: &str = "LU_SANDBOX_CRED_PROBE";
-        const CRED_PROBE_SERVICE: &str = "lu-agent-sandbox-test";
-        const KEY_PROBE_ENV: &str = "LU_SANDBOX_KEY_PROBE";
+        const CRED_PROBE_ENV: &str = "PNY_SANDBOX_CRED_PROBE";
+        const CRED_PROBE_SERVICE: &str = "pny-agent-sandbox-test";
+        const KEY_PROBE_ENV: &str = "PNY_SANDBOX_KEY_PROBE";
 
         struct Scratch {
             root: PathBuf,
@@ -978,7 +978,7 @@ mod imp {
         }
 
         fn scratch(name: &str) -> Scratch {
-            let root = std::env::temp_dir().join(format!("lu-win-sandbox-{name}-{}", std::process::id()));
+            let root = std::env::temp_dir().join(format!("pny-win-sandbox-{name}-{}", std::process::id()));
             let _ = std::fs::remove_dir_all(&root);
             let ws = root.join("ws");
             let tmp = root.join("sbx").join("tmp");
@@ -1055,7 +1055,7 @@ mod imp {
             let o = cmd.output().unwrap();
             let (code, out, err) = (o.status.code().unwrap_or(-1), String::from_utf8_lossy(&o.stdout).to_string(), String::from_utf8_lossy(&o.stderr).to_string());
             println!("{}", err.lines().find(|l| l.contains("integrity:")).unwrap_or("(no report)"));
-            assert!(err.contains("[LU sandbox] integrity: low"), "{err}");
+            assert!(err.contains("[PNY sandbox] integrity: low"), "{err}");
             assert_eq!(code, 0, "{out}\n{err}");
             assert!(out.contains("Low Mandatory Level"), "{out}");
             assert!(!out.contains("Medium Mandatory Level"), "{out}");
@@ -1082,7 +1082,7 @@ mod imp {
         #[test]
         fn the_home_folder_of_the_user_stays_closed_for_writing() {
             let s = scratch("home");
-            let target = crate::os_paths::home().join(format!("lu-sandbox-probe-{}.txt", std::process::id()));
+            let target = crate::os_paths::home().join(format!("pny-sandbox-probe-{}.txt", std::process::id()));
             let (code, out, err) = run(&s, &format!("echo x> {}", target.display()));
             let there = target.exists();
             let _ = std::fs::remove_file(&target);
@@ -1123,7 +1123,7 @@ mod imp {
         #[test]
         fn the_registry_of_the_user_stays_closed() {
             let s = scratch("reg");
-            let key = format!("HKCU\\Software\\LU-agent-sandbox-test-{}", std::process::id());
+            let key = format!("HKCU\\Software\\PNY-agent-sandbox-test-{}", std::process::id());
             let (code, out, err) = run(&s, &format!("reg add {key} /f"));
             let mut q = crate::process_util::hidden_command("reg");
             q.args(["query", &key]).stdout(Stdio::null()).stderr(Stdio::null());
@@ -1180,34 +1180,34 @@ mod imp {
         }
 
         #[test]
-        fn the_end_of_lu_ends_the_sandbox() {
+        fn the_end_of_pny_ends_the_sandbox() {
             let s = scratch("parent");
-            let mut lu = crate::process_util::hidden_command("ping");
-            lu.args(["-n", "120", "127.0.0.1"]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
-            let mut lu = lu.spawn().unwrap();
+            let mut pny = crate::process_util::hidden_command("ping");
+            pny.args(["-n", "120", "127.0.0.1"]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+            let mut pny = pny.spawn().unwrap();
             let mut cmd = confined(&s, "ping -n 120 127.0.0.1 >nul");
-            // The same orders with the stand-in for LU as the parent.
+            // The same orders with the stand-in for PNY as the parent.
             let argv = vec!["cmd".to_string(), "/C".into(), "ping -n 120 127.0.0.1 >nul".into()];
-            cmd.env(TEST_LAUNCH_ENV, serde_json::to_string(&(lu.id(), argv)).unwrap());
+            cmd.env(TEST_LAUNCH_ENV, serde_json::to_string(&(pny.id(), argv)).unwrap());
             cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
             let mut child = cmd.spawn().unwrap();
             let root = child.id();
             assert!(wait_until(30, || !pings_below(root).is_empty()), "the ping did not start");
             let pings = pings_below(root);
-            lu.kill().unwrap();
-            let _ = lu.wait();
+            pny.kill().unwrap();
+            let _ = pny.wait();
             let ended = wait_until(10, || child.try_wait().ok().flatten().is_some());
             if !ended {
                 let _ = child.kill();
             }
             let _ = child.wait();
-            assert!(ended, "the launcher outlived LU");
-            assert!(wait_until(10, || alive(&pings).is_empty()), "still running after LU ended: {:?}", alive(&pings));
+            assert!(ended, "the launcher outlived PNY");
+            assert!(wait_until(10, || alive(&pings).is_empty()), "still running after PNY ended: {:?}", alive(&pings));
         }
 
         // A Low process (and a restricted token too, tried in 3.1.7) still
         // reads the Credential Manager: it answers by user, not by integrity.
-        // The settings text says so for other programs' passwords; LU's own
+        // The settings text says so for other programs' passwords; PNY's own
         // are sealed (the next test). This shows the answer in the CI log, so
         // a Windows that closes it someday is noticed.
         #[test]
@@ -1233,7 +1233,7 @@ mod imp {
             assert!(text.contains("probe-"), "the probe did not run: {text}\n{}", String::from_utf8_lossy(&out.stderr));
         }
 
-        // What 3.1.8 does about the answer above: LU's entries are sealed
+        // What 3.1.8 does about the answer above: PNY's entries are sealed
         // while the sandbox is on, and the key lies where a Low process
         // cannot read (commands/secret_seal.rs). The sandbox gets the box,
         // not the value, and not the key.
@@ -1268,12 +1268,12 @@ mod imp {
             assert!(text.contains(&format!("probe-read:{PREFIX}")), "the sandbox sees the box only: {text}\n{}", String::from_utf8_lossy(&out.stderr));
             assert!(!text.contains("cred-secret"), "{text}");
             assert!(text.contains("key-denied"), "the key stays closed: {text}");
-            let key = std::fs::read(&key_file).expect("LU itself reads the key");
+            let key = std::fs::read(&key_file).expect("PNY itself reads the key");
             let key = crate::commands::secret_seal::key_from(&key).unwrap();
             assert_eq!(unseal(&key, &stored).as_deref(), Some("cred-secret"), "and opens the entry");
         }
 
-        /// 3.1.8, the downgrade fix: LU opens its vault at quit only after
+        /// 3.1.8, the downgrade fix: PNY opens its vault at quit only after
         /// `end_launchers` came back true, and by then the launcher and
         /// everything it started are gone, without any wait after it. So no
         /// sandboxed process is left to read the open vault.
@@ -1285,7 +1285,7 @@ mod imp {
             assert!(wait_until(20, || !pings_below(pid).is_empty()), "the command did not start");
             let pings = pings_below(pid);
             let all = processes();
-            assert!(own_launchers(&all).contains(&pid), "LU does not find its own launcher");
+            assert!(own_launchers(&all).contains(&pid), "PNY does not find its own launcher");
             assert!(end_launchers(&[pid], &all, Duration::from_secs(10)), "the sandboxed processes did not end");
             // Right after: nothing left, no sleep in between.
             let left = alive(&pings.iter().copied().chain([pid]).collect::<Vec<_>>());
@@ -1293,17 +1293,17 @@ mod imp {
             let _ = launcher.wait();
         }
 
-        /// The stop event: a running launcher ends with its command when LU
+        /// The stop event: a running launcher ends with its command when PNY
         /// sets it, and one that starts after it runs nothing.
         #[test]
         fn the_stop_event_ends_a_launcher_and_a_late_one_runs_nothing() {
             let s = scratch("stop");
-            // A stand in for LU: the launchers watch it and its event, and
+            // A stand in for PNY: the launchers watch it and its event, and
             // the other tests' launchers (which watch this test binary) are
             // not touched.
             let mut stand_in = crate::process_util::hidden_command("ping");
-            let mut lu = stand_in.args(["-n", "120", "127.0.0.1"]).stdout(Stdio::null()).spawn().unwrap();
-            let name = wide(OsStr::new(&super::super::stop_event_name(lu.id())));
+            let mut pny = stand_in.args(["-n", "120", "127.0.0.1"]).stdout(Stdio::null()).spawn().unwrap();
+            let name = wide(OsStr::new(&super::super::stop_event_name(pny.id())));
             // SAFETY: the name is NUL terminated; the handle is closed below.
             let ev = unsafe { CreateEventW(null(), 1, 0, name.as_ptr()) };
             assert!(!ev.is_null());
@@ -1313,7 +1313,7 @@ mod imp {
             let launcher_of = |line: &str| {
                 let mut inner = crate::process_util::hidden_command("cmd");
                 inner.args(["/C", line]).current_dir(&s.fence.workspace);
-                launcher_command(&inner, &s.fence, lu.id()).unwrap()
+                launcher_command(&inner, &s.fence, pny.id()).unwrap()
             };
             let mut running = launcher_of("ping -n 120 127.0.0.1 >NUL").stdin(Stdio::null()).spawn().unwrap();
             let pid = running.id();
@@ -1327,13 +1327,13 @@ mod imp {
             let marker = s.fence.workspace.join("late.txt");
             let late = launcher_of("echo late> late.txt").stdin(Stdio::null()).output().unwrap();
             assert_eq!(late.status.code(), Some(1), "{}", String::from_utf8_lossy(&late.stderr));
-            assert!(String::from_utf8_lossy(&late.stderr).contains("LU is quitting"));
+            assert!(String::from_utf8_lossy(&late.stderr).contains("PNY is quitting"));
             assert!(!marker.exists(), "a launcher started after the stop event ran its command");
 
             // SAFETY: owned handle.
             unsafe { CloseHandle(ev) };
-            let _ = lu.kill();
-            let _ = lu.wait();
+            let _ = pny.kill();
+            let _ = pny.wait();
         }
 
         #[test]
@@ -1353,8 +1353,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_stop_event_belongs_to_one_lu_and_older_processes_are_not_its_children() {
-        assert_eq!(stop_event_name(4242), "Local\\lu-agent-sandbox-stop-4242");
+    fn the_stop_event_belongs_to_one_pny_and_older_processes_are_not_its_children() {
+        assert_eq!(stop_event_name(4242), "Local\\pny-agent-sandbox-stop-4242");
         assert!(started_by(100, 100));
         assert!(started_by(100, 101));
         assert!(!started_by(100, 99), "a process older than its parent id got that id from somebody else");
@@ -1362,7 +1362,7 @@ mod tests {
 
     fn fence() -> Fence {
         let home = PathBuf::from("C:/Users/u");
-        let local = home.join("AppData/Local/LU");
+        let local = home.join("AppData/Local/PNY");
         Fence {
             home: home.clone(),
             workspace: home.join("ws/chat1"),
@@ -1374,8 +1374,8 @@ mod tests {
                 home.join(".aws"),
                 home.join(".netrc"),
                 local.join("stores"),
-                home.join("AppData/Local/com.example.lu"),
-                home.join("AppData/Roaming/com.example.lu"),
+                home.join("AppData/Local/com.example.pny"),
+                home.join("AppData/Roaming/com.example.pny"),
             ],
             no_write: vec![local.clone()],
             block_network: false,
@@ -1394,29 +1394,29 @@ mod tests {
     #[test]
     fn the_plan_opens_workspace_temp_and_cache_and_closes_what_exists() {
         let f = fence();
-        let exists = on_disk(&[".ssh", "stores", "AppData/Local/com.example.lu", "AppData/Roaming/com.example.lu", "AppData/Roaming/gnupg"]);
-        let webview = |p: &Path| p.ends_with("AppData/Local/com.example.lu");
+        let exists = on_disk(&[".ssh", "stores", "AppData/Local/com.example.pny", "AppData/Roaming/com.example.pny", "AppData/Roaming/gnupg"]);
+        let webview = |p: &Path| p.ends_with("AppData/Local/com.example.pny");
         let p = plan(&f, &[], &exists, &webview).unwrap();
         assert_eq!(p.writable, vec![f.workspace.clone(), f.tmp.clone(), f.cache.clone()]);
         assert!(p.closed.contains(&f.home.join(".ssh")));
-        assert!(p.closed.contains(&f.home.join("AppData/Local/LU/stores")));
-        assert!(p.closed.contains(&f.home.join("AppData/Roaming/com.example.lu")));
+        assert!(p.closed.contains(&f.home.join("AppData/Local/PNY/stores")));
+        assert!(p.closed.contains(&f.home.join("AppData/Roaming/com.example.pny")));
         assert!(p.closed.contains(&f.home.join("AppData/Roaming/gnupg")), "the Windows places come on top: {:?}", p.closed);
         assert!(!p.closed.contains(&f.home.join(".aws")), "what does not exist is not labeled");
-        assert!(!p.closed.contains(&f.home.join("AppData/Local/com.example.lu")), "a WebView profile stays as it is");
+        assert!(!p.closed.contains(&f.home.join("AppData/Local/com.example.pny")), "a WebView profile stays as it is");
     }
 
     #[test]
     fn reopened_folders_are_writable_too_and_once() {
         let f = fence();
-        let own = f.home.join("AppData/Local/LU/mcp/server1");
+        let own = f.home.join("AppData/Local/PNY/mcp/server1");
         let p = plan(&f, &[own.clone(), own.clone(), f.workspace.clone()], &|_| None, &|_| false).unwrap();
         assert_eq!(p.writable.iter().filter(|w| **w == own).count(), 1);
         assert_eq!(p.writable.iter().filter(|w| **w == f.workspace).count(), 1);
     }
 
     #[test]
-    fn a_workspace_that_holds_a_key_folder_or_lu_s_own_is_refused() {
+    fn a_workspace_that_holds_a_key_folder_or_pny_s_own_is_refused() {
         let mut f = fence();
         f.workspace = f.home.join("AppData");
         let e = plan(&f, &[], &on_disk(&[".ssh"]), &|_| false).unwrap_err();

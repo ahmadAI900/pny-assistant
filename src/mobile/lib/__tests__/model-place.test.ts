@@ -7,7 +7,7 @@ import { ownProviders, slotOf } from '../../screens/settings/parts/providers'
 describe('where a model answers from', () => {
   it('knows three places', () => {
     expect(modelPlace('openai::gemma-3-4b')).toBe('device')
-    expect(modelPlace('lu-cloud::kimi-k2')).toBe('cloud')
+    expect(modelPlace('pny-cloud::kimi-k2')).toBe('cloud')
     expect(modelPlace('anthropic::claude-sonnet-4')).toBe('own')
     expect(modelPlace('openai-groq::llama-3.3-70b')).toBe('own')
     expect(modelPlace('')).toBeNull()
@@ -45,11 +45,11 @@ describe('own providers in the screens', () => {
     const split = splitModels([
       { name: 'openai::gemma', type: 'text', provider: 'openai', providerName: 'LU Engine' },
       { name: 'openai-groq::llama', type: 'text', provider: 'openai-groq', providerName: 'Groq' },
-      { name: 'lu-cloud::kimi', type: 'text', provider: 'lu-cloud', providerName: 'LU Cloud' },
+      { name: 'pny-cloud::kimi', type: 'text', provider: 'pny-cloud', providerName: 'LU Cloud' },
     ])
     expect(split.device.map((m) => m.name)).toEqual(['openai::gemma'])
     expect(split.providers.map((m) => m.name)).toEqual(['openai-groq::llama'])
-    expect(split.cloud.map((m) => m.name)).toEqual(['lu-cloud::kimi'])
+    expect(split.cloud.map((m) => m.name)).toEqual(['pny-cloud::kimi'])
   })
 
   it('the price line does not call such a model free on this phone', () => {

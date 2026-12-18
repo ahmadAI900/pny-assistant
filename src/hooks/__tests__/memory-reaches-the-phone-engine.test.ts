@@ -113,7 +113,7 @@ describe('a memory reaches the engine of a phone (M9)', () => {
     expect(text(request.at(-1)!.content)).toContain('What do I like to drink?')
   })
 
-  it('a question that shares no word with the memory still gets what the user told LU about themselves', async () => {
+  it('a question that shares no word with the memory still gets what the user told PNY about themselves', async () => {
     standOn('android')
     remember('Mara likes tea')
     expect(systemOf(await ask('Which beverage should I order?'))).toContain('Mara likes tea')

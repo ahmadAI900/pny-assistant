@@ -16,7 +16,7 @@ export default function ReportSheet() {
   const [withText, setWithText] = useState(true)
   const [busy, setBusy] = useState(false)
   const hasText = !!target?.excerpt?.trim()
-  // A build without a report service keeps every report on the phone. The sheet says that, and not "goes to the LU team" (M4).
+  // A build without a report service keeps every report on the phone. The sheet says that, and not "goes to the PNY team" (M4).
   const service = reportEndpoint() !== null
 
   const send = () => {
@@ -45,7 +45,7 @@ export default function ReportSheet() {
           disabled={!reason || !target}
           disabledReason={!reason ? POLICY.reportPickReason : undefined}
           onPress={send}
-          // It goes to the LU team and cannot be taken back: a sweep never taps it.
+          // It goes to the PNY team and cannot be taken back: a sweep never taps it.
           risk="destructive"
           testid="m-report-send"
         >

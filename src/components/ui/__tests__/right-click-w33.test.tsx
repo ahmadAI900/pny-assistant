@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * W33 (Discord, 15.11.2026): a right click in LU opened the web view's own
+ * W33 (Discord, 15.11.2026): a right click in PNY opened the web view's own
  * menu (Print, Reload, Save page as ...). In a release build of the app it is
  * off. A text field gets Cut, Copy, Paste and Select all, selected text Copy,
  * everything else nothing. A dev build and the browser keep their own menu.
@@ -63,7 +63,7 @@ describe('which actions, where', () => {
 })
 
 describe('the right click in the app', () => {
-  it('in the prompt: the web view menu is off and LU shows Cut, Copy, Paste, Delete, Select all', async () => {
+  it('in the prompt: the web view menu is off and PNY shows Cut, Copy, Paste, Delete, Select all', async () => {
     render(<><textarea data-testid="prompt" defaultValue="a lighthouse at dusk" /><TextContextMenu /></>)
     const ta = screen.getByTestId('prompt') as HTMLTextAreaElement
     ta.focus()
@@ -131,7 +131,7 @@ describe('the right click in the app', () => {
     expect(screen.queryByRole('menu')).toBeNull()
   })
 
-  it('a menu of LU\'s own (it already took the click) is left alone', () => {
+  it('a menu of PNY\'s own (it already took the click) is left alone', () => {
     render(<><div data-testid="row" onContextMenu={(e) => e.preventDefault()}>row</div><TextContextMenu /></>)
     rightClick(screen.getByTestId('row'))
     expect(screen.queryByRole('menu')).toBeNull()
@@ -175,7 +175,7 @@ describe('W33 part 2: finished downloads and the name of a model', () => {
   it('a finished bundle: Show in folder and Remove from list (its files are rows in the Models tab)', () => {
     expect(buildDownloadMenu({ reveal: vi.fn(), removeFromList: vi.fn() }).map((i) => i.label)).toEqual(['Show in folder', 'Remove from list'])
   })
-  it('Rename gives a model file the name LU shows and keeps the file', async () => {
+  it('Rename gives a model file the name PNY shows and keeps the file', async () => {
     useLoraNotesStore.setState({ notes: {} } as never)
     const onClose = vi.fn()
     render(<RenameNoteDialog name="ltx-2.5-distilled.safetensors" kind="model" onClose={onClose} />)

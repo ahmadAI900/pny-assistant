@@ -1,6 +1,6 @@
 // The local 3D run (C3D-PLAN 2.3, 2.4): one picture in, one GLB out.
 //
-// On a Mac the picture goes to LU's own TripoSR engine (api/mlx-3d.ts, a
+// On a Mac the picture goes to PNY's own TripoSR engine (api/mlx-3d.ts, a
 // process of its own per run). On Windows and Linux it goes to ComfyUI's
 // TRELLIS.2 core nodes (lib/local-3d-comfy.ts). Both are called with a
 // picture that is already on the Stage: "From text" painted it first, "From

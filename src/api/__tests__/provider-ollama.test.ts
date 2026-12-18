@@ -511,7 +511,7 @@ describe('OllamaProvider', () => {
       // Pre-v2.4.6 this asserted body.options === { num_gpu: 99 }, which
       // forced all model layers onto the GPU and pushed the KV cache into
       // system RAM on 8 GB-VRAM laptop cards (a user report:
-      // 30 tok/s ollama CLI vs 6.9 tok/s LU on RTX 4070 Laptop + gemma3:4b).
+      // 30 tok/s ollama CLI vs 6.9 tok/s PNY on RTX 4070 Laptop + gemma3:4b).
       // The fix removes the override so Ollama can apply its own VRAM-aware
       // auto-layer logic.
       const provider = new OllamaProvider(makeConfig())

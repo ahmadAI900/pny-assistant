@@ -1,7 +1,7 @@
-// Zugang zum Testhaken der App: window.__LU_TEST__ (nur im Abnahmebau).
+// Zugang zum Testhaken der App: window.__PNY_TEST__ (nur im Abnahmebau).
 //
 // Der Vertrag steht in der Shell: src/mobile/dev/test-hook.ts (Version 2, Stand
-// 08.10.2026). Es gibt den Haken nur in einem Bau mit VITE_LU_ABNAHME=1, die
+// 08.10.2026). Es gibt den Haken nur in einem Bau mit VITE_PNY_ABNAHME=1, die
 // Vorschau des Trockenlaufs setzt das (trocken/server.mjs). Die Tabelle NAMEN
 // ordnet den Aufgaben des Rahmens die Funktionen des Hakens zu. Aufgaben mit
 // leerer Liste kann der Haken noch nicht: Der Flussschritt ist dann "offen".
@@ -53,10 +53,10 @@ export const NAMEN = {
   netz: [],
 }
 
-const NAME_JS = (liste) => `(() => { const t = window.__LU_TEST__; if (!t) return null; for (const n of ${JSON.stringify(liste)}) if (typeof t[n] === 'function') return n; return null })()`
+const NAME_JS = (liste) => `(() => { const t = window.__PNY_TEST__; if (!t) return null; for (const n of ${JSON.stringify(liste)}) if (typeof t[n] === 'function') return n; return null })()`
 
 export async function hakenDa(d) {
-  return !!(await d.evalJs(`!!window.__LU_TEST__ && typeof window.__LU_TEST__ === 'object'`).catch(() => false))
+  return !!(await d.evalJs(`!!window.__PNY_TEST__ && typeof window.__PNY_TEST__ === 'object'`).catch(() => false))
 }
 
 // Die App setzt den Haken beim Start. Direkt nach einem Start oder Neuladen ist die Seite kurz
@@ -67,7 +67,7 @@ export async function hakenDa(d) {
 // Dort kostet die Frage nichts extra.
 const JUNG_MS = 10000
 const WARTE_MS = 6000
-const STAND_JS = `(() => ({ da: !!window.__LU_TEST__ && typeof window.__LU_TEST__ === 'object', alt: Math.round(performance.now()), fertig: document.readyState === 'complete' }))()`
+const STAND_JS = `(() => ({ da: !!window.__PNY_TEST__ && typeof window.__PNY_TEST__ === 'object', alt: Math.round(performance.now()), fertig: document.readyState === 'complete' }))()`
 
 export async function warteAufHaken(d, { warteMs = WARTE_MS } = {}) {
   const ende = Date.now() + warteMs
@@ -104,16 +104,16 @@ export async function haken(d, aufgabe, ...args) {
   const name = await hakenHat(d, aufgabe)
   if (!name) {
     const da = await hakenDa(d)
-    throw new HakenFehlt(da ? `Der Testhaken dieser App kann "${aufgabe}" nicht (${NAMEN[aufgabe].join(', ') || 'in Version 2 nicht vorgesehen'})` : `Testhaken fehlt: kein window.__LU_TEST__ (kein Abnahmebau), gebraucht fuer "${aufgabe}"`)
+    throw new HakenFehlt(da ? `Der Testhaken dieser App kann "${aufgabe}" nicht (${NAMEN[aufgabe].join(', ') || 'in Version 2 nicht vorgesehen'})` : `Testhaken fehlt: kein window.__PNY_TEST__ (kein Abnahmebau), gebraucht fuer "${aufgabe}"`)
   }
   // storePreset laedt die Seite gleich nach der Antwort neu (ausser mit {reload: false}). Ohne
   // darauf zu warten, trifft der naechste Schritt eine Seite mitten im Wechsel. Die Marke am
   // alten Dokument zeigt, wann das neue da ist.
   const laedtNeu = aufgabe === 'preset' && args[1]?.reload !== false
-  const r = await d.evalJs(`(async () => { ${laedtNeu ? 'window.__luVorNeuladen = 1; ' : ''}const r = await window.__LU_TEST__[${JSON.stringify(name)}](...${JSON.stringify(args)}); try { return JSON.parse(JSON.stringify(r === undefined ? null : r)) } catch (e) { return null } })()`)
+  const r = await d.evalJs(`(async () => { ${laedtNeu ? 'window.__pnyVorNeuladen = 1; ' : ''}const r = await window.__PNY_TEST__[${JSON.stringify(name)}](...${JSON.stringify(args)}); try { return JSON.parse(JSON.stringify(r === undefined ? null : r)) } catch (e) { return null } })()`)
   if (r && r.ok === false) throw new HakenAbgelehnt(`Der Testhaken lehnt "${aufgabe}" ab: ${r.reason ?? 'ohne Grund'}`)
   if (laedtNeu) {
-    await d.waitFor(`window.__luVorNeuladen !== 1 && document.readyState === 'complete' && !!window.__LU_TEST__`, 30000)
+    await d.waitFor(`window.__pnyVorNeuladen !== 1 && document.readyState === 'complete' && !!window.__PNY_TEST__`, 30000)
     await d.sleep(300)
   }
   return r

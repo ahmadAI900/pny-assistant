@@ -68,7 +68,7 @@ describe('was das Hauptfenster starten darf', () => {
     //
     // uvx steht dreimal da, als ein Programm: der blanke Name (uv liefert
     // unter Windows uvx.exe), ein Shim, wo jemand einen gebaut hat, und der
-    // feste Ort des offiziellen Installers fuer ein LU mit altem PATH
+    // feste Ort des offiziellen Installers fuer ein PNY mit altem PATH
     // (Discord 27.10.2026, siehe uvx-unter-windows.test.ts).
     expect(erlaubteBefehle().sort()).toEqual(
       ['$HOME/.local/bin/uvx.exe', 'npx', 'npx.cmd', 'uvx', 'uvx.cmd'],

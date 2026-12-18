@@ -3,7 +3,7 @@
  *
  * Claude Code, Codex, Cursor, Windsurf and VS Code all let the user approve a
  * command once and for the future, scoped to a project and to the command's
- * prefix, so a run that tests after every edit does not ask twenty times. LU
+ * prefix, so a run that tests after every edit does not ask twenty times. PNY
  * only had "ask for every command" or "stop asking for everything". These are
  * the pure rules; the store keeps them per folder (stores/commandRulesStore).
  *

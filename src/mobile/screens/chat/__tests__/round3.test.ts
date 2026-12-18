@@ -35,7 +35,7 @@ describe('M8: "This chat ran on X before" only when X is not the active model', 
     expect(ranOnOther(chat('Qwen3.5-0.8B-Q4_K_M'), null)).toBe('Qwen3.5-0.8B-Q4_K_M')
   })
   it('the same file name at two providers is two models', () => {
-    expect(sameModel('openai::gpt-x', 'lu-cloud::gpt-x')).toBe(false)
+    expect(sameModel('openai::gpt-x', 'pny-cloud::gpt-x')).toBe(false)
   })
   it('a chat without an answer has nothing to say', () => {
     expect(ranOnOther({ model: 'a', messages: [] }, 'b')).toBeNull()

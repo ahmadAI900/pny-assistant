@@ -7,7 +7,7 @@
  * Since 2.6.6 C2 the coding tab shows this in the right-hand panel instead of
  * above the prompt, so the same claims are now tested on the panel variant:
  * the staged-changes coupling and the clear button moved with it. Since
- * 2026-08-22 the panel section sits at the BOTTOM of that column, the LU tab
+ * 2026-08-22 the panel section sits at the BOTTOM of that column, the PNY tab
  * shows its plan in the header band, and no composer anywhere carries a plan.
  * The invariant behind that lives in
  * the-prompt-window-is-the-prompt-window.test.ts; what is checked here is that
@@ -54,7 +54,7 @@ describe('the bar reads the staging queue', () => {
 
 describe('the plan is pinned under the newest message (CA, 13.11.2026)', () => {
   // C2 (2.6.6) moved it into the Code panel, 2026-08-22 put it at the bottom of
-  // that column and into a header band on the LU tab. David, 13.11.2026: like
+  // that column and into a header band on the PNY tab. David, 13.11.2026: like
   // the Claude Code desktop app, under the newest message, in both tabs. The
   // invariant that it never enters the prompt window lives in
   // the-prompt-window-is-the-prompt-window.test.ts.
@@ -80,7 +80,7 @@ describe('the plan is pinned under the newest message (CA, 13.11.2026)', () => {
     expect(src.indexOf('<ChatInput')).toBeGreaterThan(plan)
   })
 
-  it('the LU tab renders it at the end of MessageList, not in a band above', () => {
+  it('the PNY tab renders it at the end of MessageList, not in a band above', () => {
     const list = read('../MessageList.tsx')
     expect(list.indexOf('<PlanBar conversationId={conversation.id}')).toBeGreaterThan(list.indexOf('<WorkingAnchor'))
     expect(read('../ChatView.tsx')).not.toMatch(/<PlanBar\b/)

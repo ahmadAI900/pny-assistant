@@ -185,12 +185,12 @@ describe('answers of a turn that ran tools are reports, not refusals', () => {
 describe('refusalNoticeApplies: only the plain chat', () => {
   it('a plain chat, hosted or local, with and without the mode written out', () => {
     expect(refusalNoticeApplies({}, false)).toBe(true)
-    expect(refusalNoticeApplies({ mode: 'lu' }, false)).toBe(true)
-    expect(refusalNoticeApplies({ mode: 'lu', groupModels: [] }, false)).toBe(true)
+    expect(refusalNoticeApplies({ mode: 'pny' }, false)).toBe(true)
+    expect(refusalNoticeApplies({ mode: 'pny', groupModels: [] }, false)).toBe(true)
   })
 
   it('not in Agent mode', () => {
-    expect(refusalNoticeApplies({ mode: 'lu' }, true)).toBe(false)
+    expect(refusalNoticeApplies({ mode: 'pny' }, true)).toBe(false)
   })
 
   it('not in Code', () => {
@@ -199,7 +199,7 @@ describe('refusalNoticeApplies: only the plain chat', () => {
   })
 
   it('not in a group chat', () => {
-    expect(refusalNoticeApplies({ mode: 'lu', groupModels: ['a', 'b'] }, false)).toBe(false)
+    expect(refusalNoticeApplies({ mode: 'pny', groupModels: ['a', 'b'] }, false)).toBe(false)
   })
 })
 

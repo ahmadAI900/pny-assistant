@@ -3,7 +3,7 @@
 // restart. Pure: the chat UI and the tool registry import it without pulling
 // the stores behind the tools.
 
-export const WORKFLOW_MARK = /<!-- lu-workflow (\{.*\}) -->/
+export const WORKFLOW_MARK = /<!-- pny-workflow (\{.*\}) -->/
 
 export interface WorkflowInstallMark {
   workflowId: string

@@ -1,4 +1,4 @@
-// Watchers: a watcher's run cannot change LU or make watchers, and its cap
+// Watchers: a watcher's run cannot change PNY or make watchers, and its cap
 // is the last word on what runs without a question.
 import { afterEach, describe, expect, it } from 'vitest'
 import { checkSelfControl } from '../../self-control-policy'

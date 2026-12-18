@@ -1,7 +1,7 @@
 /**
  * In Cloud mode the app never picks a chat model by itself (2026-10-05).
  *
- * Measured that day (lu-305/mail/TEST-VERWEIGERUNG-2026-10-05.md): a new
+ * Measured that day (pny-305/mail/TEST-VERWEIGERUNG-2026-10-05.md): a new
  * account got the head of the hosted catalogue, Llama 3.1 8B Turbo, without
  * ever having picked it. That model declines adult fiction, and once a refusal
  * stands in the history, better models in the same chat copy it.
@@ -30,13 +30,13 @@ import { useSettingsStore } from '../settingsStore'
 import { pickForMode } from '../../lib/active-model-mode'
 import type { AIModel } from '../../types/models'
 
-const LLAMA = 'lu-cloud::llama-3.1-8b-turbo'
-const GLM = 'lu-cloud::glm-5.3'
+const LLAMA = 'pny-cloud::llama-3.1-8b-turbo'
+const GLM = 'pny-cloud::glm-5.3'
 const QWEN_LOCAL = 'openai::Qwen3-14B-Q4_K_M'
 
 const cloud = (name: string) => ({
   name, model: name, size: 0, type: 'text' as const,
-  provider: 'lu-cloud' as const, providerName: 'LU Cloud',
+  provider: 'pny-cloud' as const, providerName: 'LU Cloud',
 }) as AIModel
 const local = (name: string) => ({
   name, model: name, size: 0, type: 'text' as const,
@@ -67,7 +67,7 @@ describe('setModels in Cloud mode', () => {
   })
 
   it('a pick that left the catalogue is cleared, nothing takes its place', () => {
-    useModelStore.setState({ activeModel: 'lu-cloud::retired-model-70b' })
+    useModelStore.setState({ activeModel: 'pny-cloud::retired-model-70b' })
     useModelStore.getState().setModels(CATALOGUE)
     expect(useModelStore.getState().activeModel).toBeNull()
   })
@@ -95,8 +95,8 @@ describe('setModels in Local mode', () => {
 describe('the Local/Cloud rule on the way into Cloud', () => {
   const rows = [
     { name: QWEN_LOCAL, type: 'text', provider: 'openai' },
-    { name: LLAMA, type: 'text', provider: 'lu-cloud' },
-    { name: GLM, type: 'text', provider: 'lu-cloud' },
+    { name: LLAMA, type: 'text', provider: 'pny-cloud' },
+    { name: GLM, type: 'text', provider: 'pny-cloud' },
   ]
   const none = { local: null, cloud: null }
 

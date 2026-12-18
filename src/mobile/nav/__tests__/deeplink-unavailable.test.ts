@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * Round 6, G9: a build without Remote desktop answers a `lu://remote` link
+ * Round 6, G9: a build without Remote desktop answers a `pny://remote` link
  * with one sentence, and says it at a moment the user can read it.
  *
  * On the phone the App Store build said nothing, with the app open and with
@@ -13,7 +13,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const LINK = 'lu://remote?url=https%3A%2F%2F192.168.77.5%3A8443&code=123456'
+const LINK = 'pny://remote?url=https%3A%2F%2F192.168.77.5%3A8443&code=123456'
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0))
 
 let visibility: 'visible' | 'hidden' = 'visible'
@@ -103,7 +103,7 @@ describe('G9: the App Store build and a link to a desktop', () => {
   it('the same link twice while the sentence waits is one sentence, a link later is answered again', async () => {
     const { deeplink, said, link } = await setup({ start: LINK })
     link(LINK)
-    link('lu://remote?address=192.168.0.12%3A8080')
+    link('pny://remote?address=192.168.0.12%3A8080')
     await flush()
     deeplink.linkNoticesReady()
     expect(said).toHaveBeenCalledTimes(1)
@@ -115,7 +115,7 @@ describe('G9: the App Store build and a link to a desktop', () => {
   it('a link that is not ours says nothing', async () => {
     const { deeplink, said, link } = await setup()
     deeplink.linkNoticesReady()
-    link('lu://something-else')
+    link('pny://something-else')
     link('https://example.com')
     await flush()
     expect(said).not.toHaveBeenCalled()

@@ -360,9 +360,9 @@ function MessageBubbleImpl({ message, onRegenerate, onRegenerateRound, onEdit, p
 
   return (
     <motion.div
-      className={'flex gap-2 px-3 py-1 group ' + (isUser ? 'flex-row-reverse lu-msg-row lu-msg-row-user' : 'lu-msg-row lu-msg-row-model')
+      className={'flex gap-2 px-3 py-1 group ' + (isUser ? 'flex-row-reverse pny-msg-row pny-msg-row-user' : 'pny-msg-row pny-msg-row-model')
         // A note the user wrote during the run sits like a user message (index.css).
-        + (!isUser && message.agentBlocks?.some((b) => b.steer) ? ' lu-steer-host' : '')}
+        + (!isUser && message.agentBlocks?.some((b) => b.steer) ? ' pny-steer-host' : '')}
       onContextMenu={(e) => {
         if (!actionsAvailable) return
         e.preventDefault()
@@ -388,7 +388,7 @@ function MessageBubbleImpl({ message, onRegenerate, onRegenerateRound, onEdit, p
 
       {/* A reply with a Create order takes the full width in a narrow window:
           the card and the result need the room. */}
-      <div ref={columnRef} className={'lu-msg-column ' + (hasCreateOrder ? 'min-w-0 flex-1 sm:flex-none sm:max-w-[80%]' : 'max-w-[80%]') + ' space-y-0.5'}>
+      <div ref={columnRef} className={'pny-msg-column ' + (hasCreateOrder ? 'min-w-0 flex-1 sm:flex-none sm:max-w-[80%]' : 'max-w-[80%]') + ' space-y-0.5'}>
         {/* Name the model that produced this answer. Group chats have always
             done this; since the R5 re-measure (2026-08-30) every assistant
             turn carries it, because the app had no model name at a single
@@ -489,7 +489,7 @@ function MessageBubbleImpl({ message, onRegenerate, onRegenerateRound, onEdit, p
                   const istSchluss = gruppenIndex === gruppen.length - 1
                   return (
                     <div key={block.id} className="px-1 py-0.5">
-                      <div data-copy-text className={'lu-msg-text lu-msg-model-text ' + 'text-[0.8rem] leading-relaxed' + (isStreaming && istSchluss ? ' lu-caret' : '')}>
+                      <div data-copy-text className={'pny-msg-text pny-msg-model-text ' + 'text-[0.8rem] leading-relaxed' + (isStreaming && istSchluss ? ' pny-caret' : '')}>
                         <MarkdownRenderer content={isStreaming && istSchluss ? closeOpenMarkdown(clean) : clean} />
                       </div>
                     </div>
@@ -549,8 +549,8 @@ function MessageBubbleImpl({ message, onRegenerate, onRegenerateRound, onEdit, p
           className={
             'relative ' +
             (isUser
-              ? 'lu-msg-user-bubble rounded-lg px-2.5 py-1.5 bg-gray-100 dark:bg-white/[0.06] border border-gray-200 dark:border-white/[0.08] focus-within:border-gray-400 dark:focus-within:border-white/20 transition-colors'
-              : 'lu-msg-model-bubble px-1 py-0.5')
+              ? 'pny-msg-user-bubble rounded-lg px-2.5 py-1.5 bg-gray-100 dark:bg-white/[0.06] border border-gray-200 dark:border-white/[0.08] focus-within:border-gray-400 dark:focus-within:border-white/20 transition-colors'
+              : 'pny-msg-model-bubble px-1 py-0.5')
           }
         >
           {isEditing ? (
@@ -598,7 +598,7 @@ function MessageBubbleImpl({ message, onRegenerate, onRegenerateRound, onEdit, p
             // long expanded instruction held in content (which drives the model).
             // The same holds for a message with files: content carries their
             // summaries for the model, the bubble shows what was typed.
-            <p data-copy-text className="lu-msg-text lu-msg-user-text text-[0.78rem] leading-relaxed text-gray-800 dark:text-gray-200 whitespace-pre-wrap wrap-anywhere"><UserText text={message.displayContent || message.content} /></p>
+            <p data-copy-text className="pny-msg-text pny-msg-user-text text-[0.78rem] leading-relaxed text-gray-800 dark:text-gray-200 whitespace-pre-wrap wrap-anywhere"><UserText text={message.displayContent || message.content} /></p>
           ) : (
             // Answer-blocks (when present) already rendered the per-iteration
             // text chronologically above; skip message.content here to avoid
@@ -610,12 +610,12 @@ function MessageBubbleImpl({ message, onRegenerate, onRegenerateRound, onEdit, p
               // fallback, or the turn renders blank.
               if (hasRealAnswerBlocks) return null
               return (
-                // `lu-caret` haengt den blinkenden Balken per CSS an den
+                // `pny-caret` haengt den blinkenden Balken per CSS an den
                 // LETZTEN Block dieser Antwort (index.css). Die Klasse ist
                 // eine reine Funktion des vorhandenen `isStreaming`-Props —
                 // kein Zustand, kein Timer, keine Subscription, also auch
                 // kein Rerender, den der Stream nicht ohnehin ausloest.
-                <div data-copy-text className={'lu-msg-text lu-msg-model-text ' + 'text-[0.78rem] leading-relaxed' + (isStreaming ? ' lu-caret' : '')}>
+                <div data-copy-text className={'pny-msg-text pny-msg-model-text ' + 'text-[0.78rem] leading-relaxed' + (isStreaming ? ' pny-caret' : '')}>
                   {/* While it streams, an open ` or ** is closed for the frame
                       (lib/streaming-markdown.ts); the stored text is untouched. */}
                   <MarkdownRenderer content={isStreaming ? closeOpenMarkdown(cleanContent) : cleanContent} />

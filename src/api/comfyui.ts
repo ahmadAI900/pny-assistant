@@ -1,7 +1,7 @@
 import { comfyuiUrl, localFetch, fetchLocalhostBytes, isTauri, backendCall, isMacOS } from "./backend"
 import { misplacedModelMessage, missedModelsOf } from '../lib/misplaced-model'
 import { log } from "../lib/logger"
-import { LU_CLIENT_PREFIX } from "./comfyui-ws"
+import { PNY_CLIENT_PREFIX } from "./comfyui-ws"
 import { nodeComboOptions } from "./comfyui-enum"
 import { resolveRunSeed } from '../lib/run-seed'
 import { blobFromUrl } from '../lib/render/data-url'
@@ -138,13 +138,13 @@ export interface ComfyUIOutput {
 /**
  * Bug R (v2.4.7 — GH Discussion #6, 2026-05-20).
  *
- * Pre-v2.4.7 LU only scraped `images` / `gifs` / `videos` from a ComfyUI
+ * Pre-v2.4.7 PNY only scraped `images` / `gifs` / `videos` from a ComfyUI
  * history `outputs[nodeId]` payload. That worked for the canonical SaveImage
  * / SaveAnimatedWEBP / VHS_VideoCombine nodes, but plenty of custom save
  * nodes (community workflows from CivitAI, SaveImageWithMetadata,
  * SaveImageHTML, audio save nodes, etc.) post under different keys —
  * `audio`, `result`, `files`, `latents`, `meshes`, model-specific keys.
- * The file lands in ComfyUI's `output/` folder but never makes it into LU's
+ * The file lands in ComfyUI's `output/` folder but never makes it into PNY's
  * gallery, exactly the symptom a user reported.
  *
  * Generic extractor: scan every key on the node output, collect any array
@@ -447,7 +447,7 @@ export function classifyModel(name: string | null | undefined): ModelType {
   // (2509/2511) files carry the same `qwen_image` stem but need a different
   // text-encode node, so a bare stem match would route them onto the 2.1
   // pipeline and ComfyUI would reject the graph. They keep falling through to
-  // 'unknown', which refuses honestly with "LU could not determine this
+  // 'unknown', which refuses honestly with "PNY could not determine this
   // model's architecture" instead of guessing.
   //
   // Deliberately NOT caught here: the 2.1 text encoder itself
@@ -604,10 +604,10 @@ export function ref2vFamily(name: string | null | undefined): Ref2VFamily | null
 }
 
 /**
- * Why Animate cannot run this reference model, or null when it can. LU builds
+ * Why Animate cannot run this reference model, or null when it can. PNY builds
  * the reference graph for one family only (Wan 2.1 VACE, the same
  * WanVaceToVideo node the Motion tab already drives). The others need a graph
- * LU does not have, and a guess would end in a ComfyUI error at best and a
+ * PNY does not have, and a guess would end in a ComfyUI error at best and a
  * clip that silently ignores the picture at worst.
  */
 export function ref2vRefusal(name: string | null | undefined): string | null {
@@ -620,22 +620,22 @@ export function ref2vRefusal(name: string | null | undefined): string | null {
         return 'This file is a VACE add-on module for the WanVideoWrapper nodes, not a full model. Animate runs full Wan 2.1 VACE models such as wan2.1_vace_14B_fp16.'
       }
       if (/wan[._-]?2[._-]?2|(^|[^a-z])fun([^a-z]|$)|high[._-]?noise|low[._-]?noise/.test(lower)) {
-        return 'Wan 2.2 VACE Fun needs its own VAE and, for the 14B, a high noise and a low noise model run one after the other. LU builds neither yet. Animate runs Wan 2.1 VACE models.'
+        return 'Wan 2.2 VACE Fun needs its own VAE and, for the 14B, a high noise and a low noise model run one after the other. PNY builds neither yet. Animate runs Wan 2.1 VACE models.'
       }
       return null
     case 'phantom':
-      return 'Phantom needs its own subject reference workflow, which LU does not build yet. Animate runs Wan 2.1 VACE as a reference model.'
+      return 'Phantom needs its own subject reference workflow, which PNY does not build yet. Animate runs Wan 2.1 VACE as a reference model.'
     case 'magref':
-      return 'MAGREF needs its own masked reference workflow, which LU does not build yet. Animate runs Wan 2.1 VACE as a reference model.'
+      return 'MAGREF needs its own masked reference workflow, which PNY does not build yet. Animate runs Wan 2.1 VACE as a reference model.'
     case 'r2v':
-      return 'LU cannot tell from this file name which reference workflow the model needs. Animate runs Wan 2.1 VACE as a reference model.'
+      return 'PNY cannot tell from this file name which reference workflow the model needs. Animate runs Wan 2.1 VACE as a reference model.'
   }
 }
 
 /** Scene to Video's local models (3.1.3): the full Wan 2.1 VACE files of the
  *  Motion Control list. Wan 2.2 Animate follows a pose skeleton and has no
  *  input for the depth of a scene, and a VACE add-on module or a Wan 2.2 VACE
- *  Fun file needs a graph LU does not build (ref2vRefusal). */
+ *  Fun file needs a graph PNY does not build (ref2vRefusal). */
 export function sceneLaneModels(motion: readonly ClassifiedModel[]): ClassifiedModel[] {
   return motion.filter((m) => m.type === 'wanvace' && ref2vRefusal(m.name) === null)
 }
@@ -700,7 +700,7 @@ export function canRunVideoLane(m: ClassifiedModel, intent: string): boolean {
 }
 
 /** The video models the CURRENT intent can actually run (see canRunVideoLane).
- *  On Animate a reference model LU cannot run goes to the end, so it is never
+ *  On Animate a reference model PNY cannot run goes to the end, so it is never
  *  the pick a fresh lane falls back to. */
 export function videoLaneModels(list: ClassifiedModel[], intent: string): ClassifiedModel[] {
   const lane = list.filter((m) => canRunVideoLane(m, intent))
@@ -1022,7 +1022,7 @@ export async function getComfyHeldVramBytes(): Promise<number | null> {
  * maps it to the `unknown` placeholder). Used by the Create tab's cross-origin
  * notice to tell "the same ComfyUI as when you dismissed this" from "a
  * different one", see lib/comfy-cors-notice.ts. Not cached: a restart under
- * LU's management, or a user update, is exactly the change worth noticing.
+ * PNY's management, or a user update, is exactly the change worth noticing.
  */
 export async function getComfyVersion(): Promise<string | null> {
   try {
@@ -1350,7 +1350,7 @@ function headerMayRetype(from: ModelType, to: ModelType): boolean {
 
 /**
  * Discord 2026-09-26..28: a CivitAI name
- * says nothing reliable about the architecture, and every name LU could not
+ * says nothing reliable about the architecture, and every name PNY could not
  * place went to the checkpoint loader ("Node 1 (CheckpointLoaderSimple):
  * Value not in list"). The file header does say it. Rewrites `type` in place
  * from the header, drops files that are a bare VAE or text encoder, and
@@ -2436,8 +2436,8 @@ export async function submitWorkflow(
   // one ignores the key and renders as before, without pictures.
   if (opts.previewMethod) payload.extra_data = { preview_method: opts.previewMethod }
   // Use localFetch (Rust proxy in Tauri, direct fetch in dev). The previous
-  // direct-only fetch broke for any ComfyUI not started by LU itself —
-  // `--enable-cors-header` is the LU spawn flag, but a user-run ComfyUI
+  // direct-only fetch broke for any ComfyUI not started by PNY itself —
+  // `--enable-cors-header` is the PNY spawn flag, but a user-run ComfyUI
   // Portable / cu126 / AMD build doesn't pass it, so the browser blocks the
   // POST during preflight and the only thing the user sees is the JS error
   // "Failed to fetch". The proxy bypasses the SOP entirely (it's a Rust HTTP
@@ -2472,7 +2472,7 @@ export async function submitWorkflow(
   // ComfyUI queues a prompt as soon as ONE output node passes validation and
   // lists the failed ones in node_errors of a 200 answer (execution.py
   // validate_prompt, server.py post_prompt). The run then ends without the
-  // video or image LU waits for, and all the user saw was "no output was
+  // video or image PNY waits for, and all the user saw was "no output was
   // produced" (GitHub #196). Such a half prompt is taken out of the queue
   // and reported like a full rejection.
   const nodeErrors = isRecord(data) ? data.node_errors : undefined
@@ -2592,16 +2592,16 @@ export async function abandonPrompt(promptId: string): Promise<void> {
 }
 
 /**
- * Clean up jobs a DEAD LU session left in ComfyUI (G19-3): a killed app cannot
+ * Clean up jobs a DEAD PNY session left in ComfyUI (G19-3): a killed app cannot
  * cancel its render, so the job keeps burning the GPU with no owner and every
- * new generation queues behind it (R32 sat at queue position 4). Every LU
- * submission carries an `lu-` client id; anything wearing that prefix under a
+ * new generation queues behind it (R32 sat at queue position 4). Every PNY
+ * submission carries an `pny-` client id; anything wearing that prefix under a
  * DIFFERENT id than ours belongs to a session that no longer exists. Pending
  * orphans are deleted, a running orphan is interrupted. Foreign clients (a
  * user's own ComfyUI tab) never carry the prefix and are never touched.
  * Returns how many jobs were cleaned, 0 on any error (best effort).
  */
-export async function sweepOrphanedLuJobs(currentClientId: string): Promise<number> {
+export async function sweepOrphanedPnyJobs(currentClientId: string): Promise<number> {
   try {
     const res = await localFetch(comfyuiUrl('/queue'), { timeoutMs: COMFY_STATS_TIMEOUT_MS })
     if (!res.ok) return 0
@@ -2610,7 +2610,7 @@ export async function sweepOrphanedLuJobs(currentClientId: string): Promise<numb
     const staleId = (e: unknown): string | null => {
       if (!Array.isArray(e) || typeof e[1] !== 'string') return null
       const owner = (e[3] as Record<string, unknown> | undefined)?.client_id
-      return typeof owner === 'string' && owner.startsWith(LU_CLIENT_PREFIX) && owner !== currentClientId
+      return typeof owner === 'string' && owner.startsWith(PNY_CLIENT_PREFIX) && owner !== currentClientId
         ? e[1]
         : null
     }
@@ -2769,8 +2769,8 @@ export function ensureImageFilename(name: string | undefined, mime: string | und
       default: return 'png'
     }
   })(mime)
-  const stem = (base ? base.replace(/\.[^.]*$/, '') : 'lu_input') || 'lu_input'
-  const safeStem = stem.replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 64) || 'lu_input'
+  const stem = (base ? base.replace(/\.[^.]*$/, '') : 'pny_input') || 'pny_input'
+  const safeStem = stem.replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 64) || 'pny_input'
   return `${safeStem}.${ext}`
 }
 
@@ -2783,9 +2783,9 @@ export async function uploadMediaFile(blob: Blob, name: string): Promise<string>
   if (!blob || blob.size === 0) {
     throw new Error('Failed to upload media: the file is empty (0 bytes).')
   }
-  const base = (name || '').replace(/^.*[\\/]/, '').trim() || 'lu_media'
+  const base = (name || '').replace(/^.*[\\/]/, '').trim() || 'pny_media'
   const dot = base.lastIndexOf('.')
-  const stem = (dot > 0 ? base.slice(0, dot) : base).replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 64) || 'lu_media'
+  const stem = (dot > 0 ? base.slice(0, dot) : base).replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 64) || 'pny_media'
   const ext = (dot > 0 ? base.slice(dot + 1) : '').replace(/[^A-Za-z0-9]+/g, '').toLowerCase() || 'bin'
   const safeName = `${stem}.${ext}`
 
@@ -2914,7 +2914,7 @@ export function buildSDXLImgWorkflow(params: GenerateParams): ComfyApiGraph {
       },
     },
     '6': { class_type: 'VAEDecode', inputs: { samples: ['5', 0], vae: ['1', 2] } },
-    '7': { class_type: 'SaveImage', inputs: { images: ['6', 0], filename_prefix: 'locally_uncensored' } },
+    '7': { class_type: 'SaveImage', inputs: { images: ['6', 0], filename_prefix: 'pny_assistant' } },
   }
 }
 
@@ -2964,7 +2964,7 @@ export async function buildFluxImgWorkflow(params: GenerateParams): Promise<Comf
       },
     },
     '8': { class_type: 'VAEDecode', inputs: { samples: ['7', 0], vae: ['3', 0] } },
-    '9': { class_type: 'SaveImage', inputs: { images: ['8', 0], filename_prefix: 'locally_uncensored' } },
+    '9': { class_type: 'SaveImage', inputs: { images: ['8', 0], filename_prefix: 'pny_assistant' } },
   }
 }
 
@@ -3021,7 +3021,7 @@ export async function buildWanVideoWorkflow(params: VideoParams): Promise<ComfyA
   // fixed SaveAnimatedWEBP, so Wan 2.1 in the chat came back as an animated
   // picture without controls. Prompt-based prefix (2026-06-11) — the dynamic
   // builder got this in c40d13f, this legacy T2V path still wrote
-  // locally_uncensored_vid.
+  // pny_assistant_vid.
   addVideoSave(workflow, 9, ['8', 0], params.fps, promptFilenamePrefix(params.prompt, true), hasSaver)
 
   return workflow
@@ -3058,7 +3058,7 @@ export async function buildAnimateDiffWorkflow(params: VideoParams): Promise<Com
   }
 
   // Core SaveVideo or VHS (both MP4), otherwise SaveAnimatedWEBP, otherwise SaveImage (A19)
-  addVideoSave(workflow, 10, ['9', 0], params.fps, 'locally_uncensored_vid', hasSaver)
+  addVideoSave(workflow, 10, ['9', 0], params.fps, 'pny_assistant_vid', hasSaver)
 
   return workflow
 }

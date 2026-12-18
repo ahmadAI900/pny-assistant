@@ -5,7 +5,7 @@ import { isTauri as inTauri } from '../in-tauri'
 import { getActiveConversationId, getActiveWorkspace } from '../agent-context'
 import type { AgentRunContext } from '../agent-context'
 
-/** Who sends a command, for LU's approval guard (lib/agent-core/agent-approval.ts). */
+/** Who sends a command, for PNY's approval guard (lib/agent-core/agent-approval.ts). */
 export interface CommandCaller {
   /** The agent tool that sends it. */
   tool: string

@@ -204,10 +204,10 @@ pub fn install_comfyui_status(state: State<'_, AppState>) -> Result<serde_json::
 /// (`KNOWN_IMPORT_NAMES`), imports every one of them and installs back what is
 /// missing. Before that the check read its target state from the same
 /// requirements.txt pip had just failed on, so the old wording, "installing
-/// LU's own package list instead", promised a list that did nothing.
+/// PNY's own package list instead", promised a list that did nothing.
 pub(crate) fn requirements_fallback_log(folder: &str, reason: &str) -> String {
     format!(
-        "requirements.txt in {} could not be used ({}), checking the packages LU knows about and \
+        "requirements.txt in {} could not be used ({}), checking the packages PNY knows about and \
          installing the ones that are missing.",
         folder, reason
     )
@@ -239,7 +239,7 @@ pub(crate) fn finished_notice(
 /// away with the log.
 pub(crate) fn requirements_fallback_notice(folder: &str, reason: &str) -> String {
     format!(
-        "The requirements.txt in {} could not be used ({}), so LU checked the packages it knows \
+        "The requirements.txt in {} could not be used ({}), so PNY checked the packages it knows \
          about and installed the ones that were missing. Anything that file asks for on top of \
          that list is not installed.",
         folder, reason
@@ -317,7 +317,7 @@ mod tests {
             requirements_failure_reason(INVENTED_PACKAGE),
         );
         assert!(notice.contains("C:\\Users\\alice\\ComfyUI"), "got: {notice}");
-        assert!(notice.contains("LU checked the packages it knows about"), "got: {notice}");
+        assert!(notice.contains("PNY checked the packages it knows about"), "got: {notice}");
         assert!(notice.contains("installed the ones that were missing"), "got: {notice}");
         // The half the report asked for: the user has to learn that ComfyUI is
         // now short of whatever that file wanted.
@@ -376,7 +376,7 @@ mod tests {
     #[test]
     fn cancel_does_not_promise_a_subprocess_it_cannot_see() {
         // The tester cancelled during "Removing the old venv", where no child
-        // process is running at all, and was told LU was waiting for one to
+        // process is running at all, and was told PNY was waiting for one to
         // exit. Cancel's only input is the status string, so it cannot know
         // better; the fix is a sentence that does not claim to.
         let state = AppState::new();

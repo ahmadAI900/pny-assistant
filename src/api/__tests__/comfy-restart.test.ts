@@ -10,7 +10,7 @@ import { restartComfyForNewNodes } from '../comfy-restart'
 
 /**
  * Der Fall stammt vom 15.08.2026 von der Testmaschine. ComfyUI lief dort nicht
- * als Kind von LU. `stop_comfyui` hat deshalb nichts beendet, der alte Prozess
+ * als Kind von PNY. `stop_comfyui` hat deshalb nichts beendet, der alte Prozess
  * hat weiter geantwortet, der neu gestartete kam nie an den Port, und die
  * Oberflaeche schickte den Nutzer in ein Startprotokoll, in dem der gesuchte
  * Fehler gar nicht stehen konnte.
@@ -32,7 +32,7 @@ describe('Neustart fuer frisch installierte Knoten', () => {
     checkComfyConnection.mockResolvedValue(true)
     const r = await lauf(restartComfyForNewNodes())
     expect(r).toMatchObject({ ok: false })
-    expect((r as { e: string }).e).toContain('running outside LU')
+    expect((r as { e: string }).e).toContain('running outside PNY')
     // Und vor allem: es wird kein zweiter Prozess danebengestartet.
     expect(backendCall.mock.calls.map((c) => c[0])).toEqual(['stop_comfyui'])
   })

@@ -57,7 +57,7 @@ describe('the mode is resolved per send, from the conversation', () => {
 
 describe('the three switch points read the preset, not the raw setting', () => {
   it('the exec confirm gate is knobs.confirmExec', () => {
-    // 314: LU's approval guard wraps the gate (withApprovalGuard); the preset
+    // 314: PNY's approval guard wraps the gate (withApprovalGuard); the preset
     // still decides it whenever the guard has nothing to say.
     // 3.1.7: the card about a place outside the folders wraps it (withReachCard).
     expect(codex).toMatch(/awaitApproval: withApprovalGuard\(withReachCard\(knobs\.confirmExec/)

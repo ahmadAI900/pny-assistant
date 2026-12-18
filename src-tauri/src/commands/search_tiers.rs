@@ -23,8 +23,8 @@
 //! (`parse_hosted_result_text`, `is_rate_limited`, `parse_hosted_search_text`,
 //! `parse_hosted_fetch_text`, `normalize_youcom_search`,
 //! `normalize_exa_rest_search`) and the cut at 40 000 characters. Changed for
-//! LU: no provider trait, one chain of tiers with a shared deadline, outcomes
-//! that keep "failed" apart from "nothing found", the LU User-Agent, every
+//! PNY: no provider trait, one chain of tiers with a shared deadline, outcomes
+//! that keep "failed" apart from "nothing found", the PNY User-Agent, every
 //! address and timeout injectable for the tests, and the result type of
 //! `search.rs`.
 
@@ -547,7 +547,7 @@ pub(crate) fn parse_hosted_search_text(text: &str) -> Vec<SearchResult> {
             } else if let Some(v) = trimmed.strip_prefix("URL:") {
                 url = v.trim().to_string();
             } else if trimmed.starts_with("Published:") || trimmed.starts_with("Author:") {
-                // Not part of the result LU hands on.
+                // Not part of the result PNY hands on.
             } else if trimmed.starts_with("Highlights:") {
                 in_highlights = true;
             } else if in_highlights

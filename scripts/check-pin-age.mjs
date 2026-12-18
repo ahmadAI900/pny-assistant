@@ -2,9 +2,9 @@
 // How old is the cloudflared pin? (314-PINS) And does the CUDA pack fit the
 // engine? (314-CUDA)
 //
-// LU fetches one fixed cloudflared release (src-tauri/src/commands/
+// PNY fetches one fixed cloudflared release (src-tauri/src/commands/
 // cloudflared_pin.rs). trycloudflare turns old clients away after a while,
-// so the pin has to move with LU releases. This script reads the pinned
+// so the pin has to move with PNY releases. This script reads the pinned
 // version and its publish day and says how old the pin is.
 //
 //   node scripts/check-pin-age.mjs            warns above 45 days, exit 0

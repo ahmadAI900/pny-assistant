@@ -340,7 +340,7 @@ describe('wiring in the poll loop', () => {
  * it, so the support answer had to guess.
  */
 describe('a render without a GPU says so (Runde 12)', () => {
-  // `mode: 'auto'` is what these three cases really were: LU fell back to the
+  // `mode: 'auto'` is what these three cases really were: PNY fell back to the
   // processor on its own. Round 14 added the field because the same notices
   // were reporting that fallback to a user who had picked Force CPU himself.
   const onCpu = { startedCpu: true, mode: 'auto', hasAmd: false, isWindows: false } as const
@@ -355,7 +355,7 @@ describe('a render without a GPU says so (Runde 12)', () => {
   })
 
   it('an AMD card is told the way out its own OS actually has', () => {
-    // Linux: LU installs ROCm wheels since 2.6.7, so a rebuild is a real fix.
+    // Linux: PNY installs ROCm wheels since 2.6.7, so a rebuild is a real fix.
     expect(cpuCauseSuffix(amdLinux)).toContain('Repair environment')
     // Windows: no rebuild can conjure a wheel, so it must not be offered.
     expect(cpuCauseSuffix(amdWindows)).not.toContain('Repair environment')
@@ -364,7 +364,7 @@ describe('a render without a GPU says so (Runde 12)', () => {
 
   it('NEGATIVE CONTROL: says nothing when the render had a GPU or we do not know', () => {
     expect(cpuCauseSuffix({ startedCpu: false, mode: 'auto', hasAmd: true, isWindows: true })).toBe('')
-    // and a Force CPU pick that LU has not (re)started ComfyUI under yet is
+    // and a Force CPU pick that PNY has not (re)started ComfyUI under yet is
     // still no render on the processor, so still nothing to say
     expect(cpuCauseSuffix({ startedCpu: false, mode: 'cpu', hasAmd: false, isWindows: true })).toBe('')
     expect(cpuCauseSuffix(null)).toBe('')

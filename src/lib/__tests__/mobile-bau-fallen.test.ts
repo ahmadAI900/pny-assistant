@@ -155,7 +155,7 @@ describe('die Engine ist auf dem Handy immer dabei und am Desktop nie von selbst
 
 describe('Falle D: die Android-Bibliothek wird fuer 16-KB-Seiten gelinkt', () => {
   // Am 10.10.2026 an drei fertigen Paketen gemessen: alle LOAD-Segmente von
-  // liblocally_uncensored_lib.so standen auf 0x1000. Das NDK r27 gibt dem
+  // libpny_assistant_lib.so standen auf 0x1000. Das NDK r27 gibt dem
   // Linker 4 KB vor, Google Play verlangt bei Ziel Android 15 und neuer 16 KB.
   // Der Bau selbst laeuft hier nicht; das fertige Paket prueft
   // scripts/mobile/release/pruefe-16kb.mjs.

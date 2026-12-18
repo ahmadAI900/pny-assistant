@@ -1,7 +1,7 @@
 // Short notes next to the CFG and LoRA strength sliders when a value is far
 // outside what the model takes. They never block; the value stays.
 //
-// B50 (Discord, 30.10.2026): a character trained in LU came out as noise with a
+// B50 (Discord, 30.10.2026): a character trained in PNY came out as noise with a
 // checker pattern. The picture's own workflow showed CFG 30 and the LoRA at
 // 2.0, both turned up by hand on Z-Image. Nothing said that this breaks it.
 import type { ModelType } from '../api/comfyui'
@@ -17,7 +17,7 @@ export const LOW_CFG_FAMILIES: Partial<Record<ModelType, number>> = {
   mossimage: 3,
 }
 
-/** Z-Image: Turbo runs at 1, Base at about 3.5 to 5 (LU starts at 3.5, the
+/** Z-Image: Turbo runs at 1, Base at about 3.5 to 5 (PNY starts at 3.5, the
  *  P8 box runs used 4). */
 const ZIMAGE_RANGE = { low: 1, high: 5, limit: 10 }
 

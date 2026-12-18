@@ -1,5 +1,5 @@
 /**
- * Create over the desktop ("My computer", LU 3.0.7), the calls.
+ * Create over the desktop ("My computer", PNY 3.0.7), the calls.
  *
  * The routes of the desktop (PROTOKOLL 9, Desktop `feat/307-remote`,
  * `src-tauri/src/commands/remote_create.rs`), only ever through the sealed
@@ -14,7 +14,7 @@
  *   POST /remote-api/create/jobs/{id}/cancel
  *   GET  /remote-api/create/results/{id}?offset=&length=   (Rust: remote_sealed_fetch_result)
  *
- * Stage 2 (A17, LU 3.0.8, mobile-docs/remote/CREATE-V2.md): the kinds edit,
+ * Stage 2 (A17, PNY 3.0.8, mobile-docs/remote/CREATE-V2.md): the kinds edit,
  * upscale, removebg and music, `character` on image and video, `available`
  * and `reason` per kind, `characters` and `limits.max_edit_inputs`, and the
  * gallery of the computer:
@@ -24,7 +24,7 @@
  *   GET  /remote-api/create/gallery/{id}/thumb      JPEG, at most 320 px
  *   GET  /remote-api/create/gallery/{id}/file?offset=&length=
  *
- * A computer with LU 3.0.7 names only create-image and create-video and
+ * A computer with PNY 3.0.7 names only create-image and create-video and
  * knows only the four first kinds; for it everything stays as it was.
  *
  * Local means: no price, no credits, no time estimate. What the desktop says
@@ -422,7 +422,7 @@ export function readJob(raw: unknown): ComputerJob {
   const o = rec(raw)
   const id = typeof o?.id === 'string' && /^job_[0-9a-f]{32}$/.test(o.id) ? o.id : null
   const state = typeof o?.state === 'string' && (STATES as readonly string[]).includes(o.state) ? (o.state as ComputerJobState) : null
-  if (!o || !id || !state) throw new ComputerCreateError('protocol', 'The computer sent an answer this phone cannot read. Update LU on both.')
+  if (!o || !id || !state) throw new ComputerCreateError('protocol', 'The computer sent an answer this phone cannot read. Update PNY on both.')
   const results: ComputerResult[] = []
   for (const r of Array.isArray(o.results) ? o.results.slice(0, 4) : []) {
     const rr = rec(r)
@@ -489,7 +489,7 @@ export interface ComputerJobBody {
 export function newClientRequestId(): string {
   const random =
     typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID().replace(/-/g, '') : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`
-  return `lu-phone-${random}`.slice(0, 64)
+  return `pny-phone-${random}`.slice(0, 64)
 }
 
 // ── errors ───────────────────────────────────────────────────────
@@ -501,7 +501,7 @@ export type ComputerErrorCode =
   | 'busy'
   /** The computer has no Create routes (older than 3.0.7). */
   | 'too-old'
-  /** LU on the computer did not answer (the window is closed or asleep). */
+  /** PNY on the computer did not answer (the window is closed or asleep). */
   | 'not-answering'
   | 'bad-request'
   | 'not-found'
@@ -526,18 +526,18 @@ export class ComputerCreateError extends Error {
 }
 
 export const COMPUTER_TEXT = {
-  forbidden: 'Create is not allowed on your computer for this phone. Turn it on in LU on your computer under Remote Access, then try again.',
+  forbidden: 'Create is not allowed on your computer for this phone. Turn it on in PNY on your computer under Remote Access, then try again.',
   busy: 'Your computer already has jobs waiting. Try again when one has finished.',
-  tooOld: 'LU on your computer is too old to create for this phone. Update LU on your computer.',
-  notAnswering: 'LU on your computer did not answer. Make sure LU is open on your computer and try again.',
+  tooOld: 'PNY on your computer is too old to create for this phone. Update PNY on your computer.',
+  notAnswering: 'PNY on your computer did not answer. Make sure PNY is open on your computer and try again.',
   notFound: 'Your computer no longer knows this job. Start it again.',
   tooLarge: 'The image is too large to send to your computer. Pick a smaller one.',
   gone: 'The result is no longer on your computer.',
   corrupt: 'The result arrived damaged. Try loading it again.',
-  protocol: 'Your computer sent an answer this phone cannot read. Update LU on both.',
-  resultTooLarge: 'This result is too large for the phone. Find it in the gallery of LU on your computer.',
-  unavailable: 'Your computer cannot do this right now. Check Create in LU on your computer.',
-  unsupported: 'LU on your computer is too old for this. Update LU on your computer.',
+  protocol: 'Your computer sent an answer this phone cannot read. Update PNY on both.',
+  resultTooLarge: 'This result is too large for the phone. Find it in the gallery of PNY on your computer.',
+  unavailable: 'Your computer cannot do this right now. Check Create in PNY on your computer.',
+  unsupported: 'PNY on your computer is too old for this. Update PNY on your computer.',
 } as const
 
 /** Pure: an inner answer that is not a success, as an error with a sentence. */
@@ -1015,13 +1015,13 @@ export async function fetchGalleryFile(
     const length = Math.min(GALLERY_PIECE, item.bytes - have)
     const r = await rawGet(ch, `${galleryPath(item.id, '/file')}?offset=${have}&length=${length}`, 'gallery', signal)
     if (r.status < 200 || r.status >= 300) throw errorOfAnswer(r.status, jsonOf(r.bytes))
-    const sha = (r.headers['x-lu-sha256'] ?? '').toLowerCase()
+    const sha = (r.headers['x-pny-sha256'] ?? '').toLowerCase()
     if (/^[0-9a-f]{64}$/.test(sha)) {
       if (want && sha !== want) throw new ComputerCreateError('corrupt', COMPUTER_TEXT.corrupt)
       want = sha
     }
-    const total = r.headers['x-lu-total-bytes']
-    if ((total && Number(total) !== item.bytes) || (r.headers['x-lu-offset'] && Number(r.headers['x-lu-offset']) !== have)) throw new ComputerCreateError('corrupt', COMPUTER_TEXT.corrupt)
+    const total = r.headers['x-pny-total-bytes']
+    if ((total && Number(total) !== item.bytes) || (r.headers['x-pny-offset'] && Number(r.headers['x-pny-offset']) !== have)) throw new ComputerCreateError('corrupt', COMPUTER_TEXT.corrupt)
     if (r.bytes.length === 0 || r.bytes.length > length) throw new ComputerCreateError('corrupt', COMPUTER_TEXT.corrupt)
     out.set(r.bytes, have)
     have += r.bytes.length

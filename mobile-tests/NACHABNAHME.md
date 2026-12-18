@@ -19,7 +19,7 @@ Vorschlag für zwei Agenten: Agent 1 fährt A, danach IK. Agent 2 fährt IG. So 
 Vollständig in `mobile-docs/regeln/AGENTEN-REGELN.md`. Für diese Liste:
 
 - Höchstens 2 Emulatoren oder Simulatoren gleichzeitig auf der ganzen Maschine. Geräte starten nur über `node mobile-tests/geraet.mjs`. Das Werkzeug zählt vorher (`adb devices`, Emulatorprozesse, gebootete Simulatoren) und bricht bei 2 ab. Dann warten, nicht fremde Geräte schließen.
-- `LU_Phone`, `LU_Fresh`, `LU_Bauer`, `Fernblick` gehören David. Sie zählen mit, werden aber nie gestartet, gestoppt, gelöscht oder als Testgerät benutzt. Die Treiber lehnen sie ab.
+- `PNY_Phone`, `PNY_Fresh`, `PNY_Bauer`, `Fernblick` gehören David. Sie zählen mit, werden aber nie gestartet, gestoppt, gelöscht oder als Testgerät benutzt. Die Treiber lehnen sie ab.
 - Fremde Prozesse nie beenden. Kein `pkill`, kein `killall`. Appium stoppt `mobile-tests/ios/appium.sh stop` über die gemerkte Prozessnummer.
 - Kein Agent gibt ein Passwort ein oder meldet an. Was eine Anmeldung braucht, endet als "nicht prüfbar ohne Anmeldung" und geht an David.
 - Bezahltes je Runde höchstens: kleinstes Chat-Modell, 1 Bild (flux-schnell), 1x STT, 1x TTS. Nur mit `ALLOW_PAID=1`, der Kostenwächter zählt. Keine Schleifen.
@@ -37,21 +37,21 @@ node mobile-tests/geraet.mjs zaehlen      # was läuft gerade auf der Maschine
 
 ### 2.2 Welche Baue gebraucht werden
 
-Der Bau kommt vom Bau-Agenten bzw. aus dem zusammengeführten Stand, Wege in `mobile-docs/BAUEN.md`. Ein Abnahmebau (Feature `abnahme`) hat eine inspizierbare WebView und den Testhaken `window.__LU_TEST__`. Ohne ihn können die Treiber nicht in die Seite sehen.
+Der Bau kommt vom Bau-Agenten bzw. aus dem zusammengeführten Stand, Wege in `mobile-docs/BAUEN.md`. Ein Abnahmebau (Feature `abnahme`) hat eine inspizierbare WebView und den Testhaken `window.__PNY_TEST__`. Ohne ihn können die Treiber nicht in die Seite sehen.
 
 | Kürzel | Plattform | Kommando | Wofür |
 |---|---|---|---|
-| A-open | Android | `VITE_LU_STORE_PRESET=open scripts/mobile/android-bauen.sh release abnahme` | Block A, alles außer AN-M1 |
-| A-play | Android | `VITE_LU_STORE_PRESET=play VITE_LU_REPORT_URL=https://... scripts/mobile/android-bauen.sh release abnahme` | AN-M1 (Altersabfrage über einen echten Neustart) |
-| I-open | iOS | `VITE_LU_STORE_PRESET=open scripts/mobile/ios/bauen.sh release abnahme` | Block IK und IG |
-| I-appstore | iOS | `VITE_LU_STORE_PRESET=appstore VITE_LU_REPORT_URL=https://... scripts/mobile/ios/bauen.sh release` | Gegenprobe IG-H4 bis IG-H6 und IG-H1 am Store-Bau, nur Bildschirmfotos |
+| A-open | Android | `VITE_PNY_STORE_PRESET=open scripts/mobile/android-bauen.sh release abnahme` | Block A, alles außer AN-M1 |
+| A-play | Android | `VITE_PNY_STORE_PRESET=play VITE_PNY_REPORT_URL=https://... scripts/mobile/android-bauen.sh release abnahme` | AN-M1 (Altersabfrage über einen echten Neustart) |
+| I-open | iOS | `VITE_PNY_STORE_PRESET=open scripts/mobile/ios/bauen.sh release abnahme` | Block IK und IG |
+| I-appstore | iOS | `VITE_PNY_STORE_PRESET=appstore VITE_PNY_REPORT_URL=https://... scripts/mobile/ios/bauen.sh release` | Gegenprobe IG-H4 bis IG-H6 und IG-H1 am Store-Bau, nur Bildschirmfotos |
 
 Hinweise:
 
 - Ein Android-Release lässt sich nur signiert installieren (`BAUEN.md` 4.3). `src-tauri/gen/android/key.properties` nicht lesen und nicht ändern. Für die Probe gibt es den Wegwerf-Schlüssel aus `scripts/mobile/release/make-wegwerf-keystore.sh`.
 - Beide Baue je Plattform schreiben an denselben Ort. Wer zwei braucht, kopiert den ersten weg.
 - Das Preset lässt sich am Abnahmebau über den Testhaken umstellen (`storePreset('play' | 'appstore' | 'open')`). Das gilt nur bis zum nächsten Beenden der App: Der Haken merkt es sich in der Sitzung, ein harter Neustart bringt das Preset des Baus zurück. Deshalb braucht AN-M1 einen Bau, der `play` selbst trägt.
-- Paketname Android: `com.purpledoubled.locallyuncensored`. Bundle-ID iOS: `com.purpledoubled.lu`.
+- Paketname Android: `com.purpledoubled.pnyassistant`. Bundle-ID iOS: `com.purpledoubled.pny`.
 
 ### 2.3 Der Test-Haken von Hand
 
@@ -59,17 +59,17 @@ Für alles, was kein Flow abdeckt, gibt es `scripts/mobile/geraet-schritt.mjs`: 
 
 ```
 # Wo steht die App, welches Preset, welches Konto
-node scripts/mobile/geraet-schritt.mjs 'return await d.evalJs("window.__LU_TEST__.where()")'
+node scripts/mobile/geraet-schritt.mjs 'return await d.evalJs("window.__PNY_TEST__.where()")'
 
 # Route öffnen (Ausgangslage), dann mit echten Touches weiter
-node scripts/mobile/geraet-schritt.mjs 'await d.evalJs("window.__LU_TEST__.go(\"/settings\")"); return 1'
+node scripts/mobile/geraet-schritt.mjs 'await d.evalJs("window.__PNY_TEST__.go(\"/settings\")"); return 1'
 node scripts/mobile/geraet-schritt.mjs 'return await d.tap(tid("m-chat-options"))'
 
 # Bildschirmfoto als Beleg
 node scripts/mobile/geraet-schritt.mjs 'return await d.screenshot("mobile-docs/belege/nach-A-AK-H1-01.png")'
 
 # Preset umstellen (lädt die Seite neu, danach erst weiter)
-node scripts/mobile/geraet-schritt.mjs 'await d.evalJs("window.__LU_TEST__.storePreset(\"appstore\")"); await d.sleep(3000); return await d.evalJs("window.__LU_TEST__.where().storePreset")'
+node scripts/mobile/geraet-schritt.mjs 'await d.evalJs("window.__PNY_TEST__.storePreset(\"appstore\")"); await d.sleep(3000); return await d.evalJs("window.__PNY_TEST__.where().storePreset")'
 ```
 
 Regel: Der Haken stellt Ausgangslagen her und liest Zustand. Was der Kunde tut (tippen, schreiben, zurück), läuft über `d.tap`, `d.type`, `d.back`, also echte Touches. Ein Befund gilt nicht als behoben, weil der Haken etwas direkt gesetzt hat.
@@ -105,11 +105,11 @@ Gerät: ein eigener Emulator, Android 14, Pixel 6. Baue: A-open, für AN-M1 zus�
 
 ```
 SDK=${ANDROID_HOME:-$HOME/Library/Android/sdk}
-$SDK/cmdline-tools/latest/bin/avdmanager create avd -n LU-Nach-A -k "system-images;android-34;google_apis;arm64-v8a" -d pixel_6
-node mobile-tests/geraet.mjs android-start LU-Nach-A        # zählt vorher, bricht bei 2 laufenden Geräten ab
+$SDK/cmdline-tools/latest/bin/avdmanager create avd -n PNY-Nach-A -k "system-images;android-34;google_apis;arm64-v8a" -d pixel_6
+node mobile-tests/geraet.mjs android-start PNY-Nach-A        # zählt vorher, bricht bei 2 laufenden Geräten ab
 
-export PLATFORM=android ANDROID_AVD=LU-Nach-A
-export APP_PKG=com.purpledoubled.locallyuncensored
+export PLATFORM=android ANDROID_AVD=PNY-Nach-A
+export APP_PKG=com.purpledoubled.pnyassistant
 export MT_CONFIG=$PWD/mobile-tests/config.mjs
 export LAUF_DIR=$PWD/mobile-tests/out/android/nach-A-$(date +%F_%H-%M)
 export STORE_PRESET=open
@@ -176,9 +176,9 @@ Preset: open. Abgedeckt durch: nichts, von Hand.
 
 Preset: open. Abgedeckt durch: Sweep (meldet einen Knopf ohne Wirkung), die Wirkung selbst von Hand.
 
-1. Text in die Zwischenablage des Geräts legen: in einem Textfeld der App "lu-paste-probe" tippen, markieren und kopieren, oder über `adb shell input` in einem beliebigen Feld. Nicht per JavaScript, die Zwischenablage muss die des Systems sein.
+1. Text in die Zwischenablage des Geräts legen: in einem Textfeld der App "pny-paste-probe" tippen, markieren und kopieren, oder über `adb shell input` in einem beliebigen Feld. Nicht per JavaScript, die Zwischenablage muss die des Systems sein.
 2. Jeden Einfügen-Knopf einmal mit echtem Touch tippen. Fundstellen: Remote verbinden (Feld für den Code), Websuche (Feld für den Schlüssel), Anbieter-Detail (`m-settings-provider-key-paste`). Weitere über die Suche nach `pasteable` und `paste=` in `src/mobile`.
-3. Erwartet: Das Feld enthält danach "lu-paste-probe". Bei einem Feld für ein Geheimnis zählt, dass es nicht mehr leer ist (Wert nicht auslesen, nur die Länge: `d.evalJs("document.activeElement.value.length")`).
+3. Erwartet: Das Feld enthält danach "pny-paste-probe". Bei einem Feld für ein Geheimnis zählt, dass es nicht mehr leer ist (Wert nicht auslesen, nur die Länge: `d.evalJs("document.activeElement.value.length")`).
 4. Kommt die Systemfrage "Einfügen erlauben", ist das richtig: einmal erlauben, danach muss der Wert drin sein.
 5. Echten Schlüssel oder echtes Token nie einfügen.
 
@@ -230,8 +230,8 @@ Erwartet: Bei 2,0 kein Überlauf und kein abgeschnittener Text in Reiterleiste, 
 
 ```
 node mobile-tests/report.mjs $LAUF_DIR
-node mobile-tests/geraet.mjs android-stop LU-Nach-A
-node mobile-tests/geraet.mjs android-loeschen LU-Nach-A
+node mobile-tests/geraet.mjs android-stop PNY-Nach-A
+node mobile-tests/geraet.mjs android-loeschen PNY-Nach-A
 node mobile-tests/geraet.mjs zaehlen
 ```
 
@@ -243,11 +243,11 @@ Gerät: iPhone SE (3. Generation), iOS 26.5, eigener Simulator. Bau: I-open.
 
 ```
 RT=com.apple.CoreSimulator.SimRuntime.iOS-26-5
-xcrun simctl create LU-Nach-klein com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation $RT
-node mobile-tests/geraet.mjs ios-start LU-Nach-klein          # zählt vorher, bricht bei 2 laufenden Geräten ab
+xcrun simctl create PNY-Nach-klein com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation $RT
+node mobile-tests/geraet.mjs ios-start PNY-Nach-klein          # zählt vorher, bricht bei 2 laufenden Geräten ab
 
-export PLATFORM=ios IOS_SIM=LU-Nach-klein
-export APP_PKG=com.purpledoubled.lu
+export PLATFORM=ios IOS_SIM=PNY-Nach-klein
+export APP_PKG=com.purpledoubled.pny
 export APPIUM_PORT=4741                                       # der zweite iOS-Agent nimmt 4742
 export MT_CONFIG=$PWD/mobile-tests/config.mjs
 export LAUF_DIR=$PWD/mobile-tests/out/ios/nach-IK-$(date +%F_%H-%M)
@@ -261,10 +261,10 @@ Jeder iOS-Agent braucht seinen eigenen `APPIUM_PORT`. Teilen sich zwei einen Ser
 
 Preset: open. Erwartet wie in 3.2, dazu: Auf dem kleinen Bildschirm ist nichts abgeschnitten, jeder Knopf des Onboardings ist ohne Scrollen oder mit sichtbarem Scrollen erreichbar.
 
-1. `node scripts/mobile/geraet-schritt.mjs --ohne 'd.pkg = process.env.APP_PKG; return await d.installApp("src-tauri/gen/apple/build/arm64-sim/LU.app")'`
+1. `node scripts/mobile/geraet-schritt.mjs --ohne 'd.pkg = process.env.APP_PKG; return await d.installApp("src-tauri/gen/apple/build/arm64-sim/PNY.app")'`
 2. Berechtigungen zurücksetzen, damit die Dialoge wie beim Kunden kommen: `node scripts/mobile/geraet-schritt.mjs --ohne 'd.pkg = process.env.APP_PKG; return await d.berechtigung("alle", "reset")'`
 3. `node scripts/mobile/erster-start.mjs nach-IK-frisch`
-4. Bilder ansehen. Der Deep Link warm fragt "Open in LU?", der Treiber bestätigt. Kalt startet die App ohne Frage.
+4. Bilder ansehen. Der Deep Link warm fragt "Open in PNY?", der Treiber bestätigt. Kalt startet die App ohne Frage.
 5. Gegenlauf: `FRISCH=1 BIS=erster-chat node mobile-tests/flows/kundenfluss.mjs` (auf iOS löscht `FRISCH` die App und spielt sie neu ein).
 
 ### 4.3 IK-B1: Dokumente im Chat blockieren
@@ -306,8 +306,8 @@ Erwartet: `tastaturVerdeckt` ist 0, jedes fokussierte Feld liegt über der Tasta
 ```
 node mobile-tests/report.mjs $LAUF_DIR
 mobile-tests/ios/appium.sh stop
-node mobile-tests/geraet.mjs ios-stop LU-Nach-klein
-node mobile-tests/geraet.mjs ios-loeschen LU-Nach-klein
+node mobile-tests/geraet.mjs ios-stop PNY-Nach-klein
+node mobile-tests/geraet.mjs ios-loeschen PNY-Nach-klein
 ```
 
 ## 5. Block IG: iOS groß
@@ -316,20 +316,20 @@ Gerät: iPhone 17 Pro Max, iOS 26.5, eigener Simulator. Baue: I-open, für die G
 
 ### 5.1 Gerät anlegen und starten
 
-Wie 4.1 mit `LU-Nach-gross`, Gerätetyp `com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max`, `LAUF_DIR=.../nach-IG-...` und, wenn Block IK gleichzeitig läuft, `APPIUM_PORT=4742`.
+Wie 4.1 mit `PNY-Nach-gross`, Gerätetyp `com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max`, `LAUF_DIR=.../nach-IG-...` und, wenn Block IK gleichzeitig läuft, `APPIUM_PORT=4742`.
 
 ### 5.2 Frischlauf IG-F: frisch installiert bis erstes Ergebnis
 
 Wie 4.2 mit dem Präfix `nach-IG-frisch`. Zusätzlich ansehen: Auf dem großen Bildschirm liegt nichts unter der Dynamic Island oder dem Balken am unteren Rand, Blätter haben oben einen Griff oder einen Schließen-Knopf.
 
-### 5.3 IG-H1: Schema `lu://` fehlt im iOS-Paket
+### 5.3 IG-H1: Schema `pny://` fehlt im iOS-Paket
 
 Preset: jedes, zu prüfen an I-open und an I-appstore. Abgedeckt durch: `erster-start.mjs` (Deep Link warm und kalt), dazu der Blick ins Paket.
 
-1. Im Paket: `/usr/bin/plutil -extract CFBundleURLTypes json -o - src-tauri/gen/apple/build/arm64-sim/LU.app/Info.plist` Erwartet: ein Eintrag mit `CFBundleURLSchemes` und darin `lu`.
+1. Im Paket: `/usr/bin/plutil -extract CFBundleURLTypes json -o - src-tauri/gen/apple/build/arm64-sim/PNY.app/Info.plist` Erwartet: ein Eintrag mit `CFBundleURLSchemes` und darin `pny`.
 2. `node mobile-tests/checks/release.mjs` für das Paket (Info.plist, Baubeleg, Preset).
-3. Am Gerät: Die Schritte "Deep Link warm" und "Deep Link kalt" aus 5.2 müssen grün sein. Einzeln: `node scripts/mobile/geraet-schritt.mjs 'return await d.openUrl("lu://remote?url=https%3A%2F%2Fexample.invalid&code=000000")'` Erwartet: `dialog: true` bei laufender App, danach zeigt die App das Angebot zur Verbindung. Das Angebot ablehnen, nie annehmen.
-4. Dasselbe am Bau I-appstore, ohne Treiber in der Seite: `xcrun simctl openurl <udid> "lu://remote?..."` und ein Bild über `d.screenshot` mit `--ohne`.
+3. Am Gerät: Die Schritte "Deep Link warm" und "Deep Link kalt" aus 5.2 müssen grün sein. Einzeln: `node scripts/mobile/geraet-schritt.mjs 'return await d.openUrl("pny://remote?url=https%3A%2F%2Fexample.invalid&code=000000")'` Erwartet: `dialog: true` bei laufender App, danach zeigt die App das Angebot zur Verbindung. Das Angebot ablehnen, nie annehmen.
+4. Dasselbe am Bau I-appstore, ohne Treiber in der Seite: `xcrun simctl openurl <udid> "pny://remote?..."` und ein Bild über `d.screenshot` mit `--ohne`.
 
 ### 5.4 IG-H3: Continue verwirft die Teilantwort
 
@@ -372,7 +372,7 @@ Stufe 2, Store-Bau I-appstore (nicht inspizierbar):
 
 ### 5.6 Gerät schließen
 
-Wie 4.7 mit `LU-Nach-gross`.
+Wie 4.7 mit `PNY-Nach-gross`.
 
 ## 6. Ergebnis festhalten
 

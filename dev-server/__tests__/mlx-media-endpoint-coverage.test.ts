@@ -151,7 +151,7 @@ describe('endpointMap covers every backendCall/invokeMedia site the frontend can
     'read_clipboard_text',
     // test_login_take (TEST-LOGIN, 3.1.3): only a Tauri test build with the
     // Cargo feature test-login has it, and the page calls it only when
-    // VITE_LU_TEST_LOGIN=1. A dev-server route would be a way in without the
+    // VITE_PNY_TEST_LOGIN=1. A dev-server route would be a way in without the
     // feature, so there is none on purpose.
     'test_login_take',
     // Image part of a cancelled model download (October 2026): removes the
@@ -209,17 +209,17 @@ describe('endpointMap covers every backendCall/invokeMedia site the frontend can
     // N1: the LM Studio runtime check before an LFM3 load (api/lmstudio.ts),
     // inside the same load that has no dev route.
     'lmstudio_gguf_runtime',
-    // LU's approval guard (314, lib/agent-core/agent-approval.ts): read, set
+    // PNY's approval guard (314, lib/agent-core/agent-approval.ts): read, set
     // and asked only behind isTauri(). The browser build has no Rust core that
     // could issue an approval, and its commands never check one.
     'agent_approval_status', 'agent_approval_set_mode', 'agent_approval_set_policy',
     'agent_approval_request', 'agent_approval_decide',
-    // The folder of the voice engine and LU's own Python (Discord D2,
+    // The folder of the voice engine and PNY's own Python (Discord D2,
     // components/settings/RuntimeFolderSetting.tsx). The row only renders
     // behind isTauri(): the browser build has no voice engine and no Python
     // of its own to place, so there is no dev route to add.
     'move_runtime_folder', 'runtime_folder_status', 'set_runtime_folder',
-    // What LU installs into a ComfyUI environment on this machine (3.0.8,
+    // What PNY installs into a ComfyUI environment on this machine (3.0.8,
     // components/settings/HardwareSettings.tsx). Asked only behind isTauri():
     // the browser build never builds a ComfyUI environment.
     'comfy_torch_plan',
@@ -233,7 +233,7 @@ describe('endpointMap covers every backendCall/invokeMedia site the frontend can
     // behind isTauri() for the same reason, the browser build has no files of
     // its own to place.
     'storage_apply', 'storage_cancel', 'storage_plan', 'storage_status',
-    // The inbox of locallyuncensored://open-model links (P9, 3.0.9,
+    // The inbox of pnyassistant://open-model links (P9, 3.0.9,
     // components/models/HfLinkInbox.tsx). Read only behind isTauri(): a link
     // from the system reaches the desktop app, never the browser build.
     'hf_link_take',
@@ -249,10 +249,10 @@ describe('endpointMap covers every backendCall/invokeMedia site the frontend can
     // Sent only behind isTauri(): the browser build has no tray.
     'tray_memory', 'tray_update',
     // P-L (3.1.0): web_research falls back to web_search outside the app
-    // (api/mcp/builtin-tools.ts); the LU browser is registered only behind
+    // (api/mcp/builtin-tools.ts); the PNY browser is registered only behind
     // isTauri() (lib/browser-tools.ts, browserExistsHere).
     'web_research', 'browser_control', 'browser_screenshot',
-    // C53 (3.1.4): the agent acts in the same LU browser window, so the
+    // C53 (3.1.4): the agent acts in the same PNY browser window, so the
     // look before an action and the action itself exist only there too.
     'browser_plan', 'browser_act',
     // The installs in the Downloads tray (3.1.3, stores/installJobsStore.ts):

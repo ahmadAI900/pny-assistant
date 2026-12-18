@@ -2,7 +2,7 @@
 //
 // No OCR and no chat model: an edit model that can write text (Qwen Image
 // Edit on ComfyUI and on a Mac, the edit models of the cloud) repaints each
-// text with its translation in the same place. LU only prepares the run, the
+// text with its translation in the same place. PNY only prepares the run, the
 // Edit lane with the picture as source and this prompt; the user picks the
 // model and starts it, as every other edit.
 

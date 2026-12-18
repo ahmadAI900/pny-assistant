@@ -1,8 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-cli/schema.json",
-  "productName": "LU",
-  "version": "3.1.8",
-  "identifier": "com.purpledoubled.locally-uncensored",
+  "productName": "PNY Assistant",
+  "version": "0.1.0",
+  "identifier": "com.pny.assistant",
   "build": {
     "beforeBuildCommand": "npm run build",
     "beforeDevCommand": "npm run dev",
@@ -13,7 +13,7 @@
     "withGlobalTauri": false,
     "windows": [
       {
-        "title": "LU",
+        "title": "PNY Assistant",
         "width": 1280,
         "height": 800,
         "resizable": true,
@@ -31,9 +31,7 @@
   },
   "plugins": {
     "updater": {
-      "endpoints": [
-        "https://github.com/purpledoubled/locally-uncensored/releases/latest/download/latest.json"
-      ],
+      "endpoints": [],
       "requireSignedVersion": true,
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZDNkRFNzJFRjhFNkIxNDcKUldSSHNlYjRMdWR0YklwQlJhTUR4TXBTTE1xKzFUcWVVTEpTL0hZMi9ldmlOcW5BWFZWeUdzRGMK"
     }
@@ -41,25 +39,24 @@
   "bundle": {
     "active": true,
     "targets": "all",
-    "publisher": "PurpleDoubleD",
-    "copyright": "Copyright (c) 2026 PurpleDoubleD. Licensed under AGPL-3.0.",
+    "publisher": "PNY Assistant",
+    "copyright": "Copyright (c) 2026 PNY Assistant contributors. Portions copyright PurpleDoubleD, licensed under AGPL-3.0.",
     "category": "DeveloperTool",
-    "shortDescription": "LU by LU Labs: local AI tools with optional cloud inference",
-    "longDescription": "LU by LU Labs is an open-source desktop app for AI chat, document retrieval, coding tools, and image and video workflows. Local inference requires compatible hardware and downloaded models. Chat and code run on the processor with at least 8 GB of system memory, while image and video generation need an NVIDIA card with 6 GB of VRAM or more. Some workflows require additional backends or runtime components. Optional cloud inference sends requests to hosted services and has separate usage limits, billing and content restrictions. Downloads, connected tools, remote access and other network features can communicate outside your device. Review the selected backend, tool permissions and data destination before sharing sensitive information.",
-    "homepage": "https://lu-labs.ai",
+    "shortDescription": "PNY Assistant: local AI chat, coding, image and video on your own machine",
+    "longDescription": "PNY Assistant is a private build of an open-source local AI studio app. It runs AI chat, a coding agent, image and video workflows on your own computer. Local inference requires compatible hardware and downloaded models. Optional cloud models use your own API keys and send requests to the provider you configure. Review the selected model, tool permissions and data destination before sharing sensitive information.",
     "license": "AGPL-3.0-only",
     "resources": [
       "resources/whisper_server.py",
-      "resources/voice_loop/lu_voice_loop/*.py",
+      "resources/voice_loop/pny_voice_loop/*.py",
       "resources/voice_loop/requirements.txt",
       "resources/voice_loop/models.json",
       "resources/voice_loop/python.json",
-      "resources/abliterate/lu_abliterate.py",
+      "resources/abliterate/pny_abliterate.py",
       "resources/abliterate/requirements.txt",
       "resources/abliterate/constraints.txt"
     ],
     "externalBin": [
-      "bin/lu-llama-server"
+      "bin/pny-llama-server"
     ],
     "icon": [
       "icons/32x32.png",
@@ -79,7 +76,7 @@
         "silent": true
       },
       "wix": {
-        "upgradeCode": "a32db5c6-2c3c-5e92-a20a-2464954554f9"
+        "upgradeCode": "6ac81343-c30a-4989-85a6-bc4f093a5274"
       },
       "nsis": {
         "installMode": "both",

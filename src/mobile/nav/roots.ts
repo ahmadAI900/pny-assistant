@@ -14,4 +14,4 @@ export const NEW_CHAT_ROUTE = '/chat/:id'
 export const NEW_CHAT_PARAMS = { id: 'new' } as const
 
 /** localStorage key of the saved stack (ARCHITEKTUR.md 3.5). */
-export const NAV_STORAGE_KEY = 'lu-mobile-nav'
+export const NAV_STORAGE_KEY = 'pny-mobile-nav'

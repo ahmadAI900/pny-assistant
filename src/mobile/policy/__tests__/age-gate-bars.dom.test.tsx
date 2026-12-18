@@ -19,7 +19,7 @@ const { invoke } = vi.hoisted(() => ({ invoke: vi.fn(async () => undefined) }))
 vi.mock('@tauri-apps/api/core', () => ({ invoke }))
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'
-const sent = () => invoke.mock.calls.filter((call) => (call as unknown[])[0] === 'plugin:lu-native|set_system_bars').map((call) => (call as unknown[])[1])
+const sent = () => invoke.mock.calls.filter((call) => (call as unknown[])[0] === 'plugin:pny-native|set_system_bars').map((call) => (call as unknown[])[1])
 
 /** What the start does before it hands over the root (boot/index.tsx, step 3), then the gate alone. */
 async function startAt(answer: 'minor' | null) {
@@ -58,7 +58,7 @@ afterEach(() => {
 })
 
 describe('G12: the bars on the pages in front of the shell', () => {
-  it('the closed page "LU is for adults", light: dark symbols on the light canvas, theme handed over', async () => {
+  it('the closed page "PNY is for adults", light: dark symbols on the light canvas, theme handed over', async () => {
     vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => undefined, removeEventListener: () => undefined }))
     await startAt('minor')
     expect(screen.getByTestId('m-age-blocked')).toBeTruthy()
@@ -67,7 +67,7 @@ describe('G12: the bars on the pages in front of the shell', () => {
   })
 
   it('the question itself, with the dark theme chosen: light symbols on the dark canvas', async () => {
-    localStorage.setItem('lu-mobile-theme', 'dark')
+    localStorage.setItem('pny-mobile-theme', 'dark')
     await startAt(null)
     expect(screen.getByTestId('m-age-ask')).toBeTruthy()
     expect(screen.queryByTestId('the-app')).toBeNull()

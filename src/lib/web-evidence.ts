@@ -64,7 +64,7 @@ export function boundaryId(): string {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-const TEMPLATE_MARKERS = /<\|[^|>]{0,40}\|>|<<\/?web-data[^>]*>>|\[\/?(?:INST|SYS)\]|<\/?(?:system|assistant|user)>|<!--\s*lu-[a-z-]+/gi
+const TEMPLATE_MARKERS = /<\|[^|>]{0,40}\|>|<<\/?web-data[^>]*>>|\[\/?(?:INST|SYS)\]|<\/?(?:system|assistant|user)>|<!--\s*pny-[a-z-]+/gi
 
 /** Foreign text without the markers of a chat template or of our own blocks. */
 export function defuseWebText(text: string): string {
@@ -77,7 +77,7 @@ export function webDataBlock(body: string, id: string = boundaryId()): string {
 }
 
 /** The marker the chat reads its source cards from. Short keys: it rides in the result. */
-const SOURCES_MARK = /\n?<!-- lu-sources (\[.*\]) -->\s*$/s
+const SOURCES_MARK = /\n?<!-- pny-sources (\[.*\]) -->\s*$/s
 
 interface CardEntry { n: number; t: string; u: string; d: string; v: EvidenceVia; f?: string[] }
 
@@ -100,7 +100,7 @@ export function sourcesMarker(evidence: WebEvidence[]): string {
     ...(e.flags.length ? { f: e.flags } : {}),
   }))
   // `-->` inside a title would end the comment early.
-  return `<!-- lu-sources ${JSON.stringify(entries).replace(/--/g, '-\\u002d')} -->`
+  return `<!-- pny-sources ${JSON.stringify(entries).replace(/--/g, '-\\u002d')} -->`
 }
 
 /** The cards of a tool result, empty when it has none or the marker is broken. */

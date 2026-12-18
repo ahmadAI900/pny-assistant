@@ -1,5 +1,5 @@
 /**
- * The open source software LU on the phone is built with, and the license
+ * The open source software PNY on the phone is built with, and the license
  * each part is published under. A short, hand kept list of the parts that
  * make up the app; the full texts are in the source repository.
  */

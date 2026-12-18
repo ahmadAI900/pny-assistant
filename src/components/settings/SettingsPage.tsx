@@ -61,6 +61,7 @@ import { ComfyFolderTargets } from './ComfyFolderTargets'
 import { GalleryRestoreSkipSetting } from './GalleryRestoreSkipSetting'
 import { ChatbotImporter } from '../import/ChatbotImporter'
 import { ProviderSettings } from './ProviderConfig'
+import { RouterSettingsControls } from '../router/RouterSettingsControls'
 import { BuiltinEngineSettings } from './BuiltinEngineSettings'
 import { IdleUnloadSetting } from './IdleUnloadSetting'
 import { MlxMediaSettings } from './MlxMediaSettings'
@@ -87,7 +88,7 @@ import { syncCustomModelDir, type CustomModelDirResult } from '../../lib/custom-
 import { listBundledModels, lastCustomScanDir, lastScanDirs, type ScannedDir } from '../../api/engine'
 import { lmStudioModelDir } from '../../api/model-folders'
 import {
-  luEngineFolderPlaceholder, lmStudioFolderNote, lmStudioFolderPath,
+  pnyEngineFolderPlaceholder, lmStudioFolderNote, lmStudioFolderPath,
   macOsWillAskForFolder, MACOS_FOLDER_ACCESS_NOTE,
   type LmStudioModelDir,
 } from '../../lib/model-storage-rows'
@@ -111,7 +112,7 @@ import { isGitMissing } from '../../lib/git-missing'
 // Self-contained like HfDownloadPathSetting. Stores the picture as a
 // downscaled base64 data URL (≤256px PNG) in settings so persisted state
 // stays small. Shows next to the user's messages in chat / code / agent.
-// The AI avatar is always the LU monogram and is NOT user-settable.
+// The AI avatar is always the PNY monogram and is NOT user-settable.
 function AvatarSetting() {
   const userAvatarDataUrl = useSettingsStore((s) => s.settings.userAvatarDataUrl)
   const updateSettings = useSettingsStore((s) => s.updateSettings)
@@ -323,7 +324,7 @@ export function HfDownloadPathSetting() {
   const [pickError, setPickError] = useState<string | null>(null)
   const [comfy, setComfy] = useState<CustomModelDirResult | null>(null)
   const [scan, setScan] = useState<ScannedDir | null>(null)
-  // The folder LU reads while the field is empty. Row 0 of the listing is the
+  // The folder PNY reads while the field is empty. Row 0 of the listing is the
   // app's own models dir, which is exactly the folder the LU Engine loads
   // from, so the empty field can name it instead of saying "(auto-detect)"
   // and leaving the user to guess.
@@ -382,7 +383,7 @@ export function HfDownloadPathSetting() {
   // A folder that cannot be read at all has one problem, not two, so the
   // ComfyUI handoff note steps aside for those two verdicts: it would say the
   // same thing in different words. `truncated` is a different matter. The
-  // folder IS readable, the walk simply ran out of budget, and what LU hands
+  // folder IS readable, the walk simply ran out of budget, and what PNY hands
   // to ComfyUI is unaffected by that, so both lines belong on screen.
   const scanHidesHandoff =
     scan?.status === 'unreachable' || scan?.status === 'denied' || scan?.status === 'unusable'
@@ -419,7 +420,7 @@ export function HfDownloadPathSetting() {
     store.updateSettings({ hfDownloadPathOverride: next })
     // The Models tab is the surface this setting is about: refresh it now
     // instead of after the next navigation.
-    window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+    window.dispatchEvent(new CustomEvent('pny-models-refresh'))
   }
 
   function apply(next: string) {
@@ -445,7 +446,7 @@ export function HfDownloadPathSetting() {
     const trimmed = owed.trim()
     if (store.settings.hfDownloadPathOverride === trimmed) return
     store.updateSettings({ hfDownloadPathOverride: trimmed })
-    window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+    window.dispatchEvent(new CustomEvent('pny-models-refresh'))
   }, [])
 
   async function pickFolder() {
@@ -464,7 +465,7 @@ export function HfDownloadPathSetting() {
     <div className="space-y-2 py-1">
       <p className="t-micro font-semibold text-gray-700 dark:text-gray-300">LU Engine folder</p>
       <div className="text-[0.6rem] text-gray-500 leading-relaxed">
-        LU downloads GGUFs here and reads every <code className="font-mono">.gguf</code> in a folder you set, up to four levels down. Models here run on the LU Engine. Leave it empty and LU uses its own folder, which it reads two levels down.
+        PNY downloads GGUFs here and reads every <code className="font-mono">.gguf</code> in a folder you set, up to four levels down. Models here run on the LU Engine. Leave it empty and PNY uses its own folder, which it reads two levels down.
       </div>
       <div className="flex items-center gap-2">
         <input
@@ -473,7 +474,7 @@ export function HfDownloadPathSetting() {
           onChange={(e) => typePath(e.target.value)}
           onBlur={() => apply(draft.trim())}
           onKeyDown={(e) => { if (e.key === 'Enter') apply(draft.trim()) }}
-          placeholder={luEngineFolderPlaceholder(autoDir)}
+          placeholder={pnyEngineFolderPlaceholder(autoDir)}
           aria-label="LU Engine folder"
           className="flex-1 px-2 py-1 rounded bg-transparent border border-white/8 text-[0.65rem] text-gray-700 dark:text-gray-300 font-mono focus:outline-none focus:border-white/20"
         />
@@ -493,7 +494,7 @@ export function HfDownloadPathSetting() {
         )}
       </div>
       {/* A14: setting a folder under Desktop, Documents or Downloads makes
-          macOS ask for access the first time LU walks it. That is the system
+          macOS ask for access the first time PNY walks it. That is the system
           asking on the user's behalf and nothing here prevents it; the panel
           only stops it from arriving as a surprise from an app that just
           started reading a folder. Shown for the path the user typed as well
@@ -544,10 +545,10 @@ export function modelDirScanNote(status: ScannedDir['status'] | null | undefined
   // for an unplugged drive while the drive was plugged in and the path was
   // spelled right. Rust reports the reason now, so the panel can name it.
   if (status === 'denied') {
-    return 'LU is not allowed to read that folder. The path is there; the account this app runs as has no access to it. Pick a folder your own account owns, or grant this app access to that one.'
+    return 'PNY is not allowed to read that folder. The path is there; the account this app runs as has no access to it. Pick a folder your own account owns, or grant this app access to that one.'
   }
   if (status === 'unusable') {
-    return 'This path is not a folder LU can read.'
+    return 'This path is not a folder PNY can read.'
   }
   return ''
 }
@@ -558,14 +559,14 @@ export function modelDirScanNote(status: ScannedDir['status'] | null | undefined
  * A path the OS cannot use, or a drive that is not there, used to be silence:
  * no models, no file, no word about it. And image and video are a different
  * question from chat, because that inventory comes out of ComfyUI's own lists,
- * so LU can only hand ComfyUI the folder. On the Mac it cannot even do that:
- * local media there is MLX and LU never starts a ComfyUI, so promising one
+ * so PNY can only hand ComfyUI the folder. On the Mac it cannot even do that:
+ * local media there is MLX and PNY never starts a ComfyUI, so promising one
  * would be a lie (Rust answers `unsupported` for that host).
  */
 function CustomModelDirNote({ result }: { result: CustomModelDirResult }) {
   // Zwei Toene, kein dritter (lib/hinweis.ts). Die ersten beiden Lagen sind
   // ein Pfad, aus dem nichts gelesen werden kann: da muss jemand ran, also
-  // Fehlerton. Die anderen beiden erklaeren nur, was LU an ComfyUI weitergibt,
+  // Fehlerton. Die anderen beiden erklaeren nur, was PNY an ComfyUI weitergibt,
   // und bleiben ruhig. Frueher trugen die ersten beiden Gelb, was sie
   // zwischen "egal" und "kaputt" haengen liess.
   const cls = "t-micro leading-relaxed"
@@ -579,14 +580,14 @@ function CustomModelDirNote({ result }: { result: CustomModelDirResult }) {
   if (result.status === 'unreachable') {
     return (
       <div className={`${cls} ${HINWEIS_TEXT.fehler}`}>
-        LU cannot read that folder. Check that the drive is connected and the path is spelled the way the system spells it.
+        PNY cannot read that folder. Check that the drive is connected and the path is spelled the way the system spells it.
       </div>
     )
   }
   if (result.status === 'denied') {
     return (
       <div className={`${cls} ${HINWEIS_TEXT.fehler}`}>
-        LU is not allowed to read that folder. The drive is connected and the path is right; the account this app runs as has no access to it. Pick a folder your own account owns, or grant this app access to that one.
+        PNY is not allowed to read that folder. The drive is connected and the path is right; the account this app runs as has no access to it. Pick a folder your own account owns, or grant this app access to that one.
       </div>
     )
   }
@@ -601,8 +602,8 @@ function CustomModelDirNote({ result }: { result: CustomModelDirResult }) {
   return (
     <div className={`${cls} ${HINWEIS_TEXT.ruhig}`}>
       {result.folders.length > 0
-        ? <>Image and video: LU passes <code className="font-mono">{result.folders.join(', ')}</code> from this folder to ComfyUI. LU re-reads the subfolders every time it starts ComfyUI, so a subfolder you add later arrives with the next start. Only a ComfyUI that LU starts gets them.</>
-        : <>Image and video models in this folder stay invisible: ComfyUI lists only its own folders. Name the subfolders like ComfyUI does (<code className="font-mono">checkpoints</code>, <code className="font-mono">loras</code>, <code className="font-mono">vae</code>, …) and LU hands them over the next time it starts ComfyUI.</>}
+        ? <>Image and video: PNY passes <code className="font-mono">{result.folders.join(', ')}</code> from this folder to ComfyUI. PNY re-reads the subfolders every time it starts ComfyUI, so a subfolder you add later arrives with the next start. Only a ComfyUI that PNY starts gets them.</>
+        : <>Image and video models in this folder stay invisible: ComfyUI lists only its own folders. Name the subfolders like ComfyUI does (<code className="font-mono">checkpoints</code>, <code className="font-mono">loras</code>, <code className="font-mono">vae</code>, …) and PNY hands them over the next time it starts ComfyUI.</>}
     </div>
   )
 }
@@ -614,7 +615,7 @@ function CustomModelDirNote({ result }: { result: CustomModelDirResult }) {
 
 // ── Storage, row 2: LM Studio's folder ────────────────────
 //
-// Read-only on purpose. LU does not own this folder and cannot move it, so a
+// Read-only on purpose. PNY does not own this folder and cannot move it, so a
 // field here would be a lie with a Browse button on it. What the user needs is
 // the answer to "is THIS the folder I was about to set", and that is a path
 // and a sentence about who owns it.
@@ -648,7 +649,7 @@ export function LmStudioFolderSetting() {
 // No path at all, and that is the point of the row. Ollama keeps its models in
 // a content-addressed blob store under names no human picked, so there is
 // nothing to set and nothing worth printing; what there IS is a way to link
-// those blobs into LU, which is the scan below.
+// those blobs into PNY, which is the scan below.
 
 export function ImportLocalModels() {
   const [candidates, setCandidates] = useState<import('../../api/engine').ImportCandidate[] | null>(null)
@@ -689,10 +690,10 @@ export function ImportLocalModels() {
     <div className="space-y-2 py-1 border-t border-white/5 mt-2 pt-2">
       <p className="t-micro font-semibold text-gray-700 dark:text-gray-300">Ollama</p>
       <div data-testid="ollama-store-note" className="t-micro text-gray-500 leading-relaxed">
-        Ollama keeps its own model store. LU pulls Ollama models with <code className="font-mono">ollama pull</code>; a folder cannot be set here.
+        Ollama keeps its own model store. PNY pulls Ollama models with <code className="font-mono">ollama pull</code>; a folder cannot be set here.
       </div>
       <div className="text-[0.6rem] text-gray-500 leading-relaxed">
-        Already have models in Ollama or LM Studio? Link them into LU without downloading or copying anything. The file stays where it is; both apps keep working.
+        Already have models in Ollama or LM Studio? Link them into PNY without downloading or copying anything. The file stays where it is; both apps keep working.
       </div>
       <button
         onClick={scan}
@@ -774,9 +775,9 @@ interface ComfyStatusResponse {
    *  the configured port as its own, per the one shared decision
    *  (`classify_comfyui_ownership` in `process.rs`) the status panel and
    *  Update's confirm dialog both read. `running` alone cannot tell an
-   *  instance LU started from one merely answering on the port, and a plain
+   *  instance PNY started from one merely answering on the port, and a plain
    *  "is there a live child handle from THIS run" is not enough either: a
-   *  ComfyUI LU started in an earlier session and never lost track of
+   *  ComfyUI PNY started in an earlier session and never lost track of
    *  (T-68's orphan, exactly what a live ComfyUI looks like after every app
    *  restart) still counts as ours. box-gruen/n9 punkt 87 found real damage
    *  in the first gap (a foreign ComfyUI read as plain "Running") and the
@@ -784,9 +785,9 @@ interface ComfyStatusResponse {
    *  read as foreign after a restart, blocking Update on the customer's own
    *  process). */
   ownedByApp?: boolean
-  /** 3.0.9: the "Start ComfyUI when LU starts" switch (`comfy_boot_plan` in
-   *  `process.rs`). Off unless the user turned it on or LU installed this
-   *  ComfyUI itself; a ComfyUI LU only found is no longer started at launch.
+  /** 3.0.9: the "Start ComfyUI when PNY starts" switch (`comfy_boot_plan` in
+   *  `process.rs`). Off unless the user turned it on or PNY installed this
+   *  ComfyUI itself; a ComfyUI PNY only found is no longer started at launch.
    *  The dev server does not send it. */
   autostart?: boolean
 }
@@ -947,7 +948,7 @@ export function ComfyUISettings() {
   }, [])
 
   // Read the Device line once per run of our own ComfyUI. The ring buffer
-  // holds only what LU's own child printed, so a ComfyUI started elsewhere is
+  // holds only what PNY's own child printed, so a ComfyUI started elsewhere is
   // not asked. A stop clears the line, and the next run is read afresh.
   const ownRunning = !!status?.running && status?.ownedByApp !== false
   useEffect(() => {
@@ -986,7 +987,7 @@ export function ComfyUISettings() {
    *    die Generation stimmt nicht mehr,
    *  - das Kind ist weg: melden.
    *
-   *  `exited` allein reicht nicht als Beweis: es ist auch wahr, wenn LU gar
+   *  `exited` allein reicht nicht als Beweis: es ist auch wahr, wenn PNY gar
    *  keinen Prozess haelt, also bei einem adoptierten Waisen und bei einem
    *  entfernten Host. Deshalb zaehlt nur eine Statusantwort, die NACH diesem
    *  Startklick eingetroffen ist. */
@@ -1076,7 +1077,7 @@ export function ComfyUISettings() {
   // the last 5 s poll.
   //
   // Final review 19.09.2026 (B2): this used to ask `processAlive === false`,
-  // which only answers for a live handle from THIS run. A ComfyUI LU started
+  // which only answers for a live handle from THIS run. A ComfyUI PNY started
   // in an earlier session (T-68's orphan, exactly what a live ComfyUI looks
   // like after every app restart) then read as foreign, blocking Update on
   // the customer's own process with an untrue message. `ownedByApp` asks the
@@ -1102,7 +1103,7 @@ export function ComfyUISettings() {
   const handleStop = async () => {
     setStartError('')
     // Ohne diese Zeile erfindet der Restart-Knopf einen Absturz: nach einem
-    // Stop haelt LU keinen Prozess mehr, comfyui_last_output antwortet
+    // Stop haelt PNY keinen Prozess mehr, comfyui_last_output antwortet
     // `exited: true` mit den Zeilen des vorigen Laufs, und der Ringpuffer wird
     // erst beim naechsten Start geleert.
     startWatch.current += 1
@@ -1156,7 +1157,7 @@ export function ComfyUISettings() {
           <span className="text-[0.65rem] text-gray-500">
             {/* box-gruen/n9 Punkt 87 (ENG-18): "Running" alone does not say
                 WHOSE ComfyUI is on the port. `ownedByApp === false` while
-                `running` is true means a copy started outside LU, exactly
+                `running` is true means a copy started outside PNY, exactly
                 the shape a foreign "Update ComfyUI" click damaged for real
                 on a Windows box. Kept to the strict `=== false` check so a
                 path that simply never sends the field (undefined) still
@@ -1164,10 +1165,10 @@ export function ComfyUISettings() {
 
                 Final review 19.09.2026 (B2): this used to key off
                 `processAlive`, which only answers for a live handle from
-                THIS run and reads LU's own orphaned ComfyUI from an earlier
+                THIS run and reads PNY's own orphaned ComfyUI from an earlier
                 session as foreign after every app restart.
                 `ownedByApp` is the backend's one shared answer instead. */}
-            {status?.running ? (status?.ownedByApp === false ? 'Running (started outside LU)' : 'Running')
+            {status?.running ? (status?.ownedByApp === false ? 'Running (started outside PNY)' : 'Running')
               : status?.stalled ? 'Not responding'
               : status?.starting ? 'Starting'
               : status?.found ? 'Stopped' : 'Not Installed'}
@@ -1230,9 +1231,9 @@ export function ComfyUISettings() {
         {hostError && <p className="text-[0.55rem] text-red-400">{hostError}</p>}
         {hostSuccess && <p className="text-[0.55rem] text-green-400">Host saved. Restart ComfyUI to apply.</p>}
         {/* Nichts ist kaputt: der Nutzer hat einen fremden Host eingetragen
-            und erfaehrt, was LU dort nicht kann. Ruhiger Ton. */}
+            und erfaehrt, was PNY dort nicht kann. Ruhiger Ton. */}
         {status?.host && !status?.isLocal && (
-          <p className={`text-[0.55rem] ${HINWEIS_TEXT.ruhig}`}>Remote ComfyUI, start/stop/install not available from LU. Manage the process on the server.</p>
+          <p className={`text-[0.55rem] ${HINWEIS_TEXT.ruhig}`}>Remote ComfyUI, start/stop/install not available from PNY. Manage the process on the server.</p>
         )}
       </div>
 
@@ -1265,7 +1266,7 @@ export function ComfyUISettings() {
       </div>
       )}
 
-      {/* GH #183: which folder LU writes into per kind of model, and why. */}
+      {/* GH #183: which folder PNY writes into per kind of model, and why. */}
       {status?.isLocal !== false && <ComfyFolderTargets path={status?.path} running={status?.running} />}
 
       {/* Port - editable */}
@@ -1312,20 +1313,20 @@ export function ComfyUISettings() {
         )}
       </div>
 
-      {/* 3.0.9: at launch LU only connects to a ComfyUI that already runs.
+      {/* 3.0.9: at launch PNY only connects to a ComfyUI that already runs.
           Box click-through 27.10.2026: it used to start whatever install the
           disk search found, the user's own included, without asking. */}
       {status?.isLocal !== false && status?.found && (
         <label className="flex items-start justify-between gap-3 cursor-pointer">
           <span>
-            <span className="block t-micro text-gray-300">Start ComfyUI when LU starts</span>
+            <span className="block t-micro text-gray-300">Start ComfyUI when PNY starts</span>
             <span className={`block t-micro leading-relaxed ${HINWEIS_TEXT.ruhig}`}>
-              Off: LU uses a ComfyUI that is already running and starts this one only when you click Start or create something.
+              Off: PNY uses a ComfyUI that is already running and starts this one only when you click Start or create something.
             </span>
           </span>
           <input
             type="checkbox"
-            aria-label="Start ComfyUI when LU starts"
+            aria-label="Start ComfyUI when PNY starts"
             checked={status?.autostart === true}
             onChange={async (e) => {
               const enabled = e.target.checked
@@ -1640,7 +1641,7 @@ function CodexAgentSettings() {
 // P5 settings refactor: Top-level tabs replace the previous flat scroll of
 // 17 collapsibles. Each tab groups conceptually related Sections so users
 // don't have to scan the whole list to find one toggle. Mapping (kept in
-// sync with LU-Aufgaben.md / IMPLEMENTATION_NOTES.md):
+// sync with PNY-Aufgaben.md / IMPLEMENTATION_NOTES.md):
 //
 //   General      → Appearance · Generation · Privacy · Onboarding · Updates
 //   AI Backends  → Providers · Storage · ComfyUI
@@ -1650,7 +1651,7 @@ function CodexAgentSettings() {
 //
 // Tab choice is persisted in localStorage so the user's last-used view
 // survives reloads.
-const SETTINGS_TAB_KEY = 'lu-settings-tab'
+const SETTINGS_TAB_KEY = 'pny-settings-tab'
 const SETTINGS_TABS: { id: SettingsTab; label: string; icon: ReactNode }[] = [
   { id: 'general',      label: 'General',      icon: <Sliders size={11} /> },
   { id: 'backends',     label: 'AI Backends',  icon: <Plug size={11} /> },
@@ -1929,7 +1930,7 @@ export function SettingsPage() {
                   aria-current={tab === t.id ? 'page' : undefined}
                   className={`w-full inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1.5 rounded-md text-[0.7rem] font-medium border-l-2 transition-colors ${
                     tab === t.id
-                      ? 'bg-lu-accent-soft border-l-lu-accent-edge dark:border-l-lu-accent text-gray-900 dark:text-white'
+                      ? 'bg-pny-accent-soft border-l-pny-accent-edge dark:border-l-pny-accent text-gray-900 dark:text-white'
                       : 'border-l-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/[0.04]'
                   }`}
                 >
@@ -1979,7 +1980,7 @@ export function SettingsPage() {
                 aria-current={tab === t.id ? 'page' : undefined}
                 className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[0.65rem] font-medium transition-colors ${
                   tab === t.id
-                    ? 'bg-lu-accent-soft ring-1 ring-lu-accent-edge dark:ring-lu-accent text-gray-900 dark:text-white'
+                    ? 'bg-pny-accent-soft ring-1 ring-pny-accent-edge dark:ring-pny-accent text-gray-900 dark:text-white'
                     : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/[0.04]'
                 }`}
               >
@@ -2055,7 +2056,7 @@ export function SettingsPage() {
                 <button
                   onClick={() => updateSettings({ theme: 'light' })}
                   className={`flex items-center gap-1 px-2 py-1 rounded text-[0.65rem] transition-colors ${
-                    settings.theme === 'light' ? 'bg-lu-accent-soft ring-1 ring-lu-accent-edge dark:ring-lu-accent text-gray-900 dark:text-white' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
+                    settings.theme === 'light' ? 'bg-pny-accent-soft ring-1 ring-pny-accent-edge dark:ring-pny-accent text-gray-900 dark:text-white' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
                   }`}
                 >
                   <Sun size={11} /> Light
@@ -2063,7 +2064,7 @@ export function SettingsPage() {
                 <button
                   onClick={() => updateSettings({ theme: 'dark' })}
                   className={`flex items-center gap-1 px-2 py-1 rounded text-[0.65rem] transition-colors ${
-                    settings.theme === 'dark' ? 'bg-lu-accent-soft ring-1 ring-lu-accent-edge dark:ring-lu-accent text-gray-900 dark:text-white' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
+                    settings.theme === 'dark' ? 'bg-pny-accent-soft ring-1 ring-pny-accent-edge dark:ring-pny-accent text-gray-900 dark:text-white' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
                   }`}
                 >
                   <Moon size={11} /> Dark
@@ -2087,7 +2088,7 @@ export function SettingsPage() {
                     aria-checked={enterKeyMode(settings.enterKey) === mode}
                     onClick={() => updateSettings({ enterKey: mode })}
                     className={`px-2 py-1 rounded t-micro transition-colors ${
-                      enterKeyMode(settings.enterKey) === mode ? 'bg-lu-accent-soft ring-1 ring-lu-accent-edge dark:ring-lu-accent text-gray-900 dark:text-white' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
+                      enterKeyMode(settings.enterKey) === mode ? 'bg-pny-accent-soft ring-1 ring-pny-accent-edge dark:ring-pny-accent text-gray-900 dark:text-white' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
                     }`}
                   >
                     {text}
@@ -2257,8 +2258,8 @@ export function SettingsPage() {
           <Section title="Image / Video Generation Timeouts">
             <div className="text-[0.6rem] text-gray-500 dark:text-gray-500 leading-relaxed pb-1.5">
               {isMlxImageHost()
-                ? 'Minutes an image may go without any progress before LU stops it. Loading a model always gets at least 15 minutes. Raise this for large models with many steps, where a single step can take minutes.'
-                : 'Minutes a ComfyUI generation may go without any progress before LU stops it. Raise these if you run on iGPU or CPU only, because a single step of a 1024px image on integrated graphics can take many minutes.'}
+                ? 'Minutes an image may go without any progress before PNY stops it. Loading a model always gets at least 15 minutes. Raise this for large models with many steps, where a single step can take minutes.'
+                : 'Minutes a ComfyUI generation may go without any progress before PNY stops it. Raise these if you run on iGPU or CPU only, because a single step of a 1024px image on integrated graphics can take many minutes.'}
             </div>
             <div className="flex items-center justify-between">
               <span className="text-[0.7rem] text-gray-700 dark:text-gray-400">Image timeout (min)</span>
@@ -2315,14 +2316,14 @@ export function SettingsPage() {
                   <Lock size={12} className="mt-0.5 shrink-0 text-sky-500" />
                   <div>
                     <p className="text-gray-700 dark:text-gray-300 font-medium mb-0.5">Cloud mode is active.</p>
-                    <p>Chat, Create renders and voice run on lu-labs.ai against your LU account and are metered against your credits; generated media and job records are stored with your account. Switch to Local in the header to run everything on your machine. What local mode still sends is listed in this section once you are there.</p>
+                    <p>Chat, Create renders and voice run on lu-labs.ai against your PNY account and are metered against your credits; generated media and job records are stored with your account. Switch to Local in the header to run everything on your machine. What local mode still sends is listed in this section once you are there.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2 pt-1.5">
                   <Shield size={12} className="mt-0.5 shrink-0 text-emerald-500" />
                   <div>
                     <p className="text-gray-700 dark:text-gray-300 font-medium mb-0.5">Local mode runs on your machine.</p>
-                    <p>In local mode chat, agent runs, and image &amp; video generation all execute on your machine. LU has no analytics kit and sends no crash reports. In both modes it checks GitHub Releases for updates and counts each press of the Cloud switch. Your local data lives in <DataFolderWhere />.</p>
+                    <p>In local mode chat, agent runs, and image &amp; video generation all execute on your machine. PNY has no analytics kit and sends no crash reports. In both modes it checks GitHub Releases for updates and counts each press of the Cloud switch. Your local data lives in <DataFolderWhere />.</p>
                   </div>
                 </div>
               </div>
@@ -2332,8 +2333,8 @@ export function SettingsPage() {
                   <Lock size={12} className="mt-0.5 shrink-0 text-emerald-500" />
                   <div>
                     <p className="text-gray-700 dark:text-gray-300 font-medium mb-0.5">Local by default.</p>
-                    <p>Chat, agent runs, image &amp; video generation all execute on your machine. LU has no analytics kit and sends no crash reports.</p>
-                    <p className="mt-1">On its own LU uses the network for two things. It asks GitHub Releases for a new version a few seconds after start and at most every six hours after that; a new version is downloaded in the background unless you switch that off under Updates, and installing always needs your click. And it counts each press of the Cloud switch with LU Labs: which way it was pressed, platform and app version, no identifier. A click on a way into LU Cloud counts the same way (a model, a plan, a pack, the sign in, or hiding the Cloud features), never which model.</p>
+                    <p>Chat, agent runs, image &amp; video generation all execute on your machine. PNY has no analytics kit and sends no crash reports.</p>
+                    <p className="mt-1">On its own PNY uses the network for two things. It asks GitHub Releases for a new version a few seconds after start and at most every six hours after that; a new version is downloaded in the background unless you switch that off under Updates, and installing always needs your click. And it counts each press of the Cloud switch with LU Labs: which way it was pressed, platform and app version, no identifier. A click on a way into LU Cloud counts the same way (a model, a plan, a pack, the sign in, or hiding the Cloud features), never which model.</p>
                     <p className="mt-1">While you are signed in to LU Cloud, the app also checks your account at lu-labs.ai every five minutes, and a press of the Cloud switch is counted for your account as well.</p>
                     <p className="mt-1">Everything else that goes online you start yourself: model and engine downloads, cloud providers you set up with your own API keys, web search in agent runs, and Remote Access.</p>
                   </div>
@@ -2395,6 +2396,12 @@ export function SettingsPage() {
             <ProviderSettings />
           </Section>
 
+          <Section title="Models & Routing">
+            <div className="space-y-3 text-xs text-gray-700 dark:text-gray-300">
+              <RouterSettingsControls />
+            </div>
+          </Section>
+
           {/* GH #235: for every local backend, so not in the LU Engine section. */}
           <Section title="Unused models">
             <IdleUnloadSetting />
@@ -2411,7 +2418,7 @@ export function SettingsPage() {
             <HfDownloadPathSetting />
             <DownloadLimitSetting />
             <LmStudioFolderSetting />
-            {/* Discord D2: the voice engine and LU's own Python can live on
+            {/* Discord D2: the voice engine and PNY's own Python can live on
                 another drive. Desktop only, the browser build has neither. */}
             {isTauri() && <RuntimeFolderSetting />}
             <ImportLocalModels />
@@ -2544,7 +2551,7 @@ export function SettingsPage() {
 
           {FEATURE_FLAGS.AGENT_MODE && (
             <Section title="Changes by the agent">
-              {/* C60 (3.1.0): what the agent asked to change in LU, the answer, Undo. */}
+              {/* C60 (3.1.0): what the agent asked to change in PNY, the answer, Undo. */}
               <AgentChangeLog />
             </Section>
           )}
@@ -2793,7 +2800,7 @@ export function UpdateSection() {
           <span className="flex items-center gap-2">
             {/* The sheet shows once after an update; this brings it back. */}
             {releaseNoteFor(currentVersion) && (
-              <button onClick={reopenReleaseNotes} className="t-micro text-lu-accent hover:text-lu-accent-hover transition-colors">
+              <button onClick={reopenReleaseNotes} className="t-micro text-pny-accent hover:text-pny-accent-hover transition-colors">
                 What's new
               </button>
             )}
@@ -2834,7 +2841,7 @@ export function UpdateSection() {
                 </div>
                 <div className="flex items-center justify-between mt-1">
                   <span className="text-[0.55rem] text-gray-500">
-                    {/* On the lane where LU installs itself the short steps
+                    {/* On the lane where PNY installs itself the short steps
                         after the download report a word instead of a
                         percentage they do not have. */}
                     {progressNote ?? (downloadStatus === 'downloaded' ? 'Download complete' : `${downloadProgress}%`)}
@@ -3041,7 +3048,7 @@ export function ProbeBadge({ probe, switchedOff }: { probe: BackendProbe; switch
     error: 'Error',
   }
   // D1 (3.0.1): the probe itself only asks the fixed default address whether
-  // something answers there, it does not know, and cannot say, whether LU
+  // something answers there, it does not know, and cannot say, whether PNY
   // has this backend switched OFF in Settings. Reachable-but-off used to read
   // as plain "Reachable", telling a customer with Ollama installed but turned
   // off that it is in use when it plainly is not. This is the half of the fix
@@ -3164,7 +3171,7 @@ function TroubleshootSection() {
           <div className="rounded-lg border border-white/[0.06] p-2.5 space-y-1.5">
             <div className="text-[0.55rem] uppercase tracking-widest text-gray-500">Host</div>
             <div className="flex items-center justify-between text-[0.65rem]">
-              <span className="text-gray-500">LU version</span>
+              <span className="text-gray-500">PNY version</span>
               <span className="text-gray-300 font-mono">v{report.version}</span>
             </div>
             <div className="flex items-center justify-between text-[0.65rem]">

@@ -1,6 +1,6 @@
 // GH #235: one setting frees the memory of a chat model nobody uses, on the
 // LU Engine, Ollama and LM Studio alike. It used to sit in the LU Engine
-// section, which only shows when LU runs its own engine.
+// section, which only shows when PNY runs its own engine.
 import { useSettingsStore } from '../../stores/settingsStore'
 import { ENGINE_IDLE_UNLOAD_CHOICES, idleUnloadLabel, idleUnloadMinutes } from '../../lib/engine-idle-unload'
 

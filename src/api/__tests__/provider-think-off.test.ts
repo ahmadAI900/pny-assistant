@@ -2,7 +2,7 @@
  * Thinking OFF has to mean off, on somebody else's server too.
  *
  * issue #112 on 2026-08-13, arrived with a trace and a working
- * local patch: he points LU at DwarfStar, turns thinking off for his tool
+ * local patch: he points PNY at DwarfStar, turns thinking off for his tool
  * workflows, and gets reasoning anyway. We sent `reasoning_effort: 'minimal'`,
  * the least the OpenAI API itself allows, and DwarfStar reads 'minimal' as
  * `think_mode: high`. Our switch did the opposite of what it says. Only 'none'

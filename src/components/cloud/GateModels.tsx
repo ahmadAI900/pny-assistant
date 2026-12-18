@@ -2,7 +2,7 @@
 //
 // Only somebody without a usable account sees them (CloudSalesPanel). They
 // show what the switch leads to, in the app's real model picker: the trigger
-// is the composer's `lu-control`, the menu is the Cloud mode picker itself
+// is the composer's `pny-control`, the menu is the Cloud mode picker itself
 // (CloudModelPicker), so a row here looks exactly like the row it will be.
 // A row is not usable yet: its click opens a short window with the two ways
 // in, each one button to the checkout in the browser (lib/cloud-gate).
@@ -33,7 +33,7 @@ const DOT: Record<GateCategory, string> = { chat: 'bg-blue-400', code: 'bg-emera
  *  nothing outside this pop-up can pick it. */
 function asPickerModel(m: GateModel, quietNote?: string): AIModel {
   return {
-    name: m.id, model: m.id, size: 0, type: 'text', provider: 'lu-cloud', providerName: 'LU Cloud',
+    name: m.id, model: m.id, size: 0, type: 'text', provider: 'pny-cloud', providerName: 'LU Cloud',
     displayName: m.label, ...(quietNote ? { quietNote } : {}),
     // The measured mark, the one Create shows on these models.
     ...(m.adult ? { unfiltered: 'full' as const } : {}),
@@ -101,7 +101,7 @@ function GateDropdown({ category, models, onPick }: {
       <button
         ref={triggerRef}
         type="button"
-        className="lu-control max-w-full"
+        className="pny-control max-w-full"
         aria-haspopup="listbox"
         aria-expanded={open}
         data-testid={`gate-dropdown-${category}`}
@@ -118,7 +118,7 @@ function GateDropdown({ category, models, onPick }: {
           ref={menuRef}
           data-testid={`gate-menu-${category}`}
           data-picker="cloud"
-          className="lu-elevated lu-picker flex flex-col overflow-hidden"
+          className="pny-elevated pny-picker flex flex-col overflow-hidden"
           // The placement says max-content; the picker has its fixed width.
           style={{ ...lage.style, width: CLOUD_PICKER_WIDTH, zIndex: 60 }}
           onKeyDown={(e) => {
@@ -128,12 +128,12 @@ function GateDropdown({ category, models, onPick }: {
           }}
         >
           {category === 'create' && kinds.length > 0 && (
-            <div className="lu-picker-chips" role="group" aria-label="Kind">
+            <div className="pny-picker-chips" role="group" aria-label="Kind">
               {kinds.map((k) => (
                 <button
                   key={k}
                   type="button"
-                  className="lu-picker-chip"
+                  className="pny-picker-chip"
                   aria-pressed={kind === k}
                   data-chip={k}
                   onClick={() => setKind(k)}
@@ -150,7 +150,7 @@ function GateDropdown({ category, models, onPick }: {
             loading={false}
             notes={[]}
             hiddenForCode={0}
-            empty={<p className="lu-picker-empty">No models listed right now.</p>}
+            empty={<p className="pny-picker-empty">No models listed right now.</p>}
             listRef={listRef}
             onPick={(row) => {
               const m = shown.find((x) => x.id === row.name)
@@ -168,7 +168,7 @@ function GateDropdown({ category, models, onPick }: {
 }
 
 const wayBtn =
-  'w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg t-control bg-lu-cloud text-white hover:opacity-90 transition-opacity'
+  'w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg t-control bg-pny-cloud text-white hover:opacity-90 transition-opacity'
 
 /** The short window behind a row: the two ways in, each one button. */
 function GateBuyWindow({ model, category, offers, onBack }: {
@@ -210,7 +210,7 @@ function GateBuyWindow({ model, category, offers, onBack }: {
         )
       })}
       <p className="t-micro text-center text-gray-400 dark:text-gray-500">
-        Opens in your browser. Once you are signed in here, LU opens on this model.
+        Opens in your browser. Once you are signed in here, PNY opens on this model.
       </p>
       <button
         type="button"
@@ -239,7 +239,7 @@ export function GateModels() {
     // a sign in (CloudGateModal lands on it).
     setPick({ model: model.id, category, ...(model.kind ? { kind: model.kind } : {}), at: Date.now() })
     // A sign in from this same gate flips right away; the mode rule reads it.
-    if (category !== 'create') setPendingCloudModel(prefixModelName('lu-cloud', model.id))
+    if (category !== 'create') setPendingCloudModel(prefixModelName('pny-cloud', model.id))
     setBuy({ model, category })
   }
 

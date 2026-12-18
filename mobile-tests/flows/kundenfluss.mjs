@@ -4,7 +4,7 @@
 // steht in PERSONA-DREHBUCH.md. Schritt-Kennungen dort und hier sind dieselben.
 //
 // Jeder Bedienschritt ist ein echter Touch (f.tap, f.tippe). Der Testhaken
-// window.__LU_TEST__ wird nur gelesen (Preset, Anmeldung), nie zum Bedienen benutzt.
+// window.__PNY_TEST__ wird nur gelesen (Preset, Anmeldung), nie zum Bedienen benutzt.
 //
 // Aufruf:
 //   PLATFORM=android LAUF_DIR=out/android/<zeit> FRISCH=1 node flows/kundenfluss.mjs
@@ -28,7 +28,7 @@ import { legeDateiAb, entferneDatei, waehleDatei, nativesFensterOffen, schliesse
 import { dokPortBelegt, dokPortSatz } from '../lib/dokport.mjs'
 
 const MIN = 60 * 1000
-const TESTDATEI = join(WURZEL, 'fixture', 'dateien', 'lu-test.txt')
+const TESTDATEI = join(WURZEL, 'fixture', 'dateien', 'pny-test.txt')
 const OHNE_ANMELDUNG = 'nicht pruefbar ohne Anmeldung: Auf dem Geraet ist keine angemeldete Sitzung. Kein Agent meldet an, das macht David.'
 
 export const SCHRITTE = [
@@ -45,12 +45,12 @@ export const SCHRITTE = [
 
 /**
  * Der Name, unter dem ein Lauf die Testdatei ablegt: je Lauf und Zweck ein neuer. Pruefung iOS Paket 17,
- * D1-Rest: Der Fluss legte "lu-test.txt" direkt vor der Wahl erneut ab, ueberschrieb damit die Datei vom
+ * D1-Rest: Der Fluss legte "pny-test.txt" direkt vor der Wahl erneut ab, ueberschrieb damit die Datei vom
  * letzten Lauf, und zweimal war sie beim ersten Lesen schon weg (2 von 26 mit Ueberschreiben, 0 von 39 mit
  * frischen Namen). Das loeste den Rest kuenstlich aus.
  */
 export function testdateiName(lauf, zweck) {
-  return `lu-test-${String(lauf).replace(/[^\w-]/g, '')}-${zweck}.txt`
+  return `pny-test-${String(lauf).replace(/[^\w-]/g, '')}-${zweck}.txt`
 }
 
 /**
@@ -280,7 +280,7 @@ export async function kundenfluss({ d, config, laufDir }, env = process.env) {
       await f.tap(S.alter.ja)
       await f.sieht(S.onboarding.willkommen)
     } else if (l.alter) {
-      throw new Error(`Das Geraet steht nicht auf der Altersfrage, sondern auf der Rueckfrage oder der Seite "LU is for adults" (data-age="${l.alter}"). App-Daten loeschen.`)
+      throw new Error(`Das Geraet steht nicht auf der Altersfrage, sondern auf der Rueckfrage oder der Seite "PNY is for adults" (data-age="${l.alter}"). App-Daten loeschen.`)
     } else {
       gesehen = 'keine'
       await f.sieht(S.onboarding.willkommen)

@@ -111,7 +111,7 @@ function resetStore(slot: ProviderConfig) {
       openai: slot,
       ollama: { ...useProviderStore.getState().providers.ollama, enabled: false },
       anthropic: { ...useProviderStore.getState().providers.anthropic, enabled: false },
-      'lu-cloud': { ...useProviderStore.getState().providers['lu-cloud'], enabled: false },
+      'pny-cloud': { ...useProviderStore.getState().providers['pny-cloud'], enabled: false },
     },
     openaiEntries: [],
   })
@@ -232,7 +232,7 @@ describe('stored settings of an older version', () => {
     const calls = twoServers()
     // State in memory first (a write persists it), the old blob on disk after.
     useProviderStore.setState({ openaiEntries: [{ ...lmStudioSlot, entryId: 'stale-0001' }] })
-    localStorage.setItem('lu-providers', JSON.stringify({
+    localStorage.setItem('pny-providers', JSON.stringify({
       state: { providers: { openai: { ...lmStudioSlot } }, hideBackendSelector: false, engineOptedOut: true },
       version: 1,
     }))
@@ -245,8 +245,8 @@ describe('stored settings of an older version', () => {
     expect(calls.at(-1)?.url).toBe(`${LMS}/chat/completions`)
     // And the store now writes version 2.
     useProviderStore.getState().setHideBackendSelector(true)
-    expect(JSON.parse(localStorage.getItem('lu-providers')!).version).toBe(2)
-    expect(JSON.parse(localStorage.getItem('lu-providers')!).state.openaiEntries).toEqual([])
+    expect(JSON.parse(localStorage.getItem('pny-providers')!).version).toBe(2)
+    expect(JSON.parse(localStorage.getItem('pny-providers')!).state.openaiEntries).toEqual([])
   })
 
   it('a damaged entry list is cleaned instead of breaking the store', () => {

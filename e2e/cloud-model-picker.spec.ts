@@ -12,16 +12,16 @@ import { routeCloud, seedOnboardingDone, signInViaGate, cloudSwitch } from './su
  * the app, which makes this the shipped desktop UI rendering the real
  * production answer.
  *
- *   LU_E2E_TEST_USER_EMAIL=... LU_E2E_TEST_USER_PASSWORD=... npx playwright test e2e/cloud-model-picker.spec.ts
+ *   PNY_E2E_TEST_USER_EMAIL=... PNY_E2E_TEST_USER_PASSWORD=... npx playwright test e2e/cloud-model-picker.spec.ts
  *
  * Without those the spec skips, like the other live-backed ones.
  */
 
-const email = process.env.LU_E2E_TEST_USER_EMAIL
-const password = process.env.LU_E2E_TEST_USER_PASSWORD
-const SUPABASE_URL = process.env.LU_E2E_SUPABASE_URL
-const SUPABASE_ANON = process.env.LU_E2E_SUPABASE_ANON_KEY
-const APP = process.env.LU_E2E_APP_URL ?? 'https://lu-labs.ai'
+const email = process.env.PNY_E2E_TEST_USER_EMAIL
+const password = process.env.PNY_E2E_TEST_USER_PASSWORD
+const SUPABASE_URL = process.env.PNY_E2E_SUPABASE_URL
+const SUPABASE_ANON = process.env.PNY_E2E_SUPABASE_ANON_KEY
+const APP = process.env.PNY_E2E_APP_URL ?? 'https://lu-labs.ai'
 const enabled = Boolean(email && password && SUPABASE_URL && SUPABASE_ANON)
 
 /** The models the upstream refuses a native `tools` payload for. */
@@ -37,7 +37,7 @@ const UNRESTRICTED = [
 let liveCatalogue: { object: string; tier: string; data: Array<Record<string, unknown>> }
 
 test.beforeAll(async () => {
-  test.skip(!enabled, 'set LU_E2E_TEST_USER_EMAIL/PASSWORD + LU_E2E_SUPABASE_URL/ANON_KEY to enable')
+  test.skip(!enabled, 'set PNY_E2E_TEST_USER_EMAIL/PASSWORD + PNY_E2E_SUPABASE_URL/ANON_KEY to enable')
   const auth = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
     method: 'POST',
     headers: { apikey: SUPABASE_ANON!, 'Content-Type': 'application/json' },
@@ -112,9 +112,9 @@ test('the chat picker offers the unrestricted models without a chat-only tag', a
   }
   expect(await page.locator('[title*="does not support tool calling"]').count()).toBe(0)
 
-  // Set LU_E2E_SHOT to keep the open picker as an image, for showing someone
+  // Set PNY_E2E_SHOT to keep the open picker as an image, for showing someone
   // the row rather than describing it.
-  if (process.env.LU_E2E_SHOT) await page.screenshot({ path: process.env.LU_E2E_SHOT })
+  if (process.env.PNY_E2E_SHOT) await page.screenshot({ path: process.env.PNY_E2E_SHOT })
 })
 
 test('the code surface offers them too, where they used to be hidden', async ({ page }) => {

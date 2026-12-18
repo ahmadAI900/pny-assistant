@@ -359,7 +359,7 @@ export async function checkDownloadSpace(
 
 // ─── A ComfyUI on another machine (GH #143) ───
 
-/** Where ComfyUI models land. `remote`: the ComfyUI LU talks to runs on
+/** Where ComfyUI models land. `remote`: the ComfyUI PNY talks to runs on
  *  another machine, so the files go to `root` on this one, in ComfyUI's own
  *  folder layout, for the user to copy over (download.rs remote_comfy). */
 export interface ComfyModelTarget {
@@ -390,7 +390,7 @@ export function remoteBundleNotice(bundleName: string, r: RemoteBundleReport): s
   const nodes = r.customNodes.length > 0
     ? ` It also needs ${r.customNodes.length === 1 ? 'this node pack' : 'these node packs'} on that machine: ${r.customNodes.join(', ')}. Install ${r.customNodes.length === 1 ? 'it' : 'them'} there and restart ComfyUI.`
     : ''
-  return `${bundleName}: your ComfyUI runs on ${r.host}, so LU saves the files here, in ${r.root}, in ComfyUI's own folder layout. Once they are done, copy the folders in there into the models folder of ComfyUI on that machine (or share the folder with it), then refresh the models.${nodes}`
+  return `${bundleName}: your ComfyUI runs on ${r.host}, so PNY saves the files here, in ${r.root}, in ComfyUI's own folder layout. Once they are done, copy the folders in there into the models folder of ComfyUI on that machine (or share the folder with it), then refresh the models.${nodes}`
 }
 
 // ─── Custom Node Installation ───
@@ -497,7 +497,7 @@ export async function checkBundlesOnDisk(bundles: ModelBundle[]): Promise<{ inst
     comfyLists = null // ComfyUI not reachable · size-check verdicts stand
   }
 
-  // A user (Discord 2026-07-27): the size check looks at the directory LU
+  // A user (Discord 2026-07-27): the size check looks at the directory PNY
   // resolves, but the RUNNING ComfyUI may scan a different install (second
   // copy, moved install). "Installed" from the disk check alone then locks the
   // user out: the Create picker (fed by ComfyUI's enums) shows nothing AND
@@ -705,7 +705,7 @@ export async function installCustomNodes(nodeKeys: string[], opts: CustomNodeIns
   if (!opts.restart) return
   // `restartComfyForNewNodes`, not a hand-rolled stop/sleep/start. The copy
   // this replaced slept two seconds and started again unconditionally, which
-  // is exactly wrong for a ComfyUI that LU did not spawn: the old process
+  // is exactly wrong for a ComfyUI that PNY did not spawn: the old process
   // keeps the port and its old node list, the new one never gets the port, and
   // the user is sent hunting an IMPORT FAILED line nobody ever wrote (measured
   // on the test box 2026-08-15, see comfy-restart.ts).
@@ -831,7 +831,7 @@ export async function nodePacksNotLoaded(keys: string[]): Promise<string[]> {
 export async function installBundleComplete(bundle: ModelBundle): Promise<{ remote?: RemoteBundleReport }> {
   const errors: string[] = []
   // GH #143: a ComfyUI on another machine. The files land here for the user
-  // to copy over, so there is no engine to wait for and no node pack LU could
+  // to copy over, so there is no engine to wait for and no node pack PNY could
   // install; the report says what is left instead.
   const target = await comfyModelTarget()
 
@@ -856,7 +856,7 @@ export async function installBundleComplete(bundle: ModelBundle): Promise<{ remo
 
   // Lazily fetched ComfyUI visibility set: "already installed" is only true
   // when the RUNNING ComfyUI lists the file. A file that exists on disk but is
-  // invisible to ComfyUI means LU and ComfyUI look at different model folders
+  // invisible to ComfyUI means PNY and ComfyUI look at different model folders
   // (Discord 2026-07-27) — silently skipping it as installed left
   // the user with no picker entry AND no way to re-download.
   let visibleBases: Set<string> | null | undefined
@@ -939,7 +939,7 @@ export async function installBundleComplete(bundle: ModelBundle): Promise<{ remo
   // nobody maintained: it never broke the /object_info cache, so the workflow
   // builder went on recommending the pack this very call had just installed
   // (T-67), and its restart was a hand-rolled sleep that could not tell a
-  // ComfyUI LU owns from one it does not.
+  // ComfyUI PNY owns from one it does not.
   if (bundle.customNodes && bundle.customNodes.length > 0 && !target.remote) {
     // Only the packs ComfyUI has not loaded: installing one that is there
     // restarts ComfyUI for nothing (nodePacksNotLoaded).
@@ -1060,7 +1060,7 @@ export function listedDigestFor(model: DiscoverModel, url: string): string | und
 /**
  * Why a catalog model must not be downloaded: Hugging Face reports, for the
  * very file the catalog lists, another digest than the catalog does. The file
- * on `main` changed since the catalog was written, and LU only downloads what
+ * on `main` changed since the catalog was written, and PNY only downloads what
  * the catalog vouches for. Null when there is no conflict, including every
  * entry without a catalog digest.
  */
@@ -1068,7 +1068,7 @@ export function catalogDigestConflict(model: DiscoverModel, url: string, reporte
   const listed = listedDigestFor(model, url)
   if (!listed || !reported) return null
   if (reported.trim().toLowerCase() === listed) return null
-  return `${model.name} was not downloaded: the file on Hugging Face is no longer the one LU's model list was checked against (its checksum changed). Pick another variant, or wait for an LU update that lists the new file.`
+  return `${model.name} was not downloaded: the file on Hugging Face is no longer the one PNY's model list was checked against (its checksum changed). Pick another variant, or wait for an PNY update that lists the new file.`
 }
 
 export function planModelDownload(
@@ -1106,7 +1106,7 @@ function sortByRelease(models: DiscoverModel[]): DiscoverModel[] {
   return models.sort((a, b) => (b.released ?? '').localeCompare(a.released ?? ''))
 }
 
-/** Unfiltered / abliterated GGUF models · the core of LU. One entry per size variant. */
+/** Unfiltered / abliterated GGUF models · the core of PNY. One entry per size variant. */
 export function getUncensoredTextModels(): DiscoverModel[] {
   return sortByRelease([
     // ── 2026 SOTA sub-4GB UNCENSORED tool caller (deep-researched 2026-06-06,
@@ -1127,14 +1127,14 @@ export function getUncensoredTextModels(): DiscoverModel[] {
     // ── Qwen 3.8 27B UNCENSORED (August 2026) ──
     // Two independent uncensors of the same dense 27B base. Both are native
     // vision-language models, so every entry carries the repo's own mmproj and
-    // LU downloads it with the model (see `mmprojFileName`). The MTP head that
+    // PNY downloads it with the model (see `mmprojFileName`). The MTP head that
     // ships inside these GGUFs loads fine on llama.cpp b9949, which
     // implements the qwen35 MTP block, so we point at the plain files.
     // (E1, 3.0.9: the pin is b11960 now; these two were not loaded there.)
     //
     // The uncensored build is OrcaRouter's abliteration. Its own GGUF repo
     // (orcarouter/Qwen3.8-27B-Uncensored-GGUF) is gated: every file answers
-    // HTTP 401 without a logged-in, terms-accepted account, which LU's
+    // HTTP 401 without a logged-in, terms-accepted account, which PNY's
     // downloader does not have, so pointing there would fail after the click.
     // The rows use bartowski's requant of the same weights (base_model =
     // orcarouter/Qwen3.8-27B-Uncensored, ungated, HEAD 200 on 2026-09-05);
@@ -1376,7 +1376,7 @@ export function getMainstreamTextModels(): DiscoverModel[] {
     // projector: 16 of 16 targets hit on the stored screens. On an RTX 3060
     // with 12 GB (06.10.2026) it never fits next to a 9B chat model (7.7 GB
     // plus 6.9 GB), so the entry says from when it is worth it.
-    { name: 'Holo 3.1 9B', description: 'H Company Holo 3.1 9B · for computer control. Looks at screenshots and picks the next click. Choose it in Settings under Computer control. Beta: in our test on Windows it finished a simple typing task in 1 of 3 runs. Recommended from 16 GB VRAM, or next to a small chat model: on 12 GB it does not fit next to a 9B chat model, LU swaps the two for every task and each swap takes about 20 seconds. The 0.6 GB vision projector comes with it. Apache-2.0.', pulls: 'New', tags: ['9B', 'Vision', 'Q4_K_M', '6 GB', 'Computer control', 'Beta'], updated: 'New', released: '2026-05', downloadUrl: HF('mradermacher/Holo-3.1-9B-GGUF', 'Holo-3.1-9B.Q4_K_M.gguf'), filename: 'Holo-3.1-9B.Q4_K_M.gguf', sizeGB: 5.24, sha256: 'e667aadce4ffd17cd351c5228bc5dd10bd4f362875c9bd4163ff2dee58249ff0', ...IMAGE_PART['mradermacher/Holo-3.1-9B-GGUF/Holo-3.1-9B.mmproj-Q8_0.gguf'] },
+    { name: 'Holo 3.1 9B', description: 'H Company Holo 3.1 9B · for computer control. Looks at screenshots and picks the next click. Choose it in Settings under Computer control. Beta: in our test on Windows it finished a simple typing task in 1 of 3 runs. Recommended from 16 GB VRAM, or next to a small chat model: on 12 GB it does not fit next to a 9B chat model, PNY swaps the two for every task and each swap takes about 20 seconds. The 0.6 GB vision projector comes with it. Apache-2.0.', pulls: 'New', tags: ['9B', 'Vision', 'Q4_K_M', '6 GB', 'Computer control', 'Beta'], updated: 'New', released: '2026-05', downloadUrl: HF('mradermacher/Holo-3.1-9B-GGUF', 'Holo-3.1-9B.Q4_K_M.gguf'), filename: 'Holo-3.1-9B.Q4_K_M.gguf', sizeGB: 5.24, sha256: 'e667aadce4ffd17cd351c5228bc5dd10bd4f362875c9bd4163ff2dee58249ff0', ...IMAGE_PART['mradermacher/Holo-3.1-9B-GGUF/Holo-3.1-9B.mmproj-Q8_0.gguf'] },
     // ── GPT-OSS (March 2026) ──
     { name: 'GPT-OSS 20B', description: 'OpenAI GPT-OSS · open-source GPT model, strong all-rounder.', pulls: '100K+', tags: ['20B', 'Q4_K_M', '11 GB'], updated: 'Hot', agent: true, released: '2026-03', downloadUrl: HF('unsloth/gpt-oss-20b-GGUF', 'gpt-oss-20b-Q4_K_M.gguf'), filename: 'gpt-oss-20b-Q4_K_M.gguf', sizeGB: 11 },
     // ── Qwen3-Coder (Feb-March 2026) ──
@@ -1549,20 +1549,20 @@ export function getMainstreamTextModels(): DiscoverModel[] {
     { name: 'LFM3 VL 2B', group: 'LFM3 VL 2B', blurb: "small model with image input: photos, screenshots, documents", description: 'Liquid AI LFM3 VL 2B · LFM3 with image input: describe photos, read screenshots and documents. Small, so expect short and simple answers. The 0.2 GB image part comes with it. Runs in the LU Engine from 3.0.9 (llama.cpp b11960) and in LM Studio with its llama.cpp runtime 2.65.1 or newer. LFM Open License: commercial use is licensed only below a revenue limit of 10 million a year.', pulls: '36K+', tags: ['2B', 'Vision', 'Q4_K_M', '1.0 GB'], updated: 'New', released: '2026-10', downloadUrl: HF('LiquidAI/LFM3-VL-2B-GGUF', 'LFM3-VL-2B-Q4_K_M.gguf'), filename: 'LFM3-VL-2B-Q4_K_M.gguf', sizeGB: 1.02, sizeBytes: 1099627808, sha256: '56dac2e192ff0d9ab8507f4f1aeb4aed0463449bbbefaac79497f041c95f21eb', ...IMAGE_PART['LiquidAI/LFM3-VL-2B-GGUF/mmproj-LFM3-VL-2B-Q8_0.gguf'] },
     { name: 'LFM3 VL 2B Q8_0', group: 'LFM3 VL 2B', blurb: "small model with image input: photos, screenshots, documents", description: 'Liquid AI LFM3 VL 2B · Q8_0, closest to the original weights. The 0.2 GB image part comes with it.', pulls: '36K+', tags: ['2B', 'Vision', 'Q8_0', '1.7 GB'], updated: 'New', released: '2026-10', downloadUrl: HF('LiquidAI/LFM3-VL-2B-GGUF', 'LFM3-VL-2B-Q8_0.gguf'), filename: 'LFM3-VL-2B-Q8_0.gguf', sizeGB: 1.72, sizeBytes: 1846238496, sha256: 'e138e54189a751d90ea8c0b236360490613ecd465d28d68fa6094d3db7fa6727', ...IMAGE_PART['LiquidAI/LFM3-VL-2B-GGUF/mmproj-LFM3-VL-2B-Q8_0.gguf'] },
     { name: 'LFM3 Omni 2B', group: 'LFM3 Omni 2B', blurb: "text, images and sound in one small model", description: 'Liquid AI LFM3 Omni 2B · text, images and sound in one small model. Chats with image input; in the LU Engine it also hears and speaks (Settings, Voice, "LU Engine" for dictation and read-aloud). The 0.5 GB image and sound part comes with it. Runs in the LU Engine from 3.0.9 (llama.cpp b11960) and in LM Studio with its llama.cpp runtime 2.65.1 or newer. LFM Open License: commercial use is licensed only below a revenue limit of 10 million a year.', pulls: 'New', tags: ['2B', 'Vision', 'Q4_K_M', '1.0 GB'], updated: 'New', released: '2026-10', downloadUrl: HF('LiquidAI/LFM3-Omni-2B-GGUF', 'LFM3-Omni-2B-Q4_K_M.gguf'), filename: 'LFM3-Omni-2B-Q4_K_M.gguf', sizeGB: 1.02, sizeBytes: 1099630080, sha256: '9f8d30e9d4fd7a9349d586e077988229b3ca0a0e4ad730897563d1eccc9893e2', ...IMAGE_PART['LiquidAI/LFM3-Omni-2B-GGUF/mmproj-LFM3-Omni-2B-Q8_0.gguf'] },
-    { name: 'LFM3 Audio 2B', group: 'LFM3 Audio 2B', blurb: "speech in and out for LU's dictation and read-aloud, 18 languages", description: 'Liquid AI LFM3 Audio 2B · speech recognition, translation and text-to-speech. Load it in the LU Engine and pick "LU Engine" for dictation and read-aloud in Settings, Voice. The 0.3 GB sound part comes with it. Runs in the LU Engine from 3.0.9 (llama.cpp b11960). LFM Open License: commercial use is licensed only below a revenue limit of 10 million a year.', pulls: 'New', tags: ['2B', 'Audio', 'Q4_K_M', '1.0 GB'], updated: 'New', released: '2026-10', downloadUrl: HF('LiquidAI/LFM3-Audio-2B-GGUF', 'LFM3-Audio-2B-Q4_K_M.gguf'), filename: 'LFM3-Audio-2B-Q4_K_M.gguf', sizeGB: 1.02, sizeBytes: 1099626016, sha256: '9a773289bd321ed879cd3a76545f6aca506e403851a45fb315420aee45625be2', ...IMAGE_PART['LiquidAI/LFM3-Audio-2B-GGUF/mmproj-LFM3-Audio-2B-Q8_0.gguf'] },
+    { name: 'LFM3 Audio 2B', group: 'LFM3 Audio 2B', blurb: "speech in and out for PNY's dictation and read-aloud, 18 languages", description: 'Liquid AI LFM3 Audio 2B · speech recognition, translation and text-to-speech. Load it in the LU Engine and pick "LU Engine" for dictation and read-aloud in Settings, Voice. The 0.3 GB sound part comes with it. Runs in the LU Engine from 3.0.9 (llama.cpp b11960). LFM Open License: commercial use is licensed only below a revenue limit of 10 million a year.', pulls: 'New', tags: ['2B', 'Audio', 'Q4_K_M', '1.0 GB'], updated: 'New', released: '2026-10', downloadUrl: HF('LiquidAI/LFM3-Audio-2B-GGUF', 'LFM3-Audio-2B-Q4_K_M.gguf'), filename: 'LFM3-Audio-2B-Q4_K_M.gguf', sizeGB: 1.02, sizeBytes: 1099626016, sha256: '9a773289bd321ed879cd3a76545f6aca506e403851a45fb315420aee45625be2', ...IMAGE_PART['LiquidAI/LFM3-Audio-2B-GGUF/mmproj-LFM3-Audio-2B-Q8_0.gguf'] },
     { name: 'LFM3 1.7B (Ollama)', group: 'LFM3 1.7B (Ollama)', blurb: "very small, fast model for quick answers, summaries and simple tool calls", description: 'Liquid AI LFM3 1.7B · very small, fast model for quick answers, summaries, extraction and simple tool calls, 256K context. Weaker at long reasoning than 7B+ models. Needs Ollama 0.40.13 or newer. LFM Open License: commercial use is licensed only below a revenue limit of 10 million a year.', pulls: 'New', tags: ['1.7B', 'Q4_K_M', '1.0 GB', 'Tools'], updated: 'New', agent: true, released: '2026-10', ollamaModel: 'lfm3:1.7b', sizeGB: 1.02 },
     { name: 'LFM3 1.7B (Ollama) NVFP4', group: 'LFM3 1.7B (Ollama)', blurb: "very small, fast model for quick answers, summaries and simple tool calls", description: 'Liquid AI LFM3 1.7B · NVFP4, an MLX build in Ollama made for Apple Silicon Macs. Needs Ollama 0.40.13 or newer. Not officially supported on Windows or Linux, take the Q4_K_M tag there.', pulls: 'New', tags: ['1.7B', 'NVFP4', 'MLX', '1.6 GB', 'Tools'], updated: 'New', agent: true, released: '2026-10', ollamaModel: 'lfm3:1.7b-nvfp4', sizeGB: 1.57 },
     { name: 'LFM3 VL 2B (Ollama)', group: 'LFM3 VL 2B (Ollama)', blurb: "small model with image input: photos, screenshots, documents", description: 'Liquid AI LFM3 VL 2B · LFM3 with image input: describe photos, read screenshots and documents. Small, so expect short and simple answers. Projector included. Needs Ollama 0.40.13 or newer. LFM Open License: commercial use is licensed only below a revenue limit of 10 million a year.', pulls: 'New', tags: ['2B', 'Vision', 'Q4_K_M', '1.4 GB'], updated: 'New', released: '2026-10', ollamaModel: 'lfm3-vl:2b', sizeGB: 1.38 },
     { name: 'LFM3 VL 2B (Ollama) NVFP4', group: 'LFM3 VL 2B (Ollama)', blurb: "small model with image input: photos, screenshots, documents", description: 'Liquid AI LFM3 VL 2B · NVFP4, an MLX build in Ollama made for Apple Silicon Macs. Needs Ollama 0.40.13 or newer. Not officially supported on Windows or Linux, take the Q4_K_M tag there.', pulls: 'New', tags: ['2B', 'Vision', 'NVFP4', 'MLX', '1.6 GB'], updated: 'New', released: '2026-10', ollamaModel: 'lfm3-vl:2b-nvfp4', sizeGB: 1.63 },
     // Omni and Audio take sound as well. Ollama hears through its
     // /v1/audio/transcriptions route and speaks through /v1/audio/speech, not
-    // through chat, so in LU the sound side runs in Settings, Voice
+    // through chat, so in PNY the sound side runs in Settings, Voice
     // ("Use LFM3 Audio in Ollama"). The Omni manifest names the capabilities
     // vision, audio, speech and tools; Audio names audio, speech and tools.
     { name: 'LFM3 Omni 2B (Ollama)', group: 'LFM3 Omni 2B (Ollama)', blurb: "text, images and sound in one small model", description: 'Liquid AI LFM3 Omni 2B · text, images and sound in one small model. Chats with image input, and can also transcribe the microphone and read answers aloud (set it in Settings, Voice). Needs Ollama 0.40.13 or newer. LFM Open License: commercial use is licensed only below a revenue limit of 10 million a year.', pulls: 'New', tags: ['2B', 'Vision', 'Audio', 'Q4_K_M', '1.9 GB'], updated: 'New', released: '2026-10', ollamaModel: 'lfm3-omni:2b', sizeGB: 1.91 },
     { name: 'LFM3 Omni 2B (Ollama) NVFP4', group: 'LFM3 Omni 2B (Ollama)', blurb: "text, images and sound in one small model", description: 'Liquid AI LFM3 Omni 2B · NVFP4, an MLX build in Ollama made for Apple Silicon Macs. Needs Ollama 0.40.13 or newer. Not officially supported on Windows or Linux, take the Q4_K_M tag there.', pulls: 'New', tags: ['2B', 'Vision', 'Audio', 'NVFP4', 'MLX', '2.2 GB'], updated: 'New', released: '2026-10', ollamaModel: 'lfm3-omni:2b-nvfp4', sizeGB: 2.23 },
-    { name: 'LFM3 Audio 2B (Ollama)', group: 'LFM3 Audio 2B (Ollama)', blurb: "speech in and out for LU's dictation and read-aloud, 18 languages", description: 'Liquid AI LFM3 Audio 2B · speech recognition, translation and text-to-speech in 18 languages. In LU it is the voice and the ear: Settings, Voice, "Use LFM3 Audio in Ollama" for dictation and read-aloud. Needs Ollama 0.40.13 or newer. LFM Open License: commercial use is licensed only below a revenue limit of 10 million a year.', pulls: 'New', tags: ['2B', 'Audio', 'Q4_K_M', '1.6 GB'], updated: 'New', released: '2026-10', ollamaModel: 'lfm3-audio:2b', sizeGB: 1.56 },
-    { name: 'LFM3 Audio 2B (Ollama) NVFP4', group: 'LFM3 Audio 2B (Ollama)', blurb: "speech in and out for LU's dictation and read-aloud, 18 languages", description: 'Liquid AI LFM3 Audio 2B · NVFP4, an MLX build in Ollama made for Apple Silicon Macs. Needs Ollama 0.40.13 or newer. Not officially supported on Windows or Linux, take the Q4_K_M tag there.', pulls: 'New', tags: ['2B', 'Audio', 'NVFP4', 'MLX', '1.9 GB'], updated: 'New', released: '2026-10', ollamaModel: 'lfm3-audio:2b-nvfp4', sizeGB: 1.92 },
+    { name: 'LFM3 Audio 2B (Ollama)', group: 'LFM3 Audio 2B (Ollama)', blurb: "speech in and out for PNY's dictation and read-aloud, 18 languages", description: 'Liquid AI LFM3 Audio 2B · speech recognition, translation and text-to-speech in 18 languages. In PNY it is the voice and the ear: Settings, Voice, "Use LFM3 Audio in Ollama" for dictation and read-aloud. Needs Ollama 0.40.13 or newer. LFM Open License: commercial use is licensed only below a revenue limit of 10 million a year.', pulls: 'New', tags: ['2B', 'Audio', 'Q4_K_M', '1.6 GB'], updated: 'New', released: '2026-10', ollamaModel: 'lfm3-audio:2b', sizeGB: 1.56 },
+    { name: 'LFM3 Audio 2B (Ollama) NVFP4', group: 'LFM3 Audio 2B (Ollama)', blurb: "speech in and out for PNY's dictation and read-aloud, 18 languages", description: 'Liquid AI LFM3 Audio 2B · NVFP4, an MLX build in Ollama made for Apple Silicon Macs. Needs Ollama 0.40.13 or newer. Not officially supported on Windows or Linux, take the Q4_K_M tag there.', pulls: 'New', tags: ['2B', 'Audio', 'NVFP4', 'MLX', '1.9 GB'], updated: 'New', released: '2026-10', ollamaModel: 'lfm3-audio:2b-nvfp4', sizeGB: 1.92 },
     { name: 'LFM 2.5 2.6B', group: 'LFM 2.5 2.6B', description: 'Liquid AI LFM 2.5 2.6B · small on-device model with native tool calling, fits 8 GB machines. Liquid AI license, check the terms for commercial use.', pulls: '1.0M', tags: ['2.6B', 'Q4_K_M', '1.7 GB', 'Tools'], updated: 'New', agent: true, lightweight: true, released: '2026-08', downloadUrl: HF('LiquidAI/LFM2.5-2.6B-GGUF', 'LFM2.5-2.6B-Q4_K_M.gguf'), filename: 'LFM2.5-2.6B-Q4_K_M.gguf', sizeGB: 1.67 },
     { name: 'LFM 2.5 2.6B Q8_0', group: 'LFM 2.5 2.6B', description: 'Liquid AI LFM 2.5 2.6B · largest quant, closest to the original weights.', pulls: '1.0M', tags: ['2.6B', 'Q8_0', '2.9 GB', 'Tools'], updated: 'New', agent: true, lightweight: true, released: '2026-08', downloadUrl: HF('LiquidAI/LFM2.5-2.6B-GGUF', 'LFM2.5-2.6B-Q8_0.gguf'), filename: 'LFM2.5-2.6B-Q8_0.gguf', sizeGB: 2.87 },
     { name: 'FrogNano 4B', group: 'FrogNano 4B', description: 'Microsoft FrogNano 4B · Microsoft\'s small model from September 2026, successor to Phi-4 Mini. Vision. The 0.7 GB vision projector comes with it. MIT.', pulls: '21K+', tags: ['4B', 'Vision', 'Q4_K_M', '2.8 GB'], updated: 'New', lightweight: true, released: '2026-09', downloadUrl: HF('bartowski/FrogNano-4B-2609-GGUF', 'FrogNano-4B-2609-Q4_K_M.gguf'), filename: 'FrogNano-4B-2609-Q4_K_M.gguf', sizeGB: 2.8, ...IMAGE_PART['bartowski/FrogNano-4B-2609-GGUF/mmproj-FrogNano-4B-2609-f16.gguf'] },
@@ -1591,7 +1591,7 @@ export function getMainstreamTextModels(): DiscoverModel[] {
     { name: 'Devstral Small 2 24B Q8_0', group: 'Devstral Small 2 24B', description: 'Mistral Devstral Small 2 · largest quant, closest to the original weights.', pulls: '50K+', tags: ['24B', 'Vision', 'Q8_0', '25 GB', 'Coding'], updated: 'New', agent: true, released: '2025-12', downloadUrl: HF('unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF', 'Devstral-Small-2-24B-Instruct-2512-Q8_0.gguf'), filename: 'Devstral-Small-2-24B-Instruct-2512-Q8_0.gguf', sizeGB: 25.06, ...IMAGE_PART['unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/mmproj-F16.gguf'] },
     { name: 'Mistral Small 4 119B', group: 'Mistral Small 4 119B', description: 'Mistral Small 4 · 119B, Mistral\'s newest general model (March 2026), with tool calling and vision. Single 40 GB file, for 64 GB machines. The 0.9 GB vision projector comes with it. Apache-2.0.', pulls: '14K+', tags: ['119B', 'Vision', 'UD-Q2_K_XL', '40 GB'], updated: 'New', agent: true, released: '2026-03', downloadUrl: HF('unsloth/Mistral-Small-4-119B-2603-GGUF', 'Mistral-Small-4-119B-2603-UD-Q2_K_XL.gguf'), filename: 'Mistral-Small-4-119B-2603-UD-Q2_K_XL.gguf', sizeGB: 40.2, ...IMAGE_PART['unsloth/Mistral-Small-4-119B-2603-GGUF/mmproj-F16.gguf'] },
     { name: 'Mistral Small 4 119B UD-IQ2_M', group: 'Mistral Small 4 119B', description: 'Mistral Small 4 · smallest dynamic quant, single file.', pulls: '14K+', tags: ['119B', 'Vision', 'UD-IQ2_M', '38 GB'], updated: 'New', agent: true, released: '2026-03', downloadUrl: HF('unsloth/Mistral-Small-4-119B-2603-GGUF', 'Mistral-Small-4-119B-2603-UD-IQ2_M.gguf'), filename: 'Mistral-Small-4-119B-2603-UD-IQ2_M.gguf', sizeGB: 37.57, ...IMAGE_PART['unsloth/Mistral-Small-4-119B-2603-GGUF/mmproj-F16.gguf'] },
-    { name: 'Mistral Small 4 119B UD-Q4_K_M', group: 'Mistral Small 4 119B', description: 'Mistral Small 4 · higher quality quant for 96 GB machines and up. Multi-part download, text only: LU fetches no vision projector for split files.', pulls: '14K+', tags: ['119B', 'UD-Q4_K_M', '74 GB', 'Multi-part'], updated: 'New', agent: true, released: '2026-03', downloadUrl: HF('unsloth/Mistral-Small-4-119B-2603-GGUF', 'UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf'), filename: 'Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf', sizeGB: 73.76 },
+    { name: 'Mistral Small 4 119B UD-Q4_K_M', group: 'Mistral Small 4 119B', description: 'Mistral Small 4 · higher quality quant for 96 GB machines and up. Multi-part download, text only: PNY fetches no vision projector for split files.', pulls: '14K+', tags: ['119B', 'UD-Q4_K_M', '74 GB', 'Multi-part'], updated: 'New', agent: true, released: '2026-03', downloadUrl: HF('unsloth/Mistral-Small-4-119B-2603-GGUF', 'UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf'), filename: 'Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf', sizeGB: 73.76 },
     // GPT-OSS 120B: still OpenAI's newest open model. Two parts, 63 GB in all.
     { name: 'GPT-OSS 120B', description: 'OpenAI GPT-OSS 120B · the large open-weight GPT model, with tool calling and thinking. Multi-part download, about 63 GB, for 96 GB machines and up. Apache-2.0.', pulls: '73K+', tags: ['120B', 'Q4_K_M', '63 GB', 'Multi-part'], updated: 'New', agent: true, released: '2025-08', downloadUrl: HF('unsloth/gpt-oss-120b-GGUF', 'Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf'), filename: 'gpt-oss-120b-Q4_K_M-00001-of-00002.gguf', sizeGB: 62.77 },
     // Hermes 3 3B: an official NousResearch model, not abliterated, so it lists with Hermes 4.3
@@ -1609,11 +1609,11 @@ export function getMainstreamTextModels(): DiscoverModel[] {
     { name: 'Hermes 4.3 36B', group: 'Hermes 4.3 36B', description: 'NousResearch Hermes 4.3 · 36B on the Seed-OSS base, the successor to Hermes 3. Native tool calling. Recommended quant. Apache-2.0.', pulls: '16K+', tags: ['36B', 'Q4_K_M', '22 GB', 'Tools'], updated: 'New', agent: true, released: '2025-11', downloadUrl: HF('NousResearch/Hermes-4.3-36B-GGUF', 'hermes-4_3_36b-Q4_K_M.gguf'), filename: 'hermes-4_3_36b-Q4_K_M.gguf', sizeGB: 21.76 },
     { name: 'Hermes 4.3 36B Q3_K_M', group: 'Hermes 4.3 36B', description: 'NousResearch Hermes 4.3 · smaller quant.', pulls: '16K+', tags: ['36B', 'Q3_K_M', '18 GB', 'Tools'], updated: 'New', agent: true, released: '2025-11', downloadUrl: HF('NousResearch/Hermes-4.3-36B-GGUF', 'hermes-4_3_36b-Q3_K_M.gguf'), filename: 'hermes-4_3_36b-Q3_K_M.gguf', sizeGB: 17.62 },
     { name: 'Hermes 4.3 36B Q8_0', group: 'Hermes 4.3 36B', description: 'NousResearch Hermes 4.3 · largest quant, closest to the original weights.', pulls: '16K+', tags: ['36B', 'Q8_0', '38 GB', 'Tools'], updated: 'New', agent: true, released: '2025-11', downloadUrl: HF('NousResearch/Hermes-4.3-36B-GGUF', 'hermes-4_3_36b-Q8_0.gguf'), filename: 'hermes-4_3_36b-Q8_0.gguf', sizeGB: 38.42 },
-    // Holo4 (H Company, September 2026), successor to Holo 3.1. Not run in LU:
+    // Holo4 (H Company, September 2026), successor to Holo 3.1. Not run in PNY:
     // the measurements in the Holo 3.1 entry above do not carry over.
-    { name: 'Holo4 35B MoE', group: 'Holo4 35B MoE', description: 'H Company Holo4 35B MoE · successor to Holo 3.1 for computer control, 3B active parameters. Looks at screenshots and picks the next click. Beta: not yet tested in LU. The 0.9 GB vision projector comes with it. Apache-2.0.', pulls: '3K+', tags: ['35B MoE', 'Vision', 'Q4_K_M', '22 GB', 'Computer control', 'Beta'], updated: 'New', released: '2026-09', downloadUrl: HF('bartowski/Hcompany_Holo4-35B-A3B-GGUF', 'Hcompany_Holo4-35B-A3B-Q4_K_M.gguf'), filename: 'Hcompany_Holo4-35B-A3B-Q4_K_M.gguf', sizeGB: 22.32, ...IMAGE_PART['bartowski/Hcompany_Holo4-35B-A3B-GGUF/mmproj-Hcompany_Holo4-35B-A3B-f16.gguf'] },
-    { name: 'Holo4 35B MoE IQ2_M', group: 'Holo4 35B MoE', description: 'H Company Holo4 35B MoE · smallest quant. Beta: not yet tested in LU.', pulls: '3K+', tags: ['35B MoE', 'Vision', 'IQ2_M', '13 GB', 'Computer control', 'Beta'], updated: 'New', released: '2026-09', downloadUrl: HF('bartowski/Hcompany_Holo4-35B-A3B-GGUF', 'Hcompany_Holo4-35B-A3B-IQ2_M.gguf'), filename: 'Hcompany_Holo4-35B-A3B-IQ2_M.gguf', sizeGB: 13.23, ...IMAGE_PART['bartowski/Hcompany_Holo4-35B-A3B-GGUF/mmproj-Hcompany_Holo4-35B-A3B-f16.gguf'] },
-    { name: 'Holo4 35B MoE Q8_0', group: 'Holo4 35B MoE', description: 'H Company Holo4 35B MoE · largest quant, closest to the original weights. Beta: not yet tested in LU.', pulls: '3K+', tags: ['35B MoE', 'Vision', 'Q8_0', '37 GB', 'Computer control', 'Beta'], updated: 'New', released: '2026-09', downloadUrl: HF('bartowski/Hcompany_Holo4-35B-A3B-GGUF', 'Hcompany_Holo4-35B-A3B-Q8_0.gguf'), filename: 'Hcompany_Holo4-35B-A3B-Q8_0.gguf', sizeGB: 36.91, ...IMAGE_PART['bartowski/Hcompany_Holo4-35B-A3B-GGUF/mmproj-Hcompany_Holo4-35B-A3B-f16.gguf'] },
+    { name: 'Holo4 35B MoE', group: 'Holo4 35B MoE', description: 'H Company Holo4 35B MoE · successor to Holo 3.1 for computer control, 3B active parameters. Looks at screenshots and picks the next click. Beta: not yet tested in PNY. The 0.9 GB vision projector comes with it. Apache-2.0.', pulls: '3K+', tags: ['35B MoE', 'Vision', 'Q4_K_M', '22 GB', 'Computer control', 'Beta'], updated: 'New', released: '2026-09', downloadUrl: HF('bartowski/Hcompany_Holo4-35B-A3B-GGUF', 'Hcompany_Holo4-35B-A3B-Q4_K_M.gguf'), filename: 'Hcompany_Holo4-35B-A3B-Q4_K_M.gguf', sizeGB: 22.32, ...IMAGE_PART['bartowski/Hcompany_Holo4-35B-A3B-GGUF/mmproj-Hcompany_Holo4-35B-A3B-f16.gguf'] },
+    { name: 'Holo4 35B MoE IQ2_M', group: 'Holo4 35B MoE', description: 'H Company Holo4 35B MoE · smallest quant. Beta: not yet tested in PNY.', pulls: '3K+', tags: ['35B MoE', 'Vision', 'IQ2_M', '13 GB', 'Computer control', 'Beta'], updated: 'New', released: '2026-09', downloadUrl: HF('bartowski/Hcompany_Holo4-35B-A3B-GGUF', 'Hcompany_Holo4-35B-A3B-IQ2_M.gguf'), filename: 'Hcompany_Holo4-35B-A3B-IQ2_M.gguf', sizeGB: 13.23, ...IMAGE_PART['bartowski/Hcompany_Holo4-35B-A3B-GGUF/mmproj-Hcompany_Holo4-35B-A3B-f16.gguf'] },
+    { name: 'Holo4 35B MoE Q8_0', group: 'Holo4 35B MoE', description: 'H Company Holo4 35B MoE · largest quant, closest to the original weights. Beta: not yet tested in PNY.', pulls: '3K+', tags: ['35B MoE', 'Vision', 'Q8_0', '37 GB', 'Computer control', 'Beta'], updated: 'New', released: '2026-09', downloadUrl: HF('bartowski/Hcompany_Holo4-35B-A3B-GGUF', 'Hcompany_Holo4-35B-A3B-Q8_0.gguf'), filename: 'Hcompany_Holo4-35B-A3B-Q8_0.gguf', sizeGB: 36.91, ...IMAGE_PART['bartowski/Hcompany_Holo4-35B-A3B-GGUF/mmproj-Hcompany_Holo4-35B-A3B-f16.gguf'] },
   ])
 }
 
@@ -2003,7 +2003,7 @@ export interface GgufChoice {
 
 /**
  * C21 (Discord, 31.10. and 01.11.2026): every GGUF a repository offers,
- * so the user can pick the quant instead of LU picking it. Pure; the image
+ * so the user can pick the quant instead of PNY picking it. Pure; the image
  * part is no choice of its own (it comes with the model). Sorted small to
  * large, which is the order a quant table reads in.
  */
@@ -2070,7 +2070,7 @@ function groupBytes(g: GgufGroup): number {
 }
 
 /**
- * D7: how much a quant LU picks by itself may weigh. The model shares the
+ * D7: how much a quant PNY picks by itself may weigh. The model shares the
  * graphics memory with its context (KV cache) and with the system, so the
  * file gets the memory minus max(1.5 GB, 10 %). 16 GB leaves 14.4 GB. The
  * memory arrives in GiB (MiB / 1024), the file sizes in bytes.
@@ -2188,7 +2188,7 @@ export async function detectProviderModelPath(providerName: string): Promise<str
  * Der Ordner, den der Nutzer unter Storage gesetzt hat, wenn er einen
  * gesetzt hat, sonst der eigene der Anwendung.
  *
- * Persona P2, 04.09.2026: der Text im Panel verspricht "LU downloads GGUFs
+ * Persona P2, 04.09.2026: der Text im Panel verspricht "PNY downloads GGUFs
  * here and reads every .gguf in a folder you set". Gelesen wurde der gesetzte
  * Ordner wirklich, heruntergeladen wurde aber weiter ins Roaming-Profil,
  * zweimal gemessen mit verschiedenen Modellen. Wer seine GGUFs bewusst auf
@@ -2198,12 +2198,12 @@ export async function detectProviderModelPath(providerName: string): Promise<str
  * Gefunden wird die Datei danach wie jede andere: `listBundledModels` liest
  * den eigenen Ordner UND den gesetzten, vier Ebenen tief.
  */
-export async function luEngineDownloadDir(): Promise<string | null> {
-  return (await luEngineDownloadFolder()).path
+export async function pnyEngineDownloadDir(): Promise<string | null> {
+  return (await pnyEngineDownloadFolder()).path
 }
 
-/** `luEngineDownloadDir` with the reason when the folder cannot be had. */
-export async function luEngineDownloadFolder(): Promise<ModelFolder> {
+/** `pnyEngineDownloadDir` with the reason when the folder cannot be had. */
+export async function pnyEngineDownloadFolder(): Promise<ModelFolder> {
   const gesetzt = customModelDirs()[0]
   if (gesetzt) return { path: gesetzt, reason: null }
   return await providerModelFolder(BUILTIN_BACKEND_ID)
@@ -2308,7 +2308,7 @@ export function catalogFilenames(): string[] {
 //
 //   · It buys the app a hundred-odd HEAD requests before the user has asked
 //     for anything, on every start.
-//   · It invents a network dependency LU does not have. This is a local-first
+//   · It invents a network dependency PNY does not have. This is a local-first
 //     app; the Models tab has to render on a train. A probe that fails offline
 //     either lies ("all of these are broken") or is ignored, and an ignored
 //     check is not a check.
@@ -2736,7 +2736,7 @@ export async function searchCivitaiModels(
       types: type,
       limit: '20',
       sort: 'Most Downloaded',
-      // LU positions itself as "uncensored" · surface adult content too. Without
+      // PNY positions itself as "uncensored" · surface adult content too. Without
       // an explicit nsfw flag CivitAI silently filters most of the SFW catalog
       // for an unauthenticated client, which is what made earlier searches come
       // back near-empty for users who expected to find e.g. unfiltered SDXL forks.

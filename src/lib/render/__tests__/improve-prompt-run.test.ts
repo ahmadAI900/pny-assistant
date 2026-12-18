@@ -8,7 +8,7 @@ const plan = vi.hoisted(() => ({
   chunks: [] as string[],
   throws: null as Error | null,
   hangs: false,
-  provider: 'lu-cloud' as string,
+  provider: 'pny-cloud' as string,
   lane: 'cloud' as 'cloud' | 'local',
   queued: false,
   thinkCompatible: true,
@@ -54,11 +54,11 @@ beforeEach(() => {
   plan.chunks = ['A red fox ', 'in deep snow.']
   plan.throws = null
   plan.hangs = false
-  plan.provider = 'lu-cloud'
+  plan.provider = 'pny-cloud'
   plan.lane = 'cloud'
   plan.queued = false
   plan.thinkCompatible = true
-  useModelStore.setState({ activeModel: 'lu-cloud::chat-model', models: [] })
+  useModelStore.setState({ activeModel: 'pny-cloud::chat-model', models: [] })
   useSettingsStore.setState((st) => ({ settings: { ...st.settings, appMode: 'local' } }))
 })
 
@@ -124,7 +124,7 @@ describe('Improve my prompt: Lauf (Desktop)', () => {
     plan.thinkCompatible = false
     await improvePrompt('x', { kind: 'image' })
     expect(calls.list[1].opts.thinking).toBeUndefined()
-    useModelStore.setState({ models: [{ name: 'lu-cloud::chat-model', thinkMode: 'always' } as never] })
+    useModelStore.setState({ models: [{ name: 'pny-cloud::chat-model', thinkMode: 'always' } as never] })
     plan.thinkCompatible = true
     await improvePrompt('x', { kind: 'image' })
     expect(calls.list[2].opts.thinking).toBeUndefined()
@@ -172,7 +172,7 @@ describe('Improve my prompt: Verfuegbarkeit (Desktop)', () => {
   })
 
   it('LU Cloud: wie eine kurze Chatnachricht gebucht', () => {
-    const a = improveAvailabilityFor('lu-cloud::chat-model')
+    const a = improveAvailabilityFor('pny-cloud::chat-model')
     expect(a.available).toBe(true)
     expect(a.hint).toMatch(/billed like a short chat message/i)
   })
@@ -196,11 +196,11 @@ describe('Improve my prompt without a picked chat model', () => {
   const cloudMode = () => useSettingsStore.setState((st) => ({ settings: { ...st.settings, appMode: 'cloud' } }))
 
   it('the helper model is written down once, with the id the web app uses', () => {
-    expect(CLOUD_HELPER_MODEL).toBe('lu-cloud::mistralai/Mistral-Small-3.2-24B-Instruct-2506')
+    expect(CLOUD_HELPER_MODEL).toBe('pny-cloud::mistralai/Mistral-Small-3.2-24B-Instruct-2506')
   })
 
   it('helperModelFor: the pick wins, Cloud falls back to the helper, Local to nothing', () => {
-    expect(helperModelFor('lu-cloud::chat-model', 'cloud')).toBe('lu-cloud::chat-model')
+    expect(helperModelFor('pny-cloud::chat-model', 'cloud')).toBe('pny-cloud::chat-model')
     expect(helperModelFor('qwen3:8b', 'local')).toBe('qwen3:8b')
     expect(helperModelFor(null, 'cloud')).toBe(CLOUD_HELPER_MODEL)
     expect(helperModelFor(null, 'local')).toBeNull()

@@ -103,7 +103,7 @@ export async function persistenz(d, opts = {}) {
       } else if (id === 'stream') {
         if (!naht.starteStream) throw new Offen('die Naht hat kein starteStream')
         await naht.starteStream(d, marke, opts.stromUrl ?? null)
-        const mitten = await d.waitFor('window.__luStrom && (window.__luStrom.fehler || window.__luStrom.gespeichert >= 5) && window.__luStrom', 20000).catch(() => null)
+        const mitten = await d.waitFor('window.__pnyStrom && (window.__pnyStrom.fehler || window.__pnyStrom.gespeichert >= 5) && window.__pnyStrom', 20000).catch(() => null)
         const st = mitten ?? (await naht.streamStand(d))
         if (!st || st.fehler || st.gespeichert < 5) throw new Error(`Stream kam nicht in Gang: ${JSON.stringify(st)}`)
         if (st.fertig) throw new Error('Stream war schon fertig, der Abschuss kam zu spaet')

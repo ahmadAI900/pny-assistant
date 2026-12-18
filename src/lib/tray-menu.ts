@@ -84,7 +84,7 @@ const STATE_WORDS: Record<TrayModelState, { word: string; dot: TrayDot } | null>
   // Not in memory yet; the first message loads it. Normal, so not amber.
   idle: { word: 'loads on first chat', dot: 'grey' },
   'engine-off': { word: 'not running', dot: 'amber' },
-  // A server LU does not ask (LM Studio, vLLM, …): the name alone.
+  // A server PNY does not ask (LM Studio, vLLM, …): the name alone.
   unknown: null,
 }
 

@@ -12,7 +12,7 @@ export type RemoteErrorCode =
   | 'invalid-address'
   | 'unreachable'
   | 'timeout'
-  | 'not-lu'
+  | 'not-pny'
   | 'invalid-code'
   | 'rate-limited'
   | 'session-expired'
@@ -107,7 +107,7 @@ export const NOT_WIFI_TEXT =
 
 const STEP_TEXT: Record<PairStep, string> = {
   probe:
-    'Your desktop did not answer at this address. Check that LU is open there with Remote Access on, that this phone is on the same Wi-Fi, and that the address matches the one under Remote Access on your desktop.',
+    'Your desktop did not answer at this address. Check that PNY is open there with Remote Access on, that this phone is on the same Wi-Fi, and that the address matches the one under Remote Access on your desktop.',
   auth: 'Your desktop answered, then stopped answering while pairing. Check that the pairing window is still open on your desktop, then tap Try again.',
   bootstrap:
     'Pairing worked, but your desktop stopped answering while sending its models and settings. Tap Try again. If it happens again, restart Remote Access on your desktop.',
@@ -139,7 +139,7 @@ export class RemoteUnreachableError extends RemoteError {
       'unreachable',
       viaTunnel
         ? 'Cannot reach your desktop over the internet link. The link changes every time Remote Access restarts, so scan the new QR code on your desktop.'
-        : stepped('Cannot reach your desktop. Check that LU is open there with Remote Access turned on and that this phone is on the same Wi-Fi.', step),
+        : stepped('Cannot reach your desktop. Check that PNY is open there with Remote Access turned on and that this phone is on the same Wi-Fi.', step),
       { detail: stepDetail(step, detail) },
     )
     this.step = step?.step
@@ -148,10 +148,10 @@ export class RemoteUnreachableError extends RemoteError {
 
 /**
  * No answer at all on the Wi-Fi way (Windows box, 21.10.2026): the Windows
- * firewall blocks a new LU.exe silently, and the phone waited for nothing.
+ * firewall blocks a new PNY.exe silently, and the phone waited for nothing.
  */
 export const WIFI_TIMEOUT_TEXT =
-  'Your computer did not answer on Wi-Fi. On Windows this is usually the firewall: open Remote Access in LU on the computer and choose Allow LU. Or use the internet link.'
+  'Your computer did not answer on Wi-Fi. On Windows this is usually the firewall: open Remote Access in PNY on the computer and choose Allow PNY. Or use the internet link.'
 
 /** Pure: is a timeout of this step one where nothing answered at all (the firewall), not one after an answer. */
 function silentOnWifi(step: StepInfo | undefined): boolean {
@@ -185,11 +185,11 @@ export function atPairStep(err: unknown, info: StepInfo): unknown {
   return err
 }
 
-export class RemoteNotLuError extends RemoteError {
+export class RemoteNotPnyError extends RemoteError {
   constructor(status?: number, detail?: string) {
     super(
-      'not-lu',
-      'Something answered at that address, but it is not LU Remote Access. Check the address on your desktop and try again.',
+      'not-pny',
+      'Something answered at that address, but it is not PNY Remote Access. Check the address on your desktop and try again.',
       { status, detail },
     )
   }
@@ -271,7 +271,7 @@ export class RemotePermissionError extends RemoteError {
     super(
       'permission-denied',
       right
-        ? `${RIGHT_WORDS[right] ?? 'This'} is not allowed on your computer for this phone. Turn it on for this phone in the Remote settings of LU on your computer.`
+        ? `${RIGHT_WORDS[right] ?? 'This'} is not allowed on your computer for this phone. Turn it on for this phone in the Remote settings of PNY on your computer.`
         : 'Your desktop does not allow this for remote devices. Turn it on under Remote Permissions on the desktop and try again.',
       { status: 403, detail },
     )
@@ -328,7 +328,7 @@ export class RemoteProtocolError extends RemoteError {
   constructor(status?: number, detail?: string) {
     super(
       'protocol',
-      'Your desktop sent an answer this app does not understand. Update LU on the desktop and on this phone.',
+      'Your desktop sent an answer this app does not understand. Update PNY on the desktop and on this phone.',
       { status, detail },
     )
   }
@@ -382,7 +382,7 @@ export class RemoteUpdateDesktopError extends RemoteError {
   constructor(detail?: string) {
     super(
       'update-desktop',
-      'Update LU on your computer to connect over the internet. Until then this phone connects on the same Wi-Fi only.',
+      'Update PNY on your computer to connect over the internet. Until then this phone connects on the same Wi-Fi only.',
       { detail },
     )
   }
@@ -402,7 +402,7 @@ export class RemoteDowngradeError extends RemoteError {
   constructor(detail?: string) {
     super(
       'downgrade',
-      'Your computer did not offer the secure connection this phone was paired with, so nothing was sent. Check that LU on your computer is up to date and try again.',
+      'Your computer did not offer the secure connection this phone was paired with, so nothing was sent. Check that PNY on your computer is up to date and try again.',
       { detail },
     )
   }
@@ -418,7 +418,7 @@ export class RemoteNewKeyError extends RemoteError {
   constructor(detail?: string) {
     super(
       'new-key',
-      'This computer has a new key, or another device answered at its address. Nothing was sent. If you reset LU on your computer, pair again.',
+      'This computer has a new key, or another device answered at its address. Nothing was sent. If you reset PNY on your computer, pair again.',
       { status: 401, detail },
     )
   }
@@ -455,7 +455,7 @@ export class RemoteOpenPairingError extends RemoteError {
   constructor(detail?: string) {
     super(
       'open-pairing',
-      'Open pairing on your computer: in LU, go to Remote Access and show the QR code or the 6 digit code. Then tap Try again.',
+      'Open pairing on your computer: in PNY, go to Remote Access and show the QR code or the 6 digit code. Then tap Try again.',
       { detail },
     )
   }
@@ -472,7 +472,7 @@ export class RemoteStaleAddressError extends RemoteError {
       'stale-address',
       viaTunnel
         ? 'Your computer has a new internet link. On the same Wi-Fi this phone finds it again by itself. Away from home, scan the new QR code on your computer.'
-        : 'Your computer is no longer at the address this phone knows. Check that LU is open there with Remote Access on, then tap Try again.',
+        : 'Your computer is no longer at the address this phone knows. Check that PNY is open there with Remote Access on, then tap Try again.',
       { status: 404, detail },
     )
   }

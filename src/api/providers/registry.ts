@@ -9,7 +9,7 @@ import type { ProviderId, ProviderClient, ProviderConfig } from './types'
 import { OllamaProvider } from './ollama-provider'
 import { OpenAIProvider } from './openai-provider'
 import { AnthropicProvider } from './anthropic-provider'
-import { LuCloudProvider } from './lu-cloud-provider'
+import { PnyCloudProvider } from './pny-cloud-provider'
 import { CompatSlotProvider } from './compat-slot-provider'
 import { isCompatProviderId } from './compat-id'
 import { useProviderStore } from '../../stores/providerStore'
@@ -36,8 +36,8 @@ function createClient(config: ProviderConfig): ProviderClient {
       return new OpenAIProvider(config)
     case 'anthropic':
       return new AnthropicProvider(config)
-    case 'lu-cloud':
-      return new LuCloudProvider(config)
+    case 'pny-cloud':
+      return new PnyCloudProvider(config)
     default:
       throw new Error(`Unknown provider: ${config.id}`)
   }

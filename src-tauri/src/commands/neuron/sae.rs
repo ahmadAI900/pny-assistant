@@ -5,7 +5,7 @@
 //! its decoder row to the layer, which is exactly what a control vector with
 //! one layer does, so llama-server applies it without anything new.
 //!
-//! LU fetches only what it needs from the official files, by byte range:
+//! PNY fetches only what it needs from the official files, by byte range:
 //! the decoder (`w_dec`, ~42 MB for Gemma 3 270M) and the ten tokens each
 //! feature pushes most (`top_tokens`, 655 KB). The rest of the 900 MB is not
 //! downloaded. Each piece is checked against a SHA-256 measured from the

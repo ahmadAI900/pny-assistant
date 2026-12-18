@@ -12,7 +12,7 @@ import type { CompatProviderId, FixedProviderId, ProviderId, ProviderConfig } fr
 import { compatProviderId, isCompatProviderId } from '../api/providers/compat-id'
 import { clearProviderCache } from '../api/providers/client-cache'
 import { onLocalSlotChanged } from '../lib/builtin-slot-eviction'
-import { LU_ENGINE_NAME, renameLegacyEngine } from '../lib/engine-name'
+import { PNY_ENGINE_NAME, renameLegacyEngine } from '../lib/engine-name'
 import { announceDarkenedSlots } from '../lib/provider-slot-darkening'
 import { honourUserDisable } from '../lib/provider-visibility'
 import { secretGet, secretSet, secretDelete, secretParkGet, secretParkSet, secretParkDelete, setOllamaBase } from '../api/backend'
@@ -114,7 +114,7 @@ const _entryKeychainFailed = new Set<string>()
 // installing Ollama/LM Studio. It occupies the `openai` slot (OpenAI-compatible)
 // with `managed: true`. Ollama/LM Studio stay available as "Advanced", the user
 // can re-enable them from Settings → Providers. This default only applies to a
-// FRESH store; existing `lu-providers` persistence is untouched.
+// FRESH store; existing `pny-providers` persistence is untouched.
 const DEFAULT_PROVIDERS: Record<FixedProviderId, ProviderConfig> = {
   ollama: {
     id: 'ollama',
@@ -126,7 +126,7 @@ const DEFAULT_PROVIDERS: Record<FixedProviderId, ProviderConfig> = {
   },
   openai: {
     id: 'openai',
-    name: LU_ENGINE_NAME,
+    name: PNY_ENGINE_NAME,
     enabled: true,
     baseUrl: 'http://127.0.0.1:8127/v1',
     apiKey: '',
@@ -143,9 +143,9 @@ const DEFAULT_PROVIDERS: Record<FixedProviderId, ProviderConfig> = {
   },
   // LU Cloud chat (lu-labs.ai inference proxy). apiKey stays empty forever,
   // auth is the user's Supabase session token, injected per request by
-  // LuCloudProvider. useCloudAuth flips `enabled` with the account state.
-  'lu-cloud': {
-    id: 'lu-cloud',
+  // PnyCloudProvider. useCloudAuth flips `enabled` with the account state.
+  'pny-cloud': {
+    id: 'pny-cloud',
     name: 'LU Cloud',
     enabled: false,
     baseUrl: `${CLOUD_BASE}/api/inference/v1`,
@@ -314,7 +314,7 @@ interface ProviderState {
    * Persisted: the customer picked a different local backend for the `openai`
    * slot ON PURPOSE, through one of the dedicated pick UIs (onboarding's
    * backend step, the startup backend selector, "Start LM Studio Server" in
-   * the model picker), not through Add Provider taking the slot from LU
+   * the model picker), not through Add Provider taking the slot from PNY
    * Engine. Opus review, R13D Nebenfund 1 follow-up (2026-09-21): the missing
    *-engine notice (lib/builtin-engine-presence.ts) must not fire for a
    * customer who never had, or never wanted, LU Engine in the first place.
@@ -527,7 +527,7 @@ export const useProviderStore = create<ProviderState>()(
         // Every route that moves the shared local slot comes through here (Add
         // Provider, Enable on the standby card, Remove, Disable, onboarding), so
         // the memory question is asked here, once. R12/R13 measured the answer
-        // it used to get: Jan takes the slot, lu-llama-server keeps PID and
+        // it used to get: Jan takes the slot, pny-llama-server keeps PID and
         // model in RAM until the app is restarted. See lib/builtin-slot-eviction.
         if (id === 'openai') onLocalSlotChanged(before, get().providers.openai)
       },
@@ -617,7 +617,7 @@ export const useProviderStore = create<ProviderState>()(
             next[id] = {
               ...shippedDefault(id),
               apiKey: state.providers[id]?.apiKey ?? '',
-              ...(id === 'lu-cloud' ? { enabled: state.providers[id]?.enabled ?? false } : {}),
+              ...(id === 'pny-cloud' ? { enabled: state.providers[id]?.enabled ?? false } : {}),
             }
           }
           return { providers: next }
@@ -709,7 +709,7 @@ export const useProviderStore = create<ProviderState>()(
         }))
         // Overlay ONLY the vault-loaded keys onto the LIVE state and re-persist.
         // A whole-map snapshot taken before the awaits would revert every
-        // concurrent write (e.g. useCloudAuth enabling lu-cloud, or a Settings
+        // concurrent write (e.g. useCloudAuth enabling pny-cloud, or a Settings
         // edit, while a locked macOS keychain blocked secret_get for minutes).
         // partialize (now that keychainReady is true) strips the redundant
         // localStorage copy. clearProviderCache rebuilds any client constructed
@@ -726,7 +726,7 @@ export const useProviderStore = create<ProviderState>()(
       },
     }),
     {
-      name: 'lu-providers',
+      name: 'pny-providers',
       storage: safeJSONStorage(),
       // 2 since 3.0.7 (GitHub #173): `openaiEntries`. See migrateProviderState.
       version: 2,
@@ -734,7 +734,7 @@ export const useProviderStore = create<ProviderState>()(
       // zustand logs "couldn't be migrated" and hydrates from defaults, i.e. it
       // throws every configured backend away.
       migrate: (persisted, version) => migrateProviderState(persisted, version) as ProviderState,
-      // Blobs persisted before the lu-cloud provider existed lack its entry,
+      // Blobs persisted before the pny-cloud provider existed lack its entry,
       // backfill every missing provider from defaults so getProvider() can't
       // hit an undefined config after an update.
       merge: (persisted: unknown, current: ProviderState): ProviderState => {
@@ -760,7 +760,7 @@ export const useProviderStore = create<ProviderState>()(
         // blob is merged, not rewritten in place, so a machine that has not
         // been opened since 2.6.7 arrives here with the old name on its very
         // next launch, whenever that is. Deleting this puts "Built-in Engine"
-        // back on that user's provider card. The READ side (isLuEngineName)
+        // back on that user's provider card. The READ side (isPnyEngineName)
         // has to stay for the same reason, for rows recorded in old chats.
         //
         // Defensive on purpose: a hand-edited or truncated blob can carry a

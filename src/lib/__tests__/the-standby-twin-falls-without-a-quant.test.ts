@@ -8,7 +8,7 @@
  *     mlabonne_gemma-3-4b-it-abliterated          LM Studio, standby, OFF
  *
  * one file of 2 489 894 304 bytes under two names, on two different disks
- * (AppData\Roaming\Locally Uncensored\models and .lmstudio\models). The Qwen
+ * (AppData\Roaming\PNY Assistant\models and .lmstudio\models). The Qwen
  * pair right beside it collapsed correctly, and the only difference was that
  * LM Studio spelled "@q4_k_m" there.
  *
@@ -21,10 +21,10 @@
  * Run: npx vitest run src/lib/__tests__/the-standby-twin-falls-without-a-quant.test.ts
  */
 import { describe, it, expect } from 'vitest'
-import { dropStandbyRowsServedByLuEngine, dropDuplicateLuEngineRows } from '../lu-engine-rows'
+import { dropStandbyRowsServedByPnyEngine, dropDuplicatePnyEngineRows } from '../pny-engine-rows'
 
 /** A GGUF in the LU Engine folder, as `bundledToAIModels` stamps it. */
-const ours = (stem: string, dir = 'C:\\Users\\alice\\AppData\\Roaming\\Locally Uncensored\\models') => ({
+const ours = (stem: string, dir = 'C:\\Users\\alice\\AppData\\Roaming\\PNY Assistant\\models') => ({
   name: `openai::${stem}`, model: stem, path: `${dir}\\${stem}.gguf`,
   provider: 'openai', providerName: 'LU Engine',
 })
@@ -39,7 +39,7 @@ describe('the standby twin of a file the LU Engine is serving', () => {
   // THE FINDING, with the pair from the report.
   it('falls even when only our side names the quant', () => {
     const gemma = ours('mlabonne_gemma-3-4b-it-abliterated-Q4_K_M')
-    const kept = dropStandbyRowsServedByLuEngine(
+    const kept = dropStandbyRowsServedByPnyEngine(
       [standbyRow('mlabonne_gemma-3-4b-it-abliterated')],
       [gemma],
     )
@@ -50,7 +50,7 @@ describe('the standby twin of a file the LU Engine is serving', () => {
   // that trades one collapse for another.
   it('and still falls when LM Studio spells the quant out', () => {
     const qwen = ours('Qwen3-4B-Q4_K_M')
-    expect(dropStandbyRowsServedByLuEngine([standbyRow('qwen/qwen3-4b@q4_k_m')], [qwen])).toEqual([])
+    expect(dropStandbyRowsServedByPnyEngine([standbyRow('qwen/qwen3-4b@q4_k_m')], [qwen])).toEqual([])
   })
 
   // NEGATIVE CONTROL for the count, which is the whole of the evidence here.
@@ -58,7 +58,7 @@ describe('the standby twin of a file the LU Engine is serving', () => {
   // says which of the two it means, so it stays and the user keeps both.
   it('stays when we hold two quants of the same model', () => {
     const rows = [standbyRow('mlabonne_gemma-3-4b-it-abliterated')]
-    const kept = dropStandbyRowsServedByLuEngine(rows, [
+    const kept = dropStandbyRowsServedByPnyEngine(rows, [
       ours('mlabonne_gemma-3-4b-it-abliterated-Q4_K_M'),
       ours('mlabonne_gemma-3-4b-it-abliterated-Q8_0'),
     ])
@@ -69,7 +69,7 @@ describe('the standby twin of a file the LU Engine is serving', () => {
   // never applies to it: it is dropped only when the quants actually agree.
   it('stays when it names a quant we do not hold', () => {
     const rows = [standbyRow('mlabonne_gemma-3-4b-it-abliterated@q8_0')]
-    expect(dropStandbyRowsServedByLuEngine(rows, [ours('mlabonne_gemma-3-4b-it-abliterated-Q4_K_M')]))
+    expect(dropStandbyRowsServedByPnyEngine(rows, [ours('mlabonne_gemma-3-4b-it-abliterated-Q4_K_M')]))
       .toEqual(rows)
   })
 
@@ -77,7 +77,7 @@ describe('the standby twin of a file the LU Engine is serving', () => {
   // the same identity before it asks anything else.
   it('leaves a standby row for a model we do not have at all', () => {
     const rows = [standbyRow('meta/llama-3.2-3b-instruct')]
-    expect(dropStandbyRowsServedByLuEngine(rows, [ours('Qwen3-4B-Q4_K_M')])).toEqual(rows)
+    expect(dropStandbyRowsServedByPnyEngine(rows, [ours('Qwen3-4B-Q4_K_M')])).toEqual(rows)
   })
 })
 
@@ -88,13 +88,13 @@ describe('the other direction is untouched', () => {
   it('keeps our named quant behind a collapsed LM Studio row, as it always did', () => {
     const gemma = ours('mlabonne_gemma-3-4b-it-abliterated-Q4_K_M')
     const collapsed = [standbyRow('mlabonne_gemma-3-4b-it-abliterated')]
-    expect(dropDuplicateLuEngineRows([gemma], collapsed), 'our file went missing').toEqual([gemma])
+    expect(dropDuplicatePnyEngineRows([gemma], collapsed), 'our file went missing').toEqual([gemma])
     // And the very same inputs, read the other way round, collapse.
-    expect(dropStandbyRowsServedByLuEngine(collapsed, [gemma])).toEqual([])
+    expect(dropStandbyRowsServedByPnyEngine(collapsed, [gemma])).toEqual([])
   })
 
   it('still drops our row when LM Studio names the quant we hold', () => {
     const q8 = ours('Qwen2.5-0.5B-Instruct-Q8_0')
-    expect(dropDuplicateLuEngineRows([q8], [standbyRow('qwen2.5-0.5b-instruct@q8_0')])).toEqual([])
+    expect(dropDuplicatePnyEngineRows([q8], [standbyRow('qwen2.5-0.5b-instruct@q8_0')])).toEqual([])
   })
 })

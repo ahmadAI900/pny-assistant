@@ -26,7 +26,7 @@ test.describe('scaffold of the mobile shell', () => {
   test('a full chat storage shows a notice that leads to the storage page', async ({ page }) => {
     const errors = watchErrors(page)
     await openShell(page)
-    await signal(page, 'lu:storage-quota-exceeded', { key: 'chat-conversations' })
+    await signal(page, 'pny:storage-quota-exceeded', { key: 'chat-conversations' })
     const toast = page.getByTestId('m-toast-storage-full')
     await expect(toast).toContainText('running out of space')
     await toast.getByRole('button', { name: 'Manage storage' }).tap()
@@ -38,10 +38,10 @@ test.describe('scaffold of the mobile shell', () => {
   test('out of credits opens the sheet once, and back closes it', async ({ page }) => {
     const errors = watchErrors(page)
     await openShell(page)
-    await signal(page, 'lu:credits-exhausted', { reason: 'credits' })
+    await signal(page, 'pny:credits-exhausted', { reason: 'credits' })
     await expect(page.getByTestId('m-sheet-credits')).toBeVisible()
     // The same signal again while the sheet is open does not stack a second one.
-    await signal(page, 'lu:credits-exhausted', { reason: 'credits' })
+    await signal(page, 'pny:credits-exhausted', { reason: 'credits' })
     await expect(page.getByTestId('m-sheet-credits')).toHaveCount(1)
     await page.goBack()
     await expect(page.getByTestId('m-sheet-credits')).toHaveCount(0)
@@ -52,12 +52,12 @@ test.describe('scaffold of the mobile shell', () => {
   test('a link from outside becomes an offer and runs nothing by itself', async ({ page }) => {
     const errors = watchErrors(page)
     await openShell(page)
-    await signal(page, 'lu:deep-link', { url: 'lu://remote?address=192.168.0.12%3A8080' })
+    await signal(page, 'pny:deep-link', { url: 'pny://remote?address=192.168.0.12%3A8080' })
     await expect(page.getByTestId('m-sheet-link-offer')).toBeVisible()
     // A link that is not ours offers nothing.
     await page.goBack()
     await expect(page.getByTestId('m-sheet-link-offer')).toHaveCount(0)
-    await signal(page, 'lu:deep-link', { url: 'https://example.com/' })
+    await signal(page, 'pny:deep-link', { url: 'https://example.com/' })
     await page.waitForTimeout(200)
     await expect(page.getByTestId('m-sheet-link-offer')).toHaveCount(0)
     expect(errors()).toEqual([])
@@ -72,7 +72,7 @@ test.describe('scaffold of the mobile shell', () => {
     const back = () =>
       page.evaluate(() => {
         const detail: { handled?: boolean } = {}
-        window.dispatchEvent(new CustomEvent('lu:back', { detail }))
+        window.dispatchEvent(new CustomEvent('pny:back', { detail }))
         return detail.handled
       })
     expect(await back()).toBe(true)
@@ -95,7 +95,7 @@ test.describe('scaffold of the mobile shell', () => {
     await toChatsRoot(page)
     await page.getByTestId('m-nav-settings').tap()
     await expect(page.getByTestId('m-settings-screen')).toBeVisible()
-    await signal(page, 'lu:storage-quota-exceeded')
+    await signal(page, 'pny:storage-quota-exceeded')
     await page.getByRole('button', { name: 'Manage storage' }).tap()
     await expect(page.getByTestId('m-settings-storage-screen')).toBeVisible()
 
@@ -153,7 +153,7 @@ test.describe('scaffold of the mobile shell', () => {
     // The user sets a larger default size (what a system setting does to the root).
     const heard = await page.evaluate(async () => {
       const events: number[] = []
-      window.addEventListener('lu:font-scale', (event) => events.push((event as CustomEvent<{ scale: number }>).detail.scale))
+      window.addEventListener('pny:font-scale', (event) => events.push((event as CustomEvent<{ scale: number }>).detail.scale))
       const style = document.createElement('style')
       style.id = 'test-root-size'
       style.textContent = "html[data-shell='mobile'] { font-size: 24px !important }"
@@ -178,9 +178,9 @@ test.describe('scaffold of the mobile shell', () => {
     await openShell(page)
     await toChatsRoot(page)
     await page.getByTestId('m-nav-models').tap()
-    await signal(page, 'lu:background')
-    await signal(page, 'lu:memory-warning', { level: 'critical' })
-    await signal(page, 'lu:foreground')
+    await signal(page, 'pny:background')
+    await signal(page, 'pny:memory-warning', { level: 'critical' })
+    await signal(page, 'pny:foreground')
     await expect(page.getByTestId('m-models-screen')).toBeVisible()
     await expect(page.getByTestId('m-nav-models')).toHaveAttribute('aria-selected', 'true')
     expect(errors()).toEqual([])
@@ -217,13 +217,13 @@ test.describe('scaffold of the mobile shell', () => {
   test('safe area values from the native layer move header and tab bar, and go back to the system values', async ({ page }) => {
     await openShell(page)
     await toChatsRoot(page)
-    await signal(page, 'lu:safe-area', { top: 59, right: 0, bottom: 34, left: 0 })
+    await signal(page, 'pny:safe-area', { top: 59, right: 0, bottom: 34, left: 0 })
     const withInsets = await page.evaluate(() => ({
       header: Math.round(document.querySelector('.m-page:not([data-m-hidden]) .m-hdr')!.getBoundingClientRect().top),
       lastTab: Math.round(window.innerHeight - document.querySelector('.m-tab')!.getBoundingClientRect().bottom),
     }))
     expect(withInsets).toEqual({ header: 59, lastTab: 34 })
-    await signal(page, 'lu:safe-area', null)
+    await signal(page, 'pny:safe-area', null)
     const without = await page.evaluate(() => Math.round(document.querySelector('.m-page:not([data-m-hidden]) .m-hdr')!.getBoundingClientRect().top))
     expect(without).toBe(0)
   })
@@ -250,7 +250,7 @@ test.describe('scaffold supplies, in the catalogue', () => {
     await openShell(page, { route: '/dev/ui' })
     const report = page.getByTestId('m-dev-ui-diagnostics')
     await report.scrollIntoViewIfNeeded()
-    await expect(report).toContainText('LU diagnostics')
+    await expect(report).toContainText('PNY diagnostics')
     await expect(report).toContainText('Engine:')
     await expect(report).toContainText('Last speed: not measured yet')
     await expect(report).toContainText('Text size: 100 percent')
@@ -276,7 +276,7 @@ test.describe('landscape', () => {
     await page.getByTestId('m-dev-ui-dialog').tap()
     const dialog = page.getByRole('alertdialog')
     await expect(dialog).toBeVisible()
-    await signal(page, 'lu:storage-quota-exceeded')
+    await signal(page, 'pny:storage-quota-exceeded')
     const toast = page.getByTestId('m-toast-storage-full')
     await expect(toast).toBeVisible()
 
@@ -297,7 +297,7 @@ test.describe('landscape', () => {
     await expect(dialog).toHaveCount(0)
     await page.getByTestId('m-dev-ui-open-sheet').tap()
     await expect(page.getByTestId('m-sheet-dev-demo')).toBeVisible()
-    await signal(page, 'lu:storage-quota-exceeded')
+    await signal(page, 'pny:storage-quota-exceeded')
     await expect(toast).toBeVisible()
     expect(await overlap('[data-testid="m-sheet-dev-demo"] button')).toBe(0)
     expect(errors()).toEqual([])
@@ -306,7 +306,7 @@ test.describe('landscape', () => {
   test('without anything open the toast sits at the bottom, clear of the rail', async ({ page }) => {
     await openShell(page)
     await toChatsRoot(page)
-    await signal(page, 'lu:storage-quota-exceeded')
+    await signal(page, 'pny:storage-quota-exceeded')
     const toast = page.getByTestId('m-toast-storage-full')
     await expect(toast).toBeVisible()
     const box = (await toast.boundingBox())!
@@ -1141,7 +1141,7 @@ test.describe('device findings', () => {
           hasContinue: !!sheet.querySelector('[data-testid="m-link-offer-continue"]'),
         })
       }).observe(document.body, { childList: true, subtree: true })
-      window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://remote?url=https%3A%2F%2F192.168.77.5%3A8443&code=123456' } }))
+      window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://remote?url=https%3A%2F%2F192.168.77.5%3A8443&code=123456' } }))
     })
     const sheet = page.getByTestId('m-sheet-link-offer')
     await expect(sheet).toBeVisible()
@@ -1213,12 +1213,12 @@ test.describe('device findings', () => {
     await page.getByTestId('m-dev-ui-screen').last().waitFor()
     await page.evaluate(() => { (window as unknown as { __same: boolean }).__same = true })
     // The history has settled: the page sits on its sentinel.
-    await expect.poll(() => page.evaluate(() => typeof (history.state as { luNav?: number } | null)?.luNav)).toBe('number')
+    await expect.poll(() => page.evaluate(() => typeof (history.state as { pnyNav?: number } | null)?.pnyNav)).toBe('number')
     for (let i = 0; i < 3; i += 1) {
       await page.goBack()
       await page.waitForTimeout(300)
       expect(await page.evaluate(() => (window as unknown as { __same?: boolean }).__same === true), `back ${i + 1}`).toBe(true)
-      if (await page.evaluate(() => typeof (history.state as { luNav?: number } | null)?.luNav !== 'number')) break
+      if (await page.evaluate(() => typeof (history.state as { pnyNav?: number } | null)?.pnyNav !== 'number')) break
     }
     expect(page.url()).toContain('mobile=1')
     await expect(page.getByTestId('m-app')).toBeVisible()

@@ -364,7 +364,7 @@ function Divider() { return <span className="w-px h-5 bg-white/[0.08] mx-0.5" />
 // Was WO gemalt wird, sagt die Fusszeile ohnehin dauerhaft ("Rot = wird neu
 // erzeugt"). Dieser Hinweis sagt deshalb nur, wie es weitergeht - genau das,
 // was vorher unten im Promptfenster stand und dort niemandem half.
-const MASK_HINT_KEY = 'lu-mask-editor-hint-dismissed'
+const MASK_HINT_KEY = 'pny-mask-editor-hint-dismissed'
 function MaskHint() {
   const [dismissed, setDismissed] = useState(() => {
     try { return localStorage.getItem(MASK_HINT_KEY) === '1' } catch { return false }
@@ -375,7 +375,7 @@ function MaskHint() {
   if (dismissed) return null
   return (
     <div className="pointer-events-none absolute inset-x-0 top-3 z-10 flex justify-center px-3">
-      <div className="lu-elevated pointer-events-auto flex items-center gap-2 rounded-[var(--radius-control)] px-3 py-1.5">
+      <div className="pny-elevated pointer-events-auto flex items-center gap-2 rounded-[var(--radius-control)] px-3 py-1.5">
         <Brush size={13} className="shrink-0 text-gray-400" />
         <span className="t-control text-gray-300">
           {isEraser

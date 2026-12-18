@@ -360,7 +360,7 @@ pub(crate) async fn shell_task_start_impl(args: &Value) -> CmdResult {
     // 3.1.6: the same shell gate as the foreground path (shell.rs).
     crate::commands::shell::check_shell_call(a.shell.as_deref(), None)?;
     let shell = crate::commands::shell::named_shell(a.shell.as_deref()).map(str::to_string);
-    // Without an explicit cwd the child used to inherit LU's OWN process
+    // Without an explicit cwd the child used to inherit PNY's OWN process
     // directory — the install folder on Windows. The tool exists for
     // `pnpm install` / `cargo build`, so a task the model started "in the
     // project" ran somewhere else entirely. Fall back to the workspace the
@@ -371,7 +371,7 @@ pub(crate) async fn shell_task_start_impl(args: &Value) -> CmdResult {
     );
     let cwd = match a.cwd.clone().filter(|c| !c.trim().is_empty()) {
         // A relative cwd is relative to the workspace, as the tool says,
-        // not to LU's own process folder (C59).
+        // not to PNY's own process folder (C59).
         Some(c) if std::path::Path::new(c.trim()).is_relative() => {
             root.join(c.trim()).to_str().map(|s| s.to_string())
         }
@@ -446,8 +446,8 @@ pub(crate) async fn shell_task_start_impl(args: &Value) -> CmdResult {
     // so without this a `shell_execute_background` task (e.g. a long build) would
     // be orphaned on Windows after Quit. (v2.5.0 audit fix.)
     //
-    // Not for the Windows sandbox's launcher: it ends its own job when LU
-    // ends (it watches LU), and inside LU's job it could not set the UI
+    // Not for the Windows sandbox's launcher: it ends its own job when PNY
+    // ends (it watches PNY), and inside PNY's job it could not set the UI
     // restrictions of its own (agent_sandbox_win.rs).
     #[cfg(target_os = "windows")]
     if let Some(pid) = child.id().filter(|_| !sandboxed) {
@@ -553,7 +553,7 @@ pub(crate) async fn shell_task_start_impl(args: &Value) -> CmdResult {
                 // the deepest process trees — so cancelling used to leave the
                 // actual worker running detached, exactly the bug 743c310 fixed
                 // for the foreground shell tool. The Windows job object does not
-                // help here either: it fires when LU dies, not on a cancel.
+                // help here either: it fires when PNY dies, not on a cancel.
                 if let Some(pid) = pid {
                     // Der Baumabbau wartet auf das Betriebssystem. Dabei muss
                     // der asynchrone Lauf weiter seine Ausgabepipes lesen und
@@ -775,7 +775,7 @@ pub(crate) async fn shell_task_kill_impl(args: &Value) -> CmdResult {
 ///
 /// These tasks exist for `pnpm install` / `cargo build`, so they are long-lived
 /// by design and their trees are deep. Windows ties each one to a kill-on-close
-/// Job Object at spawn, so LU dying takes them along; macOS and Linux have no
+/// Job Object at spawn, so PNY dying takes them along; macOS and Linux have no
 /// equivalent, and `AppState::shutdown_subprocesses` only knows the pids IT
 /// holds — never this process-wide REGISTRY. A background build therefore
 /// outlived every quit, forever, still holding its port and CPU.
@@ -874,7 +874,7 @@ pub(crate) async fn shell_task_list_impl(_args: &Value) -> CmdResult {
 
 // ── Tauri-callable wrappers ───────────────────────────────────────────
 
-/// `approvalId` (314): with LU's approval guard on (agent_approval.rs), the
+/// `approvalId` (314): with PNY's approval guard on (agent_approval.rs), the
 /// task starts only with an approval Rust issued for exactly this command,
 /// folder and chat. Internal callers (the phone path in remote.rs) call
 /// `shell_task_start_impl` with their own gate.
@@ -1067,7 +1067,7 @@ mod cancel_tests {
     /// detached, the same defect 743c310 fixed for the foreground shell tool.
     ///
     /// Runs on Windows too: the cancel path is `kill_tree` on every platform
-    /// (the Job Object does NOT help here, it fires when LU dies, not on a
+    /// (the Job Object does NOT help here, it fires when PNY dies, not on a
     /// cancel), so this is live production behaviour there and not a Unix
     /// mechanism in disguise.
     #[tokio::test]
@@ -1154,7 +1154,7 @@ mod shutdown_sweep_tests {
     }
 
     /// The Windows counterpart: same assurance — nothing a background task
-    /// started survives LU's death — through the mechanism that delivers it
+    /// started survives PNY's death — through the mechanism that delivers it
     /// there.
     ///
     /// Unix arms an `atexit` sweep. On Windows `arm_exit_sweep` is a no-op and
@@ -1241,13 +1241,13 @@ mod shutdown_sweep_tests {
         assert!(
             in_job(shell_pid, job),
             "the task's shell ({shell_pid}) is not in the kill-on-close job, \
-             so LU dying would leave the whole background task behind",
+             so PNY dying would leave the whole background task behind",
         );
         for pid in &grandchildren {
             assert!(
                 in_job(*pid, job),
                 "the task's shell is in the job but the process it started \
-                 ({pid}) is not, so the actual worker would survive LU",
+                 ({pid}) is not, so the actual worker would survive PNY",
             );
         }
 
@@ -1389,7 +1389,7 @@ mod cwd_default_tests {
 
     /// The tool exists for `pnpm install` / `cargo build`, so the folder it
     /// runs in IS the point. Without an explicit cwd the child used to inherit
-    /// LU's own process directory — the install folder on Windows — so a task
+    /// PNY's own process directory — the install folder on Windows — so a task
     /// the model started "in the project" ran somewhere else.
     #[tokio::test]
     async fn a_task_without_an_explicit_cwd_lands_in_the_workspace() {
@@ -1440,7 +1440,7 @@ mod cwd_default_tests {
     }
 
     /// The tool says cwd is relative to the workspace. A relative one used to
-    /// be taken against LU's own process folder (C59).
+    /// be taken against PNY's own process folder (C59).
     #[tokio::test]
     async fn a_relative_cwd_is_inside_the_workspace() {
         let _isolation = super::sweep_isolation().await;
@@ -1492,7 +1492,7 @@ mod foreground_parity_tests {
     /// One line, one word of output, and the same source text in cmd.exe and
     /// in a POSIX shell — so the assertion is about the invocation, not about
     /// a dialect difference in the command itself.
-    const TOKEN: &str = "lu-parity-7f3a";
+    const TOKEN: &str = "pny-parity-7f3a";
 
     fn the_command() -> String {
         format!("echo {TOKEN}")

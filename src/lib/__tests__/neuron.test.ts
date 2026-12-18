@@ -75,7 +75,7 @@ describe('neuron warnings', () => {
   })
 
   it('names the backend that cannot be steered', () => {
-    expect(backendNote('lu-engine')).toBeNull()
+    expect(backendNote('pny-engine')).toBeNull()
     expect(backendNote('ollama')).toMatch(/Ollama takes no control vectors/)
     expect(backendNote('cloud')).toMatch(/Cloud/)
   })

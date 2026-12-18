@@ -1,4 +1,4 @@
-//! The weights of a Hugging Face repository, fetched by LU itself so that a
+//! The weights of a Hugging Face repository, fetched by PNY itself so that a
 //! stopped download continues where it stopped.
 //!
 //! Every lane that pulls a repository (the MLX image packs, the video and
@@ -11,7 +11,7 @@
 //! none of them of any use).
 //!
 //! So the large files, the ones the hub keeps in LFS and lists with a sha256,
-//! come through `voice_loop::fetch` first, the one resumable fetcher LU has:
+//! come through `voice_loop::fetch` first, the one resumable fetcher PNY has:
 //! a `.download` twin under a fixed name, a Range request for the rest, the
 //! size and the sha256 checked before the file gets its real name. A piece
 //! the hub client left is taken over as the twin, its name carries the sha256
@@ -99,7 +99,7 @@ fn glob(p: &[u8], s: &[u8]) -> bool {
     }
 }
 
-/// The files of `listing` LU fetches itself: the ones the hub lists with a
+/// The files of `listing` PNY fetches itself: the ones the hub lists with a
 /// sha256 (its LFS files, the weights) that a pattern asks for. `None` asks
 /// for the whole repository.
 pub(crate) fn weights_to_fetch(listing: &[RepoFile], patterns: Option<&[String]>) -> Vec<RepoFile> {
@@ -151,7 +151,7 @@ fn metadata_path(dir: &Path, file: &RepoFile) -> PathBuf {
     path
 }
 
-/// The file is in place at its size: fetched by an earlier run, by LU or by
+/// The file is in place at its size: fetched by an earlier run, by PNY or by
 /// the hub client. Its digest was checked when it got its name.
 fn whole(place: Place<'_>, file: &RepoFile) -> bool {
     std::fs::metadata(dest_of(place, file)).map(|m| m.is_file() && m.len() == file.size).unwrap_or(false)
@@ -212,7 +212,7 @@ pub(crate) fn adopt_hub_piece(place: Place<'_>, file: &RepoFile) -> u64 {
     len
 }
 
-/// The hub's record for a file LU fetched into a `local_dir`, in the form
+/// The hub's record for a file PNY fetched into a `local_dir`, in the form
 /// `huggingface_hub/_local_folder.py` writes and reads it: commit, etag (the
 /// sha256 for an LFS file), the time. Written after the file got its name, so
 /// the time is not older than the file and the record counts.
@@ -641,12 +641,12 @@ mod tests {
 
     /// The real run on the Mac (A84): a small file of an official repository
     /// from Hugging Face itself, stopped in the middle, then started again.
-    /// Run by hand with `LU_REAL_DIR=<empty folder>`; it fetches 91 MB at
+    /// Run by hand with `PNY_REAL_DIR=<empty folder>`; it fetches 91 MB at
     /// 3 MB/s.
     #[test]
     #[ignore = "real network, by hand"]
     fn real_run_a_stopped_hub_file_continues_where_it_stopped() {
-        let Some(dir) = std::env::var_os("LU_REAL_DIR").map(PathBuf::from) else { return };
+        let Some(dir) = std::env::var_os("PNY_REAL_DIR").map(PathBuf::from) else { return };
         crate::commands::download::set_download_limit(3.0).unwrap();
         let repo = "sentence-transformers/all-MiniLM-L6-v2";
         let commit = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41";

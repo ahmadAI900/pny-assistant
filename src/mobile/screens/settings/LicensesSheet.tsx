@@ -1,6 +1,6 @@
 /**
- * E20.2 Licenses. Sheet "settings-licenses", opened from About LU, strand 5
- * (Account, cloud, settings). The license of LU itself and of the software
+ * E20.2 Licenses. Sheet "settings-licenses", opened from About PNY, strand 5
+ * (Account, cloud, settings). The license of PNY itself and of the software
  * it is built with; the full texts are in the source repository.
  */
 import { ExternalLink } from 'lucide-react'

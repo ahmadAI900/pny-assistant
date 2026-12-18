@@ -1,9 +1,9 @@
 /**
  * Two small settings of this strand, and the pretended device of the tests.
  *
- * - wifiOnly            E14.5, downloads wait for Wi-Fi; LU asks before one uses mobile
+ * - wifiOnly            E14.5, downloads wait for Wi-Fi; PNY asks before one uses mobile
  *                       data. Native code holds the rule (pushWifiOnlyRule).
- * - unloadInBackground  E13.7, free the model when LU leaves the screen
+ * - unloadInBackground  E13.7, free the model when PNY leaves the screen
  * - deviceOverride      a pretended device for tests ("android:4"), read only
  *                       with the developer switch
  *
@@ -24,11 +24,11 @@ const FIELDS = {
 
 /** Where the two switches lived before they became settings. */
 export const LEGACY_PREF_KEYS = {
-  wifiOnly: 'lu-mobile-download-wifi-only',
-  unloadInBackground: 'lu-mobile-unload-in-background',
+  wifiOnly: 'pny-mobile-download-wifi-only',
+  unloadInBackground: 'pny-mobile-unload-in-background',
 } as const
 
-export const DEVICE_OVERRIDE_KEY = 'lu-mobile-device'
+export const DEVICE_OVERRIDE_KEY = 'pny-mobile-device'
 
 type PrefKey = keyof typeof FIELDS
 

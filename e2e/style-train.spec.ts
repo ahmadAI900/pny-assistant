@@ -14,8 +14,8 @@ import { openCharacterTraining, openTrainMore } from './support/character-hub'
  * and the result is `style_<name>_zimage`, switched on in the Image tab's
  * LoRA stack with its strength, not a character on the shelf.
  *
- * LU_P8_PICS: a folder of pictures for the board (the box run's own style
- * set); without it the board gets one-pixel pictures. LU_SHOTS: where the
+ * PNY_P8_PICS: a folder of pictures for the board (the box run's own style
+ * set); without it the board gets one-pixel pictures. PNY_SHOTS: where the
  * screenshots go.
  */
 
@@ -30,7 +30,7 @@ const ONE_PIXEL_PNG = Buffer.from(
 )
 
 function pictures(n: number) {
-  const dir = process.env.LU_P8_PICS
+  const dir = process.env.PNY_P8_PICS
   if (dir) {
     return readdirSync(dir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort().slice(0, n)
       .map((f) => ({ name: f, mimeType: f.endsWith('.png') ? 'image/png' : 'image/jpeg', buffer: readFileSync(join(dir, f)) }))
@@ -39,10 +39,10 @@ function pictures(n: number) {
 }
 
 const shot = async (page: Page, name: string) => {
-  if (!process.env.LU_SHOTS) return
+  if (!process.env.PNY_SHOTS) return
   // The switches and drawers slide; the picture is of the state they reach.
   await page.waitForTimeout(800)
-  await page.screenshot({ path: `${process.env.LU_SHOTS}/${name}.png` })
+  await page.screenshot({ path: `${process.env.PNY_SHOTS}/${name}.png` })
 }
 
 async function openTrainTab(page: Page) {

@@ -12,7 +12,7 @@ import type { Conversation, Message } from '../../types/chat'
 import type { AgentToolCall } from '../../types/agent-mode'
 
 function conv(id: string, messages: Message[] = [], over: Partial<Conversation> = {}): Conversation {
-  return { id, title: id.toUpperCase(), messages, model: 'qwen', systemPrompt: '', mode: 'lu', createdAt: 1000, updatedAt: 2000, remoteShared: true, ...over } as Conversation
+  return { id, title: id.toUpperCase(), messages, model: 'qwen', systemPrompt: '', mode: 'pny', createdAt: 1000, updatedAt: 2000, remoteShared: true, ...over } as Conversation
 }
 const msg = (id: string, role: 'user' | 'assistant', content: string, over: Partial<Message> = {}): Message => ({ id, role, content, timestamp: 5000, ...over })
 
@@ -228,14 +228,14 @@ describe('a turn typed at the desktop', () => {
     w.convs = [conv('c1')]
     const bridge = createChatsBridge(deps)
     bridge.refresh()
-    const tool = (status: string) => ({ id: 'tc1', toolName: 'web_search', args: { query: 'lu' }, status, timestamp: 1 })
+    const tool = (status: string) => ({ id: 'tc1', toolName: 'web_search', args: { query: 'pny' }, status, timestamp: 1 })
     const withTool = (status: string) => [msg('a1', 'assistant', '', { agentBlocks: [{ id: 'b', type: 'tool_call', toolCalls: [tool(status)] } as never] })]
     w.busy.add('c1')
     w.convs = [conv('c1', withTool('running'))]; w.fire(); w.fire()
     w.convs = [conv('c1', withTool('completed'))]; w.fire()
     const tools = w.events.filter((x) => x.e.type === 'tool').map((x) => x.e)
     expect(tools).toEqual([
-      expect.objectContaining({ name: 'web_search', summary: 'lu', state: 'running' }),
+      expect.objectContaining({ name: 'web_search', summary: 'pny', state: 'running' }),
       expect.objectContaining({ state: 'done' }),
     ])
   })
@@ -261,7 +261,7 @@ describe('approvals', () => {
     expect(w.events.at(-1)!.e).toEqual({ type: 'approval_resolved', approval_id: 'tc9', decision: 'chat', by: 'phone' })
   })
 
-  it('with LU\'s approval check on, "chat" from the phone approves this call once and loosens nothing (314)', async () => {
+  it('with PNY\'s approval check on, "chat" from the phone approves this call once and loosens nothing (314)', async () => {
     const { w, deps } = world()
     const refusal = 'Approved this once. Allowing for the whole chat can only be done at the computer.'
     deps.approvals.allowForChat = (convId, tool) => { w.allowed.push([convId, tool]); return refusal }

@@ -23,7 +23,7 @@ describe('which tool a model gets for the screen', () => {
     lan.on = true
     expect(onlyTheTaskForTheScreen('ollama', both)).toBe(true)
     expect(onlyTheTaskForTheScreen('openai', both)).toBe(true)
-    expect(onlyTheTaskForTheScreen('lu-cloud', both)).toBe(false)
+    expect(onlyTheTaskForTheScreen('pny-cloud', both)).toBe(false)
     expect(onlyTheTaskForTheScreen('anthropic', both)).toBe(false)
     lan.on = false
     expect(onlyTheTaskForTheScreen('openai', both)).toBe(false)

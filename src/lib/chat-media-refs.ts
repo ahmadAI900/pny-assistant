@@ -4,7 +4,7 @@
  *
  * The model passes a reference it read in the chat: "attachment 2" (lib/
  * chat-attachment-input), the file name of a picture an earlier call made
- * ("LU_00012_.png", "mlx-1729.png"), or the address in that result line. A12
+ * ("PNY_00012_.png", "mlx-1729.png"), or the address in that result line. A12
  * made the first one work; this file makes the others exact as well:
  *
  * - A file name of an earlier result is answered with THAT result's address,

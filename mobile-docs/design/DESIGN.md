@@ -1,4 +1,4 @@
-# LU Mobile: Design der Mobile-Shell
+# PNY Mobile: Design der Mobile-Shell
 
 Stand: 08.10.2026. Gilt fuer Android und iOS, eine gemeinsame Shell unter `src/mobile/`.
 Grundlage: `MOBILE-ZIEL.md`, `mobile-docs/INVENTUR-FUNKTIONEN.md` (173 Zeilen, die aufs Handy kommen), die Lektionen aus `mobile-docs/INVENTUR-UEBERNAHME.md` Abschnitt 4 und der Desktop-Look aus `src/index.css` und `src/components/*`.
@@ -16,7 +16,7 @@ Lesehilfe: Jeder Screen hat ein Kuerzel (A Onboarding, C Chat, R Remote, K Creat
 5. **Die App sagt, wo gerechnet wird und was es kostet.** Lokal ist gruen und kostenlos, Cloud ist violett und nennt Guthaben, bevor etwas laeuft. Im Cloud-Modus wird nie ein Modell still vorgewaehlt.
 6. **Jeder Fehler nennt Ursache, Folge und naechsten Schritt.** Drei kurze Saetze, ein Hauptknopf, ein Ausweg. Was der Nutzer getippt hat, bleibt im Feld.
 7. **Ehrliche Rueckmeldung.** "Copied", "Saved", "Installed" erscheint erst nach dem bestaetigten Erfolg. Ein Knopf, der hier nicht arbeiten kann, wird nicht gezeigt.
-8. **Dasselbe Programm.** Fast schwarze Leinwand, neutrale Grautoene, ein violetter Akzent, das LU-Monogramm, Inter und Space Grotesk, Zahlen in Mono, kurze ruhige Saetze. Keine Verlaeufe, keine Illustrationen, kein Glas.
+8. **Dasselbe Programm.** Fast schwarze Leinwand, neutrale Grautoene, ein violetter Akzent, das PNY-Monogramm, Inter und Space Grotesk, Zahlen in Mono, kurze ruhige Saetze. Keine Verlaeufe, keine Illustrationen, kein Glas.
 9. **Schrift waechst, Raender nicht.** Schriftgroessen stehen in rem und folgen der Systemschrift bis 200 Prozent. Abstaende und Mindestziele stehen in px. Zeilen duerfen umbrechen und hoeher werden, nichts wird abgeschnitten.
 10. **Keine Desktop-Reste.** Kein Wort ueber Ollama, LM Studio, ComfyUI, VRAM, Ordner, Klick, Enter, Esc, Drag and Drop. "This phone" statt "your machine", "Tap" statt "Click".
 
@@ -128,7 +128,7 @@ Pfade sind Kennungen des eigenen Stapel-Routers, keine URLs im Browser. `:id` is
 | E17 | `/settings/privacy` | Seite | Settings | Privacy |
 | E18 | `/settings/content-policy` | Seite | Settings | Content policy |
 | E19 | `/settings/troubleshooting` | Seite | Settings | Troubleshooting |
-| E20 | `/settings/about` | Seite | Settings | About LU |
+| E20 | `/settings/about` | Seite | Settings | About PNY |
 | E21 | `/whats-new` | Seite | jeder | What is new |
 | G1 bis G14 | ohne Route | global | alle | siehe Abschnitt 4.7 |
 
@@ -141,8 +141,8 @@ Gemeinsamer Aufbau jeder Seite: Kopfzeile (44 pt hoch plus Safe Area oben), roll
 ### 4.1 Onboarding
 
 **A1 Welcome** (`/welcome`)
-Zweck: Sagen, was LU auf dem Handy ist, und den Einstieg anbieten.
-Aufbau: mittig Monogramm 56 pt, Titel "Locally Uncensored", ein Absatz "Private AI on your phone. Pick a model once, then chat without a connection. Nothing leaves this phone unless you turn on Cloud." Unten zwei Knoepfe.
+Zweck: Sagen, was PNY auf dem Handy ist, und den Einstieg anbieten.
+Aufbau: mittig Monogramm 56 pt, Titel "PNY Assistant", ein Absatz "Private AI on your phone. Pick a model once, then chat without a connection. Nothing leaves this phone unless you turn on Cloud." Unten zwei Knoepfe.
 Elemente:
 - A1.1 "Get started" (Hauptknopf): weiter zu A2.
 - A1.2 "I have an LU Cloud account": oeffnet E2 Anmelden als Seite im Ablauf, nach Erfolg weiter zu A2 mit dem Zusatzknopf "Skip, use Cloud only".
@@ -192,7 +192,7 @@ Elemente:
 - C1.5 "More" an der Zeile (Name "More for <Titel>"): oeffnet C7. Langes Druecken auf die Zeile tut dasselbe.
 - C1.6 "New chat": oeffnet `/chat/new`. Mit Chats der Knopf in der Fusszeile, in der leeren Liste das Plus in der Kopfzeile (Runde 57).
 - C1.7 Link "Restore from backup" (nur wenn eine Sicherung gefunden wurde und die Liste leer ist): oeffnet E16. Seit Runde 57 ein ruhiger Link mittig unter dem Satz statt einer Zeile.
-Zustaende: Leer: Monogramm, "Ask LU anything", Satz "Your chats stay on this phone.", darunter hoechstens C1.7; C1.6 sitzt dann als Plus in der Kopfzeile. Suche ohne Treffer: "No chats match <Text>." mit "Clear search". Laden aus dem Speicher: vier Skelettzeilen, hoechstens 300 ms sichtbar. Speicher nicht lesbar: G4.
+Zustaende: Leer: Monogramm, "Ask PNY anything", Satz "Your chats stay on this phone.", darunter hoechstens C1.7; C1.6 sitzt dann als Plus in der Kopfzeile. Suche ohne Treffer: "No chats match <Text>." mit "Clear search". Laden aus dem Speicher: vier Skelettzeilen, hoechstens 300 ms sichtbar. Speicher nicht lesbar: G4.
 
 **C2 Unterhaltung** (`/chat/:id`)
 Zweck: Schreiben, lesen, steuern. Der wichtigste Screen der App.
@@ -238,7 +238,7 @@ Elemente:
 - C2.33 Kostenhinweis im Gruppenchat ueber dem Feld ("One message, 3 answers, about 6 credits"): reine Anzeige, Tippen oeffnet C13.
 - C2.34 Link in einer Antwort: oeffnet den Systembrowser nach Rueckfrage im Blatt "Open link?" mit der vollen Adresse.
 Zustaende:
-- Leer: Monogramm, "Ask LU anything", "Type below to start." oder "Choose a model below.", darunter Modellname. Ohne installiertes Modell und ohne Cloud: "No model yet." mit den Knoepfen "Install a model" (M1) und "Use LU Cloud" (E3).
+- Leer: Monogramm, "Ask PNY anything", "Type below to start." oder "Choose a model below.", darunter Modellname. Ohne installiertes Modell und ohne Cloud: "No model yet." mit den Knoepfen "Install a model" (M1) und "Use LU Cloud" (E3).
 - Modell laedt: Zeile "Loading Gemma 3 4B" mit unbestimmtem Fortschritt ueber dem Feld, Senden ist moeglich und wird eingereiht.
 - Antwort laeuft: Schreibmarke am Ende, Laufanzeige "Answering, 0:07" im Hinweisbereich, Stop im Bedienplatz.
 - Agent laeuft: Laufanzeige nennt den Schritt ("Reading page").
@@ -246,7 +246,7 @@ Zustaende:
 - Vom System beendet: Hinweis G8.
 - Guthaben leer: G5. Sitzung abgelaufen: G6.
 - Modell kann keine Werkzeuge: Chip "Agent" zeigt ein Warnzeichen, Tippen erklaert "This model cannot use tools. Pick another model or turn on Small model mode."
-- Wechsel in den Hintergrund: der Lauf wird angehalten und gespeichert, bei Rueckkehr steht "Paused while LU was in the background." mit "Continue".
+- Wechsel in den Hintergrund: der Lauf wird angehalten und gespeichert, bei Rueckkehr steht "Paused while PNY was in the background." mit "Continue".
 
 **C3 Model** (Blatt)
 Zweck: Modell fuer diesen Chat waehlen und zugleich den Modus sehen.
@@ -297,7 +297,7 @@ Elemente Gruppe 3:
 - C5.13 "Context window": Unterseite mit Fuellstand als Balken, Auswahl der Fenstergroesse (nur Werte, die das Geraet traegt) und "Compact now".
 - C5.14 "Permissions for this chat": Unterseite mit je einer Zeile pro Werkzeuggruppe (Web, Files, Memory, Workflows, Sub agents) und Segment Blocked, Ask, Auto. "Use app defaults" setzt zurueck.
 - C5.15 "Set a goal": Unterseite mit Textfeld und "Set goal" (entspricht `/goal`).
-- C5.16 "Repeat a task": Unterseite mit Textfeld, Intervall und "Start loop" (entspricht `/loop`), Hinweis "Runs only while LU is open."
+- C5.16 "Repeat a task": Unterseite mit Textfeld, Intervall und "Start loop" (entspricht `/loop`), Hinweis "Runs only while PNY is open."
 - C5.17 "Close".
 Zustaende: Gesperrte Zeilen zeigen den Grund im Zusatz, nie nur grau.
 
@@ -334,7 +334,7 @@ Elemente:
 - C8.5 "Remove all": Rueckfrage G3.
 - C8.6 Karte "Install the document model, 84 MB" (nur wenn es fehlt): laedt und zeigt Fortschritt.
 - C8.7 "Import chats from ChatGPT, Claude or Gemini": oeffnet E16 Import.
-Zustaende: Leer: "No documents in this chat yet." Dokument zu gross oder nicht lesbar: Zeile mit "Could not read this file." und "Remove". Embedding-Modell fehlt: nur C8.6 und Erklaerung. Indexieren im Hintergrund unterbrochen: Zeile "Paused. Open LU to continue." mit "Continue".
+Zustaende: Leer: "No documents in this chat yet." Dokument zu gross oder nicht lesbar: Zeile mit "Could not read this file." und "Remove". Embedding-Modell fehlt: nur C8.6 und Erklaerung. Indexieren im Hintergrund unterbrochen: Zeile "Paused. Open PNY to continue." mit "Continue".
 
 **C9 Compare** (`/chat/:id/compare`)
 Zweck: Derselbe Prompt an zwei Modelle.
@@ -345,11 +345,11 @@ Elemente:
 - C9.4 Textfeld und "Send": sendet an beide nacheinander.
 - C9.5 "Stop".
 - C9.6 "Keep this answer" unter jeder Antwort: uebernimmt sie in den Chat und schliesst Compare.
-Zustaende: Zwei lokale Modelle: Hinweis "This phone holds one model at a time. LU answers with A, then loads B. That takes longer." Ein lokales und ein Cloud-Modell laufen gleichzeitig.
+Zustaende: Zwei lokale Modelle: Hinweis "This phone holds one model at a time. PNY answers with A, then loads B. That takes longer." Ein lokales und ein Cloud-Modell laufen gleichzeitig.
 
 **C10 Background tasks** (`/chat/:id/tasks`)
 Elemente: C10.1 Aufgabenzeile (klappt Verlauf auf), C10.2 "Stop" je Aufgabe, C10.3 "Message agent" (Textfeld und Senden), C10.4 "Stop all".
-Zustaende: Leer "No tasks running." Hinweis oben: "Tasks pause when LU is in the background."
+Zustaende: Leer "No tasks running." Hinweis oben: "Tasks pause when PNY is in the background."
 
 **C11 Preview** (Vollbild)
 Elemente: C11.1 "Close", C11.2 Segment "Phone" / "Wide" (Breite des Rahmens), C11.3 "Reload".
@@ -371,7 +371,7 @@ Zustaende: Vorschau nicht moeglich: Dateiname, Groesse und C14.2.
 ### 4.3 Remote
 
 **R1 Remote desktop** (Segment in `/chats`)
-Zweck: Das Handy als Client eines Desktop-LU.
+Zweck: Das Handy als Client eines Desktop-PNY.
 Elemente:
 - R1.1 "Scan QR code": oeffnet R3.
 - R1.2 "Enter address and passcode": oeffnet R2.
@@ -379,7 +379,7 @@ Elemente:
 - R1.4 (verbunden) Kopfzeile "Connected to <Name>" mit "Disconnect": trennt nach Rueckfrage.
 - R1.5 (verbunden) Remote-Chat-Zeile: oeffnet R4.
 - R1.6 (verbunden) "New remote chat": oeffnet R4 leer.
-Zustaende: Nicht verbunden: Erklaerung und R1.1 bis R1.3. Verbinden: "Connecting to <Adresse>". Desktop nicht erreichbar: "Could not reach your desktop. Is LU open there, and are both devices on the same network?" mit "Try again" und "Enter address and passcode". Passcode abgelehnt: "That passcode did not match." Sitzung beendet (Desktop hat neu gestartet): "The desktop ended the session. Scan the new code." Die Remote-Chats bleiben lesbar.
+Zustaende: Nicht verbunden: Erklaerung und R1.1 bis R1.3. Verbinden: "Connecting to <Adresse>". Desktop nicht erreichbar: "Could not reach your desktop. Is PNY open there, and are both devices on the same network?" mit "Try again" und "Enter address and passcode". Passcode abgelehnt: "That passcode did not match." Sitzung beendet (Desktop hat neu gestartet): "The desktop ended the session. Scan the new code." Die Remote-Chats bleiben lesbar.
 
 **R2 Connect to desktop** (`/remote/connect`)
 Elemente: R2.1 Feld "Address" (Tastatur fuer Adressen), R2.2 Feld "Passcode" (Ziffern), R2.3 "Connect", R2.4 "Scan QR code instead".
@@ -387,7 +387,7 @@ Zustaende: Pruefung laeuft (Knopf zeigt Fortschritt). Fehlertexte unter dem jewe
 
 **R3 Scan code** (Vollbild)
 Elemente: R3.1 "Close", R3.2 "Enter address instead", R3.3 Taschenlampe.
-Zustaende: Kamera nicht erlaubt: "LU needs the camera to scan the code." mit "Open system settings" und R3.2. Code erkannt: Adresse wird gezeigt, Passcode wird in R2 abgefragt.
+Zustaende: Kamera nicht erlaubt: "PNY needs the camera to scan the code." mit "Open system settings" und R3.2. Code erkannt: Adresse wird gezeigt, Passcode wird in R2 abgefragt.
 
 **R4 Remote-Unterhaltung** (`/remote/chat/:id`)
 Wie C2, mit diesen Unterschieden: Kopfzeile traegt die Unterzeile "On <Name des Desktops>". Die Modellwahl zeigt die Modelle des Desktops. C4 bietet Fotos und Dateien an, C5 zeigt nur Agent mode, Thinking, Persona und Caveman. Werkzeuge laufen auf dem Desktop mit dessen Rechten; die Seite sagt das einmal im Hinweisbereich.
@@ -534,15 +534,15 @@ Zustaende: Katalog laedt (Skelettkarten). Kein Netz: Get new zeigt "No internet.
 Aufbau: Passt-Anzeige mit Erklaerung in ganzen Saetzen, Hauptaktion, Varianten (Quantisierungen als Radioliste mit je eigener Passt-Anzeige), Details.
 Elemente: M2.1 Variante (Radio), M2.2 "Download" / "Pause" / "Resume" / "Cancel", M2.3 "Use in chat", M2.4 "Delete model" (Rueckfrage G3, nennt die freiwerdende Groesse, loescht alle Teile und die Vision-Datei), M2.5 "Run benchmark" (M4), M2.6 "View on Hugging Face" (Systembrowser), M2.7 "Pick a smaller model" (zurueck zu M1 mit Filter), M2.8 "Use it on LU Cloud" (G11 oder E3).
 Details als Zeilen: File size, Memory needed, Context window ("8K on this phone", der wirklich geladene Wert), Vision ("Reads images, adds 0.6 GB"), Source, Checksum ("Verified").
-Zustaende: zu gross (siehe 5.3), Download laeuft, Pruefsumme stimmt nicht ("The file was damaged on the way. LU removed it." und "Download again"), Repo gesperrt ("This model needs a Hugging Face token." und "Add token" nach E14).
+Zustaende: zu gross (siehe 5.3), Download laeuft, Pruefsumme stimmt nicht ("The file was damaged on the way. PNY removed it." und "Download again"), Repo gesperrt ("This model needs a Hugging Face token." und "Add token" nach E14).
 
 **M3 Downloads** (`/models/downloads`)
 Elemente: M3.1 "Pause" / "Resume", M3.2 "Cancel", M3.3 "Remove" (bei Fehler), M3.4 "Retry", M3.5 Zeile antippen (M2).
-Zustaende je Zeile: wartet ("Waiting"), laeuft (Prozent, Groesse, Tempo, Restzeit als Schaetzung), angehalten, wartet auf Netz ("Waiting for network", setzt selbst fort), pruefen ("Verifying"), fertig ("Installed", verschwindet nach 5 s), unterbrochen (siehe 5.4). Leer: "No downloads". Fusssatz: "Downloads keep running when you leave LU and pick up again after a restart."
+Zustaende je Zeile: wartet ("Waiting"), laeuft (Prozent, Groesse, Tempo, Restzeit als Schaetzung), angehalten, wartet auf Netz ("Waiting for network", setzt selbst fort), pruefen ("Verifying"), fertig ("Installed", verschwindet nach 5 s), unterbrochen (siehe 5.4). Leer: "No downloads". Fusssatz: "Downloads keep running when you leave PNY and pick up again after a restart."
 
 **M4 Benchmark** (`/models/benchmark`)
 Elemente: M4.1 Modellwahl (nur installierte), M4.2 "Run benchmark", M4.3 "Stop", M4.4 Ergebniszeile (klappt Einzelwerte auf), M4.5 "Clear results".
-Zustaende: Laeuft (Fortschritt, "Keep LU open"). Ergebnis: Tokens pro Sekunde und Trefferquote, gekennzeichnet als "Measured on this phone". Ein anderes Modell als das geladene wird vorher geladen, die Seite sagt das.
+Zustaende: Laeuft (Fortschritt, "Keep PNY open"). Ergebnis: Tokens pro Sekunde und Trefferquote, gekennzeichnet als "Measured on this phone". Ein anderes Modell als das geladene wird vorher geladen, die Seite sagt das.
 
 ### 4.6 Settings
 
@@ -556,7 +556,7 @@ Aufbau: Kontokarte oben, darunter Gruppen. Jede Zeile hat Symbol, Name, den aktu
 | Agent | E1.7 Agent and permissions, E1.8 Web search, E1.9 Workflows | E8, E9, E10 |
 | Models and connections | E1.10 On device engine, E1.11 Providers, E1.12 Remote desktop, E1.13 Storage and downloads | E13, E12, E15, E14 |
 | Data | E1.14 Backup and import, E1.15 Privacy, E1.16 Content policy | E16, E17, E18 |
-| Help | E1.17 Troubleshooting, E1.18 About LU | E19, E20 |
+| Help | E1.17 Troubleshooting, E1.18 About PNY | E19, E20 |
 
 **E2 Account** (`/settings/account`)
 Abgemeldet. Elemente: E2.1 Segment "Sign in" / "Create account", E2.2 Feld "Email", E2.3 Feld "Password" mit "Show", E2.4 "Sign in" oder "Create account", E2.5 "Continue with Google", E2.6 "Continue with GitHub" (beide oeffnen den Systembrowser, die Rueckkehr kommt als Angebot per App-Link), E2.15 "Sign in with Apple" (nur iOS, steht ueber E2.5 und E2.6, Blatt des Systems statt Browser, Farben nach Apples Vorgabe: weiss im dunklen, schwarz im hellen Design; darunter der Satz "Use the same sign-in you used before to reach your existing account."), E2.7 "Forgot password?" (oeffnet lu-labs.ai im Browser), E2.8 "What is LU Cloud?" (E3).
@@ -565,7 +565,7 @@ Zustaende: Pruefung laeuft ("Checking your account"), falsches Passwort ("Email 
 
 **E3 LU Cloud** (`/cloud`)
 Zweck: Tor vor der Cloud und Verkaufsblatt.
-Aufbau (seit Runde 51, Plan `mobile-docs/plaene/LU-CLOUD-SEITE.md`): Titel nur in der Kopfzeile. Oben das Zahlband: kleines Monogramm, die Gesamtzahl gross, "AI models on LU Cloud", darunter klein die Teile Chat, Bild, Video (`screens/settings/parts/cloud-counts.ts`, eine Zaehlregel; App Store ohne Zahl vor der Anmeldung, angemeldet die gezaehlte sichtbare Liste). Im Verkaufsfall darunter der Schaukasten (Segment Chat, Image, Video, drei bewegte Szenen, Ausnahme D5 in Abschnitt 9), zwei Nutzenzeilen und der Paketteil: open drei kompakte Tarifzeilen, play der eine Kaufsatz ohne Link, appstore nichts. "Not now" ruhig am Ende des Inhalts. Der eine gefuellte Hauptknopf jedes Zustands steht in der festen Fusszeile, daneben hoechstens ein zweiter ohne Fuellung.
+Aufbau (seit Runde 51, Plan `mobile-docs/plaene/PNY-CLOUD-SEITE.md`): Titel nur in der Kopfzeile. Oben das Zahlband: kleines Monogramm, die Gesamtzahl gross, "AI models on LU Cloud", darunter klein die Teile Chat, Bild, Video (`screens/settings/parts/cloud-counts.ts`, eine Zaehlregel; App Store ohne Zahl vor der Anmeldung, angemeldet die gezaehlte sichtbare Liste). Im Verkaufsfall darunter der Schaukasten (Segment Chat, Image, Video, drei bewegte Szenen, Ausnahme D5 in Abschnitt 9), zwei Nutzenzeilen und der Paketteil: open drei kompakte Tarifzeilen, play der eine Kaufsatz ohne Link, appstore nichts. "Not now" ruhig am Ende des Inhalts. Der eine gefuellte Hauptknopf jedes Zustands steht in der festen Fusszeile, daneben hoechstens ein zweiter ohne Fuellung.
 Elemente: E3.1 "Get LU Cloud" bzw. "See plans" (open, oeffnet das Blatt "Choose a plan" mit den drei Tarifzeilen, jede Zeile oeffnet `/checkout/start` im Systembrowser; dieselben Zeilen stehen auf der Seite), E3.2 "Sign in" (E2; Hauptknopf im App-Store-Paket), E3.3 "I already subscribed, check again" (liest `/api/me` neu), E3.4 "Pay open invoice", E3.5 "Not now", E3.6 "Create account" (nur play, Hauptknopf; oeffnet E2 auf dem Segment "Create account").
 Zustaende: abgemeldet, angemeldet ohne Abo, Zahlung offen, Pruefung laeuft, Abo erkannt ("You're in. Cloud is ready." und "Turn on Cloud").
 
@@ -594,7 +594,7 @@ Zustaende: abgemeldet ("Sign in to use voice"), Vorschau laedt, Mikrofon verweig
 Elemente Liste: E12.1 Anbieterzeile mit Zustand. Detailseite: E12.2 Schalter "Use this provider", E12.3 Feld "API key" (Schluesselbund, "Paste", "Remove"), E12.4 Feld "Base URL" (nur Custom, mit Hinweis "Must start with https, or be a device on your network"), E12.5 "Test connection" (Ergebnis in Worten und Zahl der Modelle), E12.6 "Remove provider".
 Zustaende: Schluessel fehlt, Pruefung laeuft, Pruefung gescheitert (Grund in einem Satz).
 
-**E13 On device engine**: E13.1 Zustandskarte (geladenes Modell, GPU oder CPU, geladenes Kontextfenster), E13.2 "Unload model", E13.3 Segment "Context" (nur Werte unter dem Geraetedeckel), E13.4 Schalter "Use graphics acceleration", E13.5 Zahlenfeld "Threads", E13.6 Schalter "Keep model in memory" (mlock), E13.7 Schalter "Unload when LU is in the background", E13.8 "Advanced" (Unterseite: Flash attention, Cache types, GPU layers, mmap), E13.9 "Reset engine settings".
+**E13 On device engine**: E13.1 Zustandskarte (geladenes Modell, GPU oder CPU, geladenes Kontextfenster), E13.2 "Unload model", E13.3 Segment "Context" (nur Werte unter dem Geraetedeckel), E13.4 Schalter "Use graphics acceleration", E13.5 Zahlenfeld "Threads", E13.6 Schalter "Keep model in memory" (mlock), E13.7 Schalter "Unload when PNY is in the background", E13.8 "Advanced" (Unterseite: Flash attention, Cache types, GPU layers, mmap), E13.9 "Reset engine settings".
 Zustaende: kein Modell geladen, Engine laeuft auf CPU nach Ausfall der Beschleunigung (Hinweiskasten in der Variante warn, ruhiges Grau, siehe G10), Start gescheitert (roter Kasten mit Grund und "Try again").
 
 **E14 Storage and downloads**: E14.1 Speicherbalken (Models, Chats and files, Free), E14.2 Zeile je installiertem Modell mit "Delete", E14.3 "Clean up partial downloads", E14.4 Auswahl "Download speed limit" (Off, 1, 5, 10 MB/s), E14.5 Schalter "Download on Wi-Fi only", E14.6 Feld "Hugging Face token" (Schluesselbund), E14.7 "Clear cached results" (Galerie-Vorschauen).
@@ -602,7 +602,7 @@ Zustaende: kein Modell geladen, Engine laeuft auf CPU nach Ausfall der Beschleun
 **E15 Remote desktop**: Zustand der Verbindung, E15.1 "Connect" (R1) oder "Disconnect", E15.2 "How it works" (R5), E15.3 "Forget this desktop".
 
 **E16 Backup and import**: E16.1 "Back up all chats" (Teilen-Blatt mit der Datei), E16.2 "Restore from a backup file" (Dokumentauswahl, danach Zusammenfassung "42 chats found" und "Restore"), E16.3 "Import from ChatGPT, Claude or Gemini" (Seite: Datei waehlen, Fortschritt, Ergebnis "128 chats imported", Schalter "Make them searchable in chat"), E16.4 Anzeige "Automatic backup: today, 14:02" mit "Back up now", E16.5 "Delete all chats" (Rueckfrage mit Eingabe).
-Zustaende: Datei nicht lesbar, Import laeuft (Abbrechen moeglich), zu grosse Datei ("This export is very large. Keep LU open until it is done.").
+Zustaende: Datei nicht lesbar, Import laeuft (Abbrechen moeglich), zu grosse Datei ("This export is very large. Keep PNY open until it is done.").
 
 **E17 Privacy**: Text, neu fuer das Handy geschrieben (was auf dem Geraet bleibt, was bei Cloud gesendet wird, der anonyme Zaehler am Cloud-Schalter, die Sicherung im App-Ordner). E17.1 Schalter "Send anonymous switch count", E17.2 "Open privacy policy" (Systembrowser).
 
@@ -610,7 +610,7 @@ Zustaende: Datei nicht lesbar, Import laeuft (Abbrechen moeglich), zu grosse Dat
 
 **E19 Troubleshooting**: Aufbau: drei Pruefzeilen mit Ampel und Satz: On device engine, Internet, LU Cloud. Elemente: E19.1 "Run checks again", E19.2 "Share log" (Teilen-Blatt mit der Logdatei), E19.3 "Copy details" (Version, Geraet, Speicher), E19.4 "Run setup again" (startet A1 neu, vorhandene Modelle werden erkannt), E19.5 "Reset all settings" (Rueckfrage; Chats bleiben).
 
-**E20 About LU**: Version und Build in Mono, E20.1 "What is new" (E21), E20.2 "Licenses", E20.3 "Website" (Systembrowser), E20.4 Version antippen kopiert sie.
+**E20 About PNY**: Version und Build in Mono, E20.1 "What is new" (E21), E20.2 "Licenses", E20.3 "Website" (Systembrowser), E20.4 Version antippen kopiert sie.
 
 **E21 What is new**: eigene Texte fuer die Handyfassung, einmal je Version von selbst als Seite, danach ueber E20.1. Element: E21.1 "Got it".
 
@@ -619,15 +619,15 @@ Zustaende: Datei nicht lesbar, Import laeuft (Abbrechen moeglich), zu grosse Dat
 - **G1 Reiterleiste.** G1.1 bis G1.4 Reiter Chat, Create, Models, Settings (Rolle tab).
 - **G2 Toast.** Ein Satz, 3 Sekunden, ueber der Reiterleiste oder dem Eingabefeld. Hoechstens eine Aktion ("Undo"). Bleibt stehen, solange ein Systemblatt (Teilen) offen ist, und zaehlt erst danach.
 - **G3 Rueckfrage-Dialog.** Titel als Frage, ein Satz zur Folge, zerstoerender Knopf oben in Rot, "Keep" oder "Cancel" darunter. Erscheint mittig unter dem Finger, verfaellt nicht von selbst, Zurueck bedeutet Abbrechen.
-- **G4 Fehlerschirm.** Ersetzt die Shell, wenn sie nicht starten kann. "LU could not start." Ein Satz Grund. G4.1 "Try again", G4.2 "Restore from backup", G4.3 "Share log", G4.4 "Reset settings and restart".
+- **G4 Fehlerschirm.** Ersetzt die Shell, wenn sie nicht starten kann. "PNY could not start." Ein Satz Grund. G4.1 "Try again", G4.2 "Restore from backup", G4.3 "Share log", G4.4 "Reset settings and restart".
 - **G5 Guthaben leer** (Blatt), siehe 5.6.
 - **G6 Sitzung abgelaufen** (Blatt), siehe 5.7.
 - **G7 Offline-Zeile.** Schmale Zeile unter der Kopfzeile jeder Seite, die Netz braucht: "No internet. On device models still work." Verschwindet von selbst.
 - **G8 Hinweis nach Beenden durch das System**, siehe 5.5. Kasten in der Variante warn: ruhiges Grau (`--m-warn`, `--m-warn-soft`) mit Warnsymbol, kein Gelb.
 - **G9 Speicher voll** (Dialog), siehe 5.2.
-- **G10 Engine-Hinweise** (Zeile im Hinweisbereich von C2 und Kasten in E13): "Loading <Modell>", "Graphics acceleration is not available. LU is running on the processor, which is slower." mit "Details", "The model was unloaded to free memory." mit "Load again", "The model could not start." mit Grund und "Try again". Die Hinweise zur Beschleunigung und zum Entladen stehen in der Variante warn (ruhiges Grau mit Warnsymbol, kein Gelb), der gescheiterte Start in der Variante error.
-- **G11 Wechsel in die Cloud** (Dialog): "Switch to Cloud?" "Chat, Create and voice then run on LU hosted GPUs. Answers are billed to your lu-labs.ai credits." G11.1 "Switch to Cloud", G11.2 "Stay on device".
-- **G12 Speicher der App voll** (Toast mit Aktion): "LU is running out of space for chats." mit "Manage storage" (E14).
+- **G10 Engine-Hinweise** (Zeile im Hinweisbereich von C2 und Kasten in E13): "Loading <Modell>", "Graphics acceleration is not available. PNY is running on the processor, which is slower." mit "Details", "The model was unloaded to free memory." mit "Load again", "The model could not start." mit Grund und "Try again". Die Hinweise zur Beschleunigung und zum Entladen stehen in der Variante warn (ruhiges Grau mit Warnsymbol, kein Gelb), der gescheiterte Start in der Variante error.
+- **G11 Wechsel in die Cloud** (Dialog): "Switch to Cloud?" "Chat, Create and voice then run on PNY hosted GPUs. Answers are billed to your lu-labs.ai credits." G11.1 "Switch to Cloud", G11.2 "Stay on device".
+- **G12 Speicher der App voll** (Toast mit Aktion): "PNY is running out of space for chats." mit "Manage storage" (E14).
 - **G13 Preis dieser Runde** (Blatt): Flash-Hinweis ("This model is free today, 14 of 50 answers used" oder "This answer uses about 2 credits"), G13.1 "Change model", G13.2 "Close".
 - **G14 Angebot aus einem App-Link** (Blatt): "Finish signing in?" oder "Connect to <Adresse>?" mit "Continue" und "Dismiss". Verfaellt nach 5 Minuten.
 
@@ -643,7 +643,7 @@ Jeder Fall hat einen entworfenen Zustand. Muster: was ist passiert, was ist gere
 | C2, Senden an ein Cloud-Modell ohne Netz | Kasten ueber dem Feld, nichts wird gesendet | "No internet. Your message is kept." | "Try again", "Use an on device model" (C3) |
 | C2, Abbruch im Stream | roter Kasten unter der halben Antwort, die Antwort bleibt stehen und ist gespeichert | "Connection lost. The answer stopped here. What arrived is saved in this chat." | "Try again" (setzt neu an), "Use an on device model" |
 | C2, lokales Modell | kein Fehler, lokaler Chat braucht kein Netz | | |
-| K1, laufender Auftrag | Wartebild bleibt, Zusatzzeile | "Still rendering on LU Cloud. LU fetches the result when you are back online." | "Cancel and refund" bleibt |
+| K1, laufender Auftrag | Wartebild bleibt, Zusatzzeile | "Still rendering on LU Cloud. PNY fetches the result when you are back online." | "Cancel and refund" bleibt |
 | K1, vor dem Start | "Create" gesperrt mit Zusatz | "No internet" | |
 | M1 Get new | leerer Zustand | "No internet. Installed models still work." | "Try again" |
 | M3, laufender Download | Zeile wechselt auf Warten, kein Fehler | "Waiting for network" | "Pause", "Cancel" |
@@ -657,7 +657,7 @@ Jeder Fall hat einen entworfenen Zustand. Muster: was ist passiert, was ist gere
 |---|---|---|---|
 | vor jedem Download (A2, M1, M2, C8.6) | Dialog G9, der Download startet nicht | "Not enough storage. Llama 3.1 8B needs 4.9 GB. This phone has 1.1 GB free. Free up 3.8 GB, then start the download again." | "Manage installed models" (M1 Installed), "Close" |
 | M3, Speicher laeuft waehrend des Downloads aus | Zeile unterbrochen, Teildatei bleibt | "Storage ran out at 71%. Free up 1.4 GB to continue." | "Manage storage" (E14), "Resume", "Remove" |
-| ueberall, Speicher der App fuer Chats voll | Toast G12, die letzte Nachricht ist noch gesichert | "LU is running out of space for chats." | "Manage storage" |
+| ueberall, Speicher der App fuer Chats voll | Toast G12, die letzte Nachricht ist noch gesichert | "PNY is running out of space for chats." | "Manage storage" |
 | C4, Anhang | Toast | "Not enough storage to attach this file." | |
 | K1.13, Sichern in Fotos | Toast | "Could not save. Your phone is out of storage." | "Share" bleibt moeglich |
 
@@ -666,7 +666,7 @@ Jeder Fall hat einen entworfenen Zustand. Muster: was ist passiert, was ist gere
 | Ort | Zustand | Text | Aktionen |
 |---|---|---|---|
 | A2, M1 | Karte mit roter Passt-Anzeige, kein Download-Knopf | "Too large for this phone" und "Needs about 9 GB of memory. This phone has 8 GB." | Karte fuehrt zu M2 |
-| M2 | Erklaerung in ganzen Saetzen | "This model needs about 9 GB of memory while it runs. This phone has 8 GB, and about 5.1 GB can go to a model. LU will not download it, so you do not lose 7.5 GB on something that cannot start." | "Pick a smaller model", "Use it on LU Cloud" |
+| M2 | Erklaerung in ganzen Saetzen | "This model needs about 9 GB of memory while it runs. This phone has 8 GB, and about 5.1 GB can go to a model. PNY will not download it, so you do not lose 7.5 GB on something that cannot start." | "Pick a smaller model", "Use it on LU Cloud" |
 | M1.3, Treffer der Suche | Passt-Anzeige je Treffer, zu grosse Varianten in M2 nicht waehlbar | wie oben | |
 | C2, ein installiertes Modell laesst sich nicht laden (anderes Geraet nach Wiederherstellung, wenig freier Speicher) | Kasten im Hinweisbereich G10 | "Not enough free memory to load Llama 3.1 8B right now." | "Try again", "Pick another model" (C3) |
 | C13, C9 | Hinweis statt Fehler | "This phone holds one model at a time." | |
@@ -677,7 +677,7 @@ Jeder Fall hat einen entworfenen Zustand. Muster: was ist passiert, was ist gere
 |---|---|---|---|
 | M3, M1-Karte, A2 | roter Kasten in der Zeile, Teildatei bleibt | "Download interrupted. Stopped at 38%. The part that arrived is kept, so you will not start over." | "Resume", "Remove" |
 | Abbruch durch den Nutzer | kein Fehler, die Zeile verschwindet | Toast "Download cancelled" | |
-| Pruefsumme falsch | roter Kasten | "The file was damaged on the way. LU removed it." | "Download again" |
+| Pruefsumme falsch | roter Kasten | "The file was damaged on the way. PNY removed it." | "Download again" |
 | Quelle nicht erreichbar oder gesperrt | roter Kasten | "Hugging Face did not answer. Try again in a moment." oder "This model needs a Hugging Face token." | "Retry", "Add token" |
 | nach App-Neustart | Download laeuft weiter oder steht als angehalten in M3; Punkt am Reiter Models | "Resumed after restart" in der Zeile | "Pause", "Cancel" |
 
@@ -685,15 +685,15 @@ Jeder Fall hat einen entworfenen Zustand. Muster: was ist passiert, was ist gere
 
 | Was lief | Zustand beim naechsten Start | Text | Aktionen |
 |---|---|---|---|
-| Antwort im Chat | Die App oeffnet denselben Chat. Die halbe Antwort steht da, darunter ein Hinweiskasten G8 (Variante warn, ruhiges Grau mit Warnsymbol) | "LU was closed while answering. Your phone needed the memory. The answer is saved up to this point and the model has been loaded again." | "Continue answer", "Dismiss" |
+| Antwort im Chat | Die App oeffnet denselben Chat. Die halbe Antwort steht da, darunter ein Hinweiskasten G8 (Variante warn, ruhiges Grau mit Warnsymbol) | "PNY was closed while answering. Your phone needed the memory. The answer is saved up to this point and the model has been loaded again." | "Continue answer", "Dismiss" |
 | getippter, nicht gesendeter Text | steht wieder im Eingabefeld | | |
-| Agent, Unter-Agent, `/loop` | Lauf steht als angehalten im Hinweisbereich | "Paused when LU was closed." | "Continue", "Stop" |
+| Agent, Unter-Agent, `/loop` | Lauf steht als angehalten im Hinweisbereich | "Paused when PNY was closed." | "Continue", "Stop" |
 | Download | laeuft ueber den Systemdienst weiter | siehe 5.4 | |
 | Cloud-Auftrag in Create | wird wiedergefunden | "Picked up 1 running job." | |
-| Dokument wird indexiert | Zeile in C8 | "Paused. Open LU to continue." | "Continue" |
+| Dokument wird indexiert | Zeile in C8 | "Paused. Open PNY to continue." | "Continue" |
 | nichts | normaler Start am letzten Ort | | |
 
-Beim Wechsel in den Hintergrund ohne Beenden: der lokale Lauf wird angehalten und gespeichert, bei Rueckkehr "Paused while LU was in the background." mit "Continue". Bei einer Speicherwarnung des Systems wird das Modell entladen (G10 "The model was unloaded to free memory." mit "Load again").
+Beim Wechsel in den Hintergrund ohne Beenden: der lokale Lauf wird angehalten und gespeichert, bei Rueckkehr "Paused while PNY was in the background." mit "Continue". Bei einer Speicherwarnung des Systems wird das Modell entladen (G10 "The model was unloaded to free memory." mit "Load again").
 
 ### 5.6 Guthaben leer (G5, Blatt)
 
@@ -866,7 +866,7 @@ Alle 173 Zeilen mit dem Urteil `uebernehmen` (130) oder `nur Cloud` (43), erzeug
 | 15.10 | Zuruecksetzen je Reiter mit Rueckfrage | uebernehmen | E5, E8, E13, E19 | je Seite ein Zuruecksetzen: E5.7, E8.5, E13.9, E19.5 |
 | 15.11 | Fehlersuche: Probe aller Backends auf einen Blick | uebernehmen | E19 | drei Pruefzeilen, E19.1 |
 | 15.12 | Logdatei: Ordner oeffnen, Pfad kopieren | uebernehmen | E19 | E19.2 "Share log", E19.3 |
-| 16.1 | Vom Handy aus ein Desktop-LU bedienen (Gegenseite von Remote Access: QR oder Adresse, Passcode, Chat, Agent) | uebernehmen | R1, R2, R3, R4 | ganzer Abschnitt 4.3 |
+| 16.1 | Vom Handy aus ein Desktop-PNY bedienen (Gegenseite von Remote Access: QR oder Adresse, Passcode, Chat, Agent) | uebernehmen | R1, R2, R3, R4 | ganzer Abschnitt 4.3 |
 | 16.7 | Erklaertext "How it works" | uebernehmen | R5 | ueber R1.3, E15.2 |
 | 17.1 | Agent-Workflows: Liste mit drei eingebauten (Research Topic, Summarize URL, Code Review) und eigenen | uebernehmen | E10, C5 | E10.1, C5.11; Code Review wird nicht gezeigt |
 | 17.2 | Workflow-Baukasten mit sechs Schrittarten | uebernehmen | E10 | E10.4 bis E10.10 |
@@ -907,32 +907,32 @@ Keine Zeile blieb ohne Screen. Diese Zeilen weichen vom Desktop ab und brauchen 
 
 ## 7. Design-Tokens
 
-Datei spaeter: `src/mobile/styles/tokens.css`. Alle Namen tragen das Praefix `--m-`. Die Werte sind aus `src/index.css` abgeleitet (Leiter `--color-lu-*`, Akzent `#a094f8`, Cloud `#7c3aed`, Bewegung `--motion-*`). Der Desktop-Zoom `--ui-scale: 1.15` gilt auf dem Handy nicht.
+Datei spaeter: `src/mobile/styles/tokens.css`. Alle Namen tragen das Praefix `--m-`. Die Werte sind aus `src/index.css` abgeleitet (Leiter `--color-pny-*`, Akzent `#a094f8`, Cloud `#7c3aed`, Bewegung `--motion-*`). Der Desktop-Zoom `--ui-scale: 1.15` gilt auf dem Handy nicht.
 
 ### 7.1 Farben
 
 | Token | Dunkel | Hell | Rolle | Herkunft am Desktop |
 |---|---|---|---|---|
-| `--m-canvas` | `#141414` | `#f3f4f6` | Leinwand der App | `--color-lu-canvas`, hell `bg-gray-100` |
+| `--m-canvas` | `#141414` | `#f3f4f6` | Leinwand der App | `--color-pny-canvas`, hell `bg-gray-100` |
 | `--m-surface` | `#1e1e1e` | `#ffffff` | Karten, Listen, Eingabefeld, Reiterleiste | Pane und Sidebar `#1e1e1e` |
-| `--m-sheet` | `#202020` | `#ffffff` | Blatt und Dialog | `--color-lu-base` |
-| `--m-overlay` | `#363636` | `#ffffff` | Toast, gewaehltes Segment | `--color-lu-overlay`, `.lu-elevated` |
+| `--m-sheet` | `#202020` | `#ffffff` | Blatt und Dialog | `--color-pny-base` |
+| `--m-overlay` | `#363636` | `#ffffff` | Toast, gewaehltes Segment | `--color-pny-overlay`, `.pny-elevated` |
 | `--m-fill` | `rgba(255,255,255,.06)` | `rgba(0,0,0,.05)` | Felder, Nutzerblase, Gruppen im Blatt | `bg-white/[0.06]` |
 | `--m-fill-2` | `rgba(255,255,255,.10)` | `rgba(0,0,0,.08)` | gedrueckt, Balkenbahn, Marken | `bg-white/10` |
 | `--m-hair` | `rgba(255,255,255,.08)` | `rgba(0,0,0,.10)` | Haarlinien | `border-white/[0.08]` |
-| `--m-edge` | `rgba(255,255,255,.14)` | `rgba(0,0,0,.16)` | Rand von Knoepfen | `.lu-control` aktiv |
+| `--m-edge` | `rgba(255,255,255,.14)` | `rgba(0,0,0,.16)` | Rand von Knoepfen | `.pny-control` aktiv |
 | `--m-t1` | `#f3f4f6` | `#111827` | Haupttext | `--pk-t1` |
 | `--m-t2` | `#d1d5db` | `#374151` | Fliesstext zweiter Ordnung | `--pk-t2` |
 | `--m-t3` | `#9ca3af` | `#4b5563` | Zusatztext, Symbole | `--pk-t3`, hell eine Stufe dunkler fuer Kontrast auf der Leinwand |
-| `--m-accent` | `#a094f8` | `#a094f8` | Hauptknopf, Schalter an, Fortschritt, Fokus | `--color-lu-accent` |
-| `--m-accent-press` | `#b1a6ff` | `#b1a6ff` | Hauptknopf gedrueckt | `--color-lu-accent-hover` |
-| `--m-on-accent` | `#111827` | `#111827` | Text auf Akzent | `--color-lu-on-accent` |
-| `--m-accent-edge` | `#a094f8` | `#8b7cf0` | Rand des Hauptknopfs | `--color-lu-accent-edge` |
+| `--m-accent` | `#a094f8` | `#a094f8` | Hauptknopf, Schalter an, Fortschritt, Fokus | `--color-pny-accent` |
+| `--m-accent-press` | `#b1a6ff` | `#b1a6ff` | Hauptknopf gedrueckt | `--color-pny-accent-hover` |
+| `--m-on-accent` | `#111827` | `#111827` | Text auf Akzent | `--color-pny-on-accent` |
+| `--m-accent-edge` | `#a094f8` | `#8b7cf0` | Rand des Hauptknopfs | `--color-pny-accent-edge` |
 | `--m-accent-text` | `#b1a6ff` | `#6d28d9` | Akzent als Textfarbe | neu, fuer Kontrast |
-| `--m-accent-soft` | `rgba(160,148,248,.14)` | `rgba(124,58,237,.10)` | gewaehlte Kachel | `--color-lu-accent-soft` |
-| `--m-cloud` | `#a78bfa` | `#6d28d9` | Cloud als Text und Punkt | `--color-lu-cloud-lift`, hell abgedunkelt |
-| `--m-cloud-edge` | `#7c3aed` | `#7c3aed` | Cloud-Knopf, Cloud-Schalter an, Cloud-Balken | `--color-lu-cloud` |
-| `--m-cloud-soft` | `rgba(124,58,237,.18)` | `rgba(124,58,237,.10)` | Flaeche des Cloud-Chips | `bg-lu-cloud/10` |
+| `--m-accent-soft` | `rgba(160,148,248,.14)` | `rgba(124,58,237,.10)` | gewaehlte Kachel | `--color-pny-accent-soft` |
+| `--m-cloud` | `#a78bfa` | `#6d28d9` | Cloud als Text und Punkt | `--color-pny-cloud-lift`, hell abgedunkelt |
+| `--m-cloud-edge` | `#7c3aed` | `#7c3aed` | Cloud-Knopf, Cloud-Schalter an, Cloud-Balken | `--color-pny-cloud` |
+| `--m-cloud-soft` | `rgba(124,58,237,.18)` | `rgba(124,58,237,.10)` | Flaeche des Cloud-Chips | `bg-pny-cloud/10` |
 | `--m-ok` | `#34d399` | `#047857` | passt, lokal, Erfolg, Agent | `--pk-ok` |
 | `--m-tight` | `#38bdf8` | `#0369a1` | knapp | `bg-sky-500` der Passt-Anzeige |
 | `--m-warn` | `#9ca3af` | `#4b5563` | Hinweis, angehalten. Ein ruhiges Grau, mit Absicht kein Gelb (Regel des Repos "kein Gelb", gilt auch mobil). Die Bedeutung traegt das Symbol und der Text. | neu |

@@ -91,7 +91,7 @@ export function PromptAssistant({ onUse, align = 'left' }: {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: panel.nachOben ? 4 : -4 }}
             transition={{ duration: 0.12 }}
-            className={cn('lu-elevated absolute z-50 w-80', align === 'right' ? 'right-0' : 'left-0', 'rounded-lg p-2.5 space-y-2 overflow-y-auto scrollbar-thin', panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5')}
+            className={cn('pny-elevated absolute z-50 w-80', align === 'right' ? 'right-0' : 'left-0', 'rounded-lg p-2.5 space-y-2 overflow-y-auto scrollbar-thin', panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5')}
             data-testid="prompt-assistant"
             data-family={family}
           >

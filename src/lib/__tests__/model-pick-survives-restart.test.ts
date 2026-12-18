@@ -57,15 +57,15 @@ describe('the picked model survives a restart', () => {
   })
 
   it('NEGATIVE CONTROL: flipping to Cloud still moves off a local model', () => {
-    const withCloud = [...LOCAL_LIST, { name: 'lu-cloud::glm-5.3', type: 'text', provider: 'lu-cloud' }]
+    const withCloud = [...LOCAL_LIST, { name: 'pny-cloud::glm-5.3', type: 'text', provider: 'pny-cloud' }]
     expect(pickForMode(QWEN, withCloud, 'cloud')).toMatchObject({ change: true, next: null })
   })
 
   it('NEGATIVE CONTROL: Local mode with nothing but cloud models clears the pick', () => {
-    // A lu-cloud model left active in Local mode kept spending credits after
+    // A pny-cloud model left active in Local mode kept spending credits after
     // the switch said Local. That must still clear, not linger.
-    const cloudOnly = [{ name: 'lu-cloud::glm-5.3', type: 'text', provider: 'lu-cloud' }]
-    expect(pickForMode('lu-cloud::glm-5.3', cloudOnly, 'local')).toMatchObject({ change: true, next: null })
+    const cloudOnly = [{ name: 'pny-cloud::glm-5.3', type: 'text', provider: 'pny-cloud' }]
+    expect(pickForMode('pny-cloud::glm-5.3', cloudOnly, 'local')).toMatchObject({ change: true, next: null })
   })
 
   it('NEGATIVE CONTROL: a ComfyUI checkpoint never becomes the active chat model', () => {

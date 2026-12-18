@@ -39,7 +39,7 @@ const SOURCE = { filename: 'woman-b.png', url: 'data:image/png;base64,AA', width
 let minted = 0
 
 const result = (over: Partial<GalleryItem>): GalleryItem => ({
-  id: 'r1', type: 'image', filename: 'locally_uncensored_cfc2ss_00001_.png', subfolder: '', prompt: '', negativePrompt: '',
+  id: 'r1', type: 'image', filename: 'pny_assistant_cfc2ss_00001_.png', subfolder: '', prompt: '', negativePrompt: '',
   model: 'sd_turbo.safetensors', modelType: 'sd15', seed: 697334996, steps: 4, cfgScale: 1, sampler: '', scheduler: '',
   width: 512, height: 512, batchSize: 1, createdAt: Date.now(), dataUrl: 'data:image/png;base64,AA', ...over,
 })

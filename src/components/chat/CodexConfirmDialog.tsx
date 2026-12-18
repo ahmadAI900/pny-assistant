@@ -92,7 +92,7 @@ export function CodexConfirmDialog() {
         <div className="px-3">
           <pre
             data-testid="confirm-command"
-            className="lu-on-dark max-h-48 overflow-auto rounded-md bg-gray-950 dark:bg-black/50 px-3 py-2 t-mono leading-relaxed text-gray-100 whitespace-pre-wrap break-all"
+            className="pny-on-dark max-h-48 overflow-auto rounded-md bg-gray-950 dark:bg-black/50 px-3 py-2 t-mono leading-relaxed text-gray-100 whitespace-pre-wrap break-all"
           >
             {pending.command && !plain ? pending.command : plain ? <><span className="select-none text-gray-500">$ </span>{plain}</> : '(no command preview)'}
           </pre>
@@ -109,7 +109,7 @@ export function CodexConfirmDialog() {
           <button
             onClick={() => answer(true)}
             autoFocus
-            className="lu-control lu-primary inline-flex items-center gap-1.5 px-3 t-control font-medium"
+            className="pny-control pny-primary inline-flex items-center gap-1.5 px-3 t-control font-medium"
           >
             Run <kbd className="t-micro opacity-60 font-sans">⏎</kbd>
           </button>
@@ -129,7 +129,7 @@ export function CodexConfirmDialog() {
             <button
               onClick={() => { allowReachForChat(pending.conversationId); answer(true) }}
               data-testid="confirm-outside-for-chat"
-              title="Runs this call, and for the rest of this chat (until LU quits) the agent works outside its folders without this extra question. Cards for system folders, the registry and admin rights still come."
+              title="Runs this call, and for the rest of this chat (until PNY quits) the agent works outside its folders without this extra question. Cards for system folders, the registry and admin rights still come."
               className="inline-flex items-center gap-1 px-3 py-1 rounded-md t-control text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors"
             >
               Allow outside for this chat

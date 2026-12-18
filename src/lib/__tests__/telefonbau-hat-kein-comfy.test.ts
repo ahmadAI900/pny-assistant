@@ -25,7 +25,7 @@ async function capabilities() {
 
 describe('hasComfy in a phone build', () => {
   it('a phone build in a Linux desktop browser asks no ComfyUI', async () => {
-    vi.stubEnv('VITE_LU_BUILD_TARGET', 'mobile')
+    vi.stubEnv('VITE_PNY_BUILD_TARGET', 'mobile')
     standOn('linux')
     const { hasComfy } = await capabilities()
     expect(hasComfy()).toBe(false)

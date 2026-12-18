@@ -25,14 +25,14 @@ const MODES: { id: Mode; label: string; note: string }[] = [
 const SOURCE_FROM: Record<string, string> = {
   source: 'named in the file',
   license: 'from the license link in the file',
-  catalog: 'from LU’s model list',
+  catalog: 'from PNY’s model list',
   base_model: 'named in the file',
   typed: 'as you entered it',
 }
 
 export const CLAIM =
   'The copy answers more requests. It is not smarter, it can be slightly worse at some tasks, ' +
-  'and it does not make anything legal that was not legal before. LU’s safety rules still apply.'
+  'and it does not make anything legal that was not legal before. PNY’s safety rules still apply.'
 
 interface Props {
   /** Load the finished copy in the LU Engine. */
@@ -60,7 +60,7 @@ export function RemoveRefusalsDialog({ onUse, onModelsChanged }: Props) {
           ) : runElsewhere ? (
             <>
               <p className="t-body text-gray-700 dark:text-gray-200">
-                LU is already removing refusals from {runElsewhere.modelName}. One run at a time; this one can start when it is done.
+                PNY is already removing refusals from {runElsewhere.modelName}. One run at a time; this one can start when it is done.
               </p>
               <ModalActions>
                 <ModalButton variant="quiet" onClick={close}>Close</ModalButton>
@@ -180,7 +180,7 @@ function PlanView({ path, onClose }: { path: string; onClose: () => void }) {
     return (
       <>
         <p className="t-body text-gray-700 dark:text-gray-200">
-          LU made this copy with refusals removed already. Run the tool on the original model instead.
+          PNY made this copy with refusals removed already. Run the tool on the original model instead.
         </p>
         <ModalActions>
           <ModalButton variant="quiet" onClick={onClose}>Close</ModalButton>
@@ -213,7 +213,7 @@ function PlanView({ path, onClose }: { path: string; onClose: () => void }) {
   return (
     <>
       <p className="t-body text-gray-700 dark:text-gray-200">
-        LU makes a copy of <span className="text-gray-900 dark:text-white">{plan.model.name}</span> that refuses fewer requests.
+        PNY makes a copy of <span className="text-gray-900 dark:text-white">{plan.model.name}</span> that refuses fewer requests.
         The original file stays as it is. It runs on this computer with Heretic {plan.heretic} and nothing is uploaded.
       </p>
 
@@ -247,7 +247,7 @@ function PlanView({ path, onClose }: { path: string; onClose: () => void }) {
       )}
       {plan.devices && plan.devices.length === 0 && (
         <p className={`t-body ${HINWEIS_TEXT.fehler}`}>
-          LU found no graphics device the tool can use. It runs on NVIDIA cards, on AMD cards under Linux and on Apple Silicon Macs.
+          PNY found no graphics device the tool can use. It runs on NVIDIA cards, on AMD cards under Linux and on Apple Silicon Macs.
         </p>
       )}
 
@@ -261,7 +261,7 @@ function PlanView({ path, onClose }: { path: string; onClose: () => void }) {
               role="radio"
               aria-checked={mode === m.id}
               onClick={() => setMode(m.id)}
-              className={`lu-dialog-btn ${mode === m.id ? 'lu-primary' : 'lu-dialog-btn-secondary'}`}
+              className={`pny-dialog-btn ${mode === m.id ? 'pny-primary' : 'pny-dialog-btn-secondary'}`}
             >
               {m.label}
             </button>
@@ -280,7 +280,7 @@ function PlanView({ path, onClose }: { path: string; onClose: () => void }) {
               role="radio"
               aria-checked={trials === n}
               onClick={() => setTrials(n)}
-              className={`lu-dialog-btn ${trials === n ? 'lu-primary' : 'lu-dialog-btn-secondary'}`}
+              className={`pny-dialog-btn ${trials === n ? 'pny-primary' : 'pny-dialog-btn-secondary'}`}
             >
               {n === 200 ? 'Thorough · 200 trials' : 'Quick · 100 trials'}
             </button>
@@ -321,7 +321,7 @@ function PlanView({ path, onClose }: { path: string; onClose: () => void }) {
 
       <p className={`t-body ${HINWEIS_TEXT.ruhig}`}>{CLAIM}</p>
       <p className={`t-micro ${HINWEIS_TEXT.ruhig}`}>
-        The chat model is unloaded while the run works. Before and after, LU asks both versions the same 100 short
+        The chat model is unloaded while the run works. Before and after, PNY asks both versions the same 100 short
         requests and 1000 knowledge questions and shows you the counts; the questions and answers are not kept.
       </p>
 
@@ -386,7 +386,7 @@ function RunView({ run, onClose, onUse, onModelsChanged }: { run: RunStatus } & 
           </p>
           <div className="h-1 rounded-full bg-gray-200 dark:bg-white/[0.08] overflow-hidden">
             <div
-              className="h-full rounded-full bg-lu-accent transition-[width]"
+              className="h-full rounded-full bg-pny-accent transition-[width]"
               style={{ width: share == null ? '0%' : `${Math.round(share * 100)}%` }}
             />
           </div>

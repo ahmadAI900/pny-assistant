@@ -2,7 +2,7 @@
 # Simulatoren fuer die Abnahme: ein kleines und ein grosses iPhone, eigene Geraete mit festen Namen.
 # Laeuft ohne Simulator.app (kein Fenster noetig), Screenshots und Fernsteuerung gehen trotzdem.
 #
-#   simulator.sh anlegen                      legt LU-iOS-klein (iPhone SE 3) und LU-iOS-gross (iPhone 17 Pro Max) an, falls sie fehlen
+#   simulator.sh anlegen                      legt PNY-iOS-klein (iPhone SE 3) und PNY-iOS-gross (iPhone 17 Pro Max) an, falls sie fehlen
 #   simulator.sh hoch [klein|gross|beide]     bootet und wartet, bis das Geraet bereit ist
 #   simulator.sh udid <klein|gross>           gibt die UDID aus
 #   simulator.sh einspielen <app> <bundle-id> [klein|gross|beide]   beendet, installiert und startet die App
@@ -15,9 +15,9 @@ if ! command -v node >/dev/null 2>&1; then
   NVM_NODE=$(ls -d "$HOME"/.nvm/versions/node/*/bin 2>/dev/null | sort -V | tail -1)
   [ -n "$NVM_NODE" ] && export PATH="$NVM_NODE:$PATH"
 fi
-RUNTIME="${LU_SIM_RUNTIME:-com.apple.CoreSimulator.SimRuntime.iOS-26-5}"
-NAME_KLEIN="${LU_SIM_KLEIN:-LU-iOS-klein}"
-NAME_GROSS="${LU_SIM_GROSS:-LU-iOS-gross}"
+RUNTIME="${PNY_SIM_RUNTIME:-com.apple.CoreSimulator.SimRuntime.iOS-26-5}"
+NAME_KLEIN="${PNY_SIM_KLEIN:-PNY-iOS-klein}"
+NAME_GROSS="${PNY_SIM_GROSS:-PNY-iOS-gross}"
 TYP_KLEIN="com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation"
 TYP_GROSS="com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max"
 

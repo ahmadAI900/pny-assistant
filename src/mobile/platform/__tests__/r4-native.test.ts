@@ -4,7 +4,7 @@
  * "save to photos".
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { PhotoSaveError, photoSaveErrorCode, toPhotoSaveError } from '../../../lib/lu-native'
+import { PhotoSaveError, photoSaveErrorCode, toPhotoSaveError } from '../../../lib/pny-native'
 import { failureOf } from '../../screens/create/parts/media-out'
 import { __setBridgeForTests } from '../bridge'
 import { cancelModelImport, importModelFile, modelImportSupported } from '../model-import'
@@ -89,10 +89,10 @@ describe('import a model file', () => {
 })
 
 describe('save to photos: three fixed error codes', () => {
-  // The sentences are the ones Kotlin and Swift reject with (LuNativePlugin.kt, Share.swift).
+  // The sentences are the ones Kotlin and Swift reject with (PnyNativePlugin.kt, Share.swift).
   const NO_SPACE = '[photos:no-space] There is not enough free space on this phone to save this. Free up space, then try again.'
-  const DENIED_IOS = '[photos:denied] LU is not allowed to add to your photo library. Allow it under Settings, Privacy and Security, Photos.'
-  const DENIED_ANDROID = '[photos:denied] LU is not allowed to add to the gallery of this phone.'
+  const DENIED_IOS = '[photos:denied] PNY is not allowed to add to your photo library. Allow it under Settings, Privacy and Security, Photos.'
+  const DENIED_ANDROID = '[photos:denied] PNY is not allowed to add to the gallery of this phone.'
   const FAILED = '[photos:failed] The photo library did not accept this file (3302). The format may not be supported.'
 
   it('the bridge reads the code and hands on the plain sentence', () => {
@@ -126,7 +126,7 @@ describe('save to photos: three fixed error codes', () => {
 
 describe('a native sentence never shows what only a developer can read (acceptance Android, re-run, N10)', () => {
   it('drops the class of an exception and a system code from the sentence the user reads', async () => {
-    const { withoutNativeDetail } = await import('../../../lib/lu-native')
+    const { withoutNativeDetail } = await import('../../../lib/pny-native')
     expect(withoutNativeDetail('The gallery did not accept this file (IllegalArgumentException). The format may not be supported.')).toBe('The gallery did not accept this file. The format may not be supported.')
     expect(withoutNativeDetail('The photo library did not accept this file (3302). The format may not be supported.')).toBe('The photo library did not accept this file. The format may not be supported.')
     expect(withoutNativeDetail('Failed (java.io.IOException).')).toBe('Failed.')

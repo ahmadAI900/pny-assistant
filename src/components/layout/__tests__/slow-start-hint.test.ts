@@ -17,7 +17,7 @@ const PAGE = HTML.replace(/<!--[\s\S]*?-->/g, '')
 
 /** The opening tag and text of the hint. */
 function hint(): { tag: string; text: string } {
-  const m = PAGE.match(/(<div id="lu-slow-start"[^>]*>)([^<]*)<\/div>/)
+  const m = PAGE.match(/(<div id="pny-slow-start"[^>]*>)([^<]*)<\/div>/)
   if (!m) throw new Error('no slow start line in index.html')
   return { tag: m[1], text: m[2] }
 }
@@ -25,11 +25,11 @@ function hint(): { tag: string; text: string } {
 describe('the slow start line of the loading screen', () => {
   it('sits inside the splash, so React removes it with the splash when it mounts', () => {
     const splash = PAGE.slice(PAGE.indexOf('<div id="splash"'), PAGE.indexOf('<script type="module"'))
-    expect(splash).toContain('id="lu-slow-start"')
+    expect(splash).toContain('id="pny-slow-start"')
   })
 
   it('comes after the Loading label, which the phone boot rewrites as #splash > div', () => {
-    expect(PAGE.indexOf('>Loading</div>')).toBeLessThan(PAGE.indexOf('id="lu-slow-start"'))
+    expect(PAGE.indexOf('>Loading</div>')).toBeLessThan(PAGE.indexOf('id="pny-slow-start"'))
   })
 
   it('loads its stylesheet from the app itself, in the head', () => {
@@ -43,18 +43,18 @@ describe('the slow start line of the loading screen', () => {
   })
 
   it('appears after 20 seconds through an animation of the stylesheet', () => {
-    expect(CSS).toContain('#lu-slow-start { animation: lu-slow-start 0.4s ease-out 20s forwards; }')
-    expect(CSS).toContain('@keyframes lu-slow-start { to { opacity: 1; } }')
+    expect(CSS).toContain('#pny-slow-start { animation: pny-slow-start 0.4s ease-out 20s forwards; }')
+    expect(CSS).toContain('@keyframes pny-slow-start { to { opacity: 1; } }')
   })
 
   it('never shows on a phone, where the restore of the chats may take that long', () => {
-    expect(CSS).toMatch(/html\.lu-first-light #lu-slow-start,\s*html\.lu-first-dark #lu-slow-start \{ display: none; \}/)
+    expect(CSS).toMatch(/html\.pny-first-light #pny-slow-start,\s*html\.pny-first-dark #pny-slow-start \{ display: none; \}/)
   })
 
   it('says what to do and where the log is, without dashes', () => {
     const { text } = hint()
     expect(text).toContain('tray icon')
-    expect(text).toContain('%LOCALAPPDATA%\\lu-labs\\logs')
+    expect(text).toContain('%LOCALAPPDATA%\\pny-labs\\logs')
     expect(text).not.toMatch(/[–—]| - /)
   })
 

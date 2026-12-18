@@ -38,7 +38,7 @@ describe('lmStudioBaseArg names the key lmStudioBase and reads both LM Studio sp
 
   it('omits the base for any other provider name, never guesses one', () => {
     expect(lmStudioBaseArg({ name: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1' }).lmStudioBase).toBeUndefined()
-    expect(lmStudioBaseArg({ name: 'Locally Uncensored Engine', baseUrl: 'http://127.0.0.1:8127/v1' }).lmStudioBase).toBeUndefined()
+    expect(lmStudioBaseArg({ name: 'PNY Assistant Engine', baseUrl: 'http://127.0.0.1:8127/v1' }).lmStudioBase).toBeUndefined()
   })
 
   it('omits the base when the openai slot is missing entirely', () => {

@@ -188,7 +188,7 @@ export function mergeLatestJson(existing, platforms, fallback) {
  * lost the Mac entry would go unnoticed otherwise (Mac lane, 14.10.2026).
  */
 export const OTHER_PLATFORM_FILES = [
-  { platform: 'darwin-aarch64', file: /^LU_aarch64\.app\.tar\.gz$/ },
+  { platform: 'darwin-aarch64', file: /^PNY_aarch64\.app\.tar\.gz$/ },
   { platform: 'linux-x86_64', file: /\.AppImage(\.tar\.gz)?\.sig$/ },
 ]
 

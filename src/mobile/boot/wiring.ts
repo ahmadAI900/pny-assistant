@@ -19,7 +19,7 @@
  *   remote           remoteSession() of strand 6, so the pairing is kept warm
  *
  * What stays in MobileRoot because it is a hook: useCloudAuth (exactly once),
- * the model list, the mode rule, the sheet for `lu:credits-exhausted`.
+ * the model list, the mode rule, the sheet for `pny:credits-exhausted`.
  */
 import { isTauri, secretGet } from '../../api/backend'
 import { getQuota } from '../../api/cloud/jobs'
@@ -65,7 +65,7 @@ import { COMMON } from '../strings/common'
 import { toast } from '../ui/Toast'
 
 /** Account in the vault that is only ever read, to learn whether the vault answers. */
-export const KEYCHAIN_PROBE_ACCOUNT = 'lu-keychain-probe'
+export const KEYCHAIN_PROBE_ACCOUNT = 'pny-keychain-probe'
 
 function timeout<T>(ms: number, value: T): Promise<T> {
   return new Promise((resolve) => setTimeout(() => resolve(value), ms))
@@ -279,7 +279,7 @@ export function wireLogic(options: { device?: string | null } = {}): void {
     // The question is in its chat again: the same words must not wait in the field too (iPhone, package 8, F1).
     if (restored) void import('../screens/chat/parts/draft-save').then((m) => m.dropDraftsAlreadyAsked()).catch(() => {})
   })
-  // The platform seam hears the native pause and resume (plugin lu-native)
+  // The platform seam hears the native pause and resume (plugin pny-native)
   // before the WebView does; the hub of the logic layer gets them from here.
   onLifecycle({
     onBackground: () => emitNativeLifecycle('background'),

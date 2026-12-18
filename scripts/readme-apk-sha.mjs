@@ -6,7 +6,7 @@
 //
 //   node scripts/readme-apk-sha.mjs check            README against GitHub (needs gh)
 //   node scripts/readme-apk-sha.mjs write 3.1.8      links and checksum to 3.1.8 (needs gh)
-//   node scripts/readme-apk-sha.mjs write 3.1.8 --file LU-3.1.8-Android.apk
+//   node scripts/readme-apk-sha.mjs write 3.1.8 --file PNY-3.1.8-Android.apk
 //                                                    also compares with the local file
 //
 // The two checksum places sit between <!-- apk-sha256 --> marks: the Android
@@ -18,12 +18,12 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
-const REPO = 'PurpleDoubleD/locally-uncensored'
+const REPO = 'PurpleDoubleD/pny-assistant'
 const SLOT = /<!-- apk-sha256 -->`([^`]*)`<!-- \/apk-sha256 -->/g
-const APK_NAME = /LU-(\d+\.\d+\.\d+)-Android\.apk/g
+const APK_NAME = /PNY-(\d+\.\d+\.\d+)-Android\.apk/g
 
 export function apkName(version) {
-  return `LU-${version}-Android.apk`
+  return `PNY-${version}-Android.apk`
 }
 
 /** What the README says: the checksums in the marks and the APK versions it links. */

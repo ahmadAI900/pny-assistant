@@ -42,7 +42,7 @@ export {
   FONT_SCALE_EVENT,
   FONT_SCALE_MAX,
 } from './font-scale'
-export { nativeBridge, bridgeIsBundled, type LuNativeBridge } from './bridge'
+export { nativeBridge, bridgeIsBundled, type PnyNativeBridge } from './bridge'
 export {
   installLifecycle,
   lifecycleState,

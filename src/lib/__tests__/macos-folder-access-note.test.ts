@@ -1,6 +1,6 @@
 /**
  * A14 (2.6.8), the owner: a folder under ~/Desktop, ~/Documents or ~/Downloads
- * makes macOS ask for access the first time LU walks it. That dialog is the
+ * makes macOS ask for access the first time PNY walks it. That dialog is the
  * system asking on the user's behalf and nothing may prevent it; what the
  * panel can do is stop it from arriving as a surprise from an app that just
  * started reading a folder.
@@ -25,7 +25,7 @@ describe('the three folders macOS gates', () => {
   })
 
   it('fires for anything inside one of them, however deep', () => {
-    expect(macOsWillAskForFolder('/Users/alice/Desktop/LU/models', MAC)).toBe(true)
+    expect(macOsWillAskForFolder('/Users/alice/Desktop/PNY/models', MAC)).toBe(true)
     expect(macOsWillAskForFolder('/Users/alice/Documents/ai/gguf/chat', MAC)).toBe(true)
   })
 

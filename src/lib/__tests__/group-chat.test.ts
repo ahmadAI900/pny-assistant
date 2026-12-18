@@ -114,7 +114,7 @@ describe('chatStore.setGroupModels', () => {
   })
 
   it('stores the line-up on the conversation and caps it at four', () => {
-    const id = useChatStore.getState().createConversation('gemma4:12b', '', 'lu')
+    const id = useChatStore.getState().createConversation('gemma4:12b', '', 'pny')
     useChatStore.getState().setGroupModels(id, ['a', 'b', 'c', 'd', 'e'])
     const conv = useChatStore.getState().conversations[0]
     expect(conv.groupModels).toEqual(['a', 'b', 'c', 'd'])
@@ -122,7 +122,7 @@ describe('chatStore.setGroupModels', () => {
   })
 
   it('clearing turns the chat back into a single-model chat', () => {
-    const id = useChatStore.getState().createConversation('gemma4:12b', '', 'lu')
+    const id = useChatStore.getState().createConversation('gemma4:12b', '', 'pny')
     useChatStore.getState().setGroupModels(id, ['a', 'b'])
     useChatStore.getState().setGroupModels(id, [])
     expect(isGroupChat(useChatStore.getState().conversations[0].groupModels)).toBe(false)

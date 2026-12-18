@@ -23,7 +23,7 @@
 import { useEffect, useRef } from 'react'
 import { isTauri } from '../../api/backend'
 import { stopBundledEngine } from '../../api/engine'
-import { announceChatModelReplaced } from '../../api/lu-engine-switch'
+import { announceChatModelReplaced } from '../../api/pny-engine-switch'
 import { pickForMode, replacedBehindTheUsersBack } from '../../lib/active-model-mode'
 import { offloadWhenLocalLaneFree } from '../../lib/cloud-offload-defer'
 import { oweEngineResume } from '../../lib/engine-resume-policy'
@@ -67,6 +67,6 @@ export function useModeFollow(): void {
     }
     if (!wasInCloud.current) return
     wasInCloud.current = false
-    window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+    window.dispatchEvent(new CustomEvent('pny-models-refresh'))
   }, [appMode])
 }

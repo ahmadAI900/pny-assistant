@@ -124,7 +124,7 @@ describe('the space check before a bundle download', () => {
   })
 
   it('a bundle that does not fit starts no download and says how much is short', async () => {
-    const SHORT = 'Not enough free space: 0.5 GB short. The download is 27.1 GB, LU keeps 2.0 GB of the drive free, and the drive has 28.6 GB free. Free up some space and start it again.'
+    const SHORT = 'Not enough free space: 0.5 GB short. The download is 27.1 GB, PNY keeps 2.0 GB of the drive free, and the drive has 28.6 GB free. Free up some space and start it again.'
     backendCall.mockImplementation(async (cmd: string) => {
       if (cmd === 'check_model_sizes') return []
       if (cmd === 'check_download_space') return { fits: false, message: SHORT }

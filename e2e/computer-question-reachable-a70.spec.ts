@@ -12,10 +12,10 @@ import { openNewChat, appModules, type AppWindow, expectWorkspaceAsk, answerWork
  * sizes Windows offers for larger text: every answer must lie inside the
  * panel and take a click.
  *
- * With LU_A70_SHOTS set to a folder, each state is saved as a picture.
+ * With PNY_A70_SHOTS set to a folder, each state is saved as a picture.
  */
 
-const SHOTS = process.env.LU_A70_SHOTS
+const SHOTS = process.env.PNY_A70_SHOTS
 const MODEL = 'gemma-3-12b-it-q4_k_m'
 const SCREEN = readFileSync(resolve(process.cwd(), 'e2e/fixtures/computer-task', '01-editor.jpg')).toString('base64')
 const step = (value: Record<string, unknown>) => ({ text: JSON.stringify(value) })
@@ -36,14 +36,14 @@ async function boot(page: Page, theme: 'dark' | 'light', sensitive: boolean) {
   })
   await seedOnboardingDone(page)
   await page.addInitScript((allowed) => {
-    window.localStorage.setItem('locally-uncensored-permissions', JSON.stringify({
+    window.localStorage.setItem('pny-assistant-permissions', JSON.stringify({
       state: {
         globalPermissions: { filesystem: 'auto', terminal: 'auto', desktop: 'auto', web: 'auto', system: 'auto', image: 'auto', video: 'auto', workflow: 'auto' },
         conversationOverrides: {}, perToolOverrides: {}, modeScope: 'agent',
       },
       version: 2,
     }))
-    window.localStorage.setItem('locally-uncensored-computer', JSON.stringify({
+    window.localStorage.setItem('pny-assistant-computer', JSON.stringify({
       state: { enabled: true, alwaysAllowed: allowed ? [{ key: 'notepad.exe', name: 'Notepad' }] : [], executorModel: null },
       version: 1,
     }))
@@ -90,7 +90,7 @@ for (const theme of ['dark', 'light'] as const) {
       await boot(page, theme, false)
       await page.evaluate((s) => { document.documentElement.style.fontSize = `${s}%` }, scale)
       const panel = page.getByTestId('computer-panel')
-      const app = panel.getByRole('group', { name: 'Allow LU to control Notepad?' })
+      const app = panel.getByRole('group', { name: 'Allow PNY to control Notepad?' })
       await expect(app).toBeVisible({ timeout: 30_000 })
       await expectInside(panel, app, ['Deny', 'Always allow', 'Allow once', 'Allow for this session'])
       await shot(page, `a70-app-${scale}-${theme}`)

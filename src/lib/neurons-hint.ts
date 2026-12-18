@@ -13,7 +13,7 @@ import { persist } from 'zustand/middleware'
 export const NEURONS_HINT_ON = true
 /** Its storage key names the release it belongs to (3.1.0; no version is
  *  typed into the interface, lib/app-version.ts is the one source). */
-export const NEURONS_HINT_KEY = 'lu-neurons-hint-310'
+export const NEURONS_HINT_KEY = 'pny-neurons-hint-310'
 
 export const NEURONS_HINT_LABEL = 'New: Neurons'
 

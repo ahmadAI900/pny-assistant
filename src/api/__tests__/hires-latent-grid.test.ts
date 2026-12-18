@@ -12,7 +12,7 @@
  * decoded it at four times the base.
  *
  * `comfyLatentSize` below replays what ComfyUI does with the latent size on
- * each node LU writes (nodes.py, comfy/sample.py fix_empty_latent_channels),
+ * each node PNY writes (nodes.py, comfy/sample.py fix_empty_latent_channels),
  * so the tests read the size the picture really comes out at off the graph
  * the app sends, and compare it with the size the app names.
  *
@@ -148,7 +148,7 @@ function plainGraph(latentNode: string, width: number, height: number): ComfyApi
     '3': { class_type: 'CLIPTextEncode', inputs: { text: '', clip: ['9', 0] } },
     '4': { class_type: 'KSampler', inputs: { model: ['1', 0], positive: ['2', 0], negative: ['3', 0], latent_image: ['8', 0], seed: 1, steps: 38, cfg: 1, sampler_name: 'euler', scheduler: 'simple', denoise: 1 } },
     '5': { class_type: 'VAEDecode', inputs: { samples: ['4', 0], vae: ['10', 0] } },
-    '6': { class_type: 'SaveImage', inputs: { images: ['5', 0], filename_prefix: 'LU' } },
+    '6': { class_type: 'SaveImage', inputs: { images: ['5', 0], filename_prefix: 'PNY' } },
     '8': { class_type: latentNode, inputs: latentNode === 'EmptyHunyuanLatentVideo' ? { width, height, length: 1, batch_size: 1 } : { width, height, batch_size: 1 } },
     '9': { class_type: 'CLIPLoader', inputs: { clip_name: 'te.safetensors', type: 'stable_diffusion' } },
     '10': { class_type: 'VAELoader', inputs: { vae_name: 'vae.safetensors' } },

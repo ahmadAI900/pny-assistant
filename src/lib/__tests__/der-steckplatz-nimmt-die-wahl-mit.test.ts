@@ -47,7 +47,7 @@ const { slotHandbackUpdate } = await import('../openai-slot-handover')
 const { useModelStore } = await import('../../stores/modelStore')
 const { useProviderStore } = await import('../../stores/providerStore')
 
-const LU_ROW = 'openai::Qwen3-4B-Q4_K_M'
+const PNY_ROW = 'openai::Qwen3-4B-Q4_K_M'
 const LMS_ROW = 'openai::qwen2.5-0.5b-instruct@q4_k_m'
 const OLLAMA_ROW = 'llama3:8b'
 const LMS_URL = 'http://localhost:1234/v1'
@@ -59,7 +59,7 @@ const FOREIGN = { enabled: true, managed: false }
 /** Die Zeilen, die im Waehler stehen, in der Form, die `bundledToAIModels` und
  *  die Fremdlisten wirklich schreiben. */
 const ROWS = [
-  { name: LU_ROW, model: 'Qwen3-4B-Q4_K_M', size: 2_300_000_000, type: 'text', provider: 'openai', providerName: 'LU Engine' },
+  { name: PNY_ROW, model: 'Qwen3-4B-Q4_K_M', size: 2_300_000_000, type: 'text', provider: 'openai', providerName: 'LU Engine' },
   { name: LMS_ROW, model: 'qwen2.5-0.5b-instruct@q4_k_m', size: 0, type: 'text', provider: 'openai', providerName: 'LM Studio' },
   { name: OLLAMA_ROW, model: OLLAMA_ROW, size: 0, type: 'text', provider: 'ollama', providerName: 'Ollama' },
 ]
@@ -71,7 +71,7 @@ function listeSetzen(): void {
 
 /** Der Steckplatz, wie er nach einem Wechsel zur LU Engine dasteht: unsere
  *  Engine drin, LM Studio auf der Standby-Karte. */
-function luEngineImSteckplatz(): void {
+function pnyEngineImSteckplatz(): void {
   useProviderStore.getState().setProviderConfig('openai', {
     enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
     isLocal: true, displaced: { name: 'LM Studio', baseUrl: LMS_URL, isLocal: true },
@@ -138,9 +138,9 @@ describe('die Regel, ohne Zeitgeber und ohne Store', () => {
 
 describe('DER BEFUND: Enable auf der Standby-Karte nimmt die Wahl mit', () => {
   it('die Wahl auf einem GGUF ueberlebt die Uebergabe nicht', async () => {
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     enableAufDerStandbyKarte()
     await durchlassen()
@@ -155,9 +155,9 @@ describe('DER BEFUND: Enable auf der Standby-Karte nimmt die Wahl mit', () => {
   })
 
   it('und die Frist bleibt ganz: geraeumt wird ohne ein zweites stop_bundled_engine', async () => {
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     enableAufDerStandbyKarte()
     await durchlassen()
@@ -183,21 +183,21 @@ describe('NEGATIVKONTROLLE: wessen Wahl stehen bleibt', () => {
     })
     await durchlassen()
     __resetBuiltinSlotOffloadForTests()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     enableAufDerStandbyKarte() // hier ist es die Karte der LU Engine
     await durchlassen()
 
     expect(useProviderStore.getState().providers.openai.managed).toBe(true)
-    expect(useModelStore.getState().activeModel).toBe(LU_ROW)
+    expect(useModelStore.getState().activeModel).toBe(PNY_ROW)
   })
 
   it('eine Wahl, die der Aufrufer im selben Durchlauf neu setzt, bleibt stehen', async () => {
     // Die Reihenfolge aus useModels.activateModel: erst den Steckplatz
     // abgeben, dann ohne await die Zeile des uebernehmenden Backends setzen.
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ activeModel: LU_ROW })
+    useModelStore.setState({ activeModel: PNY_ROW })
 
     enableAufDerStandbyKarte()
     useModelStore.setState({ activeModel: LMS_ROW })
@@ -210,7 +210,7 @@ describe('NEGATIVKONTROLLE: wessen Wahl stehen bleibt', () => {
   })
 
   it('eine Ollama-Wahl ueberlebt die Uebergabe, sie wird woanders bedient', async () => {
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
     useModelStore.setState({ activeModel: OLLAMA_ROW })
 
@@ -223,14 +223,14 @@ describe('NEGATIVKONTROLLE: wessen Wahl stehen bleibt', () => {
   it('eine Wahl, die in der Liste gar nicht steht, wird nicht geraten', async () => {
     // Vor der ersten Inventar-Runde ist die persistierte Wahl nur ein Name.
     // Sicherer, sie stehen zu lassen: die naechste Liste prueft sie ohnehin.
-    luEngineImSteckplatz()
+    pnyEngineImSteckplatz()
     await durchlassen()
-    useModelStore.setState({ models: [] as never, activeModel: LU_ROW })
+    useModelStore.setState({ models: [] as never, activeModel: PNY_ROW })
 
     enableAufDerStandbyKarte()
     await durchlassen()
 
-    expect(useModelStore.getState().activeModel).toBe(LU_ROW)
+    expect(useModelStore.getState().activeModel).toBe(PNY_ROW)
   })
 
 })

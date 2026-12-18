@@ -53,7 +53,7 @@ test('flash metadata and paid fallback reach the actual desktop composer', async
   await row.getByRole('button', { name: 'Credit rates' }).click()
   await expect(page.getByTestId('model-rate-popover')).toHaveText('No credits on your plan, up to 50,000 tokens per day.')
   await page.keyboard.press('Escape')
-  await row.locator('.lu-picker-pick').click()
+  await row.locator('.pny-picker-pick').click()
   await page.getByRole('button', { name: /New Chat/i }).first().click()
 
   // Runde 3 (Abnahme 19.09.2026, Blocker A2): kein Dauerband mehr ueber der

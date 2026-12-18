@@ -11,13 +11,13 @@ const btnYes = 'flex items-center gap-1 px-2.5 py-1 rounded t-micro font-medium 
 const btnStrong = 'flex items-center gap-1 px-2.5 py-1 rounded t-micro font-medium text-gray-900 dark:text-gray-100 bg-gray-500/10 hover:bg-gray-500/15 border border-gray-500/40 transition-colors'
 const btnNo = 'flex items-center gap-1 px-2.5 py-1 rounded t-micro font-medium text-gray-700 dark:text-gray-300 bg-gray-500/10 hover:bg-gray-500/15 border border-gray-500/20 transition-colors'
 
-// The traffic light in LU's two tones (lib/hinweis.ts, no yellow in the UI):
+// The traffic light in PNY's two tones (lib/hinweis.ts, no yellow in the UI):
 // green is green, the middle state is a grey ring and says what it means,
 // red is red.
 const LIGHT_LABEL: Record<Light, string> = { green: 'Green', yellow: 'Review', red: 'Red' }
 const LIGHT_DOT: Record<Light, string> = { green: 'bg-emerald-500', yellow: 'border-2 border-gray-500 dark:border-gray-400', red: 'bg-red-500' }
 const CLS_LABEL: Record<NodeClass, string> = {
-  core: 'ComfyUI core', installed: 'already installed', 'lu-pack': 'LU installs (pinned list)',
+  core: 'ComfyUI core', installed: 'already installed', 'pny-pack': 'PNY installs (pinned list)',
   registry: 'you install yourself', unknown: 'unknown', api: 'online API', danger: 'risky',
 }
 
@@ -31,7 +31,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 /** The check as the card shows it: drawn from the report's fields, which hold
- *  LU's sentences and cleaned names only, never text of the workflow file. */
+ *  PNY's sentences and cleaned names only, never text of the workflow file. */
 export function WorkflowReportView({ report }: { report: InspectReport }) {
   const groups = new Map<NodeClass, string[]>()
   for (const n of report.nodes) groups.set(n.cls, [...(groups.get(n.cls) ?? []), n.count > 1 ? `${n.type} ×${n.count}` : n.type])
@@ -48,13 +48,13 @@ export function WorkflowReportView({ report }: { report: InspectReport }) {
           <ul className="mt-0.5 space-y-0.5" data-testid="workflow-card-packs">
             {report.installPacks.map((p) => (
               <li key={p.key} className="flex items-center gap-1"><Puzzle size={11} className="shrink-0 text-gray-500 dark:text-gray-400" />
-                Installs {p.name} from LU's list{p.commit ? `, commit ${p.commit.slice(0, 8)}` : ''}. Runs its own code in ComfyUI.
+                Installs {p.name} from PNY's list{p.commit ? `, commit ${p.commit.slice(0, 8)}` : ''}. Runs its own code in ComfyUI.
               </li>
             ))}
           </ul>
         )}
         {report.userPacks.length > 0 && (
-          <p className="mt-0.5 text-gray-600 dark:text-gray-400">Not installed by LU: {report.userPacks.map((p) => p.pack).join(', ')}. Install them yourself in Settings, ComfyUI node packs.</p>
+          <p className="mt-0.5 text-gray-600 dark:text-gray-400">Not installed by PNY: {report.userPacks.map((p) => p.pack).join(', ')}. Install them yourself in Settings, ComfyUI node packs.</p>
         )}
       </Section>
       {report.models.length > 0 && (
@@ -65,7 +65,7 @@ export function WorkflowReportView({ report }: { report: InspectReport }) {
                 {m.name}{' '}
                 <span className="text-gray-500 dark:text-gray-400">
                   {m.state === 'present' ? 'is here'
-                    : m.state === 'catalog' ? `downloads from LU's catalog${m.sizeGB ? `, ${m.sizeGB} GB` : ''} to ${m.folder}${m.sha256 ? ', checksum checked' : ', size checked'}`
+                    : m.state === 'catalog' ? `downloads from PNY's catalog${m.sizeGB ? `, ${m.sizeGB} GB` : ''} to ${m.folder}${m.sha256 ? ', checksum checked' : ', size checked'}`
                       : m.state === 'download' ? `downloads from ${m.host} to ${m.folder}, SHA-256 checked`
                         : m.state === 'missing' ? 'missing, get it yourself'
                           : 'refused'}

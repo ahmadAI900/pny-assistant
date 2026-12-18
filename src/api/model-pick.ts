@@ -6,7 +6,7 @@ import type { ToolArgs } from './mcp/types'
  * Model-Picker gate (v2.5.3). Runs inside executeImageGenerate /
  * executeVideoGenerate BEFORE vramHandoffGenerate — i.e. before the VRAM
  * swap — and returns the model name the generation should use, or null to
- * leave the existing auto-selection untouched. The pick is OURS (LU UI),
+ * leave the existing auto-selection untouched. The pick is OURS (PNY UI),
  * not the LLM's:
  *
  *   - explicit `model` arg from the user/LLM   → no picker (intent wins)

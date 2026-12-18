@@ -29,7 +29,7 @@ pub fn python_command<S: AsRef<std::ffi::OsStr>>(python_bin: S) -> Command {
     #[cfg(target_os = "windows")]
     cmd.creation_flags(CREATE_NO_WINDOW);
     // K11/K14: the interpreter this runs is always the SYSTEM Python (or a
-    // venv built from it), never a Python LU bundles itself, so it is a
+    // venv built from it), never a Python PNY bundles itself, so it is a
     // foreign program in exactly the sense `foreign_system_command` names,
     // and pip (always invoked as `<python> -m pip`, see install/pip.rs)
     // rides along for free. `sanitize_appimage_python_env` above cleans
@@ -82,7 +82,7 @@ pub fn is_appimage_python_env(value: &str) -> bool {
 /// here"; K14 (Reddit, 2026-09-17) is the counterexample: a ComfyUI venv's
 /// own `_ssl` extension failed to load under the inherited
 /// `LD_LIBRARY_PATH` after an in-app AppImage update, `import ssl` raised,
-/// and LU's own diagnosis misread that ImportError as "this Python was
+/// and PNY's own diagnosis misread that ImportError as "this Python was
 /// built without ssl" instead of an environment collision. The venv's
 /// interpreter is a foreign program in exactly `foreign_system_command`'s
 /// sense, so it does not go through a global unset, `python_command` (this
@@ -113,7 +113,7 @@ pub fn venv_python_path(comfyui_dir: &Path) -> PathBuf {
 }
 
 /// Same as [`venv_python_path`] but for an arbitrary venv directory name.
-/// ComfyUI installs in the wild use either the classic `venv` (LU's own
+/// ComfyUI installs in the wild use either the classic `venv` (PNY's own
 /// PEP 668 installer — Bug E) or the modern `.venv` (`uv`,
 /// `python -m venv .venv`). The file is NOT guaranteed to exist.
 pub fn venv_python_path_named(comfyui_dir: &Path, venv_name: &str) -> PathBuf {
@@ -155,7 +155,7 @@ pub enum ComfyVenv {
 ///
 /// Both the classic `venv` and the modern `.venv` are checked (issue #51,
 /// A user: a macOS/Linux ComfyUI installed into `.venv` was missed and started
-/// on the system Python). `venv` first, so LU's own installer keeps its exact
+/// on the system Python). `venv` first, so PNY's own installer keeps its exact
 /// behaviour. Usable beats Broken beats Absent.
 ///
 /// What makes a directory a venv rather than a leftover folder: either its
@@ -185,7 +185,7 @@ pub fn comfy_venv_state(comfyui_dir: &Path) -> ComfyVenv {
     }
     // Comfy Desktop (Discord 25.10.2026) keeps each install as
     // `ComfyUI-Installs\<name>\ComfyUI`, and its environment presumably one
-    // level up, beside that folder. Without a venv of its own LU started such
+    // level up, beside that folder. Without a venv of its own PNY started such
     // an install on the system Python. Only inside `ComfyUI-Installs`: an
     // ordinary `~/ComfyUI` must never pick up an unrelated `~/.venv`.
     if broken.is_none() && in_comfy_desktop_installs(comfyui_dir) {
@@ -349,7 +349,7 @@ fn developer_dir() -> Option<PathBuf> {
 /// Windows: probe in order of reliability. Crucially this now tries the `py -3`
 /// launcher and C:\Program Files\Python* — without them, an all-users python.org
 /// install that skipped the "Add to PATH" checkbox (the a user "python not
-/// installed" Discord report) was invisible to LU even though Python WAS
+/// installed" Discord report) was invisible to PNY even though Python WAS
 /// installed: `where python` returned nothing (or only the Store stub) and the
 /// fixed-path scan only looked at the bare `C:\PythonXX` drive-root layout.
 #[cfg(target_os = "windows")]
@@ -532,8 +532,8 @@ pub fn is_trainer_arch(bits: u32, machine: &str) -> bool {
     bits == 64 && machine.eq_ignore_ascii_case("AMD64")
 }
 
-/// Every interpreter this machine has, LU's usual order, duplicates and the
-/// Store stub dropped. `get_python_bin` answers "which Python does LU use";
+/// Every interpreter this machine has, PNY's usual order, duplicates and the
+/// Store stub dropped. `get_python_bin` answers "which Python does PNY use";
 /// a lane whose wheels stop at a version has to ask "which Pythons are
 /// there" and pick its own. Until 2.6.8 nobody asked, so a box whose newest
 /// Python was 3.14 built the trainer venv from 3.14 and died at step 4/4
@@ -753,7 +753,7 @@ mod tests {
     #[test]
     fn python_command_strips_an_appimage_ld_library_path() {
         // K11: the interpreter python_command builds is always the SYSTEM
-        // python (or a venv on top of it), never something LU bundles, so it
+        // python (or a venv on top of it), never something PNY bundles, so it
         // must not inherit an AppImage's own library path the way `git` did
         // on CachyOS/Arch (K2/K11 field report, a user 2026-09-16).
         std::env::set_var("APPDIR", "/tmp/.mount_LocallieGkad");
@@ -886,8 +886,8 @@ mod tests {
 
     /// ── Why these three no longer name their own directory ──
     ///
-    /// They used the FIXED paths `<temp>/lu-venv-test-missing`,
-    /// `…-present` and `lu-dotvenv-test-present`, and each began by deleting
+    /// They used the FIXED paths `<temp>/pny-venv-test-missing`,
+    /// `…-present` and `pny-dotvenv-test-present`, and each began by deleting
     /// its own. Every concurrent copy of this test binary used the same three,
     /// so one copy's `remove_dir_all` landed between another's `create_dir_all`
     /// and its `resolve_comfyui_venv_python` — the stub python was gone and the
@@ -1177,7 +1177,7 @@ mod tests {
     #[cfg(target_os = "windows")]
     #[test]
     fn scan_python_subdirs_none_for_missing_dir() {
-        let missing = std::env::temp_dir().join("lu-no-such-python-dir-zzz");
+        let missing = std::env::temp_dir().join("pny-no-such-python-dir-zzz");
         let _ = fs::remove_dir_all(&missing);
         assert!(scan_python_subdirs(&missing, "test").is_none());
     }
@@ -1186,7 +1186,7 @@ mod tests {
     #[test]
     fn scan_python_subdirs_skips_non_python_dirs() {
         // A dir with no Python3xx subfolder yields None (doesn't pick garbage).
-        let tmp = std::env::temp_dir().join("lu-pf-scan-test");
+        let tmp = std::env::temp_dir().join("pny-pf-scan-test");
         let _ = fs::remove_dir_all(&tmp);
         fs::create_dir_all(tmp.join("NotPython").join("nested")).unwrap();
         assert!(scan_python_subdirs(&tmp, "test").is_none());

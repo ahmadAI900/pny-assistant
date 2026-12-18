@@ -278,7 +278,7 @@ describe('protocol version negotiation', () => {
 })
 
 describe('sign in and errors', () => {
-  it('sends the bearer token and custom headers, and a custom header cannot replace LU\'s own', async () => {
+  it('sends the bearer token and custom headers, and a custom header cannot replace PNY\'s own', async () => {
     const server = fakeServer({ initialize: initOk('2025-11-25', { 'Mcp-Session-Id': 'real' }), 'tools/list': toolsOk(['a']) })
     const client = new MCPHttpClient(config(), {
       fetch: server.fetch,
@@ -304,7 +304,7 @@ describe('sign in and errors', () => {
   it('an unreachable server and a bad URL read as what they are', async () => {
     const down: McpFetch = async () => { throw new TypeError('Failed to fetch') }
     await expect(new MCPHttpClient(config(), { fetch: down }).connect())
-      .rejects.toThrow('LU could not reach the server. Check the URL and that the server is running.')
+      .rejects.toThrow('PNY could not reach the server. Check the URL and that the server is running.')
     await expect(new MCPHttpClient(config({ url: 'ftp://x' }), { fetch: down }).connect())
       .rejects.toThrow('The address must start with http:// or https://.')
   })

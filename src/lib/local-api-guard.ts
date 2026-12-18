@@ -10,7 +10,7 @@
  * swaps the JSON requirement for an audio requirement rather than dropping
  * the check: a JSON or text body on /transcribe is still refused, and every
  * other endpoint keeps the strict application/json rule. CSRF protection
- * (the x-locally-uncensored header and the origin check) stays on for
+ * (the x-pny-assistant header and the origin check) stays on for
  * transcribe, the client sends the header like every backendCall does.
  *
  * `url` is mount-relative, the middleware mounts at '/local-api', so the

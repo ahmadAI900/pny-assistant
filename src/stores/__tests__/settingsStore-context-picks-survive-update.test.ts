@@ -38,7 +38,7 @@ const PICKS = {
     'lmstudio|gemma-4-31b-it-2': 262144,
     'http://192.168.1.20:5001/v1|gemma-4-31B-it-UD-Q8_K_XL': 262144,
   },
-  cloudSendWindowByModel: { 'lu-cloud::qwen3.6-plus': 131072 },
+  cloudSendWindowByModel: { 'pny-cloud::qwen3.6-plus': 131072 },
   builtinEngine: { ctx: 65536, ctxChosen: true },
 }
 

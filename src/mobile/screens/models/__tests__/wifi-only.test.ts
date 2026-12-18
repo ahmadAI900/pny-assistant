@@ -28,7 +28,7 @@ vi.mock('../parts/adapters/downloads', () => ({
   },
 }))
 vi.mock('../../../../api/discover', () => ({
-  luEngineDownloadDir: async () => '/models',
+  pnyEngineDownloadDir: async () => '/models',
   checkDownloadSpace: async () => ({ ok: true, freeBytes: 64e9, neededBytes: 0 }),
 }))
 vi.mock('../parts/download-state', async (orig) => ({ ...(await orig<typeof import('../parts/download-state')>()), spaceShortfall: () => null }))
@@ -50,7 +50,7 @@ import { installWifiOnlyRule, onMobileData, setPref } from '../parts/adapters/pr
 import { allowMobileDataFor, mayResumeNow, startDownload } from '../parts/start-download'
 import type { FitView } from '../parts/fit'
 
-const PLUGIN = resolve(__dirname, '../../../../../src-tauri/plugins/lu-native')
+const PLUGIN = resolve(__dirname, '../../../../../src-tauri/plugins/pny-native')
 const read = (path: string) => readFileSync(resolve(PLUGIN, path), 'utf8')
 
 beforeEach(() => {
@@ -234,7 +234,7 @@ describe('a row that stands still for the rule says so', () => {
 
 describe('native code holds the rule without the page', () => {
   it('Android: asked before every piece of a transfer and once a second inside one, kept in the list file', () => {
-    const engine = read('android/src/main/java/com/purpledoubled/lunative/DownloadEngine.kt')
+    const engine = read('android/src/main/java/com/purpledoubled/pnynative/DownloadEngine.kt')
     const loop = engine.slice(engine.indexOf('private fun transfer(worker: Worker)'), engine.indexOf('private fun waitForNetwork('))
     expect(loop).toMatch(/if \(heldForWifi\(id\)\) \{/)
     const once = engine.slice(engine.indexOf('private fun transferOnce('))
@@ -257,8 +257,8 @@ describe('native code holds the rule without the page', () => {
 
   it('the three commands exist in Rust, Kotlin, Swift and the permission list', () => {
     const commands = read('src/commands.rs')
-    const kotlin = read('android/src/main/java/com/purpledoubled/lunative/LuNativePlugin.kt')
-    const swift = read('ios/Sources/LuNativePlugin.swift')
+    const kotlin = read('android/src/main/java/com/purpledoubled/pnynative/PnyNativePlugin.kt')
+    const swift = read('ios/Sources/PnyNativePlugin.swift')
     const perms = read('permissions/default.toml')
     for (const [rust, bridge] of [['bg_download_network_rule', 'bgNetworkRule'], ['bg_download_allow_metered', 'bgAllowMetered'], ['connection_info', 'connectionInfo']]) {
       expect(commands).toContain(`fn ${rust}<`)

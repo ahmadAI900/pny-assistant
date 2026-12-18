@@ -1,7 +1,7 @@
 /**
  * Zustand des Remote-Clients in der Mobile-Shell.
  *
- * Haelt die Verbindung zu einem Desktop-LU, die Chats, die ueber dessen
+ * Haelt die Verbindung zu einem Desktop-PNY, die Chats, die ueber dessen
  * Modelle laufen, und den Entwurf je Chat. Die Protokollarbeit macht
  * `remoteClient.ts`, das Netz kommt ueber den hereingereichten Transport.
  *
@@ -81,7 +81,7 @@ import {
   type SealedPin,
 } from './sealedChannel'
 import {
-  RemoteNotLuError,
+  RemoteNotPnyError,
   RemoteOpenPairingError,
   RemotePairingDeniedError,
   RemoteScanNeededError,
@@ -276,7 +276,7 @@ export interface RemoteClientState {
   /**
    * Ein Link, den das System der App zugestellt hat und der auf Bestaetigung
    * wartet. Nie automatisch verbinden: jede App auf dem Handy kann einen
-   * `lu://remote`-Link ausloesen.
+   * `pny://remote`-Link ausloesen.
    */
   pendingLink: PairingTarget | null
   /** Waehrend der Desktop seinen Nutzer fragt (Status 'pairing'). */
@@ -405,7 +405,7 @@ export interface RemoteClientStore {
   attachLifecycle: (env?: LifecycleEnv) => () => void
 }
 
-export const REMOTE_STORE_KEY = 'lu-mobile-remote'
+export const REMOTE_STORE_KEY = 'pny-mobile-remote'
 const NEW_CHAT_TITLE = 'New Chat'
 
 function uid(prefix: string): string {
@@ -668,7 +668,7 @@ export function createRemoteClientStore(deps: RemoteClientStoreDeps = {}): Remot
             return readDesktopStatus(await statusClient(address, probeMs).probe())
           } catch (err) {
             if (err instanceof RemoteTimeoutError) return 'silent'
-            return err instanceof RemoteNotLuError && err.status === 404 ? 'gone' : null
+            return err instanceof RemoteNotPnyError && err.status === 404 ? 'gone' : null
           }
         }
 
@@ -876,7 +876,7 @@ export function createRemoteClientStore(deps: RemoteClientStoreDeps = {}): Remot
             set({ status: 'blocked', error: info })
           } else if (err instanceof RemoteUnreachableError || err instanceof RemoteTimeoutError) {
             set({ status: 'offline', error: info })
-          } else if (err instanceof RemoteError && err.code === 'not-lu') {
+          } else if (err instanceof RemoteError && err.code === 'not-pny') {
             set({ status: 'offline', error: info })
           } else if (err instanceof RemoteError && err.code === 'engine-loading') {
             // W72: the computer answers and loads its model. The reconnect asks

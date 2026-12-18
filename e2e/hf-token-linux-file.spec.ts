@@ -7,8 +7,8 @@ import { seedOnboardingDone } from './support/cloud-mock'
  * saved into a 0600 file by Rust, and the field says so and names the file.
  * Before 3.1.0 the same click ended in "keychain unsupported on this platform".
  */
-const SHOTS = process.env.LU_SHOTS_DIR
-const FILE = '/home/you/.local/share/lu-labs/secrets.json'
+const SHOTS = process.env.PNY_SHOTS_DIR
+const FILE = '/home/you/.local/share/pny-labs/secrets.json'
 
 for (const kind of ['file', 'os'] as const) {
   test(`the Hugging Face token saves and says where it went (${kind})`, async ({ page }) => {

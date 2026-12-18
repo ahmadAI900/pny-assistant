@@ -126,7 +126,7 @@ describe('Stop never opens a second line', () => {
 
   it('the slot has a fixed footprint, so the two states cannot differ in size', () => {
     // D-T07: the footprint is still fixed, but it is no longer a loose `26px`
-    // twice — it names `--control-h-sm`, the same rung `.lu-control` stands on.
+    // twice — it names `--control-h-sm`, the same rung `.pny-control` stands on.
     // A literal here would drift the moment the rung moves, which is exactly
     // the finding the audit filed under "11-15 control heights per screen".
     expect(INPUT).toMatch(
@@ -153,7 +153,7 @@ describe('the action bar is one quiet row', () => {
   it('does not wrap in any state; by width only below 26rem, and then always the same way', () => {
     expect(bar).toBeGreaterThan(-1)
     // Only the image-preview strip above the textarea may wrap freely. The
-    // action row may only wrap in a phone-wide composer (P2, LU 3.0.9: at
+    // action row may only wrap in a phone-wide composer (P2, PNY 3.0.9: at
     // 375 px Sampling, the model and Send were pushed out of the frame), and
     // then the right cluster is a full line of its own, so the height depends
     // on the WIDTH alone and never on a run starting.

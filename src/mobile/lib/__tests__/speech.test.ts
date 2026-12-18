@@ -5,7 +5,7 @@
  * asked and neither listed a voice.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { __setBridgeForTests, type LuNativeBridge } from '../../platform/bridge'
+import { __setBridgeForTests, type PnyNativeBridge } from '../../platform/bridge'
 import { __resetSpeechForTests, listPhoneVoices, pickPhoneVoice, readNativeVoices, sortVoicesFor, sourceHasPitch, speakOnDevice, speechSource, stopDeviceSpeech, type PhoneVoice } from '../speech'
 
 interface FakeUtterance {
@@ -77,7 +77,7 @@ function fakeBridge(answer: unknown, behave: 'end' | 'error' | 'hang' | 'early-e
       off()
     }
   })
-  __setBridgeForTests({ speak, stopSpeaking, listVoices, onSpeech } as unknown as LuNativeBridge)
+  __setBridgeForTests({ speak, stopSpeaking, listVoices, onSpeech } as unknown as PnyNativeBridge)
   return { speak, stopSpeaking, listVoices, onSpeech, off, listening: () => handlers.size }
 }
 
@@ -140,7 +140,7 @@ describe('one source', () => {
 
   it('a bridge whose list fails has no voice to offer, and nothing throws', async () => {
     vi.stubGlobal('window', {})
-    __setBridgeForTests({ speak: async () => undefined, listVoices: async () => Promise.reject(new Error('Command plugin:lu-native|list_voices not found')) } as unknown as LuNativeBridge)
+    __setBridgeForTests({ speak: async () => undefined, listVoices: async () => Promise.reject(new Error('Command plugin:pny-native|list_voices not found')) } as unknown as PnyNativeBridge)
     expect((await listPhoneVoices({ waitMs: 0 })).source).toBe('none')
   })
 
@@ -252,7 +252,7 @@ describe('speakOnDevice and stopDeviceSpeech', () => {
 
   it('a bridge without events: that the system took the text is all there is to know', async () => {
     vi.stubGlobal('window', {})
-    __setBridgeForTests({ speak: async () => 'tts-1', listVoices: async () => systemVoices({ id: 'v1', name: 'One' }) } as unknown as LuNativeBridge)
+    __setBridgeForTests({ speak: async () => 'tts-1', listVoices: async () => systemVoices({ id: 'v1', name: 'One' }) } as unknown as PnyNativeBridge)
     await expect(speakOnDevice('Hello')).resolves.toEqual({ source: 'native', spoken: true })
   })
 

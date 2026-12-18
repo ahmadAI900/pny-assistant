@@ -28,7 +28,7 @@ import { HINWEIS_TEXT, HINWEIS_ZEILE } from '../../lib/hinweis'
  * der Screenreader den Nutzer dafuer nicht unterbricht.
  *
  * Der Refresh-Knopf bleibt ein Knopf: er traegt das Haus-Rezept
- * `.lu-control` (dieselbe Haut wie die Knoepfe der Eingabeleiste), also
+ * `.pny-control` (dieselbe Haut wie die Knoepfe der Eingabeleiste), also
  * Rand, Radius, Hover-Fuellung und Fokusring. Sichtbar anklickbar, ohne
  * ein eigener Farbkasten zu sein.
  */
@@ -82,7 +82,7 @@ export function StaleModelsBanner() {
       <button
         onClick={refreshAll}
         disabled={refreshingAll || pending.length === 0}
-        className="lu-control self-center"
+        className="pny-control self-center"
         title={`Re-pull ${countLabel(staleModels.length, 'stale model')}`}
       >
         {refreshingAll ? (

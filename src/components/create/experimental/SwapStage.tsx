@@ -25,7 +25,7 @@ function Pick({ accept, label, onFile, children, className }: {
 }) {
   const ref = useRef<HTMLInputElement>(null)
   return (
-    <button type="button" aria-label={label} onClick={() => ref.current?.click()} className={cn(className, 'cursor-pointer hover:border-lu-accent/60')}>
+    <button type="button" aria-label={label} onClick={() => ref.current?.click()} className={cn(className, 'cursor-pointer hover:border-pny-accent/60')}>
       {children}
       <input
         ref={ref}
@@ -73,7 +73,7 @@ export function SwapStage() {
                   {f.image
                     ? <img src={f.image.url} alt={`New person ${i + 1}`} className="h-full w-full object-cover" />
                     : <ImagePlus size={12} className="m-auto mt-[40%] text-gray-500" />}
-                  <span className="absolute left-0.5 top-0.5 grid h-4 w-4 place-items-center rounded-full bg-lu-accent t-micro font-semibold text-gray-950">{i + 1}</span>
+                  <span className="absolute left-0.5 top-0.5 grid h-4 w-4 place-items-center rounded-full bg-pny-accent t-micro font-semibold text-gray-950">{i + 1}</span>
                 </div>
               ))}
             </div>
@@ -95,7 +95,7 @@ export function SwapStage() {
         <ArrowRight size={16} className="text-gray-500" aria-hidden />
 
         <figure className="flex flex-col items-center gap-1.5">
-          <div className={cn(CARD, 'border-lu-accent/40 bg-lu-accent/[0.06] text-lu-accent')}>
+          <div className={cn(CARD, 'border-pny-accent/40 bg-pny-accent/[0.06] text-pny-accent')}>
             <Sparkles size={20} />
           </div>
           <Caption>Result</Caption>

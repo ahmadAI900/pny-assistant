@@ -306,7 +306,7 @@ describe('die Erkennung darf nicht an der Sprache haengen', () => {
   })
 })
 
-describe('noToolRanNote (Mac 3.1.4: "LU has no tools")', () => {
+describe('noToolRanNote (Mac 3.1.4: "PNY has no tools")', () => {
   it.each(['which tools do you have?', 'hast du ein Werkzeug fuer sowas', 'can you browse', 'go online and check',
     'do you have a browser?', 'can you use your tools for this', 'kannst du ins Internet', 'what tools can you use'])('"%s" gets the note', (t) => {
     expect(noToolRanNote(t)).toBe(NO_TOOL_RAN_NOTE)

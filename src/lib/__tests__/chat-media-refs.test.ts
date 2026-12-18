@@ -5,14 +5,14 @@ const call = (toolName: string, result: string, status = 'completed') => ({
   role: 'assistant',
   agentBlocks: [{ id: 'b', phase: 'tool_call' as const, content: '', timestamp: 1, toolCalls: [{ id: 'x', toolName, args: {}, status: status as 'completed', timestamp: 1, result }] }],
 })
-const pic = call('image_generate', 'Image generated: LU_1.png (prompt: "a")\nhttp://localhost:8188/view?filename=LU_1.png&subfolder=s&type=output')
-const clip = call('video_generate', 'Video generated: LU_2.webp (prompt: "b")\nhttp://localhost:8188/view?filename=LU_2.webp&subfolder=&type=output')
+const pic = call('image_generate', 'Image generated: PNY_1.png (prompt: "a")\nhttp://localhost:8188/view?filename=LU_1.png&subfolder=s&type=output')
+const clip = call('video_generate', 'Video generated: PNY_2.webp (prompt: "b")\nhttp://localhost:8188/view?filename=LU_2.webp&subfolder=&type=output')
 const failed = call('image_generate', 'Image generation hit the 20 minute budget and was cancelled so the GPU is free again.')
 const att = { role: 'user', images: [{ name: 'me.png', mimeType: 'image/png', data: 'AA' }] }
 
 describe('what inputImage names in a chat (A13)', () => {
   it('lists only delivered media, by the file name its result starts with', () => {
-    expect(chatResultMedia([pic, clip, failed]).map((m) => [m.kind, m.name])).toEqual([['image', 'LU_1.png'], ['video', 'LU_2.webp']])
+    expect(chatResultMedia([pic, clip, failed]).map((m) => [m.kind, m.name])).toEqual([['image', 'PNY_1.png'], ['video', 'PNY_2.webp']])
   })
 
   it('reads the address from the last line only', () => {
@@ -21,12 +21,12 @@ describe('what inputImage names in a chat (A13)', () => {
   })
 
   it('an earlier picture by name carries its full address', () => {
-    const r = resolveChatInputRef('LU_1.png', [pic])
+    const r = resolveChatInputRef('PNY_1.png', [pic])
     expect(r).toMatchObject({ kind: 'result', media: { url: expect.stringContaining('subfolder=s') } })
   })
 
   it('an earlier clip is refused even where its name ends in .webp', () => {
-    expect(resolveChatInputRef('LU_2.webp', [clip])).toMatchObject({ kind: 'error', error: expect.stringMatching(/video clip/) })
+    expect(resolveChatInputRef('PNY_2.webp', [clip])).toMatchObject({ kind: 'error', error: expect.stringMatching(/video clip/) })
   })
 
   it('attachments by number and by name; an unknown name is left to ComfyUI', () => {

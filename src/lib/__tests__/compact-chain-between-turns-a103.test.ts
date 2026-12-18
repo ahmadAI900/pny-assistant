@@ -1,7 +1,7 @@
 /**
  * A103, between turns: a long chain of summaries is still merged.
  *
- * In a run LU skips a merge whose old record leaves no room under the cap.
+ * In a run PNY skips a merge whose old record leaves no room under the cap.
  * Between turns the old record is the whole chain. Skipped there, no merge
  * ever came again and every compaction added one more link. This file runs
  * the real path with a model that condenses when it is asked to merge.

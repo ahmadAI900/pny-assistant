@@ -9,11 +9,11 @@
  * IS the system path. Read out of the shipped 2.6.6 deb, which is the build
  * the reporter had:
  *
- *   ar x Locally.Uncensored_2.6.6_amd64.deb && tar tzf data.tar.gz | grep usr/bin
+ *   ar x PNY.Assistant_2.6.6_amd64.deb && tar tzf data.tar.gz | grep usr/bin
  *     usr/bin/llama-server        <- Debian's llama.cpp-tools owns this
- *     usr/bin/locally-uncensored
+ *     usr/bin/pny-assistant
  *
- * The rename to lu-llama-server closed that in 2.6.7. What was still only a
+ * The rename to pny-llama-server closed that in 2.6.7. What was still only a
  * list of four forbidden llama names is now a positive rule, so the next
  * sidecar (an ffmpeg, a whisper server) cannot walk into the same trap.
  *
@@ -47,10 +47,10 @@ const conf = JSON.parse(readFileSync(resolve(root, 'src-tauri/tauri.conf.json'),
 
 /**
  * Prefix every SIDECAR we drop into /usr/bin has to carry. The main binary
- * goes there too, as locally-uncensored, but that is the deb package's own
+ * goes there too, as pny-assistant, but that is the deb package's own
  * name and no other package can own it.
  */
-const OURS = 'lu-'
+const OURS = 'pny-'
 
 /** Is this a file name we may put into a shared system bin directory? */
 export function bundledNameIsOurs(name: string): boolean {
@@ -113,11 +113,11 @@ describe('the bundled binaries claim only paths we own', () => {
   })
 
   it('accepts the name we ship and rejects the one 2.6.6 shipped', () => {
-    expect(bundledNameIsOurs('lu-llama-server')).toBe(true)
-    expect(bundledNameIsOurs('lu-llama-server.exe')).toBe(true)
+    expect(bundledNameIsOurs('pny-llama-server')).toBe(true)
+    expect(bundledNameIsOurs('pny-llama-server.exe')).toBe(true)
     expect(bundledNameIsOurs('llama-server')).toBe(false)
     // A bare prefix is not a name.
-    expect(bundledNameIsOurs('lu-')).toBe(false)
+    expect(bundledNameIsOurs('pny-')).toBe(false)
   })
 })
 

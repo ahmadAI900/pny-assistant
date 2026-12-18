@@ -76,7 +76,7 @@ const WURZEL = s(parse(process.cwd()).root)
 const realPath = (p: string): string => realpathSync(p)
 
 beforeAll(() => {
-  basis = s(mkdtempSync(join(tmpdir(), 'lu-jail-symlink-')))
+  basis = s(mkdtempSync(join(tmpdir(), 'pny-jail-symlink-')))
   ws = `${basis}/arbeitsordner`
   geheim = `${basis}/geheim`
   mkdirSync(`${ws}/echt`, { recursive: true })

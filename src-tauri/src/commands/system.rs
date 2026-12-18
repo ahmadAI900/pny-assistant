@@ -162,7 +162,7 @@ pub async fn screenshot() -> Result<serde_json::Value, String> {
 }
 
 fn screenshot_blocking() -> Result<serde_json::Value, String> {
-    // Unique per call. The capture used to land on a fixed `lu-screenshot.png`,
+    // Unique per call. The capture used to land on a fixed `pny-screenshot.png`,
     // and TWO callers reach this: the agent's screenshot tool and the phone
     // bridge (remote.rs). Overlapping calls read each other's half-written PNG,
     // or one deleted the file the other was about to read ("Read screenshot: no
@@ -170,15 +170,15 @@ fn screenshot_blocking() -> Result<serde_json::Value, String> {
     //
     // The PROCESS id joined the uuid on 01.09.2026. The uuid alone already made
     // the name unique; what it did not do is say WHOSE the file is. The temp
-    // directory is shared by every process on the machine — a second LU, an
+    // directory is shared by every process on the machine — a second PNY, an
     // older build, three copies of the test suite — so neither an operator
-    // finding a leftover `lu-screenshot-*.png` nor
+    // finding a leftover `pny-screenshot-*.png` nor
     // `every_screenshot_gets_its_own_temp_file` could tell a file this process
     // made from a stranger's. That test counted the whole directory and failed
     // 5 of 30 runs under three concurrent suites (measured, 01.09.2026) because
     // ANOTHER copy had a capture in flight across its two counts.
     let tmp = std::env::temp_dir().join(format!(
-        "lu-screenshot-{}-{}.png",
+        "pny-screenshot-{}-{}.png",
         std::process::id(),
         uuid::Uuid::new_v4()
     ));
@@ -298,7 +298,7 @@ fn capture_screen_to(tmp: &std::path::Path) -> Result<(), String> {
 // generic failure.
 #[cfg(target_os = "macos")]
 fn capture_screen_to(tmp: &std::path::Path) -> Result<(), String> {
-    const PERMISSION_HINT: &str = "grant LU the Screen Recording permission in System Settings ▸ Privacy & Security ▸ Screen Recording, then try again.";
+    const PERMISSION_HINT: &str = "grant PNY the Screen Recording permission in System Settings ▸ Privacy & Security ▸ Screen Recording, then try again.";
     let mut cmd = crate::process_util::hidden_command("/usr/sbin/screencapture");
     cmd.args(["-x", "-t", "png"]).arg(tmp);
     // A timeout here almost always means the consent dialog is up and nobody
@@ -377,7 +377,7 @@ pub async fn pick_folder(
 }
 
 /// Exit the app. Used by the "full quit" of the command palette and by the
-/// update lane where LU installs itself, which has started the new version
+/// update lane where PNY installs itself, which has started the new version
 /// before it calls this. The plugin's lane ends in `restart_after_update`.
 ///
 /// Live-tested on 2026-05-25: Tauri v2's `app.exit(0)` returns from the run
@@ -411,7 +411,7 @@ pub fn exit_app(app: tauri::AppHandle) {
 /// Linux cannot: the restart would start `current_exe()`, which after a deb
 /// or rpm update is a name the kernel has marked as deleted, and it would
 /// hand the new AppImage the environment of the old mount. So the helper that
-/// already starts the new file after LU has installed itself does it here
+/// already starts the new file after PNY has installed itself does it here
 /// too. It waits for this process to be gone and cleans that environment.
 ///
 /// Whatever goes wrong with the start, the app still exits: the update is
@@ -453,7 +453,7 @@ pub fn restart_after_update(app: tauri::AppHandle) {
 /// macOS/Linux the whole backup/restore + onboarding-marker cluster used to
 /// hard-error; there we use the shared app data dir instead.
 ///
-/// `<APP_DISPLAY_DIR>` ist `Locally Uncensored` in der echten App; auf diesem
+/// `<APP_DISPLAY_DIR>` ist `PNY Assistant` in der echten App; auf diesem
 /// Branch trägt der Name einen Suffix (`crate::app_identity`). Genau diese
 /// Datei — `store_backup.json` — hat der Experiment-Build am 2026-08-31 im
 /// Verzeichnis der echten App überschrieben.
@@ -1045,7 +1045,7 @@ pub async fn restore_stores() -> Result<Option<String>, String> {
 ///
 /// The chat-persistence triad (`store_backup.json`) only covers localStorage
 /// stores. RAG embedding chunks live in IndexedDB under
-/// `locally-uncensored-rag → chunks` because the 768-float vectors blow past
+/// `pny-assistant-rag → chunks` because the 768-float vectors blow past
 /// localStorage's ~10 MB quota for any non-trivial document. After an NSIS
 /// upgrade or WebView2 data reset, localStorage restores the document
 /// metadata but the IndexedDB chunks were silently lost — every "RAG enabled"
@@ -1294,15 +1294,15 @@ mod tests {
 
     #[test]
     fn every_key_that_went_missing_comes_back_not_just_the_first() {
-        let previous = r#"{"chat-conversations":"c","locally-uncensored-memory":"m","rag-store":"r"}"#;
+        let previous = r#"{"chat-conversations":"c","pny-assistant-memory":"m","rag-store":"r"}"#;
         let incoming = r#"{"rag-store":"r2"}"#;
         let mut lost = keys_lost(previous, incoming);
         lost.sort();
-        assert_eq!(lost, vec!["chat-conversations".to_string(), "locally-uncensored-memory".to_string()]);
+        assert_eq!(lost, vec!["chat-conversations".to_string(), "pny-assistant-memory".to_string()]);
         let merged = merged_backup(previous, incoming, &lost);
         let v: serde_json::Value = serde_json::from_str(&merged).unwrap();
         assert_eq!(v["chat-conversations"], "c");
-        assert_eq!(v["locally-uncensored-memory"], "m");
+        assert_eq!(v["pny-assistant-memory"], "m");
         // A key the snapshot DID bring keeps the new value, not the old one.
         assert_eq!(v["rag-store"], "r2");
     }
@@ -1316,7 +1316,7 @@ mod tests {
     ///
     /// ── Why the count is now over THIS process only ──
     ///
-    /// It used to count every `lu-screenshot-*` in the shared temp directory,
+    /// It used to count every `pny-screenshot-*` in the shared temp directory,
     /// before and after, and assert the two numbers matched. That is a question
     /// about the MACHINE, not about this call: measured on 01.09.2026 under
     /// three concurrent copies of the suite it failed 5 of 30 runs with
@@ -1327,13 +1327,13 @@ mod tests {
     #[test]
     fn every_screenshot_gets_its_own_temp_file() {
         let seen: std::collections::HashSet<String> = (0..50)
-            .map(|_| format!("lu-screenshot-{}-{}.png", std::process::id(), uuid::Uuid::new_v4()))
+            .map(|_| format!("pny-screenshot-{}-{}.png", std::process::id(), uuid::Uuid::new_v4()))
             .collect();
         assert_eq!(seen.len(), 50);
 
         // Ours, and nobody else's — a concurrent copy of this binary has a
         // different pid and its files do not match this prefix.
-        let mine = format!("lu-screenshot-{}-", std::process::id());
+        let mine = format!("pny-screenshot-{}-", std::process::id());
         let ours = || {
             std::fs::read_dir(std::env::temp_dir())
                 .unwrap()
@@ -1356,7 +1356,7 @@ mod tests {
         let at = SRC.find("fn screenshot_blocking").expect("screenshot_blocking is gone");
         let body = &SRC[at..at + SRC[at..].find("\n}\n").expect("unterminated fn")];
         assert!(
-            body.contains(r#""lu-screenshot-{}-{}.png""#) && body.contains("std::process::id()"),
+            body.contains(r#""pny-screenshot-{}-{}.png""#) && body.contains("std::process::id()"),
             "screenshot_blocking no longer builds the name this test filters on:\n{body}",
         );
     }
@@ -1489,7 +1489,7 @@ mod tests {
 
     fn scratch_dir(tag: &str) -> std::path::PathBuf {
         let dir = std::env::temp_dir().join(format!(
-            "lu-a1-{tag}-{}-{:?}",
+            "pny-a1-{tag}-{}-{:?}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

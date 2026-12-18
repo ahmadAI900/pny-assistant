@@ -39,8 +39,8 @@ import { VOICE_IDLE } from '../../../lib/voice/session-state'
 
 function model(patch: Record<string, unknown> = {}) {
   useModelStore.setState({
-    activeModel: 'lu-cloud::test-model',
-    models: [{ name: 'lu-cloud::test-model', supportsTools: true, thinkMode: 'toggle', ...patch }],
+    activeModel: 'pny-cloud::test-model',
+    models: [{ name: 'pny-cloud::test-model', supportsTools: true, thinkMode: 'toggle', ...patch }],
   } as never)
 }
 
@@ -66,7 +66,7 @@ describe('the row of switches', () => {
       'Voice settings', 'Agent', 'Where it may work: Workspace only', 'Thinking', 'New chat',
     ])
     for (const button of buttons) {
-      expect(button.className).toBe('lu-control lu-control--icon')
+      expect(button.className).toBe('pny-control pny-control--icon')
       expect(button.getAttribute('title')).toBeTruthy()
     }
   })

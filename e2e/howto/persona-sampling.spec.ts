@@ -41,7 +41,7 @@ const NAME = 'Example Storyteller'
 const STORY = 'Once upon a time, a small fox found a red kite in the grass.'
 
 test('persona-sampling', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   const rec = await Rec.boot(page, 'persona-sampling', 'Sampling values per persona', {
     mode: 'local',

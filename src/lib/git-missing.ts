@@ -1,5 +1,5 @@
 /**
- * "Install Git" (3.1.3, Davids Wunsch 21.11.): where LU says that git is
+ * "Install Git" (3.1.3, Davids Wunsch 21.11.): where PNY says that git is
  * missing, it offers a button instead of a web page.
  *
  * Every sentence the backend writes for a missing git starts with the same

@@ -383,10 +383,10 @@ describe('determineStrategy', () => {
 
 // ─── extractComfyOutputFiles (Bug R — v2.4.7, #6) ───
 //
-// Pre-v2.4.7 LU only checked `images` / `gifs` / `videos` on each history
+// Pre-v2.4.7 PNY only checked `images` / `gifs` / `videos` on each history
 // node output. Custom save nodes (Civitai workflows, SaveImageWithMetadata,
 // audio nodes) publish under other keys; their files landed on disk but
-// never made it into LU's gallery, exactly the symptom in Discussion #6.
+// never made it into PNY's gallery, exactly the symptom in Discussion #6.
 // These tests pin the contract: every keyed array with file-shaped entries
 // is collected, regardless of the key name, and subfolder/type defaults
 // stay safe for downstream URL construction.
@@ -394,7 +394,7 @@ describe('determineStrategy', () => {
 describe('extractComfyOutputFiles', () => {
   it('leaves out the input preview LoadVideo reports (B18 box run)', () => {
     const files = extractComfyOutputFiles({
-      images: [{ filename: 'lu_long_1.mp4', subfolder: '', type: 'input' }],
+      images: [{ filename: 'pny_long_1.mp4', subfolder: '', type: 'input' }],
     })
     expect(files).toEqual([])
     expect(extractComfyOutputFiles({
@@ -461,7 +461,7 @@ describe('extractComfyOutputFiles', () => {
   })
 
   it('fills subfolder + type defaults when a custom node omits them', () => {
-    // Some homemade save nodes only emit { filename } — LU still needs
+    // Some homemade save nodes only emit { filename } — PNY still needs
     // subfolder + type to build the comfyImageUrl, so we default safely.
     const node = {
       files: [{ filename: 'bare.png' }],

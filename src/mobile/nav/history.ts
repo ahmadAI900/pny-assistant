@@ -11,7 +11,7 @@
 import { historyAction } from './core'
 
 interface SentinelState {
-  luNav?: number
+  pnyNav?: number
 }
 
 let sentinel = false
@@ -26,7 +26,7 @@ let listener: ((event: PopStateEvent) => void) | null = null
 export const POP_WAIT_MS = 400
 
 function readSentinel(value: unknown): boolean {
-  return !!value && typeof value === 'object' && typeof (value as SentinelState).luNav === 'number'
+  return !!value && typeof value === 'object' && typeof (value as SentinelState).pnyNav === 'number'
 }
 
 /** What the browser itself says about the entry the page is on. */
@@ -99,7 +99,7 @@ export function syncHistory(depth: number): void {
   sentinel = onSentinel()
   const action = historyAction(sentinel, depth)
   if (action === 'push') {
-    window.history.pushState({ luNav: 1 } satisfies SentinelState, '')
+    window.history.pushState({ pnyNav: 1 } satisfies SentinelState, '')
     sentinel = true
   } else if (action === 'pop') {
     sentinel = false

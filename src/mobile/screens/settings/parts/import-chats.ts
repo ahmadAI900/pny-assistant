@@ -1,5 +1,5 @@
 /**
- * Turning an export of another chat app into chats of LU (E16.3). Pure.
+ * Turning an export of another chat app into chats of PNY (E16.3). Pure.
  *
  * The parser of the logic layer (lib/parsers/chatbot-export.ts) reads the
  * export and hands back one markdown text per conversation, in a fixed
@@ -50,7 +50,7 @@ function stamp(iso: string | null, fallback: number): number {
 }
 
 /**
- * One chat of LU per conversation of the export. The ids are derived from
+ * One chat of PNY per conversation of the export. The ids are derived from
  * platform and title, so importing the same file twice adds nothing twice;
  * two conversations with the same title in one file get a running number.
  */
@@ -73,7 +73,7 @@ export function toConversations(source: readonly NormalisedConversation[], now: 
       content: part.content.trim(),
       timestamp: part.timestamp ?? at + index,
     }))
-    out.push({ id, title: titleOf(conv), messages, model: '', systemPrompt: '', mode: 'lu', createdAt: at, updatedAt: at, personaEnabled: false })
+    out.push({ id, title: titleOf(conv), messages, model: '', systemPrompt: '', mode: 'pny', createdAt: at, updatedAt: at, personaEnabled: false })
   }
   return out
 }

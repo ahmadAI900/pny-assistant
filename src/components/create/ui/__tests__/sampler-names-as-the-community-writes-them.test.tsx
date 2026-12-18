@@ -55,7 +55,7 @@ describe('the readable name', () => {
 })
 
 describe('the sampler picker', () => {
-  const names = () => screen.queryAllByRole('option').map((o) => o.querySelector('.lu-picker-name')?.textContent)
+  const names = () => screen.queryAllByRole('option').map((o) => o.querySelector('.pny-picker-name')?.textContent)
 
   function open(onChange = vi.fn()) {
     render(<Select ariaLabel="Sampler" searchable options={samplerOptions(COMFY_SAMPLERS)} value="dpmpp_2m_sde" onChange={onChange} />)
@@ -91,7 +91,7 @@ describe('the sampler picker', () => {
     const box = open(onChange)
     search(box, 'DPM++ SDE')
     const row = screen.getAllByRole('option')[0]
-    expect(row.querySelector('.lu-picker-sub')?.textContent).toBe('dpmpp_sde')
+    expect(row.querySelector('.pny-picker-sub')?.textContent).toBe('dpmpp_sde')
     fireEvent.click(row)
     expect(onChange).toHaveBeenCalledWith('dpmpp_sde')
   })

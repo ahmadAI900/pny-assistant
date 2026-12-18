@@ -6,7 +6,7 @@ Die Bloecke mit der Kennung `store` sind die Texte fuer die Konsole, woertlich z
 
 Keine Preisaussage: Kein Text sagt, was die App oder LU Cloud kostet oder dass etwas nichts kostet.
 
-Entschieden am 10.10.2026 (`FUER-DAVID.md`, "Entschieden"): Die App heisst bei Google Play nur `LU`. Kein Text nennt den langen Namen des Desktop-Produkts, in keiner Schreibweise, und keiner nennt ein Wort ueber Antworten ohne Ablehnungen. Der Waechter haelt beides.
+Entschieden am 10.10.2026 (`FUER-DAVID.md`, "Entschieden"): Die App heisst bei Google Play nur `PNY`. Kein Text nennt den langen Namen des Desktop-Produkts, in keiner Schreibweise, und keiner nennt ein Wort ueber Antworten ohne Ablehnungen. Der Waechter haelt beides.
 
 Adressen fuer die Play Console (Werte in `PLATZHALTER.md`, seit 14.10.2026 alle live):
 
@@ -20,10 +20,10 @@ Adressen fuer die Play Console (Werte in `PLATZHALTER.md`, seit 14.10.2026 alle 
 ## 1. Titel (hoechstens 30 Zeichen)
 
 ```store play.title max=30
-LU
+PNY
 ```
 
-Der Name ist entschieden (`{{APP_NAME_PLAY}}`: `LU`, 10.10.2026). Die App nennt sich im Play-Bau ueberall `LU`. Nicht entschieden und nicht Teil des Namens: die Kennung des Pakets (`applicationId`), die in der Adresse des Store-Eintrags steht (`FUER-DAVID.md`, "Offen").
+Der Name ist entschieden (`{{APP_NAME_PLAY}}`: `PNY`, 10.10.2026). Die App nennt sich im Play-Bau ueberall `PNY`. Nicht entschieden und nicht Teil des Namens: die Kennung des Pakets (`applicationId`), die in der Adresse des Store-Eintrags steht (`FUER-DAVID.md`, "Offen").
 
 ## 2. Kurzbeschreibung (hoechstens 80 Zeichen)
 
@@ -34,7 +34,7 @@ AI chat that runs on your phone. Optional cloud models for images and voice.
 ## 3. Langbeschreibung (hoechstens 4000 Zeichen)
 
 ```store play.full max=4000
-LU is an AI assistant that can run on your phone. Download a model once, then chat without a connection and without an account. What you write to an on device model stays on this phone.
+PNY is an AI assistant that can run on your phone. Download a model once, then chat without a connection and without an account. What you write to an on device model stays on this phone.
 
 ON YOUR PHONE
 • Chat with language models that run on the phone itself
@@ -44,33 +44,33 @@ ON YOUR PHONE
 • Memory, personas, workflows and a side by side comparison of two models
 • Answers read aloud with the voice of your phone
 
-WITH LU CLOUD (OPTIONAL, NEEDS SIGNING IN)
+WITH PNY CLOUD (OPTIONAL, NEEDS SIGNING IN)
 • Larger hosted models for chat
 • Create: images and video from a prompt, and your own characters
 • Dictation and Cloud voices
-LU asks before it sends anything to LU Cloud for the first time. You can take that consent back in the settings.
+PNY asks before it sends anything to LU Cloud for the first time. You can take that consent back in the settings.
 
-WITH LU ON YOUR COMPUTER
-• Pair the phone with LU on your own computer and use the models there from the phone
+WITH PNY ON YOUR COMPUTER
+• Pair the phone with PNY on your own computer and use the models there from the phone
 
 YOUR DATA
 • Chats with on device models stay on the phone
 • No ads and no tracking across apps
-• LU counts one thing: taps on the Cloud switch, with the direction, the platform and the app version. No account, no content, no device ID. You can turn it off under Privacy
+• PNY counts one thing: taps on the Cloud switch, with the direction, the platform and the app version. No account, no content, no device ID. You can turn it off under Privacy
 • You can delete your account inside the app
 • One file backs up all your chats, to keep or to move
 
 SAFETY
-• LU is made for adults and asks you to confirm that you are 18 or older
+• PNY is made for adults and asks you to confirm that you are 18 or older
 • Every AI answer and every generated image or video has a Report button
 • AI models make mistakes. Check what matters before you rely on it
 
 WHAT YOU NEED
 • Android 7.0 or later on a 64 bit ARM phone
-• On device models need memory. Before a download LU tells you whether a model fits your phone
+• On device models need memory. Before a download PNY tells you whether a model fits your phone
 • A connection once to download a model, and whenever you use LU Cloud
 
-LU is open source under the AGPL-3.0 license.
+PNY is open source under the AGPL-3.0 license.
 ```
 
 Belege je Aussage: Modelle auf dem Geraet und Katalog mit Passung (`screens/models`; seit dem 18.10.2026 nur die Dateien, die der Katalog nennt, `customModelUrl: false`: kein "Import a model file", keine anderen Packungen, keine Suche am Hub, darum steht die fruehere Zeile "Bring your own model file in the GGUF format" nicht mehr im Text), Dokumente, Agent, Websuche, Erinnerungen, Personas, Workflows, Vergleich (`screens/agent`), Vorlesen mit der Stimme des Handys und Diktat ueber LU Cloud (`strings/settings.ts`), Create mit Bild, Video und Charakteren (`screens/create`), Einwilligung (`policy/consent.ts`), Fernzugriff (`remoteDesktop` an im Preset `play`), Zaehler (`strings/settings.ts`, Seite Privacy), Konto loeschen (`accountDeletion`), Sicherung (`Backup and import`), Altersfrage (`ageGate: declare-18`), Meldeknopf (`reportContent`), Android 7.0 und arm64 (`minSdkVersion 24`, nur `arm64-v8a`).
@@ -168,13 +168,13 @@ Zwei Punkte, die nur David beantworten kann:
 Auswahl in der Konsole: "Alle oder einige Funktionen sind eingeschraenkt", mit dem Testkonto unten und diesem Text als Anleitung.
 
 ```store play.review max=4000
-LU works without an account. Everything below under "Without an account" can be tested on a phone with no sign in.
+PNY works without an account. Everything below under "Without an account" can be tested on a phone with no sign in.
 
 WITHOUT AN ACCOUNT
 1. Open the app. It asks "Are you 18 or older?". Tap "Yes, I am 18 or older".
 2. The setup shows "Pick a starter model". Pick the model marked "Recommended" and tap "Download". Starter models start at about 400 MB, so use Wi-Fi.
 3. Tap "Use this model", finish the setup and send a message in the Chat tab. The answer is written by the model on the phone. You can switch on airplane mode before you send it: the chat still answers.
-4. Every answer has a "Report" action. Open it to see how content is reported. Reports go to the LU team.
+4. Every answer has a "Report" action. Open it to see how content is reported. Reports go to the PNY team.
 5. Models tab: the catalogue, each model with a note on whether it fits this phone.
 
 WITH THE TEST ACCOUNT
@@ -188,7 +188,7 @@ Before the first message to LU Cloud the app shows "LU Cloud processes your cont
 
 GOOD TO KNOW
 • The app sells nothing. It shows one sentence without a link: "Plans and credits are available on lu-labs.ai."
-• Remote desktop needs LU on a computer in the same network. It cannot be tested without that computer and is not needed for anything else.
+• Remote desktop needs PNY on a computer in the same network. It cannot be tested without that computer and is not needed for anything else.
 • The app asks for the microphone only when you start dictation, and for notifications only when a download starts.
 • Contact: {{SUPPORT_EMAIL}}
 ```

@@ -15,12 +15,12 @@ import { openNewChat, appModules, type AppWindow, expectWorkspaceAsk, answerWork
  * place is free and the new one black, and decides again. The user can send
  * the panel to any corner with the grip at its top edge, and it stays there.
  *
- * With LU_COMPUTER_SHOTS set to a folder, the page before and after is saved
+ * With PNY_COMPUTER_SHOTS set to a folder, the page before and after is saved
  * there, and so are the two pictures the model was shown. No real window,
  * screen, mouse or keyboard: Rust is the mock, with the rules of surface.rs.
  */
 
-const SHOTS = process.env.LU_COMPUTER_SHOTS
+const SHOTS = process.env.PNY_COMPUTER_SHOTS
 const MODEL = 'gemma-3-12b-it-q4_k_m'
 const screen = (name: string) => readFileSync(resolve(process.cwd(), 'e2e/fixtures/computer-task', name)).toString('base64')
 const SCREENS = ['01-editor.jpg', '02-save-dialog.jpg', '03-saved.jpg'].map(screen)
@@ -59,14 +59,14 @@ async function boot(page: Page, opts: { actionMs?: number } = {}) {
   })
   await seedOnboardingDone(page)
   await page.addInitScript(() => {
-    window.localStorage.setItem('locally-uncensored-permissions', JSON.stringify({
+    window.localStorage.setItem('pny-assistant-permissions', JSON.stringify({
       state: {
         globalPermissions: { filesystem: 'auto', terminal: 'auto', desktop: 'auto', web: 'auto', system: 'auto', image: 'auto', video: 'auto', workflow: 'auto' },
         conversationOverrides: {}, perToolOverrides: {}, modeScope: 'agent',
       },
       version: 2,
     }))
-    window.localStorage.setItem('locally-uncensored-computer', JSON.stringify({ state: { enabled: true, alwaysAllowed: [], executorModel: null }, version: 1 }))
+    window.localStorage.setItem('pny-assistant-computer', JSON.stringify({ state: { enabled: true, alwaysAllowed: [], executorModel: null }, version: 1 }))
   })
   await page.goto('/')
   await expect(page.getByRole('banner')).toBeVisible()
@@ -150,7 +150,7 @@ test('a step that aims under the panel does not run: the panel moves, and the ne
   const panel = page.getByTestId('computer-panel')
 
   // The panel comes up in the top right corner and asks for the app.
-  const app = panel.getByRole('group', { name: 'Allow LU to control Notepad?' })
+  const app = panel.getByRole('group', { name: 'Allow PNY to control Notepad?' })
   await expect(app).toBeVisible({ timeout: 30_000 })
   await expect(surface).toHaveAttribute('data-corner', 'top_right')
   expect(await place(page)).toEqual(at('top_right'))
@@ -214,7 +214,7 @@ test('the grip sends the panel to any corner, and it stays there', async ({ page
   await startTask(page)
   const surface = page.getByTestId('computer-surface')
   const panel = page.getByTestId('computer-panel')
-  await expect(panel.getByRole('group', { name: 'Allow LU to control Notepad?' })).toBeVisible({ timeout: 30_000 })
+  await expect(panel.getByRole('group', { name: 'Allow PNY to control Notepad?' })).toBeVisible({ timeout: 30_000 })
   await desktopBehind(page)
   const grip = panel.getByTestId('computer-grip')
   await expect(grip).toHaveAttribute('title', /press for the next corner, or drag toward a corner/)
@@ -275,7 +275,7 @@ test('with less motion asked for, the panel changes corners in one step', async 
   await boot(page)
   await startTask(page)
   const surface = page.getByTestId('computer-surface')
-  await expect(page.getByTestId('computer-panel').getByRole('group', { name: 'Allow LU to control Notepad?' })).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByTestId('computer-panel').getByRole('group', { name: 'Allow PNY to control Notepad?' })).toBeVisible({ timeout: 30_000 })
   expect(await surface.evaluate((node) => getComputedStyle(node).transitionProperty)).toBe('none')
   // Rust is told too: there the window itself is what would slide.
   expect((await records(page)).surfaces.at(-1)!.want.still).toBe(true)
@@ -287,7 +287,7 @@ test('without that wish the panel slides, and Rust is told so', async ({ page })
   await boot(page)
   await startTask(page)
   const surface = page.getByTestId('computer-surface')
-  await expect(page.getByTestId('computer-panel').getByRole('group', { name: 'Allow LU to control Notepad?' })).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByTestId('computer-panel').getByRole('group', { name: 'Allow PNY to control Notepad?' })).toBeVisible({ timeout: 30_000 })
   expect(await surface.evaluate((node) => getComputedStyle(node).transitionProperty)).toBe('left, top')
   expect(await surface.evaluate((node) => getComputedStyle(node).transitionDuration)).toBe('0.24s, 0.24s')
   expect((await records(page)).surfaces.at(-1)!.want.still).toBe(false)

@@ -92,7 +92,7 @@ async function reopenDocuments(page: Page, chatId: string): Promise<void> {
 /** Not a real key. */
 const SEARCH_KEY = 'test-key-not-real-7731'
 
-const SHOTS = process.env.LU_AGENT_SHOTS
+const SHOTS = process.env.PNY_AGENT_SHOTS
 
 async function shot(page: Page, name: string): Promise<void> {
   if (!SHOTS) return
@@ -108,7 +108,7 @@ async function shot(page: Page, name: string): Promise<void> {
  * Call before the first goto.
  */
 async function keyStorage(page: Page): Promise<void> {
-  // With a bridge the app probes the network at the cloud of LU: answered in the page, nothing leaves the machine.
+  // With a bridge the app probes the network at the cloud of PNY: answered in the page, nothing leaves the machine.
   await answerCloudProbe(page)
   await page.addInitScript(() => {
     const SLOT = '__e2e_key_storage'
@@ -585,7 +585,7 @@ for (const size of SIZES) {
       await page.getByTestId('m-documents-search').tap()
       await expect(page.getByTestId('m-documents-search')).toHaveAttribute('aria-checked', 'true')
 
-      // "Index paused": a reading LU was closed in the middle of stands in the store. The row is there
+      // "Index paused": a reading PNY was closed in the middle of stands in the store. The row is there
       // after leaving the page and after a new start, and it says what to do.
       await page.evaluate(async (id) => {
         const { useRAGStore } = ((await import(/* @vite-ignore */ '/src/stores/ragStore.ts' as string)) as typeof import('../../src/stores/ragStore'))
@@ -600,7 +600,7 @@ for (const size of SIZES) {
       await reopenDocuments(page, chatId)
       const pausedRow = page.getByTestId('m-documents-paused')
       await expect(pausedRow).toContainText('Handbook of the long winter journey.pdf')
-      await expect(pausedRow).toContainText('Paused. LU was closed while it read this file. Choose the file again to finish.')
+      await expect(pausedRow).toContainText('Paused. PNY was closed while it read this file. Choose the file again to finish.')
       await expect(pausedRow).toHaveAttribute('data-state', 'needs-file')
       await expect(pausedRow.getByTestId('m-documents-continue')).toHaveText('Choose file')
       await clean(page, 'documents paused')
@@ -610,7 +610,7 @@ for (const size of SIZES) {
       const again = page.waitForEvent('filechooser')
       await pausedRow.getByTestId('m-documents-continue').tap()
       await (await again).setFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from('x') })
-      await expect(page.getByTestId('m-documents-failed')).toContainText('LU reads PDF, Word and text files.')
+      await expect(page.getByTestId('m-documents-failed')).toContainText('PNY reads PDF, Word and text files.')
       await expect(pausedRow).toBeVisible()
       await page.getByTestId('m-documents-failed-remove').tap()
       await pausedRow.getByTestId('m-documents-paused-remove').tap()
@@ -641,18 +641,18 @@ for (const size of SIZES) {
       await failedRow.getByTestId('m-documents-failed-remove').tap()
       await expect(page.getByTestId('m-documents-failed')).toHaveCount(0)
 
-      // Round 35 (D1, iOS package 15): the copy of the file was gone when LU read it. The row said
+      // Round 35 (D1, iOS package 15): the copy of the file was gone when PNY read it. The row said
       // "Failed. Failed to extract text from ...: The object can not be found here.", words of WebKit.
       await page.evaluate(async (id) => {
         const { useRAGStore } = ((await import(/* @vite-ignore */ '/src/stores/ragStore.ts' as string)) as typeof import('../../src/stores/ragStore'))
-        useRAGStore.setState({ pausedIndex: { [id]: [{ id: 'ix-4', name: 'lu-test.txt', size: 120, at: Date.now(), state: 'failed', reason: 'Failed to extract text from "lu-test.txt": The object can not be found here.', code: 'file_gone' }] } })
+        useRAGStore.setState({ pausedIndex: { [id]: [{ id: 'ix-4', name: 'pny-test.txt', size: 120, at: Date.now(), state: 'failed', reason: 'Failed to extract text from "pny-test.txt": The object can not be found here.', code: 'file_gone' }] } })
       }, chatId)
       await page.reload()
       await page.getByTestId('m-app').waitFor()
       await screensLoaded(page)
       await reopenDocuments(page, chatId)
       const goneRow = page.getByTestId('m-documents-failed')
-      await expect(goneRow).toContainText('Failed. LU could no longer open "lu-test.txt". Try adding the file again.')
+      await expect(goneRow).toContainText('Failed. PNY could no longer open "pny-test.txt". Try adding the file again.')
       await expect(goneRow).not.toContainText('can not be found')
       await expect(goneRow).not.toContainText('Failed. Failed')
       await expect(goneRow).not.toContainText('Choose the file again to try once more.')
@@ -682,11 +682,11 @@ for (const size of SIZES) {
       await expect(page.getByTestId('m-documents-doc-d2')).toHaveCount(1)
       await expect(page.getByTestId('m-documents-working')).toHaveCount(0)
 
-      // A file that LU cannot read gets a row that says so and can be removed.
+      // A file that PNY cannot read gets a row that says so and can be removed.
       const chooser = page.waitForEvent('filechooser')
       await page.getByTestId('m-documents-add').tap()
       await (await chooser).setFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from('x') })
-      await expect(page.getByTestId('m-documents-failed')).toContainText('LU reads PDF, Word and text files.')
+      await expect(page.getByTestId('m-documents-failed')).toContainText('PNY reads PDF, Word and text files.')
       await clean(page, 'documents failed row')
       await page.getByTestId('m-documents-failed-remove').tap()
       await expect(page.getByTestId('m-documents-failed')).toHaveCount(0)
@@ -768,7 +768,7 @@ for (const size of SIZES) {
       const chatId = await seedChat(page)
       await push(page, '/chat/:id/tasks', { id: chatId })
       await expect(page.getByTestId('m-tasks-empty')).toBeVisible()
-      await expect(page.getByTestId('m-tasks-hint')).toContainText('Tasks pause when LU is in the background.')
+      await expect(page.getByTestId('m-tasks-hint')).toContainText('Tasks pause when PNY is in the background.')
       await clean(page, 'tasks empty')
 
       await page.evaluate(async (id) => {
@@ -897,7 +897,7 @@ for (const size of SIZES) {
       // The model sheet belongs to the chat strand: stand in for its pick.
       await page.evaluate(async (id) => {
         const { useChatStore } = ((await import(/* @vite-ignore */ '/src/stores/chatStore.ts' as string)) as typeof import('../../src/stores/chatStore'))
-        useChatStore.getState().setGroupModels(id, ['openai::test-model', 'openai::second-model', 'lu-cloud::big-model'])
+        useChatStore.getState().setGroupModels(id, ['openai::test-model', 'openai::second-model', 'pny-cloud::big-model'])
       }, chatId)
       await expect(page.getByTestId('m-group-cost')).toContainText('One message, 3 answers')
       await expect(page.getByTestId('m-group-both-local')).toBeVisible()
@@ -988,7 +988,7 @@ for (const size of SIZES) {
       await clean(page, 'memory new')
       await page.getByTestId('m-memory-title').fill('Coffee')
       await page.getByTestId('m-memory-save').tap()
-      await expect(page.getByText('Write what LU should remember.')).toBeVisible()
+      await expect(page.getByText('Write what PNY should remember.')).toBeVisible()
       await page.getByTestId('m-memory-text').fill('Drinks coffee black, no sugar.')
       await page.getByTestId('m-memory-category-reference').tap()
       await page.getByTestId('m-memory-save').tap()
@@ -1025,7 +1025,7 @@ for (const size of SIZES) {
       await clean(page, 'memory export sheet')
       const download = page.waitForEvent('download')
       await page.getByTestId('m-memory-export-json').tap()
-      expect((await download).suggestedFilename()).toBe('lu-memory.json')
+      expect((await download).suggestedFilename()).toBe('pny-memory.json')
       await expect(page.getByTestId('m-sheet-agent-memory-export')).toHaveCount(0)
 
       // Import reads a JSON export and says what it did.
@@ -1075,7 +1075,7 @@ for (const size of SIZES) {
       // The sync attempt may try the account host; it is cut off and nothing else was tried.
       // The second name is put together here, the tree does not spell it out
       // (scripts/check-silent.mjs).
-      const own = new RegExp(['supabase', 'use' + 'lu', 'locallyuncensored'].join('|'))
+      const own = new RegExp(['supabase', 'use' + 'pny', 'pnyassistant'].join('|'))
       expect(tried.filter((u) => !own.test(u))).toEqual([])
       expect(errors().filter((e) => !/Failed to load resource|net::ERR|supabase|fetch/i.test(e))).toEqual([])
     })
@@ -1160,7 +1160,7 @@ for (const size of SIZES) {
       await shot(page, `e8-sub-agents-locked-${size.name}`)
 
       // LU Cloud on the same phone: as it was.
-      await choose('lu-cloud::test-cloud-model', 'lu-cloud')
+      await choose('pny-cloud::test-cloud-model', 'pny-cloud')
       await expect(row).not.toHaveAttribute('data-locked', '')
       await expect(row).toContainText('Hand a part of the work to a second run.')
       // Two taps, so the result does not hang on the level the phone starts with.
@@ -1183,7 +1183,7 @@ for (const size of SIZES) {
       await openSheet(page, 'chat-menu', { chatId })
       await expect(page.getByTestId('m-chat-menu-compare')).toBeVisible()
       await expect(page.getByTestId('m-chat-menu-tasks')).toHaveCount(0)
-      await choose('lu-cloud::test-cloud-model', 'lu-cloud')
+      await choose('pny-cloud::test-cloud-model', 'pny-cloud')
       await expect(page.getByTestId('m-chat-menu-tasks')).toBeVisible()
       expect(errors()).toEqual([])
     })

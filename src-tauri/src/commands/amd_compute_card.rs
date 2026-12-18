@@ -4,7 +4,7 @@
 //! Next to an RX 7900 XT, HIP lists both, and nothing told ComfyUI which one
 //! to use: on Windows ComfyUI's own `main.py` then forces device 0. When HIP
 //! numbers the iGPU first, every kernel call dies with "CUDA error: invalid
-//! kernel file", because the torch LU installed carries gfx1100 and no wheel
+//! kernel file", because the torch PNY installed carries gfx1100 and no wheel
 //! carries gfx1036 at all.
 //!
 //! The fix asks the torch inside ComfyUI's own environment which devices it
@@ -12,12 +12,12 @@
 //! the dedicated card whose kernels that torch carries. ComfyUI sets both
 //! `CUDA_VISIBLE_DEVICES` and `HIP_VISIBLE_DEVICES` from that flag itself, so
 //! the iGPU is not even visible to it. HIP's own numbering is used on purpose:
-//! the registry order LU lists cards in is not HIP's order.
+//! the registry order PNY lists cards in is not HIP's order.
 //!
 //! Left alone, exactly as before:
 //! - a card the user picked (global pick, "Card per task", the split),
 //! - a `--cuda-device`/`--default-device` from the user's start script,
-//! - a `HIP_VISIBLE_DEVICES`/`CUDA_VISIBLE_DEVICES` LU itself was started with,
+//! - a `HIP_VISIBLE_DEVICES`/`CUDA_VISIBLE_DEVICES` PNY itself was started with,
 //! - any machine with an NVIDIA card or with fewer than two AMD adapters,
 //! - macOS.
 
@@ -115,7 +115,7 @@ pub(crate) fn pick_device(archs: &[String], devices: &[HipDevice]) -> Option<u32
         .map(|d| d.index)
 }
 
-/// Should LU choose a card at all? Pure, so every case is a unit test.
+/// Should PNY choose a card at all? Pure, so every case is a unit test.
 pub(crate) fn wants_a_choice(
     os: &str,
     picked_by_user: bool,
@@ -170,14 +170,14 @@ fn run_probe(python: &str) -> Option<String> {
 }
 
 /// One answer per ComfyUI interpreter for the life of the app: the probe
-/// imports torch, which takes seconds, and the cards do not change while LU
+/// imports torch, which takes seconds, and the cards do not change while PNY
 /// runs.
 fn cache() -> &'static Mutex<HashMap<String, Option<u32>>> {
     static CACHE: OnceLock<Mutex<HashMap<String, Option<u32>>>> = OnceLock::new();
     CACHE.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
-/// The value for `--cuda-device` when LU has to choose the card, or nothing.
+/// The value for `--cuda-device` when PNY has to choose the card, or nothing.
 /// Holds no lock of the app state across the probe.
 pub fn comfy_device(state: &AppState, python: &str, user_args: &[String]) -> Option<String> {
     let os = if cfg!(target_os = "windows") {
@@ -318,7 +318,7 @@ mod tests {
     }
 
     #[test]
-    fn lu_only_chooses_where_nobody_else_did() {
+    fn pny_only_chooses_where_nobody_else_did() {
         let none: Vec<String> = vec![];
         assert!(wants_a_choice("windows", false, &none, false, false, 2));
         assert!(wants_a_choice("linux", false, &none, false, false, 2));
@@ -326,7 +326,7 @@ mod tests {
         assert!(!wants_a_choice("windows", true, &none, false, false, 2), "the user's pick");
         assert!(!wants_a_choice("windows", false, &["--cuda-device".into(), "0".into()], false, false, 2), "start script");
         assert!(!wants_a_choice("windows", false, &["--default-device".into(), "1".into()], false, false, 2), "start script");
-        assert!(!wants_a_choice("windows", false, &none, true, false, 2), "LU's own environment");
+        assert!(!wants_a_choice("windows", false, &none, true, false, 2), "PNY's own environment");
         assert!(!wants_a_choice("windows", false, &none, false, true, 2), "NVIDIA renders");
         assert!(!wants_a_choice("windows", false, &none, false, false, 1), "one adapter");
     }

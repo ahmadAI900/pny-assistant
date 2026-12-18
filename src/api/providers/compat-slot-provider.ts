@@ -1,7 +1,7 @@
 /**
  * The client of an extra OpenAI-compatible slot (`openai-<slug>`).
  *
- * Thin composition over OpenAIProvider, the same shape LuCloudProvider has.
+ * Thin composition over OpenAIProvider, the same shape PnyCloudProvider has.
  * The only difference to the shared `openai` slot is the name on the rows:
  * the delegate reports `provider: 'openai'`, and a row carrying that would be
  * prefixed `openai::` and sent to whoever holds the shared slot (on a phone

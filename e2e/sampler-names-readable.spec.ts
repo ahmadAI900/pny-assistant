@@ -48,8 +48,8 @@ async function fakeComfy(page: Page) {
 test.use({ viewport: { width: 1280, height: 900 } })
 
 const drawer = (page: Page) => page.locator('aside').filter({ hasText: 'Advanced settings' })
-const names = (page: Page) => page.getByRole('option').locator('.lu-picker-name').allTextContents()
-const shot = (name: string) => `${process.env.LU_SHOT_DIR ?? 'test-results'}/${name}.png`
+const names = (page: Page) => page.getByRole('option').locator('.pny-picker-name').allTextContents()
+const shot = (name: string) => `${process.env.PNY_SHOT_DIR ?? 'test-results'}/${name}.png`
 
 test('Sampler and Scheduler show the community names and find both spellings', async ({ page }) => {
   await page.addInitScript(tauriMockInit, { assistantReply: DEFAULT_ASSISTANT_REPLY, modelName: DEFAULT_MODEL_NAME, platform: 'windows' as const })

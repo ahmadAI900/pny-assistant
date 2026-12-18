@@ -20,12 +20,12 @@ import { seedOnboardingDone } from './support/cloud-mock'
  *             A model without a start image shows no Scenes.
  *
  * Renders are held by the spec and released one by one, so each state can
- * be looked at. LU_W46_SHOTS=<folder> receives screenshots, dark and light.
+ * be looked at. PNY_W46_SHOTS=<folder> receives screenshots, dark and light.
  */
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const CLIP = readFileSync(join(HERE, 'fixtures', 'scene-chain.webm'))
-const SHOTS = process.env.LU_W46_SHOTS
+const SHOTS = process.env.PNY_W46_SHOTS
 
 const T2V_HIGH = 'Wan2.2-T2V-A14B-HighNoise-Q4_K_S.gguf'
 const T2V_LOW = 'Wan2.2-T2V-A14B-LowNoise-Q4_K_S.gguf'
@@ -163,7 +163,7 @@ async function openComfy(page: Page, opts: { models: string[] }) {
         w.__PROMPTS__.push(String(args.body))
         return Promise.resolve(JSON.stringify({ prompt_id: `p${w.__PROMPTS__.length}`, number: 1, node_errors: {} }))
       }
-      if (url.includes('/upload/image')) { w.__UPLOADS__.push('upload'); return Promise.resolve(JSON.stringify({ name: `lu_long_${w.__UPLOADS__.length}.mp4`, subfolder: '', type: 'input' })) }
+      if (url.includes('/upload/image')) { w.__UPLOADS__.push('upload'); return Promise.resolve(JSON.stringify({ name: `pny_long_${w.__UPLOADS__.length}.mp4`, subfolder: '', type: 'input' })) }
       const hist = /\/history\/p(\d+)/.exec(url)
       if (hist) {
         // Held until the spec releases this render.
@@ -295,7 +295,7 @@ async function openMac(page: Page, installed: string[], opts: { joinFails?: bool
       const a = ((args as { args?: Record<string, unknown> })?.args ?? args) as Record<string, unknown>
       if (command === 'video_generate') {
         w.__GEN__.push(a)
-        const out = `/tmp/lu-e2e/videos/scene-${w.__GEN__.length}.mp4`
+        const out = `/tmp/pny-e2e/videos/scene-${w.__GEN__.length}.mp4`
         w.__E2E_MEDIA_FILES__[out] = clip
         return Promise.resolve({ ok: true, jobId: `j${w.__GEN__.length}`, pid: 1, output: out })
       }
@@ -307,7 +307,7 @@ async function openMac(page: Page, installed: string[], opts: { joinFails?: bool
       if (command === 'video_join_clips') {
         if (joinFails) return Promise.reject(new Error('ffmpeg: Invalid data found when processing input'))
         w.__JOINS__.push((a.paths as string[]) ?? [])
-        const out = '/tmp/lu-e2e/videos/scenes-joined.mp4'
+        const out = '/tmp/pny-e2e/videos/scenes-joined.mp4'
         w.__E2E_MEDIA_FILES__[out] = clip
         return Promise.resolve({ path: out })
       }
@@ -363,7 +363,7 @@ test('Mac: each later scene starts on the last frame of the one before; one join
   expect(gens[1].init_image ?? gens[1].initImage).toBeTruthy()
   expect(gens[2].init_image ?? gens[2].initImage).toBeTruthy()
   const joins = await page.evaluate(() => (window as unknown as { __JOINS__: string[][] }).__JOINS__)
-  expect(joins).toEqual([['/tmp/lu-e2e/videos/scene-1.mp4', '/tmp/lu-e2e/videos/scene-2.mp4', '/tmp/lu-e2e/videos/scene-3.mp4']])
+  expect(joins).toEqual([['/tmp/pny-e2e/videos/scene-1.mp4', '/tmp/pny-e2e/videos/scene-2.mp4', '/tmp/pny-e2e/videos/scene-3.mp4']])
 })
 
 test('Mac: a failed join keeps the scenes and says so', async ({ page }) => {

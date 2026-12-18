@@ -76,7 +76,7 @@ pub struct ModelVersion {
 #[serde(rename_all = "camelCase")]
 pub struct Versions {
     pub sidecar: Option<String>,
-    /// The Python this version of LU installs.
+    /// The Python this version of PNY installs.
     pub python: Option<String>,
     /// The Python that is installed, when one is.
     pub installed_python: Option<String>,
@@ -124,7 +124,7 @@ pub fn versions(dirs: &VoiceDirs, sidecar_dir: &Path) -> Versions {
     let read = |name: &str| std::fs::read_to_string(sidecar_dir.join(name)).ok();
     let installed_python = Some(Marker::load(dirs).python_version).filter(|v| !v.is_empty());
     Versions {
-        sidecar: read("lu_voice_loop/__init__.py").and_then(|text| manifest::sidecar_version(&text)),
+        sidecar: read("pny_voice_loop/__init__.py").and_then(|text| manifest::sidecar_version(&text)),
         python: PythonManifest::load(sidecar_dir).ok().map(|m| m.version),
         installed_python,
         packages: read("requirements.txt")
@@ -656,10 +656,10 @@ mod tests {
         }
         let root = real_sidecar();
         let mut wanted: Vec<String> = layout::SIDECAR_FILES.iter().map(|f| f.to_string()).collect();
-        for entry in std::fs::read_dir(root.join("lu_voice_loop")).unwrap().flatten() {
+        for entry in std::fs::read_dir(root.join("pny_voice_loop")).unwrap().flatten() {
             let file = entry.file_name().to_string_lossy().to_string();
             if file.ends_with(".py") {
-                wanted.push(format!("lu_voice_loop/{file}"));
+                wanted.push(format!("pny_voice_loop/{file}"));
             }
         }
         wanted.sort();
@@ -695,7 +695,7 @@ mod tests {
             "requirements-dev.txt",
             "requirements.in",
             "pytest.ini",
-            "lu_voice_loop/__pycache__/server.cpython-312.pyc",
+            "pny_voice_loop/__pycache__/server.cpython-312.pyc",
             ".pytest_cache/README.md",
         ];
         let all = resource_rules();

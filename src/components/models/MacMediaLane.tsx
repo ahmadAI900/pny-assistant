@@ -152,7 +152,7 @@ export function MacMediaLane({ kind, media, tab, search, onGetNew }: Props) {
             icon={<LaneIcon size={28} />}
             title={`No ${NOUN[kind]} models installed yet`}
             action={(
-              <button onClick={onGetNew} className="lu-primary lu-control">
+              <button onClick={onGetNew} className="pny-primary pny-control">
                 <Sparkles size={ICON_SM} /> Get new {NOUN[kind]} models
               </button>
             )}
@@ -199,11 +199,11 @@ export function MacMediaLane({ kind, media, tab, search, onGetNew }: Props) {
         {/* One model on the music lane: nothing to narrow. */}
         {kind !== 'music' && (<>
         <div className={SEGMENT_TRACK} role="group" aria-label="Catalogue">
-          <button onClick={() => setCatalogue('mainstream')} aria-pressed={catalogue === 'mainstream'} title="Well-known models from the big labs" className="lu-control">
+          <button onClick={() => setCatalogue('mainstream')} aria-pressed={catalogue === 'mainstream'} title="Well-known models from the big labs" className="pny-control">
             <ShieldCheck size={ICON_SM} /> Mainstream
             <span className="opacity-60 ml-1 tabular-nums">{counts.mainstream}</span>
           </button>
-          <button onClick={() => setCatalogue('unfiltered')} aria-pressed={catalogue === 'unfiltered'} title="No filters, no limits" className="lu-control">
+          <button onClick={() => setCatalogue('unfiltered')} aria-pressed={catalogue === 'unfiltered'} title="No filters, no limits" className="pny-control">
             <Unlock size={ICON_SM} /> Unfiltered
             <span className="opacity-60 ml-1 tabular-nums">{counts.unfiltered}</span>
           </button>
@@ -215,7 +215,7 @@ export function MacMediaLane({ kind, media, tab, search, onGetNew }: Props) {
             ...(memoryGb ? [{ key: 'fit' as MemoryTier, label: 'Fits my Mac', desc: `${Math.round(memoryGb)} GB` }] : []),
             ...TIERS.slice(1),
           ].map((t) => (
-            <button key={t.key} onClick={() => setTier(t.key)} aria-pressed={tier === t.key} className="lu-control">
+            <button key={t.key} onClick={() => setTier(t.key)} aria-pressed={tier === t.key} className="pny-control">
               {t.label}
               {t.desc && <span className="opacity-60 ml-1">{t.desc}</span>}
             </button>
@@ -252,10 +252,10 @@ export function MacMediaLane({ kind, media, tab, search, onGetNew }: Props) {
           offer and never a gate. It is the one filled accent of the lane. */}
       {!lane.unsupported && !lane.engineReady && (
         <div
-          className="lu-tile lu-tile--lead flex items-center gap-3.5 p-3.5"
+          className="pny-tile pny-tile--lead flex items-center gap-3.5 p-3.5"
           data-engine-state={lane.engineInstall ? 'installing' : 'missing'}
         >
-          <div className="shrink-0 rounded-lg p-2.5 bg-lu-accent-soft text-lu-accent-ink dark:text-lu-accent">
+          <div className="shrink-0 rounded-lg p-2.5 bg-pny-accent-soft text-pny-accent-ink dark:text-pny-accent">
             <Cpu size={ICON_MD} />
           </div>
           <div className="flex-1 min-w-0">
@@ -288,7 +288,7 @@ export function MacMediaLane({ kind, media, tab, search, onGetNew }: Props) {
               </button>
             </div>
           ) : (
-            <button onClick={() => media.setUpEngine(kind)} className="lu-primary lu-control shrink-0" disabled={!!lane.queuedId}>
+            <button onClick={() => media.setUpEngine(kind)} className="pny-primary pny-control shrink-0" disabled={!!lane.queuedId}>
               <Download size={ICON_SM} /> Set up
             </button>
           )}

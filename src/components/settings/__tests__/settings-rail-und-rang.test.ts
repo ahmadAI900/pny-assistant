@@ -415,14 +415,14 @@ describe('D-S29: die gefaehrlichere Reset-Aktion sieht anders aus', () => {
 
 describe('D-S30: Zustand und Aktion tragen nicht mehr dieselbe Flaeche', () => {
   it('der aktive Tab traegt die Akzentflaeche, nicht die Aktionsflaeche', () => {
-    expect(SRC).toMatch(/tab === t\.id\s*\n?\s*\? 'bg-lu-accent-soft/)
+    expect(SRC).toMatch(/tab === t\.id\s*\n?\s*\? 'bg-pny-accent-soft/)
     // `bg-gray-200 dark:bg-white/10` als AUSGEWAEHLT-Markierung ist weg.
     expect(SRC).not.toContain("? 'bg-gray-200 dark:bg-white/10 text-gray-900 dark:text-white'")
   })
 
   it('der gewaehlte Theme-Knopf spricht dieselbe Zustandssprache', () => {
     for (const t of ['light', 'dark']) {
-      expect(SRC).toContain(`settings.theme === '${t}' ? 'bg-lu-accent-soft ring-1 ring-lu-accent-edge dark:ring-lu-accent`)
+      expect(SRC).toContain(`settings.theme === '${t}' ? 'bg-pny-accent-soft ring-1 ring-pny-accent-edge dark:ring-pny-accent`)
     }
   })
 
@@ -431,7 +431,7 @@ describe('D-S30: Zustand und Aktion tragen nicht mehr dieselbe Flaeche', () => {
     // aus wie vorher; verschoben hat sich der ZUSTAND.
     const avatar = SRC.slice(SRC.indexOf('function AvatarSetting()'), SRC.indexOf('function Section('))
     expect(avatar).toContain('bg-gray-200 dark:bg-white/10')
-    expect(avatar).not.toContain('bg-lu-accent-soft')
+    expect(avatar).not.toContain('bg-pny-accent-soft')
   })
 
   it('die Zustandskante erfuellt 1.4.11 in beiden Modi', () => {

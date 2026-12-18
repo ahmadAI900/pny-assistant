@@ -30,7 +30,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
 const read = (rel: string): string => readFileSync(join(root, rel), 'utf8')
-const MANIFEST = 'src-tauri/gen/apple/locally-uncensored_iOS/PrivacyInfo.xcprivacy'
+const MANIFEST = 'src-tauri/gen/apple/pny-assistant_iOS/PrivacyInfo.xcprivacy'
 
 interface Declared {
   linked: boolean
@@ -134,7 +134,7 @@ describe('iOS-Datenschutz-Manifest: erklaerte Daten und sendender Code', () => {
       const cmdFrom = rust.indexOf('pub async fn funnel_ping')
       const command = rust.slice(cmdFrom, rust.indexOf('#[cfg(test)]', cmdFrom))
       // Der Schluessel im Kopf ist der oeffentliche des Projekts, nicht der eines Nutzers.
-      expect(command).toContain('format!("Bearer {LUC_SUPABASE_ANON_KEY}")')
+      expect(command).toContain('format!("Bearer {PNY_SUPABASE_ANON_KEY}")')
       expect(command).not.toMatch(/user_id|email|access_token|session|device_id|identifier_for_vendor/i)
     })
   })

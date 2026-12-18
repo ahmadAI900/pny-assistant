@@ -15,67 +15,67 @@
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import {
-  announceLuEngineSwitch,
-  LU_ENGINE_SWITCH_NOTE,
+  announcePnyEngineSwitch,
+  PNY_ENGINE_SWITCH_NOTE,
   CHAT_PROVIDER_SWITCH_HOLD_MS,
-} from '../lu-engine-switch'
-import { useLuEngineSwitchStore, LU_ENGINE_SWITCH_NOTE_MS } from '../../stores/luEngineSwitchStore'
-import { tryAcquireLuEngineSwap, releaseLuEngineSwap, luEngineSwapInFlight } from '../lu-engine-swap-lock'
+} from '../pny-engine-switch'
+import { usePnyEngineSwitchStore, PNY_ENGINE_SWITCH_NOTE_MS } from '../../stores/pnyEngineSwitchStore'
+import { tryAcquirePnyEngineSwap, releasePnyEngineSwap, pnyEngineSwapInFlight } from '../pny-engine-swap-lock'
 
 /** So lange braucht der Swap auf der Box wirklich. */
 const SWAP_MS = 16_400
 
 beforeEach(() => {
   vi.useFakeTimers()
-  useLuEngineSwitchStore.setState({ note: null, tone: 'info' })
-  if (luEngineSwapInFlight()) releaseLuEngineSwap()
+  usePnyEngineSwitchStore.setState({ note: null, tone: 'info' })
+  if (pnyEngineSwapInFlight()) releasePnyEngineSwap()
 })
 
 afterEach(() => {
-  if (luEngineSwapInFlight()) releaseLuEngineSwap()
+  if (pnyEngineSwapInFlight()) releasePnyEngineSwap()
   vi.useRealTimers()
 })
 
-describe('announceLuEngineSwitch', () => {
+describe('announcePnyEngineSwitch', () => {
   it('steht noch, wenn der Swap laenger dauert als die gewoehnliche Uhr', () => {
-    expect(tryAcquireLuEngineSwap()).toBe(true)
-    announceLuEngineSwitch()
-    expect(useLuEngineSwitchStore.getState().note).toBe(LU_ENGINE_SWITCH_NOTE)
+    expect(tryAcquirePnyEngineSwap()).toBe(true)
+    announcePnyEngineSwitch()
+    expect(usePnyEngineSwitchStore.getState().note).toBe(PNY_ENGINE_SWITCH_NOTE)
 
     // Genau der Moment, in dem die Zeile frueher verschwand.
-    vi.advanceTimersByTime(LU_ENGINE_SWITCH_NOTE_MS + 500)
-    expect(useLuEngineSwitchStore.getState().note).toBe(LU_ENGINE_SWITCH_NOTE)
+    vi.advanceTimersByTime(PNY_ENGINE_SWITCH_NOTE_MS + 500)
+    expect(usePnyEngineSwitchStore.getState().note).toBe(PNY_ENGINE_SWITCH_NOTE)
 
     // Und bis der Swap wirklich durch ist.
-    vi.advanceTimersByTime(SWAP_MS - LU_ENGINE_SWITCH_NOTE_MS)
-    expect(useLuEngineSwitchStore.getState().note).toBe(LU_ENGINE_SWITCH_NOTE)
+    vi.advanceTimersByTime(SWAP_MS - PNY_ENGINE_SWITCH_NOTE_MS)
+    expect(usePnyEngineSwitchStore.getState().note).toBe(PNY_ENGINE_SWITCH_NOTE)
   })
 
   it('gibt dem Nutzer NACH dem Wechsel noch Lesezeit', () => {
-    expect(tryAcquireLuEngineSwap()).toBe(true)
-    announceLuEngineSwitch()
+    expect(tryAcquirePnyEngineSwap()).toBe(true)
+    announcePnyEngineSwitch()
     vi.advanceTimersByTime(SWAP_MS)
-    releaseLuEngineSwap()
+    releasePnyEngineSwap()
 
     // Der Riegel ist weg, jetzt laeuft die gewoehnliche Uhr AB HIER.
-    vi.advanceTimersByTime(LU_ENGINE_SWITCH_NOTE_MS - 1_000)
-    expect(useLuEngineSwitchStore.getState().note).toBe(LU_ENGINE_SWITCH_NOTE)
+    vi.advanceTimersByTime(PNY_ENGINE_SWITCH_NOTE_MS - 1_000)
+    expect(usePnyEngineSwitchStore.getState().note).toBe(PNY_ENGINE_SWITCH_NOTE)
     vi.advanceTimersByTime(2_000)
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 
   it('bleibt bei einem haengenden Swap nicht ewig stehen', () => {
-    expect(tryAcquireLuEngineSwap()).toBe(true)
-    announceLuEngineSwitch()
+    expect(tryAcquirePnyEngineSwap()).toBe(true)
+    announcePnyEngineSwitch()
     // Der Riegel wird nie freigegeben. Nach der Frist raeumt die Zeile trotzdem.
-    vi.advanceTimersByTime(CHAT_PROVIDER_SWITCH_HOLD_MS + LU_ENGINE_SWITCH_NOTE_MS + 2_000)
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    vi.advanceTimersByTime(CHAT_PROVIDER_SWITCH_HOLD_MS + PNY_ENGINE_SWITCH_NOTE_MS + 2_000)
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 
   it('ist ohne laufenden Swap eine gewoehnliche Zeile auf der gewoehnlichen Uhr', () => {
-    announceLuEngineSwitch()
-    expect(useLuEngineSwitchStore.getState().note).toBe(LU_ENGINE_SWITCH_NOTE)
-    vi.advanceTimersByTime(LU_ENGINE_SWITCH_NOTE_MS + 1_000)
-    expect(useLuEngineSwitchStore.getState().note).toBeNull()
+    announcePnyEngineSwitch()
+    expect(usePnyEngineSwitchStore.getState().note).toBe(PNY_ENGINE_SWITCH_NOTE)
+    vi.advanceTimersByTime(PNY_ENGINE_SWITCH_NOTE_MS + 1_000)
+    expect(usePnyEngineSwitchStore.getState().note).toBeNull()
   })
 })

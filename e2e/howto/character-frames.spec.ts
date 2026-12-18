@@ -36,7 +36,7 @@ import { noPriceFixtures } from './no-price'
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 test('character-frames', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   const rec = await Rec.boot(page, 'character-frames', 'Use frames of a video for a character', {
     scenario: { tier: 'hosted' },
@@ -82,7 +82,7 @@ test('character-frames', async ({ page }) => {
   const frames = dialog.getByTestId('character-frames').locator('img')
   await rec.click(use, { dur: 0.2, settle: 300, after: 0.2, until: () => expect(frames).toHaveCount(8, { timeout: 20_000 }) })
 
-  rec.scene('LU takes 8 frames spread evenly over the clip. The slider takes 4 to 20.')
+  rec.scene('PNY takes 8 frames spread evenly over the clip. The slider takes 4 to 20.')
   await rec.key(600)
   const slider = dialog.getByLabel('Frames across the clip')
   await rec.cam(slider, 1.35, 0.8)

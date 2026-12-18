@@ -32,7 +32,7 @@ async function bootAgent(page: Page, agentTurns: Turn[], holdTools = false) {
   await seedOnboardingDone(page)
   await page.addInitScript(() => {
     window.localStorage.setItem(
-      'locally-uncensored-permissions',
+      'pny-assistant-permissions',
       JSON.stringify({
         state: {
           globalPermissions: {
@@ -53,7 +53,7 @@ async function bootAgent(page: Page, agentTurns: Turn[], holdTools = false) {
   await expect(agentToggle).toHaveAttribute('title', /Agent Mode is on/i, { timeout: 10_000 })
 }
 
-const PLAN_MIT_LUECKE: Turn = {
+const PLAN_MIT_PNYECKE: Turn = {
   text: 'der Plan steht',
   toolCalls: [{
     name: 'todo_write',
@@ -72,7 +72,7 @@ test('nach dem Lauf sagt die Planleiste, dass sie stehengeblieben ist', async ({
   // Vier gleiche Schlussrunden: die zwei Aufraeum-Steers laufen ins Leere, und
   // der Lauf endet so, wie die Persona ihn gesehen hat.
   const fertig: Turn = { text: 'Fertig, alles erledigt.' }
-  await bootAgent(page, [PLAN_MIT_LUECKE, fertig, fertig, fertig, fertig])
+  await bootAgent(page, [PLAN_MIT_PNYECKE, fertig, fertig, fertig, fertig])
 
   const box = page.locator('textarea').first()
   await box.click()
@@ -109,7 +109,7 @@ test('waehrend der Lauf laeuft, sagt sie nichts von einem Ende', async ({ page }
   await bootAgent(
     page,
     [
-      PLAN_MIT_LUECKE,
+      PLAN_MIT_PNYECKE,
       { text: 'weiter', toolCalls: [{ name: 'file_list', args: { path: '.' } }] },
       { text: 'Fertig, alles erledigt.' },
     ],

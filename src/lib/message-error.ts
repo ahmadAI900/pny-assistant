@@ -142,7 +142,7 @@ function legacyTail(content: string, cloud: boolean): AnswerView | null {
     const kind = kindFromReason(reason, cloud)
     return { body: split.body, error: { kind, detail: kind === 'session' ? '' : reason } }
   }
-  if (cloud && content.length < 400 && SESSION_WORDS.test(content) && /lu cloud|api key|sign in/i.test(content)) {
+  if (cloud && content.length < 400 && SESSION_WORDS.test(content) && /pny cloud|api key|sign in/i.test(content)) {
     return { body: '', error: { kind: 'session', detail: '' } }
   }
   return null

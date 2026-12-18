@@ -21,7 +21,7 @@ vi.mock('../../../api/backend', () => ({
   backendCall: async (cmd: string) => {
     if (cmd === 'restore_stores') {
       const chats = JSON.stringify({ state: { conversations: [{ id: 'from-backup', messages: [] }] } })
-      return JSON.stringify({ 'chat-conversations': chats, 'locally-uncensored-memory': JSON.stringify({ state: { memories: [] } }) })
+      return JSON.stringify({ 'chat-conversations': chats, 'pny-assistant-memory': JSON.stringify({ state: { memories: [] } }) })
     }
     return null
   },

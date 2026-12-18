@@ -42,7 +42,7 @@ describe('the REA row', () => {
     act(() => { useReaRuntime.setState({ phase: 'on', tools: 41, error: null }) })
     const line = screen.getByTestId('plugins-rea-line').textContent ?? ''
     expect(line).toMatch(/^41 reverse engineering tools for Agent and Code/)
-    expect(line).toMatch(/Ghidra, Hopper, JADX and Frida are used where you have them installed; LU installs none of them/)
+    expect(line).toMatch(/Ghidra, Hopper, JADX and Frida are used where you have them installed; PNY installs none of them/)
   })
 
   it('has no line for a plugin that is off', () => {

@@ -67,7 +67,7 @@ export function Segmented<V extends string>(props: SegmentedProps<V>) {
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
     observer?.observe(root)
     // The text size of the system changed, or the app font arrived: the labels have another width, the group has not.
-    window.addEventListener('lu:font-scale', measure)
+    window.addEventListener('pny:font-scale', measure)
     let alive = true
     void document.fonts?.ready.then(() => {
       if (alive) measure()
@@ -75,7 +75,7 @@ export function Segmented<V extends string>(props: SegmentedProps<V>) {
     return () => {
       alive = false
       observer?.disconnect()
-      window.removeEventListener('lu:font-scale', measure)
+      window.removeEventListener('pny:font-scale', measure)
     }
   }, [labelKey])
 

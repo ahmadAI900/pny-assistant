@@ -2,7 +2,7 @@
 /**
  * D3b (Discord #bug-reports, 01.11.2026, 3.0.8): "all my gallery folders are
  * suddenly empty", twice, no trigger known. The image files were still in the
- * output folder; in LU the folder assignments and the prompts were gone.
+ * output folder; in PNY the folder assignments and the prompts were gone.
  *
  * Cause: the gallery kept the newest 200 entries and dropped everything past
  * that without a word. A new result lands unsorted in front, so every render

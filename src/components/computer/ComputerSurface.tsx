@@ -17,7 +17,7 @@ import type { StatusKind } from '../status/glyph-motifs'
 
 const hintCls = 't-micro leading-relaxed text-gray-500 dark:text-gray-400'
 
-/** The sign and the word for what LU is doing right now. */
+/** The sign and the word for what PNY is doing right now. */
 function useNow(): { kind: StatusKind; word: string } {
   const task = useComputerStore((s) => s.task)
   const prompt = useComputerStore((s) => s.prompt)
@@ -34,7 +34,7 @@ function ShortcutHint() {
   const pause = useComputerStore((s) => s.pauseShortcut)
   if (!stop && !pause) return null
   return (
-    <p className={`${hintCls} lu-computer-keys shrink-0 px-3.5 py-2 truncate`} data-testid="computer-shortcuts">
+    <p className={`${hintCls} pny-computer-keys shrink-0 px-3.5 py-2 truncate`} data-testid="computer-shortcuts">
       {pause ? <>Pause <kbd>{pause}</kbd></> : null}
       {pause && stop ? <span aria-hidden="true"> · </span> : null}
       {stop ? <>Stop <kbd>{stop}</kbd></> : null}
@@ -63,7 +63,7 @@ function PanelGrip() {
   return (
     <button
       type="button"
-      className="lu-computer-grip"
+      className="pny-computer-grip"
       data-testid="computer-grip"
       data-corner={corner}
       aria-label="Move the panel to another corner"
@@ -97,16 +97,16 @@ function PanelGrip() {
   )
 }
 
-/** The head of the panel: what LU does right now, and Pause and Stop, in reach at any time. */
+/** The head of the panel: what PNY does right now, and Pause and Stop, in reach at any time. */
 function PanelHead() {
   const now = useNow()
   const stop = useComputerStore((s) => s.stopShortcut)
   const pause = useComputerStore((s) => s.pauseShortcut)
   return (
-    <div className="lu-computer-head shrink-0 flex items-center gap-1.5 pl-3 pr-2 py-1">
+    <div className="pny-computer-head shrink-0 flex items-center gap-1.5 pl-3 pr-2 py-1">
       <StatusGlyph tone="edge" kind={now.kind} size={20} className="shrink-0" />
       {/* One small line, level with the logo. A long step ends in an ellipsis and is whole in the tooltip and in the list below. */}
-      <p className="lu-computer-word text-gray-900 dark:text-white truncate min-w-0 flex-1" title={now.word} data-testid="computer-now">{now.word}</p>
+      <p className="pny-computer-word text-gray-900 dark:text-white truncate min-w-0 flex-1" title={now.word} data-testid="computer-now">{now.word}</p>
       <BetaMark feature="computer-control" className="shrink-0" />
       <ModalButton variant="quiet" className="shrink-0" data-testid="computer-pause-button" title={pause ?? undefined} aria-keyshortcuts={pause ?? undefined} onClick={() => void pauseComputerControl()}>
         Pause
@@ -119,7 +119,7 @@ function PanelHead() {
 }
 
 /**
- * The panel: what LU's window is while computer control works. What the
+ * The panel: what PNY's window is while computer control works. What the
  * model thinks, does and writes runs through the middle and stays at the
  * newest line. A question stands at the bottom, where the input field of the
  * paused view is. The panel keeps its size whatever it shows.
@@ -169,10 +169,10 @@ export function ComputerPauseView({ layout }: { layout: 'fullscreen' | 'panel' }
       ref={box}
       role="alertdialog"
       aria-modal="true"
-      aria-label="LU has paused"
+      aria-label="PNY has paused"
       data-testid="computer-pause"
       data-layout={layout}
-      className={`flex flex-col gap-3 p-4 text-left ${layout === 'fullscreen' ? 'lu-dialog lu-computer-enter w-full max-w-lg max-h-[85%] rounded-2xl' : 'lu-computer-enter h-full w-full min-h-0'}`}
+      className={`flex flex-col gap-3 p-4 text-left ${layout === 'fullscreen' ? 'pny-dialog pny-computer-enter w-full max-w-lg max-h-[85%] rounded-2xl' : 'pny-computer-enter h-full w-full min-h-0'}`}
       onKeyDown={(event) => {
         if (event.key !== 'Escape') return
         event.stopPropagation()
@@ -182,9 +182,9 @@ export function ComputerPauseView({ layout }: { layout: 'fullscreen' | 'panel' }
       <div className="shrink-0 flex items-start gap-2.5">
         <StatusGlyph tone="edge" kind="approval" size={20} className="shrink-0 mt-px" />
         <div className="min-w-0">
-          <h2 className="t-title text-gray-900 dark:text-white">LU has paused</h2>
+          <h2 className="t-title text-gray-900 dark:text-white">PNY has paused</h2>
           <p className="t-body text-gray-600 mt-0.5">
-            <span data-testid="computer-pause-why">{why ?? (asked ? 'You asked LU to wait.' : 'You moved the mouse or pressed a key.')}</span> LU does nothing until you choose.
+            <span data-testid="computer-pause-why">{why ?? (asked ? 'You asked PNY to wait.' : 'You moved the mouse or pressed a key.')}</span> PNY does nothing until you choose.
           </p>
         </div>
       </div>
@@ -203,12 +203,12 @@ export function ComputerPauseView({ layout }: { layout: 'fullscreen' | 'panel' }
           value={note}
           maxLength={MAX_PAUSE_NOTE_CHARS}
           onChange={(event) => setNote(event.target.value)}
-          aria-label="Instruction for LU"
-          placeholder="Add an instruction for LU (optional)"
+          aria-label="Instruction for PNY"
+          placeholder="Add an instruction for PNY (optional)"
           data-testid="computer-pause-note"
           className="w-full h-[var(--control-h-md)] rounded-lg bg-transparent border border-gray-200 dark:border-white/10 px-2.5 t-body text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600"
         />
-        <div className="lu-computer-answers">
+        <div className="pny-computer-answers">
           <ModalButton data-autofocus disabled={busy} onClick={() => answer(false)}>Take over</ModalButton>
           <ModalButton variant="primary" type="submit" disabled={busy}>Let it continue</ModalButton>
         </div>
@@ -217,11 +217,11 @@ export function ComputerPauseView({ layout }: { layout: 'fullscreen' | 'panel' }
     </div>
   )
   if (layout === 'panel') return panel
-  return <div className="lu-dialog-scrim h-full w-full flex items-center justify-center p-6">{panel}</div>
+  return <div className="pny-dialog-scrim h-full w-full flex items-center justify-center p-6">{panel}</div>
 }
 
 /**
- * LU while it works on the screen. In the app the window itself has the
+ * PNY while it works on the screen. In the app the window itself has the
  * size of the panel (Rust sizes it, see surface.rs), so the panel fills the
  * window. Anywhere else (a browser, a test) the panel is laid out on the
  * page at the size and the place the window would have.
@@ -262,14 +262,14 @@ export function ComputerSurface() {
       data-surface="panel"
       data-waiting={pausedHere || asking ? '' : undefined}
       data-corner={corner}
-      className={`lu-computer-surface fixed z-[80] ${fills ? 'inset-0' : 'lu-computer-surface--placed'}`}
+      className={`pny-computer-surface fixed z-[80] ${fills ? 'inset-0' : 'pny-computer-surface--placed'}`}
       // In the app Rust moves the window from corner to corner. On a page the panel is moved here, the same way.
       style={fills ? undefined : { ...panelPlace(corner, px), width: px(PANEL_SIZE.width), height: px(PANEL_SIZE.height) }}
     >
       <div
         data-testid="computer-panel"
         // An opaque window has square corners of its own: only a see-through one is round.
-        className={`lu-dialog lu-computer-panel relative h-full w-full flex flex-col overflow-hidden ${glass || !fills ? 'rounded-[18px]' : 'lu-computer-panel--flush'}`}
+        className={`pny-dialog pny-computer-panel relative h-full w-full flex flex-col overflow-hidden ${glass || !fills ? 'rounded-[18px]' : 'pny-computer-panel--flush'}`}
       >
         <PanelGrip />
         {pausedHere ? <ComputerPauseView layout="panel" /> : <WorkPanel />}

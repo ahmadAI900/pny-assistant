@@ -5,7 +5,7 @@
 //! depends on the build that ships: the Mac's runs on Metal, the Windows and
 //! Linux tool comes out of the server build with its CPU variants (E1,
 //! 31.10.2026; the static K1-baseline tool before it took ~25 min where this
-//! one takes half a minute). After the first run on a PC LU knows that PC's
+//! one takes half a minute). After the first run on a PC PNY knows that PC's
 //! real speed and uses it, keyed to the tool file, so a new tool is measured
 //! anew.
 
@@ -42,7 +42,7 @@ pub struct Estimate {
 }
 
 /// The range for one slider. A measured speed is close; the shipped default
-/// is a guess for a PC LU has never seen, so its range is wide.
+/// is a guess for a PC PNY has never seen, so its range is wide.
 pub fn estimate(model_bytes: u64, pairs: usize, measured: Option<f64>) -> Estimate {
     let gb = model_bytes as f64 / 1e9;
     let (speed, low, high) = match measured {
@@ -139,7 +139,7 @@ mod tests {
 
     #[test]
     fn a_remembered_speed_counts_only_for_the_same_tool() {
-        let dir = std::env::temp_dir().join(format!("lu-neuron-speed-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-neuron-speed-{}", std::process::id()));
         let file = dir.join("tool-speed.json");
         assert_eq!(remembered(&file, "a"), None);
         remember(&file, "a", 12.5);

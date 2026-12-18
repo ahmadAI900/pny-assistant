@@ -9,7 +9,7 @@
  *   LiquidAI/LFM3-1.7B-GGUF   general.architecture = lfm3
  *   llama.cpp b9949 (Pin)     kennt lfm2, lfm2moe, KEIN lfm3
  *   llama.cpp b11960          LLM_ARCH_LFM3 "lfm3" (laut Modellkarte die erste)
- *   lu-llama-server 049326a   "unknown model architecture: 'lfm3'"
+ *   pny-llama-server 049326a   "unknown model architecture: 'lfm3'"
  *   Ollama 0.40.13            laedt lfm3, lfm3-vl, lfm3-omni, lfm3-audio
  *
  * Ein GGUF-Eintrag landet bei der LU Engine oder in LM Studio. Die LU Engine
@@ -47,7 +47,7 @@ describe('LFM3 steht im Katalog', () => {
     for (const t of ['lfm3:1.7b', 'lfm3-vl:2b', 'lfm3-omni:2b', 'lfm3-audio:2b']) expect(tags).toContain(t)
   })
 
-  it('Omni und Audio sagen, wo LU den Ton nutzt', () => {
+  it('Omni und Audio sagen, wo PNY den Ton nutzt', () => {
     for (const t of ['lfm3-omni:2b', 'lfm3-audio:2b']) {
       const m = lfm3().find((x) => x.ollamaModel === t)!
       expect(m.tags).toContain('Audio')

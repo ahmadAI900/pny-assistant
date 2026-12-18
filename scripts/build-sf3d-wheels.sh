@@ -3,7 +3,7 @@
 # (texture_baker, uv_unwrapper) into the wheels the app ships in
 # src-tauri/resources/mesh3d/wheels/ (see src-tauri/src/commands/mesh3d_sf3d.rs).
 #
-# A customer's Mac has no compiler, so LU builds these once and the install
+# A customer's Mac has no compiler, so PNY builds these once and the install
 # hands them to pip as files. This script is how they were built, so a new
 # torch or Python pin can build them again.
 #
@@ -23,7 +23,7 @@
 #   USE_CUDA=0          no CUDA on a Mac
 #   USE_NATIVE_ARCH=0   no -march=native: the wheels run on every Apple Silicon
 #   CFLAGS=-O3          uv_unwrapper's own flags lose -O3 on a Mac
-#   MACOSX_DEPLOYMENT_TARGET=14.0   LU's oldest macOS
+#   MACOSX_DEPLOYMENT_TARGET=14.0   PNY's oldest macOS
 #   LDFLAGS             find torch's libraries next to the package
 #                       (@loader_path/../torch/lib) and drop what is not used,
 #                       so uv_unwrapper does not link a Homebrew libomp

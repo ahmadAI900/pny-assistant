@@ -3,8 +3,8 @@ import { Rec, HOWTO_OUT } from './rec'
 
 // The Voice and Python folder (3.0.7): Settings, AI Backends, Storage.
 // Captions are the row's own statements:
-//  - components/settings/RuntimeFolderSetting.tsx: "Where LU keeps the voice
-//    engine, the read-aloud voices and its own Python. Leave it empty and LU
+//  - components/settings/RuntimeFolderSetting.tsx: "Where PNY keeps the voice
+//    engine, the read-aloud voices and its own Python. Leave it empty and PNY
 //    uses its app data folder. Choosing a folder moves nothing: new installs
 //    go there, and what is installed keeps working where it is until you move
 //    it." Buttons "Browse…", "Reset", "Move to this folder", "Move now".
@@ -19,19 +19,19 @@ import { Rec, HOWTO_OUT } from './rec'
 //
 // FIXTURES (said in the report too), all in one initScript that wraps
 // __TAURI_INTERNALS__.invoke, because the rig answers none of these:
-//  - pick_folder answers D:\LU Runtime: the system folder dialog cannot be
+//  - pick_folder answers D:\PNY Runtime: the system folder dialog cannot be
 //    shown in the rig. The path is an example.
 //  - runtime_folder_status, set_runtime_folder and move_runtime_folder keep a
 //    small state the way runtime_folder.rs builds it (entries in the order
 //    voice, python, piperVoices; at_target = the path is the first location).
-//    Paths are the Windows default shape (data_local_dir\lu-labs and the
+//    Paths are the Windows default shape (data_local_dir\pny-labs and the
 //    Tauri app data folder for piper_voices) with an example user name;
 //    sizes are examples. The move answers after 1.6 s with every entry
 //    moved; nothing is copied.
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
 
 test('python-folder', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const rec = await Rec.boot(page, 'python-folder', 'Voice and Python on another drive', {
     mode: 'local',
@@ -39,8 +39,8 @@ test('python-folder', async ({ page }) => {
       type Bridge = { invoke: (cmd: string, args: { path?: string } | undefined) => Promise<unknown> }
       const bridge = (window as unknown as { __TAURI_INTERNALS__: Bridge }).__TAURI_INTERNALS__
       const invoke = bridge.invoke
-      const local = 'C:\\Users\\demo\\AppData\\Local\\lu-labs'
-      const roaming = 'C:\\Users\\demo\\AppData\\Roaming\\com.purpledoubled.locally-uncensored'
+      const local = 'C:\\Users\\demo\\AppData\\Local\\pny-labs'
+      const roaming = 'C:\\Users\\demo\\AppData\\Roaming\\com.purpledoubled.pny-assistant'
       const kinds = ['voice', 'python', 'piperVoices'] as const
       const sub = { voice: 'voice', python: 'python', piperVoices: 'piper_voices' }
       const bytes = { voice: 2_410_000_000, python: 118_000_000, piperVoices: 63_500_000 }
@@ -57,7 +57,7 @@ test('python-folder', async ({ page }) => {
         }),
       })
       bridge.invoke = async (cmd, args) => {
-        if (cmd === 'pick_folder') return 'D:\\LU Runtime'
+        if (cmd === 'pick_folder') return 'D:\\PNY Runtime'
         if (cmd === 'runtime_folder_status') return status()
         if (cmd === 'set_runtime_folder') {
           const p = (args?.path ?? '').trim()
@@ -89,14 +89,14 @@ test('python-folder', async ({ page }) => {
   const row = page.getByTestId('runtime-folder-setting')
   const field = page.getByLabel('Voice and Python folder')
   const entries = page.getByTestId('runtime-folder-entries')
-  await expect(field).toHaveAttribute('placeholder', /LU's app data folder: C:/)
+  await expect(field).toHaveAttribute('placeholder', /PNY's app data folder: C:/)
   await expect(entries).toContainText('Installed here')
   await row.scrollIntoViewIfNeeded()
   await page.mouse.move(1400, 860)
   await page.waitForTimeout(600)
 
   await rec.key()
-  rec.scene('Voice and Python folder holds the voice engine, the read-aloud voices and LU\'s own Python.')
+  rec.scene('Voice and Python folder holds the voice engine, the read-aloud voices and PNY\'s own Python.')
   await rec.cam(row, 1.5)
   await rec.move(field, { dur: 0.7, at: { fx: 0.4 } })
   rec.hold(1.6)
@@ -121,7 +121,7 @@ test('python-folder', async ({ page }) => {
   rec.scene('Only then do the old files go to the Recycle Bin. Nothing is deleted for good.')
   await rec.click(row.getByRole('button', { name: 'Move now' }), {
     dur: 0.5, after: 1.6,
-    until: () => expect(page.getByTestId('runtime-folder-outcomes')).toContainText('Voice engine: moved to D:\\LU Runtime\\voice.'),
+    until: () => expect(page.getByTestId('runtime-folder-outcomes')).toContainText('Voice engine: moved to D:\\PNY Runtime\\voice.'),
   })
   await expect(entries).toContainText('Installed here')
 

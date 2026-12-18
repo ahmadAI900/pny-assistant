@@ -1,11 +1,11 @@
 /**
  * Which files the Playwright project `mobile` runs.
  *
- * Every file that ends in `.mobile.ts`, or, with LU_E2E_ONLY set, only the
+ * Every file that ends in `.mobile.ts`, or, with PNY_E2E_ONLY set, only the
  * strands named there:
  *
- *   LU_E2E_ONLY=agent npx playwright test --project=mobile
- *   LU_E2E_ONLY=shell,geruest,store npx playwright test --project=mobile
+ *   PNY_E2E_ONLY=agent npx playwright test --project=mobile
+ *   PNY_E2E_ONLY=shell,geruest,store npx playwright test --project=mobile
  *
  * The filter Playwright takes on the command line is matched against the
  * whole path of a file. In a worktree called `s-agent` the word "agent" is

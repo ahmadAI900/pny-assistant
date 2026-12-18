@@ -6,7 +6,7 @@ Die Bloecke mit der Kennung `store` sind die Texte fuer App Store Connect, woert
 
 Keine Preisaussage: Kein Text, den ein Nutzer im Store liest, sagt, was die App oder LU Cloud kostet oder dass etwas nichts kostet. Die eine Ausnahme ist der Block `review` in Abschnitt 9: Er geht nur an die Pruefer und begruendet, warum die App ohne In-App-Kauf auskommt (Richtlinie 3.1.3(f)).
 
-Entschieden am 10.10.2026 (`FUER-DAVID.md`, "Entschieden"): Die App heisst im App Store nur `LU`. Kein Text nennt den langen Namen des Desktop-Produkts, in keiner Schreibweise, und keiner nennt ein Wort ueber Antworten ohne Ablehnungen. Der Waechter haelt beides.
+Entschieden am 10.10.2026 (`FUER-DAVID.md`, "Entschieden"): Die App heisst im App Store nur `PNY`. Kein Text nennt den langen Namen des Desktop-Produkts, in keiner Schreibweise, und keiner nennt ein Wort ueber Antworten ohne Ablehnungen. Der Waechter haelt beides.
 
 Adressen fuer App Store Connect (Werte in `PLATZHALTER.md`, seit 14.10.2026 alle live):
 
@@ -20,14 +20,14 @@ Adressen fuer App Store Connect (Werte in `PLATZHALTER.md`, seit 14.10.2026 alle
 ## 1. Name und Untertitel (je hoechstens 30 Zeichen)
 
 ```store appstore.name max=30
-LU
+PNY
 ```
 
 ```store appstore.subtitle max=30
 AI that runs on your iPhone
 ```
 
-Der Name ist entschieden (`{{APP_NAME_APPSTORE}}`: `LU`, 10.10.2026) und muss im App Store frei sein. Die App nennt sich im Store-Bau ueberall `LU`, auf dem Startbildschirm, in den Berechtigungstexten und in jedem Text der Oberflaeche. Ist `LU` im App Store vergeben, braucht es Davids Wort fuer einen Zusatz; der Untertitel traegt schon, was die App ist.
+Der Name ist entschieden (`{{APP_NAME_APPSTORE}}`: `PNY`, 10.10.2026) und muss im App Store frei sein. Die App nennt sich im Store-Bau ueberall `PNY`, auf dem Startbildschirm, in den Berechtigungstexten und in jedem Text der Oberflaeche. Ist `PNY` im App Store vergeben, braucht es Davids Wort fuer einen Zusatz; der Untertitel traegt schon, was die App ist.
 
 ## 2. Kurzbeschreibung: Werbetext (hoechstens 170 Zeichen)
 
@@ -40,7 +40,7 @@ Chat with AI models that run on your iPhone, without a connection and without an
 ## 3. Langbeschreibung (hoechstens 4000 Zeichen)
 
 ```store appstore.description max=4000
-LU is an AI assistant that can run on your iPhone. Download a model once, then chat without a connection and without an account. What you write to an on device model stays on this iPhone.
+PNY is an AI assistant that can run on your iPhone. Download a model once, then chat without a connection and without an account. What you write to an on device model stays on this iPhone.
 
 ON YOUR IPHONE
 • Chat with language models that run on the iPhone itself
@@ -50,31 +50,31 @@ ON YOUR IPHONE
 • Memory, personas, workflows and a side by side comparison of two models
 • Answers read aloud with the voice of your iPhone
 
-WITH LU CLOUD (OPTIONAL, NEEDS SIGNING IN)
+WITH PNY CLOUD (OPTIONAL, NEEDS SIGNING IN)
 • Larger hosted models for chat
 • Create: images and video from a prompt, and your own characters
 • Dictation and Cloud voices
-LU asks before it sends anything to LU Cloud for the first time. You can take that consent back in the settings.
+PNY asks before it sends anything to LU Cloud for the first time. You can take that consent back in the settings.
 
 YOUR DATA
 • Chats with on device models stay on the iPhone
 • No ads and no tracking across apps
-• LU counts one thing: taps on the Cloud switch, with the direction, the platform and the app version. No account, no content, no device ID. You can turn it off under Privacy
+• PNY counts one thing: taps on the Cloud switch, with the direction, the platform and the app version. No account, no content, no device ID. You can turn it off under Privacy
 • You can delete your account inside the app
 • One file backs up all your chats, to keep or to move
 
 SAFETY
-• LU is made for adults and asks you to confirm that you are 18 or older
+• PNY is made for adults and asks you to confirm that you are 18 or older
 • Every AI answer and every generated image or video has a Report button
 • Prompts for images and video in Create are checked against a fixed content filter before they are sent
 • AI models make mistakes. Check what matters before you rely on it
 
 WHAT YOU NEED
 • iOS 17 or later
-• On device models need memory. Before a download LU tells you whether a model fits your iPhone
+• On device models need memory. Before a download PNY tells you whether a model fits your iPhone
 • A connection once to download a model, and whenever you use LU Cloud
 
-LU is open source under the AGPL-3.0 license.
+PNY is open source under the AGPL-3.0 license.
 ```
 
 Belege je Aussage wie in `PLAY-EINTRAG.md` Abschnitt 3. Was hier fehlt, fehlt im Bau: eigene Modelldateien (`customModelUrl: false`), Fernzugriff (`remoteDesktop: false`). "Checked against a fixed content filter": `contentLevels: fixed-filter`, Create rechnet hoechstens mit der Stufe Standard. Geprueft wird der Prompt in der App vor dem Hochladen, der Server liest die Obergrenze noch nicht (`STORE-BAUSTEINE.md` 2.1). Der Satz sagt mit Absicht nichts ueber den Chat: weder der Cloud-Chat noch die Modelle auf dem Geraet werden gefiltert (ebenda), ein Satz dazu waere ein Versprechen, das der Bau nicht haelt (Pruefersicht R3). iOS 17: `minimumSystemVersion` in `tauri.ios.conf.json`.
@@ -84,7 +84,7 @@ Der Satz zur Lizenz: Im Store-Bau fehlt die Zeile "Source code" (`STORE-BAUSTEIN
 ## 4. Was ist neu (erste Version)
 
 ```store appstore.whatsnew max=4000
-The first version of LU for iPhone.
+The first version of PNY for iPhone.
 ```
 
 ## 5. Schlagwoerter (hoechstens 100 Zeichen, mit Komma getrennt, ohne Leerzeichen)
@@ -132,9 +132,9 @@ Die genauen Namen der Fragen aendert Apple gelegentlich. Massgeblich ist die Zei
 
 ## 8. Datenschutz (App Privacy in App Store Connect)
 
-Stand Runde 15 (David, 10.10.2026: Google, GitHub und "Sign in with Apple" im Paket). An den Angaben unten aendert sich nichts: Jede der Anmeldungen ergibt dieselben zwei Datentypen, E-Mail-Adresse und Kennung des Kontos. Bei "Sign in with Apple" fragt die App seit Runde 16 nur nach der E-Mail-Adresse, nicht nach dem Namen (`plugins/lu-native/ios/Sources/AppleSignIn.swift`, `requestedScopes = [.email]`; korrigiert in Runde 33, vorher stand hier, das Blatt frage auch nach dem Namen). Wuerde ein Name je gespeichert, kaeme "Contact Info: Name" dazu, hier und im Manifest. Mit "Hide My Email" ist die E-Mail-Adresse eine Weiterleitungsadresse von Apple; der Datentyp bleibt derselbe. Bitte gegenpruefen: Bei Google und GitHub legt der Kontoserver (Supabase) von sich aus Namen und Bildadresse des Anbieters am Konto ab, die App zeigt keines von beiden. Ob das als "Name" anzugeben ist, ist vor dieser Runde nicht bewertet worden und gilt genauso fuer das Play-Paket. Die Websuche ohne eigene Schluessel ist der Weg, den das Paket schon hatte (die freie Suche, vom Geraet aus), nur ohne die Wahl daneben.
+Stand Runde 15 (David, 10.10.2026: Google, GitHub und "Sign in with Apple" im Paket). An den Angaben unten aendert sich nichts: Jede der Anmeldungen ergibt dieselben zwei Datentypen, E-Mail-Adresse und Kennung des Kontos. Bei "Sign in with Apple" fragt die App seit Runde 16 nur nach der E-Mail-Adresse, nicht nach dem Namen (`plugins/pny-native/ios/Sources/AppleSignIn.swift`, `requestedScopes = [.email]`; korrigiert in Runde 33, vorher stand hier, das Blatt frage auch nach dem Namen). Wuerde ein Name je gespeichert, kaeme "Contact Info: Name" dazu, hier und im Manifest. Mit "Hide My Email" ist die E-Mail-Adresse eine Weiterleitungsadresse von Apple; der Datentyp bleibt derselbe. Bitte gegenpruefen: Bei Google und GitHub legt der Kontoserver (Supabase) von sich aus Namen und Bildadresse des Anbieters am Konto ab, die App zeigt keines von beiden. Ob das als "Name" anzugeben ist, ist vor dieser Runde nicht bewertet worden und gilt genauso fuer das Play-Paket. Die Websuche ohne eigene Schluessel ist der Weg, den das Paket schon hatte (die freie Suche, vom Geraet aus), nur ohne die Wahl daneben.
 
-Aus `STORE-BAUSTEINE.md` Abschnitt 9. Dasselbe steht in `src-tauri/gen/apple/locally-uncensored_iOS/PrivacyInfo.xcprivacy`, der Waechter `src/lib/__tests__/ios-privacy-manifest.test.ts` haelt Manifest und Code zusammen. Die Angaben in der Konsole muessen dem Manifest gleichen.
+Aus `STORE-BAUSTEINE.md` Abschnitt 9. Dasselbe steht in `src-tauri/gen/apple/pny-assistant_iOS/PrivacyInfo.xcprivacy`, der Waechter `src/lib/__tests__/ios-privacy-manifest.test.ts` haelt Manifest und Code zusammen. Die Angaben in der Konsole muessen dem Manifest gleichen.
 
 - Datenschutzerklaerung: `{{PRIVACY_URL}}`
 - Tracking: Nein (`NSPrivacyTracking` ist `false`).
@@ -171,13 +171,13 @@ Weitere Angaben in der Konsole:
 Dazu im Formular: "Sign-in required" ankreuzen und das Testkonto eintragen (`{{REVIEW_ACCOUNT_EMAIL}}`, `{{REVIEW_ACCOUNT_PASSWORD}}`), Ansprechperson `{{REVIEW_CONTACT_NAME}}`, `{{REVIEW_CONTACT_EMAIL}}`, `{{REVIEW_CONTACT_PHONE}}`.
 
 ```store appstore.review max=4000
-LU works without an account. Everything under "Without an account" can be reviewed with no sign in.
+PNY works without an account. Everything under "Without an account" can be reviewed with no sign in.
 
 WITHOUT AN ACCOUNT
 1. Open the app. It asks "Are you 18 or older?". Tap "Yes, I am 18 or older".
 2. The setup shows "Pick a starter model". Pick the model marked "Recommended" and tap "Download". Starter models start at about 400 MB, so use Wi-Fi.
 3. Tap "Use this model", finish the setup and send a message in the Chat tab. The answer is written by the model on the iPhone. You can switch on Airplane Mode before you send it: the chat still answers.
-4. Every answer has a "Report" action. Open it to see how content is reported. Reports go to the LU team.
+4. Every answer has a "Report" action. Open it to see how content is reported. Reports go to the PNY team.
 5. Models tab: the catalogue, each model with a note on whether it fits this iPhone.
 
 WITH THE TEST ACCOUNT
@@ -225,13 +225,13 @@ Anmeldung (David, 10.10.2026, `STORE-BAUSTEINE.md` 2.3): Das Paket bietet E-Mail
 
 Das Demo-Konto ist Pflicht (Richtlinie 2.1): ein Konto mit E-Mail und Passwort, bestaetigt, mit etwas Guthaben, eingetragen in App Store Connect unter "App Review Information" bei "Sign-in required". Es darf keines sein, das nur ueber Google, GitHub oder Apple angelegt wurde: ein Pruefer kann sich mit einem fremden Google- oder Apple-Konto nicht anmelden. Ohne Demo-Konto sieht die Pruefung Chat, Create und das Konto hinter der Anmeldung nicht und lehnt ab.
 
-**Erledigt am Paket 11 (Paketpruefung, `r27/pruefersicht.md` S1):** Die Berechtigungstexte nennen keinen Fernzugriff mehr (kein `NSLocalNetworkUsageDescription`, der Kameratext ohne Fernzugriff), und das Paket meldet nur das iPhone (`UIDeviceFamily` 1). iPad-Screenshots sind daher nicht noetig. Der Kameratext des App-Store-Baus nennt nur das Foto ("LU uses the camera when you choose to take a photo for a chat or an image request."); Quellen `src-tauri/Info.ios.plist` und `Info.ios.fernzugriff.plist`, `pruefe-paket.sh` prueft es an jedem Paket. Die Familie kommt aus `TARGETED_DEVICE_FAMILY` in `src-tauri/gen/apple/project.yml`; Entscheidung fuer die erste Veroeffentlichung, umkehrbar (`FUER-DAVID.md`). Auf einem iPad laeuft die App trotzdem, im iPhone-Fenster, und ein Pruefer darf sie dort oeffnen.
+**Erledigt am Paket 11 (Paketpruefung, `r27/pruefersicht.md` S1):** Die Berechtigungstexte nennen keinen Fernzugriff mehr (kein `NSLocalNetworkUsageDescription`, der Kameratext ohne Fernzugriff), und das Paket meldet nur das iPhone (`UIDeviceFamily` 1). iPad-Screenshots sind daher nicht noetig. Der Kameratext des App-Store-Baus nennt nur das Foto ("PNY uses the camera when you choose to take a photo for a chat or an image request."); Quellen `src-tauri/Info.ios.plist` und `Info.ios.fernzugriff.plist`, `pruefe-paket.sh` prueft es an jedem Paket. Die Familie kommt aus `TARGETED_DEVICE_FAMILY` in `src-tauri/gen/apple/project.yml`; Entscheidung fuer die erste Veroeffentlichung, umkehrbar (`FUER-DAVID.md`). Auf einem iPad laeuft die App trotzdem, im iPhone-Fenster, und ein Pruefer darf sie dort oeffnen.
 
 ## 10. Screenshots
 
 Alle Bilder aus dem App-Store-Bau (Preset `appstore`) aufnehmen, im Simulator mit sauberer Statusleiste (`scripts/mobile/ios/steuerung.sh`). Kein echtes Konto, keine Preise, kein Android-Geraet im Bild. Ablage: `release-assets/appstore/` ausserhalb des Repos oder unter `mobile-docs/store/bilder/appstore/`, die Dateinamen wie unten.
 
-iPhone 6,9 Zoll (Pflicht, 1320 x 2868, Hochformat, 3 bis 10 Bilder; der Simulator `LU-iOS-gross`, iPhone 17 Pro Max, liefert genau dieses Mass):
+iPhone 6,9 Zoll (Pflicht, 1320 x 2868, Hochformat, 3 bis 10 Bilder; der Simulator `PNY-iOS-gross`, iPhone 17 Pro Max, liefert genau dieses Mass):
 
 | Datei | Bildschirm | Zustand |
 |---|---|---|

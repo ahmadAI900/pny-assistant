@@ -170,7 +170,7 @@ describe('A103: the compaction goes through on the three models of the log', () 
   ]
   it.each(cases)('%s: one request, a record, not cut off', async (_name, meta, reasoning, natural) => {
     vi.mocked(getProviderForModel).mockImplementation(() => provider(reasoning, natural))
-    const r = await runCompactSummary({ turns: codingRun(), activeModel: 'lu-cloud::sim', window: 1_000_000, modelMeta: meta })
+    const r = await runCompactSummary({ turns: codingRun(), activeModel: 'pny-cloud::sim', window: 1_000_000, modelMeta: meta })
     expect(r.reason).toBe('ok')
     expect(r.ok).toBe(true)
     expect(seen).toHaveLength(1)
@@ -180,7 +180,7 @@ describe('A103: the compaction goes through on the three models of the log', () 
   it('the prompt names a length the size check accepts', async () => {
     vi.mocked(getProviderForModel).mockImplementation(() => provider(flashReasoning, 4400))
     const turns = codingRun()
-    await runCompactSummary({ turns, activeModel: 'lu-cloud::sim', window: 1_000_000, modelMeta: FLASH })
+    await runCompactSummary({ turns, activeModel: 'pny-cloud::sim', window: 1_000_000, modelMeta: FLASH })
     const asked = askedLength(seen[0].prompt)
     expect(asked).toBeDefined()
     const replacedChars = renderTranscript(turns).length
@@ -223,12 +223,12 @@ describe('A103: an answer stopped at its limit', () => {
       },
     }) as never
     vi.mocked(getProviderForModel).mockImplementation(() => answerWith(full.slice(0, full.length - 8)))
-    const kept = await runCompactSummary({ turns: codingRun(), activeModel: 'lu-cloud::sim', modelMeta: FLASH })
+    const kept = await runCompactSummary({ turns: codingRun(), activeModel: 'pny-cloud::sim', modelMeta: FLASH })
     expect(kept.ok).toBe(true)
     expect(kept.cutOff).toBe(true)
 
     vi.mocked(getProviderForModel).mockImplementation(() => answerWith(full.slice(0, 900)))
-    const refused = await runCompactSummary({ turns: codingRun(), activeModel: 'lu-cloud::sim', modelMeta: FLASH })
+    const refused = await runCompactSummary({ turns: codingRun(), activeModel: 'pny-cloud::sim', modelMeta: FLASH })
     expect(refused.ok).toBe(false)
     expect(refused.detail).toBe(CUT_OFF_DETAIL)
   })

@@ -58,7 +58,7 @@ export async function getModelMaxTokens(modelName: string): Promise<number> {
   try {
     const providerId = getProviderIdFromModel(modelName)
 
-    if (providerId === 'lu-cloud') {
+    if (providerId === 'pny-cloud') {
       // LU Cloud ships the real context_length via /models; the model store
       // carries it as contextLength. Without this branch the prefixed name
       // fell into the Ollama path → /api/show 404 → 4096 for EVERY cloud
@@ -222,7 +222,7 @@ function isToolResultMessage(msg: OllamaChatMessage): boolean {
  * `role: 'system'` is exactly what it may not be. A system message anywhere
  * but index 0 is refused outright by strict Jinja chat templates — "System
  * message must be at the beginning" (Discord #bug-reports
- * 2026-08-21, and the reason it only showed up in LU was that compaction only
+ * 2026-08-21, and the reason it only showed up in PNY was that compaction only
  * fires once a history is long).
  *
  * So the note rides on USER material, in this order of preference:

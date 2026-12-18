@@ -158,7 +158,7 @@ export const navApi = {
     const state = useNavStore.getState()
     const next = core.switchTab(state, tab)
     if (next === state && state.tab === tab) {
-      window.dispatchEvent(new CustomEvent('lu:tab-root', { detail: { tab } }))
+      window.dispatchEvent(new CustomEvent('pny:tab-root', { detail: { tab } }))
       return
     }
     commit(next)

@@ -1,6 +1,6 @@
 /**
  * Hugging Face "Use this model" (B17, 3.0.9): what the page does with a
- * `locallyuncensored://open-model?repo=<owner/name>&file=<path.gguf>` link.
+ * `pnyassistant://open-model?repo=<owner/name>&file=<path.gguf>` link.
  *
  * Rust reads the link and checks it (src-tauri/src/hf_link.rs) before it
  * lands in the inbox. The page checks the same rules again on what it takes
@@ -22,9 +22,9 @@ export interface HfModelLink {
 
 /**
  * A Hugging Face address typed or pasted into the Models search (Discord,
- * 25.11.2026: "how import hugging face model on LU"). The search sent it to
+ * 25.11.2026: "how import hugging face model on PNY"). The search sent it to
  * the hub's model search as text and found nothing; read as a link it opens
- * the same dialog a locallyuncensored:// link opens. Accepts the repo page,
+ * the same dialog a pnyassistant:// link opens. Accepts the repo page,
  * a file page (`/blob/<rev>/<path>`) and a download address
  * (`/resolve/<rev>/<path>`), with or without `https://`, on huggingface.co
  * and hf.co. Anything else is not a link and stays a search.
@@ -48,7 +48,7 @@ export type HfLinkInbound =
   | { kind: 'model'; link: HfModelLink }
   | { kind: 'rejected'; reason: string }
   /** The way back from a checkout on lu-labs.ai (3.1.0):
-   *  locallyuncensored://cloud/open?status=paid|cancelled. Says nothing about
+   *  pnyassistant://cloud/open?status=paid|cancelled. Says nothing about
    *  the account; the gate's account check decides what is bought. */
   | { kind: 'cloudReturn'; status: 'paid' | 'cancelled' }
 

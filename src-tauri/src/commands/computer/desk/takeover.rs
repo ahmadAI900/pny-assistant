@@ -1,7 +1,7 @@
-//! The user reaching for the keyboard while LU works on its own.
+//! The user reaching for the keyboard while PNY works on its own.
 //!
 //! The decisions live here as plain functions, so they are tested on every
-//! system. Only Windows can tell a key the user pressed from one that LU
+//! system. Only Windows can tell a key the user pressed from one that PNY
 //! simulated, so only the Windows adapter counts them.
 
 /// `WM_KEYDOWN` and `WM_SYSKEYDOWN`, the two messages a pressed key arrives as.
@@ -10,7 +10,7 @@ const SYSTEM_KEY_DOWN: u32 = 0x0104;
 /// `LLKHF_LOWER_IL_INJECTED` and `LLKHF_INJECTED`: the event was simulated.
 const INJECTED: u32 = 0x02 | 0x10;
 
-/// Is this low-level keyboard event a key the user pressed by hand? Keys LU
+/// Is this low-level keyboard event a key the user pressed by hand? Keys PNY
 /// or any other program simulates carry the injected flag and do not count.
 #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 pub fn user_key_down(message: u32, flags: u32) -> bool {

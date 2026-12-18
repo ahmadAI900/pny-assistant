@@ -19,7 +19,7 @@
     <!-- Brand faces (Inter / JetBrains Mono / Space Grotesk), self-hosted.
          index.css declares the Inter stack but nothing ever shipped the face,
          so every install outside this dev box rendered in system-ui. -->
-    <link rel="stylesheet" href="/fonts/lu-fonts.css" />
+    <link rel="stylesheet" href="/fonts/pny-fonts.css" />
     <!-- A phone gets the ground colour of the phone shell from the first frame,
          light or dark (public/first-paint.js marks <html>). Nothing in it
          matches on a desktop. A file and not a style block: one style
@@ -34,10 +34,10 @@
          the app is loaded (public/webview-check.js). Nothing happens on a
          desktop or on iOS. -->
     <script src="/webview-check.js"></script>
-    <title>Locally Uncensored</title>
+    <title>PNY Assistant</title>
   </head>
   <body style="background:#161616;margin:0">
-    <div id="root"><div id="splash" style="position:fixed;inset:0;background:#161616;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999"><img src="/LU-monogram.svg" width="80" height="80" alt="" style="margin-bottom:20px;opacity:0.9" /><div style="color:#444;font-size:12px;font-family:system-ui,sans-serif;letter-spacing:0.1em;text-transform:uppercase">Loading</div><div id="lu-slow-start" style="opacity:0;max-width:420px;margin-top:24px;padding:0 24px;color:#8a8a8a;font-size:12px;line-height:1.6;font-family:system-ui,sans-serif;text-align:center">Starting takes longer than usual. If nothing changes within a minute, quit LU from its tray icon and start it again. If it keeps happening, please send the newest file from %LOCALAPPDATA%\lu-labs\logs (Windows) with your report.</div></div></div>
+    <div id="root"><div id="splash" style="position:fixed;inset:0;background:#161616;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999"><img src="/PNY-monogram.svg" width="80" height="80" alt="" style="margin-bottom:20px;opacity:0.9" /><div style="color:#444;font-size:12px;font-family:system-ui,sans-serif;letter-spacing:0.1em;text-transform:uppercase">Loading</div><div id="pny-slow-start" style="opacity:0;max-width:420px;margin-top:24px;padding:0 24px;color:#8a8a8a;font-size:12px;line-height:1.6;font-family:system-ui,sans-serif;text-align:center">Starting takes longer than usual. If nothing changes within a minute, quit PNY from its tray icon and start it again. If it keeps happening, please send the newest file from %LOCALAPPDATA%\pny-labs\logs (Windows) with your report.</div></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

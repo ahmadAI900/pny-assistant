@@ -46,7 +46,7 @@ export function pcThreeDChoices(machine: ThreeDMachine, model: { id: string; nam
     ...model,
     fit: !known ? 'unknown' : fits ? 'good' : 'tight',
     fitLine: !known
-      ? `Needs ${TRELLIS_MIN_VRAM_GB} GB of graphics memory. LU could not read this card.`
+      ? `Needs ${TRELLIS_MIN_VRAM_GB} GB of graphics memory. PNY could not read this card.`
       : fits
         ? `Fits your ${gb(machine.vramGb)} graphics card.`
         : `Your card has ${gb(machine.vramGb)}, this model wants ${TRELLIS_MIN_VRAM_GB} GB. It will be very slow or stop.`,

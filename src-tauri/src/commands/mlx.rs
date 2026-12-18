@@ -17,7 +17,7 @@
 //!      surprise 1.4 GB download.
 //!
 //! Run flow (`mlx_start`): spawn `venv/bin/python server.py` with
-//! LU_MLX_PORT and HF_HOME env vars. server.py owns the actual model
+//! PNY_MLX_PORT and HF_HOME env vars. server.py owns the actual model
 //! lifecycle and stays up until the user picks "Quit" from the tray.
 //!
 //! Generate (`mlx_generate`): proxy a JSON request to 127.0.0.1:47712,
@@ -657,7 +657,7 @@ fn bring_engine_up_to_date(slot: &crate::install_state::InstallSlot) -> Result<(
 /// is (Homebrew's is 3.15 by now, which `pick_engine_python` passes over), each
 /// from PATH and from the directories a Finder-started app does not have on
 /// its PATH, then every pyenv and uv install on the machine, and last the
-/// Python LU downloaded for itself when the machine had none.
+/// Python PNY downloaded for itself when the machine had none.
 fn engine_python_candidates() -> Vec<PathBuf> {
     crate::private_python::with_fallback(system_python_candidates(), crate::private_python::installed())
 }
@@ -1376,7 +1376,7 @@ pub const IMAGE_CATALOG: &[ImageCatalogEntry] = &[
     // The entries of the second engine, mflux (see `image_mflux.rs`): packs
     // that are quantized already and run in native MLX. Sizes are the sum of
     // the files the install fetches at the pinned commit, read from the hub
-    // on 08.10.2026. None of them has produced an image in LU yet, and each
+    // on 08.10.2026. None of them has produced an image in PNY yet, and each
     // tile says so. The memory floors of the packs whose cards state none
     // (Z-Image, FLUX.2, Qwen-Image 2512) are estimates from the pack size.
     ImageCatalogEntry {
@@ -1394,7 +1394,7 @@ pub const IMAGE_CATALOG: &[ImageCatalogEntry] = &[
         default_size: 1024,
         unfiltered: false,
         retired: false,
-        description: "The small FLUX.2, quantized to 4-bit for the MLX image engine. Four steps and a small download. Experimental: not yet tested in LU.",
+        description: "The small FLUX.2, quantized to 4-bit for the MLX image engine. Four steps and a small download. Experimental: not yet tested in PNY.",
         mflux: Some(&mflux::FLUX2_KLEIN_4B_4BIT),
         allow: allow![],
     },
@@ -1475,7 +1475,7 @@ pub const IMAGE_CATALOG: &[ImageCatalogEntry] = &[
         default_size: 1024,
         unfiltered: false,
         retired: false,
-        description: "Z-Image Turbo, quantized to 8-bit for the MLX image engine. Closer to the full model than the 4-bit pack. Experimental: not yet tested in LU.",
+        description: "Z-Image Turbo, quantized to 8-bit for the MLX image engine. Closer to the full model than the 4-bit pack. Experimental: not yet tested in PNY.",
         mflux: Some(&mflux::ZIMAGE_TURBO_8BIT),
         allow: allow![],
     },
@@ -1540,7 +1540,7 @@ pub const IMAGE_CATALOG: &[ImageCatalogEntry] = &[
         default_size: 1024,
         unfiltered: false,
         retired: false,
-        description: "Qwen-Image 2512, the 20B model, quantized to 8-bit for the MLX image engine. For Macs from 48 GB. Experimental: not yet tested in LU.",
+        description: "Qwen-Image 2512, the 20B model, quantized to 8-bit for the MLX image engine. For Macs from 48 GB. Experimental: not yet tested in PNY.",
         mflux: Some(&mflux::QWEN_2512_8BIT),
         allow: allow![],
     },
@@ -1958,7 +1958,7 @@ fn refetch_file(
         slot.log(format!("discarded the broken copy of {}", repair.path));
     }
     if let Some(sha) = &repair.sha256 {
-        // LU's own resumable fetcher brings the blob, continuing what an
+        // PNY's own resumable fetcher brings the blob, continuing what an
         // earlier try left; the hub client below only links it.
         let file = crate::commands::mlx_snapshot::RepoFile { path: repair.path.clone(), size: repair.expected_size, sha256: Some(sha.clone()) };
         let storage = cache.join("hub").join(format!("models--{}", repo.replace('/', "--")));
@@ -2996,7 +2996,7 @@ pub(crate) fn stop_sidecar() {
 /// Ours means: the argv names this app's own `server.py` (the identity's data
 /// folder, so a test build or a second identity never matches) AND the parent
 /// is this process or launchd (an orphan). A sidecar whose parent is another
-/// live LU belongs to that LU and is left alone, and so is anything else on
+/// live PNY belongs to that PNY and is left alone, and so is anything else on
 /// the port. In a test build it does nothing at all: `Drop for AppState` runs
 /// this, and a test must never end a process it did not start (N2, 13.11.).
 #[cfg(target_os = "macos")]
@@ -3206,7 +3206,7 @@ struct SidecarVerdict {
 fn sidecar_failure_reason(said: &str, code: Option<i32>) -> SidecarVerdict {
     let lines: Vec<&str> = said.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
     // The server's own last word, when it got to say one (server.py, `_fatal`).
-    let fatal = lines.iter().rev().find_map(|l| l.strip_prefix("LU_MLX_FATAL: "));
+    let fatal = lines.iter().rev().find_map(|l| l.strip_prefix("PNY_MLX_FATAL: "));
     let missing = lines.iter().rev().find(|l| {
         l.starts_with("ModuleNotFoundError") || l.starts_with("ImportError") || l.contains("missing package")
     });
@@ -3214,7 +3214,7 @@ fn sidecar_failure_reason(said: &str, code: Option<i32>) -> SidecarVerdict {
         return SidecarVerdict {
             message: format!(
                 "The image engine is incomplete ({}). Set it up again in the Model Manager.",
-                truncate(line.trim_start_matches("LU_MLX_FATAL: "), 200)
+                truncate(line.trim_start_matches("PNY_MLX_FATAL: "), 200)
             ),
             engine_damaged: true,
         };
@@ -3283,7 +3283,7 @@ pub fn mlx_start(_state: &AppState, _args: &Value) -> CmdResult {
     }
     let log_path = root.join("server.log");
     let started = json!({"ok": true, "port": MLX_PORT, "log": log_path.to_string_lossy()});
-    // An engine set up by an older LU keeps its old packages until a model
+    // An engine set up by an older PNY keeps its old packages until a model
     // is installed (`bring_engine_up_to_date`). A model that is already on
     // the Mac never goes through that, so Chroma1-HD, installed under 3.0.10,
     // kept failing for want of protobuf after the update that pins it. The
@@ -3341,7 +3341,7 @@ pub fn mlx_start(_state: &AppState, _args: &Value) -> CmdResult {
     let mut server_cmd = crate::python::python_command(venv_python());
     server_cmd
         .arg(&server)
-        .env("LU_MLX_PORT", MLX_PORT.to_string())
+        .env("PNY_MLX_PORT", MLX_PORT.to_string())
         .env("HF_HOME", root.join("cache"))
         .env("HF_XET_CACHE", hf_xet_cache_dir())
         .stdout(stdout)
@@ -4065,7 +4065,7 @@ mod tests {
         );
         // Only the Command Line Tools 3.9: nothing usable, and the hint follows.
         assert_eq!(pick_engine_python(&all[..1], version_of), None);
-        // The stub and Homebrew's 3.15: nothing usable, LU fetches its own.
+        // The stub and Homebrew's 3.15: nothing usable, PNY fetches its own.
         assert_eq!(pick_engine_python(&all[..2], version_of), None);
         assert_eq!(pick_engine_python(&[], version_of), None);
     }
@@ -4312,7 +4312,7 @@ mod tests {
     fn a_sidecar_that_dies_on_a_missing_package_says_so_and_offers_the_setup_again() {
         let temp = tempfile::tempdir().unwrap();
         fake_engine(temp.path(), &ENGINE_PACKAGES, true);
-        let mut slot = sidecar_that_says(temp.path(), "echo 'LU_MLX_FATAL: missing package: uvicorn' >&2; exit 4");
+        let mut slot = sidecar_that_says(temp.path(), "echo 'PNY_MLX_FATAL: missing package: uvicorn' >&2; exit 4");
         let why = wait_for_failure(&mut slot);
         assert_eq!(
             why,
@@ -4351,7 +4351,7 @@ mod tests {
         );
         assert_eq!(engine_state(temp.path()), EngineState::Ready, "that is not a damaged engine");
 
-        let port = sidecar_failure_reason("LU_MLX_FATAL: port 47712 is already in use\n", Some(3));
+        let port = sidecar_failure_reason("PNY_MLX_FATAL: port 47712 is already in use\n", Some(3));
         assert!(port.message.contains("port 47712 is used by another program"), "{}", port.message);
         assert!(!port.engine_damaged);
         let uvicorn = sidecar_failure_reason(
@@ -4412,7 +4412,7 @@ mod tests {
     /// Fund 8 and 13: the server announces the two endings it can foresee.
     #[test]
     fn the_server_says_why_it_cannot_start() {
-        assert!(SERVER_PY.contains("LU_MLX_FATAL: "));
+        assert!(SERVER_PY.contains("PNY_MLX_FATAL: "));
         assert!(SERVER_PY.contains("except ImportError as exc:"));
         assert!(SERVER_PY.contains("missing package: "));
         assert!(SERVER_PY.contains("is already in use"));
@@ -4909,14 +4909,14 @@ mod tests {
 
     #[test]
     fn only_our_server_py_under_us_or_orphaned_counts_as_ours() {
-        let server = std::path::Path::new("/Users/x/Library/Application Support/lu-labs/mlx/server.py");
-        let ours = ["/Users/x/Library/Application Support/lu-labs/mlx/venv/bin/python", "/Users/x/Library/Application Support/lu-labs/mlx/server.py"];
+        let server = std::path::Path::new("/Users/x/Library/Application Support/pny-labs/mlx/server.py");
+        let ours = ["/Users/x/Library/Application Support/pny-labs/mlx/venv/bin/python", "/Users/x/Library/Application Support/pny-labs/mlx/server.py"];
         assert!(is_our_sidecar(&listener(10, Some(500), &ours), server, 500), "started by this process");
         assert!(is_our_sidecar(&listener(10, Some(1), &ours), server, 500), "orphaned by an earlier run");
-        // The sidecar of a second, still running LU of the same identity.
+        // The sidecar of a second, still running PNY of the same identity.
         assert!(!is_our_sidecar(&listener(10, Some(777), &ours), server, 500));
         // A test build or another identity: another data folder.
-        let other = ["python", "/Users/x/Library/Application Support/lu-labs-n2/mlx/server.py"];
+        let other = ["python", "/Users/x/Library/Application Support/pny-labs-n2/mlx/server.py"];
         assert!(!is_our_sidecar(&listener(10, Some(1), &other), server, 500));
         // Anything else on the port, and a process the table no longer knows.
         assert!(!is_our_sidecar(&listener(10, Some(500), &["nc", "-l", "47712"]), server, 500));
@@ -4926,7 +4926,7 @@ mod tests {
     #[test]
     fn a_test_build_never_sweeps_the_port() {
         // Drop for AppState runs the quit path in every test that builds one.
-        // A real LU on this Mac keeps its sidecar on MLX_PORT through all of them.
+        // A real PNY on this Mac keeps its sidecar on MLX_PORT through all of them.
         #[cfg(target_os = "macos")]
         assert!(sweep_orphaned_sidecar().is_empty());
         drop(crate::state::AppState::new());
@@ -4942,7 +4942,7 @@ mod tests {
         )
         .ok()?;
         let mut cmd = if via_shell {
-            // A parent of its own between us and the listener: the second-LU case.
+            // A parent of its own between us and the listener: the second-PNY case.
             let mut c = std::process::Command::new("/bin/sh");
             c.args(["-c", &format!("'{python}' -I '{}' {port} & wait", script.display())]);
             c
@@ -4977,7 +4977,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let ours = dir.path().join("server.py");
 
-        // A stranger on the port (another program, another LU's own script).
+        // A stranger on the port (another program, another PNY's own script).
         let port = free_port();
         let Some(mut foreign) = python_listener(&dir.path().join("foreign.py"), port, false) else {
             eprintln!("no python3 on this Mac, skipped");
@@ -4988,10 +4988,10 @@ mod tests {
         let _ = foreign.kill();
         let _ = foreign.wait();
 
-        // Our server.py, but under a parent that is not us: a second LU.
+        // Our server.py, but under a parent that is not us: a second PNY.
         let port = free_port();
         let mut second = python_listener(&ours, port, true).expect("listener under a shell");
-        assert!(sweep_sidecar_at(port, &ours).is_empty(), "another LU's sidecar was swept");
+        assert!(sweep_sidecar_at(port, &ours).is_empty(), "another PNY's sidecar was swept");
         assert!(listening(port));
         crate::process_util::kill_pid_tree(second.id());
         let _ = second.wait();

@@ -37,12 +37,12 @@ vi.mock('../../api/comfyui', async (orig) => ({
   listedLoras: vi.fn(async () => { throw new Error('the LoRA stack has no say in an Enhance run') }),
   getHistory: vi.fn(async () => ({
     status: { status_str: 'success', completed: true, messages: [] },
-    outputs: { '5': { images: [{ filename: 'locally_uncensored_enhanced_00001_.png', subfolder: '', type: 'output' }] } },
+    outputs: { '5': { images: [{ filename: 'pny_assistant_enhanced_00001_.png', subfolder: '', type: 'output' }] } },
   })),
 }))
 vi.mock('../../api/comfyui-ws', async (orig) => ({
   ...((await orig()) as Record<string, unknown>),
-  CLIENT_ID: 'lu-test',
+  CLIENT_ID: 'pny-test',
   comfyWS: {
     connect: vi.fn(async () => {}),
     mark: () => 0,
@@ -110,7 +110,7 @@ describe('a local Enhance', () => {
     expect(made.toolModel).toBe('RealESRGAN_x4plus')
     expect([made.width, made.height]).toEqual([1280, 960])
     expect(made.prompt).toBe('')
-    expect(made.filename).toBe('locally_uncensored_enhanced_00001_.png')
+    expect(made.filename).toBe('pny_assistant_enhanced_00001_.png')
   }, 15_000)
 
   it('4x goes straight through a 4x model', async () => {

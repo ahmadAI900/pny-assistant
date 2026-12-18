@@ -2,7 +2,7 @@
  * TEST-LOGIN (3.1.3): the page half of the test build's sign in with the
  * fixed test account (src-tauri/src/test_login.rs has the rest and the why).
  *
- * This module is only in a web bundle built with VITE_LU_TEST_LOGIN=1: the
+ * This module is only in a web bundle built with VITE_PNY_TEST_LOGIN=1: the
  * one import of it (App.tsx) sits behind that compile time constant, which
  * Vite replaces, so every other bundle has neither the import nor this file.
  * scripts/check-no-test-login.sh fails a release that carries
@@ -16,7 +16,7 @@
 import { backendCall } from '../api/backend'
 import { log } from './logger'
 
-export const TEST_LOGIN_MARKER = 'LU-TEST-LOGIN-ENTRANCE'
+export const TEST_LOGIN_MARKER = 'PNY-TEST-LOGIN-ENTRANCE'
 
 export interface TakenToken {
   tokenHash: string

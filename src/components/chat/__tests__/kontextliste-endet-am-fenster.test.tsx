@@ -5,7 +5,7 @@
  *
  * T4 auf der Box, 11.09.2026: ein llama-server auf `--ctx-size 16384` bekam die
  * Liste `Auto · 40K`, `4K`, `8K`, `16K`, `32K`, `40K · max`. Die oberen beiden
- * Eintraege sind Behauptungen ueber einen fremden Server: LU kann sein `-c`
+ * Eintraege sind Behauptungen ueber einen fremden Server: PNY kann sein `-c`
  * nicht setzen, anders als bei Ollama, LM Studio und dem eigenen Motor, wo eine
  * Wahl das Modell wirklich neu laedt. Wer sie anklickt, bekommt ein
  * `max_tokens` ueber dem ganzen Fenster des Servers.

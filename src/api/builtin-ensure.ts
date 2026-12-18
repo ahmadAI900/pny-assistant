@@ -359,7 +359,7 @@ async function loadBuiltinModel(modelName: string): Promise<void> {
 function announceContextReload(): void {
   try {
     if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
-      window.dispatchEvent(new Event('lu-context-reloaded'))
+      window.dispatchEvent(new Event('pny-context-reloaded'))
     }
   } catch { /* a missing DOM is not a reason to fail a send */ }
 }

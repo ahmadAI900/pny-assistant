@@ -187,7 +187,7 @@ function ChatScreen({ chatId, conversation }: { chatId: string | null; conversat
   // LU Cloud credits left (3.1.7): at the end of the settings button, red when short; null outside LU Cloud.
   const credits = useComposerCredits()
   const tuneRest = tuneSummary([...status.parts, inCloud ? S.chat.cloudPart : null, chatModelDirect(models, activeModel) ? DIRECT_MARK : null])
-  const hasLocalModel = useMemo(() => models.some((m) => m.type === 'text' && m.provider !== 'lu-cloud'), [models])
+  const hasLocalModel = useMemo(() => models.some((m) => m.type === 'text' && m.provider !== 'pny-cloud'), [models])
   // From the tap on: a send first searches documents, picks memories and waits for the model, and only
   // then counts as generating. For that long the answer is empty and nobody has failed yet (H1).
   const sendPending = useIsSendPending(chatId)

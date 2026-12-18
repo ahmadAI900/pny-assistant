@@ -227,7 +227,7 @@ describe('the model a voice answer records', () => {
 
   it.each([
     ['the app\'s own engine', 'openai::Qwen3.5-9B-Q4_K_M', 'openai', 'Qwen3.5-9B-Q4_K_M'],
-    ['a hosted model', 'lu-cloud::moonshotai/Kimi-K2.6', 'lu-cloud', 'moonshotai/Kimi-K2.6'],
+    ['a hosted model', 'pny-cloud::moonshotai/Kimi-K2.6', 'pny-cloud', 'moonshotai/Kimi-K2.6'],
     ['a model in Ollama', 'qwen3:8b', 'ollama', 'qwen3:8b'],
   ])('%s: the conversation reads as written by the model that is picked, so the picker marks nothing', (_name, picked, providerId, model) => {
     const conversation = sessionOn(picked, providerId, model)

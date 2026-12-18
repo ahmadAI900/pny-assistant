@@ -4,7 +4,7 @@
  *   "sigh it wont read the full list from list_procedures lol"
  *
  * list_procedures of a Windows program came back at about 400,000 characters,
- * LU cut it at 40,000 and advised a reference, `detail "summary"`, source_paths
+ * PNY cut it at 40,000 and advised a reference, `detail "summary"`, source_paths
  * or a page. list_procedures takes none of those (REA 6.5.0: `document` only),
  * and the tools that find one function by name were never offered. The model
  * circled; main was never reached.
@@ -23,7 +23,7 @@ const procedures = JSON.stringify({
 describe('a cut list of procedures', () => {
   it('points at search_procedures and procedure_pseudo_code, not at a page it does not have', () => {
     const out = reaResultForModel(procedures, 'list_procedures')
-    expect(out).toContain(`[LU cut this result at ${REA_RESULT_MAX} of`)
+    expect(out).toContain(`[PNY cut this result at ${REA_RESULT_MAX} of`)
     expect(out).toMatch(/search_procedures \(a name such as main/)
     expect(out).toMatch(/procedure_pseudo_code/)
     expect(out).not.toMatch(/detail "summary"|source_paths|retained-evidence/)

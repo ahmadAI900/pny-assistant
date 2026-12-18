@@ -5,7 +5,7 @@ import { join } from 'node:path'
 // 14.11. CA bench: Kimi's run stood still for 13 minutes in CO10 with the page
 // suspended: no request, no socket, and even the 60 s stream idle watchdog did
 // not fire. WebKit fully suspends a web view that is not in a window unless
-// the window says otherwise, and LU never said. An agent works while you do
+// the window says otherwise, and PNY never said. An agent works while you do
 // something else, so its window must not be suspended.
 const CONFIGS = ['tauri.conf.json', 'tauri.macos.conf.json', 'tauri.windows.conf.json', 'tauri.linux.conf.json']
 

@@ -12,8 +12,8 @@ const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e))
 
 /**
  * Under a workflow import that named node types ComfyUI does not know: the
- * packs LU knows for them, with an install button, and the rest by name with
- * the way to the Git link field. A pack is only offered when LU's own
+ * packs PNY knows for them, with an install button, and the rest by name with
+ * the way to the Git link field. A pack is only offered when PNY's own
  * registry names it for that type; nothing is looked up elsewhere.
  */
 export function MissingNodePacks({ types }: { types: string[] }) {
@@ -113,7 +113,7 @@ export function MissingNodePacks({ types }: { types: string[] }) {
       {unknown.length > 0 && (
         <div className="space-y-1.5">
           <p className="t-body text-gray-400">
-            LU does not know which pack brings {unknown.length === 1 ? 'this node' : 'these nodes'}:{' '}
+            PNY does not know which pack brings {unknown.length === 1 ? 'this node' : 'these nodes'}:{' '}
             <span className="t-mono text-gray-300">{unknown.join(', ')}</span>. Find the pack that provides
             {unknown.length === 1 ? ' it' : ' them'} (the workflow&apos;s source usually names it) and paste its Git
             link under Settings, ComfyUI node packs.

@@ -530,7 +530,7 @@ struct Upload {
     /// 0 for a document.
     width: u32,
     height: u32,
-    /// The name the phone gave a document (`x-lu-filename`), for the chat.
+    /// The name the phone gave a document (`x-pny-filename`), for the chat.
     name: Option<String>,
 }
 
@@ -770,7 +770,7 @@ pub(crate) fn forbidden_response() -> Response {
     (
         StatusCode::FORBIDDEN,
         Json(json!({
-            "error": "Create is off for remote devices on this computer. Turn it on in the LU desktop app under Settings, Voice & Remote, Remote Access, Permissions.",
+            "error": "Create is off for remote devices on this computer. Turn it on in the PNY desktop app under Settings, Voice & Remote, Remote Access, Permissions.",
             "permission": "create",
             "needs_permission": true,
         })),
@@ -1605,7 +1605,7 @@ impl CreateHub {
                         tracing::warn!(reason = %without_paths(&r.to_string()), "remote create result refused");
                     }
                     let reason = if error.as_deref().is_some_and(|e| !e.trim().is_empty()) {
-                        "The generation failed on the computer. Details are in the log of LU on the computer."
+                        "The generation failed on the computer. Details are in the log of PNY on the computer."
                     } else if !refused.is_empty() {
                         "The computer made no result this phone may fetch."
                     } else {
@@ -1664,9 +1664,9 @@ impl CreateHub {
             job.finished_at = Some(now);
             job.step_text = "Failed".to_string();
             job.error = Some(if job.acked {
-                "The computer stopped reporting on this job. Check LU on the computer and try again.".to_string()
+                "The computer stopped reporting on this job. Check PNY on the computer and try again.".to_string()
             } else {
-                "LU on the computer did not start the job. Make sure LU is open on the computer and try again.".to_string()
+                "PNY on the computer did not start the job. Make sure PNY is open on the computer and try again.".to_string()
             });
             effects.push(Effect::Emit(json!({ "action": "cancel", "id": job.id, "kind": job.spec.kind.as_str() })));
             if job.acked {
@@ -3005,7 +3005,7 @@ pub(crate) async fn handle_capabilities(AxumState(ctx): AxumState<CreateCtx>, ca
             }
             Json(body).into_response()
         }
-        None => error_response(StatusCode::SERVICE_UNAVAILABLE, "LU on the computer did not answer. Make sure LU is open on the computer and try again."),
+        None => error_response(StatusCode::SERVICE_UNAVAILABLE, "PNY on the computer did not answer. Make sure PNY is open on the computer and try again."),
     }
 }
 
@@ -3041,7 +3041,7 @@ pub(crate) async fn handle_upload(AxumState(ctx): AxumState<CreateCtx>, caller: 
     let hub = ctx.hub.clone();
     let generation = caller.sealed.as_ref().map(|c| c.generation);
     let header = |k: &str| headers.get(k).and_then(|v| v.to_str().ok()).map(str::to_string);
-    let (declared, name) = (header("content-type"), header("x-lu-filename"));
+    let (declared, name) = (header("content-type"), header("x-pny-filename"));
     match tokio::task::spawn_blocking(move || hub.add_file_with(&owner, generation, &body, declared.as_deref(), name.as_deref(), !for_chat)).await {
         Ok(Ok(v)) => (StatusCode::CREATED, Json(v)).into_response(),
         Ok(Err(e)) => e.into_response(),
@@ -3151,9 +3151,9 @@ async fn serve_piece(ctx: &CreateCtx, file: ResultFile, q: PieceQuery) -> Respon
         Ok(bytes) => Response::builder()
             .status(StatusCode::OK)
             .header(header::CONTENT_TYPE, file.mime.as_str())
-            .header("x-lu-offset", offset.to_string())
-            .header("x-lu-total-bytes", file.bytes.to_string())
-            .header("x-lu-sha256", file.sha256.as_str())
+            .header("x-pny-offset", offset.to_string())
+            .header("x-pny-total-bytes", file.bytes.to_string())
+            .header("x-pny-sha256", file.sha256.as_str())
             .body(Body::from(bytes))
             .unwrap_or_else(|_| StatusCode::INTERNAL_SERVER_ERROR.into_response()),
         Err(StatusCode::GONE) => error_response(StatusCode::GONE, "The result file changed or is gone on the computer."),
@@ -3170,7 +3170,7 @@ pub(crate) struct GalleryQuery {
     limit: Option<usize>,
 }
 
-const NO_GALLERY: &str = "LU on the computer did not answer. Make sure LU is open on the computer and try again.";
+const NO_GALLERY: &str = "PNY on the computer did not answer. Make sure PNY is open on the computer and try again.";
 
 pub(crate) async fn handle_gallery(AxumState(ctx): AxumState<CreateCtx>, caller: Caller, Query(q): Query<GalleryQuery>) -> Response {
     if caller.sealed.is_none() {
@@ -3495,7 +3495,7 @@ impl CreateHost for TauriCreateHost {
         // The copy in ComfyUI's input folder carries the upload's name.
         if let (Some(base), Some(name)) = (self.comfy_base(), path.file_name().and_then(|n| n.to_str())) {
             let input = base.join("input");
-            remove_own_upload(&input, &input.join(format!("lu_remote_{name}")));
+            remove_own_upload(&input, &input.join(format!("pny_remote_{name}")));
         }
         remove_own_upload(&default_uploads_dir(), path);
     }
@@ -3527,7 +3527,7 @@ impl CreateHost for TauriCreateHost {
                 // LoadImage reads ComfyUI's input folder; the window fetches it
                 // from there through /view?type=input.
                 let base = self.comfy_base().ok_or_else(|| "ComfyUI is not installed on this computer.".to_string())?;
-                let name = format!("lu_remote_{}", path.file_name().and_then(|n| n.to_str()).unwrap_or("input.png"));
+                let name = format!("pny_remote_{}", path.file_name().and_then(|n| n.to_str()).unwrap_or("input.png"));
                 let dir = base.join("input");
                 std::fs::create_dir_all(&dir).map_err(|e| crate::os_error::english(&e))?;
                 let target = dir.join(&name);
@@ -4141,8 +4141,8 @@ pub(crate) mod tests {
             format!(".\\python_embeded\\python.exe -s ComfyUI\\main.py --windows-standalone-build --output-directory \"{}\"\r\n", out.display()),
         )
         .unwrap();
-        std::fs::write(out.join("lu_0001_.png"), PNG_1X1).unwrap();
-        let reported = OutputRef { comfy_filename: Some("lu_0001_.png".into()), comfy_subfolder: Some(String::new()), ..Default::default() };
+        std::fs::write(out.join("pny_0001_.png"), PNG_1X1).unwrap();
+        let reported = OutputRef { comfy_filename: Some("pny_0001_.png".into()), comfy_subfolder: Some(String::new()), ..Default::default() };
         let env = Env { home: None, appdata: None, localappdata: None, var: Box::new(|_| None) };
         let set = comfy_output_of(&UserComfyPaths::discover_with(&comfy, &env), &comfy);
         assert_eq!(set, out);
@@ -4646,7 +4646,7 @@ pub(crate) mod tests {
 
     #[test]
     fn a_log_line_names_no_folder_of_this_computer() {
-        let m = without_paths("Permission denied (os error 13): /Users/someone/LU/outputs/start-images/abc.png, while copying C:\\Users\\x\\in.png");
+        let m = without_paths("Permission denied (os error 13): /Users/someone/PNY/outputs/start-images/abc.png, while copying C:\\Users\\x\\in.png");
         assert!(!m.contains("someone") && !m.contains("outputs") && !m.contains("Users"), "{m}");
         assert!(m.contains("abc.png,") && m.contains("in.png") && m.contains("Permission denied"), "{m}");
     }
@@ -4879,7 +4879,7 @@ pub(crate) mod tests {
         let total = std::fs::metadata(&a).unwrap().len();
         while (whole.len() as u64) < total {
             let resp = c.get(format!("{base}/remote-api/create/gallery/{id}/file?offset={}&length=100", whole.len())).send().await.unwrap();
-            assert_eq!(resp.headers()["x-lu-sha256"], want.as_str());
+            assert_eq!(resp.headers()["x-pny-sha256"], want.as_str());
             whole.extend_from_slice(&resp.bytes().await.unwrap());
         }
         assert_eq!(whole, std::fs::read(&a).unwrap());

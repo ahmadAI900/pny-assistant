@@ -8,10 +8,10 @@
  * conversations are the same story: `chatbot-export.ts` builds Conversation
  * objects with no `mode` field either.
  *
- * The house rule for an absent `mode` has always been "treat it as `lu`"
- * (RecentChats.tsx originally, `(c.mode ?? 'lu') === 'lu'`). Review Teil 15
+ * The house rule for an absent `mode` has always been "treat it as `pny`"
+ * (RecentChats.tsx originally, `(c.mode ?? 'pny') === 'pny'`). Review Teil 15
  * found that rule re-implemented ad hoc in ChatView.tsx and, in one spot,
- * dropped: `conv.mode !== 'lu' && conv.mode !== 'remote'` reads `false` for
+ * dropped: `conv.mode !== 'pny' && conv.mode !== 'remote'` reads `false` for
  * `undefined`, so a pre-migration or imported conversation with no messages
  * showed a blank main area instead of the empty-state landing block. One
  * reader here keeps that rule in exactly one place.
@@ -25,18 +25,18 @@ export interface ConversationModeSource {
   mode?: Conversation['mode']
 }
 
-/** `conv.mode`, defaulted to `'lu'` for a conversation that predates the
+/** `conv.mode`, defaulted to `'pny'` for a conversation that predates the
  *  field or came in through an importer that never set it. */
 export function conversationMode(
   conv: ConversationModeSource | null | undefined,
 ): NonNullable<Conversation['mode']> {
-  return conv?.mode ?? 'lu'
+  return conv?.mode ?? 'pny'
 }
 
 /**
  * The conversation that may stay active when the app starts.
  *
- * The app always starts in the Chat tab (codexStore resets chatMode to 'lu'
+ * The app always starts in the Chat tab (codexStore resets chatMode to 'pny'
  * on every rehydrate, a product decision), while the active conversation id
  * is persisted. When the last conversation was a Code one, the Chat tab
  * rendered it as a plain chat with Agent off, and a "continue" typed there
@@ -52,13 +52,13 @@ export function activeConversationAtStart(
 ): string | null {
   if (!activeId) return null
   const conv = conversations.find((c) => c.id === activeId)
-  if (conv && conversationMode(conv) === 'lu') return activeId
-  return latestConversationOfMode(conversations, 'lu')
+  if (conv && conversationMode(conv) === 'pny') return activeId
+  return latestConversationOfMode(conversations, 'pny')
 }
 
 /**
  * The conversation the Code button (mode 'codex') and the Chat button (mode
- * 'lu') return to: the one worked on last. For Chat since 01.10.2026: Chat,
+ * 'pny') return to: the one worked on last. For Chat since 01.10.2026: Chat,
  * Code, Chat landed on an empty page while the chat was one click away.
  * "New Chat" is the way to an empty one.
  * The button used to clear the active conversation, so going to Chat and

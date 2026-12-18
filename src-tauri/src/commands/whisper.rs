@@ -287,8 +287,8 @@ fn whisper_status_blocking(state: &AppState) -> Result<serde_json::Value, String
 /// Voice read "Speech-to-text is not installed" at the microphone in the chat
 /// and was sent to install the same package a second time (found in the
 /// Windows run of 07.10.2026).
-pub fn choose_dictation_python(lu: Option<(String, bool)>, voice: Option<(String, bool)>) -> Option<String> {
-    [lu, voice].into_iter().flatten().find(|(_, has_package)| *has_package).map(|(python, _)| python)
+pub fn choose_dictation_python(pny: Option<(String, bool)>, voice: Option<(String, bool)>) -> Option<String> {
+    [pny, voice].into_iter().flatten().find(|(_, has_package)| *has_package).map(|(python, _)| python)
 }
 
 /// The private Python of the Voice feature, when it is on disk.
@@ -311,16 +311,16 @@ fn dictation_command(python: &str) -> std::process::Command {
 /// The interpreter dictation runs on, or `None` when faster-whisper is in
 /// neither place. The second probe only runs when the first one says no.
 fn dictation_python(state: &AppState) -> Option<String> {
-    let lu = crate::commands::install::resolve_lu_python(state);
-    if !lu.is_empty() && has_faster_whisper(&lu) {
-        return choose_dictation_python(Some((lu, true)), None);
+    let pny = crate::commands::install::resolve_pny_python(state);
+    if !pny.is_empty() && has_faster_whisper(&pny) {
+        return choose_dictation_python(Some((pny, true)), None);
     }
-    let lu = (!lu.is_empty()).then_some((lu, false));
+    let pny = (!pny.is_empty()).then_some((pny, false));
     let voice = voice_python().map(|python| {
         let has = has_faster_whisper(&python);
         (python, has)
     });
-    choose_dictation_python(lu, voice)
+    choose_dictation_python(pny, voice)
 }
 
 /// Is faster-whisper installed where dictation can use it? Cheap best-effort
@@ -419,7 +419,7 @@ fn transcribe_blocking(
     // and the take with it, which is what the explicit remove_file below used to
     // do — and it now also covers the early returns that used to leak the file.
     let (_audio_dir, tmp_file) =
-        crate::private_tmp::write_private_temp("lu-whisper-take-", &format!("take{}", ext), &audio_bytes)?;
+        crate::private_tmp::write_private_temp("pny-whisper-take-", &format!("take{}", ext), &audio_bytes)?;
 
     let audio_path = tmp_file.to_string_lossy().replace('\\', "/");
     println!("[Whisper] Transcribing: {} ({:.1} KB)", audio_path, audio_bytes.len() as f64 / 1024.0);
@@ -514,7 +514,7 @@ fn ensure_whisper_running(app: &AppHandle, state: &State<'_, AppState>) -> Resul
     // there, the Python of the Voice feature, which brings its own.
     let python_bin = match dictation_python(state.inner()) {
         Some(python) => python,
-        None if crate::commands::install::resolve_lu_python(state.inner()).is_empty() => {
+        None if crate::commands::install::resolve_pny_python(state.inner()).is_empty() => {
             return Err("Whisper unavailable: no Python runtime detected. Install Python in the setup step, then retry.".to_string());
         }
         None => {
@@ -634,7 +634,7 @@ pub fn auto_start_whisper_sync(
         None => {
             println!("[Whisper] whisper_server.py not found");
             Err("Speech-to-text is missing its server script (whisper_server.py). \
-                 Reinstall LU to restore it."
+                 Reinstall PNY to restore it."
                 .to_string())
         }
     }
@@ -995,7 +995,7 @@ mod healing_is_wired_in {
     fn the_take_is_written_through_the_shared_private_temp_helper() {
         let s = source();
         assert!(
-            s.contains("crate::private_tmp::write_private_temp(\"lu-whisper-take-\""),
+            s.contains("crate::private_tmp::write_private_temp(\"pny-whisper-take-\""),
             "the take is not written through the shared private-temp helper any more",
         );
         // The old shape, in either of its two halves.
@@ -1016,14 +1016,14 @@ mod healing_is_wired_in {
     fn a_take_is_private_to_this_user() {
         use std::os::unix::fs::PermissionsExt;
         let (dir, path) =
-            crate::private_tmp::write_private_temp("lu-whisper-take-", "take.webm", b"audio")
+            crate::private_tmp::write_private_temp("pny-whisper-take-", "take.webm", b"audio")
                 .expect("write a take");
         let dmode = std::fs::metadata(dir.path()).unwrap().permissions().mode() & 0o777;
         assert_eq!(dmode, 0o700, "the take's directory is {dmode:o}, not 0700");
         let fmode = std::fs::metadata(&path).unwrap().permissions().mode() & 0o777;
         assert_eq!(fmode & 0o077, 0, "the take is group/world readable: {fmode:o}");
         let name = dir.path().file_name().unwrap().to_string_lossy().to_string();
-        let suffix = name.trim_start_matches("lu-whisper-take-");
+        let suffix = name.trim_start_matches("pny-whisper-take-");
         assert!(
             !suffix.chars().all(|c| c.is_ascii_digit()),
             "the directory name is a plain timestamp again: {name}",
@@ -1043,22 +1043,22 @@ mod dictation_python_tests {
 
     #[test]
     fn dictation_prefers_the_python_its_own_install_button_fills() {
-        assert_eq!(choose_dictation_python(some("lu", true), some("voice", true)).as_deref(), Some("lu"));
-        assert_eq!(choose_dictation_python(some("lu", true), None).as_deref(), Some("lu"));
+        assert_eq!(choose_dictation_python(some("pny", true), some("voice", true)).as_deref(), Some("pny"));
+        assert_eq!(choose_dictation_python(some("pny", true), None).as_deref(), Some("pny"));
     }
 
     #[test]
     fn dictation_uses_the_whisper_of_an_installed_voice_feature() {
         // Voice is installed, faster-whisper was never installed the old way.
-        assert_eq!(choose_dictation_python(some("lu", false), some("voice", true)).as_deref(), Some("voice"));
+        assert_eq!(choose_dictation_python(some("pny", false), some("voice", true)).as_deref(), Some("voice"));
         // No system Python at all, Voice brought its own.
         assert_eq!(choose_dictation_python(None, some("voice", true)).as_deref(), Some("voice"));
     }
 
     #[test]
     fn dictation_is_not_installed_when_neither_python_has_the_package() {
-        assert_eq!(choose_dictation_python(some("lu", false), some("voice", false)), None);
-        assert_eq!(choose_dictation_python(some("lu", false), None), None);
+        assert_eq!(choose_dictation_python(some("pny", false), some("voice", false)), None);
+        assert_eq!(choose_dictation_python(some("pny", false), None), None);
         assert_eq!(choose_dictation_python(None, None), None);
     }
 }

@@ -160,7 +160,7 @@ export function ModelFileCheck({ subject, onClose }: { subject: FileCheckSubject
                 <div>
                   <div className="h-1 rounded-full bg-gray-200 dark:bg-white/[0.08] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-lu-accent transition-[width]"
+                      className="h-full rounded-full bg-pny-accent transition-[width]"
                       style={{ width: `${checkPercent(phase.job.hashedBytes, phase.job.hashTotalBytes)}%` }}
                     />
                   </div>

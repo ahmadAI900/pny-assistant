@@ -50,7 +50,7 @@ export async function extractText(file: File): Promise<string> {
       `Failed to extract text from "${file.name}": ${err instanceof Error ? err.message : String(err)}`
     )
     // The file was gone or no longer readable, not broken (a WebView's copy of a picked file can be
-    // removed by the system while LU still holds it). The phone says so in its own words.
+    // removed by the system while PNY still holds it). The phone says so in its own words.
     const name = err && typeof err === "object" ? (err as { name?: unknown }).name : undefined
     if (name === "NotFoundError" || name === "NotReadableError") Object.assign(failed, { code: "file_gone" })
     throw failed

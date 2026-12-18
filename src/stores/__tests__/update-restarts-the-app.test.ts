@@ -10,7 +10,7 @@
  * the only thing that followed was `exit_app`.
  *
  * So the plugin lane now ends in `restart_after_update`, which starts the new
- * version and then leaves. The lane where LU installs itself keeps its plain
+ * version and then leaves. The lane where PNY installs itself keeps its plain
  * exit: `self_migrate_finish` has already started the new AppImage there, and
  * a second start would only meet single instance.
  *
@@ -117,10 +117,10 @@ describe('Restart Now brings the app back', () => {
     expect(useUpdateStore.getState().downloadStatus).toBe('error')
   })
 
-  it('leaves the lane where LU installs itself on its plain exit', async () => {
+  it('leaves the lane where PNY installs itself on its plain exit', async () => {
     // self_migrate_finish has started the new AppImage already.
     platform.linux = true
-    backend.installMethod = { kind: 'pacman', exe_path: '/usr/bin/locally-uncensored', writable: false }
+    backend.installMethod = { kind: 'pacman', exe_path: '/usr/bin/pny-assistant', writable: false }
     await useUpdateStore.getState().checkForUpdate(true)
     await useUpdateStore.getState().downloadUpdate()
     calls.length = 0

@@ -14,10 +14,10 @@ import { dirname, join } from 'path'
 import { fileURLToPath } from 'url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
-const ANDROID = join(HERE, '../../../src-tauri/plugins/lu-native/android/src')
-const secrets = readFileSync(join(ANDROID, 'main/java/com/purpledoubled/lunative/Secrets.kt'), 'utf8')
-const engine = readFileSync(join(ANDROID, 'main/java/com/purpledoubled/lunative/DownloadEngine.kt'), 'utf8')
-const kotlinTest = readFileSync(join(ANDROID, 'test/java/com/purpledoubled/lunative/SecretsTest.kt'), 'utf8')
+const ANDROID = join(HERE, '../../../src-tauri/plugins/pny-native/android/src')
+const secrets = readFileSync(join(ANDROID, 'main/java/com/purpledoubled/pnynative/Secrets.kt'), 'utf8')
+const engine = readFileSync(join(ANDROID, 'main/java/com/purpledoubled/pnynative/DownloadEngine.kt'), 'utf8')
+const kotlinTest = readFileSync(join(ANDROID, 'test/java/com/purpledoubled/pnynative/SecretsTest.kt'), 'utf8')
 
 function body(source: string, signature: string): string {
   const at = source.indexOf(signature)

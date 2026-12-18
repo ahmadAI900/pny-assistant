@@ -361,13 +361,13 @@ function ToolCallBlockImpl({ toolCall, onApprove, onReject }: Props) {
     ? suggestRuleFor(toolCall.args.command)
     : null
   // The first use of computer control in a chat waits here for the user's yes.
-  // 314: LU's approval guard asks in a system dialog; the chat says where.
+  // 314: PNY's approval guard asks in a system dialog; the chat says where.
   const waitsOnSystem = useApprovalWaitStore((st) => !!st.waiting[toolCall.id])
   const activeConvId = useChatStore((s) => s.activeConversationId)
   const chatAsk = useComputerChatAsk(toolCall.toolName, isRunning, activeConvId)
-  // A11 / C60: a change LU makes to itself waits here for Accept, and stays
+  // A11 / C60: a change PNY makes to itself waits here for Accept, and stays
   // with Undo: one setting, several on one card, or an action.
-  const isSetSetting = isSelfControlToolName(toolCall.toolName) && toolCall.toolName !== 'get_settings' && toolCall.toolName !== 'lu_open_settings' && toolCall.toolName !== 'watcher_list'
+  const isSetSetting = isSelfControlToolName(toolCall.toolName) && toolCall.toolName !== 'get_settings' && toolCall.toolName !== 'pny_open_settings' && toolCall.toolName !== 'watcher_list'
   const settingAsk = useSettingsConfirmStore((s) => (isSetSetting && isRunning ? pendingForCall(s.queue, toolCall.id) : null))
   const settingChanges = isSetSetting && toolCall.status === 'completed' ? parseSettingChanges(toolCall.result) : []
   const selfAction = isSetSetting && toolCall.status === 'completed' ? parseSelfControlAction(toolCall.result) : null
@@ -464,7 +464,7 @@ function ToolCallBlockImpl({ toolCall, onApprove, onReject }: Props) {
         >
           <ToolIcon size={13} className="text-gray-400 dark:text-gray-500 shrink-0" />
           {/* CA U1: what the call did, in words; the internal name is the tooltip. */}
-          <span data-testid="tool-title" className={`t-control truncate min-w-0 ${isRunning && !waitsOnCard ? 'lu-tool-shimmer' : 'text-gray-600 dark:text-gray-400'}`}>
+          <span data-testid="tool-title" className={`t-control truncate min-w-0 ${isRunning && !waitsOnCard ? 'pny-tool-shimmer' : 'text-gray-600 dark:text-gray-400'}`}>
             {title.verb}
             {title.target && (
               <>
@@ -487,7 +487,7 @@ function ToolCallBlockImpl({ toolCall, onApprove, onReject }: Props) {
               {[0, 1, 2].map((i) => (
                 <span
                   key={i}
-                  className="lu-band-dot w-[3px] h-[3px] rounded-full bg-gray-400 dark:bg-gray-500"
+                  className="pny-band-dot w-[3px] h-[3px] rounded-full bg-gray-400 dark:bg-gray-500"
                   style={{ animationDelay: `${i * 0.2}s` }}
                 />
               ))}
@@ -589,7 +589,7 @@ function ToolCallBlockImpl({ toolCall, onApprove, onReject }: Props) {
         <ScreenShotStrip callId={toolCall.id} className="ml-3.5 mb-1 pl-2" />
       )}
 
-      {/* Model-Picker (v2.5.3) — LU's own pre-VRAM-swap model choice, shown
+      {/* Model-Picker (v2.5.3) — PNY's own pre-VRAM-swap model choice, shown
           while the executor gate awaits the pick. Falls back to the mini
           "Change model" line once a preference is saved. */}
       {showPicker && pendingPick && <ModelPickerCard request={pendingPick} />}
@@ -732,7 +732,7 @@ A user 2026-06-07 fix this lived inside the collapsed details, so a
               {/* Result (raw text). The inline media preview now renders
                   always-visible above the collapsible (a user 2026-06-07). */}
               {isShell && (
-                <pre data-testid="tool-terminal" className="lu-on-dark t-mono leading-relaxed rounded-md bg-gray-950 dark:bg-black/50 text-gray-100 px-3 py-2 overflow-auto scrollbar-thin max-h-[300px] whitespace-pre-wrap break-words">
+                <pre data-testid="tool-terminal" className="pny-on-dark t-mono leading-relaxed rounded-md bg-gray-950 dark:bg-black/50 text-gray-100 px-3 py-2 overflow-auto scrollbar-thin max-h-[300px] whitespace-pre-wrap break-words">
                   <span className="select-none text-gray-500">$ </span>{typeof toolCall.args?.command === 'string' ? toolCall.args.command : ''}
                   <ShellCallExtras args={toolCall.args} />
                   {toolCall.result ? `\n${stripAnsi(toolCall.result)}` : ''}
@@ -796,7 +796,7 @@ A user 2026-06-07 fix this lived inside the collapsed details, so a
                         onApprove()
                       }}
                       data-testid="approve-outside-for-chat"
-                      title="Approves this call, and for the rest of this chat (until LU quits) the agent reads, writes and runs outside its folders without this extra question. Cards for system folders, the registry and admin rights still come."
+                      title="Approves this call, and for the rest of this chat (until PNY quits) the agent reads, writes and runs outside its folders without this extra question. Cards for system folders, the registry and admin rights still come."
                       className="flex items-center gap-1 px-2.5 py-1 rounded t-micro text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors"
                     >
                       Allow outside for this chat

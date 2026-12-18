@@ -16,7 +16,7 @@
  * The lane, not just a yes/no, because the honest sentence depends on it.
  * Ollama's base URL is user-configurable (GUI `set_ollama_host`, or OLLAMA_HOST
  * at startup), so "your documents stay on this computer" is simply false when
- * the user pointed LU at a LAN box: indexing sends EVERY chunk of every
+ * the user pointed PNY at a LAN box: indexing sends EVERY chunk of every
  * document to that host, not just the passages that match a question. Review
  * finding B2, 2026-09-02.
  *

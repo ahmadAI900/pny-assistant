@@ -4,7 +4,7 @@
  *
  * 1) "Move to folder" aus der Grossansicht war im Hellmodus kaum lesbar, die
  *    Zeile fuer den neuen Ordner fast unsichtbar. Der Dialog hing in der
- *    schwarzen Grossansicht (`lu-on-dark`), die die helle Schrift fuer dunkle
+ *    schwarzen Grossansicht (`pny-on-dark`), die die helle Schrift fuer dunkle
  *    Flaechen erzwingt; der Dialog selbst ist im Hellmodus weiss (gemessen
  *    1,10:1). Er gehoert nicht in diese Flaeche.
  *
@@ -82,8 +82,8 @@ describe('Verschieben aus der Grossansicht', () => {
     render(<Viewer start="c" />)
     fireEvent.click(screen.getByRole('button', { name: 'Move to folder' }))
     const field = screen.getByRole('textbox', { name: 'New folder name' })
-    expect(field.closest('.lu-on-dark')).toBeNull()
-    expect(screen.getByTestId('move-to-folder').closest('.lu-on-dark')).toBeNull()
+    expect(field.closest('.pny-on-dark')).toBeNull()
+    expect(screen.getByTestId('move-to-folder').closest('.pny-on-dark')).toBeNull()
   })
 
   it('ein Klick im Dialog schliesst die Grossansicht nicht', () => {

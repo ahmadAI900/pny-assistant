@@ -158,7 +158,7 @@ const listWithOriginal = () => [
   { name: 'a original.png', mimeType: 'image/png', buffer: ORIGINAL },
   ...['b.png', 'c.png', 'd.png'].map((name) => ({ name, mimeType: 'image/png', buffer: OTHER })),
 ]
-const shotDir = process.env.LU_SHOT_DIR
+const shotDir = process.env.PNY_SHOT_DIR
 const sourceWidth = (page: Page) =>
   page.getByTestId('result-source-actions').locator('img[alt="source"]').evaluate((img) => (img as HTMLImageElement).naturalWidth)
 

@@ -12163,7 +12163,7 @@
         "maxItems": 4,
         "minItems": 1,
         "type": "array",
-        "x-lu-views": [
+        "x-pny-views": [
           "image",
           "left_image",
           "back_image",
@@ -13537,7 +13537,7 @@
         "maxItems": 4,
         "minItems": 2,
         "type": "array",
-        "x-lu-views": [
+        "x-pny-views": [
           "front_image",
           "left_image",
           "back_image",

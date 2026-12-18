@@ -1,7 +1,7 @@
 /**
  * Prompt-derived output filenames (2026-06-11): images/videos should be
  * named after what was asked ("red_apple_on_white_plate_00001_.png"), not the
- * opaque "locally_uncensored_00123_.png", so the result string is self-
+ * opaque "pny_assistant_00123_.png", so the result string is self-
  * descriptive and a follow-up "animate the red-apple image" can pass the name
  * straight back.
  *
@@ -30,10 +30,10 @@ describe('promptFilenamePrefix', () => {
   })
 
   it('empty / whitespace / emoji-only prompt falls back to the legacy prefix', () => {
-    expect(promptFilenamePrefix('', false)).toBe('locally_uncensored')
-    expect(promptFilenamePrefix('   ', true)).toBe('locally_uncensored_vid')
-    expect(promptFilenamePrefix('🎨🎬', false)).toBe('locally_uncensored')
-    expect(promptFilenamePrefix(undefined, false)).toBe('locally_uncensored')
+    expect(promptFilenamePrefix('', false)).toBe('pny_assistant')
+    expect(promptFilenamePrefix('   ', true)).toBe('pny_assistant_vid')
+    expect(promptFilenamePrefix('🎨🎬', false)).toBe('pny_assistant')
+    expect(promptFilenamePrefix(undefined, false)).toBe('pny_assistant')
   })
 
   it('non-ASCII words degrade gracefully (umlauts dropped, ASCII kept)', () => {

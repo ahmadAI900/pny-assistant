@@ -21,12 +21,12 @@ export interface BgTaskListResult {
 /** Starts a long-running shell command in the bridge. Returns the new task id. */
 export async function bgStart(input: {
   command: string
-  /** Who starts it, for LU's approval guard (314, lib/agent-core/agent-approval.ts). */
+  /** Who starts it, for PNY's approval guard (314, lib/agent-core/agent-approval.ts). */
   approval?: CommandCaller
   cwd?: string
   shell?: string
   /** Chat context, so the task defaults to the same workspace the foreground
-   *  shell tool uses instead of LU own process directory. */
+   *  shell tool uses instead of PNY own process directory. */
   chatId?: string
   workingDirectory?: string
 }): Promise<{ id: string }> {

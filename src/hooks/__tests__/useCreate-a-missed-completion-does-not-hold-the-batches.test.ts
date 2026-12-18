@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * W32 follow-up (Zentrale, 15.11.2026): in the first real run (test build "LU
+ * W32 follow-up (Zentrale, 15.11.2026): in the first real run (test build "PNY
  * w32", 11:23Z) the app stood about 10 minutes after batch 2 of 3 without
  * sending batch 3, while ComfyUI had finished both and its queue was empty.
  *
@@ -72,7 +72,7 @@ vi.mock('../../api/comfyui', async (orig) => ({
 const videoRuns = vi.hoisted(() => new Set<string>())
 function isVideoRun(id: string) { return videoRuns.has(id) }
 vi.mock('../../api/comfyui-ws', () => ({
-  CLIENT_ID: 'lu-test',
+  CLIENT_ID: 'pny-test',
   comfyWS: {
     connect: vi.fn(async () => {}),
     mark: () => 0,

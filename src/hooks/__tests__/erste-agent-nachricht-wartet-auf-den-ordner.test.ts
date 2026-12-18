@@ -42,7 +42,7 @@ import { __resetRunStopsForTests } from '../../lib/run-stop'
 import { __resetWorkspaceAskForTests, hasOpenAsk, resolveWorkspaceAsk } from '../../lib/agent-workspace-ask'
 import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 
 const sse = (payload: object) =>
   new Response(
@@ -90,7 +90,7 @@ beforeEach(() => {
     settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off', defaultWorkspace: null },
   })
   useProviderStore.setState((s) => ({
-    providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } },
+    providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } },
   }))
 })
 afterEach(() => vi.restoreAllMocks())

@@ -3,7 +3,7 @@
  * mobile-docs/r38/luecken.md).
  *
  * The list of documents lives in localStorage (`rag-store`), the passages and
- * their vectors in IndexedDB (`locally-uncensored-rag`). On Android a full
+ * their vectors in IndexedDB (`pny-assistant-rag`). On Android a full
  * phone can make the WebView drop all of IndexedDB at the next start
  * (mobile-docs/r35/n6b.md). The native backup brings the passages back, but
  * a document read shortly before the kill may not be in it yet. It then

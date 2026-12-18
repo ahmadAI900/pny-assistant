@@ -6,7 +6,7 @@
  * in round 12 with the code that made them wrong; these are the leftovers.
  *
  *   src/components/settings/HardwareSettings.tsx:227
- *   "LU installs an NVIDIA / CPU ComfyUI by default"
+ *   "PNY installs an NVIDIA / CPU ComfyUI by default"
  *
  * That has not been true since 57196b31 on Linux and since 6d5dc61e on
  * Windows, and it sends an AMD owner looking for a ComfyUI of his own that the
@@ -46,7 +46,7 @@ const wheels = read('src-tauri/src/commands/torch_wheels.rs')
 describe('THE FIX: the AMD copy says what the app does', () => {
   it('the ComfyUI GPU note no longer claims an NVIDIA / CPU install by default', () => {
     expect(hardware).not.toMatch(/installs an NVIDIA \/ CPU ComfyUI by default/)
-    expect(hardware).toMatch(/on Linux LU installs the ROCm build of PyTorch/)
+    expect(hardware).toMatch(/on Linux PNY installs the ROCm build of PyTorch/)
     expect(hardware).toMatch(/RX 7000 and RX 9000 cards/)
   })
 
@@ -61,7 +61,7 @@ describe('THE FIX: the AMD copy says what the app does', () => {
   })
 
   it("the Create banner's Windows half names AMD's own build instead", () => {
-    expect(createTab).toMatch(/LU installs AMD's own ROCm build of PyTorch for RX 7000 and RX 9000 cards on Windows/)
+    expect(createTab).toMatch(/PNY installs AMD's own ROCm build of PyTorch for RX 7000 and RX 9000 cards on Windows/)
     // ZLUDA is still the answer for the cards AMD does not serve, so it stays
     expect(createTab).toMatch(/you need a ZLUDA ComfyUI of your own/)
   })
@@ -83,7 +83,7 @@ describe('NEGATIVE CONTROL: the sentences that were already true', () => {
   })
 
   it('the Linux half of the Create banner is untouched', () => {
-    expect(createTab).toMatch(/AMD GPU\? LU installs the ROCm build of PyTorch for AMD cards now\./)
+    expect(createTab).toMatch(/AMD GPU\? PNY installs the ROCm build of PyTorch for AMD cards now\./)
     expect(createTab).toMatch(/Reinstall the ComfyUI environment from Settings/)
   })
 

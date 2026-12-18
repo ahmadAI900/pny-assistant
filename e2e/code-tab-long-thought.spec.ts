@@ -7,7 +7,7 @@ import { toolCalls } from './support/recorded'
 /**
  * GH #334, Fehler 1: ein sehr langer Zug mit Think = High (15.000 bis 17.000
  * Tokens Denktext mit Code darin, vor dem ersten Werkzeugaufruf) liess den
- * Code-Tab einfrieren. Der Server endete sauber, LU schickte die naechste
+ * Code-Tab einfrieren. Der Server endete sauber, PNY schickte die naechste
  * Anfrage nie.
  *
  * Gemessen am 13.12.2026 mit diesem Spec auf dem Stand vor dem Fix: jedes
@@ -79,7 +79,7 @@ async function boot(page: Page, surface: 'code' | 'agent') {
   if (surface === 'agent') {
     // Agent mode asks before files by default; this spec is about the thought.
     await page.addInitScript(() => {
-      window.localStorage.setItem('locally-uncensored-permissions', JSON.stringify({
+      window.localStorage.setItem('pny-assistant-permissions', JSON.stringify({
         state: {
           globalPermissions: { filesystem: 'auto', terminal: 'auto', desktop: 'auto', web: 'auto', system: 'auto', image: 'auto', video: 'auto', workflow: 'auto' },
           conversationOverrides: {}, perToolOverrides: {}, modeScope: 'agent',

@@ -2,7 +2,7 @@
 /**
  * The three dots next to the picked character (David, 19.11.2026): no card
  * on the stage, what a character can do sits in a list of the model choice's
- * make (lu-elevated lu-picker), lifted to the body.
+ * make (pny-elevated pny-picker), lifted to the body.
  *   - "Just use a photo" has no dots;
  *   - the rows follow the kind of character: Rename for all, Train a model
  *     for saved photo characters, Delete for photo characters, local LoRA
@@ -50,7 +50,7 @@ const cloudChar: HubCharacter = {
 
 const stage = (c: HubCharacter | null, list: HubCharacter[] = c ? [c] : [photoChar]) =>
   render(
-    <div className="lu-hub">
+    <div className="pny-hub">
       <HubTabs list={list} loading={false} current={c?.key ?? null} photoOnly={!c} onPick={() => {}} onPhotoOnly={() => {}} onNew={() => {}} />
     </div>,
   )
@@ -83,13 +83,13 @@ describe('the three dots', () => {
     expect(dots(container).getAttribute('aria-expanded')).toBe('true')
     const menu = screen.getByRole('menu')
     expect(menu.getAttribute('data-hub-menu-list')).not.toBeNull()
-    expect(menu.className).toContain('lu-picker-list')
+    expect(menu.className).toContain('pny-picker-list')
     // Lifted to the body, on the floating sheet of the model choice.
     const sheet = menu.parentElement!
     expect(sheet.parentElement).toBe(document.body)
-    expect(sheet.className).toContain('lu-elevated')
-    expect(sheet.className).toContain('lu-picker')
-    for (const r of screen.getAllByRole('menuitem')) expect(r.className).toContain('lu-picker-row')
+    expect(sheet.className).toContain('pny-elevated')
+    expect(sheet.className).toContain('pny-picker')
+    for (const r of screen.getAllByRole('menuitem')) expect(r.className).toContain('pny-picker-row')
     // No card, no portrait on the stage.
     expect(container.querySelector('.hub-card, .hub-portrait, [data-hub-card]')).toBeNull()
   })
@@ -151,7 +151,7 @@ describe('the rows follow the character', () => {
     open(container)
     expect(rows()).toEqual(['Rename', 'Download', 'Use locally', 'Delete'])
     // Download shows how far it is in its row: the list stays open.
-    fireEvent.click(list()!.querySelector('[data-hub-download] .lu-picker-name')!)
+    fireEvent.click(list()!.querySelector('[data-hub-download] .pny-picker-name')!)
     expect(io.downloads).toBe(1)
     expect(isOpen()).toBe(true)
     fireEvent.click(list()!.querySelector('[data-hub-delete]')!)

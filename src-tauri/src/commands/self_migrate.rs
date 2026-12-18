@@ -3,7 +3,7 @@
 //! `install_method.rs` answers who owns the running file. Three of its answers
 //! mean the plugin's install path would fail or would be wrong:
 //!
-//! * `pacman`: the AUR package `locally-uncensored-bin` unpacks our `.deb`
+//! * `pacman`: the AUR package `pny-assistant-bin` unpacks our `.deb`
 //!   into `/usr`, the binary keeps the `DEB` marker the bundler patched in, and
 //!   the plugin runs `pkexec dpkg -i` on a box with no dpkg. Even with dpkg it
 //!   would write past the pacman database.
@@ -12,7 +12,7 @@
 //! * `appimage` in a folder the user cannot write to: the plugin's first step
 //!   is a `rename` inside that folder and it fails with EACCES.
 //!
-//! On those three LU installs itself into the home folder as an AppImage:
+//! On those three PNY installs itself into the home folder as an AppImage:
 //! download, minisign check, atomic rename, a start menu entry of its own, and
 //! a detached start of the new file. From then on `APPIMAGE` is set to a path
 //! under `$XDG_DATA_HOME`, the folder is writable, and every later update is
@@ -42,28 +42,28 @@ pub const APPIMAGE_PLATFORM: &str = "linux-x86_64-appimage";
 /// The name the AppImage gets in the home folder. Deliberately without a
 /// version: the plugin replaces this exact file on every later update, and a
 /// versioned name would leave the start menu entry pointing at 2.6.8 forever.
-pub const APPIMAGE_FILE: &str = "Locally.Uncensored.AppImage";
+pub const APPIMAGE_FILE: &str = "PNY.Assistant.AppImage";
 
 /// The half written download. Same folder as the finished file, because the
 /// last step is a rename and a rename across two filesystems is not atomic.
-pub const STAGED_FILE: &str = "Locally.Uncensored.AppImage.part";
+pub const STAGED_FILE: &str = "PNY.Assistant.AppImage.part";
 
 /// The file name the `.deb` uses under `usr/share/applications`. It has to
 /// match to the letter: XDG matches menu entries by their file name, and only
 /// an identical name in `$XDG_DATA_HOME` covers up the system one instead of
 /// showing up next to it.
-pub const DESKTOP_FILE: &str = "Locally Uncensored.desktop";
+pub const DESKTOP_FILE: &str = "PNY Assistant.desktop";
 
 /// The icon name inside the desktop entry, and the icon file name in the theme
 /// tree. This is the bundler's name for the binary, not the data folder that
 /// happens to read the same: `app_identity` owns the folder, the tauri bundle
 /// owns this.
-pub const ICON_NAME: &str = "locally-uncensored";
+pub const ICON_NAME: &str = "pny-assistant";
 
 /// The sizes the `.deb` ships under `usr/share/icons/hicolor`.
 pub const ICON_SIZES: [&str; 4] = ["32x32", "128x128", "256x256@2", "512x512"];
 
-/// True when the in-app updater cannot serve this install and LU has to move
+/// True when the in-app updater cannot serve this install and PNY has to move
 /// itself into the home folder instead.
 ///
 /// Linux only in practice: `report()` answers `Msi` on Windows, and on macOS
@@ -292,14 +292,14 @@ fn make_executable(_path: &Path) -> Result<(), String> {
 /// The entry that has to cover up the system one.
 ///
 /// Same name, same icon, same window class as the `.deb` ships, so the menu
-/// keeps one Locally Uncensored and the window keeps its icon. Only `Exec`
+/// keeps one PNY Assistant and the window keeps its icon. Only `Exec`
 /// differs, and it is the whole point: it names the AppImage in the home
 /// folder instead of the `/usr/bin` copy a package manager owns.
 pub fn desktop_entry(exec: &Path) -> String {
     format!(
         "[Desktop Entry]\n\
          Type=Application\n\
-         Name=Locally Uncensored\n\
+         Name=PNY Assistant\n\
          Comment=LU by LU Labs, private, local AI chat, image, and video generation\n\
          Exec={}\n\
          Icon={ICON_NAME}\n\
@@ -405,7 +405,7 @@ pub fn refresh_desktop_database(layout: &Layout) {
 
 /// The shell line that starts the new AppImage once this process is gone.
 ///
-/// It cannot simply be started: LU runs `tauri-plugin-single-instance`, so a
+/// It cannot simply be started: PNY runs `tauri-plugin-single-instance`, so a
 /// second process with the same identifier finds this one, focuses its window
 /// and exits. The new AppImage would die on the spot and the user would be
 /// left on the old build.
@@ -458,7 +458,7 @@ pub fn launch_after_exit(exe: &Path, pid: u32) -> Result<(), String> {
     // APPIMAGE_ENV_VARS (strip_appimage_env deliberately leaves APPDIR alone
     // everywhere else, see process_util.rs, so a grandchild can still
     // sanitize itself). This one spawn is the exception: the child being
-    // started IS the next LU, so its own identity variables must not carry
+    // started IS the next PNY, so its own identity variables must not carry
     // the old process's values.
     for stale in ["APPIMAGE", "APPDIR", "OWD", "ARGV0"] {
         command.env_remove(stale);
@@ -484,7 +484,7 @@ pub fn launch_after_exit(exe: &Path, pid: u32) -> Result<(), String> {
 /// A deb or rpm is started through its own path, and there the kernel is in
 /// the way. The package manager renames the new binary over the running one,
 /// the running image loses its name, and `/proc/self/exe` answers
-/// `/usr/bin/locally-uncensored (deleted)` from then on. The new file sits at
+/// `/usr/bin/pny-assistant (deleted)` from then on. The new file sits at
 /// exactly the path in front of that suffix.
 ///
 /// Nothing here looks at the disk; whether the file is really there is the
@@ -564,7 +564,7 @@ mod tests {
         let layout = Layout::at("/home/bob/.local/share");
         assert_eq!(
             layout.appimage(),
-            PathBuf::from("/home/bob/.local/share/locally-uncensored/Locally.Uncensored.AppImage")
+            PathBuf::from("/home/bob/.local/share/pny-assistant/PNY.Assistant.AppImage")
         );
         // Staged next to it, or the rename is a copy across filesystems.
         assert_eq!(layout.staged().parent(), layout.appimage().parent());
@@ -581,28 +581,28 @@ mod tests {
     #[test]
     fn the_desktop_file_is_named_exactly_like_the_one_in_the_deb() {
         // Checked against the real 2.6.8 deb: ar x + tar -xzf data.tar.gz puts
-        // "Locally Uncensored.desktop" under usr/share/applications. A
+        // "PNY Assistant.desktop" under usr/share/applications. A
         // different name would add a second menu entry instead of covering the
         // first.
-        assert_eq!(DESKTOP_FILE, "Locally Uncensored.desktop");
+        assert_eq!(DESKTOP_FILE, "PNY Assistant.desktop");
     }
 
     #[test]
     fn the_entry_points_at_the_appimage_and_survives_a_space() {
-        let exec = PathBuf::from("/home/max mustermann/.local/share/locally-uncensored/x.AppImage");
+        let exec = PathBuf::from("/home/max mustermann/.local/share/pny-assistant/x.AppImage");
         let text = desktop_entry(&exec);
         assert!(text.starts_with("[Desktop Entry]\n"));
-        assert!(text.contains("Exec=\"/home/max mustermann/.local/share/locally-uncensored/x.AppImage\"\n"));
-        assert!(text.contains("Name=Locally Uncensored\n"));
-        assert!(text.contains("Icon=locally-uncensored\n"));
-        assert!(text.contains("StartupWMClass=locally-uncensored\n"));
+        assert!(text.contains("Exec=\"/home/max mustermann/.local/share/pny-assistant/x.AppImage\"\n"));
+        assert!(text.contains("Name=PNY Assistant\n"));
+        assert!(text.contains("Icon=pny-assistant\n"));
+        assert!(text.contains("StartupWMClass=pny-assistant\n"));
         assert!(text.ends_with('\n'));
     }
 
     #[test]
     fn a_hostile_path_cannot_break_out_of_the_exec_line() {
-        let text = desktop_entry(Path::new("/home/a\"b$c`d\\e/LU.AppImage"));
-        assert!(text.contains("Exec=\"/home/a\\\"b\\$c\\`d\\\\e/LU.AppImage\"\n"));
+        let text = desktop_entry(Path::new("/home/a\"b$c`d\\e/PNY.AppImage"));
+        assert!(text.contains("Exec=\"/home/a\\\"b\\$c\\`d\\\\e/PNY.AppImage\"\n"));
         // One Exec line, not two.
         assert_eq!(text.lines().filter(|l| l.starts_with("Exec=")).count(), 1);
     }
@@ -659,7 +659,7 @@ mod tests {
     // whose trusted comment ends in `version:3.0.9`, and one without, which is
     // what every CLI before 2.11.5 wrote.
     const TEST_KEY: &str = "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDI2NEU5RUM3QzE5RkY1QkEKUldTNjlaL0J4NTVPSm1YSTdrLzN0YTUyeEZGOC9MWlV4RWc2ME1SdFVvU3dxbHR1RFBVS010Q0IK";
-    const FIXTURE: &[u8] = b"lu self migrate fixture\n";
+    const FIXTURE: &[u8] = b"pny self migrate fixture\n";
     const SIGNED_FOR_309: &str = "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTNjlaL0J4NTVPSmpOeEdjcG1JYkUyK0x5Y0Z6WEw0T2ExeENlSncvVTJVVTgrYTluK2hKNEZLc21ZdUZrd0c2YlhkeUUxYnQ4TFhyOUtkN3pRTXl6T3IrUVFZYWhnUnc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkzMTk2NTQzCWZpbGU6Zml4dHVyZS5iaW4JdmVyc2lvbjozLjAuOQphU1NDQSs2dmVZRFhBVmkxMDRUVWZhRE9tc1JtemN5clRCa1ppQlI3ZVJMVUFhMHJPcVlQV0ZmbVd4RG84RlUzWEhkTWY5a1JOemZ1OEt6akhXVUdDZz09Cg==";
     const SIGNED_WITHOUT_VERSION: &str = "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTNjlaL0J4NTVPSnR5VUY4aFpWNG5mbm5ZZUpvK0RkZUcwajNrL3cyZDNYMXJlSHlHSE1iSGFzaWhyZmlKOWV1eHRSemU0UGVCb1N6RjRxak42YWUyc0hjNEltVWpDY3c0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkzMTk2NTQzCWZpbGU6bGVnYWN5LmJpbgpDZ21FclNTYmtLM3R6eW9ISExpQk9YeHpUcTVON2I1QmZDM0RLU2x1ZTZaTFNkUFh2T2VBU1pKMjJ5T3phaEJ1LzM3VmVBQjh6eVk2cnh4R0tFMHJBUT09Cg==";
 
@@ -689,21 +689,21 @@ mod tests {
     /// A 46 MB AppImage does not belong in the repository, so this test runs
     /// only when it is pointed at one:
     ///
-    ///     LU_APPIMAGE_FIXTURE=/path/to/Locally.Uncensored_2.6.8_amd64.AppImage \
+    ///     PNY_APPIMAGE_FIXTURE=/path/to/PNY.Assistant_2.6.8_amd64.AppImage \
     ///       cargo test the_real_appimage -- --nocapture
     ///
     /// It checks both directions: the untouched download is accepted, and the
     /// same bytes with one byte flipped are refused.
     #[test]
     fn the_real_appimage_is_accepted_and_one_flipped_byte_is_not() {
-        let Some(path) = std::env::var_os("LU_APPIMAGE_FIXTURE") else {
-            eprintln!("skipped: set LU_APPIMAGE_FIXTURE to the 2.6.8 AppImage to run this");
+        let Some(path) = std::env::var_os("PNY_APPIMAGE_FIXTURE") else {
+            eprintln!("skipped: set PNY_APPIMAGE_FIXTURE to the 2.6.8 AppImage to run this");
             return;
         };
-        let signature = std::env::var("LU_APPIMAGE_SIGNATURE")
-            .expect("LU_APPIMAGE_SIGNATURE: the linux-x86_64-appimage signature out of latest.json");
-        let key = std::env::var("LU_APPIMAGE_PUBKEY")
-            .expect("LU_APPIMAGE_PUBKEY: the pubkey out of tauri.conf.json");
+        let signature = std::env::var("PNY_APPIMAGE_SIGNATURE")
+            .expect("PNY_APPIMAGE_SIGNATURE: the linux-x86_64-appimage signature out of latest.json");
+        let key = std::env::var("PNY_APPIMAGE_PUBKEY")
+            .expect("PNY_APPIMAGE_PUBKEY: the pubkey out of tauri.conf.json");
 
         let mut bytes = std::fs::read(&path).expect("the fixture");
         verify_signature(&bytes, &signature, &key, "2.6.8", false).expect("the real download must be accepted");
@@ -718,8 +718,8 @@ mod tests {
 
     #[test]
     fn the_icon_sources_start_inside_the_running_appimage() {
-        let roots = icon_source_roots(Some("/tmp/.mount_LU".into()), None);
-        assert_eq!(roots[0], PathBuf::from("/tmp/.mount_LU/usr/share"));
+        let roots = icon_source_roots(Some("/tmp/.mount_PNY".into()), None);
+        assert_eq!(roots[0], PathBuf::from("/tmp/.mount_PNY/usr/share"));
         // The default search path when the desktop does not set one.
         assert!(roots.contains(&PathBuf::from("/usr/share")));
 
@@ -735,33 +735,33 @@ mod tests {
     fn the_relaunch_waits_for_this_process_to_be_gone() {
         // Without the wait the new AppImage meets single-instance, focuses
         // this window and exits, and the user stays on the old build.
-        let script = relaunch_script(Path::new("/home/bob/.local/share/x/LU.AppImage"), 4242);
+        let script = relaunch_script(Path::new("/home/bob/.local/share/x/PNY.AppImage"), 4242);
         assert!(script.contains("kill -0 4242"));
-        assert!(script.contains("exec '/home/bob/.local/share/x/LU.AppImage'"));
+        assert!(script.contains("exec '/home/bob/.local/share/x/PNY.AppImage'"));
         // Not forever: twenty seconds at a tenth of a second each.
         assert!(script.contains("[ $n -lt 200 ]"));
         // A quote in the path cannot end the quoting.
-        assert!(relaunch_script(Path::new("/home/o'brien/LU.AppImage"), 1).contains("'/home/o'\\''brien/LU.AppImage'"));
+        assert!(relaunch_script(Path::new("/home/o'brien/PNY.AppImage"), 1).contains("'/home/o'\\''brien/PNY.AppImage'"));
     }
 
     #[test]
     fn an_appimage_starts_again_through_the_file_that_was_replaced() {
         // current_exe() of a running AppImage lies inside the old mount.
         let target = relaunch_target(
-            Some("/home/bob/Apps/LU.AppImage".to_string()),
-            Some(PathBuf::from("/tmp/.mount_LUabc/usr/bin/locally-uncensored")),
+            Some("/home/bob/Apps/PNY.AppImage".to_string()),
+            Some(PathBuf::from("/tmp/.mount_LUabc/usr/bin/pny-assistant")),
         );
-        assert_eq!(target, Some(PathBuf::from("/home/bob/Apps/LU.AppImage")));
+        assert_eq!(target, Some(PathBuf::from("/home/bob/Apps/PNY.AppImage")));
     }
 
     #[test]
     fn a_package_install_starts_again_through_the_path_the_package_owns() {
         // After `dpkg -i` or `rpm -U` the running image has lost its name.
-        let replaced = relaunch_target(None, Some(PathBuf::from("/usr/bin/locally-uncensored (deleted)")));
-        assert_eq!(replaced, Some(PathBuf::from("/usr/bin/locally-uncensored")));
+        let replaced = relaunch_target(None, Some(PathBuf::from("/usr/bin/pny-assistant (deleted)")));
+        assert_eq!(replaced, Some(PathBuf::from("/usr/bin/pny-assistant")));
         // A launcher that exports APPIMAGE= with nothing in it is no AppImage.
-        let untouched = relaunch_target(Some(String::new()), Some(PathBuf::from("/usr/bin/locally-uncensored")));
-        assert_eq!(untouched, Some(PathBuf::from("/usr/bin/locally-uncensored")));
+        let untouched = relaunch_target(Some(String::new()), Some(PathBuf::from("/usr/bin/pny-assistant")));
+        assert_eq!(untouched, Some(PathBuf::from("/usr/bin/pny-assistant")));
         // No path at all means nothing to start, and the caller only exits.
         assert_eq!(relaunch_target(None, None), None);
     }
@@ -770,7 +770,7 @@ mod tests {
     fn a_real_migration_lands_where_it_says_it_does() {
         // The file moves, it is executable, the entry names it, and the icon
         // that was found on the machine is in the user's own theme tree.
-        let tmp = std::env::temp_dir().join(format!("lu-migrate-test-{}", std::process::id()));
+        let tmp = std::env::temp_dir().join(format!("pny-migrate-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&tmp);
         let layout = Layout::at(tmp.join("data"));
         let fake_system = tmp.join("system");

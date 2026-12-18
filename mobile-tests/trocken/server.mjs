@@ -48,10 +48,10 @@ export async function starteVorschau({ wt = VORSCHAU_WT, port = VORSCHAU_PORT } 
       `  root: ${JSON.stringify(wt)},`,
       `  cacheDir: ${JSON.stringify(join(dir, 'cache'))},`,
       '  clearScreen: false,',
-      // Ohne das Plugin lu-dev-server: Es startet beim Hochfahren lokale Dienste
+      // Ohne das Plugin pny-dev-server: Es startet beim Hochfahren lokale Dienste
       // (Whisper, Suche nach Ollama und ComfyUI) und haengt /local-api an. Die
       // Mobile-Shell braucht nichts davon, und der Trockenlauf soll nichts starten.
-      "  plugins: (basis.plugins ?? []).flat(Infinity).filter((p) => p && p.name !== 'lu-dev-server'),",
+      "  plugins: (basis.plugins ?? []).flat(Infinity).filter((p) => p && p.name !== 'pny-dev-server'),",
       // Kein Proxy: Die Vorschau darf nichts an fremde Rechner weiterreichen.
       `  server: { ...basis.server, port: ${port}, strictPort: true, proxy: {}, hmr: false, open: false },`,
       '}',
@@ -62,10 +62,10 @@ export async function starteVorschau({ wt = VORSCHAU_WT, port = VORSCHAU_PORT } 
   const log = openSync(join(dir, 'vite.log'), 'w')
   const kind = spawn(process.execPath, [vite, '--config', cfg, '--configLoader', 'runner', '--port', String(port), '--strictPort'], {
     cwd: dir,
-    // VITE_LU_ABNAHME=1 baut den Testhaken ein (src/mobile/dev/test-hook.ts). OHNE_HAKEN=1 laesst ihn weg.
-    // VITE_LU_BUILD_TARGET=mobile: nur damit packt der Entwicklungsserver die Handy-Oberflaeche ein (src/main.tsx).
+    // VITE_PNY_ABNAHME=1 baut den Testhaken ein (src/mobile/dev/test-hook.ts). OHNE_HAKEN=1 laesst ihn weg.
+    // VITE_PNY_BUILD_TARGET=mobile: nur damit packt der Entwicklungsserver die Handy-Oberflaeche ein (src/main.tsx).
     // Ohne die Variable zeigt die Vorschau den Desktop, und Tabelle wie Aufnahme saehen keine Handy-Seite.
-    env: { ...process.env, VITE_LU_BUILD_TARGET: 'mobile', LU_DEV_PORT: String(port), BROWSER: 'none', VITE_LU_ABNAHME: process.env.OHNE_HAKEN === '1' ? '' : '1' },
+    env: { ...process.env, VITE_PNY_BUILD_TARGET: 'mobile', PNY_DEV_PORT: String(port), BROWSER: 'none', VITE_PNY_ABNAHME: process.env.OHNE_HAKEN === '1' ? '' : '1' },
     stdio: ['ignore', log, log],
   })
   let ende = null

@@ -51,6 +51,6 @@ export const useWatcherSettingsStore = create<WatcherSettingsState>()(
       greeted: false,
       update: (patch) => set(patch),
     }),
-    { name: 'lu-watcher-settings', version: 1, storage: safeJSONStorage() },
+    { name: 'pny-watcher-settings', version: 1, storage: safeJSONStorage() },
   ),
 )

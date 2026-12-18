@@ -3,7 +3,7 @@
 //! GH #122 plus the Discord thread "Read me first":
 //! the folder under Settings → Storage was a download target and nothing
 //! more. Chat GGUFs in it are read by `engine::scan_gguf_roots` now, but a
-//! `.safetensors` is a different problem: LU never scans image or video models
+//! `.safetensors` is a different problem: PNY never scans image or video models
 //! off the disk at all. That inventory comes out of ComfyUI's own `/object_info`
 //! enums, and ComfyUI only lists what sits under its own `models/` tree.
 //!
@@ -11,7 +11,7 @@
 //! We write our own file and pass it with `--extra-model-paths-config`, so a
 //! hand written `extra_model_paths.yaml` in the ComfyUI folder is never touched
 //! and nothing changes for a user who set none. One limit is real and the
-//! Settings text says it: only a ComfyUI that LU starts is handed the folder.
+//! Settings text says it: only a ComfyUI that PNY starts is handed the folder.
 //! The subfolders are scanned again on every one of those starts, so a folder
 //! created after the setting was made arrives with the next start.
 //!
@@ -24,9 +24,9 @@ use std::path::{Path, PathBuf};
 /// The `folder_paths` keys ComfyUI accepts in an extra-model-paths file, which
 /// are also the folder names it uses on disk.
 ///
-/// Two directions to keep straight, and a test for each. Every folder LU's own
+/// Two directions to keep straight, and a test for each. Every folder PNY's own
 /// inventory reads has to be in here, or a file the app can see would be one
-/// LU never hands over (`subfolderForSource` in `src/api/comfyui.ts`). And
+/// PNY never hands over (`subfolderForSource` in `src/api/comfyui.ts`). And
 /// every entry here has to be a key ComfyUI really has, or the config file
 /// carries a line ComfyUI ignores at best.
 ///
@@ -96,9 +96,9 @@ pub(crate) fn build_extra_model_paths_yaml(root: &Path) -> Option<String> {
     }
     let mut s = format!(
         "# Written by {product} from Settings -> Storage.\n\
-         # Edit the folder in the app, not this file: LU rewrites it every time it\n\
+         # Edit the folder in the app, not this file: PNY rewrites it every time it\n\
          # starts ComfyUI.\n\
-         lu_custom_models:\n",
+         pny_custom_models:\n",
         product = crate::app_identity::PRODUCT_NAME
     );
     for (key, path) in found {
@@ -135,7 +135,7 @@ pub(crate) fn extra_model_paths_file() -> Result<PathBuf, String> {
     let dir = crate::os_paths::test_storage::display_data_dir();
     std::fs::create_dir_all(&dir)
         .map_err(|e| format!("Create app data dir: {}", crate::os_error::english(&e)))?;
-    Ok(dir.join("lu_extra_model_paths.yaml"))
+    Ok(dir.join("pny_extra_model_paths.yaml"))
 }
 
 /// What `config.json` knows about the folder under Storage.
@@ -259,7 +259,7 @@ pub(crate) fn is_usable_root(root: &Path) -> bool {
 ///
 /// The kind rather than the message, for the reason `mobile_page.rs` gives:
 /// `ErrorKind` is language neutral and free, while the text is whatever
-/// FormatMessageW felt like saying. P3 pointed a folder LU may not read at
+/// FormatMessageW felt like saying. P3 pointed a folder PNY may not read at
 /// Storage and was told the drive was disconnected or the path was
 /// missing. Both were false, and the true answer was one `ErrorKind` away.
 pub(crate) fn root_probe(root: &Path) -> Option<std::io::ErrorKind> {
@@ -318,7 +318,7 @@ pub(crate) fn sync_custom_model_paths_blocking(
     // Settings → Storage: with ComfyUI downloads going into this folder, every
     // ComfyUI folder is made now, so ComfyUI is handed all of them on its next
     // start and lists a download the moment it lands (commands/storage.rs).
-    if let Some(root) = crate::commands::storage::lu_choice().downloads_root {
+    if let Some(root) = crate::commands::storage::pny_choice().downloads_root {
         if folder_status(&root) == "ok" && crate::commands::process::comfy_supported_here() {
             let _ = crate::commands::storage::create_comfy_folders(&root);
         }
@@ -394,7 +394,7 @@ mod tests {
 
     fn tmp(name: &str) -> PathBuf {
         let dir = std::env::temp_dir()
-            .join("lu-custom-models-tests")
+            .join("pny-custom-models-tests")
             .join(format!("{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
@@ -462,14 +462,14 @@ mod tests {
                 ("text_encoders", root.join("text_encoders")),
                 ("vae", root.join("vae")),
             ];
-            let mut yaml = String::from("lu_custom_models:\n");
+            let mut yaml = String::from("pny_custom_models:\n");
             for (key, path) in &found {
                 yaml.push_str(&yaml_path_line(key, path));
             }
 
             let parsed: serde_yaml::Value =
                 serde_yaml::from_str(&yaml).unwrap_or_else(|e| panic!("{raw}: {e}\n{yaml}"));
-            let block = parsed.get("lu_custom_models").expect("block missing");
+            let block = parsed.get("pny_custom_models").expect("block missing");
             for (key, path) in &found {
                 let got = block.get(*key).and_then(|v| v.as_str()).unwrap_or("");
                 assert_eq!(
@@ -485,15 +485,15 @@ mod tests {
     /// genuinely broken, so the test above is not passing by accident.
     #[test]
     fn the_old_double_quoted_form_would_have_broken_comfyui() {
-        let broken = "lu_custom_models:\n  loras: \"G:\\AI\\Models\\loras\"\n";
+        let broken = "pny_custom_models:\n  loras: \"G:\\AI\\Models\\loras\"\n";
         assert!(
             serde_yaml::from_str::<serde_yaml::Value>(broken).is_err(),
             "a double-quoted Windows path must not parse: {broken}",
         );
         // And the quieter half: this one parses, into the wrong string.
-        let silent = "lu_custom_models:\n  text_encoders: \"D:\\text_encoders\"\n";
+        let silent = "pny_custom_models:\n  text_encoders: \"D:\\text_encoders\"\n";
         let parsed: serde_yaml::Value = serde_yaml::from_str(silent).expect("parses");
-        let got = parsed["lu_custom_models"]["text_encoders"].as_str().unwrap();
+        let got = parsed["pny_custom_models"]["text_encoders"].as_str().unwrap();
         assert_ne!(got, r"D:\text_encoders");
         assert!(got.contains('\t'), "the \\t escape ate the folder name: {got:?}");
     }
@@ -504,17 +504,17 @@ mod tests {
         std::fs::create_dir_all(root.join("loras")).unwrap();
         std::fs::create_dir_all(root.join("vae")).unwrap();
         let text = build_extra_model_paths_yaml(&root).unwrap();
-        assert!(text.starts_with("# Written by Locally Uncensored"));
+        assert!(text.starts_with("# Written by PNY Assistant"));
 
         let parsed: serde_yaml::Value = serde_yaml::from_str(&text).expect("must parse");
-        let block = &parsed["lu_custom_models"];
+        let block = &parsed["pny_custom_models"];
         assert_eq!(block["loras"].as_str().unwrap(), root.join("loras").to_string_lossy());
         assert_eq!(block["vae"].as_str().unwrap(), root.join("vae").to_string_lossy());
     }
 
     /// The other direction of the drift test in
     /// `src/lib/__tests__/custom-model-dir-comfy.test.ts`, which can only prove
-    /// that everything LU lists is mapped. This one pins the list against
+    /// that everything PNY lists is mapped. This one pins the list against
     /// ComfyUI's own `folder_paths` keys, so a typo or an invented folder name
     /// cannot ride along into a config file ComfyUI then ignores.
     #[test]
@@ -571,7 +571,7 @@ mod tests {
         assert_eq!(folder_status(&root), "unreachable");
     }
 
-    /// P3, 7.4: er zeigte auf einen Ordner, den LU nicht lesen darf, und bekam
+    /// P3, 7.4: er zeigte auf einen Ordner, den PNY nicht lesen darf, und bekam
     /// "drive disconnected or path missing". Das Laufwerk war verbunden und der
     /// Pfad war da. Der ErrorKind wusste es die ganze Zeit.
     ///
@@ -611,7 +611,7 @@ mod tests {
     fn the_sync_reports_the_folders_it_wrote_and_says_written_only_then() {
         let root = tmp("sync-ok");
         std::fs::create_dir_all(root.join("loras")).unwrap();
-        let file = tmp("sync-ok-out").join("lu_extra_model_paths.yaml");
+        let file = tmp("sync-ok-out").join("pny_extra_model_paths.yaml");
         let res = sync_custom_model_paths_to(&file, Some(root.to_str().unwrap())).unwrap();
         assert_eq!(res["status"], "ok");
         assert_eq!(res["written"], true);
@@ -619,7 +619,7 @@ mod tests {
         let on_disk = std::fs::read_to_string(&file).unwrap();
         let parsed: serde_yaml::Value = serde_yaml::from_str(&on_disk).expect("must parse");
         assert_eq!(
-            parsed["lu_custom_models"]["loras"].as_str().unwrap(),
+            parsed["pny_custom_models"]["loras"].as_str().unwrap(),
             root.join("loras").to_string_lossy(),
         );
     }
@@ -629,7 +629,7 @@ mod tests {
     /// has to take an older file away with it.
     #[test]
     fn a_flat_folder_writes_nothing_says_so_and_clears_an_older_file() {
-        let file = tmp("sync-clear-out").join("lu_extra_model_paths.yaml");
+        let file = tmp("sync-clear-out").join("pny_extra_model_paths.yaml");
         let good = tmp("sync-clear-good");
         std::fs::create_dir_all(good.join("vae")).unwrap();
         sync_custom_model_paths_to(&file, Some(good.to_str().unwrap())).unwrap();
@@ -648,7 +648,7 @@ mod tests {
     fn an_unreachable_or_relative_folder_is_named_as_such_and_writes_nothing() {
         let gone = tmp("sync-gone");
         std::fs::remove_dir_all(&gone).unwrap();
-        let file = tmp("sync-bad-out").join("lu_extra_model_paths.yaml");
+        let file = tmp("sync-bad-out").join("pny_extra_model_paths.yaml");
         let res = sync_custom_model_paths_to(&file, Some(gone.to_str().unwrap())).unwrap();
         assert_eq!(res["status"], "unreachable");
         assert_eq!(res["written"], false);
@@ -674,7 +674,7 @@ mod tests {
     fn a_subfolder_created_after_the_setting_reaches_the_next_start() {
         let root = tmp("late-vae");
         std::fs::create_dir_all(root.join("loras")).unwrap();
-        let file = tmp("late-vae-out").join("lu_extra_model_paths.yaml");
+        let file = tmp("late-vae-out").join("pny_extra_model_paths.yaml");
         sync_custom_model_paths_to(&file, Some(root.to_str().unwrap())).unwrap();
         let before = std::fs::read_to_string(&file).unwrap();
         assert!(!before.contains("vae:"), "precondition: no vae folder yet");
@@ -700,7 +700,7 @@ mod tests {
         let after = std::fs::read_to_string(&file).unwrap();
         assert_ne!(after, before, "the start path did not rewrite the file");
         let parsed: serde_yaml::Value = serde_yaml::from_str(&after).expect("must parse");
-        let block = &parsed["lu_custom_models"];
+        let block = &parsed["pny_custom_models"];
         assert_eq!(
             block["vae"].as_str().unwrap(),
             root.join("vae").to_string_lossy(),
@@ -720,7 +720,7 @@ mod tests {
     fn a_folder_that_lost_its_subfolders_stops_feeding_comfyui_at_the_next_start() {
         let root = tmp("lost-vae");
         std::fs::create_dir_all(root.join("vae")).unwrap();
-        let file = tmp("lost-vae-out").join("lu_extra_model_paths.yaml");
+        let file = tmp("lost-vae-out").join("pny_extra_model_paths.yaml");
         sync_custom_model_paths_to(&file, Some(root.to_str().unwrap())).unwrap();
         assert!(file.exists(), "precondition: a file was written");
 
@@ -743,7 +743,7 @@ mod tests {
     fn a_drive_that_is_away_at_start_time_costs_the_mapping_and_gets_it_back() {
         let root = tmp("away-drive");
         std::fs::create_dir_all(root.join("vae")).unwrap();
-        let file = tmp("away-drive-out").join("lu_extra_model_paths.yaml");
+        let file = tmp("away-drive-out").join("pny_extra_model_paths.yaml");
         let remembered = RememberedRoot::Folder(root.to_string_lossy().to_string());
         sync_custom_model_paths_to(&file, Some(root.to_str().unwrap())).unwrap();
         assert!(file.exists(), "precondition: a file was written");
@@ -769,7 +769,7 @@ mod tests {
     fn the_first_start_after_the_update_keeps_the_file_an_empty_setting_clears_it() {
         let root = tmp("migration");
         std::fs::create_dir_all(root.join("loras")).unwrap();
-        let file = tmp("migration-out").join("lu_extra_model_paths.yaml");
+        let file = tmp("migration-out").join("pny_extra_model_paths.yaml");
         sync_custom_model_paths_to(&file, Some(root.to_str().unwrap())).unwrap();
         assert!(file.exists(), "precondition: the older build left a file");
 
@@ -839,7 +839,7 @@ mod tests {
     #[test]
     fn a_folder_that_is_not_there_yields_nothing() {
         let root = std::env::temp_dir()
-            .join("lu-custom-models-tests")
+            .join("pny-custom-models-tests")
             .join(format!("nope-not-here-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         assert!(comfy_shaped_subdirs(&root).is_empty());

@@ -25,7 +25,7 @@ const h = vi.hoisted(() => {
     getHistory: vi.fn(),
     isPromptQueued: vi.fn(),
     abandonPrompt: vi.fn(),
-    sweepOrphanedLuJobs: vi.fn(),
+    sweepOrphanedPnyJobs: vi.fn(),
     freeMemory: vi.fn(),
     cancelGeneration: vi.fn(),
     clearComfyQueue: vi.fn(),
@@ -62,7 +62,7 @@ vi.mock('../comfyui', async () => {
     getHistory: (...a: unknown[]) => h.getHistory(...a),
     isPromptQueued: (...a: unknown[]) => h.isPromptQueued(...a),
     abandonPrompt: (...a: unknown[]) => h.abandonPrompt(...a),
-    sweepOrphanedLuJobs: (...a: unknown[]) => h.sweepOrphanedLuJobs(...a),
+    sweepOrphanedPnyJobs: (...a: unknown[]) => h.sweepOrphanedPnyJobs(...a),
     freeMemory: (...a: unknown[]) => h.freeMemory(...a),
     cancelGeneration: (...a: unknown[]) => h.cancelGeneration(...a),
     clearComfyQueue: (...a: unknown[]) => h.clearComfyQueue(...a),
@@ -88,7 +88,7 @@ vi.mock('../comfyui-ws', () => ({
     connect: () => Promise.resolve(),
     get connected() { return h.wsConnected.value },
   },
-  CLIENT_ID: 'lu-test-client',
+  CLIENT_ID: 'pny-test-client',
 }))
 
 import { vramHandoffGenerate, __resetGenerationStateForTests } from '../vram-handoff'
@@ -141,7 +141,7 @@ beforeAll(async () => {
   h.getHistory.mockResolvedValue(completedHistory())
   h.getSystemVRAM.mockResolvedValue(null)
   h.listRunningModels.mockResolvedValue([])
-  for (const fn of [h.freeMemory, h.loadModel, h.unloadModel, h.cancelGeneration, h.clearComfyQueue, h.abandonPrompt, h.sweepOrphanedLuJobs]) {
+  for (const fn of [h.freeMemory, h.loadModel, h.unloadModel, h.cancelGeneration, h.clearComfyQueue, h.abandonPrompt, h.sweepOrphanedPnyJobs]) {
     fn.mockResolvedValue(undefined)
   }
   h.isPromptQueued.mockResolvedValue(false)
@@ -169,7 +169,7 @@ beforeEach(() => {
   h.cancelGeneration.mockResolvedValue(undefined)
   h.clearComfyQueue.mockResolvedValue(undefined)
   h.abandonPrompt.mockResolvedValue(undefined)
-  h.sweepOrphanedLuJobs.mockResolvedValue(undefined)
+  h.sweepOrphanedPnyJobs.mockResolvedValue(undefined)
   h.isPromptQueued.mockResolvedValue(false)
   h.backendCall.mockImplementation(async (cmd: string) => (cmd === 'comfyui_status' ? { running: true } : {}))
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS } })

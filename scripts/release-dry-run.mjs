@@ -211,7 +211,7 @@ export function markerText({ platform, commit, run, receipt, files }) {
     '',
     'Every .sig file here was made with a THROWAWAY updater key that existed',
     'for this run only. It does not verify against the public key built into',
-    'a released LU, and no installed LU accepts these files as an update.',
+    'a released PNY, and no installed PNY accepts these files as an update.',
     'Never attach any of these files to a release and never put them into',
     'latest.json.',
     '',

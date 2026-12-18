@@ -48,7 +48,7 @@ function catalog(): Map<string, KnownLora> {
 export function knownLora(name: string): KnownLora | null {
   // A style from the same trainer (3.0.9 P8) is the same kind of file. Since
   // 3.1.4 the name carries the base it was trained on (lib/train-bases.ts);
-  // a base LU has no image path for knows no family.
+  // a base PNY has no image path for knows no family.
   const trained = parseLocalCharacterLora(name) ?? parseLocalStyleLora(name)
   if (trained) {
     const base = trainBase(trained.base)

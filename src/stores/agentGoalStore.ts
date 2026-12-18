@@ -57,7 +57,7 @@ export const useAgentGoalStore = create<AgentGoalState>()(
         }),
     }),
     {
-      name: 'locally-uncensored-agent-goal',
+      name: 'pny-assistant-agent-goal',
       storage: safeJSONStorage(),
     },
   ),

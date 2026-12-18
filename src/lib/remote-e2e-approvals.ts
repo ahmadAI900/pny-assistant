@@ -1,5 +1,5 @@
 /**
- * Device tests only (LU_E2E_REMOTE_APPROVALS=ask, src-tauri/src/e2e_remote.rs):
+ * Device tests only (PNY_E2E_REMOTE_APPROVALS=ask, src-tauri/src/e2e_remote.rs):
  * the desktop asks before shell commands and file writes, in Agent and in
  * Code, so a test can answer the approval on the phone. Reached only when a
  * build with the feature `e2e-remote` says so (lib/remote-e2e.ts).

@@ -5,7 +5,7 @@ import { gradientPng } from './support/png'
 
 /**
  * A85 (GitHub #276): a Windows PC without a graphics card to render on, 32 GB
- * of memory, and a ComfyUI that LU did not start this session (an orphan of an
+ * of memory, and a ComfyUI that PNY did not start this session (an orphan of an
  * earlier one), so `startedCpu` is null and only ComfyUI's own /system_stats
  * says it runs on the processor.
  *
@@ -14,10 +14,10 @@ import { gradientPng } from './support/png'
  *   2. A run that fails in the allocator shows words, not the allocator line.
  *   3. Settings → Hardware says what a list without a render card means.
  *
- * Every state in LU Light and LU Dark. LU_SHOTS=<folder> writes the screenshots.
+ * Every state in PNY Light and PNY Dark. PNY_SHOTS=<folder> writes the screenshots.
  */
 
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 const PNG = gradientPng(768, 512).toString('base64')
 const GIB = 1024 ** 3
 const FLUX = 'flux1-dev-fp16.safetensors'
@@ -40,7 +40,7 @@ async function boot(page: Page, theme: Theme, opts: { model: string; freeGb: num
     bridge.invoke = (command, args) => {
       // The reporter's PC: the processor's own graphics and nothing else.
       if (command === 'detect_gpus') return Promise.resolve([{ index: 0, vendor: 'intel', name: 'Intel(R) UHD Graphics 770', memory_mib: null, source: 'wmic', note: null }])
-      // An orphan of an earlier session: LU did not start this ComfyUI.
+      // An orphan of an earlier session: PNY did not start this ComfyUI.
       if (command === 'get_comfy_gpu_status') return Promise.resolve({ mode: 'auto', startedCpu: null, hasAmd: false })
       if (command === 'sniff_model_files') return Promise.resolve([])
       if (command === 'check_model_sizes') {
@@ -95,7 +95,7 @@ async function openImage(page: Page) {
 }
 
 for (const theme of THEMES) {
-  test.describe(`A85 CPU memory, LU ${theme === 'light' ? 'Light' : 'Dark'}`, () => {
+  test.describe(`A85 CPU memory, PNY ${theme === 'light' ? 'Light' : 'Dark'}`, () => {
     test(`a model larger than the PC: said before the run (${theme})`, async ({ page }) => {
       await boot(page, theme, { model: FLUX, freeGb: 24 })
       await openImage(page)
@@ -108,7 +108,7 @@ for (const theme of THEMES) {
     test(`a model larger than what is free: tight (${theme})`, async ({ page }) => {
       await boot(page, theme, { model: SDXL, freeGb: 12 })
       await openImage(page)
-      await expect(page.getByTestId('cpu-fit-line')).toHaveText('juggernautXL_v10 needs about 17 GB of memory on the processor, and 12 GB of 32 GB are free. LU unloads the chat model before the run. Close other programs too, or pick Realistic_Vision_V6.0_NV_B1_fp16 (2.0 GB).', { timeout: 20_000 })
+      await expect(page.getByTestId('cpu-fit-line')).toHaveText('juggernautXL_v10 needs about 17 GB of memory on the processor, and 12 GB of 32 GB are free. PNY unloads the chat model before the run. Close other programs too, or pick Realistic_Vision_V6.0_NV_B1_fp16 (2.0 GB).', { timeout: 20_000 })
       await shot(page, 'a85-2-knapp-vor-dem-lauf', theme)
     })
 
@@ -140,7 +140,7 @@ for (const theme of THEMES) {
       await page.getByRole('banner').getByRole('button', { name: 'Settings' }).click()
       await page.getByRole('button', { name: 'Hardware (GPU picker)' }).click()
       const line = page.getByTestId('no-render-card')
-      await expect(line).toHaveText('No graphics card LU can render on was found (only Intel(R) UHD Graphics 770, which shares the system memory). Create runs images and video on the processor: many times slower, and each model has to fit into system memory, where it takes about twice its file size. Local 3D needs a graphics card.', { timeout: 20_000 })
+      await expect(line).toHaveText('No graphics card PNY can render on was found (only Intel(R) UHD Graphics 770, which shares the system memory). Create runs images and video on the processor: many times slower, and each model has to fit into system memory, where it takes about twice its file size. Local 3D needs a graphics card.', { timeout: 20_000 })
       await line.scrollIntoViewIfNeeded()
       await shot(page, 'a85-5-hardware-keine-karte', theme)
     })

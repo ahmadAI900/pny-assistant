@@ -78,7 +78,7 @@ describe('the bench fence (C59, Zentrale 09.11.2026)', () => {
   it('off unless the bench asks for it, refused rather than unfenced where there is no sandbox', async () => {
     const { fenceShell } = await import('../bench-sandbox')
     expect(fenceShell('bash', ['-c', 'ls'], {})).toEqual({ bin: 'bash', args: ['-c', 'ls'] })
-    expect(fenceShell('bash', ['-c', 'ls'], { LU_BENCH_SANDBOX: '1' }, 'linux')).toHaveProperty('refused')
+    expect(fenceShell('bash', ['-c', 'ls'], { PNY_BENCH_SANDBOX: '1' }, 'linux')).toHaveProperty('refused')
   })
 
   it.runIf(process.platform === 'darwin')('a fenced command cannot read or list the real home folder, node still runs', async () => {
@@ -87,7 +87,7 @@ describe('the bench fence (C59, Zentrale 09.11.2026)', () => {
     const os = await import('node:os')
     const home = os.userInfo().homedir
     const run = (cmd: string) => {
-      const f = fenceShell('/bin/bash', ['-c', cmd], { LU_BENCH_SANDBOX: '1' })
+      const f = fenceShell('/bin/bash', ['-c', cmd], { PNY_BENCH_SANDBOX: '1' })
       if ('refused' in f) throw new Error(f.refused)
       return spawnSync(f.bin, f.args, { encoding: 'utf8' })
     }

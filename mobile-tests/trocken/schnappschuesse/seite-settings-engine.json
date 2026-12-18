@@ -212,7 +212,7 @@
    "rolle": "switch",
    "sichtbar": true,
    "bedienbar": true,
-   "name": "Unload when LU is in the background Frees memory for other apps. The model loads",
+   "name": "Unload when PNY is in the background Frees memory for other apps. The model loads",
    "el": "E13.7",
    "box": [
     356,

@@ -2,8 +2,8 @@
  * Das Hauszeichen — EIN Pfad, EIN Invertierungsrezept.
  *
  * Der Design-Audit (§3, Signal 9) hat zehn Einbindungen des Monogramms
- * gezaehlt, alle auf `LU-monogram-bw.png` = 512x512 Pixel, und daneben ein
- * `public/LU-monogram.svg` mit null Verwendungen. Die Titlebar hat die
+ * gezaehlt, alle auf `PNY-monogram-bw.png` = 512x512 Pixel, und daneben ein
+ * `public/PNY-monogram.svg` mit null Verwendungen. Die Titlebar hat die
  * Vektorfassung mit `c77682a2` als erste bekommen; die uebrigen neun standen
  * bis hierher weiter auf dem Raster.
  *
@@ -52,8 +52,9 @@
  * `public/` und werden von Vite unveraendert kopiert, nie gebuendelt — im JS
  * steht in beiden Faellen nur der Pfad als String. Gemessen wurde ein
  * Unterschied von DREI Byte im Boot-Chunk, und die drei Byte sind die Laenge
- * des kuerzeren Pfads. Das SVG ist mit 11.179 Byte sogar groesser als das PNG
- * mit 3.219 Byte. Der Gewinn ist die Rasterung, sonst nichts. Wer diese
+ * des kuerzeren Pfads. Das SVG ist mit 706 Byte inzwischen sogar kleiner als
+ * das PNG mit 9.693 Byte (PNY-Marke, 17.12.2026). Der Gewinn ist die
+ * Rasterung, sonst nichts. Wer diese
  * Begruendung eines Tages zu „spart Platz" verkuerzt, faellt in
  * `src/components/layout/__tests__/das-zeichen-ist-vektor.test.ts` durch.
  *
@@ -77,7 +78,7 @@
  */
 
 /** Die Vektorfassung des Monogramms. Liegt in `public/`, wird nie gebuendelt. */
-export const MONOGRAM = '/LU-monogram.svg'
+export const MONOGRAM = '/PNY-monogram.svg'
 
 /**
  * Das Zeichen ist weiss gezeichnet (`fill="#ffffff"` im SVG). Im Dunkelmodus

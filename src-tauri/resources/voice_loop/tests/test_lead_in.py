@@ -13,8 +13,8 @@ from pipecat.frames.frames import InputAudioRawFrame, VADUserStartedSpeakingFram
 from pipecat.processors.frame_processor import FrameDirection
 from pipecat.services.stt_service import SegmentedSTTService
 
-from lu_voice_loop import pipeline
-from lu_voice_loop.speech import (
+from pny_voice_loop import pipeline
+from pny_voice_loop.speech import (
     LEAD_IN_ALWAYS_SECS,
     LEAD_IN_MARGIN_SECS,
     LEAD_IN_SECS,

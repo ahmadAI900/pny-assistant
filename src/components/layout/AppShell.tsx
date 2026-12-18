@@ -48,7 +48,7 @@ import { log } from '../../lib/logger'
 import { withDetail } from '../../lib/error-text'
 import { pickForMode, replacedBehindTheUsersBack } from '../../lib/active-model-mode'
 import { oweEngineResume } from '../../lib/engine-resume-policy'
-import { announceChatModelReplaced } from '../../api/lu-engine-switch'
+import { announceChatModelReplaced } from '../../api/pny-engine-switch'
 import type { TextChunk } from '../../types/rag'
 import type { Role } from '../../types/chat'
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts'
@@ -181,7 +181,7 @@ export function AppShell() {
     return () => window.removeEventListener('resize', fit)
   }, [])
   // LU Cloud account boot: keychain session restore + /api/me probe; keeps
-  // the cloud Create axis and the lu-cloud chat provider in sync.
+  // the cloud Create axis and the pny-cloud chat provider in sync.
   useCloudAuth()
   // T2: the tray menu's lines (account or engine, model, memory).
   useTraySync()
@@ -227,7 +227,7 @@ export function AppShell() {
   // Never leave an out-of-mode model active: flipping the switch moves the
   // chat selection onto the first model of the new mode (cloud ↔ local).
   // Depends on the model list too — the hosted catalog arrives ASYNC after
-  // the lu-cloud provider gets enabled, so the reselect must fire again the
+  // the pny-cloud provider gets enabled, so the reselect must fire again the
   // moment those models land.
   const allModels = useModelStore((s) => s.models)
   const zuletztModus = useRef(appMode)
@@ -250,7 +250,7 @@ export function AppShell() {
     // list and routes to Ollama as a chat model, where every send fails), it
     // holds the empty list harmless, and it clears rather than leaves an
     // out-of-mode model active when the new mode has nothing to offer: a
-    // lu-cloud model left active in Local mode kept billing credits after the
+    // pny-cloud model left active in Local mode kept billing credits after the
     // switch said Local (Discord 2026-08-09).
     //
     // The fourth argument is the model the user NAMED on the way in, by
@@ -326,7 +326,7 @@ export function AppShell() {
       // user sees "Connection dropped" in whichever OTHER chat, agent, code
       // or group run was using it -- 3.0.1's promise that
       // Stop in one chat never touches another cuts both ways, a silent mode
-      // switch must not touch it either (Fund F3, lu-301/bau/leer2.md).
+      // switch must not touch it either (Fund F3, pny-301/bau/leer2.md).
       // `offloadWhenLocalLaneFree` (lib/cloud-offload-defer.ts) runs the
       // offload now if the local lane is free, otherwise defers it until
       // generationStore.runs says the last local run has ended, and hands
@@ -356,7 +356,7 @@ export function AppShell() {
     // Modelliste ohnehin, und eine zweite waere reine Arbeit.
     if (!warInDerCloud.current) return
     warInDerCloud.current = false
-    window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+    window.dispatchEvent(new CustomEvent('pny-models-refresh'))
   }, [appMode])
 
   // Push the persisted ComfyUI GPU override to the backend on boot + change
@@ -407,7 +407,7 @@ export function AppShell() {
   useEffect(() => {
     const runRestore = () => {
       const hasStores = STORE_KEYS.some(k => localStorage.getItem(k))
-      const restoreComplete = localStorage.getItem('lu-restore-complete')
+      const restoreComplete = localStorage.getItem('pny-restore-complete')
       if (hasStores && restoreComplete) {
         // localStorage intact, but IndexedDB might have been wiped (different
         // storage layer, different lifetime). Quietly restore RAG chunks if a
@@ -563,7 +563,7 @@ export function AppShell() {
                     }
                   }
                 } catch { /* best-effort */ }
-                localStorage.setItem('lu-restore-complete', '1')
+                localStorage.setItem('pny-restore-complete', '1')
                 resolveRestoreDecided()
                 window.location.reload()
                 return
@@ -583,7 +583,7 @@ export function AppShell() {
           // front of the chats that DID survive.
           setRestoreError(
             withDetail(
-              'Your chats and settings could not be restored after the update. Nothing was deleted — the backup is still in the app data folder. Close LU and reopen it to try again; if it stays empty, keep that folder before reinstalling.',
+              'Your chats and settings could not be restored after the update. Nothing was deleted — the backup is still in the app data folder. Close PNY and reopen it to try again; if it stays empty, keep that folder before reinstalling.',
               e,
             ),
           )
@@ -782,7 +782,7 @@ export function AppShell() {
   // ── Issue #31: Ollama host sync (Rust ↔ frontend) ─────────────
   // Two async prereqs to serialize against:
   //   (a) Tauri v2 `__TAURI_INTERNALS__` is set async via `withGlobalTauri`.
-  //   (b) Zustand `persist` middleware hydrates `lu-providers` async — if we
+  //   (b) Zustand `persist` middleware hydrates `pny-providers` async — if we
   //       push Rust's value into the store BEFORE hydration finishes,
   //       hydration replays the stale localStorage baseUrl and clobbers us.
   //
@@ -947,7 +947,7 @@ export function AppShell() {
             return
           }
 
-          // ── Default LU route: dispatched conversation ────────────────
+          // ── Default PNY route: dispatched conversation ────────────────
           const { dispatchedConversationId } = useRemoteStore.getState()
           if (!dispatchedConversationId) return
           const conv = chat.conversations.find((c) => c.id === dispatchedConversationId)
@@ -1005,8 +1005,8 @@ export function AppShell() {
   // surfaces the result as a top-of-app notice with one-click Refresh All.
   useEffect(() => {
     if (!onboardingDone || !isTauri()) return
-    if (sessionStorage.getItem('lu-model-health-scan-done')) return
-    sessionStorage.setItem('lu-model-health-scan-done', '1')
+    if (sessionStorage.getItem('pny-model-health-scan-done')) return
+    sessionStorage.setItem('pny-model-health-scan-done', '1')
 
     // 3 s delay: give Ollama time to respond to /api/version after cold start
     // and avoid racing the backend-detection effect below.
@@ -1031,9 +1031,9 @@ export function AppShell() {
   // Auto-detect local backends on startup (once per session)
   useEffect(() => {
     if (!onboardingDone) return
-    if (sessionStorage.getItem('lu-backend-detection-done')) return
+    if (sessionStorage.getItem('pny-backend-detection-done')) return
 
-    sessionStorage.setItem('lu-backend-detection-done', '1')
+    sessionStorage.setItem('pny-backend-detection-done', '1')
 
     detectLocalBackends().then((backends) => {
       if (backends.length === 0) return
@@ -1165,7 +1165,7 @@ export function AppShell() {
        NACHTRAG D-T06 (01.09.2026): hier stand, die Literale liessen sich
        nicht durch ein Token ersetzen, weil es fuer die Leinwand keins gab.
        Der zweite Halbsatz stimmte, der erste nicht. Es gibt jetzt eins —
-       `--color-lu-canvas` in index.css, mit genau dem Wert, der hier stand.
+       `--color-pny-canvas` in index.css, mit genau dem Wert, der hier stand.
        Ersetzt ist ausschliesslich die DUNKLE Seite; das helle
        `bg-gray-200` bleibt Zeichen fuer Zeichen stehen. Der Tausch ist
        damit im Browser folgenlos, in beiden Modi.
@@ -1181,7 +1181,7 @@ export function AppShell() {
        ihren Wert mit der Sidebar, und die gehoert in diesem Durchgang einem
        anderen Agenten. Ein halb migriertes Paar waere schlechter als ein
        ganzes Literal. */
-    <div className="h-screen w-screen overflow-hidden bg-gray-200 dark:bg-lu-canvas text-gray-900 dark:text-gray-100">
+    <div className="h-screen w-screen overflow-hidden bg-gray-200 dark:bg-pny-canvas text-gray-900 dark:text-gray-100">
       <div className="h-full flex flex-col">
         <Titlebar />
         <Header />
@@ -1244,8 +1244,8 @@ export function AppShell() {
       <HfLinkInbox />
       <RemoteSigninPrompt />
       <PhoneContinuedBar />
-      {/* Cmd/Ctrl+K. Hoert auf `lu-command-palette`, genau wie die
-          Kuerzel-Uebersicht darueber auf `lu-show-shortcuts` hoert — kein
+      {/* Cmd/Ctrl+K. Hoert auf `pny-command-palette`, genau wie die
+          Kuerzel-Uebersicht darueber auf `pny-show-shortcuts` hoert — kein
           zweiter Tastatur-Handler. */}
       <CommandPalette />
       {/* Out-of-credits purchase prompt: opens when LU Cloud answers

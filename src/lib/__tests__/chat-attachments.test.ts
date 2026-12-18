@@ -33,7 +33,7 @@ describe('separate durable chat attachments', () => {
     const before = conversations()
     const after = await externalizeConversations(before)
     expect(before[0].messages[0].images[0].data).toBe('YWJj')
-    expect(after[0].messages[0].images[0].data).toMatch(/^lu-attachment:v1:[a-f0-9]{64}$/)
+    expect(after[0].messages[0].images[0].data).toMatch(/^pny-attachment:v1:[a-f0-9]{64}$/)
     expect(await originalAttachment(after[0].messages[0].images[0])).toEqual(image())
     expect(await externalizeConversations(after)).toBe(after)
     expect(backend.mock.calls.filter(c => c[0] === 'write_chat_attachment')).toHaveLength(1)
@@ -69,14 +69,14 @@ describe('separate durable chat attachments', () => {
     const stored = await storeAttachment(image())
     const wire = await resolveMessageAttachments([{ role: 'user', content: 'x', images: [stored] }])
     expect(wire[0].images![0].data).toBe('YWJj')
-    expect(stored.data).toMatch(/^lu-attachment:/)
+    expect(stored.data).toMatch(/^pny-attachment:/)
   })
 
   it('a missing, invalid or undecodable image is left out with a note, the send goes on', async () => {
     const stored = await storeAttachment(image())
     disk.clear()
     const wire = await resolveMessageAttachments([
-      { role: 'user', content: 'first', images: [{ ...stored, data: 'lu-attachment:v1:bad/path' }] },
+      { role: 'user', content: 'first', images: [{ ...stored, data: 'pny-attachment:v1:bad/path' }] },
       { role: 'user', content: 'second', images: [stored] },
     ])
     expect(wire[0].images).toBeUndefined()
@@ -84,7 +84,7 @@ describe('separate durable chat attachments', () => {
     expect(wire[1].images).toBeUndefined()
     expect(wire[1].content).toContain(OMITTED_IMAGE_NOTE)
     prepare.mockRejectedValueOnce(new Error('Use a valid PNG'))
-    disk.set(stored.data.slice('lu-attachment:v1:'.length), 'YWJj')
+    disk.set(stored.data.slice('pny-attachment:v1:'.length), 'YWJj')
     const again = await resolveMessageAttachments([{ role: 'user', content: '', images: [stored] }])
     expect(again[0].content).toBe(OMITTED_IMAGE_NOTE)
   })
@@ -159,7 +159,7 @@ describe('separate durable chat attachments', () => {
     const conv = { id: 'test', title: 'test', messages: [{ id: 'm', role: 'user', content: 'hello', timestamp: 1, images: [stored] }] } as Conversation
     const portable = await portableConversation(conv)
     const json = exportAsJSON(portable)
-    expect(json).not.toContain('lu-attachment:')
+    expect(json).not.toContain('pny-attachment:')
     expect(parseImportedChats(json)[0].messages[0].images![0]).toEqual(image())
   })
 })

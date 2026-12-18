@@ -392,14 +392,14 @@ mod tests {
     }
 
     /// Vision on a real picture. Run on a Mac with
-    /// `LU_CUTOUT_IMAGE=/path/to/photo.png cargo test cutout_on_a_real_image -- --ignored --nocapture`;
-    /// the PNG is written to `LU_CUTOUT_OUT` (a folder) or a temporary one.
+    /// `PNY_CUTOUT_IMAGE=/path/to/photo.png cargo test cutout_on_a_real_image -- --ignored --nocapture`;
+    /// the PNG is written to `PNY_CUTOUT_OUT` (a folder) or a temporary one.
     #[cfg(target_os = "macos")]
     #[test]
-    #[ignore = "runs Vision on a picture named by LU_CUTOUT_IMAGE"]
+    #[ignore = "runs Vision on a picture named by PNY_CUTOUT_IMAGE"]
     fn cutout_on_a_real_image() {
-        let input = PathBuf::from(std::env::var("LU_CUTOUT_IMAGE").expect("LU_CUTOUT_IMAGE names a picture"));
-        let keep = std::env::var("LU_CUTOUT_OUT").ok().map(PathBuf::from);
+        let input = PathBuf::from(std::env::var("PNY_CUTOUT_IMAGE").expect("PNY_CUTOUT_IMAGE names a picture"));
+        let keep = std::env::var("PNY_CUTOUT_OUT").ok().map(PathBuf::from);
         let temp = tempfile::tempdir().unwrap();
         let out_dir = keep.unwrap_or_else(|| temp.path().to_path_buf());
         let started = std::time::Instant::now();

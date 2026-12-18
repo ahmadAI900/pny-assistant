@@ -1,5 +1,5 @@
 /**
- * Where Create makes things: LU Cloud, or "My computer" (LU 3.0.7).
+ * Where Create makes things: LU Cloud, or "My computer" (PNY 3.0.7).
  *
  * "My computer" is offered only when all of this holds:
  *   - the build has it (store switch `remoteCreate`, never without Remote),
@@ -27,8 +27,8 @@ import { toast } from '../../../ui'
 
 export type CreateSource = 'cloud' | 'computer'
 
-const SOURCE_KEY = 'lu-create-source'
-const TOOL_KEY = 'lu-create-computer-tool'
+const SOURCE_KEY = 'pny-create-source'
+const TOOL_KEY = 'pny-create-computer-tool'
 
 function readTool(): ComputerTool {
   try {
@@ -136,12 +136,12 @@ export function installComputerSource(): void {
   installComputerRun({
     channel: computerChannel,
     notify: (text, tone) => toast(text, { tone, testid: tone === 'error' ? 'create-computer-failed' : 'create-computer-landed' }),
-    // A17: "Render ready" as a notification while LU is not on the screen.
+    // A17: "Render ready" as a notification while PNY is not on the screen.
     landed: ({ ids, prompt }) => {
       if (ids[0] && lifecycleState() !== 'foreground') void sayNotice({ kind: 'render', about: prompt.slice(0, 60) || 'Create', text: RS.notices.renderText, target: { kind: 'item', id: ids[0] } })
     },
   })
-  // While a job runs, LU stays alive in the background to bring the result.
+  // While a job runs, PNY stays alive in the background to bring the result.
   useComputerRun.subscribe((s) => setWaiting('render', s.view === 'sending' || s.view === 'running' || s.view === 'loading', 'Your computer is working on a render.'))
   let last = remote().status
   remoteSession().useStore.subscribe((st) => {

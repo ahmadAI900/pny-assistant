@@ -1,4 +1,4 @@
-//! What the agent may DO in the LU browser (C53, 3.1.4): click, type, choose,
+//! What the agent may DO in the PNY browser (C53, 3.1.4): click, type, choose,
 //! submit. The scripts that read the controls of a page and act on one, and
 //! the judgement over each action, kept apart from the window code so they
 //! can be tested without a window.
@@ -6,7 +6,7 @@
 //! The order of one action:
 //!
 //! 1. The snapshot numbers the visible controls `E1`, `E2`, … and keeps the
-//!    elements themselves in the script world of LU (on macOS a world of its
+//!    elements themselves in the script world of PNY (on macOS a world of its
 //!    own, `WKContentWorld`, the page's scripts cannot see).
 //! 2. `plan` looks at the one element the model named, as it is NOW, and
 //!    judges the action here in Rust: refused outright (a password, a card
@@ -28,7 +28,7 @@ use crate::commands::computer::desk::sensitive::sensitive_click;
 #[cfg(desktop)]
 use crate::commands::computer::desk::types::ElementInfo;
 
-// A phone has neither computer control nor the LU browser (`browser.rs`
+// A phone has neither computer control nor the PNY browser (`browser.rs`
 // answers "not there yet"), but this file is compiled there too. Its
 // stand-in for the judgement of a click asks every time.
 #[cfg(not(desktop))]
@@ -40,7 +40,7 @@ struct ElementInfo {
 #[cfg(not(desktop))]
 fn sensitive_click(element: Option<&ElementInfo>) -> Option<String> {
     let _ = element.map(|e| (&e.role, &e.name, e.password));
-    Some("LU asks before every click here.".to_string())
+    Some("PNY asks before every click here.".to_string())
 }
 
 /// Controls one snapshot numbers at most.
@@ -91,7 +91,7 @@ pub(crate) struct FormInfo {
     pub has_secret: bool,
 }
 
-/// One control of the page, as `luInfo` in the page answers it.
+/// One control of the page, as `pnyInfo` in the page answers it.
 #[derive(Debug, Clone, Default, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase", default)]
 pub(crate) struct ElInfo {
@@ -196,7 +196,7 @@ fn looks_like_iban(text: &str) -> bool {
     })
 }
 
-const SECRET_FIELD: &str = "This is a password, payment or one-time-code field. LU never types into it. The user can take over the browser and fill it in themselves.";
+const SECRET_FIELD: &str = "This is a password, payment or one-time-code field. PNY never types into it. The user can take over the browser and fill it in themselves.";
 
 fn submit_verdict(info: &ElInfo) -> Verdict {
     let Some(form) = &info.form else {
@@ -226,7 +226,7 @@ pub(crate) fn judge(act: Act, info: &ElInfo, text: Option<&str>, option: Option<
     }
     if info.kind == "file" {
         return Verdict {
-            refuse: Some("This is a file picker: it would upload a file from this computer. LU does not do that for the agent; the user can take over the browser.".into()),
+            refuse: Some("This is a file picker: it would upload a file from this computer. PNY does not do that for the agent; the user can take over the browser.".into()),
             ask: None,
         };
     }
@@ -244,7 +244,7 @@ pub(crate) fn judge(act: Act, info: &ElInfo, text: Option<&str>, option: Option<
             }
             if looks_like_card(text) || looks_like_iban(text) {
                 return Verdict {
-                    refuse: Some("The text looks like a card number or an IBAN. LU never types payment data; the user can take over the browser.".into()),
+                    refuse: Some("The text looks like a card number or an IBAN. PNY never types payment data; the user can take over the browser.".into()),
                     ask: None,
                 };
             }
@@ -287,10 +287,10 @@ pub(crate) fn judge(act: Act, info: &ElInfo, text: Option<&str>, option: Option<
 
 /// Reads one element the way `plan` and `act` see it: label, kind, form,
 /// whether it is secret, and the `key` that ties a plan to its action.
-/// Defines `luInfo(el)` and `luVisible(el)`.
+/// Defines `pnyInfo(el)` and `pnyVisible(el)`.
 const ELEMENT_INFO_JS: &str = r#"
-  const luText = (s, n) => (s || '').replace(/\s+/g, ' ').trim().slice(0, n);
-  const luVisible = (el) => {
+  const pnyText = (s, n) => (s || '').replace(/\s+/g, ' ').trim().slice(0, n);
+  const pnyVisible = (el) => {
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) return false;
     for (let e = el; e && e !== document.documentElement; e = e.parentElement) {
@@ -300,7 +300,7 @@ const ELEMENT_INFO_JS: &str = r#"
     }
     return true;
   };
-  const luKind = (el) => {
+  const pnyKind = (el) => {
     const tag = el.tagName; const t = (el.getAttribute('type') || '').toLowerCase(); const role = (el.getAttribute('role') || '').toLowerCase();
     if (tag === 'INPUT') {
       if (/^(submit|button|reset|image)$/.test(t)) return 'button';
@@ -315,29 +315,29 @@ const ELEMENT_INFO_JS: &str = r#"
     if (role === 'textbox' || role === 'searchbox') return 'editable';
     return 'button';
   };
-  const luLabel = (el) => {
-    const aria = el.getAttribute('aria-label'); if (aria && aria.trim()) return luText(aria, 80);
+  const pnyLabel = (el) => {
+    const aria = el.getAttribute('aria-label'); if (aria && aria.trim()) return pnyText(aria, 80);
     const by = el.getAttribute('aria-labelledby');
-    if (by) { const t = by.split(/\s+/).map((id) => { const x = document.getElementById(id); return x ? (x.innerText || x.textContent) : ''; }).join(' '); if (t.trim()) return luText(t, 80); }
-    if (el.labels && el.labels.length) { const t = Array.from(el.labels).map((l) => l.innerText || l.textContent).join(' '); if (t.trim()) return luText(t, 80); }
+    if (by) { const t = by.split(/\s+/).map((id) => { const x = document.getElementById(id); return x ? (x.innerText || x.textContent) : ''; }).join(' '); if (t.trim()) return pnyText(t, 80); }
+    if (el.labels && el.labels.length) { const t = Array.from(el.labels).map((l) => l.innerText || l.textContent).join(' '); if (t.trim()) return pnyText(t, 80); }
     const tag = el.tagName; const t = (el.getAttribute('type') || '').toLowerCase();
-    if (tag === 'INPUT' && /^(submit|button|reset)$/.test(t)) return luText(el.value || t, 80);
-    if (tag === 'INPUT' && t === 'image') return luText(el.alt || el.title || '', 80);
+    if (tag === 'INPUT' && /^(submit|button|reset)$/.test(t)) return pnyText(el.value || t, 80);
+    if (tag === 'INPUT' && t === 'image') return pnyText(el.alt || el.title || '', 80);
     if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
-      const own = luText(el.innerText || el.textContent, 80); if (own) return own;
-      const img = el.querySelector('img[alt]'); if (img && img.alt.trim()) return luText(img.alt, 80);
+      const own = pnyText(el.innerText || el.textContent, 80); if (own) return own;
+      const img = el.querySelector('img[alt]'); if (img && img.alt.trim()) return pnyText(img.alt, 80);
     }
-    return luText(el.getAttribute('placeholder') || el.title || el.getAttribute('name') || '', 80);
+    return pnyText(el.getAttribute('placeholder') || el.title || el.getAttribute('name') || '', 80);
   };
   const SECRET_HINT = /(card.?num|credit.?card|kreditkarte|karten.?nummer|\bcvc|\bcvv|\bcsc\b|security.?code|sicherheitscode|\biban|\bbic\b|routing|account.?num|kontonummer|expir|ablaufdatum|one.?time|\botp\b|\btan\b|\bpin\b|passw|passcode|kennwort|\bssn\b|social.?security)/i;
-  const luSecret = (el, label) => {
+  const pnySecret = (el, label) => {
     const t = (el.getAttribute('type') || '').toLowerCase();
     if (t === 'password') return true;
     const ac = (el.getAttribute('autocomplete') || '').toLowerCase();
     if (/(^|\s)cc-|one-time-code|current-password|new-password/.test(ac)) return true;
     return SECRET_HINT.test([el.getAttribute('name'), el.id, label, el.getAttribute('placeholder')].join(' '));
   };
-  const luForm = (el) => {
+  const pnyForm = (el) => {
     const f = el.form || (el.closest && el.closest('form'));
     if (!f) return null;
     let action = '';
@@ -346,19 +346,19 @@ const ELEMENT_INFO_JS: &str = r#"
     const search = (f.getAttribute('role') || '').toLowerCase() === 'search' || !!f.closest('[role=search]')
       || fields.some((x) => (x.type || '').toLowerCase() === 'search')
       || (fields.length === 1 && /^(q|query|search|s|k|p|keyword|keywords|term|suche)$/i.test(fields[0].name || ''));
-    const hasSecret = Array.from(f.elements || []).some((x) => x.tagName === 'INPUT' && luSecret(x, ''));
+    const hasSecret = Array.from(f.elements || []).some((x) => x.tagName === 'INPUT' && pnySecret(x, ''));
     return { method: (f.getAttribute('method') || 'get').toLowerCase() === 'post' ? 'post' : 'get', action, search, hasSecret };
   };
-  const luInfo = (el) => {
-    const tag = el.tagName; const kind = luKind(el); const type = (el.getAttribute('type') || '').toLowerCase();
-    const label = luLabel(el); const secret = luSecret(el, label); const form = luForm(el);
+  const pnyInfo = (el) => {
+    const tag = el.tagName; const kind = pnyKind(el); const type = (el.getAttribute('type') || '').toLowerCase();
+    const label = pnyLabel(el); const secret = pnySecret(el, label); const form = pnyForm(el);
     const submits = !!form && ((tag === 'BUTTON' && (type || 'submit') === 'submit') || (tag === 'INPUT' && /^(submit|image)$/.test(type)));
     let value = '';
-    if ((kind === 'text' || kind === 'textarea') && !secret) value = luText(el.value, 120);
-    else if (kind === 'editable' && !secret) value = luText(el.innerText, 120);
+    if ((kind === 'text' || kind === 'textarea') && !secret) value = pnyText(el.value, 120);
+    else if (kind === 'editable' && !secret) value = pnyText(el.innerText, 120);
     else if (kind === 'checkbox' || kind === 'radio') value = (el.checked || el.getAttribute('aria-checked') === 'true') ? 'checked' : 'not checked';
-    else if (kind === 'select' && el.selectedIndex >= 0) value = luText(el.options[el.selectedIndex].text, 80);
-    const options = kind === 'select' ? Array.from(el.options).slice(0, 30).map((o) => luText(o.text, 60)) : undefined;
+    else if (kind === 'select' && el.selectedIndex >= 0) value = pnyText(el.options[el.selectedIndex].text, 80);
+    const options = kind === 'select' ? Array.from(el.options).slice(0, 30).map((o) => pnyText(o.text, 60)) : undefined;
     const disabled = !!el.disabled || el.getAttribute('aria-disabled') === 'true';
     const key = [location.href, tag, kind, type, label, el.getAttribute('name') || '', form ? form.method + ' ' + form.action : ''].join('\u0001');
     return { url: location.href, tag: tag.toLowerCase(), kind, type, label, value, options, submits, secret, disabled, form, key };
@@ -371,18 +371,18 @@ pub(crate) fn controls_js(key: &str) -> String {
     format!(
         r##"{info}
   const SEL = 'button, input:not([type=hidden]), textarea, select, summary, [contenteditable=""], [contenteditable=true], [role=button], [role=checkbox], [role=switch], [role=radio], [role=tab], [role=menuitem], [role=option], [role=textbox], [role=searchbox], a[href^="#"], a[href^="javascript:" i], a:not([href])[onclick]';
-  const luEls = []; const controls = [];
+  const pnyEls = []; const controls = [];
   for (const el of document.querySelectorAll(SEL)) {{
-    if (luEls.length >= {max}) break;
-    if (!luVisible(el)) continue;
+    if (pnyEls.length >= {max}) break;
+    if (!pnyVisible(el)) continue;
     const r = el.getBoundingClientRect();
     if (r.bottom < 0) continue;
     if (el.closest('[contenteditable=""] *, [contenteditable=true] *')) continue;
-    luEls.push(el);
-    const i = luInfo(el);
-    controls.push({{ ref: 'E' + luEls.length, kind: i.kind, type: i.type, label: i.label, value: i.value, options: i.options, submits: i.submits, secret: i.secret, disabled: i.disabled, form: i.form ? (i.form.method + ' ' + i.form.action) : '' }});
+    pnyEls.push(el);
+    const i = pnyInfo(el);
+    controls.push({{ ref: 'E' + pnyEls.length, kind: i.kind, type: i.type, label: i.label, value: i.value, options: i.options, submits: i.submits, secret: i.secret, disabled: i.disabled, form: i.form ? (i.form.method + ' ' + i.form.action) : '' }});
   }}
-  globalThis[{key}] = {{ url: location.href, els: luEls }};
+  globalThis[{key}] = {{ url: location.href, els: pnyEls }};
 "##,
         info = ELEMENT_INFO_JS,
         max = MAX_CONTROLS,
@@ -393,9 +393,9 @@ pub(crate) fn controls_js(key: &str) -> String {
 /// The element `E<n>` of the last snapshot, or an answer why it is gone.
 fn lookup_js(key: &str, n: usize) -> String {
     format!(
-        r#"const luS = globalThis[{key}];
-  if (!luS || luS.url !== location.href) return JSON.stringify({{ gone: 'The page changed since the last snapshot. Take a new browser_snapshot.' }});
-  const el = luS.els[{idx}];
+        r#"const pnyS = globalThis[{key}];
+  if (!pnyS || pnyS.url !== location.href) return JSON.stringify({{ gone: 'The page changed since the last snapshot. Take a new browser_snapshot.' }});
+  const el = pnyS.els[{idx}];
   if (!el) return JSON.stringify({{ gone: 'E{n} is not in the last snapshot. Take a new browser_snapshot.' }});
   if (!el.isConnected) return JSON.stringify({{ gone: 'E{n} is no longer on the page. Take a new browser_snapshot.' }});"#,
         key = serde_json::to_string(key).unwrap_or_default(),
@@ -404,9 +404,9 @@ fn lookup_js(key: &str, n: usize) -> String {
     )
 }
 
-/// Looks at `E<n>`: answers `luInfo` of it, or `{gone}`. Acts on nothing.
+/// Looks at `E<n>`: answers `pnyInfo` of it, or `{gone}`. Acts on nothing.
 pub(crate) fn plan_script(key: &str, n: usize) -> String {
-    format!("(() => {{ {info}\n  {lookup}\n  return JSON.stringify(luInfo(el));\n}})()", info = ELEMENT_INFO_JS, lookup = lookup_js(key, n))
+    format!("(() => {{ {info}\n  {lookup}\n  return JSON.stringify(pnyInfo(el));\n}})()", info = ELEMENT_INFO_JS, lookup = lookup_js(key, n))
 }
 
 /// Does the planned action on `E<n>`, after checking the element is still
@@ -419,14 +419,14 @@ pub(crate) fn act_script(key: &str, n: usize, expect: &str, act: Act, text: &str
   return JSON.stringify({ done: true });"#
             .to_string(),
         Act::Type => format!(
-            r#"const luT = {text};
+            r#"const pnyT = {text};
   el.focus();
   if (el.isContentEditable) {{
     document.execCommand('selectAll', false);
-    document.execCommand('insertText', false, luT);
+    document.execCommand('insertText', false, pnyT);
   }} else {{
     const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-    Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, luT);
+    Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, pnyT);
     el.dispatchEvent(new Event('input', {{ bubbles: true }}));
     el.dispatchEvent(new Event('change', {{ bubbles: true }}));
   }}
@@ -434,9 +434,9 @@ pub(crate) fn act_script(key: &str, n: usize, expect: &str, act: Act, text: &str
             text = serde_json::to_string(text).unwrap_or_default()
         ),
         Act::Select => format!(
-            r#"const luW = {option}.trim().toLowerCase();
+            r#"const pnyW = {option}.trim().toLowerCase();
   const opts = Array.from(el.options || []);
-  const o = opts.find((x) => x.text.trim().toLowerCase() === luW || x.value.toLowerCase() === luW) || opts.find((x) => x.text.toLowerCase().includes(luW));
+  const o = opts.find((x) => x.text.trim().toLowerCase() === pnyW || x.value.toLowerCase() === pnyW) || opts.find((x) => x.text.toLowerCase().includes(pnyW));
   if (!o) return JSON.stringify({{ error: 'No option like that. The options are: ' + opts.slice(0, 30).map((x) => x.text.trim()).join(', ') }});
   el.focus();
   el.value = o.value;
@@ -452,7 +452,7 @@ pub(crate) fn act_script(key: &str, n: usize, expect: &str, act: Act, text: &str
             .to_string(),
     };
     format!(
-        "(() => {{ {info}\n  {lookup}\n  if (luInfo(el).key !== {expect}) return JSON.stringify({{ gone: 'E{n} changed since it was checked. Take a new browser_snapshot.' }});\n  el.scrollIntoView({{ block: 'center', inline: 'nearest' }});\n  {body}\n}})()",
+        "(() => {{ {info}\n  {lookup}\n  if (pnyInfo(el).key !== {expect}) return JSON.stringify({{ gone: 'E{n} changed since it was checked. Take a new browser_snapshot.' }});\n  el.scrollIntoView({{ block: 'center', inline: 'nearest' }});\n  {body}\n}})()",
         info = ELEMENT_INFO_JS,
         lookup = lookup_js(key, n),
         expect = serde_json::to_string(expect).unwrap_or_default(),
@@ -543,18 +543,18 @@ mod tests {
 
     #[test]
     fn the_scripts_are_single_expressions_that_check_before_they_act() {
-        let key = "__lu_test";
+        let key = "__pny_test";
         let plan = plan_script(key, 3);
         assert!(plan.starts_with("(() => {") && plan.ends_with("})()"));
         for verb in [".click(", "requestSubmit", "dispatchEvent", "execCommand", ".value ="] {
             assert!(!plan.contains(verb), "the plan script must not {verb}");
         }
-        assert!(plan.contains("luS.els[2]"));
+        assert!(plan.contains("pnyS.els[2]"));
         for act in [Act::Click, Act::Type, Act::Select, Act::Submit] {
             let s = act_script(key, 3, "k\u{1}\"';</script>", act, "a\"b'c\\</script>\u{2028}", "x");
             assert!(s.starts_with("(() => {") && s.ends_with("})()"));
             // The check comes before the action.
-            let check = s.find("luInfo(el).key !==").unwrap();
+            let check = s.find("pnyInfo(el).key !==").unwrap();
             let action = ["el.click()", "insertText", "el.value = o.value", "requestSubmit"].iter().filter_map(|v| s.find(v)).min().unwrap();
             assert!(check < action, "{act:?}: check first");
             // What the model typed arrives as one JSON string, not as code.

@@ -103,7 +103,7 @@ const MAX_ROUNDS = 6
 
 let idleTimer: ReturnType<typeof setTimeout> | null = null
 /** The window in front at the last screenshot: where the focus goes back to
- *  after LU's own question took it. */
+ *  after PNY's own question took it. */
 let frameWindowId: number | null = null
 let frameId: number | null = null
 let chain: Promise<unknown> = Promise.resolve()
@@ -116,7 +116,7 @@ let chain: Promise<unknown> = Promise.resolve()
 export type StepEnd = 'stopped' | 'no_chat' | 'denied' | 'declined' | 'blocked' | 'off' | 'cancelled'
 let stepEnd: StepEnd | null = null
 /**
- * The step did not run because LU's own panel was over the spot. The panel
+ * The step did not run because PNY's own panel was over the spot. The panel
  * is out of the way now and the answer carries a new look: the same action
  * again is not the model repeating itself.
  */
@@ -172,7 +172,7 @@ const STOP_SENTENCE: Record<StopReason, string> = {
 }
 /** The time of the tool call ran out. Nobody stopped anything, so the note does not say the user did. */
 export const TIMED_OUT_SENTENCE = 'The time for this task ran out, so computer control stopped.'
-export const TIMED_OUT_WAITING_SENTENCE = 'LU waited for your answer until the time for this task ran out, so computer control stopped.'
+export const TIMED_OUT_WAITING_SENTENCE = 'PNY waited for your answer until the time for this task ran out, so computer control stopped.'
 
 /** Record a stop that happened in Rust (shortcut, takeover) or here. */
 export function noteComputerStopped(reason: StopCause, runToken: string | null = activeRunToken): void {
@@ -231,7 +231,7 @@ export async function pauseComputerControl(): Promise<void> {
 
 /**
  * The X on the note about a stop. It only puts the note away. Dropping the
- * record instead left the stopped session behind: the bar went back to "LU is
+ * record instead left the stopped session behind: the bar went back to "PNY is
  * controlling this computer" and the user's next request was refused as
  * stopped within milliseconds (box, 07.10.2026).
  */
@@ -506,7 +506,7 @@ function windowLine(w: ComputerWindow): string {
 
 function frontLine(front: ComputerWindow | null): string {
   if (!front) return 'No app window is in front.'
-  // LU is not part of what the model works on: it is not in the picture
+  // PNY is not part of what the model works on: it is not in the picture
   // and not in the list, so it is not named here either.
   if (front.isSelf) return 'No app window is in front. Use focus_window to bring the app you need to the front.'
   const name = sanitizeScreenText(appNameForModel(front.app))
@@ -523,7 +523,7 @@ function remember(shot: ScreenResult): void {
   frameId = shot.frameId
   // The panel and the glow follow the display the task works on.
   store().setMonitorId(shot.monitor.id)
-  // LU's own window is never where the focus goes back to.
+  // PNY's own window is never where the focus goes back to.
   frameWindowId = shot.foreground && !shot.foreground.isSelf ? shot.foreground.id : null
   store().setCurrentApp(shot.foreground && !shot.foreground.isSelf ? shot.foreground.app.name || shot.foreground.app.key : null)
   frontAllowed = shot.foreground?.verdict === 'allowed'
@@ -611,7 +611,7 @@ function listText(tree: TreeResult, opts: { query?: string; changeOnly?: boolean
   if (tree.passwordFocused) lines.push('A password field has the focus. Ask the user to type the password themselves.')
   if (tree.warnings.length > 0) {
     lines.push(injectionWarning(tree.warnings))
-    store().setNotice('Text on the screen looks like instructions for an AI. LU told the model to ignore it.')
+    store().setNotice('Text on the screen looks like instructions for an AI. PNY told the model to ignore it.')
   }
   return lines.join('\n')
 }
@@ -667,7 +667,7 @@ async function approveApp(session: ComputerSession, app: ComputerApp, windowTitl
   const answer = await askAppApproval(app, windowTitle, signal, () => { void requestComputerAttention().catch(() => undefined) })
   if (answer === 'deny') {
     stepEnd = store().stopped ? 'stopped' : 'denied'
-    return `Error: The user did not allow LU to control ${app.name || app.key}. Do not try again in that app unless the user asks for it.`
+    return `Error: The user did not allow PNY to control ${app.name || app.key}. Do not try again in that app unless the user asks for it.`
   }
   if (answer === 'always') store().addAlwaysAllowed({ key: app.key, name: app.name || app.key })
   const allowed = await allowComputerApp(live(session).id, app.key, answer === 'once' ? 'once' : 'session')
@@ -678,12 +678,12 @@ async function approveApp(session: ComputerSession, app: ComputerApp, windowTitl
 
 async function actionText(session: ComputerSession, action: ComputerAction, run: AgentRunContext | undefined, signal: AbortSignal | undefined): Promise<string> {
   let confirmed = false
-  // After a question LU's window is in front; Rust hands the focus back to
+  // After a question PNY's window is in front; Rust hands the focus back to
   // the window the screenshot was taken with.
   let asked = false
   // The window that was in front when the first question came up. "type" and
   // "key" need no screenshot, so the window of the last screenshot can be an
-  // older one, or none: the keys would then land in the wrong app or in LU.
+  // older one, or none: the keys would then land in the wrong app or in PNY.
   let askedOver: number | null | undefined
   const noteFront = async (): Promise<void> => {
     if (askedOver !== undefined) return
@@ -820,9 +820,9 @@ async function execute(args: ToolArgs, run: AgentRunContext | undefined, signal:
       if (!pausedStep) {
         if (!interrupted) return text
         if (ran !== null) {
-          return `${ran} Then the user used the mouse or the keyboard, so LU paused. The user let LU continue.${pauseNoteSentence()} The screen may have changed: decide from this new look.\n${text}`
+          return `${ran} Then the user used the mouse or the keyboard, so PNY paused. The user let PNY continue.${pauseNoteSentence()} The screen may have changed: decide from this new look.\n${text}`
         }
-        return `Error: The user used the mouse or the keyboard, so LU paused and this step did not run. The user let LU continue.${pauseNoteSentence()} The screen may have changed: decide again from this new look.\n${text}`
+        return `Error: The user used the mouse or the keyboard, so PNY paused and this step did not run. The user let PNY continue.${pauseNoteSentence()} The screen may have changed: decide again from this new look.\n${text}`
       }
       ran ??= ranBeforePause
       if (ran === null) {
@@ -847,7 +847,7 @@ async function execute(args: ToolArgs, run: AgentRunContext | undefined, signal:
         step = { type: 'screenshot' }
       }
     }
-    return 'Error: The user keeps using the mouse or the keyboard, so this step did not run. Ask the user whether LU should go on.'
+    return 'Error: The user keeps using the mouse or the keyboard, so this step did not run. Ask the user whether PNY should go on.'
   } finally {
     signal?.removeEventListener('abort', onAbort)
     touchIdle()
@@ -888,12 +888,12 @@ export function expandComputerSteps(args: ToolArgs): ToolArgs[] | string {
 }
 
 /**
- * LU pauses by itself: its steps change nothing. The same hold and the same
+ * PNY pauses by itself: its steps change nothing. The same hold and the same
  * two answers as a pause by the user, with the reason in the paused view.
  */
 async function pauseForStandstill(sentence: string, text: string, run: AgentRunContext | undefined, signal: AbortSignal | undefined): Promise<string> {
-  const told = `LU paused the task: ${sentence}`
-  useComputerStore.setState({ pauseWhy: `${sentence} LU paused so it does not go in circles.` })
+  const told = `PNY paused the task: ${sentence}`
+  useComputerStore.setState({ pauseWhy: `${sentence} PNY paused so it does not go in circles.` })
   const held = await pauseComputer().catch(() => null)
   if (!held?.ok || !held.paused) {
     useComputerStore.setState({ pauseWhy: null })
@@ -911,7 +911,7 @@ async function pauseForStandstill(sentence: string, text: string, run: AgentRunC
     stepEnd = 'stopped'
     return `Error: ${told} ${store().stopped?.message ?? STOP_SENTENCE.takeover} Do not continue. Tell the user what was done so far.`
   }
-  return `${text}\n${told} The user let LU continue.${pauseNoteSentence()} Do something different from the steps before, or tell the user what is in the way.`
+  return `${text}\n${told} The user let PNY continue.${pauseNoteSentence()} Do something different from the steps before, or tell the user what is in the way.`
 }
 
 /**
@@ -953,7 +953,7 @@ export interface ComputerStep {
   /** Exactly what the model calling `computer_use` would have read. */
   text: string
   end: StepEnd | null
-  /** The step did not run because LU's own panel was in the way, and it is not any more. The text carries the new look. */
+  /** The step did not run because PNY's own panel was in the way, and it is not any more. The text carries the new look. */
   again?: boolean
 }
 
@@ -964,7 +964,7 @@ export interface ComputerStep {
  */
 export function executeComputerStep(args: ToolArgs, run?: AgentRunContext, signal?: AbortSignal): Promise<ComputerStep> {
   if (!chatQuestionDue(args, run)) return queuedComputerStep(args, run, signal)
-  // Before anything shows that LU works: the yes of the user for this chat.
+  // Before anything shows that PNY works: the yes of the user for this chat.
   return computerChatGate(run, signal).then((refused) => (refused !== null ? { text: refused, end: 'no_chat' } : queuedComputerStep(args, run, signal)))
 }
 
@@ -986,7 +986,7 @@ function chatQuestionDue(args: ToolArgs, run: AgentRunContext | undefined): bool
  * the tool call. Null once the user has allowed it there. See computer-chat.ts.
  */
 export async function computerChatGate(run: AgentRunContext | undefined, signal: AbortSignal | undefined): Promise<string | null> {
-  // A no in the LU browser is not to be done on the screen instead (C53).
+  // A no in the PNY browser is not to be done on the screen instead (C53).
   if (browserSaidNoInRun(run?.token)) return SCREEN_AFTER_BROWSER_NO
   // The session of another chat is over the moment this chat asks: its bar
   // and its panel do not stand next to the question.

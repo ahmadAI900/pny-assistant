@@ -3,7 +3,7 @@ import { readFileSync } from 'fs'
 import { HOWTO_OUT } from './rec'
 import { bootNoPrice } from './no-price'
 
-// How Cutout works. Facts: LU-HowTo/04-inhalte/04-INHALTE.md (Cutout: no
+// How Cutout works. Facts: PNY-HowTo/04-inhalte/04-INHALTE.md (Cutout: no
 // prompt, a PNG with a transparent background, several images at once),
 // Stage.tsx, BatchStrip.tsx ("Add more images", the count line, the queue),
 // lib/batch-edit (50 images at most).
@@ -18,7 +18,7 @@ test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS' }
 
 test('cutout', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const asset = (name: string) => ({ name, mimeType: 'image/jpeg', buffer: readFileSync(`${HOWTO_OUT}/cutout/assets/${name}`) })
   let uploads = 0

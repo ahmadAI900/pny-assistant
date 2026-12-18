@@ -36,7 +36,7 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 function lies(n: number) {
   render(<ModelChip />)
   fireEvent.click(screen.getByRole('button'))
-  const liste = document.querySelector('.lu-elevated') as HTMLElement
+  const liste = document.querySelector('.pny-elevated') as HTMLElement
   if (!liste) throw new Error('Liste nicht offen')
   const zeilen = Array.from(liste.querySelectorAll('button')).map((b) => ({
     name: (b.querySelector('.truncate')?.textContent ?? '').trim(),
@@ -107,7 +107,7 @@ describe('the hosted models at the end of the local picker', () => {
   function cloudRows() {
     render(<ModelChip />)
     fireEvent.click(screen.getByRole('button'))
-    const liste = document.querySelector('.lu-elevated') as HTMLElement
+    const liste = document.querySelector('.pny-elevated') as HTMLElement
     const rows = Array.from(liste.querySelectorAll('button'))
     // Each row is a wrapper holding an optional heading and the button. The
     // heading a row stands under is the nearest one above it.

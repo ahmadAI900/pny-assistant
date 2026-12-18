@@ -113,7 +113,7 @@ function InlineNumber({ ariaLabel, suffix, value, min, max, step, onCommit }: {
         onChange={(e) => setDraft(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => { if (e.key === 'Enter') commit() }}
-        className="bg-transparent outline-none w-14 t-control text-gray-200 lu-hud-num text-right"
+        className="bg-transparent outline-none w-14 t-control text-gray-200 pny-hud-num text-right"
       />
       <span className="t-mono text-gray-600 pl-1">{suffix}</span>
     </div>

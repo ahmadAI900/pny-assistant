@@ -214,11 +214,11 @@ export async function textLines(page: Page, selector: string): Promise<{ lines: 
 }
 
 /** The address of the network probe in the native app (resilience/useOnline.ts): the front page of the cloud, with a time. */
-export const CLOUD_PROBE = /^https:\/\/lu-labs\.ai\/\?t=\d+$/
+export const CLOUD_PROBE = /^https:\/\/pny-labs\.ai\/\?t=\d+$/
 
 /**
  * A spec that fakes the native bridge makes the app probe the network at the
- * cloud of LU instead of at its own server. Answer that probe in the page, so
+ * cloud of PNY instead of at its own server. Answer that probe in the page, so
  * no test run leaves the machine. Call before the first goto.
  */
 export async function answerCloudProbe(page: Page): Promise<void> {
@@ -227,5 +227,5 @@ export async function answerCloudProbe(page: Page): Promise<void> {
 
 /** The store presets "play" and "appstore" ask for the age first (policy/AgeGate). Answer once, as an adult. Call before the first goto. */
 export async function declareAdult(page: Page): Promise<void> {
-  await page.addInitScript(() => localStorage.setItem('lu-mobile-age', 'adult'))
+  await page.addInitScript(() => localStorage.setItem('pny-mobile-age', 'adult'))
 }

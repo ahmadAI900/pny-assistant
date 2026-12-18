@@ -7,7 +7,7 @@ export function isQwenImageEditModel(name: string): boolean {
   return lower.includes('edit') && (lower.includes('qwen') || lower.includes('firered'))
 }
 
-/** The most extra references any family takes in LU (Qwen-Image 2.1): nine
+/** The most extra references any family takes in PNY (Qwen-Image 2.1): nine
  *  besides the source, ten images in all. Discord D7 / G26 asked for ten. */
 export const MAX_EXTRA_REFERENCES = 9
 
@@ -72,7 +72,7 @@ export function referenceNames(count: number): string {
  * Edit took one image, so "put the person from this photo into that scene"
  * could not be asked at all. Read off the node schemas:
  *   - TextEncodeQwenImage21 (Qwen-Image 2.1) has an Autogrow group of
- *     reference slots image_1 to image_16. LU offers ten images in all: the
+ *     reference slots image_1 to image_16. PNY offers ten images in all: the
  *     model itself reads up to ten (Qwen/Qwen-Image-2.1, and mflux 0.22
  *     `MAX_REFERENCES = 10` in qwen21/variants/edit/qwen_image_21_edit.py,
  *     which the Mac lane runs). 3.0.4 to 3.0.7 offered four. Past four the

@@ -26,7 +26,7 @@ describe('the connection line', () => {
     // W72 (GH #270): the computer answers and loads its model; however long it takes, never "not reachable".
     expect(connectionLine({ status: 'offline', connection: net, attempts: 5, errorCode: 'engine-loading' })).toBe('engine-loading')
     expect(LINE_TEXT['engine-loading']).toBe('Your computer is loading its chat model…')
-    expect(LINE_TEXT.unreachable).toBe('Your computer is not reachable (asleep or LU closed)')
+    expect(LINE_TEXT.unreachable).toBe('Your computer is not reachable (asleep or PNY closed)')
     expect([1, 2, 3, 4, 5, 6, 9].map(backoffSeconds)).toEqual([2, 4, 8, 15, 30, 60, 60])
   })
 })

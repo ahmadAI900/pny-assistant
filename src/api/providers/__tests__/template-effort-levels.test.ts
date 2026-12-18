@@ -7,7 +7,7 @@
  *   Jinja Exception: Unexpected reasoning effort high. Supported types are
  *   xhigh (default), medium, and low.
  *
- * LU offers Low, Medium and High for every engine model, and b11960 (pin
+ * PNY offers Low, Medium and High for every engine model, and b11960 (pin
  * since 3.0.9) hands the template both `chat_template_kwargs` and a top-level
  * `reasoning_effort`. The fix reads the rungs the template renders from
  * /props (`chat_template_caps.reasoning_effort_levels`, llama.cpp
@@ -215,7 +215,7 @@ describe('LU Engine with the reported template', () => {
 
   it('without the fix this template refuses high with the reported error (fake engine check)', async () => {
     // The same request with an engine that reports no levels, which is what
-    // LU saw before: the rung goes out as high and the template raises.
+    // PNY saw before: the rung goes out as high and the template raises.
     const p = await makeOpenAI(ENGINE, { chat_template: QWEN_TEMPLATE })
     let err: unknown
     try {

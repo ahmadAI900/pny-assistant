@@ -163,7 +163,7 @@ mod tests {
 
     fn store() -> (tempfile::TempDir, FileStore) {
         let dir = tempfile::tempdir().unwrap();
-        let s = FileStore::new(dir.path().join("lu").join(FILE_NAME));
+        let s = FileStore::new(dir.path().join("pny").join(FILE_NAME));
         (dir, s)
     }
 
@@ -189,8 +189,8 @@ mod tests {
         // The Cloud session JSON is several KB; nothing here chunks it.
         let (_d, s) = store();
         let big = "x".repeat(16 * 1024);
-        s.set("lu-cloud-session", &big).unwrap();
-        assert_eq!(s.get("lu-cloud-session").unwrap().as_deref(), Some(big.as_str()));
+        s.set("pny-cloud-session", &big).unwrap();
+        assert_eq!(s.get("pny-cloud-session").unwrap().as_deref(), Some(big.as_str()));
     }
 
     #[cfg(unix)]

@@ -13,7 +13,7 @@ import httpx2
 import pytest
 
 from conftest import native_text_reply, native_tool_reply
-from lu_voice_loop.ollama_native import OllamaNativeTransport, StreamTranslation, to_native_request, to_openai_completion
+from pny_voice_loop.ollama_native import OllamaNativeTransport, StreamTranslation, to_native_request, to_openai_completion
 from test_session_control import wait_for_server_message
 from test_thinking import spoken
 from test_tools import say

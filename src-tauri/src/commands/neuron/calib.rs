@@ -3,7 +3,7 @@
 //! A direction from cvector-generator has length 1 in every layer, a decoder
 //! row of an SAE has length 1 in its one layer, and the activity it is added
 //! to is a few times to a few hundred times larger depending on the model.
-//! A fixed number would be timid on one model and break another. So LU
+//! A fixed number would be timid on one model and break another. So PNY
 //! measures it: the vector goes in at growing scales until the answer to a
 //! fixed question stops being language (Qwen2.5-0.5B: fine at 0.8, number
 //! salad at 1.2; Gemma 3 270M with an SAE feature: fine at 350, empty at

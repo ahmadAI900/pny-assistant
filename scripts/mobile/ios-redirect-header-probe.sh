@@ -23,8 +23,8 @@
 set -euo pipefail
 ARBEIT="$(mktemp -d)"
 trap 'kill "$(cat "$ARBEIT/pid" 2>/dev/null)" 2>/dev/null || true; rm -rf "$ARBEIT"' EXIT
-A="${LU_PROBE_PORT_A:-18901}"
-B="${LU_PROBE_PORT_B:-18902}"
+A="${PNY_PROBE_PORT_A:-18901}"
+B="${PNY_PROBE_PORT_B:-18902}"
 
 cat > "$ARBEIT/server.py" <<'PY'
 import http.server, json, sys, threading
@@ -37,7 +37,7 @@ class H(http.server.BaseHTTPRequestHandler):
             self.send_response(200); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body); return
         if self.path.startswith("/reset"):
             LOG.clear(); self.send_response(200); self.send_header("Content-Length", "0"); self.end_headers(); return
-        LOG.append({"path": self.path, "authorization": self.headers.get("Authorization"), "other": self.headers.get("X-Lu-Probe")})
+        LOG.append({"path": self.path, "authorization": self.headers.get("Authorization"), "other": self.headers.get("X-PNY-Probe")})
         if self.path.startswith("/to/"):
             self.send_response(302); self.send_header("Location", self.path[4:].replace("__", "://", 1)); self.send_header("Content-Length", "0"); self.end_headers(); return
         body = b"x" * 2048
@@ -69,7 +69,7 @@ func fetch(_ url: String, headers: [String: String] = [:], download: Bool = fals
   return out
 }
 
-let sent = ["Authorization": "Bearer probe-secret", "X-Lu-Probe": "other-secret"]
+let sent = ["Authorization": "Bearer probe-secret", "X-PNY-Probe": "other-secret"]
 let cases: [(String, String)] = [
   ("same host and port", "http://127.0.0.1:\(a)/to/http__127.0.0.1:\(a)/file"),
   ("other port", "http://127.0.0.1:\(a)/to/http__127.0.0.1:\(b)/file"),

@@ -35,7 +35,7 @@ describe('markFits', () => {
   })
 })
 
-// Check Android package 17, A1: "Ask LU anything" half under the composer. What fits whole is shown, the rest not.
+// Check Android package 17, A1: "Ask PNY anything" half under the composer. What fits whole is shown, the rest not.
 describe('the words of the greeting follow the room', () => {
   it('all, only the heading, or nothing', () => {
     expect(greetingRoom(80, 40, 120)).toBe('all')

@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * A136, points 5 to 7 (LU 3.1.7).
+ * A136, points 5 to 7 (PNY 3.1.7).
  *
  * 5. After an app restart a chat that fit was compacted at its first turn.
  *    The LU Engine's window was taken from the model listing, which holds the
@@ -98,14 +98,14 @@ describe('A136 (5): the LU Engine window is the running one, not the one of the 
 describe('A136 (6): the ceiling from the file reaches the context list', () => {
   it('asks the list again when the listing brings a ceiling, and not when nothing changed', async () => {
     const seen = vi.fn()
-    window.addEventListener('lu-context-reloaded', seen)
+    window.addEventListener('pny-context-reloaded', seen)
     listing = [{ name: 'qwen4-35b', path: '/m/qwen4-35b-00001-of-00003.gguf', size: 1, ctx_train: 1048576 }]
     await listBundledModels()
     expect(bundledCtxTrain('openai::qwen4-35b')).toBe(1048576)
     expect(seen).toHaveBeenCalledTimes(1)
     await listBundledModels()
     expect(seen).toHaveBeenCalledTimes(1)
-    window.removeEventListener('lu-context-reloaded', seen)
+    window.removeEventListener('pny-context-reloaded', seen)
   })
 
   it('names a million tokens 1M, not 1024K', () => {

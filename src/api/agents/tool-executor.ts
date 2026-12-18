@@ -413,7 +413,7 @@ async function runSingle(
       runtime.execute(req.toolName, dispatchedArgs, req.run && runForCall(req.run, req.id), signal),
       signal,
     )
-    // C60 S3: output from outside LU marks the run, before anything reads it.
+    // C60 S3: output from outside PNY marks the run, before anything reads it.
     markRunTaint(req.run, req.toolName)
     if (result === ABORTED) {
       // The tool got the signal and is expected to wind itself down; what this

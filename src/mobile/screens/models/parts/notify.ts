@@ -2,7 +2,7 @@
  * The question for notifications at the first download (Android 13 and
  * newer), and the switch for it on the storage page.
  *
- * A download goes on while LU is not on the screen, and Android shows its
+ * A download goes on while PNY is not on the screen, and Android shows its
  * progress in a notification, if the user allowed notifications. Until round
  * 16 nobody asked (acceptance android-4gb, F9): the download ran in the
  * background and nothing outside the app showed it.
@@ -29,7 +29,7 @@ import { toast } from '../../../ui'
  * Kept in localStorage and in the native layer (policy/decision-vault.ts): at a full phone
  * localStorage lost it once and the question came again (round 30, B3).
  */
-export const NOTIFY_OFFERED_KEY = 'lu-mobile-notify-offered'
+export const NOTIFY_OFFERED_KEY = 'pny-mobile-notify-offered'
 
 function offeredBefore(): boolean {
   try {

@@ -7,7 +7,7 @@
  *
  *   1. Der Balken zieht die Vektorfassung — und zwar aus `brand.ts`, nicht
  *      mehr aus einer eigenen Kopie der Konstante. (Bis hierher stand hier
- *      `expect(CODE).toMatch(/const MONOGRAM = '\/LU-monogram\.svg'/)`, was
+ *      `expect(CODE).toMatch(/const MONOGRAM = '\/PNY-monogram\.svg'/)`, was
  *      genau diese zweite Kopie festgenagelt hat. Die Zeile ist nicht
  *      weggefallen, sondern umgedreht: verlangt wird jetzt der Import UND
  *      die Abwesenheit jedes eigenen Pfadliterals. Das ist die schaerfere
@@ -21,8 +21,8 @@
  *      der Windows/Linux-Zweig behaelt genau ein 18px-Zeichen.
  *
  *   3. Er rechnet die BEHAUPTUNGEN nach, mit denen das begruendet wurde —
- *      inklusive der unbequemen. Die SVG-Datei ist GROESSER als das PNG, und
- *      der Boot-Chunk aendert sich dadurch um nichts, weil `public/` nie
+ *      inklusive der Groessenlage: das SVG ist inzwischen kleiner als das PNG,
+ *      und der Boot-Chunk aendert sich dadurch um nichts, weil `public/` nie
  *      gebuendelt wird. Wer diese Begruendung eines Tages zu „spart Platz"
  *      verkuerzt, faellt hier durch.
  *
@@ -51,13 +51,13 @@ describe('der Fensterbalken zieht die Vektorfassung', () => {
   it('genau eine Quelle fuer den Pfad, und die ist `brand.ts`', () => {
     expect(CODE).toMatch(/import \{ MONOGRAM, MONOGRAM_INVERT \} from '\.\/brand'/)
     // Kein eigenes Pfadliteral mehr — weder als Konstante noch im JSX.
-    expect(CODE).not.toMatch(/'\/LU-monogram/)
+    expect(CODE).not.toMatch(/'\/PNY-monogram/)
     expect(CODE).not.toMatch(/const MONOGRAM\s*=/)
   })
 
   it('und kein Rastername, unter keinem seiner Aliase', () => {
-    expect(CODE).not.toContain('LU-monogram-bw.png')
-    expect(CODE).not.toContain('LU-monogram-white.png')
+    expect(CODE).not.toContain('PNY-monogram-bw.png')
+    expect(CODE).not.toContain('PNY-monogram-white.png')
     expect(CODE).not.toMatch(/\.(png|jpe?g|webp|gif|bmp)\b/)
   })
 
@@ -100,24 +100,23 @@ describe('„streichen" — auf mac ausgefuehrt, auf Windows/Linux begruendet ni
 
 describe('die Begruendung stimmt noch — nachgerechnet, nicht abgeschrieben', () => {
   it('das PNG ist wirklich 512x512, also 28,4x zu gross fuer 18px', () => {
-    const [w, h] = pngSize(resolve(PUBLIC, 'LU-monogram-bw.png'))
+    const [w, h] = pngSize(resolve(PUBLIC, 'PNY-monogram-bw.png'))
     expect([w, h]).toEqual([512, 512])
     // Jedes Zielpixel mittelt ueber rund (512/18)^2 Quellpixel.
     expect(Math.round((w / 18) ** 2)).toBeGreaterThan(800)
   })
 
   it('das SVG ist ein SVG mit viewBox — sonst skaliert es auch nicht', () => {
-    const svg = readFileSync(resolve(PUBLIC, 'LU-monogram.svg'), 'utf8')
+    const svg = readFileSync(resolve(PUBLIC, 'PNY-monogram.svg'), 'utf8')
     expect(svg).toMatch(/<svg[^>]*viewBox="0 0 1024\.?\d* 1024\.?\d*"/)
   })
 
-  it('die SVG-Datei ist GROESSER als das PNG — das ist kein Platzgewinn', () => {
-    // Die unbequeme Haelfte der Begruendung. Faellt dieser Test, weil das
-    // SVG kleiner geworden ist, gehoert der Kommentar in Titlebar.tsx
-    // angepasst — nicht dieser Test gestrichen.
-    const svg = statSync(resolve(PUBLIC, 'LU-monogram.svg')).size
-    const png = statSync(resolve(PUBLIC, 'LU-monogram-bw.png')).size
-    expect(svg).toBeGreaterThan(png)
+  it('die SVG-Datei ist KLEINER als das PNG — der Gewinn ist die Rasterung, nicht das Gewicht', () => {
+    // Aendert sich das Groessenverhaeltnis, gehoert der Kommentar in
+    // Titlebar.tsx angepasst — nicht dieser Test gestrichen.
+    const svg = statSync(resolve(PUBLIC, 'PNY-monogram.svg')).size
+    const png = statSync(resolve(PUBLIC, 'PNY-monogram-bw.png')).size
+    expect(svg).toBeLessThan(png)
   })
 
   it('der Kommentar sagt ausdruecklich, dass der Boot-Chunk davon nichts hat', () => {

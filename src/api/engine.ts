@@ -20,7 +20,7 @@ import { useProviderStore } from '../stores/providerStore'
 import { useSettingsStore } from '../stores/settingsStore'
 import type { CloudModel } from '../types/models'
 import type { BuiltinEngineTuning } from '../types/settings'
-import { LU_ENGINE_NAME } from '../lib/engine-name'
+import { PNY_ENGINE_NAME } from '../lib/engine-name'
 import { customModelDirs } from '../lib/custom-model-dirs'
 import { announceEngineCpuFallback } from '../lib/engine-offload'
 import { ENGINE_EFFORT_LEVELS } from '../lib/local-effort'
@@ -58,11 +58,11 @@ export interface BundledModel {
    * installed, which is what the offer to add it is decided on. Absent on an
    * older backend. */
   imagePart?: boolean
-  /** LU made this file with its refusal-removal tool (`general.description`
+  /** PNY made this file with its refusal-removal tool (`general.description`
    * of the GGUF). Absent on an older backend. */
   refusalsRemoved?: boolean
   /** The Hugging Face repo of the original weights, as the GGUF header (or
-   * LU's short list) names it. The tool's button shows only where there is
+   * PNY's short list) names it. The tool's button shows only where there is
    * one. Absent or null when nothing points anywhere. */
   sourceRepo?: string | null
 }
@@ -439,7 +439,7 @@ export async function listBundledModels(): Promise<BundledModel[]> {
   // it asked before the first listing came in, read 0 and kept it, so the list
   // ended at 128K for a model whose file says 1M. A changed map asks again.
   if ([...ctxTrainByName].join('|') !== before && typeof window !== 'undefined') {
-    window.dispatchEvent(new Event('lu-context-reloaded'))
+    window.dispatchEvent(new Event('pny-context-reloaded'))
   }
   return models
 }
@@ -493,10 +493,10 @@ export function ggufPickProblem(path: string): string | null {
   const leaf = (path.split(/[\\/]/).pop() ?? path).toLowerCase()
   if (!leaf.endsWith('.gguf')) return 'That is not a GGUF file. Pick a file that ends in .gguf.'
   if (leaf.includes('mmproj')) {
-    return 'This is the image part of a vision model, not the model. Pick the model file next to it; LU brings the image part along.'
+    return 'This is the image part of a vision model, not the model. Pick the model file next to it; PNY brings the image part along.'
   }
   if (SPLIT_GGUF.test(leaf)) {
-    return 'This model is split into several files. Put all parts into the LU Engine folder (Settings, AI Backends, Storage) and LU lists it from there.'
+    return 'This model is split into several files. Put all parts into the LU Engine folder (Settings, AI Backends, Storage) and PNY lists it from there.'
   }
   return null
 }
@@ -529,7 +529,7 @@ export function bundledToAIModels(models: BundledModel[]): CloudModel[] {
     size: m.size,
     type: 'text' as const,
     provider: 'openai' as const,
-    providerName: LU_ENGINE_NAME,
+    providerName: PNY_ENGINE_NAME,
     // Issue 176: the engine takes effort through the template variable and
     // the Think budget, so every model offers Low, Medium and High. The
     // button itself only shows while Think is on (lib/local-effort.ts).

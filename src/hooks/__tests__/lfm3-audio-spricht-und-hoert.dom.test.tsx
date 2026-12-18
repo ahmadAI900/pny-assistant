@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 /**
- * N1, 30.10.2026: Liquid AI LFM3 Audio als Stimme und als Ohr von LU.
+ * N1, 30.10.2026: Liquid AI LFM3 Audio als Stimme und als Ohr von PNY.
  *
  * Ollama 0.40.13 bietet fuer lfm3-audio (und lfm3-omni) zwei
  * OpenAI-kompatible Wege: /v1/audio/speech (Vorlesen) und
- * /v1/audio/transcriptions (Diktat). Vorher schickte LU beim externen
+ * /v1/audio/transcriptions (Diktat). Vorher schickte PNY beim externen
  * Vorlesen immer `model: "tts-1"` und `voice: "alloy"`, beides beantwortet
  * Ollama mit 400. Ein externes Diktat gab es gar nicht, das Mikrofon kannte
  * nur faster-whisper.
@@ -89,7 +89,7 @@ describe('Vorlesen ueber Ollama (LFM3 Audio)', () => {
 
   it('die Einstellungen bleiben ueber einen Neustart', () => {
     useVoiceStore.getState().updateVoiceSettings({ sttMode: 'external', externalSttUrl: 'u', externalSttModel: 'm', externalTtsModel: 't' })
-    const saved = JSON.parse(localStorage.getItem('locally-uncensored-voice') ?? '{}').state
+    const saved = JSON.parse(localStorage.getItem('pny-assistant-voice') ?? '{}').state
     expect(saved).toMatchObject({ sttMode: 'external', externalSttUrl: 'u', externalSttModel: 'm', externalTtsModel: 't' })
   })
 })

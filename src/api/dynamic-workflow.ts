@@ -133,9 +133,9 @@ export const LTX25_NEEDS_UPDATE = 'LTX 2.5 needs ComfyUI 0.32.0 or newer. Update
 /** MiniMax H3 Image's node (MiniMaxH3ImageConditioning) came with ComfyUI
  *  0.45.0 (PR #17655, 10.11.2026). */
 export const MINIMAX_H3_IMAGE_NEEDS_UPDATE = 'MiniMax H3 Image needs ComfyUI 0.45.0 or newer. Update ComfyUI in Settings.'
-/** GH #192: what Create says for MOSS Image until LU has a graph of its own. */
+/** GH #192: what Create says for MOSS Image until PNY has a graph of its own. */
 export const MOSS_IMAGE_NO_BUILDER =
-  'LU has no built in workflow for MOSS Image. Import a ComfyUI workflow that runs MOSS Image under Workflows and assign it to this model. '
+  'PNY has no built in workflow for MOSS Image. Import a ComfyUI workflow that runs MOSS Image under Workflows and assign it to this model. '
   + 'Create then runs it with your prompt, size and LoRAs.'
 /** A step distillation LoRA names its step count (minimax_h3_fl2v_turbo_8step_...). */
 const H3_STEP_LORA = /turbo\D*?(\d+)\s*_?steps?/i
@@ -158,7 +158,7 @@ export function determineStrategy(
   const hasVAELoader = nodes.loaders.includes('VAELoader')
   const hasAnimateDiff = nodes.motion.includes('ADE_LoadAnimateDiffModel')
 
-  // MiniMax H3 Image (3.1.3): LU's own graph after the official templates
+  // MiniMax H3 Image (3.1.3): PNY's own graph after the official templates
   // image_minimax_h3_image_t2i and _edit. Up to 3.1.2 it asked for the
   // template to be imported, and the imported template ignored the batch, the
   // size and the reference image (Discord 17./18.11.2026).
@@ -411,14 +411,14 @@ export function determineStrategy(
   // FLUX model. For a genuinely unrecognized architecture that is a silent
   // guess: it picks FLUX's CLIP type and VAE match patterns for a model that
   // may not be FLUX at all, which either fails confusingly or "succeeds"
-  // with a wrong text encoder. classifyModel returning 'unknown' means LU
+  // with a wrong text encoder. classifyModel returning 'unknown' means PNY
   // could not name this model's architecture, so say so honestly instead of
   // routing it through a guessed pipeline. A real architecture (Krea 2,
   // FLUX 2, Z-Image, ...) has its own branch above and never reaches here.
   if (hasUNET && hasCLIPLoader && hasVAELoader) {
     return {
       strategy: 'unavailable',
-      reason: `LU could not determine this model's architecture, so it will not guess a ComfyUI pipeline for it. If this is a known model family, please report it so LU can recognize it.`,
+      reason: `PNY could not determine this model's architecture, so it will not guess a ComfyUI pipeline for it. If this is a known model family, please report it so PNY can recognize it.`,
     }
   }
 
@@ -437,7 +437,7 @@ export function determineStrategy(
 export class WorkflowUnavailableError extends Error {
   readonly strategy: WorkflowStrategy
   readonly installHint?: { pack: string; url: string }
-  /** Companion files LU can download itself; Create offers them in place. */
+  /** Companion files PNY can download itself; Create offers them in place. */
   readonly missing?: ComponentSpec[]
   /** The local ComfyUI is too old for this graph; Create offers the update. */
   readonly needsComfyUpdate?: boolean
@@ -705,7 +705,7 @@ export async function buildDynamicWorkflow(
   // family), and Phantom/MAGREF classify as plain Wan, whose i2v override
   // would feed the picture to WanImageToVideo as a first frame. Without a
   // picture Phantom and MAGREF stay the text to video runs they always were;
-  // VACE has no such run in LU.
+  // VACE has no such run in PNY.
   const refFamily = isVideo ? ref2vFamily(params.model) : null
   // B38: never drop an end image or further references without a word. A
   // model that cannot take them refuses, and Create shows why.
@@ -1148,7 +1148,7 @@ export async function buildDynamicWorkflow(
   // sampler stopped on the latent it could not read.
   if (!isVideo && params.vae && params.vae !== 'auto') {
     // K2: this override used to go straight into VAELoader unchecked, so a
-    // stale remembered pick (a name that existed in an older LU/ComfyUI
+    // stale remembered pick (a name that existed in an older PNY/ComfyUI
     // install, a wrong path separator, a subfolder-qualified name ComfyUI's
     // enum does not use) reached /prompt as-is and came back "Value not in
     // list". `models.vaes` is the live VAELoader enum already read off this
@@ -2899,7 +2899,7 @@ export function h3ImageMegapixels(width: number, height: number): number {
   return Math.min(16, Math.max(0.01, Math.round((width * height) / (1024 * 1024) * 100) / 100))
 }
 
-/** The most pictures one MiniMax H3 Image run makes in one batch, LU's local
+/** The most pictures one MiniMax H3 Image run makes in one batch, PNY's local
  *  batch limit (api/edit-batch). */
 const H3_IMAGE_BATCH_MAX = 8
 
@@ -3094,7 +3094,7 @@ async function buildLtx25Workflow(params: VideoParams, seed: number, allNodes: N
   // and guidance, and running them on this one gives noise.
   if (/dev/i.test(params.model) && !/distilled/i.test(params.model)) {
     throw new WorkflowUnavailableError(
-      'LU runs the distilled LTX 2.5 model. Pick the file with "distilled" in its name.',
+      'PNY runs the distilled LTX 2.5 model. Pick the file with "distilled" in its name.',
       'ltx25',
     )
   }
@@ -3280,7 +3280,7 @@ function requireRelease(allNodes: NodePresence, marker: string[], updateSentence
  *  city96 GGUF pack's UnetLoaderGGUF, everything else through core UNETLoader. */
 /** Discord 2026-09-26/28: "Node 1
  *  (CheckpointLoaderSimple): Value not in list". The strategy comes from the
- *  file NAME, and a name LU cannot place ('unknown') falls to the checkpoint
+ *  file NAME, and a name PNY cannot place ('unknown') falls to the checkpoint
  *  pipeline. For a file that sits in diffusion_models that is a guaranteed
  *  rejection, because CheckpointLoaderSimple only lists models/checkpoints.
  *  Say what is wrong instead. An unreadable enum stays silent, as before. */
@@ -3293,7 +3293,7 @@ function assertCheckpointListed(model: string, allNodes: NodePresence): void {
   ]
   throw new WorkflowUnavailableError(
     unets.includes(model)
-      ? `LU does not recognize which model family ${model} belongs to, so it has no pipeline for it. It sits in models/diffusion_models, where an SD 1.5 / SDXL checkpoint does not work. Pick another model, or report the file name so LU can learn it.`
+      ? `PNY does not recognize which model family ${model} belongs to, so it has no pipeline for it. It sits in models/diffusion_models, where an SD 1.5 / SDXL checkpoint does not work. Pick another model, or report the file name so PNY can learn it.`
       : `${model} is no longer in ComfyUI's model list. It may have been moved or deleted. Pick another model, or restart ComfyUI after adding files.`,
     'checkpoint',
   )
@@ -3886,14 +3886,14 @@ export async function buildSceneWorkflow(params: LocalOpParams, seed: number, al
  * that says where the new person goes, plus the pose of every frame.
  *
  * The template draws the mask with SAM2 and a points editor (two node packs
- * more). LU draws it from the DWPose skeleton it already makes for Motion:
+ * more). PNY draws it from the DWPose skeleton it already makes for Motion:
  * the skeleton's pixels, grown wide enough to cover body, head and hair,
  * with ComfyUI's core mask nodes only. No new pack, no new download. The
  * price: every body the pose finds is masked, so it is one person
  * (people-rule.ts, SWAP_CAN local: 1).
  *
  * The video is read at the run's frame rate (VHS_LoadVideo force_rate when
- * VideoHelperSuite is there, which LU installs for video output), so motion
+ * VideoHelperSuite is there, which PNY installs for video output), so motion
  * and sound keep their speed. Without it the core nodes do the same: the clip
  * is cut to the run's length and that stretch sampled evenly, whatever rate
  * the video has. Only a ComfyUI too old for those nodes reads the first frames

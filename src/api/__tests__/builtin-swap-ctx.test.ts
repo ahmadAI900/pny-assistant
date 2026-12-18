@@ -184,15 +184,15 @@ describe('a context the plan raised is not carried to the next model', () => {
 })
 
 describe('the display re-reads the engine after every swap', () => {
-  it('fires lu-context-reloaded so the header cannot keep a stale number', async () => {
+  it('fires pny-context-reloaded so the header cannot keep a stale number', async () => {
     const seen = vi.fn()
-    window.addEventListener('lu-context-reloaded', seen)
+    window.addEventListener('pny-context-reloaded', seen)
     engineOnGemmaAt32k([
       { name: 'gemma-3-4b-it-abliterated-Q4_K_M', path: GEMMA, ctx_train: 32768 },
       { name: 'Hermes-3-Llama-3.2-3B.Q4_K_M', path: HERMES, ctx_train: 131072 },
     ])
     await ensureBuiltinEngineAlive('openai::Hermes-3-Llama-3.2-3B.Q4_K_M')
-    window.removeEventListener('lu-context-reloaded', seen)
+    window.removeEventListener('pny-context-reloaded', seen)
     expect(seen).toHaveBeenCalled()
   })
 
@@ -200,7 +200,7 @@ describe('the display re-reads the engine after every swap', () => {
   // A stray event on every send would make the header re-probe for nothing.
   it('stays quiet when the engine already holds the right model', async () => {
     const seen = vi.fn()
-    window.addEventListener('lu-context-reloaded', seen)
+    window.addEventListener('pny-context-reloaded', seen)
     vi.mocked(backendCall).mockImplementation((async (cmd: string) => {
       if (cmd === 'bundled_engine_status') {
         return { running: true, healthy: true, ctx: 32768, model_path: HERMES }
@@ -208,7 +208,7 @@ describe('the display re-reads the engine after every swap', () => {
       return { models: [] }
     }) as never)
     await ensureBuiltinEngineAlive('openai::Hermes-3-Llama-3.2-3B.Q4_K_M')
-    window.removeEventListener('lu-context-reloaded', seen)
+    window.removeEventListener('pny-context-reloaded', seen)
     expect(seen).not.toHaveBeenCalled()
   })
 })

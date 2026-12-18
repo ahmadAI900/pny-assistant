@@ -2,7 +2,7 @@
  * E19 Troubleshooting. Route /settings/troubleshooting, page, strand 5 (Account, cloud, settings).
  *
  * Three checks with a light and a sentence, the things a user can do
- * without help, and the diagnostics: what LU knows about this phone and the
+ * without help, and the diagnostics: what PNY knows about this phone and the
  * engine, an engine self test, and a report to copy or share. "Share log"
  * hands over the end of the app's log file and the last crash record, read
  * through the native bridge. Nothing on this page is sent anywhere unless
@@ -135,7 +135,7 @@ export default function TroubleshootingPage() {
       // The log: the end of the app's log file and the last crash record, read through the native bridge,
       // then what this session saw. Without the file (a browser preview) the text says that it is missing.
       const text = kind === 'report' ? buildReport(read.data) : buildLogText(read.data, sessionLog(), storageWriteFailures(), Date.now(), read.log)
-      const result = await shareFile({ name: kind === 'report' ? 'lu-diagnostics.txt' : 'lu-log.txt', mime: 'text/plain', data: text, title: kind === 'report' ? T.reportTitle : T.shareLog })
+      const result = await shareFile({ name: kind === 'report' ? 'pny-diagnostics.txt' : 'pny-log.txt', mime: 'text/plain', data: text, title: kind === 'report' ? T.reportTitle : T.shareLog })
       if (result.completed) toast(kind === 'report' ? T.reportShared : T.logShared, { testid: `${kind}-shared` })
       else toast(kind === 'report' ? T.reportCancelled : T.logCancelled, { testid: `${kind}-cancelled` })
     } catch {

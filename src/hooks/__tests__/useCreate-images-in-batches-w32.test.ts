@@ -3,7 +3,7 @@
  * W32 (Discord, 15.11.2026): "Images per run" and "Batch size" were one
  * field, and a local run put every image into one ComfyUI batch, more than a
  * small card holds. Now the chip next to Create says how many images, Batch
- * size in Advanced settings how many of them one ComfyUI run makes, and LU
+ * size in Advanced settings how many of them one ComfyUI run makes, and PNY
  * runs the batches one after another, each with its own seed, into the same
  * gallery. Stop ends the batches still to come.
  *
@@ -49,7 +49,7 @@ vi.mock('../../api/comfyui', async (orig) => ({
 const videoRuns = vi.hoisted(() => new Set<string>())
 function isVideoRun(id: string) { return videoRuns.has(id) }
 vi.mock('../../api/comfyui-ws', () => ({
-  CLIENT_ID: 'lu-test',
+  CLIENT_ID: 'pny-test',
   comfyWS: {
     connect: vi.fn(async () => {}),
     mark: () => 0,

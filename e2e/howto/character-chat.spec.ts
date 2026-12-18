@@ -11,7 +11,7 @@ import { Rec, HOWTO_OUT } from './rec'
 //    stay plain chat, so this film is Local mode.
 //  - api/mcp/builtin-tools.ts: both tools have the argument `character`
 //    (lib/character-chat.ts CHARACTER_ARG_SCHEMA: "Name or trigger word of a
-//    trained character. LU sets its model, LoRA and trigger word.").
+//    trained character. PNY sets its model, LoRA and trigger word.").
 //  - lib/characters.ts resolveCharacter: name or trigger word, without regard
 //    to case; an unknown name answers with the list of characters.
 //    characterFromLora: a local character is a LoRA file char_<trigger>_...,
@@ -31,7 +31,7 @@ import { Rec, HOWTO_OUT } from './rec'
 //     rendered, no run trained the character.
 //  2. The finished image is the example photo fox-1.jpg of the Cloud
 //     character film, served for ComfyUI's /view (page.route, and the app's
-//     own fetch of it sent to /__lu_fx/view on the page's origin).
+//     own fetch of it sent to /__pny_fx/view on the page's origin).
 //  3. The chat model is the rig's mocked engine with a scripted turn: it
 //     calls image_generate with character "rustyfox", then answers one
 //     line. No model runs.
@@ -43,7 +43,7 @@ const FOX = `${HOWTO_OUT}/character/assets/fox-1.jpg`
 const ASK = 'make an image of rustyfox standing in an autumn forest'
 
 test('character-chat', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   const foxView = readFileSync(FOX)
   const rec = await Rec.boot(page, 'character-chat', 'A character in the chat', {
@@ -74,7 +74,7 @@ test('character-chat', async ({ page }) => {
       const rigFetch = window.fetch.bind(window)
       window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
         const u = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
-        if (/^http:\/\/(127\.0\.0\.1|localhost):8188\/view/.test(u)) return rigFetch(`${location.origin}/__lu_fx/view`, init)
+        if (/^http:\/\/(127\.0\.0\.1|localhost):8188\/view/.test(u)) return rigFetch(`${location.origin}/__pny_fx/view`, init)
         return rigFetch(input, init)
       }
       let prompts = 0
@@ -106,7 +106,7 @@ test('character-chat', async ({ page }) => {
     },
     fixtures: async (page) => {
       await page.route(/^http:\/\/(127\.0\.0\.1|localhost):8188\/view/, (route) => route.fulfill({ status: 200, contentType: 'image/jpeg', body: foxView }))
-      await page.route('**/__lu_fx/view', (route) => route.fulfill({ status: 200, contentType: 'image/jpeg', body: foxView }))
+      await page.route('**/__pny_fx/view', (route) => route.fulfill({ status: 200, contentType: 'image/jpeg', body: foxView }))
     },
   })
 
@@ -139,7 +139,7 @@ test('character-chat', async ({ page }) => {
     dur: 0.6, after: 0.3,
     until: () => expect(page.getByText('Here is the picture of rustyfox')).toBeVisible({ timeout: 45_000 }),
   })
-  rec.scene('LU runs the character\'s model and LoRA, and its trigger word leads the prompt.')
+  rec.scene('PNY runs the character\'s model and LoRA, and its trigger word leads the prompt.')
   const line = page.getByText(/^Image generated: rustyfox_00001_\.png/)
   await rec.cam(line, 1.6, 1.0)
   await rec.move(line, { dur: 0.8, at: { fx: 0.62, dy: 14 }, real: false })

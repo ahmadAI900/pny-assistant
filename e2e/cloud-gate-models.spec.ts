@@ -8,7 +8,7 @@ import { routeCloud, seedOnboardingDone, cloudSwitch } from './support/cloud-moc
  * Cloud picker; a row opens the two ways in, each one button to the
  * checkout with the model.
  *
- * Lauf: LU_E2E_PORT=5284 npx playwright test e2e/cloud-gate-models.spec.ts
+ * Lauf: PNY_E2E_PORT=5284 npx playwright test e2e/cloud-gate-models.spec.ts
  */
 
 const catalogue = {

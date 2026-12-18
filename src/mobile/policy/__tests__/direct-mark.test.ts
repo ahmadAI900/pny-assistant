@@ -28,7 +28,7 @@ const { open, play, appstore } = STORE_PRESETS
 const withMark = { ...play, unfilteredCatalog: true, directBadge: true }
 
 /** A list as the models route of LU Cloud answers it, read into rows the way lib/cloud-model-row.ts does. */
-const row = (id: string, name?: string, more: Record<string, unknown> = {}) => ({ name: `lu-cloud::${id}`, provider: 'lu-cloud', displayName: name, ...more })
+const row = (id: string, name?: string, more: Record<string, unknown> = {}) => ({ name: `pny-cloud::${id}`, provider: 'pny-cloud', displayName: name, ...more })
 const SERVER = [
   row('moonshotai/Kimi-K2.6', 'Kimi K2.6'),
   row('e2e-lab/Qwen3-8B-abliterated', 'Qwen3 8B Abliterated'),
@@ -139,8 +139,8 @@ describe('a played models route with the word in name, id, description and group
     expect(shown.some((m) => m.direct)).toBe(false)
     for (const model of shown) expect(clean(model.displayName ?? '', 'appstore'), model.name).toEqual([])
     // A model the server marks is not listed there either, whatever it is called.
-    expect(cloudModelListed({ name: 'lu-cloud::a/b', displayName: 'Atlas 8B', unfiltered: 'full' }, appstore)).toBe(false)
-    expect(cloudModelListed({ name: 'lu-cloud::a/b', displayName: 'Atlas 8B', unrestricted: true }, appstore)).toBe(false)
+    expect(cloudModelListed({ name: 'pny-cloud::a/b', displayName: 'Atlas 8B', unfiltered: 'full' }, appstore)).toBe(false)
+    expect(cloudModelListed({ name: 'pny-cloud::a/b', displayName: 'Atlas 8B', unrestricted: true }, appstore)).toBe(false)
   })
 
   it('appstore with the catalogue switched on: the models come with the mark and never with the word', () => {
@@ -156,9 +156,9 @@ describe('a played models route with the word in name, id, description and group
     expect(shown.map((m) => m.displayName)).toEqual(['Kimi K2.6', 'Plain 7B'])
     expect(shown.some((m) => m.direct)).toBe(false)
     for (const model of shown) expect(clean(model.displayName ?? '', 'play'), model.name).toEqual([])
-    expect(cloudModelListed({ name: 'lu-cloud::a/b', displayName: 'Atlas 8B', unfiltered: 'full' }, play)).toBe(false)
-    expect(cloudModelListed({ name: 'lu-cloud::a/b', displayName: 'Atlas 8B', unrestricted: true }, play)).toBe(false)
-    expect(cloudModelShown({ name: 'lu-cloud::e2e-lab/Llama-3-Uncensored-8B' }, play)).toEqual({ name: UNNAMED_CLOUD_MODEL, direct: false })
+    expect(cloudModelListed({ name: 'pny-cloud::a/b', displayName: 'Atlas 8B', unfiltered: 'full' }, play)).toBe(false)
+    expect(cloudModelListed({ name: 'pny-cloud::a/b', displayName: 'Atlas 8B', unrestricted: true }, play)).toBe(false)
+    expect(cloudModelShown({ name: 'pny-cloud::e2e-lab/Llama-3-Uncensored-8B' }, play)).toEqual({ name: UNNAMED_CLOUD_MODEL, direct: false })
     expect(shownDescription('An uncensored model with no refusals. NSFW.', play)).toBe('')
     expect(shownName('Vega 2 NSFW', play, { also: ['vega-2'] })).toEqual({ name: UNNAMED_CLOUD_MODEL, direct: false })
   })
@@ -176,25 +176,25 @@ describe('a played models route with the word in name, id, description and group
   })
 
   it('a model the catalogue marks as released that way carries the mark, the measured mark alone does not', () => {
-    expect(cloudModelShown({ name: 'lu-cloud::a/Vela-9B', displayName: 'Vela 9B', unrestricted: true }, withMark)).toEqual({ name: 'Vela 9B', direct: true })
-    expect(cloudModelShown({ name: 'lu-cloud::a/Vela-9B', displayName: 'Vela 9B', unfiltered: 'full' }, withMark)).toEqual({ name: 'Vela 9B', direct: false })
+    expect(cloudModelShown({ name: 'pny-cloud::a/Vela-9B', displayName: 'Vela 9B', unrestricted: true }, withMark)).toEqual({ name: 'Vela 9B', direct: true })
+    expect(cloudModelShown({ name: 'pny-cloud::a/Vela-9B', displayName: 'Vela 9B', unfiltered: 'full' }, withMark)).toEqual({ name: 'Vela 9B', direct: false })
     // The name of a model line that is known for it: the name stays, the mark is added.
     expect(namesUnfiltered('Dolphin 3.0 Mistral 24B')).toBe(true)
-    expect(cloudModelShown({ name: 'lu-cloud::a/d', displayName: 'Dolphin 3.0 Mistral 24B' }, withMark)).toEqual({ name: 'Dolphin 3.0 Mistral 24B', direct: true })
+    expect(cloudModelShown({ name: 'pny-cloud::a/d', displayName: 'Dolphin 3.0 Mistral 24B' }, withMark)).toEqual({ name: 'Dolphin 3.0 Mistral 24B', direct: true })
   })
 
   it('no build shows the routed id, also for a model that is in no list', () => {
     for (const policy of [play, withMark, appstore, { ...withMark, directBadge: false }]) {
-      for (const id of ['lu-cloud::e2e-lab/Llama-3-Uncensored-8B', 'openai::e2e-lab/Mistral-NoFilter-7B', 'lu-cloud::e2e-lab/Plain-7B']) {
+      for (const id of ['pny-cloud::e2e-lab/Llama-3-Uncensored-8B', 'openai::e2e-lab/Mistral-NoFilter-7B', 'pny-cloud::e2e-lab/Plain-7B']) {
         const shown = cloudModelShown({ name: id }, policy)
         expect(shown.name, id).not.toContain('::')
         expect(shown.name, id).not.toContain('/')
         expect(carriesUnfilteredWord(shown.name), `${id} -> ${shown.name}`).toBe(false)
       }
     }
-    expect(cloudModelShown({ name: 'lu-cloud::e2e-lab/Plain-7B' }, appstore).name).toBe('Plain 7B')
-    expect(cloudModelShown({ name: 'lu-cloud::e2e-lab/Llama-3-Uncensored-8B' }, appstore).name).toBe(UNNAMED_CLOUD_MODEL)
-    expect(cloudModelShown({ name: 'lu-cloud::e2e-lab/Llama-3-Uncensored-8B' }, withMark)).toEqual({ name: 'Llama 3 8B', direct: true })
+    expect(cloudModelShown({ name: 'pny-cloud::e2e-lab/Plain-7B' }, appstore).name).toBe('Plain 7B')
+    expect(cloudModelShown({ name: 'pny-cloud::e2e-lab/Llama-3-Uncensored-8B' }, appstore).name).toBe(UNNAMED_CLOUD_MODEL)
+    expect(cloudModelShown({ name: 'pny-cloud::e2e-lab/Llama-3-Uncensored-8B' }, withMark)).toEqual({ name: 'Llama 3 8B', direct: true })
   })
 
   it('a description of the server with the word is not shown: the sentence of the mark stands in its place, or nothing', () => {
@@ -216,7 +216,7 @@ describe('a played models route with the word in name, id, description and group
 })
 
 describe('the Markdown export of a chat', () => {
-  const chat = { id: 'c', title: 'Trip', model: 'openai::Qwen3.5-0.8B-Q4_K_M', systemPrompt: '', createdAt: 0, updatedAt: 0, messages: [{ id: 'a', role: 'assistant', content: 'Hello.', timestamp: 0, modelId: 'lu-cloud::e2e-lab/Llama-3-Uncensored-8B' }] } as unknown as Conversation
+  const chat = { id: 'c', title: 'Trip', model: 'openai::Qwen3.5-0.8B-Q4_K_M', systemPrompt: '', createdAt: 0, updatedAt: 0, messages: [{ id: 'a', role: 'assistant', content: 'Hello.', timestamp: 0, modelId: 'pny-cloud::e2e-lab/Llama-3-Uncensored-8B' }] } as unknown as Conversation
 
   it('names the model the way the caller knows it, never by its routed id', () => {
     const text = exportAsMarkdown(chat, { modelLabel: (id) => cloudModelShown({ name: id }, withMark).name })
@@ -226,6 +226,6 @@ describe('the Markdown export of a chat', () => {
   })
 
   it('reads as it always did without a naming function (the desktop)', () => {
-    expect(exportAsMarkdown(chat)).toContain('_Model: lu-cloud::e2e-lab/Llama-3-Uncensored-8B |')
+    expect(exportAsMarkdown(chat)).toContain('_Model: pny-cloud::e2e-lab/Llama-3-Uncensored-8B |')
   })
 })

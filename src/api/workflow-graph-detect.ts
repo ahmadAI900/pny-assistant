@@ -1,5 +1,5 @@
 /**
- * What LU reads out of the graph of an imported workflow beyond fixed node
+ * What PNY reads out of the graph of an imported workflow beyond fixed node
  * types (GitHub #196, the LTX 2.5 image-to-video template of Comfy-Org):
  *
  *  - Which text box is the positive prompt and which the negative one. A

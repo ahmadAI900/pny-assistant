@@ -2,9 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
   Hardened Runtime entitlements (referenced via bundle.macOS.entitlements in
-  tauri.conf.json; derived from the proven LU-Labs bridge set). The bundler
+  tauri.conf.json; derived from the proven PNY-Labs bridge set). The bundler
   applies this one file to the main binary AND to every externalBin, so
-  lu-llama-server runs with the same set.
+  pny-llama-server runs with the same set.
 
   The app is signed with the Hardened Runtime (tauri's default), ad hoc in a
   local build and with a Developer ID in the release lane. The first three
@@ -29,7 +29,7 @@
     has none (private_python.rs): its binaries are ad hoc signed by the
     linker, the app writes them without a quarantine attribute, and they run
     as child processes. No entitlement was added for it.
-  - network.client / network.server: App Sandbox keys. LU is not sandboxed,
+  - network.client / network.server: App Sandbox keys. PNY is not sandboxed,
     so they change nothing today; they document that the app talks to local
     engines, Hugging Face and Civitai, and that Remote Access listens.
   - device.audio-input: microphone for dictation and Voice. Required under

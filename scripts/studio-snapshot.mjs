@@ -35,17 +35,17 @@
 //
 // What the service is paid per run stays in the files as it is.
 //
-//   LU_WEB_REPO=<web repo> node scripts/studio-snapshot.mjs --ref <commit>          write
-//   LU_WEB_REPO=<web repo> node scripts/studio-snapshot.mjs --ref <commit> --check  compare
+//   PNY_WEB_REPO=<web repo> node scripts/studio-snapshot.mjs --ref <commit>          write
+//   PNY_WEB_REPO=<web repo> node scripts/studio-snapshot.mjs --ref <commit> --check  compare
 //
 // With --ref the files are read from that commit with `git show`, so the web
 // checkout stays on whatever branch it is on. Without --ref the working tree
-// of LU_WEB_REPO is read, and the source records whether it had changes in
+// of PNY_WEB_REPO is read, and the source records whether it had changes in
 // these files. Pass the commit that is live (or the one the release ships
 // with), never a branch somebody is still working on.
 //
 // src/lib/render/__tests__/studio-contract.test.ts runs the same transform
-// against LU_WEB_REPO and fails when a file on disk is not what this script
+// against PNY_WEB_REPO and fails when a file on disk is not what this script
 // writes.
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -263,7 +263,7 @@ export function gateSeedText(answer) {
  *  @param {string} from */
 export async function readGateAnswer(from) {
   if (/^https:\/\//.test(from)) {
-    const res = await fetch(from, { headers: { 'x-lu-client': 'desktop', 'user-agent': 'LU-catalog-snapshot' } })
+    const res = await fetch(from, { headers: { 'x-lu-client': 'desktop', 'user-agent': 'PNY-catalog-snapshot' } })
     if (!res.ok) throw new Error(`studio-snapshot: ${from} answered ${res.status}`)
     return res.json()
   }
@@ -292,9 +292,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.stderr.write('studio-snapshot: --ref needs a commit.\n')
     process.exit(2)
   }
-  const webRepo = process.env.LU_WEB_REPO?.trim() || args.find((arg, i) => !arg.startsWith('--') && i !== refAt + 1 && args[i - 1] !== '--gate')
+  const webRepo = process.env.PNY_WEB_REPO?.trim() || args.find((arg, i) => !arg.startsWith('--') && i !== refAt + 1 && args[i - 1] !== '--gate')
   if (!webRepo) {
-    process.stderr.write('studio-snapshot: set LU_WEB_REPO to the web repository, or pass its path.\n')
+    process.stderr.write('studio-snapshot: set PNY_WEB_REPO to the web repository, or pass its path.\n')
     process.exit(2)
   }
   const check = args.includes('--check')

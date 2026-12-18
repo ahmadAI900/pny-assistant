@@ -326,7 +326,7 @@ test('power user: the Mac Edit tab offers a mask and no ComfyUI workflows', asyn
   await page.getByTitle('Delete (moves the file to the Trash)').first().click({ force: true })
   await expect
     .poll(async () => (await mlxCalls(page)).filter((c) => c.cmd === 'mlx_output_trash').map((c) => c.raw.path), { timeout: 15_000 })
-    .toEqual(['/tmp/lu-e2e/images/mlx-e2e.png'])
+    .toEqual(['/tmp/pny-e2e/images/mlx-e2e.png'])
   await expect(page.getByText(/stayed on this Mac/)).toHaveCount(0)
 })
 
@@ -693,15 +693,15 @@ async function bootModels(page: Page, opts: TauriMockOptions) {
 
 test('power user: a tile says "experimental", the licence and the token before the download', async ({ page }) => {
   // Fund 16: the description is cut after two lines, and what it lost was
-  // its end: "Experimental: not yet tested in LU.", "Research license,
+  // its end: "Experimental: not yet tested in PNY.", "Research license,
   // non-commercial use only.", "asks for a free Hugging Face token".
   await bootModels(page, MAC)
   await page.locator('aside').getByRole('button', { name: /^Image/ }).click()
-  // Qwen-Image 2.1 8-bit has run in LU since (real run, 09.10.2026) and keeps
+  // Qwen-Image 2.1 8-bit has run in PNY since (real run, 09.10.2026) and keeps
   // its licence; Qwen-Image 2512 8-bit has not and says so.
   for (const [id, mark, sentence] of [
     ['qwen-image-2.1-8bit', 'Non-commercial', 'Research license, non-commercial use only.'],
-    ['qwen-image-2512-8bit', 'Experimental', 'Experimental: not yet tested in LU.'],
+    ['qwen-image-2512-8bit', 'Experimental', 'Experimental: not yet tested in PNY.'],
   ]) {
     const card = page.locator(`[data-mac-media-tile="${id}"]`)
     await card.scrollIntoViewIfNeeded()
@@ -753,7 +753,7 @@ async function giveMemory(page: Page, gb: number, card = false) {
 
 /** The user's own No to Ollama, which the start-up detector respects. */
 const withoutOllama = (page: Page) => page.addInitScript(() => {
-  window.localStorage.setItem('lu-providers', JSON.stringify({ state: { providers: { ollama: { id: 'ollama', name: 'Ollama', enabled: false, disabledByUser: true, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true } } }, version: 0 }))
+  window.localStorage.setItem('pny-providers', JSON.stringify({ state: { providers: { ollama: { id: 'ollama', name: 'Ollama', enabled: false, disabledByUser: true, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true } } }, version: 0 }))
 })
 
 async function startHere(page: Page, opts: { ollama: boolean; platform?: 'mac' | 'windows'; memoryGb?: number }) {

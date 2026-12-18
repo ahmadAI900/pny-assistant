@@ -54,7 +54,7 @@ test('ab Werk auf einem 8K-Modell keine Marke: der Standard laeuft erst ab 32K',
   // was nicht passieren wird. Ab 32K pruefen das die vitest-Faelle in
   // compact-fits-the-window.test.ts und run-compact-midway.test.ts.
   await boot(page, 0)
-  await expect(page.locator('.lu-hud-num').first()).toHaveText(/\/8K/)
+  await expect(page.locator('.pny-hud-num').first()).toHaveText(/\/8K/)
   await expect(marke(page)).toHaveCount(0)
 })
 
@@ -63,7 +63,7 @@ test('ausgeschaltet zeigt der Balken keine Marke', async ({ page }) => {
   await boot(page, 0, false)
   // Gegenprobe, dass der Zaehler ueberhaupt da ist — sonst pruefte die Zeile
   // darunter nur, dass eine leere Seite keine Marke hat.
-  await expect(page.locator('.lu-hud-num').first()).toHaveText(/\d+.*\/.*\d/)
+  await expect(page.locator('.pny-hud-num').first()).toHaveText(/\d+.*\/.*\d/)
   await expect(marke(page)).toHaveCount(0)
 })
 

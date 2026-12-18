@@ -65,7 +65,7 @@ const KEIN_STIL: CSSProperties = {}
 /** Was die Engine ueber Zoom und Kastenmass verraet, an der App-Wurzel des Elements abgelesen. */
 export function massstab(el: Element): Massstab {
   // Seit 3.1.0 (C42) kann zwischen Wurzel und Element ein zweiter Zoom
-  // liegen, der Lese-Zoom des Transkripts (.lu-chat-zoom). Gezaehlt wird
+  // liegen, der Lese-Zoom des Transkripts (.pny-chat-zoom). Gezaehlt wird
   // deshalb die KETTE: das Produkt aller Zooms bis zum Body, gemessen am
   // tiefsten gezoomten Vorfahren, denn dort ist das Verhaeltnis von Kasten
   // zu CSS-Mass genau dieses Produkt (oder 1, je nach Engine). Ohne Lese-

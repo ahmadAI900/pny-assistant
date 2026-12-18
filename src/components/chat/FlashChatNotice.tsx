@@ -361,7 +361,7 @@ export function FlashChatNotice() {
             maxHeight: panelBox.maxHeight,
             overflowY: 'auto',
           }}
-          className="z-50 rounded-lg p-2.5 lu-elevated text-xs text-gray-500"
+          className="z-50 rounded-lg p-2.5 pny-elevated text-xs text-gray-500"
         >
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <h2 id={headingId} className="text-xs font-semibold text-gray-700 dark:text-gray-200">

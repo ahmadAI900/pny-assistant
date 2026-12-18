@@ -64,12 +64,12 @@ const lmsModel = (name: string): AIModel => ({
 const MODELS: AIModel[] = [lmsModel('openai::model-a'), lmsModel('openai::model-b')]
 
 const { ModelSelector } = await import('../ModelSelector')
-const { useLuEngineSwitchStore } = await import('../../../stores/luEngineSwitchStore')
+const { usePnyEngineSwitchStore } = await import('../../../stores/pnyEngineSwitchStore')
 const { useModelStore } = await import('../../../stores/modelStore')
-const { LM_STUDIO_LOAD_BUSY_NOTE, LU_ENGINE_SWAP_BUSY_NOTE } = await import('../../../api/lu-engine-switch')
-const { __resetLuEngineSwapLockForTests, tryAcquireLuEngineSwap } = await import('../../../api/lu-engine-swap-lock')
+const { LM_STUDIO_LOAD_BUSY_NOTE, PNY_ENGINE_SWAP_BUSY_NOTE } = await import('../../../api/pny-engine-switch')
+const { __resetPnyEngineSwapLockForTests, tryAcquirePnyEngineSwap } = await import('../../../api/pny-engine-swap-lock')
 
-function note() { return useLuEngineSwitchStore.getState().note }
+function note() { return usePnyEngineSwitchStore.getState().note }
 
 /** Open the picker and hand back its rows, in list order. */
 function openPicker(): HTMLElement[] {
@@ -79,17 +79,17 @@ function openPicker(): HTMLElement[] {
 }
 
 beforeEach(() => {
-  useLuEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
+  usePnyEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
   useModelStore.setState({ models: MODELS })
-  __resetLuEngineSwapLockForTests()
+  __resetPnyEngineSwapLockForTests()
   releaseLoad = null
   loadLmStudioModel.mockClear()
 })
 afterEach(() => {
   cleanup()
   releaseLoad?.()
-  useLuEngineSwitchStore.getState().dismiss()
-  __resetLuEngineSwapLockForTests()
+  usePnyEngineSwitchStore.getState().dismiss()
+  __resetPnyEngineSwapLockForTests()
 })
 
 describe('a row that is switched off because a pick is running', () => {
@@ -118,9 +118,9 @@ describe('a row that is switched off because a pick is running', () => {
     await act(async () => { fireEvent.click(rows[0]) })
     // The bolt is the only thing that can tell an LM Studio load from a swap
     // of our own engine, exactly as the open door decides it.
-    tryAcquireLuEngineSwap()
+    tryAcquirePnyEngineSwap()
     await act(async () => { fireEvent.click(rows[1]) })
-    expect(note()).toBe(LU_ENGINE_SWAP_BUSY_NOTE)
+    expect(note()).toBe(PNY_ENGINE_SWAP_BUSY_NOTE)
   })
 
   it('answers a keyboard activation of the switched-off row too', async () => {
@@ -152,6 +152,6 @@ describe('blockedPickWait, the rule the row asks', () => {
   it('lets the bolt pick which of the two waits it is', async () => {
     const { blockedPickWait } = await import('../ModelSelector')
     expect(blockedPickWait(true, false)).toBe('lm-studio')
-    expect(blockedPickWait(true, true)).toBe('lu-engine')
+    expect(blockedPickWait(true, true)).toBe('pny-engine')
   })
 })

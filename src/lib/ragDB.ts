@@ -5,13 +5,13 @@
  * IndexedDB has no practical size limit and works identically in Tauri WebView.
  *
  * Schema:
- *   DB: "locally-uncensored-rag" (v1)
+ *   DB: "pny-assistant-rag" (v1)
  *   ObjectStore: "chunks"  — key: documentId, value: TextChunk[]
  */
 
 import type { TextChunk } from "../types/rag"
 
-const DB_NAME = "locally-uncensored-rag"
+const DB_NAME = "pny-assistant-rag"
 const DB_VERSION = 1
 const STORE_NAME = "chunks"
 

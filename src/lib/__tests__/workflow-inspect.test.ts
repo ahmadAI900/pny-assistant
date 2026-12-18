@@ -39,7 +39,7 @@ function run(json: unknown, over: Partial<InspectInput> = {}) {
     nodes: c.nodes,
     models: c.models,
     installed: BASE_INSTALLED,
-    luPacks: [],
+    pnyPacks: [],
     registry: {},
     catalog: () => null,
     source: { kind: 'civitai', host: 'civitai.com' },
@@ -55,7 +55,7 @@ describe('workflow_inspect traffic light', () => {
     expect(r.nodes.every((n) => n.cls === 'core')).toBe(true)
   })
 
-  it('green: a missing model LU\'s catalog knows', () => {
+  it('green: a missing model PNY\'s catalog knows', () => {
     const r = run(apiGraph({}, 'Realistic_Vision_V6.0_NV_B1_fp16.safetensors'), {
       catalog: (f) => f === 'Realistic_Vision_V6.0_NV_B1_fp16.safetensors'
         ? { filename: f, subfolder: 'checkpoints', url: 'https://huggingface.co/x/resolve/main/f.safetensors', sizeGB: 2 }
@@ -66,14 +66,14 @@ describe('workflow_inspect traffic light', () => {
     expect(r.size.downloadGB).toBe(2)
   })
 
-  it('yellow: a pack from LU\'s pinned list is missing', () => {
+  it('yellow: a pack from PNY\'s pinned list is missing', () => {
     const json = apiGraph({ '10': { class_type: 'VHS_VideoCombine', inputs: { frame_rate: 8, images: ['8', 0] } } })
-    const r = run(json, { luPacks: [{ key: 'videohelpersuite', name: 'ComfyUI-VideoHelperSuite', repo: 'https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite', types: ['VHS_VideoCombine'] }] })
+    const r = run(json, { pnyPacks: [{ key: 'videohelpersuite', name: 'ComfyUI-VideoHelperSuite', repo: 'https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite', types: ['VHS_VideoCombine'] }] })
     expect(r.light).toBe('yellow')
     expect(r.installPacks.map((p) => p.key)).toEqual(['videohelpersuite'])
   })
 
-  it('yellow: a registry pack outside LU\'s list is for the user to install', () => {
+  it('yellow: a registry pack outside PNY\'s list is for the user to install', () => {
     const json = apiGraph({ '10': { class_type: 'FancyUpscale', inputs: { image: ['8', 0], factor: 2 } } })
     const r = run(json, { registry: { FancyUpscale: { pack: 'comfyui-fancy', repository: 'https://github.com/a/comfyui-fancy', status: 'NodeStatusActive', versionStatus: 'NodeVersionStatusActive' } } })
     expect(r.light).toBe('yellow')
@@ -86,7 +86,7 @@ describe('workflow_inspect traffic light', () => {
     const c = collectWorkflow(json)
     if (!c.ok) throw new Error()
     const r = inspectWorkflow({
-      bytes: 100, format: 'api', nodes: c.nodes, installed: BASE_INSTALLED, luPacks: [], registry: {}, catalog: () => null,
+      bytes: 100, format: 'api', nodes: c.nodes, installed: BASE_INSTALLED, pnyPacks: [], registry: {}, catalog: () => null,
       source: { kind: 'github' },
       models: [{ name: 'new.safetensors', url: 'https://huggingface.co/a/b/resolve/main/new.safetensors', directory: 'checkpoints', hash: 'a'.repeat(64), hashType: 'SHA256' }],
     })
@@ -98,7 +98,7 @@ describe('workflow_inspect traffic light', () => {
     const c = collectWorkflow(apiGraph({}, 'new.safetensors'))
     if (!c.ok) throw new Error()
     const r = inspectWorkflow({
-      bytes: 100, format: 'api', nodes: c.nodes, installed: BASE_INSTALLED, luPacks: [], registry: {}, catalog: () => null,
+      bytes: 100, format: 'api', nodes: c.nodes, installed: BASE_INSTALLED, pnyPacks: [], registry: {}, catalog: () => null,
       source: { kind: 'github' },
       models: [{ name: 'new.safetensors', url: 'https://huggingface.co/a/b/resolve/main/new.safetensors', directory: 'checkpoints' }],
     })
@@ -172,7 +172,7 @@ describe('workflow_inspect traffic light', () => {
     const c = collectWorkflow(apiGraph({}, 'old.ckpt'))
     if (!c.ok) throw new Error()
     const r = inspectWorkflow({
-      bytes: 100, format: 'api', nodes: c.nodes, installed: BASE_INSTALLED, luPacks: [], registry: {}, catalog: () => null,
+      bytes: 100, format: 'api', nodes: c.nodes, installed: BASE_INSTALLED, pnyPacks: [], registry: {}, catalog: () => null,
       source: { kind: 'github' },
       models: [{ name: 'old.ckpt', url: 'https://huggingface.co/a/b/resolve/main/old.ckpt', directory: 'checkpoints', hash: 'c'.repeat(64) }],
     })
@@ -191,7 +191,7 @@ describe('workflow_inspect traffic light', () => {
     const c = collectWorkflow(apiGraph({}, 'x.safetensors'))
     if (!c.ok) throw new Error()
     const r = inspectWorkflow({
-      bytes: 100, format: 'api', nodes: c.nodes, installed: BASE_INSTALLED, luPacks: [], registry: {}, catalog: () => null,
+      bytes: 100, format: 'api', nodes: c.nodes, installed: BASE_INSTALLED, pnyPacks: [], registry: {}, catalog: () => null,
       source: { kind: 'github' },
       models: [{ name: 'x.safetensors', url: 'https://files.evil.example/x.safetensors', directory: 'checkpoints', hash: 'b'.repeat(64) }],
     })
@@ -202,7 +202,7 @@ describe('workflow_inspect traffic light', () => {
     const c = collectWorkflow(apiGraph({}, 'x.safetensors'))
     if (!c.ok) throw new Error()
     const r = inspectWorkflow({
-      bytes: 100, format: 'api', nodes: c.nodes, installed: BASE_INSTALLED, luPacks: [], registry: {}, catalog: () => null,
+      bytes: 100, format: 'api', nodes: c.nodes, installed: BASE_INSTALLED, pnyPacks: [], registry: {}, catalog: () => null,
       source: { kind: 'github' },
       models: [{ name: 'x.safetensors', url: 'https://huggingface.co/a/b/resolve/main/x.safetensors', directory: '../../startup', hash: 'b'.repeat(64) }],
     })

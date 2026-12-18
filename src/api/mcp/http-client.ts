@@ -11,9 +11,9 @@
  * handshake is due. From 2025-06-18 on every request after the handshake
  * also carries `MCP-Protocol-Version`.
  *
- * Version choice: LU offers the newest revision it knows. A server answers
- * with the one it speaks, and LU takes that answer. A server that lists what
- * it supports in an error gets the newest of those LU knows. A server that
+ * Version choice: PNY offers the newest revision it knows. A server answers
+ * with the one it speaks, and PNY takes that answer. A server that lists what
+ * it supports in an error gets the newest of those PNY knows. A server that
  * refuses `initialize` outright (the stateless revision may) is asked for its
  * tools directly. An older server that rejects an unknown version without
  * saying more gets 2025-11-25 once. Every way out ends in a sentence the
@@ -31,7 +31,7 @@ import { isRecord, prop, asString, asNumber } from '../../types/json-guards'
 import { parseJsonRpcResponse, toolsFromListResult, toolResultText, REQUEST_TIMEOUT_MS } from './external-client'
 import { mcpHttpFetch, type McpFetch } from './http-fetch'
 
-/** Newest first. The first one is what LU offers in `initialize`. */
+/** Newest first. The first one is what PNY offers in `initialize`. */
 export const SUPPORTED_PROTOCOL_VERSIONS = ['2026-07-28', '2025-11-25', '2025-06-18', '2025-03-26'] as const
 export const LATEST_PROTOCOL_VERSION: string = SUPPORTED_PROTOCOL_VERSIONS[0]
 /** What an older server that only says "unsupported version" gets next. */
@@ -57,7 +57,7 @@ export class McpHttpError extends Error {
   }
 }
 
-/** Header names LU sets itself; a custom header cannot replace them. */
+/** Header names PNY sets itself; a custom header cannot replace them. */
 const OWN_HEADERS = new Set(['content-type', 'accept', 'mcp-session-id', 'mcp-protocol-version'])
 
 /**
@@ -79,11 +79,11 @@ export function humanHttpError(err: unknown): string {
   const text = err instanceof Error ? err.message : String(err)
   if (/abort/i.test(text)) return 'The connection was stopped.'
   if (/timed out|timeout/i.test(text)) return 'The server did not answer in time.'
-  if (/not allowed|refused: '/i.test(text)) return 'LU may not connect to this address. Use a host name or a local address.'
-  return 'LU could not reach the server. Check the URL and that the server is running.'
+  if (/not allowed|refused: '/i.test(text)) return 'PNY may not connect to this address. Use a host name or a local address.'
+  return 'PNY could not reach the server. Check the URL and that the server is running.'
 }
 
-/** Is this a URL LU will post to? http or https only. */
+/** Is this a URL PNY will post to? http or https only. */
 export function isUsableMcpUrl(raw: string): boolean {
   try {
     const u = new URL(raw.trim())
@@ -212,13 +212,13 @@ export class MCPHttpClient {
         const result = await this.post('initialize', {
           protocolVersion: version,
           capabilities: {},
-          clientInfo: { name: 'locally-uncensored', version: APP_VERSION },
+          clientInfo: { name: 'pny-assistant', version: APP_VERSION },
         }, { init: true, timeoutMs: Math.max(this.config.initializeTimeoutMs ?? 0, REQUEST_TIMEOUT_MS) })
         const answered = asString(prop(result, 'protocolVersion'))
-        // The server's answer is the version of this connection, even one LU
-        // does not list: the messages LU uses are the same in every revision.
+        // The server's answer is the version of this connection, even one PNY
+        // does not list: the messages PNY uses are the same in every revision.
         if (answered && !(SUPPORTED_PROTOCOL_VERSIONS as readonly string[]).includes(answered)) {
-          log.info(`[MCP:${this.config.name}] server speaks protocol ${answered}, which LU does not list; going on with it`)
+          log.info(`[MCP:${this.config.name}] server speaks protocol ${answered}, which PNY does not list; going on with it`)
         }
         this.protocolVersion = answered || version
         await this.notify('notifications/initialized')
@@ -420,7 +420,7 @@ export class MCPHttpClient {
 
   /**
    * Find the response to `id` among messages. A request from the server
-   * (ping, or sampling and the like, which LU does not offer) is answered on
+   * (ping, or sampling and the like, which PNY does not offer) is answered on
    * the side; notifications are skipped.
    */
   private pick(messages: unknown[], id: number): { done: true; value: unknown } | { done: false } {
@@ -441,7 +441,7 @@ export class MCPHttpClient {
   private async answerServerRequest(id: unknown, method: string): Promise<void> {
     const reply = method === 'ping'
       ? { jsonrpc: '2.0', id, result: {} }
-      : { jsonrpc: '2.0', id, error: { code: -32601, message: `LU does not support ${method}` } }
+      : { jsonrpc: '2.0', id, error: { code: -32601, message: `PNY does not support ${method}` } }
     try {
       await this.fetcher(this.config.url!.trim(), {
         method: 'POST', headers: this.headers(), body: JSON.stringify(reply), timeoutMs: REQUEST_TIMEOUT_MS,

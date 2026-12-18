@@ -120,7 +120,7 @@ describe('ensureBuiltinAgentCtx', () => {
 
   it('NEGATIVE: eine ausdrueckliche Wahl von 8K wird nicht ueberstimmt (GH #129)', async () => {
     /*
-     * Der zweite Befund des Melders: "wenn ich die Lu-Engine benutze und den
+     * Der zweite Befund des Melders: "wenn ich die PNY-Engine benutze und den
      * Agenten einschalte, ruckelt mein PC so stark, dass er unbrauchbar ist".
      *
      * Der Deckel hier hebt den Motor vor einem Agentenlauf auf

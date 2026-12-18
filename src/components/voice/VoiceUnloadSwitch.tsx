@@ -84,9 +84,9 @@ export function VoiceUnloadSwitch() {
           disabled={busy}
           onClick={() => { void unload() }}
           data-testid="voice-unload"
-          className="lu-light-switch"
+          className="pny-light-switch"
         >
-          <span className="lu-light-switch__rocker" aria-hidden />
+          <span className="pny-light-switch__rocker" aria-hidden />
           <span className="t-micro tabular-nums text-gray-600 dark:text-gray-300">
             {busy ? 'Unloading' : loaded.bytes ? formatBytes(loaded.bytes) : 'Loaded'}
           </span>

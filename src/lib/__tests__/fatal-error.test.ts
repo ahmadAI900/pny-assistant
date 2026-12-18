@@ -14,12 +14,12 @@ import { SETTINGS_STORAGE_KEYS, escapeHtml } from '../fatal-error'
 
 describe('SETTINGS_STORAGE_KEYS (Bug D reset safety)', () => {
   it('includes the settings/state stores', () => {
-    for (const k of ['chat-settings', 'lu-providers', 'locally-uncensored-voice'])
+    for (const k of ['chat-settings', 'pny-providers', 'pny-assistant-voice'])
       expect(SETTINGS_STORAGE_KEYS).toContain(k)
   })
 
   it('NEVER includes user-DATA stores (chats / knowledge / memory)', () => {
-    for (const dataKey of ['chat-conversations', 'rag-store', 'locally-uncensored-memory']) {
+    for (const dataKey of ['chat-conversations', 'rag-store', 'pny-assistant-memory']) {
       expect(SETTINGS_STORAGE_KEYS).not.toContain(dataKey)
     }
   })

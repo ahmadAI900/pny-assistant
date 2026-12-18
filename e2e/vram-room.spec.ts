@@ -4,26 +4,26 @@ import { seedOnboardingDone } from './support/cloud-mock'
 import { openNewChat } from './support/ui'
 
 /**
- * 3.1.4: LU steers the graphics memory itself.
+ * 3.1.4: PNY steers the graphics memory itself.
  *
  * Help chat, 21. to 23.11.2026: "the model should be able to free the VRAM
  * itself". Here, against the Tauri mock: the agent reads what holds the
  * graphics memory, asks on a card before it frees it, and says what came of
  * it, also when nothing was loaded and when the call fails. And a model that
- * still does not fit says what LU already unloaded and what other programs
+ * still does not fit says what PNY already unloaded and what other programs
  * hold.
  *
- * Screenshots: LU_VRAM_SHOTS=<dir> LU_E2E_PORT=5661 npx playwright test e2e/vram-room.spec.ts
+ * Screenshots: PNY_VRAM_SHOTS=<dir> PNY_E2E_PORT=5661 npx playwright test e2e/vram-room.spec.ts
  */
 
-const SHOTS = process.env.LU_VRAM_SHOTS
+const SHOTS = process.env.PNY_VRAM_SHOTS
 type Theme = 'dark' | 'light'
 type W = { __E2E_ROOM_CALLS__?: Array<Record<string, unknown>> }
 
 const CARD = { freeMib: 3072, totalMib: 16384, usedMib: 13312 }
 const ASK = 'My VRAM is full. Can you free it?'
-const STATUS = { name: 'lu_service', args: { service: 'vram', action: 'status' } }
-const FREE = { name: 'lu_service', args: { service: 'vram', action: 'free' } }
+const STATUS = { name: 'pny_service', args: { service: 'vram', action: 'status' } }
+const FREE = { name: 'pny_service', args: { service: 'vram', action: 'free' } }
 
 async function boot(page: Page, extra: Partial<TauriMockOptions>, theme: Theme) {
   const opts: TauriMockOptions = { assistantReply: 'unused', modelName: DEFAULT_MODEL_NAME, platform: 'windows', replyChunkDelayMs: 5, vramReading: CARD, ...extra }
@@ -99,13 +99,13 @@ for (const theme of ['dark', 'light'] as const) {
 
   test(`nothing loaded: the agent hears that there was nothing to unload (${theme})`, async ({ page }) => {
     await boot(page, {
-      agentTurns: [{ toolCalls: [FREE] }, { text: 'LU had nothing loaded that I could unload. Other programs hold the rest.' }],
+      agentTurns: [{ toolCalls: [FREE] }, { text: 'PNY had nothing loaded that I could unload. Other programs hold the rest.' }],
       roomReply: { offloaded: [], freeBeforeMib: 3072, freeAfterMib: 3072, totalMib: 16384, heldByOthersMib: 13312 },
     }, theme)
     await askAgent(page)
     await expect(ask(page)).toBeVisible({ timeout: 20_000 })
     await page.getByTestId('setting-change-accept').click()
-    await expect(page.getByText('LU had nothing loaded that I could unload. Other programs hold the rest.')).toBeVisible({ timeout: 20_000 })
+    await expect(page.getByText('PNY had nothing loaded that I could unload. Other programs hold the rest.')).toBeVisible({ timeout: 20_000 })
     await shot(page, '04-agent-nothing-to-unload', theme)
   })
 
@@ -124,12 +124,12 @@ for (const theme of ['dark', 'light'] as const) {
   // The sentence the engine start leaves when the model still does not fit
   // (vram_room.rs, room_sentence; engine.rs appends it to the fit advice).
   const NOTE_PC = 'This model is larger than the graphics card: 24 of 41 layers fit, the rest run on the processor, which is slower. '
-    + 'LU already unloaded Ollama and ComfyUI, which freed 6.8 GB. Other programs hold 4.0 GB of the graphics memory; closing a video, a game or a browser gives it back.'
+    + 'PNY already unloaded Ollama and ComfyUI, which freed 6.8 GB. Other programs hold 4.0 GB of the graphics memory; closing a video, a game or a browser gives it back.'
   const NOTE_MAC = 'This model needs about 21 GB and this Mac has 8.0 GB free right now, so macOS moves other programs to the disk while it runs and everything gets slower. '
-    + 'LU already unloaded ComfyUI, which freed 8.8 GB. The other programs on this Mac use 20 GB of its memory; closing some of them gives it back.'
+    + 'PNY already unloaded ComfyUI, which freed 8.8 GB. The other programs on this Mac use 20 GB of its memory; closing some of them gives it back.'
 
   for (const [name, note, platform] of [['pc', NOTE_PC, 'windows'], ['mac', NOTE_MAC, 'mac']] as const) {
-    test(`a model that still does not fit says what LU unloaded and what others hold (${name}, ${theme})`, async ({ page }) => {
+    test(`a model that still does not fit says what PNY unloaded and what others hold (${name}, ${theme})`, async ({ page }) => {
       await boot(page, { engineMemoryNote: note, platform }, theme)
       await page.getByRole('button', { name: 'Settings' }).click()
       await page.getByRole('button', { name: /AI Backends/i }).click()
@@ -142,7 +142,7 @@ for (const theme of ['dark', 'light'] as const) {
     })
   }
 
-  test(`an Ollama model that still runs partly on the CPU says what LU already did (${theme})`, async ({ page }) => {
+  test(`an Ollama model that still runs partly on the CPU says what PNY already did (${theme})`, async ({ page }) => {
     const MODEL = 'big-model:27b'
     const GB = 1024 * 1024 * 1024
     await boot(page, {
@@ -152,7 +152,7 @@ for (const theme of ['dark', 'light'] as const) {
       ollamaContextLength: 16384,
       ollamaPs: { [MODEL]: { size: 4 * GB, size_vram: 2 * GB } },
       firstChunkDelayMs: 60_000,
-      // 3 GB free, and the model needs about 5.2 GB: LU makes room first.
+      // 3 GB free, and the model needs about 5.2 GB: PNY makes room first.
       vramReading: { freeMib: 3000, totalMib: 16384, usedMib: 13384 },
       roomReply: { offloaded: ['comfyui'], freeBeforeMib: 3000, freeAfterMib: 4800, totalMib: 16384, heldByOthersMib: 11584 },
     }, theme)
@@ -165,7 +165,7 @@ for (const theme of ['dark', 'light'] as const) {
     await composer.press('Enter')
     // Room was made before the load, and Ollama itself stayed.
     await expect.poll(() => roomCalls(page), { timeout: 15_000 }).toEqual([{ includeComfyui: true, lmstudio: true, keep: ['ollama', 'voice'] }])
-    const hint = page.getByText(/LU already unloaded ComfyUI, which freed 1\.8 GB\. Other programs hold 11 GB of the graphics memory/)
+    const hint = page.getByText(/PNY already unloaded ComfyUI, which freed 1\.8 GB\. Other programs hold 11 GB of the graphics memory/)
     await expect(hint).toBeVisible({ timeout: 20_000 })
     await expect(hint).toContainText(/Only 2(\.0)? GB of big-model:27b's 4(\.0)? GB fit on your graphics card\./)
     await shot(page, '07-ollama-partly-on-the-cpu', theme)

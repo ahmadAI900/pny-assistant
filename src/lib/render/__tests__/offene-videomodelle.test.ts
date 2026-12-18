@@ -3,7 +3,7 @@
  *
  * Zur Laufzeit kommt der Katalog von /api/jobs/catalog; CLOUD_MODEL_SEED ist
  * die Liste, die ein Build ohne Netz zeigt. Sie hinkte dem Web hinterher
- * (Bericht lu-300/e2e/6-nachlauf/bauer-w-katalog.md, 13.09.2026).
+ * (Bericht pny-300/e2e/6-nachlauf/bauer-w-katalog.md, 13.09.2026).
  *
  * Gezaehlt wird hier, nicht getippt: offen ist jeder Endpunkt, dessen Id
  * `spicy` traegt. So kennzeichnet der Anbieter seine Routen, und genau so

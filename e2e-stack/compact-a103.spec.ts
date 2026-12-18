@@ -13,29 +13,29 @@ import { openNewChat } from '../e2e/support/ui'
  * threshold of the default send window (32K), so the run summarises its
  * older steps, and goes on. A second message then starts a new turn, whose
  * check at the start keeps a compaction in the conversation. Every summary
- * request and its answer are written to LU_A103_PROOF: tokens, characters,
+ * request and its answer are written to PNY_A103_PROOF: tokens, characters,
  * finish reason, reasoning.
  *
  * Needs a stack whose chat proxy reaches a real upstream; with the stand-in
  * the model is a local one and proves nothing about A103.
  *
- * LU_A103_FILES and LU_A103_THRESHOLD keep a run short: fewer files and a
+ * PNY_A103_FILES and PNY_A103_THRESHOLD keep a run short: fewer files and a
  * low threshold bring the compactions early.
  *
- * Run: LU_A103_MODEL='GLM 5\.3$' LU_A103_PROOF=<dir> \
+ * Run: PNY_A103_MODEL='GLM 5\.3$' PNY_A103_PROOF=<dir> \
  *      node scripts/create-chat-stack-probe.mjs <web repo> e2e-stack/compact-a103.spec.ts
  */
-const CLOUD = process.env.LU_STACK_CLOUD ?? ''
-const PROOF = process.env.LU_A103_PROOF ?? ''
-const MODEL = new RegExp(process.env.LU_A103_MODEL ?? '^GLM 5\\.3$')
-const LABEL = process.env.LU_A103_LABEL ?? 'run'
-const FILES = Number(process.env.LU_A103_FILES ?? 36)
+const CLOUD = process.env.PNY_STACK_CLOUD ?? ''
+const PROOF = process.env.PNY_A103_PROOF ?? ''
+const MODEL = new RegExp(process.env.PNY_A103_MODEL ?? '^GLM 5\\.3$')
+const LABEL = process.env.PNY_A103_LABEL ?? 'run'
+const FILES = Number(process.env.PNY_A103_FILES ?? 36)
 /** A fixed compaction threshold (0.3 to 0.95), so a short run compacts early. Unset: the app's own. */
-const THRESHOLD = process.env.LU_A103_THRESHOLD ? Number(process.env.LU_A103_THRESHOLD) : undefined
+const THRESHOLD = process.env.PNY_A103_THRESHOLD ? Number(process.env.PNY_A103_THRESHOLD) : undefined
 test.use({ actionTimeout: 60_000 })
 
 type Account = { email: string; password: string }
-const ACCOUNT = JSON.parse(process.env.LU_STACK_RELEASED ?? '{}') as Account
+const ACCOUNT = JSON.parse(process.env.PNY_STACK_RELEASED ?? '{}') as Account
 
 /** A large folder: modules of about 6,000 characters, each with one value that matters. */
 function folder(): Record<string, string> {
@@ -80,7 +80,7 @@ function readSse(text: string): Pick<Call, 'finish' | 'contentChars' | 'reasonin
 
 const stored = (page: Page) => page.evaluate(async () => {
   const raw: string | null = await new Promise((res) => {
-    const req = indexedDB.open('locally-uncensored-store', 1)
+    const req = indexedDB.open('pny-assistant-store', 1)
     req.onsuccess = () => {
       const r = req.result.transaction('kv', 'readonly').objectStore('kv').get('chat-conversations')
       r.onsuccess = () => res(typeof r.result === 'string' ? r.result : null)

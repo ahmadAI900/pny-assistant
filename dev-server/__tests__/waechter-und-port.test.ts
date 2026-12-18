@@ -29,11 +29,11 @@ const waechter = createLocalApiGuard(5399)
  */
 const DURCHGEREICHT = 599
 
-const csrf = { 'x-locally-uncensored': 'true' }
+const csrf = { 'x-pny-assistant': 'true' }
 const json = { 'Content-Type': 'application/json', ...csrf }
 
 describe('der CSRF-Header ist Pflicht', () => {
-  it('weist eine POST ohne x-locally-uncensored mit 403 ab', async () => {
+  it('weist eine POST ohne x-pny-assistant mit 403 ab', async () => {
     const res = await anfrage(waechter, {
       method: 'POST',
       url: '/fs-read',
@@ -246,7 +246,7 @@ describe('der Port ist ein Parameter, kein fest verdrahteter Wert', () => {
   // Der Beweis liegt dort, wo der Port wirkt: `server.port` in der
   // Build-Konfiguration. Vorher stand da `const DEV_PORT = 5273` und sonst
   // nichts — den Server ein zweites Mal zu starten hiess, die Datei zu ändern.
-  const vorher = process.env.LU_DEV_PORT
+  const vorher = process.env.PNY_DEV_PORT
 
   // The first load of vite.config.ts pulls in the whole build tooling. On a
   // loaded machine that took longer than the five seconds the first test has
@@ -257,14 +257,14 @@ describe('der Port ist ein Parameter, kein fest verdrahteter Wert', () => {
   }, 120_000)
 
   afterEach(() => {
-    if (vorher === undefined) delete process.env.LU_DEV_PORT
-    else process.env.LU_DEV_PORT = vorher
+    if (vorher === undefined) delete process.env.PNY_DEV_PORT
+    else process.env.PNY_DEV_PORT = vorher
   })
 
-  /** Lädt vite.config.ts frisch, mit dem gesetzten (oder fehlenden) LU_DEV_PORT. */
+  /** Lädt vite.config.ts frisch, mit dem gesetzten (oder fehlenden) PNY_DEV_PORT. */
   async function portAusKonfiguration(wert: string | undefined): Promise<number | undefined> {
-    if (wert === undefined) delete process.env.LU_DEV_PORT
-    else process.env.LU_DEV_PORT = wert
+    if (wert === undefined) delete process.env.PNY_DEV_PORT
+    else process.env.PNY_DEV_PORT = wert
     // `resetModules` leert die Modul-Registrierung, damit vite.config.ts beim
     // nächsten `import` WIRKLICH neu ausgewertet wird — sonst käme dreimal
     // dasselbe zwischengespeicherte Objekt zurück und der Test wäre grün,
@@ -275,11 +275,11 @@ describe('der Port ist ein Parameter, kein fest verdrahteter Wert', () => {
     return konfiguration.server?.port
   }
 
-  it('bleibt ohne LU_DEV_PORT bei 5273 — tauri.conf.json und playwright.config.ts nennen die Zahl', async () => {
+  it('bleibt ohne PNY_DEV_PORT bei 5273 — tauri.conf.json und playwright.config.ts nennen die Zahl', async () => {
     expect(await portAusKonfiguration(undefined)).toBe(5273)
   })
 
-  it('folgt LU_DEV_PORT', async () => {
+  it('folgt PNY_DEV_PORT', async () => {
     expect(await portAusKonfiguration('5399')).toBe(5399)
   })
 

@@ -14,7 +14,7 @@
  *
  * The sections are found by the fences their own renderers write:
  *   - project files: lib/project-instructions.ts (AGENTS.md, CLAUDE.md) and
- *     lib/lurules.ts (.lurules)
+ *     lib/pnyrules.ts (.pnyrules)
  *   - memory: lib/turn-context.ts MEMORY_PREAMBLE plus the
  *     <remembered_context> block from stores/memoryStore.ts
  * Reading the fences instead of asking the loops for each piece keeps the
@@ -73,7 +73,7 @@ export interface BreakdownMessage {
 // ── Sections inside one text ───────────────────────────────────────────
 
 const PROJECT_FILE_FENCE = /\n?─── Project instructions from ([^\n]+?) ───[\s\S]*?─── end \1 ───\n?/g
-const LURULES_FENCE = /\n?─── Project rules from \.lurules[\s\S]*?─── end \.lurules ─*\n?/g
+const PNYRULES_FENCE = /\n?─── Project rules from \.pnyrules[\s\S]*?─── end \.pnyrules ─*\n?/g
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const MEMORY_FENCE = new RegExp(
   `(?:\\n\\n)?${escapeRe(MEMORY_PREAMBLE)}\\s*(?:<remembered_context>[\\s\\S]*?</remembered_context>|[^\\n]*(?:\\n(?!\\n)[^\\n]*)*)`,
@@ -92,7 +92,7 @@ export function splitSections(text: string): SplitText {
   let memory = ''
   let rest = text
   rest = rest.replace(PROJECT_FILE_FENCE, (m) => { projectFiles += m; return '' })
-  rest = rest.replace(LURULES_FENCE, (m) => { projectFiles += m; return '' })
+  rest = rest.replace(PNYRULES_FENCE, (m) => { projectFiles += m; return '' })
   rest = rest.replace(MEMORY_FENCE, (m) => { memory += m; return '' })
   return { projectFiles, memory, rest }
 }
@@ -279,7 +279,7 @@ export interface SmallWindowInput {
 
 export interface SmallWindowNote {
   window: number
-  /** The window the action sets, or null when LU cannot set one. */
+  /** The window the action sets, or null when PNY cannot set one. */
   fix: number | null
   text: string
   /** Second line when there is no action. */
@@ -290,9 +290,9 @@ export interface SmallWindowNote {
  * The calm note for a local model whose agent window is small.
  *
  * Cloud models are never warned: their window is the model's and fixed, and
- * the send window there is a cost choice, not a memory problem LU can solve.
- * A server LU does not start (custom) gets the note without an action,
- * because LU cannot change that server's window. A model whose own maximum
+ * the send window there is a cost choice, not a memory problem PNY can solve.
+ * A server PNY does not start (custom) gets the note without an action,
+ * because PNY cannot change that server's window. A model whose own maximum
  * is below 32K gets the note without the action too.
  */
 export function smallWindowNote(i: SmallWindowInput): SmallWindowNote | null {

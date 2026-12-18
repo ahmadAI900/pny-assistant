@@ -17,21 +17,21 @@ import { mobileTestMatch } from './e2e/mobile/filter'
  */
 // Several worktrees on one machine: the fixed port plus reuseExistingServer made
 // a run test the dev server of ANOTHER worktree (two red tests on 03.10.2026 that
-// pass on their own server). LU_E2E_PORT gives a run its own server on its own
+// pass on their own server). PNY_E2E_PORT gives a run its own server on its own
 // port, and such a run never adopts a server that is already there.
-const ownPort = Number(process.env.LU_E2E_PORT) || 0
+const ownPort = Number(process.env.PNY_E2E_PORT) || 0
 const port = ownPort || 5273
 const origin = `http://localhost:${port}`
 
 // The mobile shell is only in a bundle that names the phone
-// (VITE_LU_BUILD_TARGET=mobile, src/main.tsx). The desktop projects keep the
+// (VITE_PNY_BUILD_TARGET=mobile, src/main.tsx). The desktop projects keep the
 // server they always had, without the variable, so they test the pure desktop
 // bundle. The project `mobile` gets a server of its own with the variable, on
-// the next port (LU_E2E_MOBILE_PORT picks another one). It is never adopted
+// the next port (PNY_E2E_MOBILE_PORT picks another one). It is never adopted
 // from somebody else: only a server this run started is known to carry the
 // variable. It is started unless the command line picks projects and `mobile`
 // is not among them.
-const mobilePort = Number(process.env.LU_E2E_MOBILE_PORT) || port + 1
+const mobilePort = Number(process.env.PNY_E2E_MOBILE_PORT) || port + 1
 const mobileOrigin = `http://localhost:${mobilePort}`
 const pickedProjects = process.argv.flatMap((arg, i, all) =>
   arg.startsWith('--project=') ? [arg.slice('--project='.length)] : arg === '--project' && all[i + 1] ? [all[i + 1]] : [],
@@ -64,13 +64,13 @@ export default defineConfig({
     // the developer switch `?mobile=1` in every address (e2e/mobile/support.ts).
     // The second size (320x568) is set per describe block in the specs.
     //
-    // One strand only: LU_E2E_ONLY=agent (or agent,chat) picks the files by
+    // One strand only: PNY_E2E_ONLY=agent (or agent,chat) picks the files by
     // their own name. The filter on the command line (`playwright test agent`)
     // is matched against the whole path of a file, and in a worktree called
     // s-agent or r2-agent every file has "agent" in its path.
     {
       name: 'mobile',
-      testMatch: mobileTestMatch(process.env.LU_E2E_ONLY),
+      testMatch: mobileTestMatch(process.env.PNY_E2E_ONLY),
       use: {
         ...devices['Desktop Chrome'],
         baseURL: mobileOrigin,
@@ -99,7 +99,7 @@ export default defineConfig({
       ? [
           {
             command: `npx vite --port ${mobilePort} --strictPort`,
-            env: { VITE_LU_BUILD_TARGET: 'mobile' },
+            env: { VITE_PNY_BUILD_TARGET: 'mobile' },
             url: mobileOrigin,
             reuseExistingServer: false,
             timeout: 120_000,

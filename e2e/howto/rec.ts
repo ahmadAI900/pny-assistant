@@ -6,7 +6,7 @@ import { routeCloud, seedOnboardingDone, signInViaGate, cloudSwitch, type CloudS
 /**
  * Records one how-to from the running UI: it performs the real clicks and
  * keystrokes, photographs every state, and writes a timeline the video player
- * (LU-HowTo/videos/_template) turns into the film. Nothing is drawn by hand
+ * (PNY-HowTo/videos/_template) turns into the film. Nothing is drawn by hand
  * except the cursor.
  *
  * The clock is the film's clock, not the wall clock: every action advances it
@@ -22,7 +22,7 @@ type Op =
   | { kind: 'click'; t: number; x: number; y: number }
   | { kind: 'cam'; t: number; dur: number; cx: number; cy: number; scale: number }
 
-export const HOWTO_OUT = process.env.LU_HOWTO_OUT
+export const HOWTO_OUT = process.env.PNY_HOWTO_OUT
 
 export class Rec {
   t = 0
@@ -202,7 +202,7 @@ export class Rec {
     const timeline = { id: this.id, title: this.title, w: size.width, h: size.height, duration, ops: this.ops }
     const dir = `${HOWTO_OUT}/${this.id}`
     mkdirSync(`${dir}/js`, { recursive: true })
-    writeFileSync(`${dir}/js/timeline.js`, `// Written by the recorder (lu-howto-wt/e2e/howto). Do not edit by hand.\nwindow.TL = ${JSON.stringify(timeline)};\n`)
+    writeFileSync(`${dir}/js/timeline.js`, `// Written by the recorder (pny-howto-wt/e2e/howto). Do not edit by hand.\nwindow.TL = ${JSON.stringify(timeline)};\n`)
     writeFileSync(`${dir}/steps.json`, JSON.stringify({ id: this.id, title: this.title, duration, steps: this.scenes }, null, 2) + '\n')
   }
 }

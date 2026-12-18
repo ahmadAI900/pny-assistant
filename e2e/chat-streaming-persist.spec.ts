@@ -132,7 +132,7 @@ test('a streamed answer renders live, lands in full, and survives a reload', asy
   // carries the COMPLETE answer, not a truncated prefix.
   const persisted = await page.evaluate(async () => {
     const raw: string | null = await new Promise((res) => {
-      const req = indexedDB.open('locally-uncensored-store', 1)
+      const req = indexedDB.open('pny-assistant-store', 1)
       req.onsuccess = () => {
         const tx = req.result.transaction('kv', 'readonly')
         const r = tx.objectStore('kv').get('chat-conversations')

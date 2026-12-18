@@ -406,7 +406,7 @@ describe('memoryStore', () => {
   // single Import button only opened the .md picker, so JSON import was dead;
   // importFromJSON also accepted ONLY {entries:[...]} and reported nothing.
   describe('import (tolerant shapes + count)', () => {
-    it("imports LU's own {entries:[...]} export and returns the count", () => {
+    it("imports PNY's own {entries:[...]} export and returns the count", () => {
       const n = useMemoryStore.getState().importFromJSON(JSON.stringify({ entries: [
         { type: 'user', title: 'A', content: 'alpha' },
         { type: 'project', title: 'B', content: 'beta' },

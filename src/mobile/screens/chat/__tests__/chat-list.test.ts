@@ -13,7 +13,7 @@ function chat(id: string, title: string, messages: Message[], extra: Partial<Con
 
 describe('phoneChats', () => {
   it('keeps plain chats, newest first, and leaves remote and agent modes out', () => {
-    const list = [chat('a', 'A', [], { updatedAt: 1 }), chat('b', 'B', [], { updatedAt: 5 }), chat('c', 'C', [], { updatedAt: 3, mode: 'codex' as Conversation['mode'] }), chat('d', 'D', [], { updatedAt: 2, mode: 'lu' as Conversation['mode'] })]
+    const list = [chat('a', 'A', [], { updatedAt: 1 }), chat('b', 'B', [], { updatedAt: 5 }), chat('c', 'C', [], { updatedAt: 3, mode: 'codex' as Conversation['mode'] }), chat('d', 'D', [], { updatedAt: 2, mode: 'pny' as Conversation['mode'] })]
     expect(phoneChats(list).map((c) => c.id)).toEqual(['b', 'd', 'a'])
   })
 })

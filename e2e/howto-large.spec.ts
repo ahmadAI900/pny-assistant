@@ -8,7 +8,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
  * dialog sheet it sits on is opaque white in the light theme. The films come
  * from lu-labs.ai; here a local clip stands in for them.
  */
-const SHOTS = process.env.LU_SHOTS_DIR
+const SHOTS = process.env.PNY_SHOTS_DIR
 const CLIP = readFileSync(new URL('../docs/assets/home/katana.mp4', import.meta.url))
 
 test('the How-it-works film can be enlarged to the window (light theme)', async ({ page }) => {
@@ -45,8 +45,8 @@ test('the How-it-works film can be enlarged to the window (light theme)', async 
   expect(box!.width).toBeGreaterThan(1000)
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/C26-2-vergroessert-hell.png` })
 
-  // C25: the sheet under the big film is .lu-dialog, opaque white in light.
-  const bg = await page.locator('.lu-dialog').first().evaluate((el) => getComputedStyle(el).backgroundColor)
+  // C25: the sheet under the big film is .pny-dialog, opaque white in light.
+  const bg = await page.locator('.pny-dialog').first().evaluate((el) => getComputedStyle(el).backgroundColor)
   expect(bg).toBe('rgb(255, 255, 255)')
 
   await page.keyboard.press('Escape')

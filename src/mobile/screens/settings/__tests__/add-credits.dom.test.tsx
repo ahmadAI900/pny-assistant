@@ -3,7 +3,7 @@
  * The sheet "Add credits" and the three buttons that lead to it (round 17,
  * store switch `purchase: 'in-app'`, iOS only, in no preset).
  *
- * The store is played by a bridge (the plugin lu-native as Iap.swift
+ * The store is played by a bridge (the plugin pny-native as Iap.swift
  * answers), the account server by `fetch`. Nothing is bought and nothing
  * leaves the machine.
  *
@@ -38,7 +38,7 @@ import { useCloudAuthStore } from '../../../../stores/cloudAuthStore'
 import { __resetIapForTests, iapAccountToken, iapOffered, iapOfferedToAccount, resumeIapPurchases, startIap, useIapStore } from '../../../lib/iap'
 import { SheetContext } from '../../../nav/context'
 import type { SheetEntry } from '../../../nav/types'
-import { __setBridgeForTests, type LuNativeBridge } from '../../../platform/bridge'
+import { __setBridgeForTests, type PnyNativeBridge } from '../../../platform/bridge'
 import { __setIapConfigForTests } from '../../../platform/iap-server'
 import { STORE_PRESETS, setPurchaseForTests, setStorePresetForTests, type StorePolicy, type StorePreset } from '../../../policy'
 import CreditsSheet from '../../../resilience/CreditsSheet'
@@ -68,7 +68,7 @@ function signedIn(id: string = ACCOUNT): void {
 }
 
 interface Store {
-  bridge: LuNativeBridge
+  bridge: PnyNativeBridge
   log: string[]
   open: Array<{ transactionId: string; productId?: string; transaction: string }>
   sheet: Array<'success' | 'userCancelled' | 'pending' | string>
@@ -354,7 +354,7 @@ describe('the sheet', () => {
     const sheet = await openSheet()
     const text = sheet.textContent ?? ''
     expect(sheet.querySelectorAll('a[href]')).toHaveLength(0)
-    expect(text).not.toMatch(/lu-labs|website|https?:|www\./i)
+    expect(text).not.toMatch(/pny-labs|website|https?:|www\./i)
     // The only prices on screen are the two texts of the store.
     expect(text.replace(/STORE-PRICE-[AB]/g, '')).not.toMatch(/[$€£]|\b\d+[.,]\d{2}\b|\busd\b|\beur\b/i)
   })
@@ -555,7 +555,7 @@ describe('the words', () => {
     for (const value of Object.values(T)) texts.push(typeof value === 'function' ? value('Sample', 'Sample') : value)
     for (const text of texts) {
       expect(text, text).not.toMatch(/[‒-―]/)
-      expect(text, text).not.toMatch(/lu-labs|website|https?:|www\.|browser/i)
+      expect(text, text).not.toMatch(/pny-labs|website|https?:|www\.|browser/i)
       expect(text, text).not.toMatch(/[$€£]\s?\d|\b\d+[.,]\d{2}\b/)
     }
     expect(T.late).toBe('Your purchase went through. Adding the credits is taking longer than usual. We will keep trying.')

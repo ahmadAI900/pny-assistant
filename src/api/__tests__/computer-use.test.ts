@@ -25,7 +25,7 @@ const rust = {
   missing: [] as string[],
   /** The system cannot read what a click would press: no autonomy. */
   noTree: false,
-  /** Where LU's own panel is, as [left, top, right, bottom] on the grid. Null: no panel. */
+  /** Where PNY's own panel is, as [left, top, right, bottom] on the grid. Null: no panel. */
   panel: null as null | number[],
   /** The fingerprint of the picture, or a function of the frame number. Null: none, as in a build before it. */
   look: null as null | string | ((frame: number) => string),
@@ -57,7 +57,7 @@ async function fakeBackend(cmd: string, args: Record<string, unknown> = {}): Pro
       return { ok: true, allowed: args.allow === true }
     case 'computer_session_begin':
       if (rust.missing.includes('accessibility')) {
-        return refusal('unavailable', 'LU needs the Accessibility permission to control the mouse and keyboard. Grant it in System Settings under Privacy and Security, Accessibility, then try again.', { permission: 'accessibility' })
+        return refusal('unavailable', 'PNY needs the Accessibility permission to control the mouse and keyboard. Grant it in System Settings under Privacy and Security, Accessibility, then try again.', { permission: 'accessibility' })
       }
       rust.nextSession += 1
       rust.session = { id: `s${rust.nextSession}`, chatId: String((args.options as { chatId?: string })?.chatId), autonomous: (args.options as { autonomous?: boolean })?.autonomous === true, allowed: [], stopped: null, frameId: null }
@@ -98,7 +98,7 @@ async function fakeBackend(cmd: string, args: Record<string, unknown> = {}): Pro
       if (!s) return refusal('no_session', 'There is no computer control session. Start one first.')
       if (s.stopped) return refusal('stopped', 'The user stopped computer control. Do not continue. Tell the user what was done so far.')
       if (rust.missing.includes('screen_recording')) {
-        return refusal('unavailable', 'LU needs the Screen Recording permission to see the screen. Grant it in System Settings under Privacy and Security, Screen Recording, then restart LU.', { permission: 'screen_recording' })
+        return refusal('unavailable', 'PNY needs the Screen Recording permission to see the screen. Grant it in System Settings under Privacy and Security, Screen Recording, then restart PNY.', { permission: 'screen_recording' })
       }
       if (rust.passwordFocused) return refusal('password_field', 'A password field has the focus, so the screenshot is withheld. Ask the user to type the password themselves and to say when they are done.')
       rust.frames += 1
@@ -121,13 +121,13 @@ async function fakeBackend(cmd: string, args: Record<string, unknown> = {}): Pro
       if (rust.panel && x !== undefined && y !== undefined && x >= rust.panel[0] && x <= rust.panel[2] && y >= rust.panel[1] && y <= rust.panel[3]) {
         // As Rust does it: nothing runs, the panel steps down, and the answer says where it went.
         rust.panel = PANEL_BOTTOM_RIGHT
-        return refusal('covered', "LU's own panel was over that spot, so this step did not run. The panel has moved to another corner and the spot is free now.", { corner: 'bottom_right' })
+        return refusal('covered', "PNY's own panel was over that spot, so this step did not run. The panel has moved to another corner and the spot is free now.", { corner: 'bottom_right' })
       }
       if (request.action.type === 'wait') return { ok: true, performed: 'Waited 5 ms.', app: null, windowTitle: null }
       if (rust.frontMoved) return refusal('stale_frame', 'Another window came to the front just before the action. Take a new screenshot first.')
       if (rust.blocked) return refusal('blocked', 'Terminals and shells are always off limits for computer control.', { app: rust.app })
       const grant = s.allowed.find((g) => g.key === rust.app.key)
-      if (!grant) return refusal('needs_approval', 'The user has not allowed LU to control Notepad in this session.', { app: rust.app })
+      if (!grant) return refusal('needs_approval', 'The user has not allowed PNY to control Notepad in this session.', { app: rust.app })
       if (!request.confirmed) {
         if (!s.autonomous) return refusal('needs_confirmation', 'This session is supervised. The user confirms each action.', { app: rust.app })
         if (rust.sensitive) return refusal('needs_confirmation', 'The click target "Send" contains "send", which usually sends something. It needs your confirmation.', { app: rust.app, sensitive: true })
@@ -139,7 +139,7 @@ async function fakeBackend(cmd: string, args: Record<string, unknown> = {}): Pro
     case 'computer_tree':
       if (!s) return refusal('no_session', 'There is no computer control session. Start one first.')
       if (s.frameId === null) return refusal('stale_frame', 'There is no screenshot yet. Take a new screenshot first.')
-      if (!s.allowed.some((g) => g.key === rust.app.key)) return refusal('needs_approval', 'The user has not allowed LU to control Notepad in this session.', { app: rust.app })
+      if (!s.allowed.some((g) => g.key === rust.app.key)) return refusal('needs_approval', 'The user has not allowed PNY to control Notepad in this session.', { app: rust.app })
       return {
         ok: true, window: frontWindow(), dropped: 2, passwordFocused: false, warnings: rust.treeWarnings,
         nodes: rust.nodes ?? [{ depth: 1, role: 'Button', name: 'Save', rect: [500, 500, 600, 560], enabled: true }, { depth: 2, role: 'Edit', name: 'Body', rect: [0, 0, 1000, 400], enabled: false, focused: true }],
@@ -378,7 +378,7 @@ describe('a permission macOS has not granted yet', () => {
     expect(commands().filter((c) => c === 'computer_session_begin')).toHaveLength(2)
     expect(result).toMatch(/^Screenshot /)
     expect(useComputerStore.getState().session).not.toBeNull()
-    // LU's window came forward for the question.
+    // PNY's window came forward for the question.
     expect(commands()).toContain('computer_request_attention')
   })
 
@@ -396,7 +396,7 @@ describe('a permission macOS has not granted yet', () => {
     const q = grantWhenAsked(false)
     const result = await executeComputerUse({ action: 'click', x: 500, y: 300 }, run('r1'))
     q.unsubscribe()
-    expect(result).toBe('Error: LU needs the Accessibility permission to control the mouse and keyboard. Grant it in System Settings under Privacy and Security, Accessibility, then try again.')
+    expect(result).toBe('Error: PNY needs the Accessibility permission to control the mouse and keyboard. Grant it in System Settings under Privacy and Security, Accessibility, then try again.')
     expect(commands().filter((c) => c === 'computer_session_begin')).toHaveLength(1)
     expect(rust.fired).toHaveLength(0)
     expect(useComputerStore.getState().session).toBeNull()
@@ -417,7 +417,7 @@ describe('a permission macOS has not granted yet', () => {
     const result = await executeComputerUse({ action: 'screenshot' }, run('r1'))
     unsubscribe()
     expect(seen).toHaveLength(1)
-    expect(result).toMatch(/Screen Recording permission.*restart LU/)
+    expect(result).toMatch(/Screen Recording permission.*restart PNY/)
   })
 
   it('an aborted run closes the question as "no"', async () => {
@@ -449,7 +449,7 @@ describe('the question per app', () => {
     expect(rust.fired).toHaveLength(1)
     expect(rust.calls.find((c) => c.cmd === 'computer_session_allow_app')?.args).toMatchObject({ appKey: 'notepad.exe', scope: 'session' })
     expect(result).toMatch(/In front: Notepad\./)
-    // LU's window came forward for each question.
+    // PNY's window came forward for each question.
     expect(commands().filter((c) => c === 'computer_request_attention')).toHaveLength(2)
   })
 
@@ -457,7 +457,7 @@ describe('the question per app', () => {
     const q = answerWith(['deny'])
     const result = await executeComputerUse({ action: 'type', text: 'hi' }, run('r1'))
     q.unsubscribe()
-    expect(result).toMatch(/^Error: The user did not allow LU to control Notepad\. Do not try again/)
+    expect(result).toMatch(/^Error: The user did not allow PNY to control Notepad\. Do not try again/)
     expect(rust.fired).toEqual([])
     expect(commands()).not.toContain('computer_session_allow_app')
   })
@@ -549,9 +549,9 @@ describe('supervised by default, autonomy per session', () => {
     ])
   })
 
-  it('typing without a screenshot goes back to the window that was in front when LU asked', async () => {
+  it('typing without a screenshot goes back to the window that was in front when PNY asked', async () => {
     // Found in the real Windows build: "type" needs no screenshot. After the
-    // question LU's own window was in front and the keys were refused there,
+    // question PNY's own window was in front and the keys were refused there,
     // or they went to the window of an older screenshot.
     const q = answerWith(['session', true])
     await executeComputerUse({ action: 'type', text: 'hello' }, run('r1'))
@@ -898,25 +898,25 @@ describe('what the model gets back', () => {
     const q = answerWith(['deny'])
     const result = await executeComputerUse({ action: 'read_tree' }, run('r1'))
     q.unsubscribe()
-    expect(result).toMatch(/did not allow LU to control Notepad/)
+    expect(result).toMatch(/did not allow PNY to control Notepad/)
   })
 })
 
-describe("LU's own panel in the way", () => {
+describe("PNY's own panel in the way", () => {
   it('the model is told which part of the picture the panel hides, and how to get at what is under it', async () => {
     rust.panel = PANEL_TOP_RIGHT
     useComputerStore.setState({ surface: 'panel' })
     const result = await executeComputerUse({ action: 'screenshot' }, run('r1'))
-    expect(result).toContain("The black area from 796, 11 to 994, 456 is LU's own panel")
+    expect(result).toContain("The black area from 796, 11 to 994, 456 is PNY's own panel")
     expect(result).toContain('click where it should be')
     // The panel is the only black area here: the line about other windows is not needed.
     expect(result).not.toContain('Black areas are windows that are off limits')
   })
 
-  it('says nothing about a panel where LU is an ordinary window', async () => {
+  it('says nothing about a panel where PNY is an ordinary window', async () => {
     rust.panel = PANEL_TOP_RIGHT
     const result = await executeComputerUse({ action: 'screenshot' }, run('r1'))
-    expect(result).not.toContain("LU's own panel")
+    expect(result).not.toContain("PNY's own panel")
     expect(result).toContain('Black areas are windows that are off limits')
   })
 
@@ -932,7 +932,7 @@ describe("LU's own panel in the way", () => {
     expect(rust.fired).toEqual([])
     expect(step.again).toBe(true)
     expect(step.end).toBeNull()
-    expect(step.text).toMatch(/^Error: LU's own panel was over that spot, so this step did not run\. The panel has moved to another corner and the spot is free now\. Decide again from this new look\.\nScreenshot /)
+    expect(step.text).toMatch(/^Error: PNY's own panel was over that spot, so this step did not run\. The panel has moved to another corner and the spot is free now\. Decide again from this new look\.\nScreenshot /)
     // The new look names the new place of the panel: the old one is free in it.
     expect(step.text).toContain('The black area from 796, 544 to 994, 989')
     expect(frameIdInResult(step.text)).toBe(2)
@@ -976,7 +976,7 @@ describe('steps that change nothing', () => {
     await executeComputerUse({ action: 'click', x: 100, y: 100 }, run('r1'))
     q.unsubscribe()
   }
-  /** Answer the pause LU went into by itself, once it is on screen. */
+  /** Answer the pause PNY went into by itself, once it is on screen. */
   const answerPause = (go: boolean, note?: string) => {
     const seen: (string | null)[] = []
     const unsubscribe = useComputerStore.subscribe((state, before) => {
@@ -1003,9 +1003,9 @@ describe('steps that change nothing', () => {
     expect(results.slice(0, 3).join()).not.toMatch(/Standstill/)
     expect(results[3]).toMatch(/Standstill: the last 3 steps changed nothing on the screen\. Do not repeat them\. Try a different way/)
     expect(STANDSTILL_TELL_AT).toBe(3)
-    expect(pause.seen).toEqual([`The last ${STANDSTILL_PAUSE_AT} steps changed nothing on the screen. LU paused so it does not go in circles.`])
+    expect(pause.seen).toEqual([`The last ${STANDSTILL_PAUSE_AT} steps changed nothing on the screen. PNY paused so it does not go in circles.`])
     expect(rust.calls.some((c) => c.cmd === 'computer_pause')).toBe(true)
-    expect(results[6]).toMatch(/LU paused the task: The last 6 steps changed nothing on the screen\. The user let LU continue\. The user added this instruction: "click the Count button"\. Follow it\./)
+    expect(results[6]).toMatch(/PNY paused the task: The last 6 steps changed nothing on the screen\. The user let PNY continue\. The user added this instruction: "click the Count button"\. Follow it\./)
     expect(useComputerStore.getState().paused).toBe(false)
     expect(useComputerStore.getState().pauseWhy).toBeNull()
     // The count starts again after the answer.
@@ -1036,7 +1036,7 @@ describe('steps that change nothing', () => {
     for (let i = 0; i < STANDSTILL_PAUSE_AT; i++) last = await executeComputerUse({ action: 'click', x: 300, y: 300 }, run('r1'))
     pause.unsubscribe()
     expect(pause.seen[0]).toMatch(/^The last 6 steps changed nothing on the screen\. Last reason: Another window came to the front/)
-    expect(last).toMatch(/^Error: LU paused the task: .* Do not continue\. Tell the user what was done so far\.$/)
+    expect(last).toMatch(/^Error: PNY paused the task: .* Do not continue\. Tell the user what was done so far\.$/)
     expect(useComputerStore.getState().stopped).not.toBeNull()
   })
 

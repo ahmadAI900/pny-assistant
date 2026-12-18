@@ -1,7 +1,7 @@
 /**
  * "Remember this" in a chat (acceptance on Android with 8 GB, B8).
  *
- * The Memory page says "LU remembers what you tell it to keep". In the chat
+ * The Memory page says "PNY remembers what you tell it to keep". In the chat
  * that was not true: "Please remember this about me: my dog is called Pixel
  * and I live in Tromso." got "I have noted that" from the model, and the
  * Memory page stayed empty. There is no memory tool a model could call, and
@@ -27,7 +27,7 @@ import { memoryFields } from './memory-logic'
 /** Longer than this is a text to work on, not a fact to keep. */
 export const FACT_MAX = 500
 
-const LEAD = String.raw`(?:(?:hey|hi|ok|okay|so|and|also|now|lu)[,!. ]+)?(?:(?:please|pls|kindly)[, ]+)?(?:(?:can|could|would|will) you (?:please |kindly )?)?`
+const LEAD = String.raw`(?:(?:hey|hi|ok|okay|so|and|also|now|pny)[,!. ]+)?(?:(?:please|pls|kindly)[, ]+)?(?:(?:can|could|would|will) you (?:please |kindly )?)?`
 const VERB = String.raw`(?:remember|memori[sz]e|keep in mind|make a note|take note|do not forget|don'?t forget)`
 /** "note" and "save" are everyday words: they only count with something that says what for. */
 const WEAK_VERB = String.raw`(?:note|save)`

@@ -67,7 +67,7 @@ describe('the words of the line', () => {
     expect(stripLine(two, [], NOW)).toBe('2 watchers · next 13:00')
     expect(stripLine([watcher({ running_since: NOW })], [], NOW)).toBe('running · Prices')
     expect(stripLine([watcher({ paused: true })], [], NOW)).toBe('Prices · paused')
-    expect(stripLine([], [{ id: 'x', name: 'News', was_next: null }], NOW)).toBe('News ended when LU quit')
+    expect(stripLine([], [{ id: 'x', name: 'News', was_next: null }], NOW)).toBe('News ended when PNY quit')
     expect(rowState(watcher({ paused: true }), NOW)).toBe('paused · not run yet')
   })
 })

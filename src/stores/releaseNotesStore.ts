@@ -30,7 +30,7 @@ export const useReleaseNotesStore = create<ReleaseNotesState>()(
       reopen: () => set({ reopened: true }),
     }),
     {
-      name: 'lu_release_notes',
+      name: 'pny_release_notes',
       storage: safeJSONStorage(),
       partialize: (s) => ({ lastNotesVersion: s.lastNotesVersion }),
     },

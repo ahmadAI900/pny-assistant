@@ -94,7 +94,7 @@ interface CaptureHandle {
   stop(): void
 }
 
-const CAPTURE_PROCESSOR = 'lu-voice-capture'
+const CAPTURE_PROCESSOR = 'pny-voice-capture'
 /** How often held microphone audio is passed on while a session catches up. */
 const HELD_STEP_MS = 20
 
@@ -104,7 +104,7 @@ function workletModuleUrl(): string {
   return new URL('voice/capture-worklet.js', document.baseURI).href
 }
 
-export class LuVoiceMediaManager {
+export class PnyVoiceMediaManager {
   private readonly inputRate: number
   private readonly outputRate: number
   private readonly chunkSamples: number

@@ -89,7 +89,7 @@ export function RewindHere({ conversationId, message }: Props) {
         <div
           role="dialog"
           aria-label="Rewind to before this message"
-          className="absolute right-0 top-full mt-1 z-30 w-72 max-w-[calc(100vw-2rem)] rounded-lg lu-elevated p-3 text-left"
+          className="absolute right-0 top-full mt-1 z-30 w-72 max-w-[calc(100vw-2rem)] rounded-lg pny-elevated p-3 text-left"
         >
           <div className="t-body font-medium text-gray-800 dark:text-gray-100">Rewind to before this message?</div>
           <ul className="mt-1.5 space-y-0.5 max-h-32 overflow-auto">
@@ -116,7 +116,7 @@ export function RewindHere({ conversationId, message }: Props) {
               autoFocus
               disabled={working}
               onClick={() => void go(true)}
-              className="lu-control lu-primary px-3 t-control font-medium"
+              className="pny-control pny-primary px-3 t-control font-medium"
             >
               Files and chat
             </button>
@@ -124,14 +124,14 @@ export function RewindHere({ conversationId, message }: Props) {
               type="button"
               disabled={working}
               onClick={() => void go(false)}
-              className="lu-control px-3 t-control text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors"
+              className="pny-control px-3 t-control text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors"
             >
               Only the files
             </button>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="lu-control px-2 t-control text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors"
+              className="pny-control px-2 t-control text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors"
             >
               Cancel
             </button>

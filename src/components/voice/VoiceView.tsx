@@ -29,7 +29,7 @@ export function VoiceView() {
         {ready
           ? <VoiceControls onOpenSettings={() => setSettingsOpen(true)} />
           : (
-            <button type="button" className="lu-control lu-control--icon" onClick={() => setSettingsOpen(true)} aria-label="Voice settings" title="Voice settings">
+            <button type="button" className="pny-control pny-control--icon" onClick={() => setSettingsOpen(true)} aria-label="Voice settings" title="Voice settings">
               <Settings2 size={12} />
             </button>
           )}

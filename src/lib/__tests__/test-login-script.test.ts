@@ -63,8 +63,8 @@ function runScript(prog: string, port: number, via: 'key' | 'pat' = 'key') {
     const base = `http://127.0.0.1:${port}`
     const child = spawn('bash', [SCRIPT, prog], {
       env: {
-        ...process.env, LU_TEST_LOGIN_EMAIL: 'test@example.com', LU_SUPABASE_URL: base, LU_SUPABASE_REF: REF, LU_SUPABASE_MGMT_URL: base,
-        ...(via === 'key' ? { LU_TEST_LOGIN_KEY_FD3: '1' } : { LU_TEST_LOGIN_PAT_FD3: '1' }),
+        ...process.env, PNY_TEST_LOGIN_EMAIL: 'test@example.com', PNY_SUPABASE_URL: base, PNY_SUPABASE_REF: REF, PNY_SUPABASE_MGMT_URL: base,
+        ...(via === 'key' ? { PNY_TEST_LOGIN_KEY_FD3: '1' } : { PNY_TEST_LOGIN_PAT_FD3: '1' }),
       },
       stdio: ['ignore', 'pipe', 'pipe', 'pipe'],
     })
@@ -85,7 +85,7 @@ describe('scripts/testbau/test-login.sh', () => {
   it('pipes the token into the app and prints none of it', async () => {
     const seen: Seen = {}
     const port = await adminApi(seen, { action_link: LINK, properties: { hashed_token: TOKEN, action_link: LINK } })
-    const dir = mkdtempSync(join(tmpdir(), 'lu-tls-'))
+    const dir = mkdtempSync(join(tmpdir(), 'pny-tls-'))
     const { code, out } = await runScript(standInApp(dir), port)
     expect(code).toBe(0)
     await waitFor(join(dir, 'stdin'))
@@ -102,7 +102,7 @@ describe('scripts/testbau/test-login.sh', () => {
   it('the Cloud-Pflege way: the PAT fetches the service key from the management API, nothing printed', async () => {
     const seen: Seen = {}
     const port = await adminApi(seen, { properties: { hashed_token: TOKEN, action_link: LINK } })
-    const dir = mkdtempSync(join(tmpdir(), 'lu-tls-'))
+    const dir = mkdtempSync(join(tmpdir(), 'pny-tls-'))
     const { code, out } = await runScript(standInApp(dir), port, 'pat')
     expect(code).toBe(0)
     await waitFor(join(dir, 'stdin'))
@@ -116,7 +116,7 @@ describe('scripts/testbau/test-login.sh', () => {
 
   it('an answer without a token says why and hands the app nothing', async () => {
     const port = await adminApi({}, { msg: 'User not found' })
-    const dir = mkdtempSync(join(tmpdir(), 'lu-tls-'))
+    const dir = mkdtempSync(join(tmpdir(), 'pny-tls-'))
     const { out } = await runScript(standInApp(dir), port)
     await waitFor(join(dir, 'stdin'))
     expect(out).toContain('User not found')
@@ -125,7 +125,7 @@ describe('scripts/testbau/test-login.sh', () => {
 
   it('refuses any address that is not a Supabase project or this machine', async () => {
     const child = spawn('bash', [SCRIPT, '/bin/echo'], {
-      env: { ...process.env, LU_TEST_LOGIN_EMAIL: 'test@example.com', LU_SUPABASE_URL: 'https://evil.example.com', LU_TEST_LOGIN_KEY_FD3: '1' },
+      env: { ...process.env, PNY_TEST_LOGIN_EMAIL: 'test@example.com', PNY_SUPABASE_URL: 'https://evil.example.com', PNY_TEST_LOGIN_KEY_FD3: '1' },
     })
     let err = ''
     child.stderr.on('data', (c) => { err += c })

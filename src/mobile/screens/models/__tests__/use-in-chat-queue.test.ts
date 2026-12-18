@@ -25,7 +25,7 @@ vi.mock('../../../../api/engine', async (original) => ({
   listBundledModels: async () => [],
 }))
 
-import { SWAP_WATCH_MS, __resetLuEngineSwapLockForTests, releaseLuEngineSwap, tryAcquireLuEngineSwap } from '../../../../api/lu-engine-swap-lock'
+import { SWAP_WATCH_MS, __resetPnyEngineSwapLockForTests, releasePnyEngineSwap, tryAcquirePnyEngineSwap } from '../../../../api/pny-engine-swap-lock'
 import { useModelStore } from '../../../../stores/modelStore'
 import { MODELS_STRINGS as S } from '../../../strings/models'
 import { useEngineUi } from '../parts/engine'
@@ -216,13 +216,13 @@ describe('G10: "Use in chat" says where the model is used now', () => {
 // Small iPhone, K15: "Use in chat" did nothing while the chat model was one that is too large for the phone.
 // Two ways a tap could end without the right word were found in the code and are closed here.
 describe('use in chat says something in every case (K15)', () => {
-  beforeEach(() => __resetLuEngineSwapLockForTests())
+  beforeEach(() => __resetPnyEngineSwapLockForTests())
 
   it('a swap of the engine that this page did not start: the wish waits and runs when the swap is over', async () => {
     const d = doors()
     __setUseInChatDoorsForTests(d.doors)
     // The model sheet of the chat, or a load that hangs, holds the engine.
-    expect(tryAcquireLuEngineSwap()).toBe(true)
+    expect(tryAcquirePnyEngineSwap()).toBe(true)
     expect(await makeChatModel(A, d.doors)).toBe('queued')
     expect(useEngineUi.getState().queued).toEqual(A)
     expect(d.started).toEqual([])
@@ -231,7 +231,7 @@ describe('use in chat says something in every case (K15)', () => {
     // Not "could not be loaded": nothing was tried yet.
     expect(toasts).toEqual([])
 
-    releaseLuEngineSwap()
+    releasePnyEngineSwap()
     await new Promise((r) => setTimeout(r, SWAP_WATCH_MS + 150))
     await settle()
     expect(d.started).toEqual([`openai::${A.name}`])

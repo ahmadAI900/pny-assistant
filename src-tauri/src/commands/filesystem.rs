@@ -386,7 +386,7 @@ fn forbidden_root_prefixes() -> Vec<PathBuf> {
     if let Some(home) = home {
         // The credential stores an escaped jail was worth escaping FOR.
         for rel in [
-            ".ssh", ".aws", ".gnupg", ".kube", ".docker", ".config", ".lu",
+            ".ssh", ".aws", ".gnupg", ".kube", ".docker", ".config", ".pny",
             "Library/Keychains", "AppData",
         ] {
             out.push(home.join(rel));
@@ -532,7 +532,7 @@ pub(crate) fn check_workspace_root(root: &Path) -> Result<(), String> {
         .unwrap_or(false);
     if !picked {
         return Err(format!(
-            "Not an allowed workspace folder (only a folder you chose in LU's folder picker \
+            "Not an allowed workspace folder (only a folder you chose in PNY's folder picker \
              can be a workspace, pick it again to allow it): {}",
             shown(root)
         ));
@@ -637,7 +637,7 @@ fn set_whole_computer(chat_id: &str, on: bool, consented: bool) -> bool {
 ///     `~/Library/Application Support`, `~/.config`), which are otherwise
 ///     ordinary places (3.1.7 Nachtrag: Python, pip, npm and Temp live there).
 ///   * The folder macOS starts programs from at login.
-///   * LU's own folders. They hold the settings of the app and the private
+///   * PNY's own folders. They hold the settings of the app and the private
 ///     Python the voice engine runs: a file written there is code the app
 ///     executes, without the shell tool and its question. Wherever the user
 ///     put them (`runtime_root`).
@@ -647,7 +647,7 @@ fn whole_computer_closed() -> Vec<PathBuf> {
     out
 }
 
-/// The part of `whole_computer_closed` that holds secrets and LU's own data,
+/// The part of `whole_computer_closed` that holds secrets and PNY's own data,
 /// without the system directories. For a command it is the hard floor in
 /// every approval mode (`fs_reach_info`); the system directories only make a
 /// change ask first.
@@ -692,7 +692,7 @@ fn whole_computer_secret() -> Vec<PathBuf> {
         crate::os_paths::app_config_dir(),
     ]);
     // The same folders when they were moved to a folder of the user's choice
-    // (Settings, Storage): the voice engine, LU's own Python and the
+    // (Settings, Storage): the voice engine, PNY's own Python and the
     // read-aloud voices.
     out.extend(crate::runtime_root::owned_outside_defaults());
     out
@@ -835,7 +835,7 @@ async fn ask_whole_computer_consent() -> bool {
         .set_description(
             "The voice session will be able to read and change files in any folder you can open, \
              not only in its workspace folder. System folders and the folders that hold keys and \
-             passwords stay closed. This holds until you quit LU or switch back to \"Workspace only\".",
+             passwords stay closed. This holds until you quit PNY or switch back to \"Workspace only\".",
         )
         .set_buttons(rfd::MessageButtons::OkCancelCustom("Allow".to_string(), "Cancel".to_string()))
         .show()
@@ -886,7 +886,7 @@ pub fn fs_whole_computer_forget() {
 ///      it on, every chat keeps the old folder jail, read at every call.
 ///   2. Per chat, like WHOLE COMPUTER above: a chat the window did not name
 ///      keeps its jail, and so does every other caller of these commands.
-///   3. With LU's approval guard in position "system" the window cannot let a
+///   3. With PNY's approval guard in position "system" the window cannot let a
 ///      chat out alone: the first time per start of the app a window of the
 ///      system asks, which a script in the WebView cannot click. In the other
 ///      positions the window can run any command already, so a dialog in front
@@ -940,7 +940,7 @@ async fn ask_agent_reach_consent() -> bool {
         .set_description(
             "The agent will be able to read and change files in any folder you can open, not only in \
              the folders of its chat. It asks as your approval settings say. System folders and the \
-             folders that hold keys and passwords stay closed. This holds until you quit LU.",
+             folders that hold keys and passwords stay closed. This holds until you quit PNY.",
         )
         .set_buttons(rfd::MessageButtons::OkCancelCustom("Allow".to_string(), "Cancel".to_string()))
         .show()
@@ -1074,7 +1074,7 @@ pub(crate) fn reach_info(path: &str, chat_id: Option<&str>, roots: &[String], cw
     let norm = lexical_normalize(&candidate);
     let real = resolve_existing_prefix(&norm);
     let secret = within_any(&whole_computer_secret(), &norm, &real)
-        .then(|| "a folder that holds keys, tokens, passwords, browser data or LU's own data".to_string());
+        .then(|| "a folder that holds keys, tokens, passwords, browser data or PNY's own data".to_string());
     let system = within_any(&system_folders(), &norm, &real);
     ReachInfo { inside, secret, system, exists }
 }
@@ -1125,7 +1125,7 @@ pub(crate) fn folder_offer(path: &str, chat_id: Option<&str>, roots: &[String], 
     let real = resolve_existing_prefix(&folder);
     if within_any(&whole_computer_secret(), &folder, &real) {
         return Err(format!(
-            "{} holds keys, tokens, passwords, browser data or LU's own data. It stays closed in every mode.",
+            "{} holds keys, tokens, passwords, browser data or PNY's own data. It stays closed in every mode.",
             shown(&folder)
         ));
     }
@@ -1536,7 +1536,7 @@ fn upload_part_path(target: &Path) -> Result<PathBuf, String> {
         .file_name()
         .map(|n| n.to_string_lossy().to_string())
         .ok_or_else(|| "No file name".to_string())?;
-    Ok(parent.join(format!(".{name}.lu-part")))
+    Ok(parent.join(format!(".{name}.pny-part")))
 }
 
 /// Put a BINARY file into the workspace, in base64 chunks, through the same
@@ -1556,7 +1556,7 @@ fn upload_part_path(target: &Path) -> Result<PathBuf, String> {
 /// NEVER OVER AN EXISTING FILE. With a folder workspace the root is the
 /// user's real project, and an attachment that happens to share a name with a
 /// file there must not replace it. The caller picks another name and tries
-/// again. For the same reason the bytes grow in a hidden `.name.lu-part` file
+/// again. For the same reason the bytes grow in a hidden `.name.pny-part` file
 /// and only the last chunk renames it into place: the visible file is either
 /// absent or complete, also for an agent tool that looks at the folder in the
 /// middle of the upload.
@@ -2018,7 +2018,7 @@ pub async fn save_binary_file_dialog(
 ///
 /// The bytes still arrive as a number array, which is fine for an image and
 /// wrong for a video: a large file goes through `writeTempFile` or
-/// `downloadToTemp` and `saveToFiles` of src/lib/lu-native.ts instead, which
+/// `downloadToTemp` and `saveToFiles` of src/lib/pny-native.ts instead, which
 /// never puts the content into one message.
 #[cfg(mobile)]
 #[tauri::command]
@@ -2192,7 +2192,7 @@ mod tests {
     /// `D:/Projects/site` eingetragen hatte. Eine Reihenfolge-Abhängigkeit
     /// zwischen Tests, und `absolute_op_under_verbatim_root_is_allowed` steht
     /// alphabetisch VOR dem Eintragenden: dieser eine Test war deshalb auf
-    /// Windows zuverlässig rot ("only a folder you chose in LU's folder
+    /// Windows zuverlässig rot ("only a folder you chose in PNY's folder
     /// picker"), die anderen drei nur zufällig grün. Jeder Test trägt seine
     /// Wurzel jetzt selbst ein.
     #[cfg(windows)]
@@ -2620,9 +2620,9 @@ mod workspace_allowlist_tests {
 }
 
 /// Bug D, symptom 3. Discord ticket, 2026-09-08, Windows 11,
-/// LU 2.6.8, provider Ollama:
+/// PNY 2.6.8, provider Ollama:
 ///
-///   "Error: Not an allowed workspace folder (only a folder you chose in LU's
+///   "Error: Not an allowed workspace folder (only a folder you chose in PNY's
 ///    folder picker can be a workspace, pick it again to allow it): D:\code"
 ///
 /// for a folder he had picked. Two halves of that chain had no measurement.
@@ -3101,13 +3101,13 @@ mod explorer_byte_read_tests {
         let dir = ws("outside");
         // Ausserhalb der Wurzel (die ist `dir/repo`), aber INNERHALB des
         // Testverzeichnisses — sonst raeumt der Drop-Aufraeumer es nicht mit ab.
-        let secret = dir.join("lu-fsbytes-secret.txt");
+        let secret = dir.join("pny-fsbytes-secret.txt");
         fs::write(&secret, b"private").unwrap();
         let root = dir.join("repo");
         fs::create_dir_all(&root).unwrap();
 
         let climb = fs_read_bytes(
-            "../lu-fsbytes-secret.txt".into(),
+            "../pny-fsbytes-secret.txt".into(),
             None,
             Some(root.to_string_lossy().to_string()),
             None,
@@ -3200,7 +3200,7 @@ mod attachment_byte_write_tests {
         assert_eq!(v["status"], "saved");
         assert_eq!(v["bytes"], raw.len());
         assert_eq!(fs::read(dir.join("game.nes")).unwrap(), raw);
-        assert!(!dir.join(".game.nes.lu-part").exists(), "the part file must be gone");
+        assert!(!dir.join(".game.nes.pny-part").exists(), "the part file must be gone");
     }
 
     #[test]
@@ -3765,7 +3765,7 @@ mod whole_computer_tests {
 
     /// "The folders that hold keys and passwords stay closed" named six
     /// folders. A token in a file of its own, the profile of a browser and
-    /// LU's own data (settings, the private Python the voice engine runs)
+    /// PNY's own data (settings, the private Python the voice engine runs)
     /// were readable and writable by absolute path.
     #[test]
     fn single_credential_files_app_data_and_lus_own_folders_stay_closed_with_the_grant() {
@@ -3871,7 +3871,7 @@ mod whole_computer_tests {
     fn a_write_to_a_start_file_is_refused_with_the_grant_and_a_read_is_not() {
         let _alone = alone();
         assert!(set_whole_computer("wc-start", true, true));
-        let path = dirs::home_dir().expect("home").join(".bashrc.d").join("lu-test-never-written.sh");
+        let path = dirs::home_dir().expect("home").join(".bashrc.d").join("pny-test-never-written.sh");
         let text = path.to_string_lossy().to_string();
         let chat = || Some("wc-start".to_string());
         assert!(resolve_path(&text, Some("wc-start"), None).is_ok(), "the path itself is open, for reading");
@@ -3929,7 +3929,7 @@ mod agent_reach_tests {
         // not one of the closed ones.
         let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("target")
-            .join(format!("lu-reach-{tag}-{}", uuid::Uuid::new_v4()));
+            .join(format!("pny-reach-{tag}-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(&dir).unwrap();
         dir
     }
@@ -3947,7 +3947,7 @@ mod agent_reach_tests {
         // Not a home: a name that only starts with a tilde, a plain path, an unset variable.
         assert_eq!(expand_home("~other/x"), None);
         assert_eq!(expand_home("src/a.rs"), None);
-        assert_eq!(expand_home("$LU_REACH_NOT_SET_ANYWHERE/x"), None);
+        assert_eq!(expand_home("$PNY_REACH_NOT_SET_ANYWHERE/x"), None);
     }
 
     #[test]
@@ -4059,7 +4059,7 @@ mod agent_reach_tests {
         let at = |parts: &[&str]| parts.iter().fold(home.clone(), |p, x| p.join(x));
         let info = |p: &Path| reach_info(&p.to_string_lossy(), Some("reach-chat"), &roots, None);
         // Temp: free, like any other place.
-        let t = info(&at(&["AppData", "Local", "Temp", "lu", "x.py"]));
+        let t = info(&at(&["AppData", "Local", "Temp", "pny", "x.py"]));
         assert!(t.secret.is_none() && !t.system, "Temp is ordinary");
         // Installed tools: read and run freely, a change asks under Auto.
         for parts in [
@@ -4100,7 +4100,7 @@ mod agent_reach_tests {
         // The rest of Application Support and .config is ordinary.
         assert!(info(&at(&["Library", "Application Support", "SomeEditor", "settings.json"])).secret.is_none());
         assert!(info(&at(&[".config", "nvim", "init.lua"])).secret.is_none());
-        // LU's own data stays closed wherever it is.
+        // PNY's own data stays closed wherever it is.
         assert!(info(&crate::os_paths::data_dir().join("x")).secret.is_some());
     }
 

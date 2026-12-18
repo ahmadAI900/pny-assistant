@@ -1,6 +1,6 @@
 /**
  * "Add a LoRA from a link" (GitHub wish G2): paste a CivitAI or Hugging Face
- * link, LU reads what is behind it, shows name, base model and size, and
+ * link, PNY reads what is behind it, shows name, base model and size, and
  * downloads it into the LoRA folder of this host on the download path every
  * other model file takes. Rules in lib/lora-link.ts, fetching in
  * api/lora-link.ts.
@@ -85,7 +85,7 @@ export function LoraLinkPanel({ destDir, mac = false, installed }: Props) {
       </h3>
       <p className="t-micro text-gray-500 dark:text-gray-400">
         Paste the link of a LoRA on civitai.com or of a .safetensors file on huggingface.co.
-        LU reads what it is before anything is downloaded.
+        PNY reads what it is before anything is downloaded.
       </p>
       <div className="flex gap-2">
         <input
@@ -100,7 +100,7 @@ export function LoraLinkPanel({ destDir, mac = false, installed }: Props) {
         <button
           onClick={() => { void check() }}
           disabled={checking || !link.trim()}
-          className="lu-tonal shrink-0"
+          className="pny-tonal shrink-0"
         >
           {checking ? <Loader2 size={ICON_SM} className="animate-spin" /> : <Link2 size={ICON_SM} />} Check link
         </button>
@@ -128,7 +128,7 @@ export function LoraLinkPanel({ destDir, mac = false, installed }: Props) {
               onClick={() => openExternal(info.pageUrl)}
               title="View page"
               aria-label="View page"
-              className="lu-control lu-control--icon shrink-0"
+              className="pny-control pny-control--icon shrink-0"
             >
               <ExternalLink size={ICON_SM} />
             </button>
@@ -152,7 +152,7 @@ export function LoraLinkPanel({ destDir, mac = false, installed }: Props) {
               </div>
               <button
                 onClick={() => { void useDownloadStore.getState().cancel(info.filename) }}
-                className="lu-control lu-control--outline shrink-0"
+                className="pny-control pny-control--outline shrink-0"
               >
                 <X size={ICON_SM} /> Cancel
               </button>
@@ -166,7 +166,7 @@ export function LoraLinkPanel({ destDir, mac = false, installed }: Props) {
           {failed && row?.error && <Hinweis ton="fehler">{row.error}</Hinweis>}
 
           {!busy && !done && !nameTaken && !noFolder && (
-            <button onClick={() => { void download() }} disabled={waiting} className="lu-primary lu-control">
+            <button onClick={() => { void download() }} disabled={waiting} className="pny-primary pny-control">
               {waiting ? <Loader2 size={ICON_SM} className="animate-spin" /> : <Download size={ICON_SM} />} {warnings.length > 0 ? 'Download anyway' : 'Download'}
               {info.sizeBytes ? ` (${formatBytes(info.sizeBytes)})` : ''}
             </button>

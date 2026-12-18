@@ -18,12 +18,12 @@ import { estimateTokens } from '../token-estimate'
 import { estimateMessageTokens } from '../context-compaction'
 import { computeContextFill } from '../token-usage'
 import { renderProjectFileSection } from '../project-instructions'
-import { renderRulesSection } from '../lurules'
+import { renderRulesSection } from '../pnyrules'
 import { MEMORY_PREAMBLE, buildTurnContext } from '../turn-context'
 
 const BASE = 'You are the coding agent. Work in the workspace.'
 const AGENTS = renderProjectFileSection({ name: 'AGENTS.md', text: 'Use pnpm. Tabs, not spaces.', truncated: false, warnings: [] })
-const RULES = renderRulesSection({ path: '.lurules', text: 'No new dependencies.', truncated: false })
+const RULES = renderRulesSection({ path: '.pnyrules', text: 'No new dependencies.', truncated: false })
 const MEMORY = `\n\n${MEMORY_PREAMBLE}\n<remembered_context>\nThe user prefers short answers.\n</remembered_context>`
 const SYSTEM = `${BASE}${MEMORY}${AGENTS}${RULES}\n\nSkills the user approved.`
 
@@ -179,7 +179,7 @@ describe('smallWindowNote', () => {
     expect(smallWindowNote({ ...base, use: 'chat' })).toBeNull()
   })
 
-  it('no action where LU cannot set the window', () => {
+  it('no action where PNY cannot set the window', () => {
     const custom = smallWindowNote({ ...base, provider: 'custom' })!
     expect(custom.fix).toBeNull()
     expect(custom.hint).toMatch(/server/)

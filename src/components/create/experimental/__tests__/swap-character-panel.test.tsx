@@ -85,7 +85,7 @@ afterEach(() => cleanup())
 function Panel() {
   const intent = useCreateStore((s) => s.intent())
   return (
-    <div className="lu-hub">
+    <div className="pny-hub">
       <SpecialControls intent={intent} />
       <HubSettings />
       <Composer hub onOpenAdvanced={() => {}} onOpenWorkflows={() => {}} />

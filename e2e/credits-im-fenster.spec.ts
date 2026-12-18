@@ -10,12 +10,12 @@ import { expectWorkspaceAsk } from './support/ui'
  *
  * Checks the states normal, short, empty and local (nothing), that the
  * row keeps its height with the figure in it, and that it stays one line at 375 px.
- * With LU_SHOTS_DIR set, every state is also saved as a picture there.
+ * With PNY_SHOTS_DIR set, every state is also saved as a picture there.
  *
  * Run: npx playwright test e2e/credits-im-fenster.spec.ts --project=chromium
  */
 const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type' }
-const SHOTS = process.env.LU_SHOTS_DIR
+const SHOTS = process.env.PNY_SHOTS_DIR
 
 type State = 'normal' | 'low' | 'empty'
 const QUOTA: Record<State, { remaining: number; topup: number }> = {

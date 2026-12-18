@@ -178,7 +178,7 @@ describe('the answer under 18 outlives a new installation on iOS', () => {
   const read = (...parts: string[]) => fsRead(pathResolve(__dirname, '..', '..', '..', '..', ...parts), 'utf8')
 
   it('the native rule names the account this vault writes, and the value "minor"', () => {
-    const rule = read('src-tauri', 'plugins', 'lu-native', 'ios', 'Sources', 'FreshInstallRule.swift')
+    const rule = read('src-tauri', 'plugins', 'pny-native', 'ios', 'Sources', 'FreshInstallRule.swift')
     const prefix = /const PARKED_PREFIX: &str = "([^"]+)";/.exec(read('src-tauri', 'src', 'commands', 'secret.rs'))?.[1]
     expect(prefix).toBe('parked-key:')
     expect(rule).toContain(`static let ageAccount = "${prefix}${AGE_VAULT_ID}"`)
@@ -187,11 +187,11 @@ describe('the answer under 18 outlives a new installation on iOS', () => {
   })
 
   it('the clearing reads the answer first and puts it back, and the guard script holds that', () => {
-    const secrets = read('src-tauri', 'plugins', 'lu-native', 'ios', 'Sources', 'Secrets.swift')
+    const secrets = read('src-tauri', 'plugins', 'pny-native', 'ios', 'Sources', 'Secrets.swift')
     const at = (text: string) => secrets.indexOf(text)
     expect(at('rawGet(FreshInstallRule.ageAccount)')).toBeGreaterThan(0)
     expect(at('rawGet(FreshInstallRule.ageAccount)')).toBeLessThan(at('SecItemDelete(query(nil) as CFDictionary)'))
     expect(at('SecItemDelete(query(nil) as CFDictionary)')).toBeLessThan(at('rawSet(FreshInstallRule.ageAccount, age)'))
-    expect(read('scripts', 'mobile', 'native-guard-tests.sh')).toContain('FreshInstallRule.survives(account: "parked-key:lu-age-declaration", value: "minor")')
+    expect(read('scripts', 'mobile', 'native-guard-tests.sh')).toContain('FreshInstallRule.survives(account: "parked-key:pny-age-declaration", value: "minor")')
   })
 })

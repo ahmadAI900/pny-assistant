@@ -69,7 +69,7 @@ export async function downloadGalleryItem(item: GalleryItem): Promise<void> {
       const bytes = new Uint8Array(binary.length)
       for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
       const ext = item.localPath.toLowerCase().endsWith('.mp4') ? 'mp4' : 'png'
-      await saveBytes(bytes, `lu-${item.id}.${ext}`, ext)
+      await saveBytes(bytes, `pny-${item.id}.${ext}`, ext)
     } catch (err) {
       useCreateStore
         .getState()
@@ -106,14 +106,14 @@ export async function downloadGalleryItem(item: GalleryItem): Promise<void> {
     // bytes. Without such a handler the bytes are fetched here and shared.
     if (isMobile() && mobileShareAcceptsUrl() && !item.dataUrl) {
       const ext = extByKind(item.type)
-      const outcome = await saveOrShare({ url, filename: `lu-${item.id}.${ext}`, mime: MIME_BY_EXT[ext] })
+      const outcome = await saveOrShare({ url, filename: `pny-${item.id}.${ext}`, mime: MIME_BY_EXT[ext] })
       if (outcome.status === 'error') throw new Error(outcome.error)
       return
     }
     const blob = await blobFromUrl(url)
     const ext = extFor(blob.type, item.type)
     const bytes = new Uint8Array(await blob.arrayBuffer())
-    await saveBytes(bytes, `lu-${item.id}.${ext}`, ext)
+    await saveBytes(bytes, `pny-${item.id}.${ext}`, ext)
   } catch (err) {
     useCreateStore
       .getState()

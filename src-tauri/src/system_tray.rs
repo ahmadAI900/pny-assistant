@@ -18,14 +18,14 @@ use std::path::PathBuf;
 pub(crate) const APPINDICATOR_LIBS: &[&str] =
     &["libayatana-appindicator3.so.1", "libappindicator3.so.1"];
 
-/// The line a user reads in the terminal when LU started without a tray.
+/// The line a user reads in the terminal when PNY started without a tray.
 /// `reasons` is what the loader said for each name: "cannot open shared
 /// object file" means the package is missing, an "undefined symbol" means it
 /// is there but does not fit the libraries this build runs with.
 pub(crate) fn no_tray_log(reasons: &[String]) -> String {
     format!(
-        "[Tray] No system tray: {}. LU runs without a tray icon, and closing the window \
-         quits LU. If the library is not installed, install libayatana-appindicator \
+        "[Tray] No system tray: {}. PNY runs without a tray icon, and closing the window \
+         quits PNY. If the library is not installed, install libayatana-appindicator \
          (Arch: libayatana-appindicator, Debian/Ubuntu: libayatana-appindicator3-1, \
          Fedora: libayatana-appindicator-gtk3) to get it back.",
         reasons.join("; ")
@@ -61,7 +61,7 @@ pub(crate) fn close_hides_to_tray(tray_present: bool) -> bool {
 /// Where the tray icon file goes. On Linux the tray is an AppIndicator, and
 /// the crate writes the icon as a PNG into `$XDG_RUNTIME_DIR/tray-icon`, or
 /// into the shared `/tmp/tray-icon` when that variable is missing. On a
-/// computer with several users the first one to start LU owns `/tmp/tray-icon`,
+/// computer with several users the first one to start PNY owns `/tmp/tray-icon`,
 /// and every other user without a session folder got "Permission denied"
 /// (3.1.7 Linux run, finding 3). With a session folder nothing changes: `None`
 /// keeps the crate's own choice. Without one the icon goes into this user's
@@ -80,12 +80,12 @@ pub(crate) fn tray_icon_dir(
 }
 
 /// The line written when the tray could not be built although its library
-/// loaded (a folder that cannot be written, a broken icon). LU goes on
+/// loaded (a folder that cannot be written, a broken icon). PNY goes on
 /// without a tray, like with a missing library.
 pub(crate) fn tray_build_failed_log(error: &str) -> String {
     format!(
-        "[Tray] The tray icon could not be created: {error}. LU runs without a tray icon, \
-         and closing the window quits LU."
+        "[Tray] The tray icon could not be created: {error}. PNY runs without a tray icon, \
+         and closing the window quits PNY."
     )
 }
 
@@ -194,7 +194,7 @@ mod tests {
             "libappindicator3.so.1: cannot open shared object file: No such file or directory".into(),
         ]);
         assert!(line.starts_with("[Tray] No system tray: /usr/lib/libdbusmenu-glib.so.4: undefined symbol"));
-        assert!(line.contains("closing the window quits LU"));
+        assert!(line.contains("closing the window quits PNY"));
         assert!(line.contains("libayatana-appindicator3-1"));
     }
 
@@ -239,11 +239,11 @@ mod tests {
     }
 
     #[test]
-    fn a_failed_tray_build_is_a_log_line_that_says_lu_goes_on() {
+    fn a_failed_tray_build_is_a_log_line_that_says_pny_goes_on() {
         let line = tray_build_failed_log("tray icon error: Permission denied (os error 13)");
         assert!(line.starts_with("[Tray] The tray icon could not be created: tray icon error: Permission denied"));
-        assert!(line.contains("LU runs without a tray icon"));
-        assert!(line.contains("closing the window quits LU"));
+        assert!(line.contains("PNY runs without a tray icon"));
+        assert!(line.contains("closing the window quits PNY"));
     }
 
     #[test]

@@ -1,5 +1,5 @@
 /**
- * GH #143: Ollama and ComfyUI as services on a LAN box, LU on a
+ * GH #143: Ollama and ComfyUI as services on a LAN box, PNY on a
  * Windows PC. Every model download for ComfyUI failed, with "Create models dir:
  * permission denied (os error 5)" or "ComfyUI path not set", and the node pack
  * install with "ComfyUI not found".
@@ -25,7 +25,7 @@ vi.mock('../backend', () => ({
 
 import { comfyModelTarget, installBundleComplete, remoteBundleNotice } from '../discover'
 
-const REMOTE = { remote: true, host: '192.168.1.20', root: 'D:\\LU models' }
+const REMOTE = { remote: true, host: '192.168.1.20', root: 'D:\\PNY models' }
 
 const bundle = (): ModelBundle => ({
   name: 'Wan 2.1 Unfiltered',
@@ -63,13 +63,13 @@ describe('a bundle for a ComfyUI on another machine', () => {
     const calls = backendCall.mock.calls.map((c) => c[0])
     expect(calls).toContain('download_model')
     expect(calls).not.toContain('install_custom_node')
-    expect(report.remote).toEqual({ host: '192.168.1.20', root: 'D:\\LU models', customNodes: ['ComfyUI-GGUF'] })
+    expect(report.remote).toEqual({ host: '192.168.1.20', root: 'D:\\PNY models', customNodes: ['ComfyUI-GGUF'] })
   })
 
   it('the notice names the machine, the folder, the layout and the node pack', () => {
-    const text = remoteBundleNotice('Wan 2.1 Unfiltered', { host: '192.168.1.20', root: 'D:\\LU models', customNodes: ['ComfyUI-GGUF'] })
+    const text = remoteBundleNotice('Wan 2.1 Unfiltered', { host: '192.168.1.20', root: 'D:\\PNY models', customNodes: ['ComfyUI-GGUF'] })
     expect(text).toContain('your ComfyUI runs on 192.168.1.20')
-    expect(text).toContain('D:\\LU models')
+    expect(text).toContain('D:\\PNY models')
     expect(text).toContain("ComfyUI's own folder layout")
     expect(text).toContain('this node pack on that machine: ComfyUI-GGUF')
   })

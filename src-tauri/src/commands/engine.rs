@@ -57,7 +57,7 @@ const PORT_SEARCH_SPAN: u16 = 20;
 // ── Pure helpers (unit-tested without a real binary) ─────────────────────────
 
 /// Sidecar file name Tauri produces from
-/// `externalBin: ["bin/lu-llama-server"]` inside the bundled app (target
+/// `externalBin: ["bin/pny-llama-server"]` inside the bundled app (target
 /// triple suffix stripped, `.exe` on Windows).
 ///
 /// GitHub #120 (Ubuntu 26.04, 2026-08-28): the file used to be
@@ -71,14 +71,14 @@ const PORT_SEARCH_SPAN: u16 = 20;
 /// own llama.cpp to install ours.
 pub(crate) fn sidecar_binary_name() -> &'static str {
     if cfg!(target_os = "windows") {
-        "lu-llama-server.exe"
+        "pny-llama-server.exe"
     } else {
-        "lu-llama-server"
+        "pny-llama-server"
     }
 }
 
 /// Rust host target-triple, used to locate the dev-time sidecar produced by
-/// `scripts/build-llama.sh` (`bin/lu-llama-server-<triple>[.exe]`). mac-first for
+/// `scripts/build-llama.sh` (`bin/pny-llama-server-<triple>[.exe]`). mac-first for
 /// 2.5.7; win/linux triples are here so P6 doesn't need to touch this.
 pub(crate) fn host_target_triple() -> String {
     let arch = std::env::consts::ARCH; // "aarch64" | "x86_64" | ...
@@ -134,7 +134,7 @@ pub struct EngineTuning {
     pub plan_cache_ram_mib: Option<u64>,
     /// Set at the start from the Neuron tweaker (3.0.9, P11), never read
     /// from settings: the one mixed control vector file for this model
-    /// (`--control-vector`). Only a file inside LU's own neuron folder gets
+    /// (`--control-vector`). Only a file inside PNY's own neuron folder gets
     /// here (`neuron::control_vector_for`).
     #[serde(skip)]
     pub control_vector: Option<String>,
@@ -416,7 +416,7 @@ const ENGINE_DECIDES: u32 = 998;
 /// the only place where the two differ (no log of that machine was seen, so
 /// the layer count it got is not known). The pinned llama-server measures the
 /// memory of the device it really uses (`-ngl auto` with `--fit`, on by
-/// default), so where LU cannot measure, the engine does. A measured-free
+/// default), so where PNY cannot measure, the engine does. A measured-free
 /// reading (`nvidia-smi`) keeps the plan, and so does the Mac, whose unified
 /// memory the plan has always handled.
 pub(crate) fn engine_fits_layers(card: Option<&crate::commands::gpu::VramReading>, mac: bool) -> bool {
@@ -1249,7 +1249,7 @@ impl ScanBudget {
 ///
 /// GH #122 (2026-08-28): the folder the user names under Model
 /// Storage was a download target and nothing else. A GGUF that was already
-/// sitting in `G:\AI\Models`, or one an earlier LU download had put there,
+/// sitting in `G:\AI\Models`, or one an earlier PNY download had put there,
 /// was never looked at, so the Models tab stayed empty and the file could not
 /// be loaded at all. The app models dir is root 0 and still wins every name
 /// collision, so adding a custom folder can never displace what the app
@@ -1428,7 +1428,7 @@ fn scan_gguf_dir(
 }
 
 /// App-owned models directory for the built-in engine:
-/// `{data_dir}/Locally Uncensored/models`. Created on demand so the first
+/// `{data_dir}/PNY Assistant/models`. Created on demand so the first
 /// download / scan just works on a fresh box. This is the same path
 /// `detect_model_path("builtin")` returns.
 pub fn builtin_models_dir() -> Result<PathBuf, String> {
@@ -1458,7 +1458,7 @@ pub fn builtin_models_dir() -> Result<PathBuf, String> {
 //     it watches nothing in exactly the case that matters;
 //   * the sidecar watching its parent itself needs a flag in the sidecar, and
 //     llama-server has none (no "parent" option among the strings of
-//     `bin/lu-llama-server-aarch64-apple-darwin`);
+//     `bin/pny-llama-server-aarch64-apple-darwin`);
 //   * a separate guardian process would be one more binary to build, sign and
 //     notarise, for a rare event;
 //   * so the next start cleans up. It cannot free the memory while the app is
@@ -1545,7 +1545,7 @@ pub fn reap_orphaned_sidecars(app: &AppHandle) {
 /// What a sidecar file on disk is.
 ///
 /// GH #207: a build from source with the 0-byte stubs ci.yml creates for
-/// `cargo check` (`touch src-tauri/bin/lu-llama-server-<triple>.exe`) found the
+/// `cargo check` (`touch src-tauri/bin/pny-llama-server-<triple>.exe`) found the
 /// stub, because the lookup asked only `exists()`. Windows then refused to run
 /// it with "os error 193" (not a valid Win32 application), an answer that says
 /// nothing about the cause. A file is only the engine when it starts like a
@@ -1600,7 +1600,7 @@ fn engine_binary_candidates(app: &AppHandle) -> Vec<PathBuf> {
         candidates.push(res.join(sidecar_binary_name()));
     }
     let suffix = if cfg!(target_os = "windows") { ".exe" } else { "" };
-    let dev_name = format!("lu-llama-server-{}{suffix}", host_target_triple());
+    let dev_name = format!("pny-llama-server-{}{suffix}", host_target_triple());
     if let Ok(manifest) = std::env::var("CARGO_MANIFEST_DIR") {
         candidates.push(PathBuf::from(&manifest).join("bin").join(&dev_name));
     }
@@ -1641,7 +1641,7 @@ fn engine_binary_error(candidates: &[PathBuf], missing: impl FnOnce() -> String)
     }
 }
 
-/// Another binary that ships next to the engine (`lu-llama-quantize`, used
+/// Another binary that ships next to the engine (`pny-llama-quantize`, used
 /// by the refusal-removal tool), looked for in the same three places as the
 /// engine itself. `base` is the name without the platform suffix.
 pub(crate) fn resolve_sidecar(app: &AppHandle, base: &str) -> Option<PathBuf> {
@@ -1724,7 +1724,7 @@ pub(crate) fn spawn_private_server_with(app: &AppHandle, model_path: &str, port:
 
 /// What a llama.cpp tool next to the engine needs to find its card and its
 /// libraries the way the engine does: the GPU choice, the companion DLL/so
-/// folder, no console window. Used for `lu-llama-cvector-generator`.
+/// folder, no console window. Used for `pny-llama-cvector-generator`.
 pub(crate) fn prepare_tool_command(app: &AppHandle, cmd: &mut Command) {
     let state = app.state::<AppState>();
     let gpu_selection = state.gpu_selection.lock().ok().map(|sel| sel.clone());
@@ -1782,7 +1782,7 @@ fn resolve_engine_backend_dir(app: &AppHandle) -> Option<PathBuf> {
     // 1. Bundled. Windows: tauri.windows.conf.json flattens the companion
     //    DLLs into the ROOT of the resource dir, which on Windows IS the same
     //    directory as the running executable (tauri's own resource_dir()
-    //    docs), so this is also where lu-llama-server.exe itself sits. Linux:
+    //    docs), so this is also where pny-llama-server.exe itself sits. Linux:
     //    tauri.linux.conf.json nests them under a "llama/" subdirectory
     //    instead, because deb/AppImage keep externalBin (the exe, in
     //    usr/bin) and `resources` (usr/lib/<exe_name>) apart (see GitHub
@@ -2154,11 +2154,11 @@ fn windows_backend_dir_too_long(_dir: &Path) -> bool {
 /// backend dir itself is over Windows' classic current-directory length
 /// limit (review-longpath.md Runde 1, Auflage 3): names the real, fixable
 /// cause instead of a bare OS error number, and instead of the generic
-/// "Reinstall Locally Uncensored" sentence, which would send the user right
+/// "Reinstall PNY Assistant" sentence, which would send the user right
 /// back into the same too-long path.
 fn long_install_path_hint() -> &'static str {
     "This installation's own folder path is longer than Windows allows for \
-     starting its bundled engine. Install Locally Uncensored to a shorter \
+     starting its bundled engine. Install PNY Assistant to a shorter \
      path (for example directly under C:\\) and try again."
 }
 
@@ -2383,7 +2383,7 @@ pub async fn kv_slot_action(
         return Ok(serde_json::json!({ "ok": false, "skipped": "multimodal", "body": {} }));
     }
     // The slots are the engine's memory of a conversation, so they sit behind
-    // its key. The key goes only to a port an LU engine holds (engine_key.rs).
+    // its key. The key goes only to a port an PNY engine holds (engine_key.rs).
     let ports = super::engine_key::engine_ports(&state);
     let slot_id = if action == "save" {
         match reqwest::Client::builder()
@@ -2417,7 +2417,7 @@ pub async fn kv_slot_action(
         .build()
         .map_err(|e| os_error::english(&e))?;
     let res = super::engine_key::authorize(client.post(&url), &url, &ports)
-        .json(&serde_json::json!({ "filename": "lu-handoff.bin" }))
+        .json(&serde_json::json!({ "filename": "pny-handoff.bin" }))
         .send()
         .await
         .map_err(|e| format!("slot {action} failed: {}", os_error::english(&e)))?;
@@ -2671,7 +2671,7 @@ pub(crate) const SIGILL: i32 = 4;
 
 /// True when a child was killed by `SIGILL` on Unix. K1 Runde 2, Punkt D: the
 /// Windows crash (`is_illegal_instruction_exit`) was the only side of this
-/// bug LU could see; on Linux the identical AVX2-on-a-CPU-without-it fault
+/// bug PNY could see; on Linux the identical AVX2-on-a-CPU-without-it fault
 /// raises `SIGILL` instead, which has NO exit code at all
 /// (`ExitStatus::code()` reads `None` for a signal death same as it would
 /// for "no code", so the Linux case was silently indistinguishable from
@@ -2773,7 +2773,7 @@ const ENGINE_FILES_WITH_COMMIT: [&str; 3] = ["ggml-base.dll", "llama-common.dll"
 /// DIAG_MASK_INF and DIAG_MASK_ZERO went, SLEEP came), so the new ggml-base
 /// writes SET_ROWS as 41 and the old Vulkan module reads 41 as GET_ROWS_BACK,
 /// which it cannot run. Any card would stop the same way. The pinned Vulkan
-/// module itself takes SET_ROWS for every KV type LU passes on every device.
+/// module itself takes SET_ROWS for every KV type PNY passes on every device.
 ///
 /// Only a mix counts: at least one file names `commit` and at least one
 /// readable file does not. A folder where none of them names it (a developer
@@ -2795,14 +2795,14 @@ pub(crate) fn engine_files_from_another_build(dir: &Path, commit: &str) -> Optio
     (current && !other.is_empty()).then_some(other)
 }
 
-/// The sentence for an engine whose files come from two LU versions. No
+/// The sentence for an engine whose files come from two PNY versions. No
 /// setting in the app repairs that, so it names the one way out.
 fn mixed_engine_files_message(other: &[&str], dir: &Path) -> String {
     let version = crate::app_identity::APP_VERSION;
     format!(
-        "The LU Engine stopped while loading because its own files do not belong together: {} in {} come from an older LU version. \
+        "The LU Engine stopped while loading because its own files do not belong together: {} in {} come from an older PNY version. \
          An update did not replace every file, and no setting in the app can fix this, GPU Layers included. \
-         Uninstall LU, delete what is left in that folder, then install LU {version} again. \
+         Uninstall PNY, delete what is left in that folder, then install PNY {version} again. \
          Chats, settings and models stay, as long as the box to delete app data stays unticked.",
         other.join(", "),
         plain_path_text(dir),
@@ -2896,7 +2896,7 @@ fn missing_cpu_features_from(avx: bool, avx2: bool, bmi2: bool, fma: bool, f16c:
 /// without them the process is spawned, ld.so refuses it, and the only thing
 /// on stderr is one line of the form
 ///
-///   lu-llama-server: error while loading shared libraries: libvulkan.so.1:
+///   pny-llama-server: error while loading shared libraries: libvulkan.so.1:
 ///   cannot open shared object file: No such file or directory
 ///
 /// That line has to be read BEFORE `stderr_blames_the_gpu`, which matches on
@@ -2951,7 +2951,7 @@ pub(crate) fn missing_library_hint(lib: &str, on_linux: bool) -> String {
     }
     match install_commands_for(lib) {
         Some((deb, rpm)) => format!(
-            "{head} Debian and Ubuntu: sudo apt install {deb}. Fedora: sudo dnf install {rpm}. On other distributions, install the package that provides {lib}. If you installed LU from the .deb or the .rpm, reinstalling also pulls it in."
+            "{head} Debian and Ubuntu: sudo apt install {deb}. Fedora: sudo dnf install {rpm}. On other distributions, install the package that provides {lib}. If you installed PNY from the .deb or the .rpm, reinstalling also pulls it in."
         ),
         None => format!(
             "{head} Install the package that provides {lib} with your package manager, then try again."
@@ -3281,7 +3281,7 @@ const LOG_FILE_NOTE: &str =
 /// Windows/Linux install (`module_count` also `None` there when
 /// `resolve_engine_backend_dir` cannot find ANY candidate with the marker
 /// file), so a Mac customer whose CPU is simply too old for the one Metal
-/// build LU ships was told to reinstall or check antivirus quarantine for
+/// build PNY ships was told to reinstall or check antivirus quarantine for
 /// files that this platform never has and never will. This path is real on
 /// Mac: `is_sigill` is not Linux-only, it is every Unix, and
 /// `cmake_flags_for`'s `x86_64-apple-darwin` branch carries no CPU-specific
@@ -3366,7 +3366,7 @@ fn died_failure_hint(stderr: &str, backend_dir_too_long: bool, on_linux: bool) -
     } else if stderr_blames_the_model(stderr) {
         " The engine could not read the model file. It may be damaged, cut short, or of a type this engine cannot run. Open Models, Get new and download it again, or pick another model.".to_string()
     } else {
-        " Reinstall Locally Uncensored if this keeps happening, or pick a different backend in Settings, AI Backends.".to_string()
+        " Reinstall PNY Assistant if this keeps happening, or pick a different backend in Settings, AI Backends.".to_string()
     }
 }
 
@@ -3883,7 +3883,7 @@ fn start_after_stop(
         // is a build from source, and gets the build steps (GH #207).
         engine_binary_error(&candidates, || {
             format!(
-                "The LU Engine program ({}) is missing from this installation. Reinstall Locally Uncensored, or pick a different backend in Settings, AI Backends.",
+                "The LU Engine program ({}) is missing from this installation. Reinstall PNY Assistant, or pick a different backend in Settings, AI Backends.",
                 sidecar_binary_name()
             )
         })
@@ -3944,7 +3944,7 @@ fn start_after_stop(
     // over every device it lists. Sum their free memory instead of planning
     // against the biggest one (or only the NVIDIA ones, as nvidia-smi does on
     // a mixed box). `--list-devices` is the backend's own view, and it leaves
-    // a single card on the old paths, including the engine's own fit where LU
+    // a single card on the old paths, including the engine's own fit where PNY
     // cannot measure free memory (GH #156).
     let mut unpinned_reading = if pinned.is_none() && !mac {
         crate::commands::gpu_roles::summed_engine_reading(&list_engine_devices(&binary, backend_dir.as_deref()))
@@ -4040,7 +4040,7 @@ fn start_after_stop(
         }
         room.not_freed.extend(more.not_freed);
     }
-    // What the person reads when it still does not fit: what LU freed and
+    // What the person reads when it still does not fit: what PNY freed and
     // what other programs hold (`vram_room::room_sentence`).
     if auto_layers && measured && model_is_short_of_memory(&decision, image_part.is_some(), room.after.as_ref(), mac) {
         if let Some(said) = crate::commands::vram_room::room_sentence(&room, mac) {
@@ -4695,7 +4695,7 @@ fn spawn_engine_attempt(
     use super::engine_cuda::{self as cu, Backend};
     // 314-CUDA: the processor retry never loads CUDA; every other attempt
     // asks the pack (engine_cuda.rs). Without a pack this is `(None, None)`
-    // and the start below is the one LU always made.
+    // and the start below is the one PNY always made.
     let (launch, note) = if flags.cpu_fallback { (None, None) } else { cuda_launch_for(state, binary, backend_dir) };
     let Some(launch) = launch else {
         let up = spawn_engine_process(state, binary, args, model_path, port, ctx, flags, backend_dir, None);
@@ -4933,7 +4933,7 @@ fn spawn_engine_process(
     // child on a normal quit, but nothing runs on a hard kill or a crash, and
     // this is the single most expensive orphan the app can leave: a whole GGUF
     // resident in VRAM with no owner left to free it. Proved on the Windows box
-    // on 2026-08-29 (app terminated 09:48:19, lu-llama-server still holding
+    // on 2026-08-29 (app terminated 09:48:19, pny-llama-server still holding
     // 3633 MiB afterwards). ComfyUI survived the same event correctly because
     // it was already in the job and the engine was not.
     tie_child_to_app_lifetime(child.id());
@@ -5250,7 +5250,7 @@ pub async fn list_bundled_models(
 ///
 /// .dan_48 (help chat, 2026-09-05, 2.6.7, GTX 1660 Ti with 6 GB): the
 /// Installed list had a bin on Ollama rows and none on LU Engine rows, and
-/// nothing on the page said where the file was, so a model LU had downloaded
+/// nothing on the page said where the file was, so a model PNY had downloaded
 /// could neither be deleted nor found. The path is judged after canonicalize,
 /// so a `..` that walks out of the folder is refused by where it lands.
 pub(crate) fn gguf_delete_plan(path: &Path, roots: &[PathBuf]) -> Result<Vec<PathBuf>, String> {
@@ -5265,7 +5265,7 @@ pub(crate) fn gguf_delete_plan(path: &Path, roots: &[PathBuf]) -> Result<Vec<Pat
         .any(|r| file.starts_with(&r));
     if !inside {
         return Err(
-            "LU only deletes models inside its own models folder or a folder named under Storage.".to_string(),
+            "PNY only deletes models inside its own models folder or a folder named under Storage.".to_string(),
         );
     }
     let dir = file.parent().ok_or("That model file has no folder.")?.to_path_buf();
@@ -5433,7 +5433,7 @@ fn list_bundled_models_blocking(
             // folder, and the list holds one entry per model in it.
             let image_part = model_can_see_images(&m.path);
             // What the refusal-removal tool needs to offer its button: where
-            // the original weights are, and whether LU made this copy itself.
+            // the original weights are, and whether PNY made this copy itself.
             let general = crate::commands::gguf::read_general(&m.path);
             let stem = Path::new(&m.path).file_stem().and_then(|s| s.to_str()).unwrap_or("");
             let refusals_removed = crate::commands::abliterate::plan::made_by_lu(&general);
@@ -5685,7 +5685,7 @@ pub(crate) fn import_model_file(src: &Path, dest_dir: &Path, name: &str) -> Resu
 pub async fn list_importable_models(dest_dir: Option<String>) -> Result<serde_json::Value, String> {
     tokio::task::spawn_blocking(move || {
         // Both folders count: a model imported before the LU Engine folder
-        // was set sits in LU's own folder and is still listed from there.
+        // was set sits in PNY's own folder and is still listed from there.
         let dests = [import_dest_dir(dest_dir.as_deref())?, builtin_models_dir()?];
         let home = dirs::home_dir().ok_or("Cannot resolve home directory")?;
         let mut all = scan_ollama_models(&home.join(".ollama").join("models"));
@@ -5874,7 +5874,7 @@ fn signal_meaning(signal: i32) -> Option<&'static str> {
         7 => "a memory access failed, for example because the model file changed or its disk went away",
         9 => "it was killed from outside, on Linux most often by the system's out-of-memory killer",
         11 => "it crashed inside the engine or the graphics driver",
-        15 => "it was asked to stop from outside LU",
+        15 => "it was asked to stop from outside PNY",
         _ => return None,
     })
 }
@@ -6016,7 +6016,7 @@ pub(crate) fn live_sidecar(slot: &mut Option<BundledEngine>) -> Option<LiveSidec
 //
 // A16, Windows counter-check 02.09.: `reap_dead_engine` was only ever reached
 // by someone ASKING, and Settings asks once, when the section is mounted. So
-// killing lu-llama-server with the panel open left "Engine running / Port:
+// killing pny-llama-server with the panel open left "Engine running / Port:
 // 8127" on screen for 30 seconds and counting; folding the section and
 // unfolding it was the only thing that corrected it, because that asked again.
 // Reaping on a timer turns the same knowledge into something the app says by
@@ -6024,7 +6024,7 @@ pub(crate) fn live_sidecar(slot: &mut Option<BundledEngine>) -> Option<LiveSidec
 // polling the backend into the ground.
 
 /// The event a sidecar's death raises. Payload: `{ sidecar, port }`.
-pub const SIDECAR_GONE_EVENT: &str = "lu-sidecar-gone";
+pub const SIDECAR_GONE_EVENT: &str = "pny-sidecar-gone";
 
 /// Which sidecar the event is about. The chat engine has a display in
 /// Settings; the embeddings server has none, and is reported anyway so a
@@ -6470,7 +6470,7 @@ fn describe_gpu_roles_blocking(app: &AppHandle, state: &AppState) -> Result<Vec<
         service: "Ollama".into(),
         env: env_of(&chat),
         args: vec![],
-        note: Some("Applies when LU starts Ollama. An Ollama that was already running keeps its card until it is restarted.".into()),
+        note: Some("Applies when PNY starts Ollama. An Ollama that was already running keeps its card until it is restarted.".into()),
     });
     let (args, note) = match (crate::commands::gpu_roles::chat_card(state), resolve_engine_binary(app)) {
         (None, _) => (vec![], None),
@@ -6925,8 +6925,8 @@ mod tests {
     // and may not take with it is decided here, on real files.
     #[test]
     fn the_delete_plan_takes_the_gguf_or_the_whole_split_and_nothing_outside_the_folder() {
-        let dir = std::env::temp_dir().join(format!("lu-engine-delete-{}", std::process::id()));
-        let outside = std::env::temp_dir().join(format!("lu-engine-delete-outside-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-engine-delete-{}", std::process::id()));
+        let outside = std::env::temp_dir().join(format!("pny-engine-delete-outside-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let _ = std::fs::remove_dir_all(&outside);
         let inside = dir.join("inside");
@@ -7103,14 +7103,14 @@ mod tests {
     /// as it is.
     #[test]
     fn gh190_a_slot_folder_with_a_non_ascii_name_never_reaches_the_engine_as_is() {
-        let long = r"C:\Users\Şaban Yılmaz\AppData\Roaming\Locally Uncensored\kv-slots".to_string();
+        let long = r"C:\Users\Şaban Yılmaz\AppData\Roaming\PNY Assistant\kv-slots".to_string();
         let short = r"C:\Users\ABANYI~1\AppData\Roaming\LOCALL~1\kv-slots".to_string();
         assert_eq!(super::ascii_slot_dir(long.clone(), || Some(short.clone())), Some(short));
         // No short names on this volume: start without the flag.
         assert_eq!(super::ascii_slot_dir(long.clone(), || None), None);
         // An OEM short name that kept the letter is no better.
         assert_eq!(super::ascii_slot_dir(long, || Some(r"C:\Users\ŞABANY~1\kv-slots".into())), None);
-        let ascii = r"C:\Users\Bob Smith\AppData\Roaming\Locally Uncensored\kv-slots".to_string();
+        let ascii = r"C:\Users\Bob Smith\AppData\Roaming\PNY Assistant\kv-slots".to_string();
         assert_eq!(super::ascii_slot_dir(ascii.clone(), || panic!("an ASCII path needs no lookup")), Some(ascii));
     }
 
@@ -7135,7 +7135,7 @@ mod tests {
     /// slot folder's fault, and the start retries without the flag.
     #[test]
     fn gh190_the_refused_slot_folder_is_dropped_for_the_retry() {
-        let stderr = "error while handling argument \"--slot-save-path\": not a directory: C:\\Users\\Şaban Yılmaz\\AppData\\Roaming\\Locally Uncensored\\kv-slots\n\nusage:\n";
+        let stderr = "error while handling argument \"--slot-save-path\": not a directory: C:\\Users\\Şaban Yılmaz\\AppData\\Roaming\\PNY Assistant\\kv-slots\n\nusage:\n";
         assert!(super::stderr_blames_the_slot_dir(stderr));
         assert!(!super::stderr_blames_the_slot_dir("llama_model_load: error loading model: tensor 'blk.0' data is not within the file bounds"));
         assert!(!super::stderr_blames_the_port(stderr));
@@ -7556,14 +7556,14 @@ mod tests {
         );
     }
 
-    /// E1 (3.0.9): every option LU hands the bundled llama.cpp, checked
+    /// E1 (3.0.9): every option PNY hands the bundled llama.cpp, checked
     /// against the option list of the pinned tag. b11960 dropped `--mlock`
     /// and `--no-mmap`, and an option the server does not know ends it before
     /// it loads a byte: nothing but a real start would have shown that. The
     /// list is per tag (fixtures/llama-flags/<tag>.txt), so a bump without a
     /// new list turns this red, and a new list shows every option that went.
     #[test]
-    fn flags_lu_passes_exist_in_the_pinned_engine() {
+    fn flags_pny_passes_exist_in_the_pinned_engine() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
         let script = std::fs::read_to_string(root.join("../scripts/build-llama.sh")).unwrap();
         let tag = script
@@ -7649,17 +7649,17 @@ mod tests {
             ..Default::default()
         };
         let args = build_server_args(
-            "/Users/me/Library/Application Support/LU/models/Nemo 12B.gguf",
+            "/Users/me/Library/Application Support/PNY/models/Nemo 12B.gguf",
             &tuning,
             8129,
             Some("/slots"),
             Some("/models/Nemo 12B.mmproj.gguf"),
             None,
         );
-        let line = command_line(Path::new("/opt/lu/lu-llama-server"), &args);
+        let line = command_line(Path::new("/opt/pny/pny-llama-server"), &args);
 
         for wanted in [
-            "/opt/lu/lu-llama-server",
+            "/opt/pny/pny-llama-server",
             "--port 8129",
             "--ctx-size 8192",
             "-ngl 24",
@@ -7675,7 +7675,7 @@ mod tests {
         // A path with spaces stays ONE argument to the eye, or the reader of
         // the log counts two files where the start passed one.
         assert!(
-            line.contains("-m \"/Users/me/Library/Application Support/LU/models/Nemo 12B.gguf\""),
+            line.contains("-m \"/Users/me/Library/Application Support/PNY/models/Nemo 12B.gguf\""),
             "{line}"
         );
         assert!(line.contains("--mmproj \"/models/Nemo 12B.mmproj.gguf\""), "{line}");
@@ -7687,7 +7687,7 @@ mod tests {
         // argv does not carry sends the next reader hunting a setting nobody
         // made.
         let line = command_line(
-            Path::new("/opt/lu/lu-llama-server"),
+            Path::new("/opt/pny/pny-llama-server"),
             &build_server_args("/m.gguf", &EngineTuning::default(), 8127, None, None, None),
         );
         for unwanted in ["-ctk", "-ctv", "-fa", "-t ", "--load-mode", "--mmproj", "--slot-save-path"] {
@@ -8143,7 +8143,7 @@ mod tests {
     fn gh156_auto_on_a_card_only_its_total_is_known_of_goes_to_the_engine() {
         use crate::commands::gpu::VramReading;
         // The RX 5700 of GH #156: Vulkan, no nvidia-smi, the card's total out
-        // of sysfs or the registry. The engine measures, LU does not guess.
+        // of sysfs or the registry. The engine measures, PNY does not guess.
         let total = VramReading { bytes: 8176 * 1024 * 1024, free: false, source: "detect_gpus", total: None, devices: 1 };
         assert!(engine_fits_layers(Some(&total), false), "an AMD or Intel card on Windows or Linux");
         // A measured-free reading keeps the plan, and so does the Mac.
@@ -8157,7 +8157,7 @@ mod tests {
         assert_eq!(auto.gpu_layers, -1);
         let args = build_server_args("/m.gguf", &auto, 8127, None, None, Some(ENGINE_DECIDES));
         let at = args.iter().position(|a| a == "-ngl").expect("-ngl in argv");
-        assert_eq!(args[at + 1], "auto", "llama-server gets its own word, not a number LU made up");
+        assert_eq!(args[at + 1], "auto", "llama-server gets its own word, not a number PNY made up");
         assert!(!args.iter().any(|a| a == "--fit"), "fit is on by default in the pinned engine");
     }
 
@@ -8838,9 +8838,9 @@ program_source:1571:27: note: subexpression not valid in a constant expression
     fn sidecar_name_has_exe_only_on_windows() {
         let name = sidecar_binary_name();
         if cfg!(target_os = "windows") {
-            assert_eq!(name, "lu-llama-server.exe");
+            assert_eq!(name, "pny-llama-server.exe");
         } else {
-            assert_eq!(name, "lu-llama-server");
+            assert_eq!(name, "pny-llama-server");
         }
     }
 
@@ -8912,12 +8912,12 @@ program_source:1571:27: note: subexpression not valid in a constant expression
 
     #[test]
     fn verbatim_prefixed_adds_the_prefix_to_a_drive_path() {
-        assert_eq!(verbatim_prefixed(&utf16(r"C:\LU\long\path")), utf16(r"\\?\C:\LU\long\path"));
+        assert_eq!(verbatim_prefixed(&utf16(r"C:\PNY\long\path")), utf16(r"\\?\C:\PNY\long\path"));
     }
 
     #[test]
     fn verbatim_prefixed_does_not_double_an_existing_prefix() {
-        let already = utf16(r"\\?\C:\LU\long\path");
+        let already = utf16(r"\\?\C:\PNY\long\path");
         assert_eq!(verbatim_prefixed(&already), already);
     }
 
@@ -8931,7 +8931,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
 
     #[test]
     fn strip_verbatim_prefix_undoes_a_plain_verbatim_prefix() {
-        assert_eq!(strip_verbatim_prefix(&utf16(r"\\?\C:\LU~1")), utf16(r"C:\LU~1"));
+        assert_eq!(strip_verbatim_prefix(&utf16(r"\\?\C:\PNY~1")), utf16(r"C:\PNY~1"));
     }
 
     #[test]
@@ -8942,18 +8942,18 @@ program_source:1571:27: note: subexpression not valid in a constant expression
     #[test]
     fn strip_verbatim_prefix_leaves_an_unprefixed_path_alone() {
         // Negative control: nothing to strip must not eat real characters.
-        assert_eq!(strip_verbatim_prefix(&utf16(r"C:\LU~1")), utf16(r"C:\LU~1"));
+        assert_eq!(strip_verbatim_prefix(&utf16(r"C:\PNY~1")), utf16(r"C:\PNY~1"));
     }
 
     #[test]
     fn verbatim_prefix_and_strip_round_trip_a_drive_path() {
-        let original = utf16(r"C:\Program Files\Locally Uncensored\resources\llama\x86_64-pc-windows-msvc");
+        let original = utf16(r"C:\Program Files\PNY Assistant\resources\llama\x86_64-pc-windows-msvc");
         assert_eq!(strip_verbatim_prefix(&verbatim_prefixed(&original)), original);
     }
 
     #[test]
     fn verbatim_prefix_and_strip_round_trip_a_unc_path() {
-        let original = utf16(r"\\fileserver\share\LU\resources\llama\x86_64-pc-windows-msvc");
+        let original = utf16(r"\\fileserver\share\PNY\resources\llama\x86_64-pc-windows-msvc");
         assert_eq!(strip_verbatim_prefix(&verbatim_prefixed(&original)), original);
     }
 
@@ -8967,7 +8967,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         assert_eq!(strip_verbatim_prefix(&utf16(r"\\?\unc\server\share\x")), utf16(r"\\server\share\x"));
         // Negative control: this must still be the ONLY thing that changes;
         // an unrelated path is not touched by the case-insensitive compare.
-        assert_eq!(strip_verbatim_prefix(&utf16(r"C:\LU~1")), utf16(r"C:\LU~1"));
+        assert_eq!(strip_verbatim_prefix(&utf16(r"C:\PNY~1")), utf16(r"C:\PNY~1"));
     }
 
     #[test]
@@ -8986,7 +8986,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         // The verbatim prefix disables all string parsing, forward slashes
         // included, so a mixed-separator input must be normalized to
         // backslashes FIRST or the result would not resolve as a path at all.
-        assert_eq!(verbatim_prefixed(&utf16("C:/LU/long/path")), utf16(r"\\?\C:\LU\long\path"));
+        assert_eq!(verbatim_prefixed(&utf16("C:/PNY/long/path")), utf16(r"\\?\C:\PNY\long\path"));
         // A UNC path with forward slashes must still be recognized as UNC
         // AFTER normalization, not missed because the check ran too early.
         assert_eq!(verbatim_prefixed(&utf16("//server/share/x")), utf16(r"\\?\UNC\server\share\x"));
@@ -9003,7 +9003,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
 
     #[test]
     fn decide_long_path_current_dir_falls_back_to_a_short_name_that_fits() {
-        let short = PathBuf::from(r"C:\LU~1");
+        let short = PathBuf::from(r"C:\PNY~1");
         let decision = decide_long_path_current_dir(295, || Some((short.clone(), 7)));
         assert_eq!(decision, LongPathDecision::UseShortName(short));
     }
@@ -9012,7 +9012,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
     fn decide_long_path_current_dir_skips_current_dir_when_the_short_name_is_still_too_long() {
         // An 8.3 short name is not guaranteed to be short: a deeply nested
         // long path still has one short component per level.
-        let still_long = PathBuf::from("C:\\".to_string() + &"LU~1\\".repeat(60));
+        let still_long = PathBuf::from("C:\\".to_string() + &"PNY~1\\".repeat(60));
         let long_len = still_long.to_string_lossy().chars().count();
         assert!(exceeds_classic_current_dir_limit(long_len));
         let decision = decide_long_path_current_dir(295, || Some((still_long, long_len)));
@@ -9041,7 +9041,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         // Step 1 outranks even a long path: a library the loader itself named
         // is more certain than an inferred path-length cause.
         let hint = died_failure_hint(
-            "lu-llama-server: error while loading shared libraries: libvulkan.so.1: cannot open shared object file",
+            "pny-llama-server: error while loading shared libraries: libvulkan.so.1: cannot open shared object file",
             true,
             true,
         );
@@ -9076,7 +9076,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
     #[test]
     fn died_failure_hint_falls_back_to_reinstall_advice_with_nothing_else_to_go_on() {
         let hint = died_failure_hint("some unrelated crash text", false, false);
-        assert!(hint.contains("Reinstall Locally Uncensored"), "{hint}");
+        assert!(hint.contains("Reinstall PNY Assistant"), "{hint}");
     }
 
     #[test]
@@ -9108,7 +9108,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         // LD_LIBRARY_PATH at all, get_envs() never carried the key.
         let _guard = ld_library_path_env_guard();
         std::env::set_var("LD_LIBRARY_PATH", "/tmp/.mount_LocallieGkad/usr/lib");
-        let dir = std::path::Path::new("/opt/lu/resources/llama/x86_64-unknown-linux-gnu");
+        let dir = std::path::Path::new("/opt/pny/resources/llama/x86_64-unknown-linux-gnu");
         let mut cmd = Command::new("echo");
         apply_engine_backend_dir(&mut cmd, Some(dir));
         let value = cmd
@@ -9118,7 +9118,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
             .expect("LD_LIBRARY_PATH must be set")
             .to_string_lossy()
             .into_owned();
-        assert_eq!(value, "/opt/lu/resources/llama/x86_64-unknown-linux-gnu:/tmp/.mount_LocallieGkad/usr/lib");
+        assert_eq!(value, "/opt/pny/resources/llama/x86_64-unknown-linux-gnu:/tmp/.mount_LocallieGkad/usr/lib");
         // The process's OWN inherited value (the AppImage's own
         // LD_LIBRARY_PATH, per K11/K14) survives behind it, not overwritten:
         // this process's own sidecar WANTS the AppImage-mounted libraries too
@@ -9134,7 +9134,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         // not turn into a trailing ":" with nothing after it.
         let _guard = ld_library_path_env_guard();
         std::env::set_var("LD_LIBRARY_PATH", "");
-        let dir = std::path::Path::new("/opt/lu/resources/llama/x86_64-unknown-linux-gnu");
+        let dir = std::path::Path::new("/opt/pny/resources/llama/x86_64-unknown-linux-gnu");
         let mut cmd = Command::new("echo");
         apply_engine_backend_dir(&mut cmd, Some(dir));
         let value = cmd
@@ -9156,7 +9156,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         // exactly the backend dir, nothing appended.
         let _guard = ld_library_path_env_guard();
         std::env::remove_var("LD_LIBRARY_PATH");
-        let dir = std::path::Path::new("/opt/lu/resources/llama/x86_64-unknown-linux-gnu");
+        let dir = std::path::Path::new("/opt/pny/resources/llama/x86_64-unknown-linux-gnu");
         let mut cmd = Command::new("echo");
         apply_engine_backend_dir(&mut cmd, Some(dir));
         let value = cmd
@@ -9319,7 +9319,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         // GitHub #120 (Ubuntu 26.04): Tauri's deb bundler copies
         // every externalBin straight into /usr/bin, so the file name IS the
         // system path. Debian's own llama.cpp-tools package owns
-        // /usr/bin/llama-server, and dpkg refused the entire LU install over
+        // /usr/bin/llama-server, and dpkg refused the entire PNY install over
         // it. Two things have to hold, and both are checked from the shipped
         // config rather than from a second copy of the string: the name the
         // config bundles is the name this code looks for, and it is not a
@@ -9343,13 +9343,13 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         // every SIDECAR the bundler drops into /usr/bin carries our prefix,
         // so the NEXT one cannot walk into #120 either. It is a rule about
         // externalBin only. The main binary lands in /usr/bin too, as
-        // locally-uncensored without the prefix, and that name is the deb
+        // pny-assistant without the prefix, and that name is the deb
         // package's own, so nothing else can claim it. Same rule as
         // src/lib/__tests__/linux-package-owns-its-paths.test.ts, which is
         // the copy CI actually runs.
         fn is_ours(name: &str) -> bool {
             let stem = name.strip_suffix(".exe").unwrap_or(name);
-            stem.strip_prefix("lu-").is_some_and(|rest| !rest.is_empty())
+            stem.strip_prefix("pny-").is_some_and(|rest| !rest.is_empty())
         }
         for bundled in &names {
             assert!(
@@ -9374,13 +9374,13 @@ program_source:1571:27: note: subexpression not valid in a constant expression
             );
             assert!(!is_ours(owned), "the rule has to reject {owned}");
         }
-        assert!(is_ours("lu-llama-server") && is_ours("lu-llama-server.exe"));
-        assert!(!is_ours("lu-"), "a bare prefix is not a name");
+        assert!(is_ours("pny-llama-server") && is_ours("pny-llama-server.exe"));
+        assert!(!is_ours("pny-"), "a bare prefix is not a name");
     }
 
     #[test]
     fn scan_finds_gguf_marks_none_loaded_and_ignores_others() {
-        let dir = std::env::temp_dir().join(format!("lu-engine-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-engine-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("alpha.gguf"), b"x").unwrap();
         std::fs::write(dir.join("Beta.GGUF"), b"yy").unwrap();
@@ -9403,7 +9403,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         // model, so the LM Studio branch wrote the GGUF two levels down and
         // the flat scan reported an empty models folder while a 8 GB file sat
         // right there (2026-08-27).
-        let dir = std::env::temp_dir().join(format!("lu-engine-nested-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-engine-nested-{}", std::process::id()));
         let nested = dir.join("TheDrummer").join("Cydonia-24B-v4.1-GGUF");
         std::fs::create_dir_all(&nested).unwrap();
         std::fs::write(nested.join("Cydonia-24B-v4.1-Q4_K_M.gguf"), b"aaaa").unwrap();
@@ -9419,7 +9419,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
 
     #[test]
     fn scan_stops_below_two_levels_and_prefers_the_flat_copy() {
-        let dir = std::env::temp_dir().join(format!("lu-engine-depth-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-engine-depth-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         // Flat copy: the canonical location, and the one the picker must get.
         std::fs::write(dir.join("dup.gguf"), b"a").unwrap();
@@ -9448,7 +9448,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         // Two halves of the same base name in two repos are two broken sets,
         // not one complete one. Merging them would offer a model that cannot
         // load, which is the rule a9ea114 established for MLX downloads.
-        let dir = std::env::temp_dir().join(format!("lu-engine-shardsplit-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-engine-shardsplit-{}", std::process::id()));
         let one = dir.join("userA").join("repo");
         let two = dir.join("userB").join("repo");
         std::fs::create_dir_all(&one).unwrap();
@@ -9465,7 +9465,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
 
     fn scratch(name: &str) -> PathBuf {
         let dir = std::env::temp_dir()
-            .join("lu-engine-custom")
+            .join("pny-engine-custom")
             .join(format!("{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
@@ -9565,7 +9565,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
 
     #[test]
     fn the_scan_list_drops_blanks_duplicates_and_the_app_dir_named_again() {
-        let app = Path::new("/data/Locally Uncensored/models");
+        let app = Path::new("/data/PNY Assistant/models");
         let dirs = bundled_scan_dirs(
             app,
             &[
@@ -9574,14 +9574,14 @@ program_source:1571:27: note: subexpression not valid in a constant expression
                 // The same folder with a trailing slash and the other
                 // separator: one entry, on every platform.
                 "G:/AI/Models/".to_string(),
-                "/data/Locally Uncensored/models".to_string(),
+                "/data/PNY Assistant/models".to_string(),
                 "/mnt/second".to_string(),
             ],
         );
         assert_eq!(
             dirs,
             vec![
-                PathBuf::from("/data/Locally Uncensored/models"),
+                PathBuf::from("/data/PNY Assistant/models"),
                 PathBuf::from("G:\\AI\\Models"),
                 PathBuf::from("/mnt/second"),
             ],
@@ -9771,7 +9771,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
     /// shipped, one root.
     #[test]
     fn no_custom_folder_leaves_one_root() {
-        let app = Path::new("/data/Locally Uncensored/models");
+        let app = Path::new("/data/PNY Assistant/models");
         assert_eq!(bundled_scan_dirs(app, &[]), vec![PathBuf::from(app)]);
         assert_eq!(
             bundled_scan_dirs(app, &["".to_string(), "   ".to_string()]),
@@ -10177,7 +10177,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
 
     #[test]
     fn an_engine_killed_from_outside_stops_counting_as_running() {
-        // The box: `Stop-Process` on lu-llama-server, and the line kept saying
+        // The box: `Stop-Process` on pny-llama-server, and the line kept saying
         // "Engine running / Port: 8127" for as long as anyone watched.
         let mut child = std::process::Command::new(crate::test_support::posix_shell())
             .args(["-c", "exit 0"])
@@ -11109,7 +11109,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
     #[test]
     fn illegal_instruction_with_no_backend_dir_blames_the_installation() {
         let msg = illegal_instruction_repair_sentence(None, false);
-        assert!(msg.contains("Reinstall Locally Uncensored"), "{msg}");
+        assert!(msg.contains("Reinstall PNY Assistant"), "{msg}");
         assert!(msg.to_lowercase().contains("antivirus"), "{msg}");
         assert!(msg.contains("none of the separate CPU builds"), "{msg}");
     }
@@ -11135,7 +11135,7 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         let count = count_cpu_backend_modules(dir.path());
         assert_eq!(count, 3);
         let msg = illegal_instruction_repair_sentence(Some(count), false);
-        assert!(msg.contains("Reinstall Locally Uncensored"), "{msg}");
+        assert!(msg.contains("Reinstall PNY Assistant"), "{msg}");
         assert!(msg.to_lowercase().contains("antivirus"), "{msg}");
         assert!(msg.contains("holds 3 of the separate CPU builds"), "{msg}");
         assert!(!msg.contains("none of the separate CPU builds"), "a full folder is not an empty one: {msg}");
@@ -11162,8 +11162,8 @@ program_source:1571:27: note: subexpression not valid in a constant expression
         let msg = illegal_instruction_repair_sentence(None, true);
         // Reinstalling is mentioned, but only to rule it out as a fix (a
         // true statement); it must not be OFFERED as the way out the way
-        // "Reinstall Locally Uncensored" is on Windows/Linux.
-        assert!(!msg.contains("Reinstall Locally Uncensored"), "{msg}");
+        // "Reinstall PNY Assistant" is on Windows/Linux.
+        assert!(!msg.contains("Reinstall PNY Assistant"), "{msg}");
         assert!(!msg.to_lowercase().contains("antivirus"), "{msg}");
         assert!(!msg.contains("separate CPU builds"), "{msg}");
         assert!(msg.contains("single build for every Mac"), "{msg}");
@@ -11361,7 +11361,7 @@ common_fit_params: encountered an error while trying to fit params to free devic
 cmn    common_init_: failed to load model 'C:\\Users\\x\\models\\diag-kaputt.gguf'
 srv    llama_server: exiting due to model loading error";
 
-    /// Wort fuer Wort, was lu-llama-server 049326a (b9949, aus LU 3.0.7) am
+    /// Wort fuer Wort, was pny-llama-server 049326a (b9949, aus PNY 3.0.7) am
     /// 30.10.2026 am Mac zu LiquidAI/LFM3-1.7B-GGUF Q4_K_M (sha256 3793e1e6…,
     /// heil) gesagt hat (N1). Die Datei ist in Ordnung, die Engine zu alt.
     const LFM3_AUF_B9949_STDERR: &str = "\
@@ -11416,7 +11416,7 @@ srv    llama_server: exiting due to model loading error";
     /// `gguf_init_from_reader`: sie traegt den Namen der lesenden Routine, die
     /// alte Marke suchte nach der Huelle `gguf_init_from_file` darum herum.
     const KAPUTTE_VERSION_STDERR: &str = r#"0.00.262.272 E gguf_init_from_reader: failed to read header
-0.00.262.420 E llama_model_load: error loading model: llama_model_loader: failed to load model from C:\Users\alice\AppData\Roaming\Locally Uncensored\models\P5-Kaputt-Test-Q4_K_M.gguf
+0.00.262.420 E llama_model_load: error loading model: llama_model_loader: failed to load model from C:\Users\alice\AppData\Roaming\PNY Assistant\models\P5-Kaputt-Test-Q4_K_M.gguf
 0.00.262.483 E llama_model_load_from_file_impl: failed to load model
 0.00.262.556 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model
 0.00.262.723 E gguf_init_from_reader: this GGUF file is version 684680038 but this software only supports up to version 3
@@ -11425,7 +11425,7 @@ srv    llama_server: exiting due to model loading error";
 
     /// Eine Datei mit `kopf` als erste Bytes, unter einem eigenen Namen.
     fn datei_mit(name: &str, kopf: &[u8]) -> std::path::PathBuf {
-        let dir = std::env::temp_dir().join(format!("lu-kopf-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-kopf-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let p = dir.join(format!("{name}.gguf"));
         std::fs::write(&p, kopf).unwrap();
@@ -11490,7 +11490,7 @@ srv    llama_server: exiting due to model loading error";
         // Ein Lesefehler ist kein Urteil. Die Datei kann auf einem langsamen
         // Netzlaufwerk liegen oder gerade geschrieben werden; dann soll die
         // Engine es versuchen und ihre eigene Antwort geben.
-        let fehlt = std::env::temp_dir().join("lu-kopf-gibt-es-nicht.gguf");
+        let fehlt = std::env::temp_dir().join("pny-kopf-gibt-es-nicht.gguf");
         let _ = std::fs::remove_file(&fehlt);
         assert_eq!(gguf_header_reason(&fehlt, GGUF_ROLE_MODEL), None);
         // Und eine Datei, die kuerzer als acht Bytes ist, ebenso.
@@ -11683,7 +11683,7 @@ srv    llama_server: exiting due to model loading error";
         let msg = start_failure_message(&f, 8127, Duration::from_secs(60), SecondAttempt::SameOffload, Some(mixed.path()));
         assert!(msg.contains("do not belong together"), "{msg}");
         assert!(msg.contains("llama-common.dll, llama-server-impl.dll"), "{msg}");
-        assert!(msg.contains(&format!("install LU {} again", crate::app_identity::APP_VERSION)), "{msg}");
+        assert!(msg.contains(&format!("install PNY {} again", crate::app_identity::APP_VERSION)), "{msg}");
         assert!(!msg.contains("GPU Layers to 0"), "{msg}");
         // The engine's own lines still follow for the log reader.
         assert!(msg.contains("cannot run the operation (SET_ROWS)"), "{msg}");
@@ -11704,11 +11704,11 @@ srv    llama_server: exiting due to model loading error";
     /// 01.12.2026, the message in the window on Windows said `\\?\C:\...`.
     #[test]
     fn the_mixed_engine_message_names_a_folder_the_explorer_opens() {
-        let msg = mixed_engine_files_message(&["llama-common.dll"], Path::new(r"\\?\C:\Users\x\LU"));
-        assert!(msg.contains(r"llama-common.dll in C:\Users\x\LU come from"), "{msg}");
-        assert_eq!(plain_path_text(Path::new(r"\\?\UNC\server\share\LU")), r"\\server\share\LU");
-        assert_eq!(plain_path_text(Path::new(r"C:\LU")), r"C:\LU");
-        assert_eq!(plain_path_text(Path::new("/opt/lu")), "/opt/lu");
+        let msg = mixed_engine_files_message(&["llama-common.dll"], Path::new(r"\\?\C:\Users\x\PNY"));
+        assert!(msg.contains(r"llama-common.dll in C:\Users\x\PNY come from"), "{msg}");
+        assert_eq!(plain_path_text(Path::new(r"\\?\UNC\server\share\PNY")), r"\\server\share\PNY");
+        assert_eq!(plain_path_text(Path::new(r"C:\PNY")), r"C:\PNY");
+        assert_eq!(plain_path_text(Path::new("/opt/pny")), "/opt/pny");
     }
 
     #[test]
@@ -11723,13 +11723,13 @@ srv    llama_server: exiting due to model loading error";
     }
 
     /// The check against the real installers (A91). Point
-    /// LU_A91_ENGINE_DIRS at folders like `ok=<3.1.3 files>;mixed=<3.1.3 with
+    /// PNY_A91_ENGINE_DIRS at folders like `ok=<3.1.3 files>;mixed=<3.1.3 with
     /// llama-common.dll and llama-server-impl.dll of 3.1.2>` and run with
     /// --ignored.
     #[test]
     #[ignore]
     fn real_installer_folders() {
-        let dirs = std::env::var("LU_A91_ENGINE_DIRS").expect("LU_A91_ENGINE_DIRS");
+        let dirs = std::env::var("PNY_A91_ENGINE_DIRS").expect("PNY_A91_ENGINE_DIRS");
         let new = &ENGINE_LLAMA_COMMIT[..7];
         for pair in dirs.split(';') {
             let (kind, path) = pair.split_once('=').unwrap();
@@ -11769,7 +11769,7 @@ srv    llama_server: exiting due to model loading error";
         let f = StartFailure {
             died: true,
             port_taken: false,
-            stderr: "lu-llama-server: error while loading shared libraries: libvulkan.so.1: cannot open shared object file: No such file or directory".into(),
+            stderr: "pny-llama-server: error while loading shared libraries: libvulkan.so.1: cannot open shared object file: No such file or directory".into(),
             exit_code: None, signal: None };
         let msg = start_failure_message(&f, 8127, Duration::from_secs(60), SecondAttempt::SameOffload, None);
         assert!(msg.contains("libvulkan.so.1"), "{msg}");
@@ -11817,7 +11817,7 @@ srv    llama_server: exiting due to model loading error";
         // to answer this with the raw stderr tail alone.
         let msg = embed_start_failure_message(
             "LU Engine did not become healthy on port 8128 within 60s",
-            "lu-llama-server: error while loading shared libraries: libgomp.so.1: cannot open shared object file: No such file or directory",
+            "pny-llama-server: error while loading shared libraries: libgomp.so.1: cannot open shared object file: No such file or directory",
         );
         assert!(msg.contains("libgomp.so.1"), "{msg}");
         assert!(msg.contains("A system library the LU Engine needs is missing"), "{msg}");
@@ -11844,7 +11844,7 @@ srv    llama_server: exiting due to model loading error";
     fn a_missing_library_is_read_off_the_loader_line_and_nowhere_else() {
         assert_eq!(
             stderr_names_a_missing_system_library(
-                "lu-llama-server: error while loading shared libraries: libgomp.so.1: cannot open shared object file: No such file or directory"
+                "pny-llama-server: error while loading shared libraries: libgomp.so.1: cannot open shared object file: No such file or directory"
             )
             .as_deref(),
             Some("libgomp.so.1"),
@@ -11886,13 +11886,13 @@ srv    llama_server: exiting due to model loading error";
 
     #[test]
     fn scan_missing_dir_is_empty_not_error() {
-        let dir = std::env::temp_dir().join("lu-engine-nonexistent-xyz-123");
+        let dir = std::env::temp_dir().join("pny-engine-nonexistent-xyz-123");
         assert!(scan_gguf_models(&dir).is_empty());
     }
 
     #[test]
     fn scan_collapses_a_complete_shard_set_into_one_model() {
-        let dir = std::env::temp_dir().join(format!("lu-engine-shards-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-engine-shards-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("Big-UD-IQ1_S-00001-of-00003.gguf"), b"aa").unwrap();
         std::fs::write(dir.join("Big-UD-IQ1_S-00002-of-00003.gguf"), b"bbb").unwrap();
@@ -11911,7 +11911,7 @@ srv    llama_server: exiting due to model loading error";
 
     #[test]
     fn scan_hides_incomplete_shard_sets() {
-        let dir = std::env::temp_dir().join(format!("lu-engine-partial-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-engine-partial-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         // part 2 missing → mid-download, must not impersonate a loadable model
         std::fs::write(dir.join("Half-00001-of-00003.gguf"), b"a").unwrap();
@@ -12018,7 +12018,7 @@ srv    llama_server: exiting due to model loading error";
     }
 
     #[test]
-    fn import_lands_in_the_set_lu_engine_folder() {
+    fn import_lands_in_the_set_pny_engine_folder() {
         let root = tempfile::tempdir().unwrap();
         let set = root.path().join("on the other drive").join("models");
         // The set folder wins and is created when it is not there yet.
@@ -12032,7 +12032,7 @@ srv    llama_server: exiting due to model loading error";
     }
 
     #[test]
-    fn the_cross_drive_error_names_the_lu_engine_folder_setting() {
+    fn the_cross_drive_error_names_the_pny_engine_folder_setting() {
         let dest = tempfile::tempdir().unwrap();
         // A source that is a file but whose link cannot be made: the target
         // folder does not exist, so hard_link fails and the error is shown.
@@ -12053,7 +12053,7 @@ mod orphaned_sidecar_tests {
         ProcRow { pid, parent, exe: Some(PathBuf::from(exe)) }
     }
 
-    const OURS: &str = "/Applications/LU.app/Contents/MacOS/lu-llama-server";
+    const OURS: &str = "/Applications/PNY.app/Contents/MacOS/pny-llama-server";
 
     /// Fehlerkontrolle Mac 2, Fund 9: only a sidecar of ours whose app is gone.
     #[test]
@@ -12062,7 +12062,7 @@ mod orphaned_sidecar_tests {
             row(100, Some(1), OURS),                                   // the orphan
             row(101, Some(4242), OURS),                                // a running app's sidecar
             row(102, Some(1), "/opt/homebrew/bin/llama-server"),       // the user's own
-            row(103, Some(1), "/Users/x/dev/lu/src-tauri/bin/lu-llama-server-aarch64-apple-darwin"),
+            row(103, Some(1), "/Users/x/dev/pny/src-tauri/bin/pny-llama-server-aarch64-apple-darwin"),
             row(104, None, OURS),                                      // parent unknown: not proven
             ProcRow { pid: 105, parent: Some(1), exe: None },          // unreadable: not proven
         ];
@@ -12170,7 +12170,7 @@ mod diag_tests {
         assert!(!kv_handoff_possible(&argv(&["--mmproj-url", "https://example.invalid/p.gguf"])));
         assert!(kv_handoff_possible(&argv(&["--no-mmproj"])));
         assert!(kv_handoff_possible(&argv(&["--no-mmproj-offload"])));
-        // The argv LU itself builds for a model with an image part.
+        // The argv PNY itself builds for a model with an image part.
         let ours = super::build_server_args(
             "/m/gemma.gguf",
             &super::EngineTuning::default(),
@@ -12274,7 +12274,7 @@ mod a_stub_is_not_the_engine {
     #[test]
     fn a_stub_alone_is_no_engine_and_the_error_says_what_it_is() {
         let dir = tempfile::tempdir().unwrap();
-        let stub = dir.path().join("lu-llama-server");
+        let stub = dir.path().join("pny-llama-server");
         std::fs::write(&stub, b"").unwrap();
         let candidates = [stub];
         assert_eq!(pick_engine_binary(&candidates), None);
@@ -12291,7 +12291,7 @@ mod a_stub_is_not_the_engine {
     #[test]
     fn a_text_file_of_that_name_is_not_a_program_either() {
         let dir = tempfile::tempdir().unwrap();
-        let p = dir.path().join("lu-llama-server");
+        let p = dir.path().join("pny-llama-server");
         std::fs::write(&p, b"hello").unwrap();
         assert_eq!(sidecar_file(&p), SidecarFile::NotAProgram(5));
     }
@@ -12301,7 +12301,7 @@ mod a_stub_is_not_the_engine {
     #[test]
     fn a_real_program_is_the_engine() {
         let dir = tempfile::tempdir().unwrap();
-        let p = dir.path().join("lu-llama-server");
+        let p = dir.path().join("pny-llama-server");
         std::fs::write(&p, program_bytes()).unwrap();
         assert_eq!(sidecar_file(&p), SidecarFile::Program);
         assert_eq!(pick_engine_binary(std::slice::from_ref(&p)), Some(p));

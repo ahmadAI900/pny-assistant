@@ -12,25 +12,25 @@ from pathlib import Path
 import httpx
 import pytest
 
-from lu_voice_loop.models import load_manifest
+from pny_voice_loop.models import load_manifest
 
 PACKAGE_ROOT = Path(__file__).resolve().parent.parent
-REAL_MODELS = os.environ.get("LU_VOICE_MODELS_DIR")
+REAL_MODELS = os.environ.get("PNY_VOICE_MODELS_DIR")
 TOKEN = "startup-test-token-" + "y" * 32
 
 
 def run(args: list[str], env: dict | None = None, stdin=subprocess.DEVNULL, timeout: float = 60.0) -> subprocess.CompletedProcess:
-    base = {k: v for k, v in os.environ.items() if not k.startswith("LU_VOICE_")}
+    base = {k: v for k, v in os.environ.items() if not k.startswith("PNY_VOICE_")}
     return subprocess.run(
-        [sys.executable, "-m", "lu_voice_loop", *args], cwd=PACKAGE_ROOT, env=base | (env or {}),
+        [sys.executable, "-m", "pny_voice_loop", *args], cwd=PACKAGE_ROOT, env=base | (env or {}),
         stdin=stdin, capture_output=True, text=True, timeout=timeout,
     )
 
 
 def spawn(args: list[str], env: dict | None = None) -> subprocess.Popen:
-    base = {k: v for k, v in os.environ.items() if not k.startswith("LU_VOICE_")}
+    base = {k: v for k, v in os.environ.items() if not k.startswith("PNY_VOICE_")}
     return subprocess.Popen(
-        [sys.executable, "-m", "lu_voice_loop", *args], cwd=PACKAGE_ROOT, env=base | (env or {}),
+        [sys.executable, "-m", "pny_voice_loop", *args], cwd=PACKAGE_ROOT, env=base | (env or {}),
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
     )
 
@@ -67,13 +67,13 @@ def test_token_must_come_from_the_environment(hollow_models):
     assert result.returncode == 2
     fatal = events(result.stdout)[-1]
     assert fatal["event"] == "fatal" and fatal["code"] == "bad_environment"
-    assert "LU_VOICE_TOKEN" in fatal["message"]
+    assert "PNY_VOICE_TOKEN" in fatal["message"]
     # There is no way to pass it as an argument.
     assert run(["--port", "0", "--models-dir", str(hollow_models), "--token", TOKEN]).returncode == 2
 
 
 def test_missing_model_is_named(tmp_path):
-    result = run(["--port", "0", "--models-dir", str(tmp_path)], env={"LU_VOICE_TOKEN": TOKEN})
+    result = run(["--port", "0", "--models-dir", str(tmp_path)], env={"PNY_VOICE_TOKEN": TOKEN})
     assert result.returncode == 3
     fatal = events(result.stdout)[-1]
     assert fatal["code"] == "model_missing"
@@ -85,7 +85,7 @@ def test_incomplete_model_is_named(hollow_models):
     victim = hollow_models / "tts/pocket-tts-english/model.safetensors"
     with victim.open("r+b") as handle:
         handle.truncate(1000)
-    result = run(["--port", "0", "--models-dir", str(hollow_models)], env={"LU_VOICE_TOKEN": TOKEN})
+    result = run(["--port", "0", "--models-dir", str(hollow_models)], env={"PNY_VOICE_TOKEN": TOKEN})
     assert result.returncode == 3
     fatal = events(result.stdout)[-1]
     assert fatal["code"] == "model_incomplete" and "tts/pocket-tts-english/model.safetensors" in fatal["message"]
@@ -96,7 +96,7 @@ def test_busy_port_is_reported_at_once(hollow_models):
         holder.bind(("127.0.0.1", 0))
         holder.listen()
         port = holder.getsockname()[1]
-        result = run(["--port", str(port), "--models-dir", str(hollow_models)], env={"LU_VOICE_TOKEN": TOKEN})
+        result = run(["--port", str(port), "--models-dir", str(hollow_models)], env={"PNY_VOICE_TOKEN": TOKEN})
     assert result.returncode == 4
     fatal = events(result.stdout)[-1]
     assert fatal["code"] == "port_in_use"
@@ -110,7 +110,7 @@ def test_verify_models_catches_a_bad_checksum(hollow_models):
 
 
 def test_unloadable_model_ends_the_process_with_a_message(hollow_models):
-    process = spawn(["--port", "0", "--models-dir", str(hollow_models)], env={"LU_VOICE_TOKEN": TOKEN})
+    process = spawn(["--port", "0", "--models-dir", str(hollow_models)], env={"PNY_VOICE_TOKEN": TOKEN})
     try:
         assert read_event(process, "listening")["event"] == "listening"
         fatal = read_event(process, "ready")
@@ -123,7 +123,7 @@ def test_unloadable_model_ends_the_process_with_a_message(hollow_models):
 
 
 def test_stdin_close_ends_the_process(hollow_models):
-    process = spawn(["--port", "0", "--models-dir", str(hollow_models)], env={"LU_VOICE_TOKEN": TOKEN})
+    process = spawn(["--port", "0", "--models-dir", str(hollow_models)], env={"PNY_VOICE_TOKEN": TOKEN})
     try:
         assert read_event(process, "listening")["event"] == "listening"
         process.stdin.close()
@@ -134,7 +134,7 @@ def test_stdin_close_ends_the_process(hollow_models):
 
 
 def test_binds_loopback_only(hollow_models):
-    process = spawn(["--port", "0", "--models-dir", str(hollow_models)], env={"LU_VOICE_TOKEN": TOKEN})
+    process = spawn(["--port", "0", "--models-dir", str(hollow_models)], env={"PNY_VOICE_TOKEN": TOKEN})
     try:
         port = read_event(process, "listening")["port"]
         with socket.socket() as probe:
@@ -161,7 +161,7 @@ def _lan_ip() -> str | None:
 
 # ---- with the real models ------------------------------------------------------
 
-needs_models = pytest.mark.skipif(not REAL_MODELS, reason="set LU_VOICE_MODELS_DIR to the installed voice models")
+needs_models = pytest.mark.skipif(not REAL_MODELS, reason="set PNY_VOICE_MODELS_DIR to the installed voice models")
 
 
 @needs_models
@@ -175,7 +175,7 @@ def test_real_models_pass_the_checksum():
 @pytest.mark.models
 @pytest.mark.parametrize("how", ["sigterm", "stdin"])
 def test_real_start_becomes_ready_and_stops_cleanly(how):
-    process = spawn(["--port", "0", "--models-dir", REAL_MODELS], env={"LU_VOICE_TOKEN": TOKEN})
+    process = spawn(["--port", "0", "--models-dir", REAL_MODELS], env={"PNY_VOICE_TOKEN": TOKEN})
     try:
         port = read_event(process, "listening")["port"]
         assert read_event(process, "ready")["event"] == "ready"

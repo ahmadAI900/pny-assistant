@@ -10,7 +10,7 @@
 //!
 //! The classic Windows mistake is to mix logical and physical pixels on a
 //! display scaled to 125 or 150 percent, or to treat the primary monitor as
-//! the whole desktop. LU avoids the first by never holding a logical value:
+//! the whole desktop. PNY avoids the first by never holding a logical value:
 //! the Windows adapter works on a per-monitor DPI aware thread, so every
 //! number it reads or sends is a physical pixel and nothing is converted by
 //! a scale factor. The second is the virtual desktop mapping below.

@@ -1,6 +1,6 @@
 /**
  * Round 35, D1 (iOS check of package 15): adding a document failed once with
- * "Failed. Failed to extract text from "lu-test.txt": The object can not be
+ * "Failed. Failed to extract text from "pny-test.txt": The object can not be
  * found here.", a sentence of WebKit with "Failed" twice. The file field hands
  * the web view a copy the system can remove; its hash was read, its text a
  * moment later was not.
@@ -14,7 +14,7 @@ import { AGENT_STRINGS } from '../../../strings/agent'
 import { failureReason, holdAtPick, isFileGone, reasonForUser } from '../parts/documents-logic'
 
 const S = AGENT_STRINGS.documents
-const WEBKIT = 'Failed to extract text from "lu-test.txt": The object can not be found here.'
+const WEBKIT = 'Failed to extract text from "pny-test.txt": The object can not be found here.'
 
 function notFound(): DOMException {
   return new DOMException('The object can not be found here.', 'NotFoundError')
@@ -22,7 +22,7 @@ function notFound(): DOMException {
 
 /** A picked file whose system copy is gone after `reads` reads. */
 function vanishing(reads: number): File {
-  const file = new File(['The tide comes twice a day.'], 'lu-test.txt', { type: 'text/plain' })
+  const file = new File(['The tide comes twice a day.'], 'pny-test.txt', { type: 'text/plain' })
   let left = reads
   const gate = <T>(real: () => Promise<T>) => () => (left-- > 0 ? real() : Promise.reject(notFound()))
   Object.defineProperty(file, 'arrayBuffer', { value: gate(() => Blob.prototype.arrayBuffer.call(file)) })
@@ -33,7 +33,7 @@ function vanishing(reads: number): File {
 describe('D1: the sentence for a file that was gone', () => {
   it('says what happened and what to do, without the words of WebKit and without "Failed" twice', () => {
     const said = reasonForUser(WEBKIT)
-    expect(said).toBe(S.fileGone('lu-test.txt'))
+    expect(said).toBe(S.fileGone('pny-test.txt'))
     expect(said).toMatch(/Try adding the file again\./)
     expect(said).not.toMatch(/can not be found|^Failed/)
     // The row puts "Failed." in front: once, not twice.
@@ -44,12 +44,12 @@ describe('D1: the sentence for a file that was gone', () => {
   it('the code file_gone of api/rag.ts says the same', async () => {
     const err = await extractText(vanishing(0)).catch((e: unknown) => e)
     expect((err as { code?: string }).code).toBe('file_gone')
-    expect(failureReason(err)).toBe(S.fileGone('lu-test.txt'))
+    expect(failureReason(err)).toBe(S.fileGone('pny-test.txt'))
   })
 
   it('a broken file keeps its reason, without "Failed to extract text from"', () => {
     const said = reasonForUser('Failed to extract text from "notes.pdf": Invalid PDF structure.')
-    expect(said).toBe('LU could not read "notes.pdf": Invalid PDF structure.')
+    expect(said).toBe('PNY could not read "notes.pdf": Invalid PDF structure.')
     expect(isFileGone('Failed to extract text from "notes.pdf": Invalid PDF structure.')).toBe(false)
   })
 })
@@ -60,7 +60,7 @@ describe('D1: the bytes are read once, right after the pick', () => {
     const held = await holdInMemory(picked)
     await expect(picked.text()).rejects.toThrow(/can not be found/)
     expect(await extractText(held)).toBe('The tide comes twice a day.')
-    expect(held.name).toBe('lu-test.txt')
+    expect(held.name).toBe('pny-test.txt')
   })
 
   it('a first read that fails is tried once more', async () => {

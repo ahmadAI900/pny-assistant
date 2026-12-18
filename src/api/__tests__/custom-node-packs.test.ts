@@ -66,7 +66,7 @@ describe('parseNodeRepoLink, the same rule as node_repo_from_url in Rust', () =>
     expect(parseNodeRepoLink(link).ok).toBe(false)
   })
 
-  it('every registry entry passes the rule, so LU\'s own installs keep working', () => {
+  it('every registry entry passes the rule, so PNY\'s own installs keep working', () => {
     for (const entry of Object.values(CUSTOM_NODE_REGISTRY)) {
       const parsed = parseNodeRepoLink(entry.repo)
       expect(parsed.ok, entry.repo).toBe(true)
@@ -75,7 +75,7 @@ describe('parseNodeRepoLink, the same rule as node_repo_from_url in Rust', () =>
   })
 })
 
-describe('packsForMissingTypes, only from LU\'s own registry', () => {
+describe('packsForMissingTypes, only from PNY\'s own registry', () => {
   it('offers the pack for a listed type, a type by its prefix and an extra type it names', () => {
     const { installable, unknown } = packsForMissingTypes([
       'VHS_VideoCombine', 'VHS_SplitImages', 'DualCLIPLoaderGGUF', 'SomeoneElsesNode', 'VHS_VideoCombine',

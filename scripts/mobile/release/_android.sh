@@ -1,7 +1,7 @@
 #!/bin/bash
 # Der Android-Teil der Release-Skripte. Wird nach _gemeinsam.sh eingelesen.
 #
-# Die Signatur kommt allein ueber LU_ANDROID_KEY_PROPERTIES: die Variable nennt
+# Die Signatur kommt allein ueber PNY_ANDROID_KEY_PROPERTIES: die Variable nennt
 # eine key.properties, Gradle liest nur sie (app/build.gradle.kts). Die Datei
 # braucht vier Felder:
 #   storeFile      Pfad zum Keystore (.jks oder .keystore)
@@ -25,17 +25,17 @@ android_umgebung() {
 }
 
 android_schluessel_pruefen() {
-  local lokal="$ANDROID_PROJEKT/key.properties" datei="${LU_ANDROID_KEY_PROPERTIES:-}" feld store alias luecke=0
+  local lokal="$ANDROID_PROJEKT/key.properties" datei="${PNY_ANDROID_KEY_PROPERTIES:-}" feld store alias luecke=0
   if [ -z "$datei" ]; then
     if [ -f "$lokal" ]; then
-      missing "signing key: LU_ANDROID_KEY_PROPERTIES is not set. There is a src-tauri/gen/android/key.properties, but Gradle only reads the file this variable names: export LU_ANDROID_KEY_PROPERTIES=\"\$PWD/src-tauri/gen/android/key.properties\""
+      missing "signing key: PNY_ANDROID_KEY_PROPERTIES is not set. There is a src-tauri/gen/android/key.properties, but Gradle only reads the file this variable names: export PNY_ANDROID_KEY_PROPERTIES=\"\$PWD/src-tauri/gen/android/key.properties\""
     else
-      missing "signing key: LU_ANDROID_KEY_PROPERTIES is not set and there is no src-tauri/gen/android/key.properties. Fill a copy of key.properties.example (storeFile, keyAlias, storePassword, keyPassword), keep it outside the repository, and export LU_ANDROID_KEY_PROPERTIES=/path/to/key.properties"
+      missing "signing key: PNY_ANDROID_KEY_PROPERTIES is not set and there is no src-tauri/gen/android/key.properties. Fill a copy of key.properties.example (storeFile, keyAlias, storePassword, keyPassword), keep it outside the repository, and export PNY_ANDROID_KEY_PROPERTIES=/path/to/key.properties"
     fi
     return 0
   fi
   if [ ! -f "$datei" ]; then
-    missing "signing key: LU_ANDROID_KEY_PROPERTIES names a file that does not exist"
+    missing "signing key: PNY_ANDROID_KEY_PROPERTIES names a file that does not exist"
     return 0
   fi
   for feld in storeFile keyAlias storePassword keyPassword; do
@@ -55,7 +55,7 @@ android_schluessel_pruefen() {
   fi
   case "$(printf '%s %s %s' "$datei" "$store" "$alias" | tr '[:upper:]' '[:lower:]')" in
     *wegwerf*)
-      missing "throwaway signature: LU_ANDROID_KEY_PROPERTIES points at the throwaway keystore (make-wegwerf-keystore.sh). A package signed with it must never be published. Point the variable at the real key.properties."
+      missing "throwaway signature: PNY_ANDROID_KEY_PROPERTIES points at the throwaway keystore (make-wegwerf-keystore.sh). A package signed with it must never be published. Point the variable at the real key.properties."
       return 0 ;;
   esac
   ok "signing key: key.properties has all four fields and the keystore exists (the certificate is checked on the finished package)"
@@ -90,9 +90,9 @@ android_bauen_und_pruefen() {
   pfade_umschreiben aarch64-linux-android $TAURI_ANDROID_RUSTFLAGS
   # Zweites Argument leer: KEINE Cargo-Features. Nur arm64-v8a.
   if [ "$mit_aab" = "1" ]; then
-    VITE_LU_STORE_PRESET="$preset" LU_ANDROID_AAB=1 "$WURZEL/scripts/mobile/android-bauen.sh" release "" aarch64
+    VITE_PNY_STORE_PRESET="$preset" PNY_ANDROID_AAB=1 "$WURZEL/scripts/mobile/android-bauen.sh" release "" aarch64
   else
-    VITE_LU_STORE_PRESET="$preset" "$WURZEL/scripts/mobile/android-bauen.sh" release "" aarch64
+    VITE_PNY_STORE_PRESET="$preset" "$WURZEL/scripts/mobile/android-bauen.sh" release "" aarch64
   fi
   [ -f "$APK" ] || abbruch "the build ended without an APK at ${APK#"$WURZEL"/}"
   if [ "$(stat -f %m "$WURZEL/dist/index.html" 2>/dev/null || echo 0)" -lt "$start" ]; then

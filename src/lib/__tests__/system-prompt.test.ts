@@ -72,7 +72,7 @@ describe('system prompt', () => {
   })
 
   it('appends the house part to a surface prompt exactly once', () => {
-    const surface = 'You are the Coding Agent inside LU.'
+    const surface = 'You are the Coding Agent inside PNY.'
     const once = withHouseConduct(surface)
     expect(once).toContain(HOUSE_CONDUCT)
     expect(withHouseConduct(once)).toBe(once)
@@ -165,13 +165,13 @@ describe('die Reichweitenzeile haengt an jeder Oberflaeche mit einem Menschen da
   })
 
   it('Code, mit und ohne Hermes-Werkzeugtext', () => {
-    const code = withHouseConduct('You are the Coding Agent inside LU.')
+    const code = withHouseConduct('You are the Coding Agent inside PNY.')
     traegtDenHausteil(code, false)
     const unterHermes = `${buildHermesToolPrompt(HERMES_TOOLS)}\n\n${code}`
     traegtDenHausteil(unterHermes, false)
     // Der Werkzeugvertrag verdraengt den Grundtext nicht, beide stehen da.
     expect(unterHermes).toContain('<tool_call>')
-    expect(unterHermes).toContain('You are the Coding Agent inside LU.')
+    expect(unterHermes).toContain('You are the Coding Agent inside PNY.')
   })
 
   it('Gruppenchat: jedes Mitglied traegt ihn einmal', () => {

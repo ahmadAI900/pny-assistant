@@ -27,14 +27,14 @@ const src = (rel: string) => readFileSync(resolve(dirname(fileURLToPath(import.m
 /** The desktop sentences, as they stood at their call sites. Do not edit to
  *  make a test pass: a change here is a change to what desktop users read. */
 const DESKTOP_PINNED: Record<PlatformTextKey, string> = {
-  micUnavailable: "Microphone unavailable, check mic permissions for LU in System Settings",
+  micUnavailable: "Microphone unavailable, check mic permissions for PNY in System Settings",
   transcriptionFailed: "Transcription failed, check the microphone and try again",
   sttSignedOut: "Signed out, sign in again to use cloud dictation",
   sttCloudDown: "Cloud transcription is unavailable right now, try again",
   micHintCloud: "Cloud dictation needs a signed-in account with credits. Sign in under Settings \u2192 Account.",
   micHintLocal: "Speech-to-text is not installed. Install faster-whisper in Settings \u2192 Voice & Remote.",
-  agentBackendLost: "Lost the connection to the local model backend mid-response, it may have crashed, been closed, or was busy swapping models. LU already retried automatically.\n\nCheck that Ollama / LM Studio is running (and the model still loads), then send the message again.\n\nDetails: {details}",
-  agentToolTransportSwitched: "This model refused native tool calling, so this run could not use tools. LU has switched it to the prompt-based tool transport, the same one the Coding surface uses. Send your message again and the agent will run with tools.",
+  agentBackendLost: "Lost the connection to the local model backend mid-response, it may have crashed, been closed, or was busy swapping models. PNY already retried automatically.\n\nCheck that Ollama / LM Studio is running (and the model still loads), then send the message again.\n\nDetails: {details}",
+  agentToolTransportSwitched: "This model refused native tool calling, so this run could not use tools. PNY has switched it to the prompt-based tool transport, the same one the Coding surface uses. Send your message again and the agent will run with tools.",
   agentNoToolSupport: "This model does not support tool calling, so it can't run in Agent mode. Pick a model shown with the tools badge, or turn tools off for plain chat.",
   cloudSessionEndedMidRun: "Your LU Cloud session ended and could not be renewed, so the run stopped here. Sign in again in Settings, then carry on.",
   localFilesNotice: "Plain chat cannot open files on this computer. Turn on Agent above the message box, choose \"Pick a folder\u2026\" and select the folder that holds them, then ask again. Agent needs a model that can use tools.",
@@ -141,7 +141,7 @@ describe('the phone wordings', () => {
       'The model on this device is not answering. It is either still loading or the system stopped it to free memory. Wait a moment and send again, or open Models and load it again.',
     )
     expect(platformText('agentBackendLost', { details: 'ECONNRESET' })).toBe(
-      'Lost the connection to the model on this device mid-response. The system may have stopped it to free memory. LU already retried automatically.\n\nOpen Models and load the model again, then send the message again.\n\nDetails: ECONNRESET',
+      'Lost the connection to the model on this device mid-response. The system may have stopped it to free memory. PNY already retried automatically.\n\nOpen Models and load the model again, then send the message again.\n\nDetails: ECONNRESET',
     )
     expect(platformText('renderStillRunning')).toBe(
       'Still rendering, this is taking longer than expected. It lands in your gallery when it is done, you can keep using the app.',
@@ -179,7 +179,7 @@ async function callSitesOn(device: Parameters<typeof standOn>[0]) {
   standOn(device)
   const [files, refusal, ensure, sw, offload, docs, transport, target, exp, chatFiles, hints, voiceButton] = await Promise.all([
     import('../local-file-intent'), import('../workspace-refusal'), import('../../api/builtin-ensure'),
-    import('../../api/lu-engine-switch'), import('../engine-offload'), import('../docs-availability'),
+    import('../../api/pny-engine-switch'), import('../engine-offload'), import('../docs-availability'),
     import('../local-backend-transport'), import('../text-download-target'), import('../chat-export'),
     import('../chat-files'), import('../../api/agents/error-hints'), import('../../components/chat/VoiceButton'),
   ])
@@ -187,7 +187,7 @@ async function callSitesOn(device: Parameters<typeof standOn>[0]) {
     localFilesNotice: files.LOCAL_FILES_NOTICE,
     outsideWorkspaceNotice: refusal.OUTSIDE_WORKSPACE_NOTICE,
     engineSwitchedOff: ensure.BUILTIN_SLOT_OFF_MESSAGE,
-    engineFileGone: sw.LU_ENGINE_FILE_GONE,
+    engineFileGone: sw.PNY_ENGINE_FILE_GONE,
     engineCpuOnly: offload.ENGINE_CPU_ONLY_NOTE,
     docsTitleCloudLocal: docs.DOCS_TITLE_CLOUD_LOCAL,
     docsTitleNoEmbeddings: docs.DOCS_TITLE_NO_EMBEDDINGS,

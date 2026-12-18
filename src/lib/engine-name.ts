@@ -7,13 +7,13 @@
  * `builtin`, the Tauri commands are still `*_bundled_engine`.
  *
  * Two names therefore exist in the wild at once. The old one is written into
- * `lu-providers` on every machine that ran an earlier version, into the
+ * `pny-providers` on every machine that ran an earlier version, into the
  * `displaced` memory of the openai slot, and into chats that recorded which
  * backend answered. So the app WRITES the new name and READS both.
  */
 
 /** The name written into every new provider config and model row. */
-export const LU_ENGINE_NAME = 'LU Engine'
+export const PNY_ENGINE_NAME = 'LU Engine'
 
 /** The name written by 2.5.7 through 2.6.7. Still on disk, never written again. */
 export const LEGACY_ENGINE_NAME = 'Built-in Engine'
@@ -26,9 +26,9 @@ export const LEGACY_ENGINE_NAME = 'Built-in Engine'
  * stamp the bare name, but a persisted row can carry a suffix, and the pre-2.6.8
  * matcher this replaces was a substring test too.
  */
-export function isLuEngineName(name: string | null | undefined): boolean {
+export function isPnyEngineName(name: string | null | undefined): boolean {
   const n = (name || '').toLowerCase()
-  return n.includes('lu engine') || n.includes('built-in engine') || n.includes('built in engine')
+  return n.includes('lu engine') || n.includes('pny engine') || n.includes('built-in engine') || n.includes('built in engine')
 }
 
 /**
@@ -39,5 +39,5 @@ export function isLuEngineName(name: string | null | undefined): boolean {
 export function renameLegacyEngine<T extends { name?: string }>(config: T): T {
   if (!config || typeof config.name !== 'string') return config
   if (config.name.trim().toLowerCase() !== LEGACY_ENGINE_NAME.toLowerCase()) return config
-  return { ...config, name: LU_ENGINE_NAME }
+  return { ...config, name: PNY_ENGINE_NAME }
 }

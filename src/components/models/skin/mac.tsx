@@ -1,7 +1,7 @@
 // The Mac face of the Model Manager: the redesign of 08.10.2026. A narrow
 // rail like the one in Settings, the lane's name as the heading of the page,
-// Get new and Installed as text tabs, one tile surface (`.lu-tile`) and one
-// tinted action per tile (`.lu-tonal`).
+// Get new and Installed as text tabs, one tile surface (`.pny-tile`) and one
+// tinted action per tile (`.pny-tonal`).
 //
 // Only macOS draws it (skin/which.ts). Windows and Linux keep skin/classic.
 import { useEffect, useRef, useState } from 'react'
@@ -41,7 +41,7 @@ const railItem = (active: boolean) =>
   'flex items-center justify-center lg:justify-start gap-2 h-[var(--control-h-md)] lg:pl-2 lg:pr-2.5 '
   + 'rounded-md border-l-2 t-control transition-colors '
   + (active
-    ? 'bg-lu-accent-soft border-l-lu-accent-edge dark:border-l-lu-accent text-gray-900 dark:text-white'
+    ? 'bg-pny-accent-soft border-l-pny-accent-edge dark:border-l-pny-accent text-gray-900 dark:text-white'
     : 'border-l-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/[0.04]')
 
 /** Get new and Installed: the two views of a lane, as tabs on one rule. The
@@ -50,7 +50,7 @@ const railItem = (active: boolean) =>
 const viewTab = (open: boolean) =>
   '-mb-px inline-flex items-center gap-1.5 h-[var(--control-h-md)] border-b-2 t-control whitespace-nowrap transition-colors '
   + (open
-    ? 'border-lu-accent-edge dark:border-lu-accent text-gray-900 dark:text-white'
+    ? 'border-pny-accent-edge dark:border-pny-accent text-gray-900 dark:text-white'
     : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200')
 
 /** The mark a counter wears while it has nothing counted to show. Not a 0:
@@ -100,7 +100,7 @@ function MacManagerFrame({ rail, entries, onBack, tab, onTab, installedBadge, se
         <div className="flex items-center justify-center lg:justify-start gap-1.5 mb-4">
           <button
             onClick={onBack}
-            className="lu-control lu-control--icon"
+            className="pny-control pny-control--icon"
             title="Back to chat"
             aria-label="Back to chat"
           >
@@ -119,7 +119,7 @@ function MacManagerFrame({ rail, entries, onBack, tab, onTab, installedBadge, se
               aria-pressed={active}
               className={railItem(active)}
             >
-              <Icon size={ICON_MD} className={`shrink-0 ${active ? 'text-lu-accent-ink dark:text-lu-accent' : ''}`} />
+              <Icon size={ICON_MD} className={`shrink-0 ${active ? 'text-pny-accent-ink dark:text-pny-accent' : ''}`} />
               {/* Label and count are blocks, not inline: that is what puts
                   the space into the name a screen reader says, "Image 2". */}
               <span className="hidden lg:block">{label}</span>
@@ -188,7 +188,7 @@ function MacManagerFrame({ rail, entries, onBack, tab, onTab, installedBadge, se
 
             <button
               onClick={onRefresh}
-              className="lu-control lu-control--icon"
+              className="pny-control pny-control--icon"
               title="Refresh"
               aria-label="Refresh"
             >
@@ -199,7 +199,7 @@ function MacManagerFrame({ rail, entries, onBack, tab, onTab, installedBadge, se
             {onPull && (
               <button
                 onClick={onPull}
-                className="lu-control lu-control--outline"
+                className="pny-control pny-control--outline"
                 title="Pull any Ollama model by name"
               >
                 <Download size={ICON_SM} /> Pull
@@ -208,7 +208,7 @@ function MacManagerFrame({ rail, entries, onBack, tab, onTab, installedBadge, se
             {onAddFile && (
               <button
                 onClick={onAddFile}
-                className="lu-control lu-control--outline"
+                className="pny-control pny-control--outline"
                 title={ADD_GGUF_TITLE}
               >
                 <FilePlus size={ICON_SM} /> GGUF file
@@ -247,14 +247,14 @@ function MacManagerFrame({ rail, entries, onBack, tab, onTab, installedBadge, se
 }
 
 /** The single action of an empty lane. This is the one place on the page
- *  where a `.lu-primary` stands, because the surface has exactly one. */
+ *  where a `.pny-primary` stands, because the surface has exactly one. */
 function MacEmptyState({ Icon, title, children, action }: EmptyStateProps) {
   return (
     <ModelEmptyState
       icon={<Icon size={28} />}
       title={title}
       action={(
-        <button onClick={action.onClick} className="lu-primary lu-control">
+        <button onClick={action.onClick} className="pny-primary pny-control">
           <action.Icon size={ICON_SM} /> {action.label}
         </button>
       )}
@@ -334,24 +334,24 @@ export const macSkin: ModelSkin = {
     // The surface is the tile recipe of the page. The row in use carries the
     // accent, edge and ground, where it carried a blue ring: blue was a fourth
     // colour on this page and stood for nothing else in the app.
-    row: (isActive) => `lu-tile flex items-center gap-3 px-3.5 py-2 cursor-pointer group ${isActive ? 'lu-tile--active' : ''}`,
+    row: (isActive) => `pny-tile flex items-center gap-3 px-3.5 py-2 cursor-pointer group ${isActive ? 'pny-tile--active' : ''}`,
     // One tone for the three glyphs. They used to be blue, purple and green, a
     // colour per category, on a page that marks nothing else by category; the
     // list is already the lane the rail selected.
-    typeIcon: (_type, isActive) => `shrink-0 ${isActive ? 'text-lu-accent-ink dark:text-lu-accent' : 'text-gray-400 dark:text-gray-500'}`,
+    typeIcon: (_type, isActive) => `shrink-0 ${isActive ? 'text-pny-accent-ink dark:text-pny-accent' : 'text-gray-400 dark:text-gray-500'}`,
     typeIconSize: ICON_SM,
     name: 'flex-1 min-w-0 flex text-xs text-gray-900 dark:text-gray-100 font-medium',
     stopped: 'shrink-0 t-label text-gray-500 dark:text-gray-400',
-    active: 'shrink-0 t-label text-lu-accent-ink dark:text-lu-accent',
+    active: 'shrink-0 t-label text-pny-accent-ink dark:text-pny-accent',
     mark: 'shrink-0 t-label text-gray-500 dark:text-gray-400',
-    meta: 'hidden md:flex items-center gap-1.5 shrink-0 t-micro text-gray-500 dark:text-gray-400 lu-hud-num',
+    meta: 'hidden md:flex items-center gap-1.5 shrink-0 t-micro text-gray-500 dark:text-gray-400 pny-hud-num',
     // Use is the action of this row, so it takes the tint the tiles give
-    // their Get (index.css, `.lu-tonal`).
-    use: 'lu-tonal mr-1',
+    // their Get (index.css, `.pny-tonal`).
+    use: 'pny-tonal mr-1',
     useSpinnerSize: ICON_SM,
-    info: 'lu-control lu-control--icon',
-    remove: 'lu-control lu-control--icon',
-    bench: 'lu-control lu-control--outline',
+    info: 'pny-control pny-control--icon',
+    remove: 'pny-control pny-control--icon',
+    bench: 'pny-control pny-control--outline',
   },
   cls: {
     group: 'space-y-2',

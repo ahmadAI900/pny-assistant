@@ -18,7 +18,7 @@
 // missing one, and would otherwise wrongly mark every quant sibling of a model
 // (e.g. all 7 "Qwen 3.6 27B" rows) as installed from a single download.
 
-import { isLuEngineName } from './engine-name'
+import { isPnyEngineName } from './engine-name'
 
 export interface InstalledModelLike {
   provider?: string
@@ -104,7 +104,7 @@ export function isRowOfBackend(
  */
 export function isBuiltinEngineEntry(m: InstalledModelLike | null | undefined): boolean {
   if (!m || m.provider !== 'openai') return false
-  return isLuEngineName(m.providerName)
+  return isPnyEngineName(m.providerName)
 }
 
 /**

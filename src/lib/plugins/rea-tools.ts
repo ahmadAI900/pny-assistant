@@ -1,5 +1,5 @@
 // Which of REA's tools a turn is offered (lib/plugins/rea.ts). REA 6.5.0
-// serves 207 tools; offered all at once, as LU offers every external tool,
+// serves 207 tools; offered all at once, as PNY offers every external tool,
 // their schemas fill a local model's context before the user's words, and on
 // the real run (17.10.2026) Qwen 3.5 9B answered nothing at all. A turn gets
 // the tools its words point at instead: a core for any reverse engineering
@@ -53,7 +53,7 @@ const GROUPS: Group[] = [
     words: /disassembl|decompil|\bfunction|procedure|\bbinary\b|native|ghidra|hopper|\bida\b|assembly|xref/,
     // search_procedures and procedure_address find one function by name in
     // a binary of thousands; without them the model had list_procedures
-    // only, which LU cuts, and could not reach main (A37, xxcoder 26.10.2026).
+    // only, which PNY cuts, and could not reach main (A37, xxcoder 26.10.2026).
     tools: ['open_binary', 'binary_session', 'search_procedures', 'procedure_address', 'procedure_info',
       'list_procedures', 'procedure_pseudo_code', 'search_strings', 'xrefs', 'analyze_function', 'get_call_graph', 'close_binary'],
   },

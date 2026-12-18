@@ -5,7 +5,7 @@ import { Hinweis } from '../ui/Hinweis'
  * §20: one-time, non-spammy notice shown when a localStorage write was
  * dropped because the browser's storage quota is full (after conversation +
  * memory pruning already failed to make room). Listens for the
- * `lu:storage-quota-exceeded` CustomEvent that createSafeStorage dispatches.
+ * `pny:storage-quota-exceeded` CustomEvent that createSafeStorage dispatches.
  *
  * Debounced so a burst of failing writes (zustand persists fire on every
  * mutation) surfaces a single notice, not one per write. Stays mounted at the
@@ -32,9 +32,9 @@ export function StorageQuotaToast() {
         timer = null
       }, 300)
     }
-    window.addEventListener('lu:storage-quota-exceeded', onQuota as EventListener)
+    window.addEventListener('pny:storage-quota-exceeded', onQuota as EventListener)
     return () => {
-      window.removeEventListener('lu:storage-quota-exceeded', onQuota as EventListener)
+      window.removeEventListener('pny:storage-quota-exceeded', onQuota as EventListener)
       if (timer) clearTimeout(timer)
     }
   }, [])

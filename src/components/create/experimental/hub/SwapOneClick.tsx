@@ -423,7 +423,7 @@ function SwapProgress({ chain, preparing, plain, originalUrl, names, note }: {
             )
           })}
         </div>
-        <p className="hub-dim mt-3 hub-fs-13">{note ?? (plain ? 'About 2 to 7 min. Keep LU open until it is done.' : 'About 2 to 7 min. You can leave this page.')}</p>
+        <p className="hub-dim mt-3 hub-fs-13">{note ?? (plain ? 'About 2 to 7 min. Keep PNY open until it is done.' : 'About 2 to 7 min. You can leave this page.')}</p>
         {plain && <p className="hub-dim mt-1 hub-fs-12">{plain}</p>}
       </div>
     </Body>

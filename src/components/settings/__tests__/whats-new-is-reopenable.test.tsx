@@ -46,7 +46,7 @@ describe("What's new can be opened again from Settings", () => {
 
   it('reopening is not remembered across a restart', () => {
     useReleaseNotesStore.getState().reopen()
-    const stored = JSON.parse(localStorage.getItem('lu_release_notes') ?? '{}') as { state?: Record<string, unknown> }
+    const stored = JSON.parse(localStorage.getItem('pny_release_notes') ?? '{}') as { state?: Record<string, unknown> }
     expect(stored.state).not.toHaveProperty('reopened')
   })
 })

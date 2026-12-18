@@ -90,7 +90,7 @@ describe('texts of the shell in a store build', () => {
   for (const preset of ['appstore', 'play'] as const) {
     it(`${preset}: every text with a forbidden word reads differently or is in the ledger`, () => {
       const open = [...findingsIn(preset)].filter(([path]) => !covered(path, preset)).map(([path, found]) => `${path}: ${found[0]}`)
-      if (process.env.LU_STORE_WORDS_DUMP) console.log(`${preset}\n${open.join('\n')}`)
+      if (process.env.PNY_STORE_WORDS_DUMP) console.log(`${preset}\n${open.join('\n')}`)
       expect(open).toEqual([])
     })
 

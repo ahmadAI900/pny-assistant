@@ -68,7 +68,7 @@ vi.mock('../../api/comfyui', async (orig) => ({
 const videoRuns = vi.hoisted(() => new Set<string>())
 function isVideoRun(id: string) { return videoRuns.has(id) }
 vi.mock('../../api/comfyui-ws', () => ({
-  CLIENT_ID: 'lu-test',
+  CLIENT_ID: 'pny-test',
   comfyWS: {
     connect: vi.fn(async () => {}),
     mark: () => 0,

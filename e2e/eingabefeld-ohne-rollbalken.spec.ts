@@ -5,7 +5,7 @@ import { openNewChat } from './support/ui'
 import { bootWithFakeComfy } from './support/fake-comfy'
 
 /**
- * GH #336 (LU 3.1.6, macOS 27.2.1, dunkel): in jedem leeren mehrzeiligen
+ * GH #336 (PNY 3.1.6, macOS 27.2.1, dunkel): in jedem leeren mehrzeiligen
  * Feld (Chat, Code, Create Bild und Video) lag ein weisser Rollbalken ueber
  * dem Platzhalter. Chromium zeigt den Balken nicht, macOS 27 schon; was hier
  * geprueft wird, ist die Ursache: ein Feld, dessen Inhalt hineinpasst, darf

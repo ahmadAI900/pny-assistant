@@ -131,7 +131,7 @@ export const useTodoStore = create<TodoState>()(
         }),
     }),
     {
-      name: 'locally-uncensored-todos',
+      name: 'pny-assistant-todos',
       storage: safeJSONStorage(),
     },
   ),

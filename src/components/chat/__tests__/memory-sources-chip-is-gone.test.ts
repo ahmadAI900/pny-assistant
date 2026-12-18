@@ -71,7 +71,7 @@ const conversation = (assistant: Message): Conversation => ({
   ],
   model: MODEL,
   systemPrompt: '',
-  mode: 'lu',
+  mode: 'pny',
   createdAt: NOW - 3000,
   updatedAt: NOW - 1000,
 } as Conversation)

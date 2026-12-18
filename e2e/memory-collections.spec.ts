@@ -38,7 +38,7 @@ test('actual collection controls isolate two owners and retain local data throug
   await appModules(page, ['/src/lib/idbStorage.ts'])
   await expect.poll(() => page.evaluate(async () => {
     const { idbStorage } = (window as unknown as AppWindow).__APP__['/src/lib/idbStorage.ts'] as typeof import('../src/lib/idbStorage')
-    const raw = await idbStorage.getItem('locally-uncensored-memory')
+    const raw = await idbStorage.getItem('pny-assistant-memory')
     return raw?.includes('Owner A original') && raw.includes('Owner B original') && raw.includes('Local original')
   })).toBe(true)
   await page.reload()

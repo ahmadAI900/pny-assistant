@@ -56,7 +56,7 @@ export function composerCreditsShown(input: {
 }): boolean {
   if (!input.signedIn || !input.quota) return false
   const model = input.activeModel || ''
-  if (model) return getProviderIdFromModel(model) === 'lu-cloud'
+  if (model) return getProviderIdFromModel(model) === 'pny-cloud'
   return input.appMode === 'cloud'
 }
 

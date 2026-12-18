@@ -13,7 +13,7 @@ use serde::Serialize;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum BlockReason {
-    /// LU itself: the model must not drive its own approvals.
+    /// PNY itself: the model must not drive its own approvals.
     OwnApp,
     Terminal,
     PasswordManager,
@@ -24,7 +24,7 @@ pub enum BlockReason {
     /// The Run dialog and the system launchers: whatever is typed into them
     /// runs as a command, without a window the list could judge afterwards.
     Launcher,
-    /// A window with more rights than LU, or a secure desktop.
+    /// A window with more rights than PNY, or a secure desktop.
     Elevated,
     /// No window is in front, which is also how a secure desktop looks.
     NoForeground,
@@ -33,7 +33,7 @@ pub enum BlockReason {
 impl BlockReason {
     pub fn sentence(self) -> &'static str {
         match self {
-            BlockReason::OwnApp => "LU does not control its own window.",
+            BlockReason::OwnApp => "PNY does not control its own window.",
             BlockReason::Terminal => "Terminals and shells are always off limits for computer control.",
             BlockReason::PasswordManager => "Password managers are always off limits for computer control.",
             BlockReason::SystemDialog => "Sign-in and permission dialogs of the system are always off limits for computer control.",

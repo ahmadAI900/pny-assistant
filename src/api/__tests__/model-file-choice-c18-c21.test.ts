@@ -1,6 +1,6 @@
 // C18: the full CivitAI description reaches the Details dialog.
 // C21: the user can pick the version and the file (bf16, fp8, a quant)
-// instead of LU always taking the newest and first.
+// instead of PNY always taking the newest and first.
 import { describe, it, expect } from 'vitest'
 import {
   civitaiDescriptionToParagraphs, civitaiVersionChoices, civitaiHitWithFile, civitaiSubfolder,

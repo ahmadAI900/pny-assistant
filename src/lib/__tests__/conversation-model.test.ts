@@ -35,7 +35,7 @@ const src = (p: string) => readFileSync(resolve(here, '../..', p), 'utf8')
 const HERMES = 'openai::Hermes-3-Llama-3.2-3B.Q4_K_M'
 const QWEN = 'openai::Qwen3-4B-Q4_K_M'
 const GEMMA = 'openai::mlabonne_gemma-3-4b-it-abliterated-Q4_K_M'
-const CLOUD = 'lu-cloud::google/gemma-4-26B-A4B-it'
+const CLOUD = 'pny-cloud::google/gemma-4-26B-A4B-it'
 
 const user = (content = 'q') => ({ role: 'user' as const, content })
 const answer = (modelId?: string) => ({ role: 'assistant' as const, modelId })

@@ -39,8 +39,8 @@ interface LocalApiState {
    * was der Server bekommt.
    */
   corsOrigins: string[]
-  /** Beim Start von LU von selbst starten (`sollBeimStartStarten`). Aus ab Werk. */
-  mitLuStarten: boolean
+  /** Beim Start von PNY von selbst starten (`sollBeimStartStarten`). Aus ab Werk. */
+  mitPnyStarten: boolean
   /** Nur zur Laufzeit. Kommt aus `local_api_status`, nie aus dem Speicher. */
   laeuft: boolean
   adresse: string | null
@@ -49,7 +49,7 @@ interface LocalApiState {
   setPort: (p: number) => void
   setLan: (v: boolean) => void
   setCors: (text: string) => void
-  setMitLuStarten: (v: boolean) => void
+  setMitPnyStarten: (v: boolean) => void
   neuesToken: () => Promise<void>
   starten: () => Promise<void>
   stoppen: () => Promise<void>
@@ -63,7 +63,7 @@ export const useLocalApiStore = create<LocalApiState>()(
       lan: false,
       token: '',
       corsOrigins: [],
-      mitLuStarten: false,
+      mitPnyStarten: false,
       laeuft: false,
       adresse: null,
       fehler: null,
@@ -71,7 +71,7 @@ export const useLocalApiStore = create<LocalApiState>()(
       setPort: (p) => set({ port: p }),
       setLan: (v) => set({ lan: v }),
       setCors: (text) => set({ corsOrigins: parseCorsOrigins(text) }),
-      setMitLuStarten: (v) => set({ mitLuStarten: v }),
+      setMitPnyStarten: (v) => set({ mitPnyStarten: v }),
 
       neuesToken: async () => {
         try {
@@ -87,7 +87,7 @@ export const useLocalApiStore = create<LocalApiState>()(
         const urteil = kannStarten(token, port)
         if (!urteil.ok) { set({ fehler: urteil.grund }); return }
         try {
-          // C57: die API laedt LU-Engine-Modelle bei Bedarf selbst. Dafuer
+          // C57: die API laedt PNY-Engine-Modelle bei Bedarf selbst. Dafuer
           // braucht sie, was auch die Vorpruefung des Chats nimmt: die Ordner
           // unter Storage und die Engine-Abstimmung aus den Einstellungen.
           const r = await backendCall<{ address?: string }>('start_local_api', {
@@ -118,7 +118,7 @@ export const useLocalApiStore = create<LocalApiState>()(
       },
     }),
     {
-      name: 'lu-local-api',
+      name: 'pny-local-api',
       // Quotensicher wie jeder andere localStorage-Store dieses Hauses. Es
       // sind vier kleine Felder, aber die Quote ist geteilt: laeuft sie durch
       // die Chatverlaeufe voll, wuerfe ein nacktes `persist` hier eine
@@ -127,7 +127,7 @@ export const useLocalApiStore = create<LocalApiState>()(
       storage: safeJSONStorage(),
       // Genau die Einstellungen. `laeuft`, `adresse` und `fehler` sind
       // Laufzeit und gehoeren nicht in die Datei — siehe Kopfkommentar.
-      partialize: (s) => ({ port: s.port, lan: s.lan, token: s.token, corsOrigins: s.corsOrigins, mitLuStarten: s.mitLuStarten }),
+      partialize: (s) => ({ port: s.port, lan: s.lan, token: s.token, corsOrigins: s.corsOrigins, mitPnyStarten: s.mitPnyStarten }),
     },
   ),
 )
@@ -139,7 +139,7 @@ export const useLocalApiStore = create<LocalApiState>()(
  */
 export async function startLocalApiAtLaunch(): Promise<void> {
   const store = useLocalApiStore.getState()
-  if (!store.mitLuStarten) return
+  if (!store.mitPnyStarten) return
   await store.auffrischen()
   if (sollBeimStartStarten(useLocalApiStore.getState())) await useLocalApiStore.getState().starten()
 }

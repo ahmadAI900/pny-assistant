@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * Hint NH-T (check of package 18 on Android, mobile-docs/r47/reste.md). The
- * line "Your phone has room again, but LU can only save after a restart"
+ * line "Your phone has room again, but PNY can only save after a restart"
  * carried "Try again", which cannot reach the broken store before a restart.
  * It carries no button now, says how to restart on this phone, and does not
  * say "Free up space".

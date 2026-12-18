@@ -87,7 +87,7 @@ describe('wiring (source guards)', () => {
   })
 
   it('both voice fetches carry the CSRF header the middleware demands', () => {
-    const hits = voiceSrc.split('"x-locally-uncensored": "true"').length - 1
+    const hits = voiceSrc.split('"x-pny-assistant": "true"').length - 1
     expect(hits).toBeGreaterThanOrEqual(2)
   })
 

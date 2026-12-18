@@ -3,7 +3,7 @@
  * in src/mobile/lib/device-fit.ts takes.
  *
  * Three sources, best first:
- *  1. `device_info` of the plugin lu-native, through its bridge
+ *  1. `device_info` of the plugin pny-native, through its bridge
  *     (platform/bridge.ts). Real figures from the system.
  *  2. a top level command `device_info` in the shape of platform/contract.ts,
  *     for a native layer without the bridge.

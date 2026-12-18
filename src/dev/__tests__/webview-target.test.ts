@@ -13,7 +13,7 @@
  *     and its worker file, which the bundler copies as it is, parses as the
  *     syntax a web view at the floor reads.
  * The built bundle itself is checked in every phone build (vite.config.ts,
- * webviewTargetPlugin): `VITE_LU_STORE_PRESET=open npx vite build`.
+ * webviewTargetPlugin): `VITE_PNY_STORE_PRESET=open npx vite build`.
  *
  * Run: npx vitest run src/dev/__tests__/webview-target.test.ts
  */
@@ -52,7 +52,7 @@ describe('the floor', () => {
 
   it('the phone build is built for it and checked against it, the desktop package is left alone', () => {
     const config = read('vite.config.ts')
-    expect(config).toContain("const PHONE_BUNDLE = process.env.VITE_LU_BUILD_TARGET === 'mobile'")
+    expect(config).toContain("const PHONE_BUNDLE = process.env.VITE_PNY_BUILD_TARGET === 'mobile'")
     // The same spread hands the phone bundle its version (src/dev/phone-version.ts); the desktop gets neither.
     expect(config).toContain('...(PHONE_BUNDLE ? { build: { target: WEBVIEW_BUILD_TARGET }, define: PHONE_DEFINE } : {})')
     expect(config).toContain('if (!PHONE_BUNDLE) return')

@@ -29,7 +29,7 @@ const text = () => page.body.textContent ?? ''
 // .cta und verlinkt die Packkarten ganz ohne Klasse. Ein Waechter, der eine
 // Klasse verlangt, waere durch ein Umbenennen stillzulegen gewesen. Aus
 // demselben Grund steht statt "gar kein Skript" jetzt eine Erlaubnisliste:
-// das gemeinsame Seitenskript /assets/lu.js liegt auf jeder Seite von
+// das gemeinsame Seitenskript /assets/pny.js liegt auf jeder Seite von
 // docs/, und das Angebot als ld+json ist Auszeichnung, kein Bezahlcode.
 it('takes no money itself: every buy link goes to the checkout domain', () => {
   const links = [...page.querySelectorAll<HTMLAnchorElement>('a[href]')]
@@ -42,7 +42,7 @@ it('takes no money itself: every buy link goes to the checkout domain', () => {
   for (const tag of page.querySelectorAll('script')) {
     const src = tag.getAttribute('src')
     if (src === null) expect(tag.getAttribute('type')).toBe('application/ld+json')
-    else expect(src).toBe('/assets/lu.js')
+    else expect(src).toBe('/assets/pny.js')
   }
 })
 
@@ -194,7 +194,7 @@ it('says which Macs the desktop build is for, wherever a page offers it', () => 
 })
 
 it('the two old release articles say since when there is a Mac build, and still name the browser studio', () => {
-  for (const name of ['locally-uncensored-v1-5-release', 'locally-uncensored-v2-2-2-release']) {
+  for (const name of ['pny-assistant-v1-5-release', 'pny-assistant-v2-2-2-release']) {
     const html = readFileSync(`docs/blog/${name}.html`, 'utf8')
     expect(html, name).toContain('A Mac build exists since version 3.0.6, for Apple Silicon')
     expect(html, name).toContain('lu-labs.ai')

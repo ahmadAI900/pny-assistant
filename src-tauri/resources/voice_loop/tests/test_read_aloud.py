@@ -16,9 +16,9 @@ import httpx
 import pytest
 from conftest import FakeTTS, FakeWhisper
 
-from lu_voice_loop.engines import Engines
-from lu_voice_loop.models import MANIFEST_PATH, check_installed, languages, load_manifest, voices
-from lu_voice_loop.server import MAX_SPEAK_CHARS
+from pny_voice_loop.engines import Engines
+from pny_voice_loop.models import MANIFEST_PATH, check_installed, languages, load_manifest, voices
+from pny_voice_loop.server import MAX_SPEAK_CHARS
 
 ALLOWED_LICENSES = {"CC-BY-4.0", "CC0-1.0"}
 PINNED = "e041936c75475d350b405bc870bcf7c22da4e9e6"

@@ -172,7 +172,7 @@ export function HowItWorks({ topic, variant, placement = 'above', markSize = 11 
       onError={() => setFailed(true)}
       className={big
         ? 'block min-h-0 w-full flex-1 object-contain rounded-md bg-black'
-        : 'block w-full rounded-md border border-gray-200 dark:border-white/[0.06] bg-gray-200 dark:bg-lu-canvas cursor-zoom-in'}
+        : 'block w-full rounded-md border border-gray-200 dark:border-white/[0.06] bg-gray-200 dark:bg-pny-canvas cursor-zoom-in'}
     />
   )
 
@@ -209,7 +209,7 @@ export function HowItWorks({ topic, variant, placement = 'above', markSize = 11 
           aria-label={entry.title}
           data-testid={`howto-card-${topic}`}
           style={place ? { left: place.left, top: place.top } : { left: 0, top: 0, visibility: 'hidden' }}
-          className="fixed z-50 w-[340px] max-w-[90vw] p-2.5 rounded-lg text-left lu-elevated"
+          className="fixed z-50 w-[340px] max-w-[90vw] p-2.5 rounded-lg text-left pny-elevated"
         >
           {filmHeader('Close', () => setOpen(false), !failed && (
             <button
@@ -229,7 +229,7 @@ export function HowItWorks({ topic, variant, placement = 'above', markSize = 11 
           ) : (
             <>
               {large ? (
-                <div className="flex aspect-video w-full items-center justify-center rounded-md border border-gray-200 dark:border-white/[0.06] bg-gray-200 dark:bg-lu-canvas t-control text-gray-500">
+                <div className="flex aspect-video w-full items-center justify-center rounded-md border border-gray-200 dark:border-white/[0.06] bg-gray-200 dark:bg-pny-canvas t-control text-gray-500">
                   Playing enlarged
                 </div>
               ) : filmVideo(false)}
@@ -251,7 +251,7 @@ export function HowItWorks({ topic, variant, placement = 'above', markSize = 11 
       {open && large && !failed && createPortal(
         <div
           ref={largeRef}
-          className="fixed inset-0 z-[60] flex items-center justify-center p-6 lu-dialog-scrim"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-6 pny-dialog-scrim"
           onClick={(e) => { if (e.target === e.currentTarget) setLarge(false) }}
           data-testid={`howto-large-${topic}`}
         >
@@ -259,7 +259,7 @@ export function HowItWorks({ topic, variant, placement = 'above', markSize = 11 
             role="dialog"
             aria-modal="true"
             aria-label={`${entry.title}, enlarged`}
-            className="flex max-h-full w-full max-w-[1280px] flex-col rounded-xl p-3 lu-dialog"
+            className="flex max-h-full w-full max-w-[1280px] flex-col rounded-xl p-3 pny-dialog"
           >
             {filmHeader('Close enlarged video', () => setLarge(false), (
               <button

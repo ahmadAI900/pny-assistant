@@ -72,7 +72,7 @@ export function jobLine(job: InstallJob): string {
 /**
  * What a running job has fetched, for the bar and the line under it: the
  * percent, and "1.2 GB / 2.8 GB · 2.9 MB/s · ~9 min left" as every other
- * download in LU writes it. Null while the job has announced no bytes (a
+ * download in PNY writes it. Null while the job has announced no bytes (a
  * venv being created, a package being unpacked): then there is nothing to
  * count and the phase line stands alone.
  */

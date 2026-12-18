@@ -113,7 +113,7 @@ def wait_until_live(url: str, expected: bytes, timeout_s: int) -> bool:
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         try:
-            req = urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "lu-indexnow"})
+            req = urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "pny-indexnow"})
             with urllib.request.urlopen(req, timeout=20) as res:
                 if res.read() == expected:
                     return True

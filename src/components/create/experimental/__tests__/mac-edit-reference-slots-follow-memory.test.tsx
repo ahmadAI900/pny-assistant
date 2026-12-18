@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * The reference strip of Edit on a Mac offers only as many slots as the Mac's
- * memory takes at the canvas set in Create (lib/mac-edit-memory, LU 3.0.8),
+ * memory takes at the canvas set in Create (lib/mac-edit-memory, PNY 3.0.8),
  * instead of the engine refusing the run at Create. Where not one further
  * image fits, a quiet line says why. Images already in the strip past that
  * stay and are marked not sent. Windows, Linux and the cloud are unchanged.

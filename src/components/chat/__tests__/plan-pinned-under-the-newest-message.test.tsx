@@ -86,10 +86,10 @@ describe('PlanBar, pinned in the transcript', () => {
     const box = v.getByTestId('plan-pinned')
     // No card: nothing in it floats, casts a shadow, blurs or rings the list.
     const classes = [box, ...box.querySelectorAll('*')].map((el) => el.getAttribute('class') ?? '').join(' ')
-    expect(classes).not.toMatch(/(?<![\w-])(?:lu-elevated|shadow(?:-\w+)?|backdrop-blur(?:-\w+)?|ring-\w+)(?![\w-])/)
+    expect(classes).not.toMatch(/(?<![\w-])(?:pny-elevated|shadow(?:-\w+)?|backdrop-blur(?:-\w+)?|ring-\w+)(?![\w-])/)
     // Text scrolls under a sticky list, so it needs a ground: the transcript's
     // own colour (index.css), which is why it reads as the page.
-    expect(box.className).toMatch(/(?<![\w-])lu-chat-scrim(?![\w-])/)
+    expect(box.className).toMatch(/(?<![\w-])pny-chat-scrim(?![\w-])/)
     // On the left edge of the answer text: 12 px row padding, the 24 px avatar
     // column, its 8 px gap and the text's own 4 px.
     expect(box.className).toMatch(/(?<![\w-])pl-12(?![\w-])/)

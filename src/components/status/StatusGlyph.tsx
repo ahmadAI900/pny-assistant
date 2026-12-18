@@ -55,7 +55,7 @@ function Shape({ id }: { id: PartId }) {
         // The width is one grid unit of the mark's own drawing, not a pixel width from the icon ladder.
         <path d={shape.d} fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="square" />
       ) : (
-        <path d={shape.d} fill="currentColor" />
+        <path d={shape.d} fill="currentColor" fillRule={shape.rule} />
       )}
     </svg>
   )
@@ -123,14 +123,14 @@ function MovingGlyph({ kind, scale }: { kind: StatusKind; scale: number }) {
 }
 
 /**
- * The LU mark as a status sign: one small figure that behaves differently for
+ * The PNY mark as a status sign: one small figure that behaves differently for
  * each thing a run can be doing. Decorative by itself (`aria-hidden`); the word
  * beside it carries the meaning for assistive technology.
  *
  * With `prefers-reduced-motion`, or where the browser cannot animate, it stands
  * still in the frame that says the most about the state.
  */
-const TONE_CLASS = { accent: 'text-lu-accent-edge dark:text-lu-accent', edge: FRAME_CLASS } as const
+const TONE_CLASS = { accent: 'text-pny-accent-edge dark:text-pny-accent', edge: FRAME_CLASS } as const
 
 export const StatusGlyph = memo(function StatusGlyph({ kind, size = GRID, tone = 'accent', className }: Props) {
   const reduced = useReducedMotion()

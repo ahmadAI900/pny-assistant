@@ -94,7 +94,7 @@ function AvatarKachel({ name, selected, onPick }: { name: string; selected: bool
       )}
     >
       {bild
-        ? <img src={bild} alt="" width={56} height={32} loading="lazy" className={cn('h-8 w-14 shrink-0 rounded-sm object-cover', selected && 'ring-1 ring-lu-accent')} />
+        ? <img src={bild} alt="" width={56} height={32} loading="lazy" className={cn('h-8 w-14 shrink-0 rounded-sm object-cover', selected && 'ring-1 ring-pny-accent')} />
         : <span className="t-micro flex h-8 w-14 shrink-0 items-center justify-center rounded-sm bg-white/[.06] text-gray-600">no photo</span>}
       <span className="min-w-0 flex-1 truncate">{szene}</span>
     </button>

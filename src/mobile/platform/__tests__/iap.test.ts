@@ -4,7 +4,7 @@
  * Run: npx vitest run src/mobile/platform/__tests__/iap.test.ts
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { __setBridgeForTests, type LuNativeBridge } from '../bridge'
+import { __setBridgeForTests, type PnyNativeBridge } from '../bridge'
 import { IAP_FAILED, IAP_MISSING, iapBridged, iapFailureText, iapFinish, iapProducts, iapPurchase, iapUnfinished, onIapTransaction } from '../iap'
 
 afterEach(() => __setBridgeForTests(undefined))
@@ -32,7 +32,7 @@ describe('where there is no store', () => {
 })
 
 describe('with the store', () => {
-  const bridge = (over: Partial<LuNativeBridge> = {}): LuNativeBridge => ({
+  const bridge = (over: Partial<PnyNativeBridge> = {}): PnyNativeBridge => ({
     iapProducts: vi.fn(async (ids: string[]) => ({ products: ids.map((id) => ({ id, displayName: `Pack ${id}`, displayPrice: 'PRICE' })), canPurchase: true })),
     iapPurchase: vi.fn(async () => ({ state: 'success' as const, transactionId: '77', productId: 'a', transaction: 'jws' })),
     iapFinish: vi.fn(async () => true),

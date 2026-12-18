@@ -16,7 +16,7 @@ import { render, cleanup, screen, fireEvent, waitFor } from '@testing-library/re
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-const io = vi.hoisted(() => ({ folder: { status: 'ok', path: '/Users/me/Library/Application Support/lu-labs/loras' } as { status: string; path?: string } | null, opened: 0, imported: [] as string[] }))
+const io = vi.hoisted(() => ({ folder: { status: 'ok', path: '/Users/me/Library/Application Support/pny-labs/loras' } as { status: string; path?: string } | null, opened: 0, imported: [] as string[] }))
 vi.mock('../../../../api/backend', async (orig) => ({ ...(await orig<typeof import('../../../../api/backend')>()), isTauri: () => true }))
 vi.mock('../../../../lib/create/character-lora', async (orig) => ({
   ...(await orig<typeof import('../../../../lib/create/character-lora')>()),
@@ -43,7 +43,7 @@ import { __resetSavedCharacters, listSavedCharacters, saveCharacter } from '../.
 import { HUB_LOCAL_LINE, hubFromSaved, type HubCharacter } from '../../../../lib/create/character-hub'
 
 const png = (name: string) => new File([`png-${name}`], name, { type: 'image/png' })
-const hub = (ui: React.ReactElement) => render(<div className="lu-hub">{ui}</div>)
+const hub = (ui: React.ReactElement) => render(<div className="pny-hub">{ui}</div>)
 /** The row of the characters with `c` on the stage. */
 const tabsOf = (c: HubCharacter) => <HubTabs list={[c]} loading={false} current={c.key} photoOnly={false} onPick={() => {}} onPhotoOnly={() => {}} onNew={() => {}} />
 /** Opens the list behind the three dots and presses one of its rows. */
@@ -55,7 +55,7 @@ const menu = (container: HTMLElement, row: string) => {
 beforeEach(() => {
   __resetSavedCharacters()
   useCharacterNames.setState({ names: {} })
-  io.folder = { status: 'ok', path: '/Users/me/Library/Application Support/lu-labs/loras' }
+  io.folder = { status: 'ok', path: '/Users/me/Library/Application Support/pny-labs/loras' }
   io.opened = 0
   io.imported = []
   let n = 0
@@ -119,8 +119,8 @@ describe('New character', () => {
   it('names the real LoRA folder and opens it', async () => {
     const { container } = page()
     const path = await waitFor(() => { const el = container.querySelector('[data-hub-lora-path]'); if (!el) throw new Error('no path yet'); return el })
-    expect(path.textContent).toBe('~/Library/Application Support/lu-labs/loras')
-    expect(path.getAttribute('title')).toBe('/Users/me/Library/Application Support/lu-labs/loras')
+    expect(path.textContent).toBe('~/Library/Application Support/pny-labs/loras')
+    expect(path.getAttribute('title')).toBe('/Users/me/Library/Application Support/pny-labs/loras')
     fireEvent.click(screen.getByRole('button', { name: 'Open LoRA folder' }))
     await waitFor(() => expect(io.opened).toBe(1))
   })
@@ -210,11 +210,11 @@ describe('one column, one window', () => {
   it('the area is as wide as the prompt window: 660, centred', () => {
     const block = hubCss()
     // Both sides equally wide at every width: the left keeps free what the rails take.
-    expect(block).toMatch(/\.lu-hub-row > \.hub-column \{[^}]*align-items: center;[^}]*padding-inline: var\(--hub-rails, 16px\)/)
-    expect(block).toMatch(/\.lu-hub-row > \.hub-column > \* \{[^}]*max-width: 660px/)
-    expect(block).toMatch(/\.lu-hub \.hub-stage > \.hub-scroll \{[^}]*max-width: 660px/)
+    expect(block).toMatch(/\.pny-hub-row > \.hub-column \{[^}]*align-items: center;[^}]*padding-inline: var\(--hub-rails, 16px\)/)
+    expect(block).toMatch(/\.pny-hub-row > \.hub-column > \* \{[^}]*max-width: 660px/)
+    expect(block).toMatch(/\.pny-hub \.hub-stage > \.hub-scroll \{[^}]*max-width: 660px/)
     // The stage is a plain column in it, not a grid across the page.
-    expect(block).toMatch(/\.lu-hub \.hub-stage \{[^}]*flex-direction: column/)
+    expect(block).toMatch(/\.pny-hub \.hub-stage \{[^}]*flex-direction: column/)
     expect(block).not.toMatch(/grid-template-columns: minmax\(0, 210px\)/)
   })
 
@@ -250,8 +250,8 @@ describe('one middle axis', () => {
 
   it('the row of the characters stands around the middle, with New character as its last entry', () => {
     const block = hubCss()
-    expect(block).toMatch(/\.lu-hub \.hub-tabs \{[^}]*justify-content: center/)
-    expect(block).toMatch(/\.lu-hub \.hub-tablist \{[^}]*text-align: center;[^}]*text-wrap: balance/)
+    expect(block).toMatch(/\.pny-hub \.hub-tabs \{[^}]*justify-content: center/)
+    expect(block).toMatch(/\.pny-hub \.hub-tablist \{[^}]*text-align: center;[^}]*text-wrap: balance/)
     const { container } = hub(<HubTabs list={chars(3)} loading={false} current="saved:0" photoOnly={false} onPick={() => {}} onPhotoOnly={() => {}} onNew={() => {}} />)
     const row = container.querySelector('[role=tablist]')!
     expect(row.lastElementChild!.getAttribute('data-hub-new')).not.toBeNull()
@@ -285,12 +285,12 @@ describe('one middle axis', () => {
   it('the head, the photos and the first page are centred', () => {
     const block = hubCss()
     // Up and down too: what is shorter than the room stands in its middle.
-    expect(block).toMatch(/\.lu-hub \.hub-scroll \{[^}]*display: flex;[^}]*flex-direction: column/)
-    expect(block).toMatch(/\.lu-hub \.hub-center \{[^}]*margin-block: auto/)
-    expect(block).toMatch(/\.lu-hub \.hub-photos \{[^}]*justify-content: center/)
-    expect(block).toMatch(/\.lu-hub \.hub-empty \{[^}]*align-items: center;[^}]*justify-content: center/)
+    expect(block).toMatch(/\.pny-hub \.hub-scroll \{[^}]*display: flex;[^}]*flex-direction: column/)
+    expect(block).toMatch(/\.pny-hub \.hub-center \{[^}]*margin-block: auto/)
+    expect(block).toMatch(/\.pny-hub \.hub-photos \{[^}]*justify-content: center/)
+    expect(block).toMatch(/\.pny-hub \.hub-empty \{[^}]*align-items: center;[^}]*justify-content: center/)
     // The one quiet line under the row stands in the middle too.
-    expect(block).toMatch(/\.lu-hub \.hub-tabs-line \{[^}]*text-align: center/)
+    expect(block).toMatch(/\.pny-hub \.hub-tabs-line \{[^}]*text-align: center/)
   })
 })
 
@@ -299,14 +299,14 @@ describe('nothing is lost', () => {
     const block = hubCss()
     expect(block).not.toMatch(/\.hub-card\b|\.hub-portrait\b/)
     // The row cuts off sideways only, never what hangs under it.
-    expect(block).toMatch(/\.lu-hub \.hub-tabs \{[^}]*overflow-x: clip;[^}]*overflow-y: visible/)
+    expect(block).toMatch(/\.pny-hub \.hub-tabs \{[^}]*overflow-x: clip;[^}]*overflow-y: visible/)
     // Nothing of the area is switched off at any width but the icons of
     // the row on a phone-wide window.
     const off = [...block.matchAll(/([^{}\n]+)\{[^}]*display: none/g)].map((m) => m[1].trim())
     // (The first entry is the rails of the gallery on a phone-wide window,
     // which are not part of the area.)
-    expect(off).toEqual(['@media (max-width: 520px)', '.lu-hub .hub-act-item svg'])
-    expect(block).toMatch(/@media \(max-width: 520px\) \{\s*\.lu-hub-rails \{ display: none; \}/)
+    expect(off).toEqual(['@media (max-width: 520px)', '.pny-hub .hub-act-item svg'])
+    expect(block).toMatch(/@media \(max-width: 520px\) \{\s*\.pny-hub-rails \{ display: none; \}/)
     // Rename, Train a model and Delete are rows of the list behind the dots.
     const c: HubCharacter = { key: 'saved:1', kind: 'saved', name: 'Oma', meta: 'Photos · 2', image: null, photos: [new Blob(['a']), new Blob(['b'])] }
     const { container } = hub(tabsOf(c))
@@ -330,7 +330,7 @@ describe('nothing is lost', () => {
     expect(HUB_LOCAL_LINE).toBe('Local runs on your own machine and costs nothing. Cloud prices in credits.')
     expect(line[0].className + line[0].parentElement!.className).not.toMatch(/hidden/)
     // A row, not a bar: no frame around it.
-    expect(container.querySelector('[data-hub-actions]')!.className).toBe('lu-hub')
+    expect(container.querySelector('[data-hub-actions]')!.className).toBe('pny-hub')
   })
 })
 
@@ -341,6 +341,6 @@ describe('nothing moves by itself', () => {
     expect(block).not.toMatch(/@keyframes/)
     expect(block).not.toMatch(/\btransition\b/)
     const css = readFileSync(resolve(__dirname, '../../../../index.css'), 'utf8')
-    expect(css).not.toMatch(/lu-hub-ex|hub-ex-/)
+    expect(css).not.toMatch(/pny-hub-ex|hub-ex-/)
   })
 })

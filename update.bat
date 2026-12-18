@@ -1,9 +1,9 @@
 @echo off
-title Locally Uncensored - Update
+title PNY Assistant - Update
 color 0D
 echo.
 echo       [95m╔═══════════════════════════════════════╗[0m
-echo       [95m║   LOCALLY UNCENSORED - Update Check   ║[0m
+echo       [95m║   PNY ASSISTANT - Update Check   ║[0m
 echo       [95m╚═══════════════════════════════════════╝[0m
 echo.
 

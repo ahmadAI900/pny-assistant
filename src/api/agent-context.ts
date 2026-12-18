@@ -159,7 +159,7 @@ export interface AgentRunContext {
    */
   generationOwner?: string
   /**
-   * C60 S3: the first tool of this run whose output came from outside LU (a
+   * C60 S3: the first tool of this run whose output came from outside PNY (a
    * web page, a file, a sub-agent). Set by the executor (lib/run-taint.ts),
    * read by the self-control tools before they show a card.
    */
@@ -199,8 +199,8 @@ interface AgentCtxState {
   readOnlyShellTurn: boolean
   artifacts: CapturedArtifact[]
 }
-const _g = globalThis as typeof globalThis & { __LU_AGENT_CTX?: AgentCtxState }
-const ctx: AgentCtxState = _g.__LU_AGENT_CTX ?? (_g.__LU_AGENT_CTX = { runToken: null, chatId: null, conversationId: null, workspace: null, model: null, artifactMode: false, readOnlyShellTurn: false, artifacts: [] })
+const _g = globalThis as typeof globalThis & { __PNY_AGENT_CTX?: AgentCtxState }
+const ctx: AgentCtxState = _g.__PNY_AGENT_CTX ?? (_g.__PNY_AGENT_CTX = { runToken: null, chatId: null, conversationId: null, workspace: null, model: null, artifactMode: false, readOnlyShellTurn: false, artifacts: [] })
 
 let _runSeq = 0
 

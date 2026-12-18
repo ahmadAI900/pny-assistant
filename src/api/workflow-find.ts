@@ -2,7 +2,7 @@
  * Finding, loading and checking ComfyUI workflows for the chat (C60-S5).
  *
  * Sources, and nothing else (David, 09.11.2026):
- *  1. local: LU's own installed workflows, ComfyUI's bundled templates and the
+ *  1. local: PNY's own installed workflows, ComfyUI's bundled templates and the
  *     example workflows of node packs ComfyUI already has;
  *  2. CivitAI, model type "Workflows";
  *  3. GitHub, only repositories the Comfy Registry lists (their
@@ -26,7 +26,7 @@ import {
 import { readPngTextChunks } from '../lib/character-card'
 import {
   WORKFLOW_MAX_BYTES, cleanName, collectWorkflow, inspectWorkflow, typesToAsk,
-  type CatalogFile, type CollectResult, type InspectReport, type InstalledNode, type LuPackHit,
+  type CatalogFile, type CollectResult, type InspectReport, type InstalledNode, type PnyPackHit,
   type RegistryHit, type WorkflowSourceInfo,
 } from '../lib/workflow-inspect'
 import { useWorkflowStore } from '../stores/workflowStore'
@@ -57,7 +57,7 @@ export interface Candidate {
   baseModel?: string
   /** Where the file is read from. */
   fileUrl?: string
-  /** For a local LU workflow: its id; for a ComfyUI template: its path. */
+  /** For a local PNY workflow: its id; for a ComfyUI template: its path. */
   localRef?: string
   sha256?: string
   sizeKB?: number
@@ -109,7 +109,7 @@ export async function searchLocal(query: string): Promise<Candidate[]> {
   const out: Candidate[] = []
   for (const wf of useWorkflowStore.getState().installedWorkflows) {
     if (ws.length && matches(`${wf.name} ${wf.modelTypes.join(' ')} ${wf.mode}`, ws) === 0) continue
-    out.push(remember({ source: 'lu', title: wf.name, localRef: wf.id }, 'lu'))
+    out.push(remember({ source: 'pny', title: wf.name, localRef: wf.id }, 'pny'))
   }
   // ComfyUI's bundled templates (index.json of the workflow templates package).
   try {
@@ -367,7 +367,7 @@ export async function workflowTexts(bytes: Uint8Array): Promise<string[]> {
 export async function loadCandidate(c: Candidate): Promise<LoadedWorkflow> {
   let raw: Uint8Array
   let publishedShaOk: boolean | undefined
-  if (c.source === 'lu') {
+  if (c.source === 'pny') {
     const wf = useWorkflowStore.getState().installedWorkflows.find((w) => w.id === c.localRef)
     if (!wf) throw new Error('That workflow is no longer installed.')
     raw = new TextEncoder().encode(JSON.stringify(wf.workflow))
@@ -410,7 +410,7 @@ export async function loadCandidate(c: Candidate): Promise<LoadedWorkflow> {
   return { json: first.json, text: first.text, bytes: enc.length, sha256: await sha256Hex(enc), publishedShaOk, others: parsed.length - 1 }
 }
 
-// ── What ComfyUI, LU and the registry know ──────────────────────────────────
+// ── What ComfyUI, PNY and the registry know ──────────────────────────────────
 
 /** The choices of every list input of a node definition, old and new shape. */
 export function comboOptions(def: unknown): Record<string, string[]> {
@@ -464,7 +464,7 @@ async function registryLookup(types: string[]): Promise<Record<string, RegistryH
 }
 
 let catalogIndex: Map<string, CatalogFile> | null = null
-/** Every file of LU's model catalog by its file name. */
+/** Every file of PNY's model catalog by its file name. */
 export function catalogFile(filename: string): CatalogFile | null {
   if (!catalogIndex) {
     catalogIndex = new Map()
@@ -501,7 +501,7 @@ export function checkedById(id: string): Checked | undefined {
   return checked.get(id.trim())
 }
 
-function luPackHits(types: string[]): LuPackHit[] {
+function pnyPackHits(types: string[]): PnyPackHit[] {
   return packsForMissingTypes(types).installable.map((p) => ({
     ...p, ...(CUSTOM_NODE_REGISTRY[p.key]?.commit ? { commit: CUSTOM_NODE_REGISTRY[p.key].commit } : {}),
   }))
@@ -515,16 +515,16 @@ export async function checkCandidate(c: Candidate): Promise<Checked> {
   const types = typesToAsk(collected.nodes)
   const installed = await installedNodes(types)
   const missing = installed ? types.filter((t) => !installed[t]) : []
-  const luPacks = luPackHits(missing)
-  const luTypes = new Set(luPacks.flatMap((p) => p.types))
-  const registry = installed && isTauri() ? await registryLookup(missing.filter((t) => !luTypes.has(t))) : {}
+  const pnyPacks = pnyPackHits(missing)
+  const pnyTypes = new Set(pnyPacks.flatMap((p) => p.types))
+  const registry = installed && isTauri() ? await registryLookup(missing.filter((t) => !pnyTypes.has(t))) : {}
   const report = inspectWorkflow({
     bytes: loaded.bytes,
     format: collected.format,
     nodes: collected.nodes,
     models: collected.models,
     installed,
-    luPacks,
+    pnyPacks,
     registry,
     catalog: catalogFile,
     source: {

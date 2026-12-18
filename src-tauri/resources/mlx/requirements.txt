@@ -1,5 +1,5 @@
 # MLX-Stable-Diffusion stack — what we pip-install into the dedicated
-# venv at ~/Library/Application Support/lu-labs/mlx/venv. PyTorch is
+# venv at ~/Library/Application Support/pny-labs/mlx/venv. PyTorch is
 # pinned to a version with stable MPS (Metal) support; older 2.x
 # releases had race conditions in MPS-flash-attention paths.
 #

@@ -3,7 +3,7 @@ import { showsRemoteEntry } from '../remote-entry'
 
 const empty = { id: 'a', mode: 'remote', messages: [] }
 const withHistory = { id: 'b', mode: 'remote', messages: [{}] }
-const plainChat = { id: 'c', mode: 'lu', messages: [] }
+const plainChat = { id: 'c', mode: 'pny', messages: [] }
 
 describe('the Remote entry screen', () => {
   it('shows with no chat open', () => {
@@ -21,8 +21,8 @@ describe('the Remote entry screen', () => {
     expect(showsRemoteEntry('remote', withHistory, null, false)).toBe(false)
   })
   it('never shows outside Remote', () => {
-    expect(showsRemoteEntry('lu', null, null, false)).toBe(false)
+    expect(showsRemoteEntry('pny', null, null, false)).toBe(false)
     expect(showsRemoteEntry('codex', empty, null, false)).toBe(false)
-    expect(showsRemoteEntry('lu', plainChat, null, false)).toBe(false)
+    expect(showsRemoteEntry('pny', plainChat, null, false)).toBe(false)
   })
 })

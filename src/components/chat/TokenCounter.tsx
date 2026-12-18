@@ -218,11 +218,11 @@ export function TokenCounter() {
         )}
       </span>
       {/* `font-mono tabular-nums` war dasselbe Rezept, nur an der Call-Site
-          buchstabiert. `.lu-hud-num` ist die eine Stelle, an der es steht. */}
+          buchstabiert. `.pny-hud-num` ist die eine Stelle, an der es steht. */}
       {speaker && (
         <span data-testid="counter-speaker" className="text-[0.55rem] truncate max-w-[7rem]">{speaker.label}:</span>
       )}
-      <span className="text-[0.55rem] lu-hud-num">
+      <span className="text-[0.55rem] pny-hud-num">
         {formatContextWindow(usedTokens)}/{formatContextWindow(maxTokens)}
       </span>
     </span>

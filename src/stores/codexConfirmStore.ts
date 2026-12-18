@@ -42,7 +42,7 @@ export interface CodexConfirmRequest {
    *  outside the chat's folders. Answered at the computer only. */
   reach?: { outside: string[]; risks: Array<'outside-change' | 'system' | 'registry' | 'elevation'> }
   /** The tool call this card asks about, when the caller knows it. A yes is
-   *  then remembered for LU's approval guard (lib/agent-core/agent-approval). */
+   *  then remembered for PNY's approval guard (lib/agent-core/agent-approval). */
   toolCallId?: string
 }
 

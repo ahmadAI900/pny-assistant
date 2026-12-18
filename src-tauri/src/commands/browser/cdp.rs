@@ -1,4 +1,4 @@
-//! C53 (3.1.4): LU's scripts in a world of their own on Windows.
+//! C53 (3.1.4): PNY's scripts in a world of their own on Windows.
 //!
 //! WebView2's `ExecuteScript` runs in the world of the page: a page could read
 //! or replace the element store and bend `click`, `value` or `requestSubmit`.
@@ -7,7 +7,7 @@
 //! isolated world Chrome extensions use comes from there:
 //!
 //! 1. `Page.getFrameTree`: the id of the main frame.
-//! 2. `Page.createIsolatedWorld`: a world of LU's own in that frame.
+//! 2. `Page.createIsolatedWorld`: a world of PNY's own in that frame.
 //! 3. `Runtime.evaluate` with that `contextId`: every snapshot, plan and act.
 //!
 //! The world is kept per page load (`BrowserState::starts`): the element store
@@ -29,8 +29,8 @@ use std::sync::{Arc, LazyLock, Mutex};
 /// exactly as in 3.1.3, and acting stays refused there.
 pub(crate) const WINDOWS_ISOLATED_WORLD: bool = false;
 
-/// The name the world carries in the DevTools of the LU browser.
-pub(crate) const WORLD_NAME: &str = "lu-agent";
+/// The name the world carries in the DevTools of the PNY browser.
+pub(crate) const WORLD_NAME: &str = "pny-agent";
 
 /// One DevTools call: method, parameters as JSON text, answer as JSON text or
 /// the error the browser gave. WebView2 answers later, on the UI thread.
@@ -48,7 +48,7 @@ pub(crate) struct World {
 
 pub(crate) type WorldCache = Arc<Mutex<Option<World>>>;
 
-/// The one LU browser window has one world at a time.
+/// The one PNY browser window has one world at a time.
 pub(crate) static WORLD: LazyLock<WorldCache> = LazyLock::new(WorldCache::default);
 
 /// The window closed or a new one opened: no context id of the old window may
@@ -95,11 +95,11 @@ pub(crate) fn main_frame_id(answer: &str) -> Result<String, String> {
 }
 
 pub(crate) fn context_id(answer: &str) -> Result<i64, String> {
-    let v: Value = serde_json::from_str(answer).map_err(|_| "the browser made no world for LU".to_string())?;
+    let v: Value = serde_json::from_str(answer).map_err(|_| "the browser made no world for PNY".to_string())?;
     if let Some(e) = protocol_error(&v) {
-        return Err(format!("the browser made no world for LU: {e}"));
+        return Err(format!("the browser made no world for PNY: {e}"));
     }
-    v.get("executionContextId").and_then(Value::as_i64).ok_or_else(|| "the browser made no world for LU".to_string())
+    v.get("executionContextId").and_then(Value::as_i64).ok_or_else(|| "the browser made no world for PNY".to_string())
 }
 
 /// Did the answer say the world is gone (the page went away under it)?
@@ -126,7 +126,7 @@ pub(crate) fn evaluated_string(answer: &str) -> Result<String, String> {
 
 pub(crate) type Done = Box<dyn FnOnce(Result<String, String>) + 'static>;
 
-/// Run `expr` in LU's world of the current page load and answer its string.
+/// Run `expr` in PNY's world of the current page load and answer its string.
 ///
 /// Makes the world when this page load has none. A world that turns out to be
 /// gone is dropped and NOT made again here: the element store went with it,
@@ -167,7 +167,7 @@ fn evaluate<C: Cdp>(cdp: C, cache: WorldCache, context: i64, expr: String, done:
                         *c = None;
                     }
                 }
-                return done(Err("The page changed while LU was reading it. Read it again with browser_snapshot.".into()));
+                return done(Err("The page changed while PNY was reading it. Read it again with browser_snapshot.".into()));
             }
         }
         done(out);
@@ -232,7 +232,7 @@ mod tests {
         assert_eq!(run(&fake, &cache, 1, "JSON.stringify({})").unwrap(), r#"{"title":"Example"}"#);
         assert_eq!(methods(&fake), ["Page.getFrameTree", "Page.createIsolatedWorld", "Runtime.evaluate"]);
         let calls = fake.calls.lock().unwrap();
-        assert_eq!(calls[1].1, json!({ "frameId": "F1", "worldName": "lu-agent", "grantUniveralAccess": false }));
+        assert_eq!(calls[1].1, json!({ "frameId": "F1", "worldName": "pny-agent", "grantUniveralAccess": false }));
         let ev = &calls[2].1;
         assert_eq!(ev["contextId"], 101, "never the page's own context");
         assert_eq!(ev["returnByValue"], true);

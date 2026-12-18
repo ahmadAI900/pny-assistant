@@ -171,7 +171,7 @@ describe('runLongVideo with scenes (ComfyUI)', () => {
     })
     expect(calls.map((c) => c.override.prompt)).toEqual(['a fox', 'it jumps', 'it sleeps'])
     expect(calls.map((c) => c.opts.stepLabel)).toEqual(['Scene 1 of 3', 'Scene 2 of 3', 'Scene 3 of 3'])
-    expect(calls[1].opts.continueFrom).toEqual({ video: expect.stringMatching(/^lu_long_/), overlap: 5 })
+    expect(calls[1].opts.continueFrom).toEqual({ video: expect.stringMatching(/^pny_long_/), overlap: 5 })
     expect(steps).toEqual([0, 1, 2])
     expect(gallery).toHaveLength(1)
   })

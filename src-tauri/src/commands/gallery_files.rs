@@ -44,11 +44,11 @@ pub fn output_file(output_dir: &Path, filename: &str, subfolder: &str) -> Option
     Some(dir.join(filename))
 }
 
-/// The output folder of the ComfyUI LU uses, or None when none is known.
+/// The output folder of the ComfyUI PNY uses, or None when none is known.
 fn comfy_output_dir(state: &AppState) -> Result<Option<PathBuf>, String> {
     let comfy_path = crate::commands::process::comfy_path_or_search(&state.comfy_path);
     // GH #183: the output folder the user set for ComfyUI (start script or
-    // ComfyUI Desktop), which is where a ComfyUI LU starts writes now too.
+    // ComfyUI Desktop), which is where a ComfyUI PNY starts writes now too.
     Ok(comfy_path.map(|base| {
         crate::commands::comfy_user_paths::UserComfyPaths::discover(Path::new(&base)).output_dir_or(&PathBuf::from(&base))
     }))
@@ -77,7 +77,7 @@ pub async fn trash_comfy_output(filename: String, subfolder: String, state: Stat
 #[cfg(desktop)]
 #[tauri::command]
 pub async fn reveal_comfy_output(filename: String, subfolder: String, state: State<'_, AppState>) -> Result<(), String> {
-    let output_dir = comfy_output_dir(&state)?.ok_or_else(|| "LU does not know the ComfyUI output folder.".to_string())?;
+    let output_dir = comfy_output_dir(&state)?.ok_or_else(|| "PNY does not know the ComfyUI output folder.".to_string())?;
     let path = output_file(&output_dir, &filename, &subfolder)
         .ok_or_else(|| "That gallery entry does not name a file in the ComfyUI output folder.".to_string())?;
     if !path.is_file() {
@@ -126,7 +126,7 @@ pub struct OutputFile {
 #[derive(Debug, Serialize, PartialEq, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct OutputScan {
-    /// False when LU cannot read this ComfyUI's output folder: none set up, a
+    /// False when PNY cannot read this ComfyUI's output folder: none set up, a
     /// ComfyUI on another machine, the Mac.
     pub reachable: bool,
     pub folder: String,
@@ -489,7 +489,7 @@ mod tests {
     #[test]
     fn only_media_files_inside_the_output_folder() {
         let out = PathBuf::from("/comfy/output");
-        assert_eq!(output_file(&out, "locally_uncensored_00001_.png", ""), Some(out.join("locally_uncensored_00001_.png")));
+        assert_eq!(output_file(&out, "pny_assistant_00001_.png", ""), Some(out.join("pny_assistant_00001_.png")));
         assert_eq!(output_file(&out, "clip.mp4", "video"), Some(out.join("video").join("clip.mp4")));
         assert_eq!(output_file(&out, "../../secret.png", ""), None);
         assert_eq!(output_file(&out, "x.png", "../.."), None);

@@ -103,8 +103,8 @@ describe('no run path drops the mask', () => {
     expect(run).toContain("if (maskFilename || !legacyBuilderFits(imageModelType, mode === 'video') || opts.regions?.length) throw dynErr")
   })
 
-  it('an own workflow, which has no slot for it, gives way to LU\'s graph', () => {
-    expect(run).toContain('takes no mask, so this edit ran on LU\'s own workflow.')
+  it('an own workflow, which has no slot for it, gives way to PNY\'s graph', () => {
+    expect(run).toContain('takes no mask, so this edit ran on PNY\'s own workflow.')
   })
 
   it('the second pass on a Mac, which has no mask, does not run over a masked edit', () => {

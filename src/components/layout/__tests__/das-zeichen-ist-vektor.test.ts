@@ -1,8 +1,8 @@
 /**
  * Die Marke — D-A9, der Teil, der noch offen war.
  *
- * Der Audit: „Alle 9 Einbindungen laden `LU-monogram-bw.png` = 512x512px;
- * `public/LU-monogram.svg` hat 0 Verwendungen." Die Titlebar hat die
+ * Der Audit: „Alle 9 Einbindungen laden `PNY-monogram-bw.png` = 512x512px;
+ * `public/PNY-monogram.svg` hat 0 Verwendungen." Die Titlebar hat die
  * Vektorfassung mit `c77682a2` bekommen und ihren eigenen Test
  * (`titlebar-monogramm.test.ts`); die uebrigen standen weiter auf dem Raster.
  *
@@ -13,10 +13,10 @@
  *      eine, die morgen dazukommt.
  *   2. Er nagelt fest, dass es EINE Konstante gibt statt sieben Literale.
  *   3. Er rechnet die Begruendung nach, mit der das gemacht wurde, samt der
- *      unbequemen Haelfte: das SVG ist GROESSER als das PNG. Wer diese
- *      Begruendung eines Tages zu „spart Platz" verkuerzt, faellt hier durch —
- *      dieselbe Wache, die `titlebar-monogramm.test.ts` fuer die Titlebar
- *      haelt.
+ *      ehrlichen Groessenlage: das SVG ist inzwischen kleiner als das PNG. Wer
+ *      diese Begruendung eines Tages zu „spart Platz" verkuerzt, faellt hier
+ *      durch — dieselbe Wache, die `titlebar-monogramm.test.ts` fuer die
+ *      Titlebar haelt.
  *
  * Run: npx vitest run src/components/layout/__tests__/das-zeichen-ist-vektor.test.ts
  */
@@ -51,7 +51,7 @@ describe('keine Komponente laedt das 512px-PNG mehr', () => {
       // brand.ts NENNT den alten Pfad in seiner Begruendung.
       .filter((f) => !f.endsWith('brand.ts'))
       .map((f) => [f, readFileSync(f, 'utf-8')] as const)
-      .filter(([, src]) => src.includes('LU-monogram-bw.png'))
+      .filter(([, src]) => src.includes('PNY-monogram-bw.png'))
       .map(([f]) => f.slice(ROOT.length + 1))
     expect(treffer, `laden weiterhin das PNG: ${treffer.join(', ')}`).toEqual([])
   })
@@ -81,10 +81,10 @@ describe('keine Komponente laedt das 512px-PNG mehr', () => {
     const literale = DATEIEN
       .filter((f) => !f.endsWith('brand.ts') && !f.endsWith('Titlebar.tsx'))
       .map((f) => [f, readFileSync(f, 'utf-8')] as const)
-      .filter(([, src]) => src.includes("'/LU-monogram"))
+      .filter(([, src]) => src.includes("'/PNY-monogram"))
       .map(([f]) => f.slice(ROOT.length + 1))
     expect(literale, `Pfad als Literal: ${literale.join(', ')}`).toEqual([])
-    expect(BRAND).toMatch(/export const MONOGRAM = '\/LU-monogram\.svg'/)
+    expect(BRAND).toMatch(/export const MONOGRAM = '\/PNY-monogram\.svg'/)
   })
 
   it('und das Invertierungsrezept ebenfalls', () => {
@@ -108,7 +108,7 @@ describe('die Begruendung stimmt — nachgerechnet, nicht abgeschrieben', () => 
   }
 
   it('das PNG ist wirklich 512x512', () => {
-    expect(pngSize(resolve(PUBLIC, 'LU-monogram-bw.png'))).toEqual([512, 512])
+    expect(pngSize(resolve(PUBLIC, 'PNY-monogram-bw.png'))).toEqual([512, 512])
   })
 
   it('die drei Rasterzahlen im Kopf von brand.ts stimmen', () => {
@@ -123,14 +123,14 @@ describe('die Begruendung stimmt — nachgerechnet, nicht abgeschrieben', () => 
   })
 
   it('das SVG hat eine viewBox — ohne die skaliert es auch nicht', () => {
-    const svg = readFileSync(resolve(PUBLIC, 'LU-monogram.svg'), 'utf-8')
+    const svg = readFileSync(resolve(PUBLIC, 'PNY-monogram.svg'), 'utf-8')
     expect(svg).toMatch(/<svg[^>]*viewBox="0 0 1024\.?\d* 1024\.?\d*"/)
   })
 
-  it('die SVG-Datei ist GROESSER als das PNG — das ist KEIN Platzgewinn', () => {
-    const svg = statSync(resolve(PUBLIC, 'LU-monogram.svg')).size
-    const png = statSync(resolve(PUBLIC, 'LU-monogram-bw.png')).size
-    expect(svg).toBeGreaterThan(png)
+  it('die SVG-Datei ist KLEINER als das PNG — der Gewinn ist die Rasterung, nicht das Gewicht', () => {
+    const svg = statSync(resolve(PUBLIC, 'PNY-monogram.svg')).size
+    const png = statSync(resolve(PUBLIC, 'PNY-monogram-bw.png')).size
+    expect(svg).toBeLessThan(png)
     // Und die Datei sagt das auch, mit den echten Zahlen.
     expect(BRAND).toContain(`${svg.toLocaleString('de-DE')} Byte`)
     expect(BRAND).toContain(`${png.toLocaleString('de-DE')} Byte`)

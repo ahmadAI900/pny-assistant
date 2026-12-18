@@ -114,7 +114,7 @@ export function Sidebar() {
   const [countdown, setCountdown] = useState('')
   const [dispatchPicker, setDispatchPicker] = useState(false)
   const [qrModalOpen, setQrModalOpen] = useState(false)
-  // Which QR the panel shows: the LU app's (sealed channel, QR v2 with a
+  // Which QR the panel shows: the PNY app's (sealed channel, QR v2 with a
   // ticket) or the browser page's. Over the tunnel only the app's exists:
   // the browser page is not reachable from the internet any more (E3).
   const [qrKind, setQrKind] = useState<'app' | 'browser'>('app')
@@ -341,7 +341,7 @@ export function Sidebar() {
       // store has the user-facing reason in `error` — drop the orphan
       // conversation row so the user isn't stranded on a chat tied to a
       // server that never came up. The error banner still surfaces in
-      // ChatView so the user can act on it (e.g. close another LU
+      // ChatView so the user can act on it (e.g. close another PNY
       // instance, then click Dispatch again).
       useRemoteStore.setState({ awaitingTunnel: false })
       deleteConversation(convId)
@@ -434,7 +434,7 @@ export function Sidebar() {
   const qrPngBase64 = showAppQr ? appQrPngBase64 : (tunnelActive ? '' : browserQrPngBase64)
   // The tunnel has no page to open (#232): the address shown and copied is
   // always the browser page in the same Wi-Fi, and the internet way gets a
-  // hint that it takes the LU app.
+  // hint that it takes the PNY app.
   const { address: shownAddress, appOnlyHint } = remoteAddressView({ tunnelActive, internetAppOnly, mobileUrl, lanUrl })
 
   // A code (and the app's ticket) exists only while the QR panel or the
@@ -534,7 +534,7 @@ export function Sidebar() {
           </button>
           <div className="w-6 h-px bg-gray-200 dark:bg-white/10 my-1" />
           <button
-            onClick={() => { setChatMode('lu'); setActiveConversation(latestConversationOfMode(useChatStore.getState().conversations, 'lu')); setView('chat'); setDispatchPicker(false) }}
+            onClick={() => { setChatMode('pny'); setActiveConversation(latestConversationOfMode(useChatStore.getState().conversations, 'pny')); setView('chat'); setDispatchPicker(false) }}
             title="Chat"
             aria-label="Chat"
             className={railBtn(!isCodingMode && !isRemoteMode)}
@@ -647,7 +647,7 @@ export function Sidebar() {
                       ausdruecklich den Kommentar „primary Create button";
                       genau diese Rolle hat der Knopf hier.
                 sm  = kommt in dieser Spalte NICHT vor. 26 px ist das Mass der
-                      Composer-Leiste (`.lu-control`), also einer dichten
+                      Composer-Leiste (`.pny-control`), also einer dichten
                       Werkzeugzeile. Der Modusumschalter der Sidebar ist keine
                       Werkzeugzeile, und dass der Remote-Reiter zufaellig schon
                       auf 26 stand, ist kein Argument dafuer — er stand dort,
@@ -690,7 +690,7 @@ export function Sidebar() {
             </button>
             {/* Chat tab */}
             <button
-              onClick={() => { setChatMode('lu'); setActiveConversation(latestConversationOfMode(useChatStore.getState().conversations, 'lu')); setView('chat'); setDispatchPicker(false) }}
+              onClick={() => { setChatMode('pny'); setActiveConversation(latestConversationOfMode(useChatStore.getState().conversations, 'pny')); setView('chat'); setDispatchPicker(false) }}
               title="Chat"
               aria-label="Chat"
               className={`flex items-center gap-1.25 justify-center px-2.5 h-[var(--control-h-md)] rounded-[5px] font-medium transition-all flex-1 min-w-0 ${
@@ -829,7 +829,7 @@ export function Sidebar() {
                 </div>
               </div>
 
-              {/* Windows can drop the Wi-Fi way for LU (win_firewall.rs). */}
+              {/* Windows can drop the Wi-Fi way for PNY (win_firewall.rs). */}
               <RemoteFirewallNotice />
 
               {/* QR Code — hidden until Cloudflare is verified up (internet
@@ -853,7 +853,7 @@ export function Sidebar() {
                         aria-pressed={qrKind === kind}
                         className={`t-micro px-[7.5px] py-[2.5px] rounded border transition-colors ${qrKind === kind ? 'border-green-500/40 text-green-400' : 'border-transparent text-gray-500 hover:text-gray-300'}`}
                       >
-                        {kind === 'app' ? 'LU app' : 'Browser'}
+                        {kind === 'app' ? 'PNY app' : 'Browser'}
                       </button>
                     ))}
                   </div>
@@ -869,7 +869,7 @@ export function Sidebar() {
                 </button>
                 {showAppQr && (
                   <p className="t-micro text-gray-500 text-center leading-snug">
-                    Scan with the LU app. You confirm the phone here.
+                    Scan with the PNY app. You confirm the phone here.
                   </p>
                 )}
                 </>
@@ -1262,7 +1262,7 @@ export function Sidebar() {
                 conv was deleted in handleDispatch's catch block and the
                 user was left looking at the Dispatch button as if nothing
                 happened. Surface the actual reason here so the next click
-                is informed (close other LU instance, change network,
+                is informed (close other PNY instance, change network,
                 etc.). Only renders when no chat is dispatched, otherwise
                 ChatView's "Server stopped" banner owns this. */}
             {isRemoteMode && remoteError && !dispatchedConversationId && (
@@ -1335,22 +1335,22 @@ export function Sidebar() {
                   die AKTIVE Zeile (`bg-gray-200 dark:bg-white/[0.06]`). Die
                   eine Aktion, die den Bereich weiterbringt, stand damit
                   optisch unter der Auswahl, die schon getroffen ist.
-                  Kein neues Rezept und keine neue Farbe: `.lu-primary` ist
+                  Kein neues Rezept und keine neue Farbe: `.pny-primary` ist
                   das EINE Primaer-Rezept des Hauses (index.css) — Flaeche,
                   Textfarbe, Rand und `font-weight: 500` kommen von dort, und
                   mit ihm der eigene Fokusring, den die Hausregel per
-                  `:not(.lu-primary)` ausdruecklich freilaesst. Deshalb
+                  `:not(.pny-primary)` ausdruecklich freilaesst. Deshalb
                   fallen hier `font-medium` und die vier Graustufen-Klassen
                   weg statt ueberschrieben zu werden.
                   Die GEOMETRIE bleibt, wo sie war: `--control-h-lg` ist laut
                   index.css das Mass des „primary Create button", und D-S17
-                  hat den Fussknopf genau darauf gestellt. `.lu-control` waere
+                  hat den Fussknopf genau darauf gestellt. `.pny-control` waere
                   hier falsch — das Rezept setzt `--control-h-sm` (26 px), das
                   Mass der Composer-Werkzeugleiste. */
               <button
                 onClick={handleNewChat}
                 title={activeModel ? 'Start a new chat' : 'Pick or install a model first'}
-                className="lu-primary w-full flex items-center justify-center gap-[7.5px] px-[12.5px] h-[var(--control-h-lg)] rounded-[8px] text-[13px] transition-all"
+                className="pny-primary w-full flex items-center justify-center gap-[7.5px] px-[12.5px] h-[var(--control-h-lg)] rounded-[8px] text-[13px] transition-all"
               >
                 <Plus size={15} />
                 <span>New Chat</span>
@@ -1375,7 +1375,7 @@ export function Sidebar() {
           <div
             role="menu"
             aria-label="Chat actions"
-            className="absolute min-w-[180px] py-1.25 rounded-[8px] lu-elevated text-[14px]"
+            className="absolute min-w-[180px] py-1.25 rounded-[8px] pny-elevated text-[14px]"
             style={{ left: Math.min(rowMenu.x, window.innerWidth - 160), top: Math.min(rowMenu.y, window.innerHeight - 120) }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -1444,7 +1444,7 @@ export function Sidebar() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.12 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center lu-dialog-scrim p-7.5"
+          className="fixed inset-0 z-[100] flex items-center justify-center pny-dialog-scrim p-7.5"
           onClick={() => setQrModalOpen(false)}
         >
           <motion.div
@@ -1467,7 +1467,7 @@ export function Sidebar() {
                man abtippt, braucht Kontrast und keinen Farbton. Die
                QR-Kachel ist selbst weiss und verschwaende sonst im weissen
                Dialog, daher die Kante. */
-            className="lu-dialog rounded-[10px] p-6.25 max-w-[450px] w-full flex flex-col items-center gap-3.75"
+            className="pny-dialog rounded-[10px] p-6.25 max-w-[450px] w-full flex flex-col items-center gap-3.75"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between w-full">
@@ -1539,7 +1539,7 @@ export function Sidebar() {
             <p className="text-[12px] text-gray-500 text-center">
               {appOnlyHint && <span className="block mb-1.25">{appOnlyHint}</span>}
               {showAppQr
-                ? 'Scan the QR with the LU app, then allow the phone here. At home the app can also pair with the 6-digit code.'
+                ? 'Scan the QR with the PNY app, then allow the phone here. At home the app can also pair with the 6-digit code.'
                 : 'Scan the QR or enter the 6-digit code on your phone.'}
             </p>
           </motion.div>

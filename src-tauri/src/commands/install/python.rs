@@ -10,7 +10,7 @@
 //! Windows-Kiste ist `python.exe` der Store-Platzhalter, der nichts tut außer
 //! mit Code 1 zu enden; wird während der Laufzeit ein echter Python
 //! nachinstalliert, muss der zwischengespeicherte Pfad aktualisiert werden,
-//! sonst meldet LU bis zum nächsten Start "kein Python gefunden". Diese
+//! sonst meldet PNY bis zum nächsten Start "kein Python gefunden". Diese
 //! Regel gilt für alle drei Befehle und für keinen außerhalb dieser Datei.
 //!
 //! `linux_python_install_hint` steht dabei, weil auf Linux gar nicht
@@ -144,7 +144,7 @@ pub fn install_python(state: State<'_, AppState>) -> Result<serde_json::Value, S
                 "error",
                 &format!(
                     "Python isn't installed system-wide. On Linux, install it via {} \
-                     then click Re-detect. (LU's auto-installer is Windows-only — on \
+                     then click Re-detect. (PNY's auto-installer is Windows-only — on \
                      Linux your package manager is the right tool.)",
                     suggestion
                 ),
@@ -322,7 +322,7 @@ pub fn install_python(state: State<'_, AppState>) -> Result<serde_json::Value, S
                 update(
                     "error",
                     "winget reported success but Python is still not on PATH. \
-                     Restart Locally Uncensored — sometimes Windows needs the new PATH \
+                     Restart PNY Assistant — sometimes Windows needs the new PATH \
                      to take effect. If it still doesn't show up, install manually \
                      from python.org with 'Add Python to PATH' on.",
                 );

@@ -59,7 +59,7 @@ pub(crate) fn parse_compute_cap_output(s: &str) -> Option<(u32, u32)> {
 }
 
 pub(crate) fn detect_nvidia_compute_cap() -> Option<(u32, u32)> {
-    // K14: a foreign vendor CLI, never something LU bundles.
+    // K14: a foreign vendor CLI, never something PNY bundles.
     let mut cmd = crate::process_util::foreign_system_command("nvidia-smi");
     cmd.args(["--query-gpu=compute_cap", "--format=csv,noheader,nounits"])
         .stdout(Stdio::piped())
@@ -131,7 +131,7 @@ pub(crate) const LINUX_CPU_INDEX: &str = "https://download.pytorch.org/whl/cpu";
 /// The index for a plan that settled on the processor (`None` from
 /// `resolve_plan`, which means plain PyPI).
 ///
-/// GH #266 (Kali Linux, no card LU could see): on Windows and macOS plain
+/// GH #266 (Kali Linux, no card PNY could see): on Windows and macOS plain
 /// PyPI serves the processor build, so `None` meant what the panel says,
 /// "installing the processor build of PyTorch". On Linux x86_64 plain PyPI
 /// serves the CUDA build: 2.15.0+cu132 plus about 3 GB of nvidia-* wheels on
@@ -150,7 +150,7 @@ pub(crate) fn processor_index_for(index: Option<&'static str>, os: &str, arch: &
 
 pub(crate) fn plan_pytorch_install() -> (Vec<String>, String, Option<String>, Vec<String>) {
     // 3.0.8: the plan knows Intel Arc too, and is the same plan the settings
-    // show as "what LU installs here", so the line and the install agree.
+    // show as "what PNY installs here", so the line and the install agree.
     let plan = torch_wheels::comfy_wheel_plan_here();
     // The note is resolved WITH the index: a plan that reached for AMD's
     // Windows channel and found it dead falls back to the processor wheels,
@@ -374,7 +374,7 @@ pub(crate) fn python_versions_from_index_html(html: &str) -> std::collections::B
 /// The Python versions this index serves `package` for, counting only the
 /// wheels whose version falls into `range` (">=2.13,<2.14", or "" for all).
 ///
-/// Only the two operators LU's own requirements use are understood. Anything
+/// Only the two operators PNY's own requirements use are understood. Anything
 /// else in `range` reads as "no limit", which is what the old check did for
 /// every package.
 pub(crate) fn python_versions_in_range(html: &str, package: &str, range: &str) -> std::collections::BTreeSet<(u32, u32)> {
@@ -523,7 +523,7 @@ fn format_interpreter_lines(interpreters: &[(String, Option<(u32, u32)>)]) -> St
         .join("\n")
 }
 
-/// A candidate interpreter LU is about to pick FOR the customer must itself
+/// A candidate interpreter PNY is about to pick FOR the customer must itself
 /// be capable of the three things the venv path needs: `ssl` (pip talks to
 /// the index over https), `venv` (`create_comfyui_venv` builds the venv
 /// with it), AND `ensurepip` (`python -m venv` uses it to seed pip into the
@@ -531,7 +531,7 @@ fn format_interpreter_lines(interpreters: &[(String, Option<(u32, u32)>)]) -> St
 /// 3, Abschnitt 2: `pyenv install 3.12` without OpenSSL headers passes the
 /// version check and, before this, would have been picked automatically,
 /// landing the customer on exactly `diagnose_python_ssl`'s "built without
-/// the ssl module" sentence (pip.rs:537) after LU chose that interpreter
+/// the ssl module" sentence (pip.rs:537) after PNY chose that interpreter
 /// FOR them rather than the customer choosing it themselves.
 ///
 /// Review Runde 4, B7(b): `import ssl, venv` alone missed the Debian/Ubuntu
@@ -545,7 +545,7 @@ fn format_interpreter_lines(interpreters: &[(String, Option<(u32, u32)>)]) -> St
 /// had already failed against a venv this code had already committed to.
 ///
 /// `foreign_system_command`, the same adapter `diagnose_python_ssl` itself
-/// uses, since this spawns a foreign interpreter, not one of LU's own, and
+/// uses, since this spawns a foreign interpreter, not one of PNY's own, and
 /// `suppress_window` so the probe does not flash a console per candidate on
 /// Windows (review Runde 4, Abschnitt 4). Timed out via
 /// [`run_probe_with_timeout`], same reasoning as `python_version_tuple`.
@@ -563,7 +563,7 @@ fn python_can_build_a_venv(python_bin: &str) -> bool {
 /// separately (`python3-venv`); a customer who built that venv themselves
 /// with `virtualenv` or `uv` never needed `ensurepip` to get it, and this
 /// probe used to reject their perfectly working venv for lacking a package
-/// LU was never going to use. What those two call sites actually need from
+/// PNY was never going to use. What those two call sites actually need from
 /// the interpreter is that it still runs pip: `ssl` (pip talks to the index
 /// over https) and `python -m pip --version` (pip is present and importable
 /// as a module, the same form every pip call in this codebase already uses).
@@ -630,16 +630,16 @@ pub(crate) fn no_compatible_interpreter_message(
     versions.sort();
     let newest = versions.last().cloned().unwrap_or_else(|| "a supported version".to_string());
     format!(
-        "This environment's Python is {maj}.{min}, and the PyTorch build LU needs for this \
-         machine currently ships wheels only for Python {versions_joined}. LU checked every \
+        "This environment's Python is {maj}.{min}, and the PyTorch build PNY needs for this \
+         machine currently ships wheels only for Python {versions_joined}. PNY checked every \
          Python interpreter it could find on this machine and none of them is on that list, so \
          it cannot pick one for you automatically.\n\n\
-         Python interpreters LU found:\n{interpreters_block}\n\n\
+         Python interpreters PNY found:\n{interpreters_block}\n\n\
          Install one of the versions above, for example \"uv python install {newest}\" (uv finds \
          it on its own after that) or \"pyenv install {newest}\" if you use pyenv - not a \
          distro package name, those are not verified here and vary by distro (python312, for \
          example, is on Arch's AUR, not in pacman). Once a supported interpreter is on this \
-         machine, {retry_action}; LU finds it and uses it automatically, nothing else to \
+         machine, {retry_action}; PNY finds it and uses it automatically, nothing else to \
          configure.",
         maj = current.0,
         min = current.1,
@@ -661,7 +661,7 @@ pub(crate) enum TorchPythonDecision {
     Proceed,
     /// A DIFFERENT interpreter this machine already has serves torch and
     /// `current` does not; the caller should build (or rebuild) the venv
-    /// from this path instead: B1(b), no Settings picker, LU decides.
+    /// from this path instead: B1(b), no Settings picker, PNY decides.
     ///
     /// Both versions travel WITH the decision (Runde 4, B7 "kleiner
     /// Mangel"): a caller that re-queries either interpreter a second time
@@ -670,13 +670,13 @@ pub(crate) enum TorchPythonDecision {
     /// exactly the invented number the house rule forbids. Both were
     /// already known here, so they are handed over instead of re-derived.
     UseInstead { path: String, current_version: (u32, u32), chosen_version: (u32, u32) },
-    /// Nothing on this machine serves torch for the chosen channel, but LU's
+    /// Nothing on this machine serves torch for the chosen channel, but PNY's
     /// own Python ([`crate::private_python`], 3.12) does: the caller builds
-    /// the venv from that one, downloaded once into LU's data folder without
+    /// the venv from that one, downloaded once into PNY's data folder without
     /// admin rights (Discord 14.10.2026, a machine whose only Python was
     /// 3.15). `own_version` is the pinned version, so a message can name it.
     UseOwn { current_version: (u32, u32), own_version: (u32, u32) },
-    /// Nothing on this machine serves torch for the chosen channel, and LU
+    /// Nothing on this machine serves torch for the chosen channel, and PNY
     /// has no Python of its own for this system either. The message is
     /// ready to show as-is.
     Blocked(String),
@@ -722,9 +722,9 @@ pub(crate) fn venv_probe_failed_message(
          a missing ssl or pip module."
     };
     format!(
-        "This environment's Python is {maj}.{min}. LU found a Python version on this machine \
-         that PyTorch supports, but {problem} Versions LU's PyTorch build serves: \
-         {versions_joined}.\n\nPython interpreters LU found:\n{interpreters_block}",
+        "This environment's Python is {maj}.{min}. PNY found a Python version on this machine \
+         that PyTorch supports, but {problem} Versions PNY's PyTorch build serves: \
+         {versions_joined}.\n\nPython interpreters PNY found:\n{interpreters_block}",
         maj = current.0,
         min = current.1,
         problem = problem,
@@ -734,8 +734,8 @@ pub(crate) fn venv_probe_failed_message(
 }
 
 /// Runde 3, B1: replaces the old report-only `torch_python_preflight`. Where
-/// that function only ever said "this is broken, here is what LU found",
-/// this one first asks whether something ELSE LU found would work, and only
+/// that function only ever said "this is broken, here is what PNY found",
+/// this one first asks whether something ELSE PNY found would work, and only
 /// falls back to the message when nothing does: the Sackgasse Opus found
 /// (Runde 2 left the customer at a Settings picker that does not exist).
 ///
@@ -755,14 +755,14 @@ pub(crate) fn venv_probe_failed_message(
 /// was told to rebuild the moment a 3.13 also happened to sit on the same
 /// machine, even though 3.12 itself served torch fine and passed the probe.
 /// That is not what B7(a) asked for: B7(a) only asked that the interpreter
-/// LU was about to proceed with be PROBED, not that it be auctioned off
+/// PNY was about to proceed with be PROBED, not that it be auctioned off
 /// against a newer one. The rule is restored here: the interpreter that
 /// would be used anyway wins outright the moment it clears both bars
 /// (served by the live index, passes the probe), regardless of what else is
 /// on the machine. A replacement is only ever looked for once `current_python`
 /// itself has failed one of the two.
 ///
-/// Runde 6, F11: `will_build_venv` says whether LU is actually going to run
+/// Runde 6, F11: `will_build_venv` says whether PNY is actually going to run
 /// `python -m venv` with `current_python` (Install without an existing venv,
 /// Repair, both of which rebuild) or only ever run pip inside a venv that
 /// already exists (Install over an existing venv, Update, neither of which
@@ -827,13 +827,13 @@ pub(crate) fn decide_torch_python_for_box(current_python: &str, current: (u32, u
 }
 
 /// The pure decision core of [`choose_torch_python`], split out so B8's
-/// "the interpreter LU would use anyway wins outright" rule is directly
+/// "the interpreter PNY would use anyway wins outright" rule is directly
 /// testable with a fake probe and a canned interpreter list, without the
 /// network fetch [`choose_torch_python`] itself does first. Everything
 /// [`choose_torch_python`] does beyond this is resolving `current`'s version
 /// and fetching what the live index serves; this is what decides.
 ///
-/// `own` is the version of LU's own Python for this system, None where the
+/// `own` is the version of PNY's own Python for this system, None where the
 /// pin has no build. It is the last answer, after every interpreter the
 /// machine has, and only when the index serves it.
 #[allow(clippy::too_many_arguments)]
@@ -855,7 +855,7 @@ fn decide_torch_python(
     // own Python, or today's default before a fresh venv exists) wins the
     // moment its OWN version is served and it passes the probe, no matter
     // whether a newer interpreter also happens to sit on this machine. Only
-    // once this fails (wrong version, or the probe itself fails) does LU
+    // once this fails (wrong version, or the probe itself fails) does PNY
     // start looking for a replacement.
     if supported.contains(&current) && probe(current_python) {
         return TorchPythonDecision::Proceed;
@@ -907,15 +907,15 @@ fn decide_torch_python(
 /// it without being asked). Unlike [`no_compatible_interpreter_message`],
 /// there IS a fix that does not require the customer to install anything:
 /// `python_bin`/`chosen` came from [`TorchPythonDecision::UseInstead`],
-/// meaning LU already found a working interpreter elsewhere on this
+/// meaning PNY already found a working interpreter elsewhere on this
 /// machine. "Repair environment" (`repair_comfyui_env`) rebuilds the venv
-/// from LU's own interpreter choice without touching `models/` or
+/// from PNY's own interpreter choice without touching `models/` or
 /// `custom_nodes/`, so that is the concrete button this message can name,
 /// not a manual command.
 pub(crate) fn existing_venv_needs_repair_message(current: (u32, u32), chosen_path: &str, chosen: (u32, u32)) -> String {
     format!(
-        "This ComfyUI's own Python is {cmaj}.{cmin}, and the PyTorch build LU needs for this \
-         machine does not ship wheels for that version. LU found a Python it CAN use on this \
+        "This ComfyUI's own Python is {cmaj}.{cmin}, and the PyTorch build PNY needs for this \
+         machine does not ship wheels for that version. PNY found a Python it CAN use on this \
          machine already: {chosen_path} (Python {chmaj}.{chmin}).\n\n\
          This venv is not rebuilt automatically here, since it may be one you built yourself or \
          one holding custom nodes' own state. Press \"Repair environment\" in Settings: it \
@@ -953,15 +953,15 @@ pub(crate) fn python_for_existing_venv(decision: TorchPythonDecision, venv_py: &
 }
 
 /// The existing venv runs on a Python PyTorch has no wheels for, nothing else
-/// on this machine does better, and LU's own Python would. The venv is not
+/// on this machine does better, and PNY's own Python would. The venv is not
 /// rebuilt here (same reasoning as [`existing_venv_needs_repair_message`]),
 /// so the sentence names the button that does it.
 pub(crate) fn existing_venv_needs_own_python_message(current: (u32, u32), own: (u32, u32)) -> String {
     format!(
-        "This ComfyUI's own Python is {cmaj}.{cmin}, and the PyTorch build LU needs for this \
-         machine does not ship wheels for that version yet. LU can fix this itself: press \
-         \"Repair environment\" in Settings. It rebuilds ComfyUI's venv with LU's own Python \
-         {omaj}.{omin} (downloaded once into LU's folder, no administrator rights needed, the \
+        "This ComfyUI's own Python is {cmaj}.{cmin}, and the PyTorch build PNY needs for this \
+         machine does not ship wheels for that version yet. PNY can fix this itself: press \
+         \"Repair environment\" in Settings. It rebuilds ComfyUI's venv with PNY's own Python \
+         {omaj}.{omin} (downloaded once into PNY's folder, no administrator rights needed, the \
          Pythons already on this machine stay as they are) and leaves models and custom nodes \
          untouched.",
         cmaj = current.0,
@@ -978,7 +978,7 @@ pub(crate) fn existing_venv_needs_own_python_message(current: (u32, u32), own: (
 ///
 /// Every answer that is not `Blocked` goes through
 /// [`super::base_python::machine_or_own`], the same function the trainer
-/// uses, so "a Python of the machine, else LU's own" is decided in one place.
+/// uses, so "a Python of the machine, else PNY's own" is decided in one place.
 /// `Err("cancelled")` is a Stop during the download.
 pub(crate) fn base_for_new_venv(
     decision: TorchPythonDecision,
@@ -1003,13 +1003,13 @@ pub(crate) fn base_for_new_venv(
             // (GH #266, `avoid_mismatched_python`). The sentence fits both.
             say(&format!(
                 "No Python on this machine fits ComfyUI's packages (the default one is {}.{}), so \
-                 LU sets up its own Python {}.{} for ComfyUI. The Pythons already installed stay \
+                 PNY sets up its own Python {}.{} for ComfyUI. The Pythons already installed stay \
                  as they are.",
                 current_version.0, current_version.1, own_version.0, own_version.1
             ));
             match super::base_python::machine_or_own(None, |v| v == own_version, progress, super::base_python::FOR_PYTORCH)? {
                 Some(path) => Ok(path),
-                None => Err("LU has no Python of its own for this system.".to_string()),
+                None => Err("PNY has no Python of its own for this system.".to_string()),
             }
         }
         TorchPythonDecision::Blocked(msg) => Err(msg),
@@ -1021,11 +1021,11 @@ pub(crate) fn base_for_new_venv(
 ///
 /// `choose_torch_python` only asks whether PyTorch serves a Python. When
 /// another package ComfyUI needs has no build for it, the hint the user reads
-/// says "Press Repair environment: LU rebuilds with a Python that has the
+/// says "Press Repair environment: PNY rebuilds with a Python that has the
 /// wheels", and Repair then asked PyTorch again, got the same Python, and
 /// built the same broken environment. `marker` is the version recorded next to
 /// requirements.txt (`env_check::read_python_mismatch`); a decision that would
-/// land on it again becomes LU's own Python, or a refusal that says why.
+/// land on it again becomes PNY's own Python, or a refusal that says why.
 ///
 /// The note is the line for the panel, said before the build starts.
 pub(crate) fn avoid_mismatched_python(
@@ -1050,15 +1050,15 @@ pub(crate) fn avoid_mismatched_python(
             TorchPythonDecision::UseOwn { current_version: bad, own_version: own },
             Some(format!(
                 "An earlier run found that a package ComfyUI needs has no build for Python {}.{}, \
-                 so this environment is built from LU's own Python {}.{} instead.",
+                 so this environment is built from PNY's own Python {}.{} instead.",
                 bad.0, bad.1, own.0, own.1
             )),
         ),
         _ => (
             TorchPythonDecision::Blocked(format!(
-                "A package ComfyUI needs has no build for Python {}.{}, the Python LU would use \
-                 here, and LU has no other Python to build ComfyUI's environment from on this \
-                 system. Send the log from this panel, so the next LU can bring one.",
+                "A package ComfyUI needs has no build for Python {}.{}, the Python PNY would use \
+                 here, and PNY has no other Python to build ComfyUI's environment from on this \
+                 system. Send the log from this panel, so the next PNY can bring one.",
                 bad.0, bad.1
             )),
             None,
@@ -1119,7 +1119,7 @@ mod tests {
                 assert_eq!(current_version, (3, 14));
                 assert_eq!(own_version, (3, 12));
             }
-            other => panic!("expected LU's own Python, got {other:?}"),
+            other => panic!("expected PNY's own Python, got {other:?}"),
         }
         let note = note.expect("the panel says why");
         assert!(note.contains("3.14") && note.contains("3.12"), "{note}");
@@ -1170,7 +1170,7 @@ mod tests {
         let (d, _) = avoid_mismatched_python(Some((3, 14)), TorchPythonDecision::Proceed, Some((3, 14)), None);
         let TorchPythonDecision::Blocked(msg) = d else { panic!("{d:?}") };
         assert!(msg.contains("3.14"), "{msg}");
-        // LU's own Python is the broken version itself: same refusal.
+        // PNY's own Python is the broken version itself: same refusal.
         let (d, _) = avoid_mismatched_python(Some((3, 12)), TorchPythonDecision::Proceed, Some((3, 12)), Some((3, 12)));
         assert!(matches!(d, TorchPythonDecision::Blocked(_)), "{d:?}");
     }
@@ -1546,7 +1546,7 @@ mod tests {
 
     /// Runde 4, B3: the message for an EXISTING venv that is not rebuilt
     /// automatically must name the button that actually fixes it
-    /// ("Repair environment"), not a manual command, since LU already found
+    /// ("Repair environment"), not a manual command, since PNY already found
     /// a working interpreter elsewhere.
     #[test]
     fn existing_venv_message_names_repair_not_a_manual_command() {
@@ -1603,7 +1603,7 @@ mod tests {
         assert_eq!(out, Err("no compatible interpreter".to_string()));
     }
 
-    // ── Runde 6, BLOCKER B8 (review Runde 5): the interpreter LU would use
+    // ── Runde 6, BLOCKER B8 (review Runde 5): the interpreter PNY would use
     // anyway must win outright once it clears both bars, even if a NEWER
     // interpreter also sits on the machine. Runde 5's fix let the newest
     // version match win the pool instead, which broke Install and Update on
@@ -1803,8 +1803,8 @@ mod tests {
     fn a_missing_ensurepip_probe_failure_on_an_existing_venv_does_not_mention_venv_building() {
         // The wording, not just the probe, must be honest at a call site
         // that never builds a venv: this failure is "pip inside your venv is
-        // broken", not "LU could not build a new virtual environment",
-        // which would be a false lead for a customer who never asked LU to
+        // broken", not "PNY could not build a new virtual environment",
+        // which would be a false lead for a customer who never asked PNY to
         // build anything.
         let current = "/comfy/venv/bin/python3";
         let interpreters = vec![(current.to_string(), Some((3, 12)))];
@@ -1833,7 +1833,7 @@ mod tests {
                 assert_eq!(current_version, (3, 15));
                 assert_eq!(own_version, (3, 12));
             }
-            _ => panic!("expected UseOwn: nothing on the machine serves torch, LU's own 3.12 does"),
+            _ => panic!("expected UseOwn: nothing on the machine serves torch, PNY's own 3.12 does"),
         }
     }
 
@@ -1849,7 +1849,7 @@ mod tests {
                 assert_eq!(path, "/usr/bin/python3.12");
                 assert_eq!(chosen_version, (3, 12));
             }
-            _ => panic!("a Python of the machine comes before LU's own"),
+            _ => panic!("a Python of the machine comes before PNY's own"),
         }
     }
 

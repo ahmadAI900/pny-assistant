@@ -1,6 +1,6 @@
 # Every option name common/arg.cpp of llama.cpp b11960 (8642541b255bfb5dc39cd351a178be09013a55d6) defines.
 # Made by: grep -oE '\{ *"-[^}]*\}' common/arg.cpp | tr -d ' ' | tr ',' '\n' | tr -d '{}"' | grep '^-' | sort -u
-# The engine test flags_lu_passes_exist_in_the_pinned_engine reads it (E1, 3.0.9).
+# The engine test flags_pny_passes_exist_in_the_pinned_engine reads it (E1, 3.0.9).
 --adaptive-decay
 --adaptive-target
 --agent

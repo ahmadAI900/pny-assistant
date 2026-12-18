@@ -1,5 +1,5 @@
 /**
- * Ein Mac-LU aus dem Finder hat den launchd-PATH, und ein installiertes uvx in
+ * Ein Mac-PNY aus dem Finder hat den launchd-PATH, und ein installiertes uvx in
  * ~/.local/bin wurde nicht gefunden: im gebauten Testbau am 28.10.2026 kam
  * "`uvx` was not found", obwohl uv dort lag. REA bekam den PATH der
  * Login-Shell schon, jeder andere Server nicht. Jetzt startet jeder Server mit

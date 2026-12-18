@@ -103,7 +103,7 @@ describe('base models', () => {
     expect(familyLabel({ source: 'civitai', family: 'SDXL', baseModelRaw: 'Illustrious' })).toBe('SDXL (Illustrious)')
     expect(familyLabel({ source: 'civitai', family: 'SDXL', baseModelRaw: 'SDXL 1.0' })).toBe('SDXL')
     expect(familyLabel({ source: 'civitai', family: 'Z-Image', baseModelRaw: 'ZImageTurbo' })).toBe('Z-Image')
-    expect(familyLabel({ source: 'civitai', family: null, baseModelRaw: 'Krea 2' })).toBe('Krea 2 (unknown to LU)')
+    expect(familyLabel({ source: 'civitai', family: null, baseModelRaw: 'Krea 2' })).toBe('Krea 2 (unknown to PNY)')
     expect(familyLabel({ source: 'hf', family: 'SDXL', baseModelRaw: 'stabilityai/stable-diffusion-xl-base-1.0' })).toBe('SDXL')
   })
 })
@@ -161,7 +161,7 @@ describe('CivitAI answers', () => {
     expect(r.ok).toBe(true)
     if (!r.ok) return
     expect(r.info.family).toBeNull()
-    expect(r.info.warnings).toEqual(['LU does not know the base model "Krea 2". Check on the CivitAI page which image model this LoRA is for.'])
+    expect(r.info.warnings).toEqual(['PNY does not know the base model "Krea 2". Check on the CivitAI page which image model this LoRA is for.'])
   })
 
   it('a download address off civitai.com is refused, the mirror host is swapped in', () => {

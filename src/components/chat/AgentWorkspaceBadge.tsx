@@ -214,7 +214,7 @@ export function AgentWorkspaceBadge() {
           data-reach={sandbox.mode === 'workspace' ? 'folder' : 'computer'}
           title={
             sandbox.mode === 'workspace'
-              ? 'Agent works only in its folder (sandbox) is on: it reads, writes and runs commands only in the folders of this chat. Click to let it work on the whole computer; LU asks first.'
+              ? 'Agent works only in its folder (sandbox) is on: it reads, writes and runs commands only in the folders of this chat. Click to let it work on the whole computer; PNY asks first.'
               : 'Works on: whole computer. The agent may read, write and run commands on the whole computer, as your approval settings allow. Click to keep it in its folder (sandbox).'
           }
           className="px-1.5 py-0.5 border-l border-inherit bg-transparent hover:bg-white/5 disabled:opacity-50"

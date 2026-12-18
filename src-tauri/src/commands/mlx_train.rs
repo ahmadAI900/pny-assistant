@@ -641,7 +641,7 @@ fn fetched_job_json(base: &FetchedBase, root: &Path, config: &Path, work: &Path,
     })
 }
 
-/// The job of a Qwen-Image 2.1 run: the pack Create runs, and LU's own
+/// The job of a Qwen-Image 2.1 run: the pack Create runs, and PNY's own
 /// adapter for it (`QWEN21_ADAPTER`). Not used while `mac_refusal` refuses
 /// the model.
 #[cfg_attr(not(test), allow(dead_code))]
@@ -659,15 +659,15 @@ fn qwen21_job_json(config: &Path, work: &Path, output: &Path, photos: usize) -> 
 
 /// The runner: fetch the adapter when it is not there, hand the engine its
 /// local path, train, and write the LoRA where the app wants it. Its lines
-/// that start with `LU-TRAIN ` are for the app; the rest is the engine's.
+/// that start with `PNY-TRAIN ` are for the app; the rest is the engine's.
 const RUNNER: &str = r#"
 import json, shutil, sys
 from pathlib import Path
 
 def say(**kw):
-    print("LU-TRAIN " + json.dumps(kw), flush=True)
+    print("PNY-TRAIN " + json.dumps(kw), flush=True)
 
-job = json.loads(Path(sys.argv[sys.argv.index("--lu-train-job") + 1]).read_text())
+job = json.loads(Path(sys.argv[sys.argv.index("--pny-train-job") + 1]).read_text())
 family = job.get("family", "zimage")
 fetched = family in ("flux2", "krea2")
 try:
@@ -734,7 +734,7 @@ except Exception as e:
 "#;
 
 /// 3.1.4, prepared and not switched on (the Zentrale, 27.11.2026): the
-/// engine has no trainer for Qwen-Image 2.1 (mflux 0.22 to 0.24), so LU
+/// engine has no trainer for Qwen-Image 2.1 (mflux 0.22 to 0.24), so PNY
 /// brings its own adapter over the engine's Qwen-Image 2.1 model, built like
 /// the engine's Krea 2 adapter: plain flow matching, the base frozen and
 /// quantized as the pack is, a LoRA on attention and MLP of every block.
@@ -895,7 +895,7 @@ fn qwen21_config_json(model_path: &Path, data: &Path, out: &Path, epochs: u32) -
 }
 
 /// Fetch the weights of `base` into its folder, with the run's bar: the
-/// same `LU-TRAIN` notes the trainer writes while it downloads, so the panel
+/// same `PNY-TRAIN` notes the trainer writes while it downloads, so the panel
 /// shows the bytes, the speed and the time left as before, and "Resuming"
 /// with what is there already. A stop of the run stops the fetch; what
 /// arrived stays.
@@ -907,7 +907,7 @@ fn fetch_base(runs: &'static Runs, base: &'static FetchedBase, root: &Path) -> R
     let say = move |slot: &crate::install_state::InstallSlot| {
         let shown = slot.snapshot();
         let line = json!({ "phase": "base", "done": shown.download_progress, "total": total, "label": base.label, "resumed": shown.resumed_bytes });
-        runs.note(&format!("LU-TRAIN {line}"));
+        runs.note(&format!("PNY-TRAIN {line}"));
     };
     let mirror = {
         let (slot, done) = (slot.clone(), done.clone());
@@ -942,7 +942,7 @@ fn fetch_base(runs: &'static Runs, base: &'static FetchedBase, root: &Path) -> R
     fetched
 }
 
-const JOB_FLAG: &str = "--lu-train-job";
+const JOB_FLAG: &str = "--pny-train-job";
 
 fn run_command(root: &Path, work: &Path, job_file: &Path) -> Command {
     let mut cmd = crate::python::python_command(venv_python());
@@ -1090,7 +1090,7 @@ impl Runs {
     fn note(&self, line: &str) {
         self.heard_now();
         let mut view = self.view();
-        if let Some(said) = line.strip_prefix("LU-TRAIN ").and_then(|j| serde_json::from_str::<Value>(j).ok()) {
+        if let Some(said) = line.strip_prefix("PNY-TRAIN ").and_then(|j| serde_json::from_str::<Value>(j).ok()) {
             match said["phase"].as_str().unwrap_or("") {
                 "adapter" => {
                     view.phase = ADAPTER_PHASE.to_string();
@@ -1356,7 +1356,7 @@ pub async fn train_start(state: &AppState, args: &Value) -> CmdResult {
         .ok_or_else(|| bad_request("A training is already running on this Mac. Wait for it to finish."))?;
     // What the sidecar holds goes first, as before an image of the engine.
     let _ = super::mlx_unload(state, &Value::Null).await;
-    // Only now, so what LU itself held is not counted against the run. macOS
+    // Only now, so what PNY itself held is not counted against the run. macOS
     // gives the memory of an ended process back within a few seconds.
     let total = crate::commands::system::total_memory_bytes();
     let mut short = free_memory_refusal(train_base, crate::commands::system::available_memory_bytes(), total);
@@ -1406,7 +1406,7 @@ pub async fn train_start(state: &AppState, args: &Value) -> CmdResult {
     }
     tracing::info!("[train] {} on {}: {photos} photos, {epochs} epochs", trigger, base_name);
     let pid_file = run_pid_file(&root);
-    // A base that is not here yet comes through LU's own resumable fetcher
+    // A base that is not here yet comes through PNY's own resumable fetcher
     // first (hub_prefetch), on the run's thread: a cut line, a stop or a
     // restart continue the files where they were. The trainer then finds
     // them in place and fetches only the small files.
@@ -1632,7 +1632,7 @@ mod tests {
         let start = &production()[production().find("pub async fn train_start").unwrap()..];
         let unload = start.find("super::mlx_unload(").expect("unload");
         let check = start.find("free_memory_refusal(").expect("check");
-        assert!(unload < check, "LU lets go of its own model before it measures");
+        assert!(unload < check, "PNY lets go of its own model before it measures");
         assert!(check < start.find("create_dir_all(&work)").expect("work"), "a refused run leaves no folder behind");
         assert!(check < start.find("fetch_base(").expect("fetch"), "nothing is downloaded for a run that cannot start");
     }
@@ -1714,7 +1714,7 @@ mod tests {
 
     #[test]
     fn a_base_on_disk_whole_is_ready_and_a_part_is_not() {
-        let root = std::env::temp_dir().join(format!("lu-fetched-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("pny-fetched-{}", std::process::id()));
         let dir = KREA2_BASE.dir_in(&root);
         assert!(!KREA2_BASE.ready(&root));
         for (f, bytes) in KREA2_BASE.files {
@@ -1735,12 +1735,12 @@ mod tests {
         assert!(RUNNER.contains("say(phase=\"base\", done=n, total=job[\"base_bytes\"], label=job[\"label\"])"));
         assert!(RUNNER.contains("arrived.wait(15)"));
         let runs = Runs::new();
-        runs.note(r#"LU-TRAIN {"phase":"base","done":4294967296,"total":17179869184,"label":"Krea 2 Raw 4-bit"}"#);
+        runs.note(r#"PNY-TRAIN {"phase":"base","done":4294967296,"total":17179869184,"label":"Krea 2 Raw 4-bit"}"#);
         let view = runs.view().clone();
         assert_eq!(view.phase, "Downloading Krea 2 Raw 4-bit (one time)");
         // The panel counts bytes of bytes and makes the speed of them.
         assert_eq!((view.bytes_done, view.bytes_total), (4_294_967_296, 17_179_869_184));
-        runs.note(r#"LU-TRAIN {"phase":"load","family":"krea2","label":"Krea 2 Raw 4-bit"}"#);
+        runs.note(r#"PNY-TRAIN {"phase":"load","family":"krea2","label":"Krea 2 Raw 4-bit"}"#);
         let view = runs.view().clone();
         assert_eq!(view.phase, "Loading Krea 2 Raw 4-bit");
         assert_eq!(view.bytes_total, 0, "the download is over");
@@ -1840,18 +1840,18 @@ mod tests {
 
     #[test]
     fn the_adapter_download_counts_its_bytes() {
-        let root = std::env::temp_dir().join(format!("lu-adapter-bytes-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("pny-adapter-bytes-{}", std::process::id()));
         let part = adapter_dir(&root).join(".cache").join("huggingface").join("download");
         std::fs::create_dir_all(&part).unwrap();
         std::fs::write(part.join("x.incomplete"), vec![0u8; 4096]).unwrap();
         let runs = Runs::new();
         let _claim = runs.claim(Some("r".into()), "job", "luxfox").unwrap();
-        runs.note("LU-TRAIN {\"phase\": \"adapter\"}");
+        runs.note("PNY-TRAIN {\"phase\": \"adapter\"}");
         let mut view = runs.view().clone();
         adapter_bytes_here(&mut view, &root);
         assert_eq!((view.bytes_done, view.bytes_total), (4096, ADAPTER_BYTES));
         // Any other phase keeps its own numbers.
-        runs.note("LU-TRAIN {\"phase\": \"load\"}");
+        runs.note("PNY-TRAIN {\"phase\": \"load\"}");
         let mut view = runs.view().clone();
         adapter_bytes_here(&mut view, &root);
         assert_eq!(view.bytes_total, 0);
@@ -1862,13 +1862,13 @@ mod tests {
     fn the_progress_follows_the_phases_and_only_the_training_bar_counts_as_steps() {
         let runs = Runs::new();
         let _claim = runs.claim(Some("r".into()), "job", "luxfox").unwrap();
-        runs.note("LU-TRAIN {\"phase\": \"adapter\"}");
+        runs.note("PNY-TRAIN {\"phase\": \"adapter\"}");
         assert!(runs.view().phase.contains("340 MB"));
         // The bar of the adapter download is not the training.
         runs.note(" 50%|#####     | 170/340 [00:10<00:10, 17MB/s]");
         assert_eq!(runs.view().steps, 0);
-        runs.note("LU-TRAIN {\"phase\": \"load\"}");
-        runs.note("LU-TRAIN {\"phase\": \"encode\", \"done\": 3, \"total\": 10}");
+        runs.note("PNY-TRAIN {\"phase\": \"load\"}");
+        runs.note("PNY-TRAIN {\"phase\": \"encode\", \"done\": 3, \"total\": 10}");
         assert_eq!(runs.view().phase, "Reading the photos (4/10)");
         runs.note("  5%|▌         | 1/20 [00:09<03:02,  9.59s/it]");
         let v = runs.view().clone();
@@ -1876,7 +1876,7 @@ mod tests {
         runs.note(" 45%|████▌     | 9/20 [00:58<01:07,  6.12s/it]");
         assert_eq!(runs.view().step, 9);
         assert!(runs.view().percent >= 10 && runs.view().percent < 99);
-        runs.note("LU-TRAIN {\"phase\": \"error\", \"error\": \"ValueError: no\"}");
+        runs.note("PNY-TRAIN {\"phase\": \"error\", \"error\": \"ValueError: no\"}");
         assert_eq!(runs.view().error.as_deref(), Some("ValueError: no"));
         assert_eq!(runs.view().trigger.as_deref(), Some("luxfox"));
     }

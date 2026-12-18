@@ -3,7 +3,7 @@
  *
  * Signed out: sign in or create an account with email and password, or
  * continue with Google or GitHub in the system browser. The way back from
- * the browser is the link lu://oauth/callback, which the logic layer finishes
+ * the browser is the link pny://oauth/callback, which the logic layer finishes
  * by itself (lib/incoming-url.ts). On an iPhone or iPad "Sign in with Apple"
  * stands above the two (store switch appleSignIn, the sheet of the system,
  * no browser): Apple's rule 4.8 asks for it wherever a sign in through a
@@ -504,7 +504,7 @@ function SignedIn() {
           <Row
             icon={CreditCard}
             title={licenseActive ? T.manage : T.viewPlans}
-            subtitle={SETTINGS_STRINGS.common.onLuLabs}
+            subtitle={SETTINGS_STRINGS.common.onPnyLabs}
             chevron={false}
             onPress={() => void openLink(licenseActive ? LINKS.account : LINKS.pricing)}
             risk="paid" testid="m-account-manage"
@@ -512,7 +512,7 @@ function SignedIn() {
           />
         ) : null}
         {links && licenseActive ? (
-          <Row icon={ExternalLink} title={T.addCredits} subtitle={SETTINGS_STRINGS.common.onLuLabs} chevron={false} onPress={() => void openLink(LINKS.pricing)} risk="paid" testid="m-account-buy" el="E2.9" />
+          <Row icon={ExternalLink} title={T.addCredits} subtitle={SETTINGS_STRINGS.common.onPnyLabs} chevron={false} onPress={() => void openLink(LINKS.pricing)} risk="paid" testid="m-account-buy" el="E2.9" />
         ) : null}
         {/* Round 17, store switch purchase 'in-app' (iOS, in no preset): credits through the store of the system. Not a link, nothing leaves the app. */}
         {addCredits ? <Row icon={Plus} title={SETTINGS_STRINGS.iap.open} chevron={false} onPress={() => nav.openSheet('settings-add-credits')} testid="m-account-add-credits" /> : null}
@@ -525,7 +525,7 @@ function SignedIn() {
       {policy.externalLinks === 'all' ? (
         <ListGroup title={T.apiKeysTitle}>
           <Row title={T.apiKeysText} />
-          {links ? <Row icon={ExternalLink} title={T.openAccount} subtitle={SETTINGS_STRINGS.common.onLuLabs} chevron={false} onPress={() => void openLink(LINKS.account)} risk="leaves-app" testid="m-account-api-keys" el="E2.13" /> : null}
+          {links ? <Row icon={ExternalLink} title={T.openAccount} subtitle={SETTINGS_STRINGS.common.onPnyLabs} chevron={false} onPress={() => void openLink(LINKS.account)} risk="leaves-app" testid="m-account-api-keys" el="E2.13" /> : null}
         </ListGroup>
       ) : null}
 

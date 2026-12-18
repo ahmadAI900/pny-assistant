@@ -1,8 +1,8 @@
 /**
- * 3.1.4: LU steers the graphics memory itself. The pieces that are not the
+ * 3.1.4: PNY steers the graphics memory itself. The pieces that are not the
  * room call (lib/__tests__/vram-room.test.ts): the agent's render counts what
  * other programs hold, the agent can see and free the memory through
- * lu_service, and the two local chat providers ask for room before a load.
+ * pny_service, and the two local chat providers ask for room before a load.
  *
  * Run: npx vitest run src/api/__tests__/vram-steuerung-314.test.ts
  */
@@ -31,7 +31,7 @@ vi.mock('../comfyui', async (orig) => ({ ...(await orig<typeof import('../comfyu
 
 import { decideUnload, heldByOthersGB } from '../vram-handoff'
 import { lmStudioModelBytes } from '../chat-room'
-import { executeLuService } from '../mcp/self-control-tools'
+import { executePnyService } from '../mcp/self-control-tools'
 import { firstWaitActivity } from '../../lib/first-wait-vram'
 import { makeRoomForChat, __resetChatRoomForTests } from '../../lib/vram-room'
 import { useSettingsConfirmStore } from '../../stores/settingsConfirmStore'
@@ -64,7 +64,7 @@ describe('the agent render counts what other programs hold (staff report 23.11.2
   })
 
   it('what others hold is what is in use minus the chat models and ComfyUI', () => {
-    // 12 GB in use: 6 GB chat model, 3.5 GB ComfyUI, the rest is not LU's.
+    // 12 GB in use: 6 GB chat model, 3.5 GB ComfyUI, the rest is not PNY's.
     expect(heldByOthersGB(12 * 1024, 6 * GB, 3.5 * GB)).toBeCloseTo(2.5, 5)
     // ComfyUI not running: its share is nothing.
     expect(heldByOthersGB(8 * 1024, 6 * GB, null)).toBeCloseTo(2, 5)
@@ -106,7 +106,7 @@ describe('the two local chat providers ask for room before a load', () => {
     expect(lmStudioModelBytes('mistral-small')).toBeNull()
   })
 
-  it('the first-wait line says what LU already did when the model still runs partly on the CPU', async () => {
+  it('the first-wait line says what PNY already did when the model still runs partly on the CPU', async () => {
     __resetChatRoomForTests()
     await makeRoomForChat('ollama', 'big:27b', {
       canFree: () => true, never: () => false, loaded: async () => [], sizeOf: async () => 20 * GB,
@@ -120,19 +120,19 @@ describe('the two local chat providers ask for room before a load', () => {
       installed: [],
     })
     expect(line?.hint).toContain('Only 10 GB of big:27b')
-    expect(line?.hint).toContain('LU already unloaded ComfyUI, which freed 4.9 GB. Other programs hold 5.3 GB of the graphics memory; closing a video, a game or a browser gives it back.')
-    // A model LU made no room for reads as before.
+    expect(line?.hint).toContain('PNY already unloaded ComfyUI, which freed 4.9 GB. Other programs hold 5.3 GB of the graphics memory; closing a video, a game or a browser gives it back.')
+    // A model PNY made no room for reads as before.
     const other = firstWaitActivity({
       reading: { label: 'Reading the conversation', kind: 'reading' },
       model: 'other:27b',
       loaded: [{ name: 'other:27b', size: 20 * GB, sizeVram: 10 * GB, contextLength: 8192 }],
       installed: [],
     })
-    expect(other?.hint).not.toContain('LU already unloaded')
+    expect(other?.hint).not.toContain('PNY already unloaded')
   })
 })
 
-describe('lu_service vram: the model can see and free the graphics memory', () => {
+describe('pny_service vram: the model can see and free the graphics memory', () => {
   const CONV = 'chat-vram'
   const queue = () => useSettingsConfirmStore.getState().queue
   function seed(user: string) {
@@ -166,7 +166,7 @@ describe('lu_service vram: the model can see and free the graphics memory', () =
 
   it('status reads without a card and names every holder', async () => {
     seed('what is using my vram?')
-    const out = await executeLuService({ service: 'vram', action: 'status' }, run())
+    const out = await executePnyService({ service: 'vram', action: 'status' }, run())
     expect(out).toBe('3.0 GB of graphics memory free of 16 GB. Loaded: Ollama: qwen3.8:14b (9.0 GB on the card); ComfyUI: 3.0 GB.')
     expect(queue()).toHaveLength(0)
     expect(backend.calls.map((c) => c[0])).not.toContain('offload_local_models')
@@ -177,27 +177,27 @@ describe('lu_service vram: the model can see and free the graphics memory', () =
     loaded.ollama = []
     loaded.comfy = null
     seed('how much vram is free?')
-    expect(await executeLuService({ service: 'vram', action: 'status' }, run()))
-      .toBe('This machine does not report how much graphics memory is free. LU has nothing loaded.')
+    expect(await executePnyService({ service: 'vram', action: 'status' }, run()))
+      .toBe('This machine does not report how much graphics memory is free. PNY has nothing loaded.')
   })
 
   it('free asks on a card, keeps the model that is answering, and says what it came to', async () => {
     backend.replies.offload_local_models = { offloaded: ['comfyui'], notOurs: [], freeBeforeMib: 3072, freeAfterMib: 6144, totalMib: 16384, heldByOthersMib: 1024 }
     seed('please free up some vram')
-    const p = executeLuService({ service: 'vram', action: 'free' }, run())
+    const p = executePnyService({ service: 'vram', action: 'free' }, run())
     const req = await answer(true)
     expect(req.action?.title).toBe('Free graphics memory')
     expect(req.action?.details[1]).toBe('The chat model that is answering stays loaded.')
     const out = await p
     const call = backend.calls.find((c) => c[0] === 'offload_local_models')
     expect(call?.[1]).toEqual({ includeComfyui: true, lmstudio: true, keep: ['ollama', 'voice'] })
-    expect(out.split('\n')[0]).toBe('LU already unloaded ComfyUI, which freed 3.0 GB. 6.0 GB are free now of 16 GB.')
+    expect(out.split('\n')[0]).toBe('PNY already unloaded ComfyUI, which freed 3.0 GB. 6.0 GB are free now of 16 GB.')
     expect(useSettingsAuditStore.getState().rows[0]?.outcome).toBe('applied')
   })
 
   it('a no on the card frees nothing', async () => {
     seed('free the vram')
-    const p = executeLuService({ service: 'vram', action: 'free' }, run())
+    const p = executePnyService({ service: 'vram', action: 'free' }, run())
     await answer(false)
     await p
     expect(backend.calls.map((c) => c[0])).not.toContain('offload_local_models')
@@ -205,7 +205,7 @@ describe('lu_service vram: the model can see and free the graphics memory', () =
 
   it('a request the user did not make gets no card and frees nothing', async () => {
     seed('write me a poem about autumn')
-    const out = await executeLuService({ service: 'vram', action: 'free' }, run())
+    const out = await executePnyService({ service: 'vram', action: 'free' }, run())
     expect(out).toMatch(/^Refused: the user did not ask/)
     expect(queue()).toHaveLength(0)
     expect(backend.calls.map((c) => c[0])).not.toContain('offload_local_models')
@@ -214,9 +214,9 @@ describe('lu_service vram: the model can see and free the graphics memory', () =
   it('nothing to unload and a holder on another machine are said as they are', async () => {
     backend.replies.offload_local_models = { offloaded: [], notOurs: [{ backend: 'comfyui', target: 'http://10.0.0.5:8188', why: 'runs on another host' }], freeBeforeMib: 3072, freeAfterMib: 3072, totalMib: 16384, heldByOthersMib: 1024 }
     seed('unload everything to free vram')
-    const p = executeLuService({ service: 'vram', action: 'free' }, run())
+    const p = executePnyService({ service: 'vram', action: 'free' }, run())
     await answer(true)
-    expect((await p).split('\n')[0]).toBe('Nothing was loaded that LU could unload. 3.0 GB are free now of 16 GB. Not freed: comfyui: runs on another host.')
+    expect((await p).split('\n')[0]).toBe('Nothing was loaded that PNY could unload. 3.0 GB are free now of 16 GB. Not freed: comfyui: runs on another host.')
   })
 
   it('a message about the graphics memory brings the tool along', () => {
@@ -227,6 +227,6 @@ describe('lu_service vram: the model can see and free the graphics memory', () =
   })
 
   it('start and stop are not actions of vram', async () => {
-    expect(await executeLuService({ service: 'vram', action: 'stop' }, run())).toBe('Error: for vram, action is status or free.')
+    expect(await executePnyService({ service: 'vram', action: 'stop' }, run())).toBe('Error: for vram, action is status or free.')
   })
 })

@@ -79,7 +79,7 @@ describe('the pairing code never reaches a log', () => {
   })
 
   it('in the native transport: the Rust plugin and its command write no log line at all about a request', () => {
-    const remote = readFileSync(join(ROOT, 'src-tauri/plugins/lu-native/src/remote.rs'), 'utf8')
+    const remote = readFileSync(join(ROOT, 'src-tauri/plugins/pny-native/src/remote.rs'), 'utf8')
     const code = remote.slice(0, remote.indexOf('#[cfg(test)]'))
     expect(code).not.toMatch(/tracing::|log::|println!|eprintln!|dbg!/)
     // An error text is made of words, never of the request.

@@ -3,8 +3,8 @@
  *
  * A phone can read aloud in two ways without LU Cloud: the WebView speaks
  * itself (`speechSynthesis`, there on iOS, missing in the Android System
- * WebView), or the native layer speaks (plugin lu-native: `speak`,
- * `stopSpeaking`, `listVoices` in src/lib/lu-native.ts). Which one a phone
+ * WebView), or the native layer speaks (plugin pny-native: `speak`,
+ * `stopSpeaking`, `listVoices` in src/lib/pny-native.ts). Which one a phone
  * has is decided HERE and nowhere else, in this order:
  *
  *   1. `speechSynthesis`, when it lists at least one voice

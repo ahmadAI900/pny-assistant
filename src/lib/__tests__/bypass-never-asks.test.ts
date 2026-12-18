@@ -3,7 +3,7 @@
  *
  * Unter Bypass kommt weder die Karte vor einer unbekannten Webadresse
  * (lib/web-url-provenance.ts, A140) noch die vor einer heiklen Aktion im
- * LU-Browser (lib/browser-tools.ts, C53). In Ask und Auto bleiben beide.
+ * PNY-Browser (lib/browser-tools.ts, C53). In Ask und Auto bleiben beide.
  * Ein Zug vom gekoppelten Handy kennt kein Bypass, ein Telefon auch nicht.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -115,7 +115,7 @@ describe('die Karte vor einer unbekannten Webadresse', () => {
   })
 })
 
-describe('eine heikle Aktion im LU-Browser', () => {
+describe('eine heikle Aktion im PNY-Browser', () => {
   it('Bypass: keine Karte, Rust bekommt das Ja', async () => {
     perm.bypass = true
     const out = await BROWSER_EXECUTORS.browser_submit({ element: 'e1' }, run('c-act-b'))

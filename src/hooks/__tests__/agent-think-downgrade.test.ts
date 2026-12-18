@@ -99,7 +99,7 @@ describe('the call sites name why, so nobody removes them as noise', () => {
   })
 
   it('the provider branch names where its 422 comes from', () => {
-    // Die 422-Entscheidung: der Upstream hinter dem LU-Cloud-Proxy, erreicht ueber
+    // Die 422-Entscheidung: der Upstream hinter dem PNY-Cloud-Proxy, erreicht ueber
     // provider.chatStream. Ohne diesen Satz sieht die Nummer beim naechsten
     // Aufraeumen wieder wie useChat-Folklore aus.
     expect(src).toContain('the upstream behind the LU Cloud proxy')

@@ -76,7 +76,7 @@ describe('providerStore: extra OpenAI-compatible slots', () => {
     expect(useStore.getState().addCompatProvider({ ...GROQ, slug: '***' })).toBeNull()
     expect(useStore.getState().addCompatProvider({ ...GROQ, baseUrl: 'javascript:alert(1)' })).toBeNull()
     expect(useStore.getState().addCompatProvider({ ...GROQ, baseUrl: 'file:///etc/passwd' })).toBeNull()
-    expect(Object.keys(useStore.getState().providers).sort()).toEqual(['anthropic', 'lu-cloud', 'ollama', 'openai'])
+    expect(Object.keys(useStore.getState().providers).sort()).toEqual(['anthropic', 'pny-cloud', 'ollama', 'openai'])
   })
 
   it('cannot be switched on before it exists, and not without an address', async () => {
@@ -183,7 +183,7 @@ describe('providerStore: extra OpenAI-compatible slots', () => {
     useStore.getState().setProviderApiKey('openai-groq', 'gsk-secret-1')
     expect(vault.secretParkSet).toHaveBeenCalledWith('slot-openai-groq', 'gsk-secret-1')
     expect(vault.secretSet).not.toHaveBeenCalledWith('openai-groq', expect.anything())
-    const blob = storage.get('lu-providers') ?? ''
+    const blob = storage.get('pny-providers') ?? ''
     expect(blob).toContain('openai-groq')
     expect(blob).not.toContain(obf('gsk-secret-1'))
     expect(blob).not.toContain('gsk-secret-1')
@@ -201,11 +201,11 @@ describe('providerStore: extra OpenAI-compatible slots', () => {
     useStore.getState().addCompatProvider(GROQ)
     useStore.getState().setProviderApiKey('openai-groq', 'gsk-secret-1')
     await new Promise((r) => setTimeout(r, 0))
-    expect(storage.get('lu-providers') ?? '').toContain(obf('gsk-secret-1'))
+    expect(storage.get('pny-providers') ?? '').toContain(obf('gsk-secret-1'))
   })
 
   it('after a restart the key comes back from the keychain', async () => {
-    storage.set('lu-providers', JSON.stringify({
+    storage.set('pny-providers', JSON.stringify({
       state: { providers: { 'openai-groq': { id: 'openai-groq', name: 'Groq', enabled: true, baseUrl: GROQ.baseUrl, apiKey: '', isLocal: false } } },
       version: 1,
     }))
@@ -218,11 +218,11 @@ describe('providerStore: extra OpenAI-compatible slots', () => {
   })
 
   it('a stored blob cannot smuggle in a managed slot, a foreign id or a strange address', async () => {
-    storage.set('lu-providers', JSON.stringify({
+    storage.set('pny-providers', JSON.stringify({
       state: {
         providers: {
           'openai-evil': { id: 'openai', name: 'x', enabled: true, baseUrl: 'ftp://host/v1', apiKey: '', isLocal: true, managed: true },
-          'openai-odd': { id: 'lu-cloud', name: '', enabled: true, baseUrl: 'https://odd.example/v1', apiKey: 'abc', isLocal: 'yes', managed: true, displaced: { name: 'a', baseUrl: 'b', isLocal: true } },
+          'openai-odd': { id: 'pny-cloud', name: '', enabled: true, baseUrl: 'https://odd.example/v1', apiKey: 'abc', isLocal: 'yes', managed: true, displaced: { name: 'a', baseUrl: 'b', isLocal: true } },
           'openai-empty': { enabled: true, baseUrl: '' },
           'openai-null': null,
         },

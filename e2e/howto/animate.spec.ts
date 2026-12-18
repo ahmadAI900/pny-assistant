@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { HOWTO_OUT } from './rec'
 import { bootPublic, ASSETS } from './public-catalog'
 
-// How Animate works. Facts: LU-HowTo/04-inhalte/04-INHALTE.md (Animate 1, 2);
+// How Animate works. Facts: PNY-HowTo/04-inhalte/04-INHALTE.md (Animate 1, 2);
 // Stage.tsx InputSlot ("Drop an image to animate", "or pick from your gallery"),
 // SourcePreview ("Describe the motion below, then Create."), intents.ts
 // (placeholder "Describe how the image should move…", example "slow zoom in,
@@ -12,7 +12,7 @@ import { bootPublic, ASSETS } from './public-catalog'
 // (cloud-facts.json), the balance the Hosted plan's monthly credits; the
 // gallery holds two finished cloud pictures the way an earlier session leaves
 // them (localStorage listing), and the cloud serves their files (example
-// pictures copied from LU-Promo-Video).
+// pictures copied from PNY-Promo-Video).
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 const item = (id: string, file: string, prompt: string, at: number) => ({
@@ -22,7 +22,7 @@ const item = (id: string, file: string, prompt: string, at: number) => ({
 })
 
 test('animate', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const a = ASSETS('animate')
   const rec = await bootPublic(page, 'animate', 'How Animate works', {

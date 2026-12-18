@@ -25,7 +25,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 
-const KEY = 'locally-uncensored-model-health'
+const KEY = 'pny-assistant-model-health'
 
 /** What zustand wrote under that key, or null when it wrote nothing. */
 function persisted(): { state?: { dismissed?: boolean; staleModels?: string[] } } | null {

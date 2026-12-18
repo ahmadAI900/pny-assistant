@@ -53,7 +53,7 @@ import { readLoopError } from '../lib/voice/loop-errors'
 import { unkeptPromise, unkeptPromiseHint } from '../lib/voice/unkept-promise'
 import { voiceContextLimit, voiceToolSet } from '../lib/voice/tool-set'
 import { useComputerStore } from '../stores/computerStore'
-import { LuVoiceMediaManager, VoiceMicError } from './voice-media'
+import { PnyVoiceMediaManager, VoiceMicError } from './voice-media'
 import { listMicrophones, onMicrophoneChosen } from './microphone'
 import { VoiceToolBridge, voiceToolLevel } from './voice-tool-bridge'
 import type { VoiceToolEvent, VoiceToolPermissions } from './voice-tool-bridge'
@@ -109,7 +109,7 @@ export const WHOLE_COMPUTER_DECLINED_NOTICE = 'Files stay in the workspace folde
 export const WHOLE_COMPUTER_APP_ONLY_NOTICE = 'Files stay in the workspace folder: the whole computer needs the desktop app.'
 
 interface ActiveSession {
-  media: LuVoiceMediaManager
+  media: PnyVoiceMediaManager
   abort: AbortController
   client: PipecatClient | null
   bridge: VoiceToolBridge | null
@@ -221,7 +221,7 @@ function safeDetail(text: unknown, secret: string | null): string {
 function micError(error: VoiceMicError): VoiceError {
   switch (error.kind) {
     case 'denied':
-      return { kind: 'microphone-denied', message: 'LU is not allowed to use the microphone.' }
+      return { kind: 'microphone-denied', message: 'PNY is not allowed to use the microphone.' }
     case 'missing':
       return { kind: 'microphone-missing', message: 'No microphone was found. Connect one and start again.' }
     case 'busy':
@@ -511,7 +511,7 @@ export async function startVoiceSession(): Promise<void> {
   // W52: push to talk has its own way of being quiet, so it never starts muted.
   const pushToTalk = prefs.loopTalkMode === 'push-to-talk'
   const muted = prefs.loopStartMuted && !pushToTalk
-  const media = new LuVoiceMediaManager({
+  const media = new PnyVoiceMediaManager({
     micId: prefs.micId || null,
     micEnabled: !muted,
     gate: { threshold: prefs.loopMicThreshold, quietWhileSpeaking: prefs.loopEchoGuard, talkMode: prefs.loopTalkMode },
@@ -724,7 +724,7 @@ export async function startVoiceSession(): Promise<void> {
       session.warmed = null
       guard(session)
     }
-    if (brain.providerId === 'lu-cloud') keepCloudKeyFresh(session, client)
+    if (brain.providerId === 'pny-cloud') keepCloudKeyFresh(session, client)
     // A switch moved while the session was starting is applied now, and
     // every later one as it happens.
     followSwitches(session)

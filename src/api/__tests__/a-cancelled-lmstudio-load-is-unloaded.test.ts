@@ -302,7 +302,7 @@ describe('a load that was cancelled before LM Studio reported it', () => {
   })
 })
 
-describe('what LU did not load', () => {
+describe('what PNY did not load', () => {
   it('is not unloaded: another model that sits in LM Studio stays', async () => {
     const lm = fakeLmStudio(10_000, ['their-own-9b'])
     await loadAndCancel('vl-7b', 1_000)
@@ -312,7 +312,7 @@ describe('what LU did not load', () => {
     expect(unloadsOf('their-own-9b')).toBe(0)
   })
 
-  it('is not unloaded: a plain load of a model that was already loaded is not LU\'s', async () => {
+  it('is not unloaded: a plain load of a model that was already loaded is not PNY\'s', async () => {
     const lm = fakeLmStudio(10_000, ['vl-7b'])
     await loadAndCancel('vl-7b', 1_000, 0)
     expect(ending()).toEqual([])
@@ -321,7 +321,7 @@ describe('what LU did not load', () => {
     expect(callsOf('lmstudio_unload_model')).toHaveLength(0)
   })
 
-  it('control: a plain load of a model that was not loaded is LU\'s, and is unloaded', async () => {
+  it('control: a plain load of a model that was not loaded is PNY\'s, and is unloaded', async () => {
     const lm = fakeLmStudio(10_000)
     await loadAndCancel('vl-7b', 1_000, 0)
     expect(ending()).toEqual(['vl-7b'])
@@ -329,7 +329,7 @@ describe('what LU did not load', () => {
     expect(lm.state.has('vl-7b')).toBe(false)
   })
 
-  it('is not unloaded: a plain load behind a list that could not be read is not LU\'s', async () => {
+  it('is not unloaded: a plain load behind a list that could not be read is not PNY\'s', async () => {
     const lm = fakeLmStudio(10_000)
     lm.answers = false
     await loadAndCancel('vl-7b', 1_000, 0)

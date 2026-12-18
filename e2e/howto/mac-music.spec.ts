@@ -41,7 +41,7 @@ import { Rec, HOWTO_OUT } from './rec'
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 test('mac-music', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   const rec = await Rec.boot(page, 'mac-music', 'Music on a Mac', {
     mode: 'local',

@@ -33,7 +33,7 @@ export interface ModePick {
   /** Whether the caller has to write anything at all. */
   change: boolean
   /** What to write when it does. null clears the selection on purpose: a
-   *  lu-cloud model left active in Local mode kept spending credits after the
+   *  pny-cloud model left active in Local mode kept spending credits after the
    *  switch said Local (Discord 2026-08-09). */
   next: string | null
   /** True when `requested` is what landed, so the caller knows the request was
@@ -94,7 +94,7 @@ export function pickForMode(
   if (models.length === 0) return { change: false, next: activeModel, usedRequest: false }
 
   const wanted = (m: ModeCandidate) =>
-    chatCapable(m) && (appMode === 'cloud' ? m.provider === 'lu-cloud' : m.provider !== 'lu-cloud')
+    chatCapable(m) && (appMode === 'cloud' ? m.provider === 'pny-cloud' : m.provider !== 'pny-cloud')
 
   // Identity, never a position: the row the user pressed is named, and the
   // name is what is looked up here.

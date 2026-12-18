@@ -1,5 +1,5 @@
 /**
- * Das Primaer-Rezept `.lu-primary` und die Hellmodus-Zusicherungen dazu.
+ * Das Primaer-Rezept `.pny-primary` und die Hellmodus-Zusicherungen dazu.
  *
  * Warum als Test und nicht als Sichtpruefung: die Testumgebung ist
  * `environment: 'node'` ohne DOM, also kann hier nichts gerendert werden.
@@ -37,9 +37,9 @@ describe('Kontrastfunktion (Referenzwerte aus der WCAG-Spec)', () => {
 })
 
 describe('Primaer-Rezept: Kontrast auf der Akzentflaeche', () => {
-  const accent = () => token('color-lu-accent')
-  const accentHover = () => token('color-lu-accent-hover')
-  const onAccent = () => token('color-lu-on-accent')
+  const accent = () => token('color-pny-accent')
+  const accentHover = () => token('color-pny-accent-hover')
+  const onAccent = () => token('color-pny-on-accent')
 
   it('Text auf dem Akzent erreicht WCAG AA (4.5:1) — im Ruhezustand', () => {
     // Gemessen 2.6.7: #a094f8 gegen #111827 = 6.83:1
@@ -52,7 +52,7 @@ describe('Primaer-Rezept: Kontrast auf der Akzentflaeche', () => {
   })
 
   it('weisser Text auf dem Akzent wuerde durchfallen — deshalb dunkler Text', () => {
-    // Das ist der Grund fuer --color-lu-on-accent. Faellt diese Zusicherung,
+    // Das ist der Grund fuer --color-pny-on-accent. Faellt diese Zusicherung,
     // ist der Akzent so dunkel geworden, dass weisser Text wieder ginge —
     // dann gehoert die Textfarbe neu entschieden, nicht der Test gestrichen.
     expect(contrast(accent(), '#ffffff')).toBeLessThan(4.5)
@@ -61,7 +61,7 @@ describe('Primaer-Rezept: Kontrast auf der Akzentflaeche', () => {
   it('die Hellmodus-Kante erreicht 3:1 gegen Weiss (WCAG 1.4.11)', () => {
     // Die Akzentflaeche selbst steht nur 2.6:1 gegen Weiss; die Kante traegt
     // die Buttongrenze im Hellmodus.
-    expect(contrast(token('color-lu-accent-edge'), '#ffffff')).toBeGreaterThanOrEqual(3)
+    expect(contrast(token('color-pny-accent-edge'), '#ffffff')).toBeGreaterThanOrEqual(3)
   })
 
   it('die Flaeche steht auf dem dunklen App-Grund fuer sich', () => {
@@ -70,36 +70,36 @@ describe('Primaer-Rezept: Kontrast auf der Akzentflaeche', () => {
 })
 
 describe('Primaer-Rezept: genau einmal definiert', () => {
-  it('.lu-primary hat genau eine Basisregel in index.css', () => {
-    const base = css.match(/^\.lu-primary\s*\{/gm) ?? []
+  it('.pny-primary hat genau eine Basisregel in index.css', () => {
+    const base = css.match(/^\.pny-primary\s*\{/gm) ?? []
     expect(base).toHaveLength(1)
   })
 
   it('das Rezept nennt keine Farbe als Literal, nur Tokens', () => {
-    const block = css.match(/^\.lu-primary\s*\{[^}]*\}/m)?.[0] ?? ''
+    const block = css.match(/^\.pny-primary\s*\{[^}]*\}/m)?.[0] ?? ''
     expect(block).not.toMatch(/#[0-9a-fA-F]{3,8}/)
-    expect(block).toMatch(/var\(--color-lu-accent\)/)
-    expect(block).toMatch(/var\(--color-lu-on-accent\)/)
+    expect(block).toMatch(/var\(--color-pny-accent\)/)
+    expect(block).toMatch(/var\(--color-pny-on-accent\)/)
   })
 
   it('deckt Hover, Fokus und disabled ab — nicht nur die Ruhefarbe', () => {
-    expect(css).toMatch(/\.lu-primary:hover:not\(:disabled\)\s*\{/)
-    expect(css).toMatch(/\.lu-primary:focus-visible\s*\{/)
-    expect(css).toMatch(/\.lu-primary:disabled\s*\{/)
+    expect(css).toMatch(/\.pny-primary:hover:not\(:disabled\)\s*\{/)
+    expect(css).toMatch(/\.pny-primary:focus-visible\s*\{/)
+    expect(css).toMatch(/\.pny-primary:disabled\s*\{/)
   })
 
   it('der Fokusring ist in beiden Modi gesetzt und liegt neben der Flaeche', () => {
-    const focus = css.match(/\.lu-primary:focus-visible\s*\{[^}]*\}/)?.[0] ?? ''
+    const focus = css.match(/\.pny-primary:focus-visible\s*\{[^}]*\}/)?.[0] ?? ''
     expect(focus).toMatch(/outline:\s*2px solid/)
     // Abstand > 0, damit der Ring auf dem Hintergrund liegt und nicht auf dem
     // Akzent selbst (dort haette er kaum Kontrast).
     expect(focus).toMatch(/outline-offset:\s*[1-9]/)
     // Dunkelmodus bekommt eine eigene, helle Ringfarbe.
-    expect(css).toMatch(/\.dark \.lu-primary:focus-visible\s*\{[^}]*outline-color/)
+    expect(css).toMatch(/\.dark \.pny-primary:focus-visible\s*\{[^}]*outline-color/)
   })
 
   it('disabled sieht nicht aus wie die aktive Variante', () => {
-    const dis = css.match(/\.lu-primary:disabled\s*\{[^}]*\}/)?.[0] ?? ''
+    const dis = css.match(/\.pny-primary:disabled\s*\{[^}]*\}/)?.[0] ?? ''
     // Entsaettigen UND dimmen — Dimmen allein liesse die Flaeche noch violett
     // und damit wie die aktive Primaeraktion aussehen.
     expect(dis).toMatch(/grayscale\(1\)/)
@@ -114,8 +114,8 @@ describe('Primaer-Rezept: alle drei Bildschirme benutzen dasselbe', () => {
     ['Chat (Send)', '../chat/ChatInput.tsx'],
   ]
 
-  it.each(SITES)('%s traegt .lu-primary', (_name, rel) => {
-    expect(read(rel)).toContain('lu-primary')
+  it.each(SITES)('%s traegt .pny-primary', (_name, rel) => {
+    expect(read(rel)).toContain('pny-primary')
   })
 
   it.each(SITES)('%s schreibt kein eigenes Graustufen-Rezept mehr ab', (_name, rel) => {

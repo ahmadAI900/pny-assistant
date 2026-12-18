@@ -9,7 +9,7 @@ import { giveMachineMemory } from './support/mac-memory'
  * no sideways scroll, no control cut off at the right edge, and the top bar
  * keeps its search field.
  *
- * LU_SHOTS=<folder> also writes one screenshot per width, rail and view.
+ * PNY_SHOTS=<folder> also writes one screenshot per width, rail and view.
  */
 
 const MAC: TauriMockOptions = {
@@ -18,7 +18,7 @@ const MAC: TauriMockOptions = {
   platform: 'mac',
   mlx: { engineInstalled: true, videoEngineInstalled: true, installedImages: ['sd-turbo', 'juggernaut-xl-v9'], installedVideos: ['wan21-t2v-1.3b'] },
 }
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 
 const rail = (page: Page, name: 'Chat' | 'Image' | 'Video') =>
   page.locator('aside:has(+ [data-testid="models-pane"])').getByRole('button', { name: new RegExp(`^${name}`) })

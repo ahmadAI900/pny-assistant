@@ -288,15 +288,15 @@ const sha256 = (data) => createHash('sha256').update(data).digest('hex')
 
 /**
  * Where each llama.cpp file of the build sits in the installed app. The
- * server comes from externalBin (bin/lu-llama-server-<triple>.exe, installed
+ * server comes from externalBin (bin/pny-llama-server-<triple>.exe, installed
  * without the triple), its libraries from resources/llama/<triple>/, which
  * tauri.windows.conf.json maps to the install directory itself.
  */
 export function llamaFiles(root, triple) {
   const exe = triple.includes('-windows-') ? '.exe' : ''
-  const server = `src-tauri/bin/lu-llama-server-${triple}${exe}`
+  const server = `src-tauri/bin/pny-llama-server-${triple}${exe}`
   if (!existsSync(join(root, server))) fail(`${server} is missing: the llama.cpp server was not built`)
-  const files = [{ installedAs: `lu-llama-server${exe}`, source: server }]
+  const files = [{ installedAs: `pny-llama-server${exe}`, source: server }]
   const libraries = `src-tauri/resources/llama/${triple}`
   if (existsSync(join(root, libraries))) {
     for (const name of readdirSync(join(root, libraries)).sort()) {

@@ -13,7 +13,7 @@
 # liegengebliebener Beleg eines frueheren Baus zaehlt nicht.
 #
 # Die Adresse des Meldedienstes wird nicht abgelegt, nur ob eine gesetzt war.
-# Ein Probelauf der Release-Skripte (--probe, LU_RELEASE_PROBE=1) baut mit einer
+# Ein Probelauf der Release-Skripte (--probe, PNY_RELEASE_PROBE=1) baut mit einer
 # Platzhalter-Adresse. Sein Beleg sagt `probe: true`, und die Paketpruefung
 # laesst ein solches Paket nie als veroeffentlichbar durch.
 set -eu
@@ -29,16 +29,16 @@ fi
 [ -f "$DATEI" ] || { echo "[bau-beleg] FEHLER: $DATEI gibt es nicht."; exit 1; }
 SHA="$(shasum -a 256 "$DATEI" | cut -d' ' -f1)"
 MELDEDIENST=false
-case "${VITE_LU_REPORT_URL:-}" in https://?*) MELDEDIENST=true ;; esac
+case "${VITE_PNY_REPORT_URL:-}" in https://?*) MELDEDIENST=true ;; esac
 
 BELEG_ART="$ART" BELEG_FEATURES="$FEATURES" BELEG_SHA="$SHA" BELEG_MELDEDIENST="$MELDEDIENST" BELEG_ZIEL="${PAKET%/}.bau.json" node -e '
 const e = process.env
 const beleg = {
   art: e.BELEG_ART,
-  preset: (e.VITE_LU_STORE_PRESET ?? "").trim() || null,
+  preset: (e.VITE_PNY_STORE_PRESET ?? "").trim() || null,
   meldedienst: e.BELEG_MELDEDIENST === "true",
   features: e.BELEG_FEATURES.split(/[, ]+/).filter(Boolean),
-  ...(e.LU_RELEASE_PROBE === "1" ? { probe: true } : {}),
+  ...(e.PNY_RELEASE_PROBE === "1" ? { probe: true } : {}),
   sha256: e.BELEG_SHA,
   zeit: new Date().toISOString(),
 }

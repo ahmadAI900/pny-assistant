@@ -1,6 +1,6 @@
-"""LU: bring one GLB made in Create, 3D into Blender.
+"""PNY: bring one GLB made in Create, 3D into Blender.
 
-Run by LU only (commands/blender.rs), never by hand:
+Run by PNY only (commands/blender.rs), never by hand:
 
     blender [-b --factory-startup] --python-exit-code 1 -P blender_lu.py -- MODE GLB NAME [OUT]
 
@@ -10,7 +10,7 @@ MODE   open   import into the Blender that just started with its window,
               with the textures packed into it
        fbx    (background) import into an empty scene, write OUT as .fbx
               with the textures embedded
-GLB    the model as LU made it (glTF 2.0 binary)
+GLB    the model as PNY made it (glTF 2.0 binary)
 NAME   what the model is called in Blender (the object and its collection)
 OUT    the file to write (blend and fbx only)
 
@@ -21,7 +21,7 @@ own glTF importer turns that into Blender's Z up with the front facing -Y
 (the Front view), so this script does not rotate or scale anything. It only
 moves the model so it stands on the floor in the middle of the scene.
 
-The last line on stdout is `LU_BLENDER {json}` with what was imported, or
+The last line on stdout is `PNY_BLENDER {json}` with what was imported, or
 with "ok": false and the reason.
 """
 
@@ -42,7 +42,7 @@ def parse_args(argv):
     out = rest[3] if len(rest) > 3 else ""
     if mode != "open" and not out:
         raise ValueError("no output file")
-    name = "".join(c for c in name if c.isprintable()).strip()[:MAX_NAME] or "LU model"
+    name = "".join(c for c in name if c.isprintable()).strip()[:MAX_NAME] or "PNY model"
     return mode, src, name, out
 
 
@@ -220,9 +220,9 @@ def main():
         report["ok"] = True
         report["mode"] = mode
         report["blender"] = bpy.app.version_string
-        print("LU_BLENDER " + json.dumps(report), flush=True)
-    except Exception as e:  # noqa: BLE001, the reason goes back to LU
-        print("LU_BLENDER " + json.dumps({"ok": False, "error": str(e)}), flush=True)
+        print("PNY_BLENDER " + json.dumps(report), flush=True)
+    except Exception as e:  # noqa: BLE001, the reason goes back to PNY
+        print("PNY_BLENDER " + json.dumps({"ok": False, "error": str(e)}), flush=True)
         if bpy.app.background:
             sys.exit(1)
 

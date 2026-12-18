@@ -1,7 +1,7 @@
 //! Saved characters of Create, kept beside the store backup on a phone.
 //!
 //! A saved character is a name and up to 30 photos. The WebView keeps them in
-//! IndexedDB (`lu-saved-characters`, src/lib/saved-characters.ts), and on
+//! IndexedDB (`pny-saved-characters`, src/lib/saved-characters.ts), and on
 //! Android a full phone can make the WebView drop the whole IndexedDB of the
 //! app at the next start (mobile-docs/r35/n6b.md, 24 of 25 runs). The chats
 //! come back from `store_backup.json`; the characters had no copy and were

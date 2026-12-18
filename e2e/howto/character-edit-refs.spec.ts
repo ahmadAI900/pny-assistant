@@ -46,7 +46,7 @@ test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 const FOX = (n: number) => `${HOWTO_OUT}/character/assets/fox-${n}.jpg`
 
 test('character-edit-refs', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   const photos = [1, 3, 4].map((n) => ({ name: `fox-${n}.jpg`, mime: 'image/jpeg', base64: readFileSync(FOX(n)).toString('base64') }))
   const rec = await Rec.boot(page, 'character-edit-refs', 'Edit with the photos of a trained character', {
@@ -54,7 +54,7 @@ test('character-edit-refs', async ({ page }) => {
     tauri: { platform: 'windows' },
     initScript: () => {
       const QWEN = 'qwen_image_2.1_bf16.safetensors'
-      const w = window as unknown as { __TAURI_INTERNALS__: { invoke: (c: string, a: Record<string, unknown> & { url?: string }) => Promise<unknown> }; __luPhotos?: unknown[] }
+      const w = window as unknown as { __TAURI_INTERNALS__: { invoke: (c: string, a: Record<string, unknown> & { url?: string }) => Promise<unknown> }; __pnyPhotos?: unknown[] }
       // Fixture 1: the state an earlier session leaves.
       if (!localStorage.getItem('create-store')) {
         localStorage.setItem('create-store', JSON.stringify({ state: { backend: 'local', imageModel: QWEN }, version: 2 }))
@@ -78,7 +78,7 @@ test('character-edit-refs', async ({ page }) => {
       bridge.invoke = (command, args) => {
         // Fixture 3: the kept training photos.
         if (command === 'character_photos') {
-          const all = (args.file === 'char_rustyfox_zimage.safetensors' ? (w.__luPhotos ?? []) : []).slice(0, Number(args.max ?? 3))
+          const all = (args.file === 'char_rustyfox_zimage.safetensors' ? (w.__pnyPhotos ?? []) : []).slice(0, Number(args.max ?? 3))
           return Promise.resolve({ count: all.length, photos: args.countOnly ? [] : all })
         }
         // Fixture 5: ComfyUI's /upload/image (a Rust multipart post in the app) keeps the file under its name.
@@ -97,7 +97,7 @@ test('character-edit-refs', async ({ page }) => {
     },
     fixtures: async (page) => {
       // Fixture 3: the photo data, read by the invoke wrapper at call time.
-      await page.addInitScript((p) => { (window as unknown as { __luPhotos: unknown }).__luPhotos = p }, photos)
+      await page.addInitScript((p) => { (window as unknown as { __pnyPhotos: unknown }).__pnyPhotos = p }, photos)
     },
   })
 

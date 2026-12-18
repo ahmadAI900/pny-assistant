@@ -31,7 +31,7 @@ describe('Continue on phone', () => {
     await waitFor(() => expect(useCodexStore.getState().chatMode).toBe('remote'))
     expect(useChatStore.getState().activeConversationId).toBeNull()
     expect(useChatStore.getState().conversations.find((c) => c.id === id)?.remoteShared).toBeUndefined()
-    useCodexStore.getState().setChatMode('lu')
+    useCodexStore.getState().setChatMode('pny')
   })
 
   it('shares the open chat and ends it again', async () => {

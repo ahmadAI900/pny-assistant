@@ -38,7 +38,7 @@ import { riskMark } from './parts/risk'
 interface Option {
   key: string
   quant: string
-  /** File name of the model file. Empty when the variant has none LU can run. */
+  /** File name of the model file. Empty when the variant has none PNY can run. */
   filename: string
   sizeBytes: number
   fit: FitView

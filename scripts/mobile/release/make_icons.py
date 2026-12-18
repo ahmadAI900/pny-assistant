@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Erzeugt alle Icon- und Startbild-Dateien fuer LU Mobile aus dem Desktop-Monogramm.
+"""Erzeugt alle Icon- und Startbild-Dateien fuer PNY Assistant aus dem Desktop-Monogramm.
 
-Quelle: quelle/lu-monogramm-maske-2048.png neben diesem Skript. Das ist
-public/LU-monogram.svg (Ring plus LU), mit qlmanage auf 2048 px gerastert und als
+Quelle: quelle/pny-monogramm-maske-2048.png neben diesem Skript. Das ist
+public/PNY-monogram.svg (Rahmen plus PNY), mit qlmanage auf 2048 px gerastert und als
 weisse Alphamaske abgelegt.
 
 Aufruf:  python3 scripts/mobile/release/make_icons.py AUSGABEORDNER   (braucht nur Pillow)
@@ -23,7 +23,7 @@ if len(sys.argv) != 2:
 ROOT = os.path.abspath(sys.argv[1])
 if os.path.commonpath([ROOT, HERE]) == HERE or os.path.exists(os.path.join(ROOT, ".git")):
     sys.exit("Der Ausgabeordner darf nicht im Repo liegen.")
-MASK = Image.open(os.path.join(HERE, "quelle", "lu-monogramm-maske-2048.png")).convert("RGBA")
+MASK = Image.open(os.path.join(HERE, "quelle", "pny-monogramm-maske-2048.png")).convert("RGBA")
 
 CANVAS_LIGHT = "F3F4F6"     # --m-canvas hell (src/mobile/styles/tokens.css)
 CANVAS_DARK = "141414"      # --m-canvas dunkel
@@ -136,7 +136,7 @@ def android():
             px = round(288 * f)
             big = Image.new("RGBA", (px * 2, px * 2), (0, 0, 0, 0))
             place(big, round(px * 2 * (86.0 / 288.0) / RADIUS_RATIO), color)
-            save(down(big, px), f"android/res/drawable{night}-{d}/lu_splash_icon.png")
+            save(down(big, px), f"android/res/drawable{night}-{d}/pny_splash_icon.png")
     # Play Store: 512 px, volle Flaeche, Google rundet selbst ab. Motiv wie im adaptiven Icon,
     # bezogen auf den sichtbaren Ausschnitt von 72 dp.
     n = 512 * SS

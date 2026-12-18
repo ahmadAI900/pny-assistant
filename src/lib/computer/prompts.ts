@@ -47,7 +47,7 @@ function ask<T extends AppAnswer | boolean>(
   return next
 }
 
-/** "May LU control this app?" */
+/** "May PNY control this app?" */
 export function askAppApproval(app: ComputerApp, windowTitle: string | null, signal?: AbortSignal, onShow?: () => void): Promise<AppAnswer> {
   return ask<AppAnswer>((id) => ({ kind: 'app', id, app, windowTitle }), 'deny', signal, onShow)
 }

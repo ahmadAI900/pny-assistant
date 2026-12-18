@@ -77,7 +77,7 @@ describe('remote.rs steht noch so da, wie Client und Nachbau es annehmen', () =>
     expect(rs.includes('StatusCode::TOO_MANY_REQUESTS'), 'StatusCode::TOO_MANY_REQUESTS').toBe(true)
     // Desktop 3.0.8 (A17): the plain answer without the sealed channel, built in lan_status_body.
     expect(rs.includes('None => serde_json::json!({ "status": "ok" }),'), 'None => serde_json::json!({ "status": "ok" }),').toBe(true)
-    expect(rs.includes('"app": "LU"'), '"app": "LU"').toBe(true)
+    expect(rs.includes('"app": "PNY"'), '"app": "PNY"').toBe(true)
     expect(rs.includes('"connected_devices": devices.len()'), '"connected_devices": devices.len()').toBe(true)
   })
 
@@ -119,7 +119,7 @@ describe('remote.rs steht noch so da, wie Client und Nachbau es annehmen', () =>
 describe('client.js macht noch, was der Client nachmacht', () => {
   it('Aufrufe und Felder', () => {
     expect(page.includes("fetch('/remote-api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({passcode:code})})"), "fetch('/remote-api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({passcode:code})})").toBe(true)
-    expect(page.includes("r.headers.get('x-lu-refreshed-token')"), "r.headers.get('x-lu-refreshed-token')").toBe(true)
+    expect(page.includes("r.headers.get('x-pny-refreshed-token')"), "r.headers.get('x-pny-refreshed-token')").toBe(true)
     expect(page.includes("Promise.all([authJson('/remote-api/config'), authJson('/api/tags')])"), "Promise.all([authJson('/remote-api/config'), authJson('/api/tags')])").toBe(true)
     expect(page.includes('var body = {model:currentModel, messages:apiMsgs, stream:true, options:{num_predict:16384}};'), 'var body = {model:currentModel, messages:apiMsgs, stream:true, options:{num_predict:16384}};').toBe(true)
     expect(page.includes("if(r.status===400 && ('think' in body)){"), "if(r.status===400 && ('think' in body)){").toBe(true)

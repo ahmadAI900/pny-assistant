@@ -34,7 +34,7 @@ export const WAN_FAST: WanSampling = { steps: 4, cfgScale: 1, sampler: 'euler', 
 export const WAN_A14B_QUALITY: WanSampling = { steps: 20, cfgScale: 3.5, sampler: 'euler', scheduler: 'simple', shift: 8 }
 
 /** Wan 2.1 at its family defaults, plus the shift its official templates set
- *  (LU ran it without one until 3.0.9). */
+ *  (PNY ran it without one until 3.0.9). */
 export const WAN21_QUALITY: WanSampling = { steps: 30, cfgScale: 6, sampler: 'euler', scheduler: 'normal', shift: 8 }
 
 const isA14B = (lower: string) =>

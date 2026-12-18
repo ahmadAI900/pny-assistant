@@ -28,7 +28,7 @@ export interface FixupDeps {
   refresh: () => Promise<void>
   /** GH #143: the ComfyUI on another machine, when it is one. Files then land
    *  in `root` on this machine and have to be copied over before a render can
-   *  find them, and its ComfyUI is not LU's to update. */
+   *  find them, and its ComfyUI is not PNY's to update. */
   remote?: () => Promise<RemoteComfy | null>
 }
 
@@ -59,7 +59,7 @@ export function downloadPrompt(files: ComponentSpec[]): FixupPrompt {
   const names = files.map((f) => f.downloadFilename).join(', ')
   return {
     title: files.length === 1 ? 'One more file is needed' : `${files.length} more files are needed`,
-    detail: `This model needs ${names}${total > 0 ? ` (${gb(total)})` : ''}. LU downloads ${files.length === 1 ? 'it' : 'them'} into your ComfyUI models folder, then starts the render.`,
+    detail: `This model needs ${names}${total > 0 ? ` (${gb(total)})` : ''}. PNY downloads ${files.length === 1 ? 'it' : 'them'} into your ComfyUI models folder, then starts the render.`,
     confirm: total > 0 ? `Download ${gb(total)} and render` : 'Download and render',
   }
 }
@@ -71,7 +71,7 @@ export function remoteDownloadPrompt(files: ComponentSpec[], remote: RemoteComfy
   const it = files.length === 1 ? 'it' : 'them'
   return {
     title: local.title,
-    detail: `This model needs ${names}${total > 0 ? ` (${gb(total)})` : ''}. Your ComfyUI runs on ${remote.host}, so LU downloads ${it} to this computer, into ${remote.root}, in ComfyUI's folder layout. Copy ${it} over to that machine afterwards.`,
+    detail: `This model needs ${names}${total > 0 ? ` (${gb(total)})` : ''}. Your ComfyUI runs on ${remote.host}, so PNY downloads ${it} to this computer, into ${remote.root}, in ComfyUI's folder layout. Copy ${it} over to that machine afterwards.`,
     confirm: total > 0 ? `Download ${gb(total)}` : 'Download',
   }
 }
@@ -92,7 +92,7 @@ export const WAITING_FOR_ANSWER = 'Waiting for your answer in the dialog…'
 
 export const UPDATE_PROMPT: FixupPrompt = {
   title: 'ComfyUI needs an update',
-  detail: 'This model needs a newer ComfyUI than the one installed. LU updates it (git pull plus its Python packages), restarts it, then starts the render. Takes a few minutes.',
+  detail: 'This model needs a newer ComfyUI than the one installed. PNY updates it (git pull plus its Python packages), restarts it, then starts the render. Takes a few minutes.',
   confirm: 'Update ComfyUI and render',
 }
 

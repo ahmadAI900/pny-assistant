@@ -28,7 +28,7 @@ export function ComputerChatPermission({ ask }: { ask: ComputerChatAsk }) {
         <BetaMark feature="computer-control" className="shrink-0" />
       </div>
       <p className="mt-1 t-micro leading-relaxed text-gray-600 dark:text-gray-400">
-        LU may look at your screen and use the mouse and the keyboard, in this chat only. It still asks before it touches an app. Stop at any time with {stopShortcut()}.
+        PNY may look at your screen and use the mouse and the keyboard, in this chat only. It still asks before it touches an app. Stop at any time with {stopShortcut()}.
       </p>
       {computerControlMacNote(isMacOS()) && (
         <p className="mt-1 t-micro leading-relaxed text-gray-600 dark:text-gray-400" data-testid="computer-chat-mac-note">

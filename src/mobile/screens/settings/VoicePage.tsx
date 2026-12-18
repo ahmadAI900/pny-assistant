@@ -17,7 +17,7 @@
  * what to do (parts/voice-state.ts).
  *
  * "Use the system voice when Cloud is off" is saved under
- * `lu-mobile-settings-prefs` (field `systemVoiceFallback`). Whoever reads
+ * `pny-mobile-settings-prefs` (field `systemVoiceFallback`). Whoever reads
  * aloud asks `systemVoiceFallbackAllowed()` from src/lib/mobile-prefs.ts
  * before it falls back to the voice of the phone.
  */
@@ -53,7 +53,7 @@ function dictationText(state: DictationState): string {
   return texts[state]
 }
 
-/** Whether the system refused the microphone for LU. null while unknown or not answerable. */
+/** Whether the system refused the microphone for PNY. null while unknown or not answerable. */
 function useMicDenied(): boolean {
   const [denied, setDenied] = useState(false)
   useEffect(() => {

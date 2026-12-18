@@ -105,7 +105,7 @@ export class VorschauDriver {
       }
     }
     const host = new URL(this.basis).hostname
-    this.#profil = mkdtempSync(join(tmpdir(), 'lu-vorschau-'))
+    this.#profil = mkdtempSync(join(tmpdir(), 'pny-vorschau-'))
     this.#kind = spawn(
       chromePfad(),
       [
@@ -425,7 +425,7 @@ export class VorschauDriver {
   async network(an) {
     const ein = an === true || an === 'on' || an === 1
     this.#zustand.netz = ein
-    const shim = `(() => { try { Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => ${ein} }) } catch (e) {} ; if (window.__luNetzAus !== ${!ein}) { window.__luNetzAus = ${!ein}; window.dispatchEvent(new Event('${ein ? 'online' : 'offline'}')) } return 1 })()`
+    const shim = `(() => { try { Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => ${ein} }) } catch (e) {} ; if (window.__pnyNetzAus !== ${!ein}) { window.__pnyNetzAus = ${!ein}; window.dispatchEvent(new Event('${ein ? 'online' : 'offline'}')) } return 1 })()`
     if (this.#netzSkript) await this.cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier: this.#netzSkript }).catch(() => {})
     this.#netzSkript = ein ? null : (await this.cdp('Page.addScriptToEvaluateOnNewDocument', { source: shim })).identifier
     await this.evalJs(shim).catch(() => {})

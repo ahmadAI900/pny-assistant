@@ -61,7 +61,7 @@ export function extraktionskostenFuer(
 ): string | null {
   if (!activeModel) return null
   const providerId = getProviderIdFromModel(activeModel)
-  if (providerId === 'lu-cloud') return EXTRAKTIONSKOSTEN.cloud
+  if (providerId === 'pny-cloud') return EXTRAKTIONSKOSTEN.cloud
   return istLokal(providerId) ? EXTRAKTIONSKOSTEN.lokal : EXTRAKTIONSKOSTEN.eigenerSchluessel
 }
 
@@ -278,7 +278,7 @@ function MemorySettingsPanel() {
       setImportMsg(
         result.added + result.updated + result.alreadyPresent > 0
           ? describeMemoryImport(result)
-          : 'No memories found in that file. Use an LU .md or .json export (JSON needs an "entries" or "memories" array).',
+          : 'No memories found in that file. Use an PNY .md or .json export (JSON needs an "entries" or "memories" array).',
       )
     }
     reader.onerror = () => setImportMsg('Could not read that file.')
@@ -531,7 +531,7 @@ function MemorySettingsPanel() {
           {/*
             * Die Kostenzeile stand bis 3.0.0 in Settings > AI Backends, hinter
             * dem Zweig "dieser Anbieter braucht einen Schluessel" (R5-41).
-            * `lu-cloud` braucht keinen, also las genau der Kunde sie nie, dem
+            * `pny-cloud` braucht keinen, also las genau der Kunde sie nie, dem
             * der stille Aufruf wirklich berechnet wird. Sie gehoert neben den
             * Schalter, den sie beschreibt.
             *

@@ -2,7 +2,7 @@
 // video), the cutout switch, the detail step, the further sides of a model
 // that takes several views, and the still frames of a video.
 //
-// The video never leaves the device. LU reads still frames of it here, the
+// The video never leaves the device. PNY reads still frames of it here, the
 // first one becomes the picture on the Stage (the "Front"), the others the
 // further sides. From there "From video" runs exactly like "From image".
 import { useEffect, useRef, useState } from 'react'
@@ -25,7 +25,7 @@ export interface ThreeDControlsProps {
   maxViews: number
   /** Whether the picked model has a detail step at all. */
   hasDetail: boolean
-  /** Whether the cutout switch applies (it does wherever LU cuts out itself). */
+  /** Whether the cutout switch applies (it does wherever PNY cuts out itself). */
   hasCutout: boolean
   /** The cloud model that will run, when there is one. */
   studioId?: string
@@ -138,7 +138,7 @@ function Slot({ name, image, onPick, onClear, active }: { name: string; image?: 
         title={name}
         className={cn(
           'w-16 h-16 rounded-lg border overflow-hidden flex flex-col items-center justify-center gap-0.5 t-label text-gray-400',
-          active ? 'border-lu-accent' : 'border-white/10 hover:border-white/25',
+          active ? 'border-pny-accent' : 'border-white/10 hover:border-white/25',
         )}
       >
         {image ? <img src={image.url} alt={name} className="w-full h-full object-cover" /> : <><Plus size={14} />{name}</>}

@@ -1,6 +1,6 @@
-"""Tests of LU's Stable Fast 3D runner without the model.
+"""Tests of PNY's Stable Fast 3D runner without the model.
 
-Run with the engine's venv (it has torch, trimesh, Pillow and LU's two wheels):
+Run with the engine's venv (it has torch, trimesh, Pillow and PNY's two wheels):
 
     <data_dir>/mesh3d-sf3d/venv/bin/python -I -m unittest discover -s src-tauri/resources/mesh3d -p 'test_run_sf3d.py'
 
@@ -35,7 +35,7 @@ def read_glb_json(path):
 def crop_like_sf3d(image, ratio):
     """What `sf3d.utils.resize_foreground` is asked for: an RGBA picture in, an
     RGBA picture out. The test only checks that it is called."""
-    image.lu_cropped = ratio
+    image.pny_cropped = ratio
     return image
 
 
@@ -57,12 +57,12 @@ class ThePicture(unittest.TestCase):
         image.save(path)
         out = runner.prepare_image(path, 0.85, crop_like_sf3d)
         self.assertEqual(out.mode, "RGBA")
-        self.assertEqual(getattr(out, "lu_cropped", None), 0.85)
+        self.assertEqual(getattr(out, "pny_cropped", None), 0.85)
 
     def test_an_opaque_photo_is_taken_whole(self):
         out = runner.prepare_image(self.picture(255), 0.85, crop_like_sf3d)
         self.assertEqual(out.mode, "RGBA")
-        self.assertFalse(hasattr(out, "lu_cropped"))
+        self.assertFalse(hasattr(out, "pny_cropped"))
 
     def test_a_picture_with_nothing_in_it_has_no_object(self):
         with self.assertRaises(ValueError):
@@ -82,7 +82,7 @@ class TheJob(unittest.TestCase):
         for call in (lambda: rembg.remove(None), lambda: gpytoolbox.remesh_botsch(), lambda: pynanoinstantmeshes.remesh()):
             with self.assertRaises(RuntimeError) as told:
                 call()
-            self.assertIn("not part of LU", str(told.exception))
+            self.assertIn("not part of PNY", str(told.exception))
 
 
 class TheNativeParts(unittest.TestCase):
@@ -101,7 +101,7 @@ class TheNativeParts(unittest.TestCase):
         runner.unwrap_on_the_cpu()  # twice changes nothing
         from uv_unwrapper import Unwrapper
 
-        self.assertTrue(getattr(Unwrapper.forward, "lu_cpu", False))
+        self.assertTrue(getattr(Unwrapper.forward, "pny_cpu", False))
         if not torch.backends.mps.is_available():
             self.skipTest("no MPS on this machine")
         import trimesh

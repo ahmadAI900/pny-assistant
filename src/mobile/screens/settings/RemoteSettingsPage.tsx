@@ -56,8 +56,8 @@ export default function RemoteSettingsPage() {
     if (actions().status === 'offline') toast(T.stillOffline(address || 'The desktop'), { tone: 'error', testid: 'remote-still-offline' })
   }
 
-  // A17: notices of the computer while LU is not on the screen.
-  // The switch is on only when the phone shows them: on in LU and allowed by the system.
+  // A17: notices of the computer while PNY is not on the screen.
+  // The switch is on only when the phone shows them: on in PNY and allowed by the system.
   const noticesOn = useRemoteNotices((s) => s.on)
   const [permission, setPermission] = useState<NotifyStatus | null>(null)
   useEffect(() => {

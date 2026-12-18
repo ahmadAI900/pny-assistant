@@ -7,7 +7,7 @@
 // carried two constexpr bfloat casts that the compiler of macOS 26 accepts and
 // the one of macOS 14 and 15 refuses, so no model loaded there and nothing in
 // the release lane noticed. This program makes that same call on a runner of
-// the oldest macOS LU supports, before a build ships.
+// the oldest macOS PNY supports, before a build ships.
 //
 // usage: metal-shader-check <bf16 0|1> <file.metal>...
 //   bf16 1 sets GGML_METAL_HAS_BF16, as llama.cpp does on every Apple Silicon

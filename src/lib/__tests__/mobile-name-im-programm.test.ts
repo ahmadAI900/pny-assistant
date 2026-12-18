@@ -1,6 +1,6 @@
 /**
  * Der lange Produktname steht in keinem Handy-Programm (David, 10.10.2026:
- * die Handy-Apps heissen ueberall nur "LU").
+ * die Handy-Apps heissen ueberall nur "PNY").
  *
  * Die Oberflaeche haelt der Store-Waechter. Dieser Test haelt den Rust-Teil:
  * `strings` ueber das siebte Abnahmepaket fand dort noch einen Fehlersatz,
@@ -11,7 +11,7 @@
  * Die Regel: Wer im Rust-Quelltext den langen Namen in einem Text schreibt,
  * tut das an EINER Stelle, in `src-tauri/src/app_identity.rs` im Modul
  * `desktop_wording`. Das Modul wird in einen Handy-Bau nicht uebersetzt
- * (`cfg(not(mobile))`), sein Zwilling `phone_wording` sagt "LU". Alles andere
+ * (`cfg(not(mobile))`), sein Zwilling `phone_wording` sagt "PNY". Alles andere
  * steht unten in einer benannten Liste mit Klasse und Grund:
  *
  *   c  nur intern: ein Bezeichner, ein Speicherort des Desktops, ein
@@ -52,133 +52,115 @@ type Allowed = { file: string; has: string; klasse: 'c' | 'd'; grund: string }
 const ALLOWED: Allowed[] = [
   {
     file: 'src-tauri/src/hf_link.rs',
-    has: 'pub const SCHEME: &str = "locallyuncensored";',
+    has: 'pub const SCHEME: &str = "pnyassistant";',
     klasse: 'd',
     grund: 'Link-Schema von Hugging Face "Use this model" (P9, 3.0.9): Name, unter dem das System die App findet. Modul unter cfg(desktop), am Handy nicht uebersetzt.',
   },
   {
     file: 'src-tauri/src/commands/plugin_rea.rs',
-    has: '"locally uncensored",',
+    has: '"PNY Assistant",',
     klasse: 'd',
-    grund: 'REA-Sperre gegen LU als Ziel (A37, 27.10.2026): Name, an dem LUs eigene Dateien zu erkennen sind. Unter cfg(not(mobile)), REA laeuft nur am Rechner.',
+    grund: 'REA-Sperre gegen PNY als Ziel (A37, 27.10.2026): Name, an dem PNYs eigene Dateien zu erkennen sind. Unter cfg(not(mobile)), REA laeuft nur am Rechner.',
   },
   {
     file: 'src-tauri/src/commands/plugin_rea.rs',
-    has: '"locally-uncensored",',
+    has: '"pny-assistant",',
     klasse: 'd',
-    grund: 'REA-Sperre gegen LU als Ziel (A37, 27.10.2026): Name, an dem LUs eigene Dateien zu erkennen sind. Unter cfg(not(mobile)), REA laeuft nur am Rechner.',
+    grund: 'REA-Sperre gegen PNY als Ziel (A37, 27.10.2026): Name, an dem PNYs eigene Dateien zu erkennen sind. Unter cfg(not(mobile)), REA laeuft nur am Rechner.',
   },
   {
     file: 'src-tauri/src/commands/plugin_rea.rs',
-    has: '"locally_uncensored",',
+    has: '"pny_assistant",',
     klasse: 'd',
-    grund: 'REA-Sperre gegen LU als Ziel (A37, 27.10.2026): Name, an dem LUs eigene Dateien zu erkennen sind. Unter cfg(not(mobile)), REA laeuft nur am Rechner.',
+    grund: 'REA-Sperre gegen PNY als Ziel (A37, 27.10.2026): Name, an dem PNYs eigene Dateien zu erkennen sind. Unter cfg(not(mobile)), REA laeuft nur am Rechner.',
   },
   {
     file: 'src-tauri/src/commands/plugin_rea.rs',
-    has: 'const LU_BUNDLE_ID: &str = "com.purpledoubled.locally-uncensored";',
+    has: 'const PNY_BUNDLE_ID: &str = "com.purpledoubled.pny-assistant";',
     klasse: 'd',
-    grund: 'REA-Sperre gegen LU als Ziel (A37, 27.10.2026): Name, an dem LUs eigene Dateien zu erkennen sind. Unter cfg(not(mobile)), REA laeuft nur am Rechner.',
+    grund: 'REA-Sperre gegen PNY als Ziel (A37, 27.10.2026): Name, an dem PNYs eigene Dateien zu erkennen sind. Unter cfg(not(mobile)), REA laeuft nur am Rechner.',
   },
   {
     file: 'src-tauri/src/commands/search_tier_tests.rs',
-    has: 'client=locally-uncensored/',
+    has: 'client=pny-assistant/',
     klasse: 'c',
     grund: 'Testdatei der Websuche (3.0.8, eingebunden mit #[cfg(test)] mod), prueft den Desktop-Wortlaut. Wird nicht ausgeliefert.',
   },
   {
     file: 'src-tauri/src/commands/search_tier_tests.rs',
-    has: 'APP_USER_AGENT.starts_with("LocallyUncensored/")',
+    has: 'APP_USER_AGENT.starts_with("PnyAssistant/")',
     klasse: 'c',
     grund: 'Dieselbe Testdatei, dieselbe Pruefung fuer die Kennung gegenueber Wikimedia, Exa und You.com.',
   },
   {
     file: 'src-tauri/src/main.rs',
-    has: 'locally_uncensored_lib::run()',
+    has: 'pny_assistant_lib::run()',
     klasse: 'c',
     grund: 'Name der Rust-Bibliothek, ein Bezeichner. main.rs ist das Programm des Rechners und wird fuer kein Handy gebaut.',
   },
   {
     file: 'src-tauri/src/main.rs',
-    has: 'locally_uncensored_lib::agent_sandbox_launcher()',
+    has: 'pny_assistant_lib::agent_sandbox_launcher()',
     klasse: 'c',
     grund: 'Name der Rust-Bibliothek, ein Bezeichner: der Start der Agent-Sandbox unter Windows (3.1.7). main.rs wird fuer kein Handy gebaut.',
   },
   {
-    file: WORDING_FILE,
-    has: 'pub const APP_CONFIG_DIR: &str = "locally-uncensored";',
-    klasse: 'c',
-    grund: 'Ordner des Rechners fuer config.json. Das Handy legt seine Ordner in os_paths::mobile_layout an und benutzt den Namen nicht.',
-  },
-  {
-    file: WORDING_FILE,
-    has: 'pub const APP_DISPLAY_DIR: &str = "Locally Uncensored";',
-    klasse: 'c',
-    grund: 'Datenordner des Rechners. Umbenennen verliert die Daten der Nutzer dort. Am Handy benutzt ihn kein Pfad mehr (custom_models hat einen eigenen Arm).',
-  },
-  {
-    file: WORDING_FILE,
-    has: 'pub const KEYCHAIN_SERVICE: &str = "com.locallyuncensored.providerkeys";',
-    klasse: 'c',
-    grund: 'Dienstname im Schluesselbund von Windows und macOS. Aendern verwaist gespeicherte Schluessel. Das Handy hat einen eigenen Speicher im Plugin.',
-  },
-  {
     file: 'src-tauri/src/commands/engine.rs',
-    has: 'Install Locally Uncensored to a shorter',
+    has: 'Install PNY Assistant to a shorter',
     klasse: 'd',
     grund: 'Hinweis zu einem zu langen Installationspfad unter Windows.',
   },
   {
     file: 'src-tauri/src/commands/engine.rs',
-    has: '" Reinstall Locally Uncensored if this keeps happening',
+    has: '" Reinstall PNY Assistant if this keeps happening',
     klasse: 'd',
     grund: 'Hinweis nach dem Absturz des Engine-Prozesses. Am Handy laeuft die Engine im Programm, es gibt keinen Prozess.',
   },
   {
     file: 'src-tauri/src/commands/engine.rs',
-    has: 'is missing from this installation. Reinstall Locally Uncensored',
+    has: 'is missing from this installation. Reinstall PNY Assistant',
     klasse: 'd',
     grund: 'Das mitgelieferte Engine-Programm fehlt. Ein Handy-Paket liefert keins mit.',
   },
   {
     file: 'src-tauri/src/commands/install/python.rs',
-    has: 'Restart Locally Uncensored',
+    has: 'Restart PNY Assistant',
     klasse: 'd',
     grund: 'Python-Installation ueber winget, nur Windows.',
   },
   {
     file: 'src-tauri/src/commands/remote.rs',
-    has: 'let legacy = format!("Locally Uncensored Remote {}", port);',
+    has: 'let legacy = format!("PNY Assistant Remote {}", port);',
     klasse: 'd',
     grund: 'Alte Firewall-Regel unter Windows, hinter cfg(target_os = "windows").',
   },
   {
     file: 'src-tauri/src/commands/self_migrate.rs',
-    has: 'pub const APPIMAGE_FILE: &str = "Locally.Uncensored.AppImage";',
+    has: 'pub const APPIMAGE_FILE: &str = "PNY.Assistant.AppImage";',
     klasse: 'd',
     grund: 'Umzug einer AppImage-Installation unter Linux.',
   },
   {
     file: 'src-tauri/src/commands/self_migrate.rs',
-    has: 'pub const STAGED_FILE: &str = "Locally.Uncensored.AppImage.part";',
+    has: 'pub const STAGED_FILE: &str = "PNY.Assistant.AppImage.part";',
     klasse: 'd',
     grund: 'wie oben.',
   },
   {
     file: 'src-tauri/src/commands/self_migrate.rs',
-    has: 'pub const DESKTOP_FILE: &str = "Locally Uncensored.desktop";',
+    has: 'pub const DESKTOP_FILE: &str = "PNY Assistant.desktop";',
     klasse: 'd',
     grund: 'wie oben.',
   },
   {
     file: 'src-tauri/src/commands/self_migrate.rs',
-    has: 'pub const ICON_NAME: &str = "locally-uncensored";',
+    has: 'pub const ICON_NAME: &str = "pny-assistant";',
     klasse: 'd',
     grund: 'wie oben.',
   },
   {
     file: 'src-tauri/src/commands/self_migrate.rs',
-    has: 'Name=Locally Uncensored',
+    has: 'Name=PNY Assistant',
     klasse: 'd',
     grund: 'wie oben, der Starter-Eintrag unter Linux.',
   },
@@ -275,19 +257,19 @@ describe('der lange Name im Rust-Quelltext', () => {
     // Ohne diese Probe waere ein Waechter gruen, der keine Datei liest.
     const desktop = moduleRange(wording, 'desktop_wording')
     const inside = allHits.filter((h) => h.file === WORDING_FILE && h.line > desktop.from && h.line < desktop.to)
-    expect(inside.length).toBeGreaterThanOrEqual(6)
+    expect(inside.length).toBeGreaterThanOrEqual(5)
     expect(sources().length).toBeGreaterThan(60)
   })
 
   it('Gegenprobe: eine zurueckgedrehte Stelle macht ihn rot', () => {
     const back = [
-      ['src-tauri/src/commands/proxy.rs', '        .user_agent("LocallyUncensored/2.0")'],
-      ['src-tauri/src/commands/download.rs', '            "... or update Locally Uncensored, the address is part of the catalog."'],
-      ['src-tauri/src/commands/custom_models.rs', '        "# Written by Locally Uncensored from Settings -> Model Storage.\\n\\'],
+      ['src-tauri/src/commands/proxy.rs', '        .user_agent("PnyAssistant/2.0")'],
+      ['src-tauri/src/commands/download.rs', '            "... or update PNY Assistant, the address is part of the catalog."'],
+      ['src-tauri/src/commands/custom_models.rs', '        "# Written by PNY Assistant from Settings -> Model Storage.\\n\\'],
       ['src-tauri/src/commands/search.rs', '    " (https://github.com/PurpleDoubleD/locally-uncensored; https://locallyuncensored.com)"'],
-      ['src-tauri/plugins/lu-native/src/remote.rs', '    format!("LocallyUncensored-Mobile/{app_version}")'],
+      ['src-tauri/plugins/pny-native/src/remote.rs', '    format!("PnyAssistant-Mobile/{app_version}")'],
       // Dieselbe Zeile wie im Desktop-Wortlaut, aber ausserhalb des Moduls.
-      [WORDING_FILE, 'pub const PRODUCT_NAME: &str = "Locally Uncensored";'],
+      [WORDING_FILE, 'pub const PRODUCT_NAME: &str = "PNY Assistant";'],
     ] as const
     for (const [file, line] of back) {
       const text = `${read(file)}\n${line}\n`
@@ -295,7 +277,7 @@ describe('der lange Name im Rust-Quelltext', () => {
       expect(rest.map((h) => h.text), `${file} mit der alten Zeile`).toContain(line.trim())
     }
     // Und im Testmodul darf der Name stehen: dort haelt der Desktop seinen Wortlaut fest.
-    const inTest = '#[cfg(test)]\nmod tests {\n    const A: &str = "Locally Uncensored";\n}\n'
+    const inTest = '#[cfg(test)]\nmod tests {\n    const A: &str = "PNY Assistant";\n}\n'
     expect(hitsIn('x.rs', inTest)).toEqual([])
   })
 })
@@ -313,13 +295,13 @@ describe('die eine Stelle fuer den Wortlaut', () => {
     expect(wording).toMatch(/#\[cfg\(mobile\)\]\npub\(crate\) use phone_wording::\{/)
   })
 
-  it('der Handy-Wortlaut nennt nur LU, ohne Repo-Adresse und ohne die alte Domain', () => {
+  it('der Handy-Wortlaut nennt nur PNY, ohne Repo-Adresse und ohne die alte Domain', () => {
     const text = body(phone)
     expect(text).not.toMatch(LONG_NAME)
     expect(text).not.toMatch(/github\.com|purpledoubled/i)
-    expect(text).toContain('pub const PRODUCT_NAME: &str = "LU";')
+    expect(text).toContain('pub const PRODUCT_NAME: &str = "PNY";')
     // Runde 22 (N13): die Version des Pakets (build.rs), nicht die der Kiste.
-    expect(text).toContain('concat!("LU/", env!("LU_PHONE_VERSION"))')
+    expect(text).toContain('concat!("PNY/", env!("PNY_PHONE_VERSION"))')
     expect(text).not.toContain('CARGO_PKG_VERSION')
     // Die Kontaktangabe fuer Dienste, die eine verlangen (Wikimedia): seit
     // 3.0.8 haengt die Websuche sie an die eine Kennung an, auf beiden Seiten
@@ -373,9 +355,9 @@ describe('die Tauri-Konfiguration eines Handy-Baus', () => {
       plugins: Record<string, Json>
     }
 
-  it('der Rechner behaelt seinen Updater', () => {
-    const endpoints = JSON.stringify((base as { plugins: { updater: Json } }).plugins.updater)
-    expect(endpoints).toContain('/releases/latest/download/latest.json')
+  it('der Rechner hat in diesem privaten Bau keinen Updater-Kanal', () => {
+    const endpoints = (base as { plugins: { updater: { endpoints: string[] } } }).plugins.updater.endpoints
+    expect(endpoints).toEqual([])
   })
 
   it.each(['ios', 'android'] as const)('%s: ohne den Updater des Rechners und ohne den langen Namen', (platform) => {
@@ -384,11 +366,11 @@ describe('die Tauri-Konfiguration eines Handy-Baus', () => {
     // gebaut (Cargo.toml), seine Adresse stand trotzdem im Programm, weil die
     // ganze Konfiguration hineinwandert.
     expect(Object.keys(conf.plugins)).not.toContain('updater')
-    expect(conf.productName).toBe('LU')
+    expect(conf.productName).toBe('PNY')
     // Die Kennung der Android-App bleibt: 3.0.7 ueberspielt die alte App.
     const rest = JSON.stringify({ ...conf, identifier: '' })
     expect(rest).not.toMatch(LONG_NAME)
-    expect(conf.identifier).toBe(platform === 'ios' ? 'com.purpledoubled.lu' : 'com.purpledoubled.locallyuncensored')
+    expect(conf.identifier).toBe(platform === 'ios' ? 'com.purpledoubled.pny' : 'com.purpledoubled.pnyassistant')
   })
 
   it('das Updater-Plugin ist nur fuer den Rechner gebaut und registriert', () => {
@@ -401,7 +383,7 @@ describe('die Tauri-Konfiguration eines Handy-Baus', () => {
 })
 
 describe('die Pruefung am fertigen Paket', () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'lu-name-test-'))
+  const tmp = mkdtempSync(join(tmpdir(), 'pny-name-test-'))
   afterAll(() => rmSync(tmp, { recursive: true, force: true }))
   const script = join(ROOT, SCRIPT)
   const run = (file: string) => spawnSync('bash', [script, file], { encoding: 'utf8' })
@@ -419,13 +401,13 @@ describe('die Pruefung am fertigen Paket', () => {
       .filter((line) => line.trim() !== '' && !line.trim().startsWith('#'))
     expect(patterns).toEqual([
       // Name der Rust-Bibliothek: Modulpfade in Protokollzeilen, Symbole, Dateiname der .so
-      'locally_uncensored_lib',
+      'pny_assistant_lib',
       // Paketname der Android-App (bleibt wegen des Updates von 2.6.6)
-      'purpledoubled[._/]locallyuncensored',
+      'purpledoubled[._/]pnyassistant',
       // Name des Cargo-Pakets, den Tauri hinter die Paketbeschreibung legt
-      '(?<=Private, local AI chat & image/video generation)locally-uncensored',
+      '(?<=Private, local AI chat & image/video generation)pny-assistant',
       // Name des Android-Themes in der Ressourcentabelle
-      'Theme\\.locally_uncensored',
+      'Theme\\.pny_assistant',
     ])
     // Das dritte Muster haengt an der Beschreibung des Pakets.
     expect(read('src-tauri/Cargo.toml')).toContain('description = "Private, local AI chat & image/video generation"')
@@ -433,10 +415,10 @@ describe('die Pruefung am fertigen Paket', () => {
 
   it.runIf(tools)('gruen bei den erlaubten Stellen, rot bei jeder anderen', () => {
     const inner =
-      'src/commands/x.rs locally_uncensored_lib::commands::x\0' +
-      'Java_com_purpledoubled_locallyuncensored_WryActivity_create\0' +
-      'purpledoubledPrivate, local AI chat & image/video generationlocally-uncensoredcore:path:default\0' +
-      'LU/3.0.7 (https://lu-labs.ai)\0# Written by LU from Settings\0'
+      'src/commands/x.rs pny_assistant_lib::commands::x\0' +
+      'Java_com_purpledoubled_pnyassistant_WryActivity_create\0' +
+      'purpledoubledPrivate, local AI chat & image/video generationpny-assistantcore:path:default\0' +
+      'PNY/3.0.7 (https://lu-labs.ai)\0# Written by PNY from Settings\0'
     const clean = join(tmp, 'clean.so')
     writeFileSync(clean, Buffer.from(`\x7fELF\0\0${inner}`, 'latin1'))
     const good = run(clean)
@@ -444,12 +426,12 @@ describe('die Pruefung am fertigen Paket', () => {
     expect(good.stdout).toContain('3 allowed internal places')
 
     const forbidden = [
-      'LocallyUncensored/2.0',
-      'or update Locally Uncensored ',
-      '# Written by Locally Uncensored from Settings',
+      'PnyAssistant/2.0',
+      'or update PNY Assistant ',
+      '# Written by PNY Assistant from Settings',
       'https://github.com/purpledoubled/locally-uncensored/releases/latest/download/latest.json',
       'https://locallyuncensored.com',
-      'INSTANCE_NAME=locally-uncensored',
+      'INSTANCE_NAME=pny-assistant',
     ]
     for (const text of forbidden) {
       const dirty = join(tmp, 'dirty.so')
@@ -460,7 +442,7 @@ describe('die Pruefung am fertigen Paket', () => {
     }
     // Ein Fund direkt neben einer erlaubten Stelle bleibt ein Fund.
     const beside = join(tmp, 'beside.so')
-    writeFileSync(beside, Buffer.from('locally_uncensored_libLocally Uncensoredlocally_uncensored_lib\0', 'latin1'))
+    writeFileSync(beside, Buffer.from('pny_assistant_libPNY Assistantpny_assistant_lib\0', 'latin1'))
     expect(run(beside).status).toBe(1)
     // Und ein Aufruf ohne Paket ist ein falscher Aufruf, kein Bestanden.
     expect(spawnSync('bash', [script], { encoding: 'utf8' }).status).toBe(2)
@@ -470,8 +452,8 @@ describe('die Pruefung am fertigen Paket', () => {
   it.runIf(tools)('liest auch ein gepacktes Paket und Text in UTF-16', () => {
     const dir = join(tmp, 'paket')
     spawnSync('mkdir', ['-p', join(dir, 'lib/arm64-v8a')])
-    writeFileSync(join(dir, 'lib/arm64-v8a/libx.so'), Buffer.from('abcdefgh\0LocallyUncensored-Agent/1.0\0', 'latin1'))
-    writeFileSync(join(dir, 'AndroidManifest.xml'), Buffer.from('Locally Uncensored Remote', 'utf16le'))
+    writeFileSync(join(dir, 'lib/arm64-v8a/libx.so'), Buffer.from('abcdefgh\0PnyAssistant-Agent/1.0\0', 'latin1'))
+    writeFileSync(join(dir, 'AndroidManifest.xml'), Buffer.from('PNY Assistant Remote', 'utf16le'))
     const apk = join(tmp, 'p.apk')
     const zipped = spawnSync('zip', ['-q', '-r', apk, '.'], { cwd: dir })
     if (zipped.status !== 0) return

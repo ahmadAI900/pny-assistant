@@ -174,7 +174,7 @@ describe('WARUM die Flaeche allein nicht gereicht haette', () => {
   it.each(DARK_ONLY.filter(([n]) => n !== 'red-400'))(
     '%s traegt dafuer auf der dunklen Flaeche',
     (name) => {
-      expect(contrast(TW[name], token('color-lu-overlay'))).toBeGreaterThanOrEqual(4.5)
+      expect(contrast(TW[name], token('color-pny-overlay'))).toBeGreaterThanOrEqual(4.5)
     },
   )
 
@@ -185,11 +185,11 @@ describe('WARUM die Flaeche allein nicht gereicht haette', () => {
     // (4,5:1) knapp — mit `/80` Deckung, wie sie in UpdateBadge steht,
     // noch etwas mehr. Hier festgehalten, damit die Zahl nicht wieder
     // verlorengeht, statt sie stillschweigend wegzudefinieren.
-    const auf = contrast(TW['red-400'], token('color-lu-overlay'))
+    const auf = contrast(TW['red-400'], token('color-pny-overlay'))
     expect(auf).toBeCloseTo(4.37, 2)
     expect(auf).toBeLessThan(4.5)
     // Mit Deckung 80% auf derselben Flaeche wird es messbar schlechter.
-    expect(contrast(over(TW['red-400'], token('color-lu-overlay'), 0.8), token('color-lu-overlay')))
+    expect(contrast(over(TW['red-400'], token('color-pny-overlay'), 0.8), token('color-pny-overlay')))
       .toBeLessThan(auf)
   })
 })
@@ -215,7 +215,7 @@ describe('NACHHER: die Hell-Pendants erreichen AA', () => {
     // keinen Zustand, er wird abgetippt.
     expect(QR_MODAL).toContain('text-gray-900 dark:text-white')
     expect(contrast(TW['gray-900'], WHITE)).toBeCloseTo(17.74, 1)
-    expect(contrast(WHITE, token('color-lu-base'))).toBeCloseTo(16.29, 1)
+    expect(contrast(WHITE, token('color-pny-base'))).toBeCloseTo(16.29, 1)
   })
 
   it('die Nicht-Text-Signale erreichen 3:1 (WCAG 1.4.11)', () => {
@@ -227,10 +227,10 @@ describe('NACHHER: die Hell-Pendants erreichen AA', () => {
   })
 
   it('und die dunkle Seite bleibt unangetastet gut', () => {
-    expect(contrast(TW['emerald-400'], token('color-lu-overlay'))).toBeGreaterThanOrEqual(4.5)
-    // Stand hier als amber-400 auf lu-base (9,76:1). Dieselbe Flaeche,
+    expect(contrast(TW['emerald-400'], token('color-pny-overlay'))).toBeGreaterThanOrEqual(4.5)
+    // Stand hier als amber-400 auf pny-base (9,76:1). Dieselbe Flaeche,
     // derselbe Anspruch, nur traegt sie jetzt die Schrift des Passcodes.
-    expect(contrast(WHITE, token('color-lu-base'))).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(WHITE, token('color-pny-base'))).toBeGreaterThanOrEqual(4.5)
   })
 })
 
@@ -268,10 +268,10 @@ describe('keine Hex-Flaeche ohne Modus mehr', () => {
 
   it('die neuen Flaechen sind Tokens, keine zweiten Literale', () => {
     // Since the pop-up redesign the three take the shared sheet recipes,
-    // which bring both themes along (index.css, .lu-elevated / .lu-dialog).
-    expect(PROVIDER_DROPDOWN).toContain('lu-elevated')
-    expect(BADGE).toContain('lu-elevated')
-    expect(QR_MODAL).toContain('lu-dialog')
+    // which bring both themes along (index.css, .pny-elevated / .pny-dialog).
+    expect(PROVIDER_DROPDOWN).toContain('pny-elevated')
+    expect(BADGE).toContain('pny-elevated')
+    expect(QR_MODAL).toContain('pny-dialog')
   })
 })
 

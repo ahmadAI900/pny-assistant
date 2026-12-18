@@ -13,7 +13,7 @@
 //! (WebView2, App Nap). An event from Rust still reaches its listener.
 //!
 //! David's decisions of 14.11.2026, which shape this file:
-//!  - A watcher lives as long as LU runs. Quitting LU ends every watcher; no
+//!  - A watcher lives as long as PNY runs. Quitting PNY ends every watcher; no
 //!    autostart, nothing is caught up after a restart. The list is written to
 //!    disk only so the next start can say, once, which watchers ended with
 //!    the last quit (`Hint`).
@@ -143,7 +143,7 @@ pub(crate) struct Watcher {
     pub runs: Vec<RunRecord>,
 }
 
-/// One line in the list after a start: a watcher that ended when LU quit.
+/// One line in the list after a start: a watcher that ended when PNY quit.
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub(crate) struct Hint {
     pub id: String,
@@ -453,7 +453,7 @@ mod nap {
     pub(super) fn begin() -> Option<Token> {
         unsafe {
             let info: Retained<AnyObject> = msg_send![class!(NSProcessInfo), processInfo];
-            let reason = NSString::from_str("LU watchers wait for their time");
+            let reason = NSString::from_str("PNY watchers wait for their time");
             let token: Option<Retained<AnyObject>> = msg_send![&*info, beginActivityWithOptions: OPTIONS, reason: &*reason];
             token.map(Token)
         }
@@ -857,7 +857,7 @@ mod tests {
         if let Some(home) = dirs::home_dir() {
             assert!(check_folder(&home.to_string_lossy()).is_err());
         }
-        let tmp = std::env::temp_dir().join(format!("lu-watchers-folder-{}", std::process::id()));
+        let tmp = std::env::temp_dir().join(format!("pny-watchers-folder-{}", std::process::id()));
         std::fs::create_dir_all(&tmp).unwrap();
         assert!(check_folder(&tmp.to_string_lossy()).is_ok());
         let _ = std::fs::remove_dir_all(&tmp);

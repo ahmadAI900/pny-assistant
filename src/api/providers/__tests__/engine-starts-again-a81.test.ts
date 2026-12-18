@@ -1,7 +1,7 @@
 /**
  * A81 (Discord, 25.11.2026): "The LU Engine is not answering on
  * 127.0.0.1:8127" and nothing more. The engine is checked right before a
- * send; when it goes away after that check, LU now starts it again once and
+ * send; when it goes away after that check, PNY now starts it again once and
  * sends the same request. A second failure, or someone else's server, keeps
  * the plain message.
  *
@@ -74,7 +74,7 @@ describe('A81: the engine went away between the check and the send', () => {
     await expect(read(provider(true))).rejects.toThrow('out of memory')
   })
 
-  it('NEGATIVE CONTROL: someone else\'s server is not started by LU', async () => {
+  it('NEGATIVE CONTROL: someone else\'s server is not started by PNY', async () => {
     transport.fetch.mockRejectedValue(new Error(DEAD))
     await expect(read(provider(false))).rejects.toThrow()
     expect(engine.ensure).not.toHaveBeenCalled()

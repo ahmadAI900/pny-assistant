@@ -12,11 +12,11 @@ import { mockModelsAnswer } from './support/chat-catalogue'
  * colour, because it is a note and not a mark. A model without the field
  * carries nothing, and nothing of it appears at or above the chat input.
  *
- * Run: CI=1 LU_E2E_PORT=5601 npx playwright test e2e/cloud-model-picker-limited-capacity.spec.ts
- * Pictures, light and dark: add LU_E2E_SHOT_DIR=/path/to/folder
+ * Run: CI=1 PNY_E2E_PORT=5601 npx playwright test e2e/cloud-model-picker-limited-capacity.spec.ts
+ * Pictures, light and dark: add PNY_E2E_SHOT_DIR=/path/to/folder
  */
 
-const OUT = process.env.LU_E2E_SHOT_DIR
+const OUT = process.env.PNY_E2E_SHOT_DIR
 const OPTS: TauriMockOptions = {
   assistantReply: DEFAULT_ASSISTANT_REPLY,
   modelName: DEFAULT_MODEL_NAME,
@@ -75,17 +75,17 @@ for (const theme of ['dark', 'light'] as const) {
 
       const look = await mine.evaluate((el) => {
         const s = getComputedStyle(el)
-        const sheet = getComputedStyle(el.closest('.lu-picker')!)
-        const name = el.closest('.lu-picker-row')!.querySelector('.lu-picker-name')!.getBoundingClientRect()
+        const sheet = getComputedStyle(el.closest('.pny-picker')!)
+        const name = el.closest('.pny-picker-row')!.querySelector('.pny-picker-name')!.getBoundingClientRect()
         const r = el.getBoundingClientRect()
-        const rowBox = el.closest('.lu-picker-row')!.getBoundingClientRect()
+        const rowBox = el.closest('.pny-picker-row')!.getBoundingClientRect()
         return {
           border: s.borderTopWidth + s.borderRightWidth + s.borderBottomWidth + s.borderLeftWidth,
           background: s.backgroundColor,
           color: s.color,
           muted: sheet.getPropertyValue('--pk-t3').trim(),
           size: parseFloat(s.fontSize),
-          nameSize: parseFloat(getComputedStyle(el.closest('.lu-picker-row')!.querySelector('.lu-picker-name')!).fontSize),
+          nameSize: parseFloat(getComputedStyle(el.closest('.pny-picker-row')!.querySelector('.pny-picker-name')!).fontSize),
           behindOrUnder: r.left >= name.right - 1 || r.top >= name.bottom - 1,
           insideRow: r.left >= rowBox.left && r.right <= rowBox.right && r.top >= rowBox.top && r.bottom <= rowBox.bottom,
           cut: el.scrollWidth > el.clientWidth + 1,
@@ -135,7 +135,7 @@ test('in a small window neither the name nor the note is cut', async ({ page }) 
   const row = menu(page).getByRole('option').filter({ hasText: LIMITED[1] }).first()
   await row.scrollIntoViewIfNeeded()
   const m = await row.evaluate((el) => {
-    const name = el.querySelector<HTMLElement>('.lu-picker-name')!
+    const name = el.querySelector<HTMLElement>('.pny-picker-name')!
     const quiet = el.querySelector<HTMLElement>('[data-note="limited-capacity"]')!
     const box = el.getBoundingClientRect()
     const q = quiet.getBoundingClientRect()

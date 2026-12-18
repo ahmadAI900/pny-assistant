@@ -2,7 +2,7 @@
  * Thought-only empty-reply fix (live find 2026-06-11, the owner: "siehst du
  * überhaupt das die ganze zeit keine antwort kommt?").
  *
- * Root cause chain, proven by replaying LU's exact /api/chat body: the memory
+ * Root cause chain, proven by replaying PNY's exact /api/chat body: the memory
  * system injected remembered TOOL RESULTS ("web_search result: web_search({…})
  * → …") into a PLAIN chat's system prompt. gemma4 read them as worked
  * examples, spent the whole turn in its native thinking channel deciding to

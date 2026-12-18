@@ -72,7 +72,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
   const [comfyReady, setComfyReady] = useState(false)
   // Bug #3 (a user v2.4.3): multi-install disambiguation. When
   // `detect_all_comfyui_installs` returns more than one hit the user picks
-  // explicitly instead of LU auto-picking the first scan match. Picking
+  // explicitly instead of PNY auto-picking the first scan match. Picking
   // the wrong install caused "ComfyUI loaded endlessly" because their
   // manual install's `python_embeded` was incompatible with our default
   // System-Python launcher.
@@ -92,7 +92,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
   // Auto-detect ComfyUI when entering the comfyui step. We mark the install
   // as "ready" (=> Continue button) only when both `found` AND `complete`
   // are true. A `found && !complete` carcass (P14) keeps the install option
-  // visible so the user can re-trigger and let LU rebuild torch/deps.
+  // visible so the user can re-trigger and let PNY rebuild torch/deps.
   useEffect(() => {
     // Belt-and-suspenders: nextStepAfterBackends() already routes macOS
     // straight past this step, so `step` should never actually be 'comfyui'
@@ -108,7 +108,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
       // kein Render-Zustand, und liegt deshalb in einer Ref.
       comfyAutoDetectStarted.current = true
       // First: enumerate ALL installs (Bug #3). When >1 we show a picker
-      // BEFORE auto-picking — preventing the a user trap where LU
+      // BEFORE auto-picking — preventing the a user trap where PNY
       // detected their manual install while they wanted the empty placeholder
       // path. `find_comfyui` is the auto-pick fallback for the single-install
       // case, which keeps the existing happy-path behaviour intact.
@@ -134,7 +134,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
               await backendCall('set_comfyui_path', { path: only.path })
             } catch (e) {
               comfyDo({ type: 'warn', error: withDetail(
-                `LU found ComfyUI at ${only.path} but could not save that location. Starting it may not work; set the path by hand below.`,
+                `PNY found ComfyUI at ${only.path} but could not save that location. Starting it may not work; set the path by hand below.`,
                 e,
               ) })
             }
@@ -194,7 +194,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
       await backendCall('set_comfyui_path', { path: choice.path })
     } catch (e) {
       comfyDo({ type: 'warn', error: withDetail(
-        `Could not switch ComfyUI to ${choice.path}. LU will keep using the location it had — try the pick again, or enter the path by hand below.`,
+        `Could not switch ComfyUI to ${choice.path}. PNY will keep using the location it had — try the pick again, or enter the path by hand below.`,
         e,
       ) })
       return
@@ -285,7 +285,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
             clearInterval(poll)
             comfyDo({ type: 'ready' })
             setComfyReady(true)
-            // C80: a separate install is now the one LU uses.
+            // C80: a separate install is now the one PNY uses.
             if (installPath) setComfyFound({ found: true, complete: true, path: installPath })
             // Auto-start ComfyUI.
             //
@@ -328,8 +328,8 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
           diesem Schritt geht, auf der Leiterstufe ICON_LG (20px, siehe
           ui/icon-size.ts) in einer weichen Akzentflaeche — dieselbe
           Behandlung, die `Loader2` zwei Zeilen weiter unten bekommt. */}
-      <div className="mx-auto w-9 h-9 rounded-full bg-lu-accent-soft flex items-center justify-center">
-        <ImageIcon size={ICON_LG} className="text-lu-accent" />
+      <div className="mx-auto w-9 h-9 rounded-full bg-pny-accent-soft flex items-center justify-center">
+        <ImageIcon size={ICON_LG} className="text-pny-accent" />
       </div>
       <h2 className="text-base font-semibold">Image & Video Generation</h2>
       <p className={`text-[0.7rem] ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
@@ -345,7 +345,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
       )}
 
       {/* Bug #3: multi-install picker. When the scan found more than
-          one ComfyUI directory, LU asks the user explicitly rather
+          one ComfyUI directory, PNY asks the user explicitly rather
           than guessing. Each option shows whether it's complete and
           whether it ships its own python_embeded — both matter for
           start_comfyui's launcher decision. */}
@@ -361,7 +361,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
               Multiple ComfyUI installs detected
             </p>
             <Hinweis>
-              Pick the one you want LU to use. We'll remember your choice, and you can change it later in Settings → ComfyUI.
+              Pick the one you want PNY to use. We'll remember your choice, and you can change it later in Settings → ComfyUI.
             </Hinweis>
           </div>
           <div className="space-y-1.5 max-h-44 overflow-y-auto">
@@ -445,7 +445,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
           )}
           <button
             onClick={() => void startComfyInstall()}
-            className="lu-primary w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[0.7rem] transition-all"
+            className="pny-primary w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[0.7rem] transition-all"
           >
             <Download size={14} /> Install ComfyUI (Recommended)
           </button>
@@ -583,7 +583,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
                     await backendCall('cancel_comfyui_install')
                   } catch (e) {
                     comfyDo({ type: 'warn', error: withDetail(
-                      'The install could not be cancelled and is still running. Try Cancel once more; if it keeps going, closing LU stops the download.',
+                      'The install could not be cancelled and is still running. Try Cancel once more; if it keeps going, closing PNY stops the download.',
                       e,
                     ) })
                   }
@@ -594,7 +594,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
                 // primaer noch sekundaer, sondern ein Einzelstueck mit einer
                 // Trefferflaeche von rund elf Pixeln Hoehe.
                 //
-                // Er traegt jetzt `.lu-control` aus index.css, das neutrale
+                // Er traegt jetzt `.pny-control` aus index.css, das neutrale
                 // Rezept des Hauses, mit `data-active` fuer den sichtbaren
                 // Behaelter. Das ist keine Erfindung fuer diesen Knopf,
                 // sondern GENAU die Entscheidung, die dieses Haus fuer Stop
@@ -607,7 +607,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
                 // Fehlerfarbe, und er bekommt nebenbei die 26px des Hauses
                 // statt seiner elf.
                 data-active="true"
-                className="lu-control"
+                className="pny-control"
                 title="Cancel ComfyUI install"
               >
                 Cancel

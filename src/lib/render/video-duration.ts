@@ -1,4 +1,4 @@
-// Supported and priced LU clip lengths. Provider schemas checked 2026-09-19.
+// Supported and priced PNY clip lengths. Provider schemas checked 2026-09-19.
 // Kept byte-identical between API and worker by a contract test.
 import durations from './video-durations.json'
 import { cloudModelById } from '../../stores/cloudCatalogStore'
@@ -56,8 +56,8 @@ export function bookedVideoSeconds(model: string, params: Record<string, unknown
   const allowed = effectiveVideoDurations(model)
   const invalid = () => new Error(
     allowed.length
-      ? `This model supports ${allowed.join(', ')} seconds in LU. Select a supported length before generating.`
-      : 'LU could not load the supported lengths of this model. Try again in a moment.',
+      ? `This model supports ${allowed.join(', ')} seconds in PNY. Select a supported length before generating.`
+      : 'PNY could not load the supported lengths of this model. Try again in a moment.',
   )
   let seconds = 5
   if (params.frames !== undefined || params.fps !== undefined) {

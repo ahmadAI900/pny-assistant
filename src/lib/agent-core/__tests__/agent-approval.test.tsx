@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * LU's approval guard (314): the window's half. Rust issues the approval
+ * PNY's approval guard (314): the window's half. Rust issues the approval
  * (src-tauri/src/agent_approval.rs, its own cargo tests); this proves that the
  * window asks for it, answers an `ask` only with a person's yes, sends nothing
  * new with the guard off, and that the gates know in advance what Rust says.
@@ -343,7 +343,7 @@ describe('the policy mirror', () => {
   // Second Linux run 27.11.2026: without zenity Rust cannot ask. The level
   // sprang back and nothing on the page said why.
   it('a change Rust cannot ask about springs back and the settings row says why, until the next one it takes', async () => {
-    const why = 'LU asks this in a system window, and on Linux that window needs the program zenity, which is not installed here. Nothing was changed.'
+    const why = 'PNY asks this in a system window, and on Linux that window needs the program zenity, which is not installed here. Nothing was changed.'
     backend.backendCall.mockImplementation(async (cmd: string, args?: { policy?: ApprovalPolicy }) => {
       if (cmd === 'agent_approval_status') return { mode: 'on', policy: policy() }
       if (cmd === 'agent_approval_set_policy') {

@@ -1,5 +1,5 @@
 /**
- * Packages that a dependency imports and that LU must not ship.
+ * Packages that a dependency imports and that PNY must not ship.
  *
  * One list for the build and the dev server (`vite.config.ts`) and for the
  * unit tests (`vitest.config.ts`), so what is tested is what is built. Each

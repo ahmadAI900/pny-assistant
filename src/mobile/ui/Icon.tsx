@@ -9,7 +9,7 @@ export function Icon({ icon: Glyph, small, className }: { icon: IconType; small?
 }
 
 /**
- * The LU monogram. The file is the one the desktop uses (public/LU-monogram.svg),
+ * The PNY monogram. The file is the one the desktop uses (public/PNY-monogram.svg),
  * drawn through a mask so it takes the text colour in both themes.
  *
  * The mark stands alone: no screen writes the name of the product as a line of its own under it
@@ -29,8 +29,8 @@ export function Monogram({ size = 18, className, label }: { size?: number; class
         width: size,
         height: size,
         backgroundColor: 'currentColor',
-        WebkitMask: 'url(/LU-monogram.svg) center / contain no-repeat',
-        mask: 'url(/LU-monogram.svg) center / contain no-repeat',
+        WebkitMask: 'url(/PNY-monogram.svg) center / contain no-repeat',
+        mask: 'url(/PNY-monogram.svg) center / contain no-repeat',
       }}
     />
   )

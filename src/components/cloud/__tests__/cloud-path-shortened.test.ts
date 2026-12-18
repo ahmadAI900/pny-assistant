@@ -100,7 +100,7 @@ describe('the in-app login survives wherever the sales panel leads', () => {
     // Kommentar von `CloudHero` traegt einen Gedankenstrich aus der Zeit, als
     // die noch erlaubt waren, und der faellt sonst dem Panel zur Last.
     const start = gate.indexOf('function CloudSalesPanel(')
-    const end = gate.indexOf('/** The LU monogram')
+    const end = gate.indexOf('/** The PNY monogram')
     expect(start, 'sales panel not found').toBeGreaterThan(-1)
     expect(end, 'the monogram comment no longer follows the panel').toBeGreaterThan(start)
     const panel = gate.slice(start, end)
@@ -127,7 +127,7 @@ describe('the in-app login survives wherever the sales panel leads', () => {
  * `e2e/cloud-sales-panel.spec.ts` im laufenden Programm.
  */
 describe('the sales panel argues before it asks for a login', () => {
-  const panel = gate.slice(gate.indexOf('function CloudSalesPanel('), gate.indexOf('/** The LU monogram'))
+  const panel = gate.slice(gate.indexOf('function CloudSalesPanel('), gate.indexOf('/** The PNY monogram'))
   /** JSX bricht einen Satz ueber mehrere Zeilen um; der Leser sieht trotzdem
    *  einen Satz. Geprueft wird deshalb gegen den geglaetteten Quelltext, sonst
    *  misst der Waechter die Einrueckung statt den Wortlaut. */

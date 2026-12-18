@@ -44,7 +44,7 @@ function App() {
       // So does the idle unload of the LU Engine (lib/engine-idle-unload.ts).
       void import('./lib/engine-idle-unload').then(({ startEngineIdleUnloadSync }) => startEngineIdleUnloadSync())
 
-      // 314: LU's approval guard keeps the terminal level and the rules in Rust
+      // 314: PNY's approval guard keeps the terminal level and the rules in Rust
       // while it is on (lib/agent-core/agent-approval-sync.ts).
       void import('./lib/agent-core/agent-approval-sync').then(({ startApprovalGuardSync }) => startApprovalGuardSync()).catch(() => {})
 
@@ -57,8 +57,8 @@ function App() {
       // And whether the phone may share the date and time (A39, lib/clock-share-remote.ts).
       void import('./lib/clock-share-remote').then(({ startRemoteShareClockSync }) => startRemoteShareClockSync())
 
-      // The Local API comes up with LU when the user switched that on, so a
-      // server that starts LU with its session keeps the API after a reboot.
+      // The Local API comes up with PNY when the user switched that on, so a
+      // server that starts PNY with its session keeps the API after a reboot.
       void import('./stores/localApiStore').then(({ startLocalApiAtLaunch }) => startLocalApiAtLaunch()).catch(() => {})
       // Create over the desktop: a paired phone's jobs arrive as an event and
       // run in this window (lib/remote-create-runner.ts).
@@ -77,7 +77,7 @@ function App() {
       // TEST-LOGIN: test builds only. Vite replaces the constant, so in every
       // other bundle this branch and lib/test-login are gone
       // (scripts/check-no-test-login.sh).
-      if (import.meta.env.VITE_LU_TEST_LOGIN === '1') {
+      if (import.meta.env.VITE_PNY_TEST_LOGIN === '1') {
         void import('./lib/test-login').then(({ runTestLogin }) => runTestLogin()).catch(() => {})
       }
     }

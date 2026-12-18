@@ -98,7 +98,7 @@ const SELF = 'src/mobile/__tests__/keine-maschinenpfade.test.ts'
 
 describe('the rules', () => {
   it('a home folder with a real name is found on every system, a made-up one is not', () => {
-    expect(machineUsers(join('cd "/Users', '/jane/Desktop/LU"'))).toEqual(['jane'])
+    expect(machineUsers(join('cd "/Users', '/jane/Desktop/PNY"'))).toEqual(['jane'])
     expect(machineUsers(join('/home', '/build-07/repo and C:\\Users', '\\Jane\\repo'))).toEqual(['build-07', 'Jane'])
     expect(machineUsers(join('C:\\\\Users', '\\\\jane\\\\x'))).toEqual(['jane'])
     expect(machineUsers('/Users/dev/projects and /Users/me/repo and /home/you and C:\\Users\\<user>\\.ssh')).toEqual([])

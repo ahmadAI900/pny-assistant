@@ -4,7 +4,7 @@
  *
  * Apple's rule 4.8 asks for it wherever a sign in through a third party is
  * offered, and David decided on 10.10.2026 that Google and GitHub stay in
- * the App Store build. The sheet is the one of the system (plugin lu-native,
+ * the App Store build. The sheet is the one of the system (plugin pny-native,
  * AppleSignIn.swift); here the plugin is played, and so is the account
  * server. What is held:
  *
@@ -80,7 +80,7 @@ interface PlayedCredential {
  */
 function playedSheet(extra: Partial<PlayedCredential> = {}) {
   return vi.fn(async (nonce: string): Promise<PlayedCredential | null> => ({
-    identityToken: `${b64url({ alg: 'RS256' })}.${b64url({ iss: 'https://appleid.apple.com', aud: 'com.purpledoubled.lu', nonce: sha256(nonce) })}.sig`,
+    identityToken: `${b64url({ alg: 'RS256' })}.${b64url({ iss: 'https://appleid.apple.com', aud: 'com.purpledoubled.pny', nonce: sha256(nonce) })}.sig`,
     ...extra,
   }))
 }
@@ -282,7 +282,7 @@ describe('signed in', () => {
     expect(useCloudAuthStore.getState().status).toBe('signed-in')
     expect(screen.queryByTestId('m-account-error')).toBeNull()
     // No link is waited for afterwards.
-    expect(localStorage.getItem('lu-oauth-expected-until')).toBeNull()
+    expect(localStorage.getItem('pny-oauth-expected-until')).toBeNull()
   })
 
   it('the token is kept nowhere on the page side', async () => {
@@ -414,7 +414,7 @@ describe('failed', () => {
 
   it.each([
     ['the provider is not set up at the account server', { name: 'AuthApiError', status: 400, code: 'provider_disabled', message: 'Provider (issuer "https://appleid.apple.com") is not enabled' }, 'errApple'],
-    ['the app is not known to the account server', { name: 'AuthApiError', status: 400, message: 'Unacceptable audience in id_token: [com.purpledoubled.lu]' }, 'errApple'],
+    ['the app is not known to the account server', { name: 'AuthApiError', status: 400, message: 'Unacceptable audience in id_token: [com.purpledoubled.pny]' }, 'errApple'],
     ['no network on the way to the account server', { name: 'AuthRetryableFetchError', status: 0, message: 'Failed to fetch' }, 'errOffline'],
     ['too many tries', { name: 'AuthApiError', status: 429, code: 'over_request_rate_limit', message: 'rate limit' }, 'errTooMany'],
     ['the account server is down', { name: 'AuthApiError', status: 503, message: 'upstream' }, 'errServer'],
@@ -456,11 +456,11 @@ describe('the scope of "Sign in with Apple" (round 16)', () => {
   const read = (...parts: string[]) => readFileSync(join(__dirname, '..', '..', '..', '..', '..', ...parts), 'utf8')
 
   it('asks Apple for the address only, and no layer carries a name', () => {
-    const swift = read('src-tauri', 'plugins', 'lu-native', 'ios', 'Sources', 'AppleSignIn.swift')
+    const swift = read('src-tauri', 'plugins', 'pny-native', 'ios', 'Sources', 'AppleSignIn.swift')
     expect(swift).toContain('request.requestedScopes = [.email]')
     expect(swift).not.toMatch(/\.fullName|givenName|familyName/)
-    expect(read('src-tauri', 'plugins', 'lu-native', 'ios', 'Sources', 'AppleSignInRule.swift')).not.toMatch(/fullName|givenName|familyName/)
-    const bridge = read('src', 'lib', 'lu-native.ts')
+    expect(read('src-tauri', 'plugins', 'pny-native', 'ios', 'Sources', 'AppleSignInRule.swift')).not.toMatch(/fullName|givenName|familyName/)
+    const bridge = read('src', 'lib', 'pny-native.ts')
     const apple = bridge.slice(bridge.indexOf('export interface AppleSignInAnswer'), bridge.indexOf('export const appleSignIn') + 900)
     // The token, and since round 32 the one-time code for deleting the account. Field by field, nothing else is passed on.
     expect(apple).toContain('const result: AppleSignInAnswer = { identityToken: answer.identityToken }')

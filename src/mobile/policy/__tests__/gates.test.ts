@@ -143,13 +143,13 @@ describe('closed pages and sheets', () => {
     expect(routes()).toEqual(['/settings'])
   })
 
-  it('lu://remote is taken and has no effect: no offer is kept, one neutral notice is said', () => {
+  it('pny://remote is taken and has no effect: no offer is kept, one neutral notice is said', () => {
     const say = vi.fn()
     setLinkUnavailableNotice(say)
     setStorePresetForTests('appstore')
     // The shell is drawn: the notice is said at once (before that it waits, nav/__tests__/deeplink-unavailable.test.ts).
     linkNoticesReady()
-    expect(receiveDeepLink('lu://remote?address=192.168.0.12%3A8080')).toBe(true)
+    expect(receiveDeepLink('pny://remote?address=192.168.0.12%3A8080')).toBe(true)
     expect(useLinkOfferStore.getState().stored).toBeNull()
     expect(currentLinkOffer()).toBeNull()
     expect(say).toHaveBeenCalledTimes(1)
@@ -284,7 +284,7 @@ describe('saved providers, notes and pickers', () => {
     expect(
       foreignProvidersOn({
         openai: { enabled: true },
-        'lu-cloud': { enabled: true },
+        'pny-cloud': { enabled: true },
         openrouter: { enabled: true },
         anthropic: { enabled: false },
         'custom-1': { enabled: true },

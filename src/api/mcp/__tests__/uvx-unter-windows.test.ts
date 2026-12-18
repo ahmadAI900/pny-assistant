@@ -5,7 +5,7 @@
  * Zwei Fehler steckten darin. Der Startweg probierte nach `uvx` den Namen
  * `uvx.cmd`, den `shell:allow-spawn` nicht kannte. Und weil nur der LETZTE
  * Fehlversuch geworfen wurde, sah der Nutzer diese Bereichsablehnung statt des
- * echten Grundes: uvx wurde unter dem PATH, mit dem LU lief, nicht gefunden.
+ * echten Grundes: uvx wurde unter dem PATH, mit dem PNY lief, nicht gefunden.
  *
  * uv liefert unter Windows `uvx.exe` (docs.astral.sh/uv, Installation:
  * `rm $HOME\.local\bin\uvx.exe`), nie ein `.cmd`. Der blanke Name genuegt also,

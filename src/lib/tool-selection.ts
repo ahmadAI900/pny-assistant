@@ -93,7 +93,7 @@ export const SETTINGS_KEYWORDS = [
   'gpu layers', 'flash attention', 'kv cache', 'download limit', 'repo map', 'review mode', 'architect mode',
 ]
 
-/** True when a chat message is about LU's own settings. */
+/** True when a chat message is about PNY's own settings. */
 export function asksAboutSettings(userMessage: string): boolean {
   const msg = (userMessage || '').toLowerCase()
   return SETTINGS_KEYWORDS.some((k) => msg.includes(k))
@@ -213,7 +213,7 @@ const TOOL_GROUPS: ToolGroup[] = [
     tools: ['web_research', 'web_fetch'],
   },
   {
-    // P-L (3.1.0): the LU browser, only when the user asks for a browser.
+    // P-L (3.1.0): the PNY browser, only when the user asks for a browser.
     keywords: ['browser', 'im browser', 'in the browser', 'browse', 'browsing', 'open the page', 'oeffne die seite', 'zeig mir die seite', 'show me the page', 'website', 'web page', 'webpage', 'webseite'],
     tools: ['browser_open', 'browser_scroll', 'browser_click_link', 'browser_click', 'browser_type', 'browser_submit'],
   },

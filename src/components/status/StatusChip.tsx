@@ -28,14 +28,14 @@ export function StatusChip({ kind, word, detail, seconds }: StatusChipProps) {
     <span className="inline-flex w-fit items-center gap-2 border border-transparent pl-1 pr-2.5 py-0.5">
       <StatusGlyph kind={kind} />
       {/* The font's capitals sit a good pixel above the middle of their line box; the small offsets put word and clock on the mark's centre line. */}
-      <span className="lu-tool-shimmer t-control relative top-[1.5px] min-w-[4.3rem] whitespace-nowrap">{word}</span>
+      <span className="pny-tool-shimmer t-control relative top-[1.5px] min-w-[4.3rem] whitespace-nowrap">{word}</span>
       {detail && (
-        <span aria-hidden="true" className="lu-hud-num t-micro relative top-px text-gray-500 dark:text-gray-500">
+        <span aria-hidden="true" className="pny-hud-num t-micro relative top-px text-gray-500 dark:text-gray-500">
           {detail}
         </span>
       )}
       {seconds != null && seconds >= 1 && (
-        <span aria-hidden="true" className="lu-hud-num t-micro relative top-px text-gray-500 dark:text-gray-500">
+        <span aria-hidden="true" className="pny-hud-num t-micro relative top-px text-gray-500 dark:text-gray-500">
           {formatElapsed(seconds)}
         </span>
       )}

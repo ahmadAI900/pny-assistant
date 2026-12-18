@@ -3,12 +3,12 @@ import { Rec, HOWTO_OUT } from './rec'
 
 // Where models go: Settings, AI Backends, Storage and the ComfyUI path.
 // Captions are the panel's own statements (components/settings/SettingsPage.tsx):
-//  - HfDownloadPathSetting: "LU downloads GGUFs here ... Leave it empty and LU
-//    uses its own folder", the placeholder "LU's own folder: <path>"
+//  - HfDownloadPathSetting: "PNY downloads GGUFs here ... Leave it empty and PNY
+//    uses its own folder", the placeholder "PNY's own folder: <path>"
 //    (lib/model-storage-rows.ts), "Browse…" (pick_folder) and "Reset" (empties
 //    the setting, nothing else).
-//  - ImportLocalModels: "Scan for local models", "Link them into LU without
-//    downloading or copying anything." The link is a hard link into the LU
+//  - ImportLocalModels: "Scan for local models", "Link them into PNY without
+//    downloading or copying anything." The link is a hard link into the PNY
 //    Engine folder and needs both on one drive (src-tauri engine.rs
 //    import_model_file and its error text), which is why the folder is reset
 //    before the import here.
@@ -17,10 +17,10 @@ import { Rec, HOWTO_OUT } from './rec'
 //
 // FIXTURES (said in the report too), all in one initScript that wraps
 // __TAURI_INTERNALS__.invoke:
-//  - pick_folder answers D:\LU-Models: the system folder dialog cannot be
+//  - pick_folder answers D:\PNY-Models: the system folder dialog cannot be
 //    shown in the rig. The path is an example.
 //  - list_bundled_models adds the `dirs` the real scan reports (the rig sends
-//    none), so the empty field can name LU's own folder. Folder path is the
+//    none), so the empty field can name PNY's own folder. Folder path is the
 //    Windows default shape with an example user name.
 //  - list_importable_models answers two example models, one per source, in
 //    the stores the real scan reads (.ollama/models, .lmstudio/models).
@@ -29,14 +29,14 @@ import { Rec, HOWTO_OUT } from './rec'
 //  - runtime_folder_status (the "Voice and Python folder" row that 3.0.7 adds
 //    to Storage) answers what runtime_folder.rs reports on a machine
 //    where none of the three is installed yet: no folder chosen, the default
-//    data folder, and the voice engine, LU's own Python and the read-aloud
+//    data folder, and the voice engine, PNY's own Python and the read-aloud
 //    voices each "Not installed". Without it the rig never answers and the
 //    row would stand at "Looking for what is installed…". The user name in
 //    the paths is an example.
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
 
 test('storage', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   // Scrolls the settings page so the element sits in the middle of the window.
   const center = (l: Locator) => l.evaluate((el) => el.scrollIntoView({ block: 'center' }))
@@ -46,9 +46,9 @@ test('storage', async ({ page }) => {
       type Bridge = { invoke: (cmd: string, args: { extraDirs?: string[] } | undefined) => Promise<unknown> }
       const bridge = (window as unknown as { __TAURI_INTERNALS__: Bridge }).__TAURI_INTERNALS__
       const invoke = bridge.invoke
-      const own = 'C:\\Users\\demo\\AppData\\Roaming\\Locally Uncensored\\models'
+      const own = 'C:\\Users\\demo\\AppData\\Roaming\\PNY Assistant\\models'
       bridge.invoke = async (cmd, args) => {
-        if (cmd === 'pick_folder') return 'D:\\LU-Models'
+        if (cmd === 'pick_folder') return 'D:\\PNY-Models'
         if (cmd === 'list_bundled_models') {
           const res = (await invoke(cmd, args)) as Record<string, unknown>
           const extra = (args?.extraDirs ?? []).map((path) => ({ path, status: 'ok' }))
@@ -64,8 +64,8 @@ test('storage', async ({ page }) => {
         }
         if (cmd === 'import_local_model') return { path: own + '\\llama3.1-8b.gguf' }
         if (cmd === 'runtime_folder_status') {
-          const data = 'C:\\Users\\demo\\AppData\\Local\\lu-labs'
-          const appData = 'C:\\Users\\demo\\AppData\\Roaming\\com.purpledoubled.locally-uncensored'
+          const data = 'C:\\Users\\demo\\AppData\\Local\\pny-labs'
+          const appData = 'C:\\Users\\demo\\AppData\\Roaming\\com.purpledoubled.pny-assistant'
           const none = (kind: string, path: string) => ({ kind, path, installed: false, atTarget: true, bytes: 0 })
           return {
             chosen: null, defaultFolder: data, moving: false,
@@ -86,20 +86,20 @@ test('storage', async ({ page }) => {
   const storage = page.getByRole('button', { name: /Storage/ }).first()
   if ((await storage.getAttribute('aria-expanded')) === 'false') await storage.click()
   const folder = page.getByLabel('LU Engine folder')
-  await expect(folder).toHaveAttribute('placeholder', /LU's own folder: C:/)
+  await expect(folder).toHaveAttribute('placeholder', /PNY's own folder: C:/)
   await page.mouse.move(1300, 700)
   await page.waitForTimeout(600)
 
   await rec.key()
-  rec.scene('The LU Engine folder is where chat models download. Empty means LU\'s own folder.')
+  rec.scene('The LU Engine folder is where chat models download. Empty means PNY\'s own folder.')
   await rec.cam(folder, 1.5)
   await rec.move(folder, { dur: 0.7, at: { fx: 0.4 } })
   rec.hold(1.5)
 
-  rec.scene('Browse… picks a folder on another drive. Reset goes back to LU\'s own folder.')
+  rec.scene('Browse… picks a folder on another drive. Reset goes back to PNY\'s own folder.')
   await rec.click(page.getByRole('button', { name: 'Browse…' }).first(), {
     dur: 0.6, after: 0.9,
-    until: () => expect(folder).toHaveValue('D:\\LU-Models'),
+    until: () => expect(folder).toHaveValue('D:\\PNY-Models'),
   })
   await rec.click(page.getByRole('button', { name: 'Reset', exact: true }).first(), {
     dur: 0.5, after: 0.5,

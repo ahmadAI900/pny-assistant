@@ -15,7 +15,7 @@
  * line was `main.py ... --cpu`.
  *
  * The one fact that carries this decision is `startedCpu` from
- * `get_comfy_gpu_status`: LU started THIS ComfyUI with `--cpu` itself, so it
+ * `get_comfy_gpu_status`: PNY started THIS ComfyUI with `--cpu` itself, so it
  * knows, rather than guesses, that no VRAM is in play. `mode` is deliberately
  * NOT part of the condition, see below.
  */
@@ -23,7 +23,7 @@ import type { ComfyGpuModeName } from './comfy-cpu-banner'
 
 /** The two facts `get_comfy_gpu_status` reports about the running ComfyUI. */
 export interface ComfyDeviceFacts {
-  /** LU itself started ComfyUI with `--cpu` this session. */
+  /** PNY itself started ComfyUI with `--cpu` this session. */
   startedCpu: boolean
   /** Settings, Hardware, ComfyUI GPU. `cpu` is the Force CPU entry. */
   mode: ComfyGpuModeName
@@ -33,13 +33,13 @@ export interface ComfyDeviceFacts {
  * True when this ComfyUI provably holds no VRAM, so freeing VRAM for it is
  * pointless work.
  *
- * Only a `--cpu` start LU performed itself counts. Two cases are deliberately
+ * Only a `--cpu` start PNY performed itself counts. Two cases are deliberately
  * left out, both of which would break the hand-off if they were let in:
  *
  *   - `mode === 'cpu'` on its own. A user who picks Force CPU and does NOT
  *     restart ComfyUI still has a ComfyUI on the card. Skipping the hand-off
  *     there brings back the OOM the mechanism exists to prevent.
- *   - a ComfyUI LU did not start (someone else's server on port 8188). LU
+ *   - a ComfyUI PNY did not start (someone else's server on port 8188). PNY
  *     cannot know what that one was started with, so it stays on the safe
  *     side and keeps handing VRAM over.
  *

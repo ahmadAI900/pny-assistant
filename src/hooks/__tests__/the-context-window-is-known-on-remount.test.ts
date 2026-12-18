@@ -26,7 +26,7 @@ vi.mock('../../lib/context-compaction', async (importOriginal) => {
 import { useActiveContextWindow } from '../useActiveContextWindow'
 import { useModelStore } from '../../stores/modelStore'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 
 beforeEach(() => {
   useModelStore.setState({ activeModel: MODEL })

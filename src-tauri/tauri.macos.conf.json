@@ -3,7 +3,7 @@
   "app": {
     "windows": [
       {
-        "title": "LU",
+        "title": "PNY",
         "width": 1280,
         "height": 800,
         "resizable": true,
@@ -20,9 +20,9 @@
   },
   "bundle": {
     "externalBin": [
-      "bin/lu-llama-server",
-      "bin/lu-llama-quantize",
-      "bin/lu-llama-cvector-generator"
+      "bin/pny-llama-server",
+      "bin/pny-llama-quantize",
+      "bin/pny-llama-cvector-generator"
     ],
     "macOS": {
       "minimumSystemVersion": "14.0"
@@ -32,7 +32,7 @@
     "deep-link": {
       "desktop": {
         "schemes": [
-          "locallyuncensored"
+          "pnyassistant"
         ]
       }
     }

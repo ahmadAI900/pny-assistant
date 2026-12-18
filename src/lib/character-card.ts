@@ -5,7 +5,7 @@
  * in. SillyTavern defined it: a JSON object, either on its own or base64
  * encoded inside a PNG text chunk (`chara` for v1/v2, `ccv3` for v3) so the
  * picture of the character IS the file. This module reads such a card into an
- * LU persona, builds the system prompt and the greeting a chat with it starts
+ * PNY persona, builds the system prompt and the greeting a chat with it starts
  * from, and writes the persona back out as a chara_card_v2 JSON.
  *
  * Deliberately NOT here: lorebooks (character_book), group role play, swipes
@@ -297,7 +297,7 @@ function exampleBlocks(mesExample: string): string[] {
  * so the user can still edit it like any other persona. Order as in
  * SillyTavern's default story string: system prompt (or the standard
  * sentence), description, personality, scenario, example dialogue. The
- * post history instructions close the prompt, since LU has no slot after the
+ * post history instructions close the prompt, since PNY has no slot after the
  * history; see the report of the change.
  */
 export function buildCardSystemPrompt(card: CharacterCard): string {
@@ -365,7 +365,7 @@ export function personaFromCard(parsed: ParsedCard, id: string, imageDataUrl?: s
 // ── Export ───────────────────────────────────────────────────────────────
 
 /** GH #181: the persona's reminder goes out as the card's depth prompt, so
- *  an edit in LU travels with the card. Without a reminder the card's own
+ *  an edit in PNY travels with the card. Without a reminder the card's own
  *  extensions go out as they came in. */
 function withDepthPrompt(
   extensions: Record<string, unknown>,

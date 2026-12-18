@@ -149,7 +149,7 @@ describe('Wan 2.2 i2v (two advanced samplers, image upload widget, V3 combos)', 
     expect(r.graph['15'].inputs).toEqual({ video: ['14', 0], filename_prefix: 'video/wan22_i2v', format: 'auto', codec: 'auto' })
   })
 
-  it('maps the source image and size for LU', () => {
+  it('maps the source image and size for PNY', () => {
     const map = autoDetectParameterMap(r.graph)
     expect(map.inputImage).toEqual({ nodeId: '9', inputKey: 'image' })
     expect(map.positivePrompt?.nodeId).toBe('7')
@@ -324,7 +324,7 @@ describe('subgraphs: the stock Z-Image Turbo template', () => {
     expect(uiGraphProblem(template('image_z_image_turbo.json'))).toBeNull()
   })
 
-  it('is an image workflow LU can drive: prompt, seed, size and model found inside', () => {
+  it('is an image workflow PNY can drive: prompt, seed, size and model found inside', () => {
     const t = parseImportedWorkflow('Z-Image Turbo', r.graph)
     expect(t.mode).toBe('image')
     expect(t.parameterMap.positivePrompt).toEqual({ nodeId: '57:27', inputKey: 'text' })

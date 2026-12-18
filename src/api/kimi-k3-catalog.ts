@@ -36,7 +36,7 @@
  *      Filter gguf. Nur Repos bekannter Quantisierer zaehlen, und nur Namen,
  *      die wirklich K3.1 Pro meinen (keine Highspeed-, Distill- oder
  *      Abliterated-Ableger). Ein Fremd-Repo mit passendem Namen bekommt so
- *      keinen Eintrag mit LU-Logo davor.
+ *      keinen Eintrag mit PNY-Logo davor.
  *   2. Die Modell-API muss eine Architektur nennen, die die Engine oeffnet
  *      (dasselbe Tor wie oben). Keine Architektur gemeldet: kein Eintrag.
  *   3. Die Tree-API liefert die echten Dateien und Groessen. Angeboten werden
@@ -285,7 +285,7 @@ export async function findKimiK31Entries(
 
 // ── Zwischenspeicher ────────────────────────────────────────────────────────
 
-export const KIMI_K31_CACHE_KEY = 'lu.kimiK31Weights.v1'
+export const KIMI_K31_CACHE_KEY = 'pny.kimiK31Weights.v1'
 const HIT_TTL_MS = 6 * 60 * 60 * 1000
 const MISS_TTL_MS = 30 * 60 * 1000
 

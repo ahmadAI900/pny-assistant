@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * The box, 03.10.2026: closing the Cloud sheet ("Not now", Escape, a click
- * beside it) switched "Show Cloud features in Local mode" off, and the LU
+ * beside it) switched "Show Cloud features in Local mode" off, and the PNY
  * Cloud group was gone from the model picker without a word. Closing is only
  * closing. The one control on the sheet that turns the setting off says so.
  */

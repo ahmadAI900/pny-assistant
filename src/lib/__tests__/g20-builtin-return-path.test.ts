@@ -26,7 +26,7 @@ describe('resetProvidersToDefaults hands the slot back to the Built-in Engine', 
       enabled: true, name: 'LM Studio', baseUrl: 'http://localhost:1234/v1', managed: false,
     })
     useProviderStore.getState().setProviderConfig('anthropic', { apiKey: 'obfuscated-key' })
-    useProviderStore.getState().setProviderConfig('lu-cloud', { enabled: true })
+    useProviderStore.getState().setProviderConfig('pny-cloud', { enabled: true })
   })
 
   it('restores the shipped Built-in slot', () => {
@@ -45,9 +45,9 @@ describe('resetProvidersToDefaults hands the slot back to the Built-in Engine', 
 
   it('NEGATIVE CONTROL: the LU Cloud account flag survives the reset', () => {
     useProviderStore.getState().resetProvidersToDefaults()
-    expect(useProviderStore.getState().providers['lu-cloud'].enabled).toBe(true)
+    expect(useProviderStore.getState().providers['pny-cloud'].enabled).toBe(true)
     // but its CONFIG is back to shipped values
-    expect(useProviderStore.getState().providers['lu-cloud'].isLocal).toBe(false)
+    expect(useProviderStore.getState().providers['pny-cloud'].isLocal).toBe(false)
   })
 })
 
@@ -78,7 +78,7 @@ describe('wiring and the second G20 leftover', () => {
 
   it('NEGATIVE CONTROL: the cloud-mode filter itself is untouched, only named', () => {
     expect(read('../../hooks/useModels.ts')).toContain(
-      "appMode === 'cloud' ? m.provider === 'lu-cloud' : m.provider !== 'lu-cloud'",
+      "appMode === 'cloud' ? m.provider === 'pny-cloud' : m.provider !== 'pny-cloud'",
     )
   })
 })

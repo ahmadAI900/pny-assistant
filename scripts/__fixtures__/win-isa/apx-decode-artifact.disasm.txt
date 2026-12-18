@@ -1,9 +1,9 @@
-Dump of file fixture: R7, the APX decode artifact (lu-301/bau/isa-guard-apx.md).
+Dump of file fixture: R7, the APX decode artifact (pny-301/bau/isa-guard-apx.md).
 Two hits, on purpose, because the rule has to be proved in both directions.
 
 Hit 1 is the exact line sidecar-windows.yml run 35640770023 (job 106469248703,
 release/3.0.1-prep) printed for mtmd.dll, address and operand text reproduced
-character for character from lu-301/bau/isa-guard-ci-auszug.txt. It addresses
+character for character from pny-301/bau/isa-guard-ci-auszug.txt. It addresses
 memory through r25, an Intel APX extended general purpose register that MSVC
 does not emit for x64, so these bytes are a jump table or constant pool inside
 .text that dumpbin swept over as if it were code. It must come out

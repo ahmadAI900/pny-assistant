@@ -1,6 +1,6 @@
 //! Windows Firewall and the Wi-Fi way to Remote.
 //!
-//! For a new LU exe Windows can file two "Block" rules (inbound, TCP and UDP)
+//! For a new PNY exe Windows can file two "Block" rules (inbound, TCP and UDP)
 //! without asking anybody: when its question was clicked away, after an
 //! update (new path, new signature), or by policy. Remote then listens on its
 //! port and every packet from the Wi-Fi is dropped; the phone only sees a
@@ -205,22 +205,22 @@ pub(crate) fn verdict(rules: &[FwRule], exe: &Path, profile: NetProfile, firewal
     }
 }
 
-/// The name of the rule LU puts in.
-pub(crate) const ALLOW_RULE_NAME: &str = "LU Remote (Wi-Fi)";
+/// The name of the rule PNY puts in.
+pub(crate) const ALLOW_RULE_NAME: &str = "PNY Remote (Wi-Fi)";
 
 /// A rule name or path that is safe inside double quotes on a cmd line.
 fn quotable(s: &str) -> bool {
     !s.is_empty() && !s.chars().any(|c| c == '"' || c == '%' || c.is_control())
 }
 
-/// The one command line the "Allow LU" button runs elevated: the block rules
-/// of exactly this exe switched off, LU's own allow rule put in anew for the
+/// The one command line the "Allow PNY" button runs elevated: the block rules
+/// of exactly this exe switched off, PNY's own allow rule put in anew for the
 /// current profile. Block rules whose names cannot be quoted safely are left
 /// as they are (the line says so by leaving them out).
 pub(crate) fn allow_command(exe: &Path, profile: NetProfile, block_rules: &[String]) -> Result<String, String> {
     let program = exe.to_string_lossy();
     if !quotable(&program) {
-        return Err("The path of LU cannot be written into a firewall rule.".to_string());
+        return Err("The path of PNY cannot be written into a firewall rule.".to_string());
     }
     let mut parts: Vec<String> = block_rules
         .iter()
@@ -390,7 +390,7 @@ pub(crate) fn check(lan_ip: Option<&str>) -> FirewallStatus {
     }
 }
 
-/// "Allow LU": one elevated command for this exe and the current profile.
+/// "Allow PNY": one elevated command for this exe and the current profile.
 /// Then looks again and answers what it sees now.
 pub(crate) fn allow(lan_ip: Option<&str>) -> Result<FirewallStatus, String> {
     #[cfg(windows)]
@@ -420,7 +420,7 @@ pub async fn remote_firewall_status(refresh: Option<bool>) -> Result<FirewallSta
     tokio::task::spawn_blocking(move || check(ip.as_deref())).await.map_err(|e| e.to_string())
 }
 
-/// The "Allow LU" button. Only from the window, only on a click.
+/// The "Allow PNY" button. Only from the window, only on a click.
 #[tauri::command]
 pub async fn remote_firewall_allow() -> Result<FirewallStatus, String> {
     let ip = crate::commands::lan_address::lan_ip().map(|ip| ip.to_string());
@@ -432,10 +432,10 @@ mod tests {
     use super::*;
     use std::path::PathBuf;
 
-    const EXE: &str = r"C:\Users\someone\AppData\Local\LU\lu.exe";
+    const EXE: &str = r"C:\Users\someone\AppData\Local\PNY\pny.exe";
 
     const ENGLISH: &str = r"
-Rule Name:                            Locally Uncensored
+Rule Name:                            PNY Assistant
 ----------------------------------------------------------------------
 Enabled:                              Yes
 Direction:                            In
@@ -447,19 +447,19 @@ Protocol:                             TCP
 LocalPort:                            Any
 RemotePort:                           Any
 Edge traversal:                       No
-Program:                              C:\Users\someone\AppData\Local\LU\lu.exe
+Program:                              C:\Users\someone\AppData\Local\PNY\pny.exe
 InterfaceTypes:                       Any
 Security:                             NotRequired
 Rule source:                          Local Setting
 Action:                               Block
 
-Rule Name:                            Locally Uncensored
+Rule Name:                            PNY Assistant
 ----------------------------------------------------------------------
 Enabled:                              Yes
 Direction:                            In
 Profiles:                             Private
 Protocol:                             UDP
-Program:                              C:\Users\someone\AppData\Local\LU\lu.exe
+Program:                              C:\Users\someone\AppData\Local\PNY\pny.exe
 Action:                               Block
 
 Rule Name:                            Core Networking - DHCP
@@ -483,7 +483,7 @@ Ok.
     // As netsh prints it on a German Windows, the umlauts in the console's
     // code page (here as a replacement character).
     const GERMAN: &str = "
-Regelname:                            Locally Uncensored
+Regelname:                            PNY Assistant
 ----------------------------------------------------------------------
 Aktiviert:                            Ja
 Richtung:                             Eingehend
@@ -495,13 +495,13 @@ Protokoll:                            TCP
 Lokaler Port:                         Beliebig
 Remoteport:                           Beliebig
 Edgeausnahme:                         Nein
-Programm:                             c:\\users\\someone\\appdata\\local\\lu\\LU.EXE
+Programm:                             c:\\users\\someone\\appdata\\local\\pny\\PNY.EXE
 Schnittstellentypen:                  Beliebig
 Sicherheit:                           NotRequired
 Regelquelle:                          Lokale Einstellung
 Aktion:                               Blockieren
 
-Regelname:                            LU Remote (Wi-Fi)
+Regelname:                            PNY Remote (Wi-Fi)
 ----------------------------------------------------------------------
 Aktiviert:                            Ja
 Richtung:                             Eingehend
@@ -516,7 +516,7 @@ OK.
         let rules = parse_netsh_rules(ENGLISH);
         assert_eq!(rules.len(), 4);
         assert_eq!(rules[0], FwRule {
-            name: "Locally Uncensored".into(), enabled: true, inbound: true, action: Some(Action::Block),
+            name: "PNY Assistant".into(), enabled: true, inbound: true, action: Some(Action::Block),
             profiles: [false, true, false], program: Some(EXE.into()),
         });
         assert_eq!(rules[2].profiles, [true, true, true]);
@@ -539,7 +539,7 @@ OK.
     fn the_verdict_for_the_active_profile() {
         let exe = PathBuf::from(EXE);
         let en = parse_netsh_rules(ENGLISH);
-        assert_eq!(verdict(&en, &exe, NetProfile::Private, true), Verdict::Blocked { block_rules: vec!["Locally Uncensored".into()] });
+        assert_eq!(verdict(&en, &exe, NetProfile::Private, true), Verdict::Blocked { block_rules: vec!["PNY Assistant".into()] });
         assert_eq!(verdict(&en, &exe, NetProfile::Public, true), Verdict::NoAllow, "no rule for public at all");
         assert_eq!(verdict(&en, &exe, NetProfile::Private, false), Verdict::Open, "firewall off");
         // German: the block for private, the allow for public (path in other case and slashes).
@@ -547,22 +547,22 @@ OK.
         assert!(matches!(verdict(&de, &exe, NetProfile::Private, true), Verdict::Blocked { .. }));
         assert_eq!(verdict(&de, &exe, NetProfile::Public, true), Verdict::Open);
         // Another exe (an older install) does not count.
-        assert_eq!(verdict(&en, Path::new(r"C:\Program Files\LU\lu.exe"), NetProfile::Private, true), Verdict::NoAllow);
+        assert_eq!(verdict(&en, Path::new(r"C:\Program Files\PNY\pny.exe"), NetProfile::Private, true), Verdict::NoAllow);
     }
 
     #[test]
     fn the_button_runs_one_line_for_exactly_this_exe_and_profile() {
         let exe = PathBuf::from(EXE);
-        let line = allow_command(&exe, NetProfile::Private, &["Locally Uncensored".into(), "bad\"name".into()]).unwrap();
+        let line = allow_command(&exe, NetProfile::Private, &["PNY Assistant".into(), "bad\"name".into()]).unwrap();
         assert_eq!(
             line,
             format!(
-                "netsh advfirewall firewall set rule name=\"Locally Uncensored\" dir=in program=\"{EXE}\" new enable=no & \
-                 netsh advfirewall firewall delete rule name=\"LU Remote (Wi-Fi)\" program=\"{EXE}\" & \
-                 netsh advfirewall firewall add rule name=\"LU Remote (Wi-Fi)\" dir=in action=allow program=\"{EXE}\" protocol=TCP profile=private enable=yes"
+                "netsh advfirewall firewall set rule name=\"PNY Assistant\" dir=in program=\"{EXE}\" new enable=no & \
+                 netsh advfirewall firewall delete rule name=\"PNY Remote (Wi-Fi)\" program=\"{EXE}\" & \
+                 netsh advfirewall firewall add rule name=\"PNY Remote (Wi-Fi)\" dir=in action=allow program=\"{EXE}\" protocol=TCP profile=private enable=yes"
             )
         );
-        assert!(allow_command(Path::new(r"C:\a%PATH%\lu.exe"), NetProfile::Private, &[]).is_err());
+        assert!(allow_command(Path::new(r"C:\a%PATH%\pny.exe"), NetProfile::Private, &[]).is_err());
         let script = elevated_script("netsh x name=\"it's\"");
         assert!(script.contains("-Verb RunAs") && script.contains("'/c netsh x name=\"it''s\"'"));
         // UTF-16LE, base64: "a" is "YQA=".
@@ -581,9 +581,9 @@ OK.
 
     #[test]
     fn a_rule_path_with_a_variable_is_expanded() {
-        std::env::set_var("LU_FW_TEST_ROOT", r"C:\Users\someone\AppData\Local");
-        assert!(same_program(r"%LU_FW_TEST_ROOT%\LU\lu.exe", Path::new(EXE)));
-        assert!(!same_program(r"%LU_FW_NOT_SET%\LU\lu.exe", Path::new(EXE)));
+        std::env::set_var("PNY_FW_TEST_ROOT", r"C:\Users\someone\AppData\Local");
+        assert!(same_program(r"%PNY_FW_TEST_ROOT%\PNY\pny.exe", Path::new(EXE)));
+        assert!(!same_program(r"%PNY_FW_NOT_SET%\PNY\pny.exe", Path::new(EXE)));
     }
 
     #[test]

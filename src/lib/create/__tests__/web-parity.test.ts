@@ -13,10 +13,10 @@
  * the names the server's gate reads.
  *
  * Without a web checkout that has Create in chat this is skipped instead of
- * being green for no reason. LU_WEB_REPO says where it is; the usual
+ * being green for no reason. PNY_WEB_REPO says where it is; the usual
  * neighbours are tried otherwise.
  *
- * Run: LU_WEB_REPO=/path/to/web npx vitest run src/lib/create/__tests__/web-parity.test.ts
+ * Run: PNY_WEB_REPO=/path/to/web npx vitest run src/lib/create/__tests__/web-parity.test.ts
  */
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
@@ -29,7 +29,7 @@ import { useCloudCatalogStore } from '../../../stores/cloudCatalogStore'
 import type { CloudModel } from '../../render/cloud-models'
 import { CREATE_TOOLS_TOKENS, CREATE_TOOLS_WINDOW_SHARE } from '../chat-switch'
 
-// Only LU_WEB_REPO names the counterpart (src/lib/__tests__/web-checkout.ts):
+// Only PNY_WEB_REPO names the counterpart (src/lib/__tests__/web-checkout.ts):
 // a guard that picks its own checkout proves nothing about the one that ships.
 const WEB = webCheckout('create-chat-parity', ['apps/web/lib/create/order.ts'])
 
@@ -98,7 +98,7 @@ describe.skipIf(!WEB)('the mirrored files are the web files', () => {
     // one the desktop's own guards refuse (an arbitrary type size, a fourth
     // control height, a grey outside the surface ladder, a colour token the
     // desktop does not have), and no target is one of those.
-    const refused = /^(text-\[[\d.]+rem\]|h-\d+( w-\d+)?|dark:bg-\[#[0-9a-f]{6}\]|(text|bg|border)-lu-(success|danger)(\/\d+)?)$/
+    const refused = /^(text-\[[\d.]+rem\]|h-\d+( w-\d+)?|dark:bg-\[#[0-9a-f]{6}\]|(text|bg|border)-pny-(success|danger)(\/\d+)?)$/
     expect(Object.keys(CLASSES).sort()).toEqual(['components/chat/create/CreateMedia.tsx', 'components/chat/create/CreateOrder.tsx'])
     for (const pairs of Object.values(CLASSES as unknown as Record<string, [string, string][]>)) {
       for (const [from, to] of pairs) {
@@ -109,7 +109,7 @@ describe.skipIf(!WEB)('the mirrored files are the web files', () => {
     // The translated card carries none of them any more.
     for (const file of ['CreateOrder.tsx', 'CreateMedia.tsx']) {
       const src = desktop(`src/components/chat/create/${file}`)
-      expect(src).not.toMatch(/text-\[[\d.]+rem\]|#1b1b1b|lu-success|lu-danger/)
+      expect(src).not.toMatch(/text-\[[\d.]+rem\]|#1b1b1b|pny-success|pny-danger/)
     }
   })
 })

@@ -46,7 +46,7 @@ function persistNames(source: string): string[] {
  */
 const LEFT_OUT: Record<string, string> = {
   // A day-old answer about the newest version. A restore must not bring back an old one.
-  'lu-mobile-app-update': 'cache of the update check, asked again within a day',
+  'pny-mobile-app-update': 'cache of the update check, asked again within a day',
 }
 
 describe('the backup covers what the phone shell persists', () => {
@@ -59,12 +59,12 @@ describe('the backup covers what the phone shell persists', () => {
     // The Remote store takes its name from a constant.
     const remote = readFileSync(join(SRC, 'mobile/remote/remoteClientStore.ts'), 'utf8')
     const remoteKey = /export const REMOTE_STORE_KEY = '([a-z-]+)'/.exec(remote)?.[1]
-    expect(remoteKey).toBe('lu-mobile-remote')
+    expect(remoteKey).toBe('pny-mobile-remote')
     expect(remote).toMatch(/const name = deps\.name \?\? REMOTE_STORE_KEY/)
     found.set(remoteKey!, 'mobile/remote/remoteClientStore.ts')
 
     // The walk has to find the stores it is about, or it guards nothing.
-    for (const known of ['lu-mobile-settings-prefs', 'lu-mobile-create-presets', 'lu-mobile-character-names']) {
+    for (const known of ['pny-mobile-settings-prefs', 'pny-mobile-create-presets', 'pny-mobile-character-names']) {
       expect([...found.keys()], known).toContain(known)
     }
     const missing = [...found].filter(([name]) => !STORE_KEYS.includes(name) && !(name in LEFT_OUT)).map(([name, file]) => `${file}: ${name}`)
@@ -74,12 +74,12 @@ describe('the backup covers what the phone shell persists', () => {
   it('names the keys the review found missing, and the two lists of running cloud jobs', async () => {
     const { STORE_KEYS, IDB_STORE_KEYS } = await import('../store-backup')
     const { PENDING_CLOUD_JOBS_KEY, CLOUD_SUBMIT_INTENTS_KEY } = await import('../pending-cloud-jobs')
-    for (const key of ['lu-mobile-remote', 'lu-mobile-create-presets', 'lu-mobile-character-names', PENDING_CLOUD_JOBS_KEY, CLOUD_SUBMIT_INTENTS_KEY]) {
+    for (const key of ['pny-mobile-remote', 'pny-mobile-create-presets', 'pny-mobile-character-names', PENDING_CLOUD_JOBS_KEY, CLOUD_SUBMIT_INTENTS_KEY]) {
       expect(STORE_KEYS, key).toContain(key)
     }
     // The Remote chats live on IndexedDB: read from there, restored to there.
-    expect(IDB_STORE_KEYS.has('lu-mobile-remote')).toBe(true)
-    for (const key of ['lu-mobile-create-presets', 'lu-mobile-character-names', PENDING_CLOUD_JOBS_KEY, CLOUD_SUBMIT_INTENTS_KEY]) {
+    expect(IDB_STORE_KEYS.has('pny-mobile-remote')).toBe(true)
+    for (const key of ['pny-mobile-create-presets', 'pny-mobile-character-names', PENDING_CLOUD_JOBS_KEY, CLOUD_SUBMIT_INTENTS_KEY]) {
       expect(IDB_STORE_KEYS.has(key), key).toBe(false)
     }
   })
@@ -149,21 +149,21 @@ describe('the snapshot carries them', () => {
       onIdbWrite: () => () => {},
     }))
     const remote = JSON.stringify({ state: { connection: null, chats: [{ id: 'c1', title: 'From the desk' }], activeChatId: 'c1', drafts: {} }, version: 1 })
-    idb.set('lu-mobile-remote', remote)
+    idb.set('pny-mobile-remote', remote)
     // A copy in localStorage must not be what is read: the store is not there.
-    localStorage.setItem('lu-mobile-remote', '{"stale":true}')
-    localStorage.setItem('lu-mobile-create-presets', '{"state":{"presets":[{"id":"p1"}]},"version":0}')
-    localStorage.setItem('lu-mobile-character-names', '{"state":{"names":{"a":"Mia"}},"version":0}')
-    localStorage.setItem('lu-pending-cloud-jobs', '[{"id":"job-1"}]')
-    localStorage.setItem('lu-cloud-submit-intents', '[{"requestId":"r-1"}]')
+    localStorage.setItem('pny-mobile-remote', '{"stale":true}')
+    localStorage.setItem('pny-mobile-create-presets', '{"state":{"presets":[{"id":"p1"}]},"version":0}')
+    localStorage.setItem('pny-mobile-character-names', '{"state":{"names":{"a":"Mia"}},"version":0}')
+    localStorage.setItem('pny-pending-cloud-jobs', '[{"id":"job-1"}]')
+    localStorage.setItem('pny-cloud-submit-intents', '[{"requestId":"r-1"}]')
 
     const { collectStoreSnapshot } = await import('../store-backup')
     const snapshot = await collectStoreSnapshot()
-    expect(snapshot['lu-mobile-remote']).toBe(remote)
-    expect(snapshot['lu-mobile-create-presets']).toContain('p1')
-    expect(snapshot['lu-mobile-character-names']).toContain('Mia')
-    expect(snapshot['lu-pending-cloud-jobs']).toContain('job-1')
-    expect(snapshot['lu-cloud-submit-intents']).toContain('r-1')
+    expect(snapshot['pny-mobile-remote']).toBe(remote)
+    expect(snapshot['pny-mobile-create-presets']).toContain('p1')
+    expect(snapshot['pny-mobile-character-names']).toContain('Mia')
+    expect(snapshot['pny-pending-cloud-jobs']).toContain('job-1')
+    expect(snapshot['pny-cloud-submit-intents']).toContain('r-1')
     vi.doUnmock('../../api/backend')
     vi.doUnmock('../idbStorage')
   })

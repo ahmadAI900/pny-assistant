@@ -12,8 +12,8 @@ import json
 import pytest
 
 from conftest import _chunk, text_reply
-from lu_voice_loop.config import SessionConfig
-from lu_voice_loop.thinking import (
+from pny_voice_loop.config import SessionConfig
+from pny_voice_loop.thinking import (
     DIRECT_INSTRUCTION,
     NO_ANSWER_SENTENCE,
     SAY,

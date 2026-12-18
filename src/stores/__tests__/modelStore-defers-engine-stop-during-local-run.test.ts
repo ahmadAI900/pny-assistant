@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 
 /**
- * B6 (lu-301/bau/klaerung-n7.md), zweiter unbewachter Weg: `setActiveModel`
+ * B6 (pny-301/bau/klaerung-n7.md), zweiter unbewachter Weg: `setActiveModel`
  * rief `stop_bundled_engine` bisher UNBEDINGT, sobald das vorige Modell der
  * eingebaute Motor war und das neue keiner ist. `AppShell.tsx` ruft genau
  * diesen Wechsel bei JEDEM Cloud-Umschalten automatisch auf
@@ -10,7 +10,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
  * (`lib/cloud-offload-defer.ts`) bewachte bis jetzt nur AppShells eigenen
  * `offload_local_models`-Aufruf, nicht diesen hier.
  *
- * Auflage 1.1 (lu-301/bau/review-offload2.md): dieselbe Funktion hatte ZWEI
+ * Auflage 1.1 (pny-301/bau/review-offload2.md): dieselbe Funktion hatte ZWEI
  * weitere unbewachte Nachbarzweige auf dem selben Klick: `unloadLmStudioModel`
  * und Ollamas `unloadModel`. Alle drei laufen jetzt durch EINEN Helfer
  * (`deferLocalUnload`), hier je einzeln getestet.
@@ -61,7 +61,7 @@ beforeEach(() => {
   backendCall.mockClear()
   unloadModel.mockClear()
   unloadLmStudioModel.mockClear()
-  // R2-6 (lu-301/bau/review-offload2.md, Runde 2): `pendingLocalUnloads` is
+  // R2-6 (pny-301/bau/review-offload2.md, Runde 2): `pendingLocalUnloads` is
   // module state with no test resetter until now. Every test below ends its
   // own booking before it finishes, so nothing has leaked yet, but this
   // guards the next test that does not.

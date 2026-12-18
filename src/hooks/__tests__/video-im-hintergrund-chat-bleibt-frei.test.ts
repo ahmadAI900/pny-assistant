@@ -53,8 +53,8 @@ import { __setBackgroundGraceMsForTests, BACKGROUND_FINISHED_PREFIX, BACKGROUND_
 import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 import type { AgentToolCall } from '../../types/agent-mode'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
-const VIDEO_RESULT = 'Video generated: lu_video_00001.mp4 (prompt: "a cat")\nhttp://127.0.0.1:8188/view?filename=lu_video_00001.mp4&subfolder=&type=output'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
+const VIDEO_RESULT = 'Video generated: pny_video_00001.mp4 (prompt: "a cat")\nhttp://127.0.0.1:8188/view?filename=lu_video_00001.mp4&subfolder=&type=output'
 
 const sseLines = (...payloads: object[]) =>
   new Response(payloads.map((p) => `data: ${JSON.stringify(p)}\n\n`).join('') + 'data: [DONE]\n\n', {
@@ -109,7 +109,7 @@ beforeEach(() => {
   usePermissionStore.getState().resetToDefaults()
   usePermissionStore.getState().setToolOverride('video_generate', 'auto')
   useProviderStore.setState((s) => ({
-    providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } },
+    providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } },
   }))
   useModelStore.setState({ models: [], activeModel: MODEL })
 })
@@ -179,14 +179,14 @@ describe('ein langes Video haelt den Chat nicht mehr fest (A2)', () => {
     expect(last.hidden).toBe(true)
     expect(last.role).toBe('user')
     expect(last.content.startsWith(BACKGROUND_FINISHED_PREFIX)).toBe(true)
-    expect(last.content).toContain('lu_video_00001.mp4')
+    expect(last.content).toContain('pny_video_00001.mp4')
     const hiddenTool = msgs.find((m) => m.hidden && m.role === 'tool')
     expect(hiddenTool?.content).toContain(BACKGROUND_STARTED_PREFIX)
 
     // The next turn carries the note to the model.
     await act(async () => { await result.current.sendAgentMessage('nice, thanks') })
     const lastBody = JSON.stringify(bodies[bodies.length - 1].messages)
-    expect(lastBody).toContain('lu_video_00001.mp4')
+    expect(lastBody).toContain('pny_video_00001.mp4')
   })
 
   it('a quick render stays in the turn, exactly as before 3.0.8', async () => {

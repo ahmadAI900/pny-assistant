@@ -19,7 +19,7 @@ import { backendCall, isTauri } from '../api/backend'
 import { log } from './logger'
 import type { Conversation } from '../types/chat'
 
-export const RECOVERY_DONE_KEY = 'lu-chat-backup-recovery-v1'
+export const RECOVERY_DONE_KEY = 'pny-chat-backup-recovery-v1'
 
 export function conversationsToRecover(live: readonly Conversation[], backup: readonly Conversation[]): Conversation[] {
   const newestLive = live.reduce((max, c) => Math.max(max, c.updatedAt || 0), 0)

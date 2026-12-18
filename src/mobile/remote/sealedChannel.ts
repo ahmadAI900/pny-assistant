@@ -150,7 +150,7 @@ export class SealedOnlyError extends RemoteError {
   constructor(detail?: string) {
     super(
       'update-desktop',
-      'Over the internet this phone only uses the secure connection. Update LU on your computer, or connect on the same Wi-Fi.',
+      'Over the internet this phone only uses the secure connection. Update PNY on your computer, or connect on the same Wi-Fi.',
       { detail },
     )
   }
@@ -244,7 +244,7 @@ export function sealedError(err: unknown, viaTunnel: boolean, onWifi = false): R
     case 'bad_encoding':
       return new RemoteInvalidCodeError(code)
     // W73 (GH #271): these read "does not understand" before, which sent
-    // people to update LU while a new try was all it took.
+    // people to update PNY while a new try was all it took.
     case 'bad_frame':
     case 'replay':
     case 'bad_inner':

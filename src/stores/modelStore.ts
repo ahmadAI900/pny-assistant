@@ -17,7 +17,7 @@ import { useChatStore } from './chatStore'
 import { useSettingsStore } from './settingsStore'
 import { useGenerationStore } from './generationStore'
 import { log } from '../lib/logger'
-import { isLuEngineName } from '../lib/engine-name'
+import { isPnyEngineName } from '../lib/engine-name'
 import { isGroupChat } from '../lib/group-chat'
 import { offloadWhenLocalLaneFree } from '../lib/cloud-offload-defer'
 // Which provider slot a model name routes to. There is exactly one answer to
@@ -39,7 +39,7 @@ import { ensureBuiltinEngineAlive, builtinSlotSwitchedOff } from '../api/builtin
 import { isBuiltinEngineEntry, type InstalledModelLike } from '../lib/lmstudio-match'
 
 /**
- * B6 followup (Auflage 1.1, lu-301/bau/review-offload2.md): `stop_bundled_engine`
+ * B6 followup (Auflage 1.1, pny-301/bau/review-offload2.md): `stop_bundled_engine`
  * was not the only unguarded stop in `setActiveModel`. `unloadLmStudioModel`
  * and Ollama's `unloadModel` sit right next to it, in the SAME function, fired
  * by the SAME Cloud-switch click (`AppShell.tsx`'s mode-switch reselect calls
@@ -99,7 +99,7 @@ function speaksInActiveGroup(model: string): boolean {
   }
 }
 
-/** Test-only (R2-6, lu-301/bau/review-offload2.md, Runde 2): forget every
+/** Test-only (R2-6, pny-301/bau/review-offload2.md, Runde 2): forget every
  *  pending deferred unload so tests stay isolated, the same role
  *  `__resetBuiltinSlotOffloadForTests` plays for `builtin-slot-eviction.ts`'s
  *  own module state. Today's test file always ends its own bookings, so
@@ -128,7 +128,7 @@ export interface PullState {
  * history is copied by better models in the same chat (measured 2026-10-05).
  * No other hosted model was ever handed out that way.
  */
-export const RETIRED_AUTO_CLOUD_PICK = 'lu-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo'
+export const RETIRED_AUTO_CLOUD_PICK = 'pny-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo'
 
 interface ModelState {
   models: AIModel[]
@@ -180,7 +180,7 @@ interface ModelState {
    *
    * Persona P5, 03./04.09.2026: LM Studio meldete ueber die eigene
    * Schnittstelle 7 Modelle, der Waehler zeigte unter LM STUDIO nur 4. Die
-   * drei fehlenden sind genau die, deren Datei auch als LU-Engine-Zeile
+   * drei fehlenden sind genau die, deren Datei auch als PNY-Engine-Zeile
    * dasteht. Das Einklappen ist richtig, das Schweigen darueber nicht: fuer
    * den Nutzer sehen drei seiner Modelle einfach verschwunden aus.
    *
@@ -324,7 +324,7 @@ export const useModelStore = create<ModelState>()(
             // Nor a model of an extra slot with the user's own key
             // (`openai-<slug>`): it bills per message, and on a phone it
             // would win over the model that runs on the device itself.
-            : models.find((m) => m.provider !== 'lu-cloud' && !isCompatProviderId(m.provider ?? '') && canAutoSelectChat(m))
+            : models.find((m) => m.provider !== 'pny-cloud' && !isCompatProviderId(m.provider ?? '') && canAutoSelectChat(m))
           return {
             models,
             inventoryLoaded: true,
@@ -357,7 +357,7 @@ export const useModelStore = create<ModelState>()(
           !!neueZeile && neueZeile.type !== 'image' && neueZeile.type !== 'video'
         const merken = !istChatzeile
           ? {}
-          : neueZeile.provider === 'lu-cloud'
+          : neueZeile.provider === 'pny-cloud'
             ? { lastCloudModel: name }
             : { lastLocalModel: name }
         set({ activeModel: name, ...merken })
@@ -385,7 +385,7 @@ export const useModelStore = create<ModelState>()(
         // Exactly ONE local model stays in VRAM at a time (2026-06-12:
         // "darf niemals 2 gleichzeitig geladen sein, außer man macht Compare").
         // Compare uses its own store + provider calls, NOT setActiveModel, so it
-        // is unaffected. EXCEPTION (R2-3, lu-301/bau/review-offload2.md, Runde 2):
+        // is unaffected. EXCEPTION (R2-3, pny-301/bau/review-offload2.md, Runde 2):
         // while a deferred unload is waiting (see `deferLocalUnload` below), the
         // old local model can briefly sit in VRAM alongside a newly activated
         // one, because the old one's unload is held back until every local run
@@ -411,9 +411,9 @@ export const useModelStore = create<ModelState>()(
         // model to an Ollama/LM-Studio model left the sidecar resident → two
         // models in VRAM at once (the exact case this guard exists to prevent).
         const prevIsBuiltin =
-          !!prevModel && 'providerName' in prevModel && isLuEngineName(prevModel.providerName)
+          !!prevModel && 'providerName' in prevModel && isPnyEngineName(prevModel.providerName)
         if (prevIsLms) {
-          const bareKey = prev.replace(/^[^:]+(?::[a-z0-9-]+)?::/, '') // strip LU's routing prefix, an entry's (#173) too
+          const bareKey = prev.replace(/^[^:]+(?::[a-z0-9-]+)?::/, '') // strip PNY's routing prefix, an entry's (#173) too
           // B6 (klaerung-n7.md) / Auflage 1.1 (review-offload2.md): this LM
           // Studio unload sits in the SAME function as the LU Engine stop
           // below and fires on the SAME Cloud-switch click, at a model
@@ -431,9 +431,9 @@ export const useModelStore = create<ModelState>()(
         } else if (prevIsBuiltin) {
           const nextModel = get().models.find((m) => m.name === name)
           const nextIsBuiltin =
-            !!nextModel && 'providerName' in nextModel && isLuEngineName(nextModel.providerName)
+            !!nextModel && 'providerName' in nextModel && isPnyEngineName(nextModel.providerName)
           if (!nextIsBuiltin) {
-            // B6 (lu-301/bau/klaerung-n7.md): this reselect is the SECOND,
+            // B6 (pny-301/bau/klaerung-n7.md): this reselect is the SECOND,
             // unguarded path that stops the LU Engine. AppShell's cloud-mode
             // effect calls setActiveModel(pick.next) on every mode flip
             // BEFORE its own offload effect runs, and this stop used to fire
@@ -462,7 +462,7 @@ export const useModelStore = create<ModelState>()(
                 return (
                   !!stillActiveEntry &&
                   'providerName' in stillActiveEntry &&
-                  isLuEngineName(stillActiveEntry.providerName)
+                  isPnyEngineName(stillActiveEntry.providerName)
                 )
               },
               () => backendCall('stop_bundled_engine').catch((e) =>
@@ -692,7 +692,7 @@ export const useModelStore = create<ModelState>()(
           state.autoCloudPickCleared = true
         }
         if (!state.activeModel) return
-        const istCloud = state.activeModel.startsWith('lu-cloud::')
+        const istCloud = state.activeModel.startsWith('pny-cloud::')
         if (istCloud) {
           if (!state.lastCloudModel) state.lastCloudModel = state.activeModel
         } else if (!state.lastLocalModel) {

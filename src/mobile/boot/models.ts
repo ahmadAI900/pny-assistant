@@ -48,7 +48,7 @@ interface ChatRow {
 export function unlistedChatModel(name: string | null, models: readonly ChatRow[], policy: UnfilteredSwitches = { unfilteredCatalog: false, unfilteredMarketing: false, unfilteredWords: false }): boolean {
   if (!name) return false
   const row = models.find((m) => m.name === name)
-  if (!row || row.provider !== 'lu-cloud') return false
+  if (!row || row.provider !== 'pny-cloud') return false
   // Without the catalogue every mark of the server counts, also a partial one, as before.
   if (!policy.unfilteredCatalog && (!!row.unfiltered || row.unrestricted === true)) return true
   return !cloudModelListed(row, policy)

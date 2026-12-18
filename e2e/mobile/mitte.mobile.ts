@@ -105,13 +105,13 @@ const ALL_ROUTES: readonly string[] = [
 const TABS = ['m-nav-chat', 'm-nav-create', 'm-nav-models', 'm-nav-settings'] as const
 
 /** The name of the product in both spellings: what must not stand alone under the mark. */
-const NAMES = ['LU', 'Locally Uncensored']
+const NAMES = ['PNY', 'PNY Assistant']
 
 /** Marks on the page on top whose next neighbour is nothing but the name, and marks without an accessible name where they stand alone. */
 async function wordmarks(page: Page): Promise<string[]> {
   return page.evaluate((names) => {
     const out: string[] = []
-    document.querySelectorAll('.m-mono-mark, img[src*="LU-monogram"]').forEach((mark) => {
+    document.querySelectorAll('.m-mono-mark, img[src*="PNY-monogram"]').forEach((mark) => {
       if (mark.closest('[data-m-hidden], [hidden]')) return
       for (const near of [mark.nextElementSibling, mark.parentElement?.nextElementSibling]) {
         const text = (near?.textContent ?? '').trim()
@@ -286,7 +286,7 @@ test.describe('little content stands in the middle', () => {
     expect(m.bodyBottom).toBeLessThanOrEqual(844 - 336)
   })
 
-  test('the mark stands alone: no "LU" and no product name as a line of its own under it, on any route', async ({ browser }, info) => {
+  test('the mark stands alone: no "PNY" and no product name as a line of its own under it, on any route', async ({ browser }, info) => {
     test.setTimeout(300_000)
     const found: string[] = []
     // A window of its own per route, as above: the shell remembers its stack from one start to the next.
@@ -319,7 +319,7 @@ test.describe('little content stands in the middle', () => {
     for (const route of ['/welcome', '/settings/about']) {
       await fresh(async (page) => {
         await openShell(page, { route })
-        await expect(topPage(page).getByRole('img', { name: 'LU', exact: true }), route).toHaveCount(1)
+        await expect(topPage(page).getByRole('img', { name: 'PNY', exact: true }), route).toHaveCount(1)
       })
     }
   })

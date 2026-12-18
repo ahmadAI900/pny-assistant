@@ -58,7 +58,7 @@ export function resolveToolSupport({ name, supportsTools }: ToolSupportInput): T
   // `false` from LU Cloud means the model genuinely cannot be driven, and
   // retrying it client-side would only burn the user's tokens.
   if (proven === 'unsupported' || supportsTools === false) {
-    return provider === 'lu-cloud' ? 'none' : 'hermes'
+    return provider === 'pny-cloud' ? 'none' : 'hermes'
   }
 
   // Nothing says no. Ollama still needs the family check (its catalogue is

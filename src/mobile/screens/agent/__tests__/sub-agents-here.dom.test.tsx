@@ -33,7 +33,7 @@ describe('what the pages ask', () => {
 
   it('phone and LU Cloud: yes, and it follows the model', () => {
     standOn('iphone')
-    choose('lu-cloud::glm-5.3')
+    choose('pny-cloud::glm-5.3')
     const hook = renderHook(() => useSubAgentsOffered())
     expect(hook.result.current).toBe(true)
     choose('openai::Qwen3.5-2B-Q4_K_M')

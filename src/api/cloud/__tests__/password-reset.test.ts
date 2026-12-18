@@ -47,13 +47,13 @@ describe('requestPasswordReset', () => {
   it('on a phone the mail leads back into the app', async () => {
     standOn('android')
     await requestPasswordReset('  someone@example.com ')
-    expect(auth.resetPasswordForEmail).toHaveBeenCalledWith('someone@example.com', { redirectTo: 'lu://oauth/callback' })
+    expect(auth.resetPasswordForEmail).toHaveBeenCalledWith('someone@example.com', { redirectTo: 'pny://oauth/callback' })
   })
 
   it('on an iPhone too', async () => {
     standOn('iphone')
     await requestPasswordReset('someone@example.com')
-    expect(auth.resetPasswordForEmail).toHaveBeenCalledWith('someone@example.com', { redirectTo: 'lu://oauth/callback' })
+    expect(auth.resetPasswordForEmail).toHaveBeenCalledWith('someone@example.com', { redirectTo: 'pny://oauth/callback' })
   })
 
   it('on the desktop no app link is asked for', async () => {
@@ -91,7 +91,7 @@ describe('onPasswordRecovery', () => {
     auth.exchangeCodeForSession.mockResolvedValue(recovered)
     const heard = vi.fn()
     onPasswordRecovery(heard)
-    expect(await handleOAuthCallbackUrl('lu://oauth/callback?code=reset-1')).toEqual({ handled: true, ok: true })
+    expect(await handleOAuthCallbackUrl('pny://oauth/callback?code=reset-1')).toEqual({ handled: true, ok: true })
     // Not from inside the exchange: a listener may call the auth client itself.
     expect(heard).not.toHaveBeenCalled()
     vi.runAllTimers()
@@ -103,7 +103,7 @@ describe('onPasswordRecovery', () => {
     auth.exchangeCodeForSession.mockResolvedValue(signedIn)
     const heard = vi.fn()
     onPasswordRecovery(heard)
-    await handleOAuthCallbackUrl('lu://oauth/callback?code=google-1')
+    await handleOAuthCallbackUrl('pny://oauth/callback?code=google-1')
     vi.runAllTimers()
     expect(heard).not.toHaveBeenCalled()
   })
@@ -113,7 +113,7 @@ describe('onPasswordRecovery', () => {
     auth.exchangeCodeForSession.mockResolvedValue({ data: { session: null, user: null, redirectType: null }, error: { message: 'bad code' } })
     const heard = vi.fn()
     onPasswordRecovery(heard)
-    expect((await handleOAuthCallbackUrl('lu://oauth/callback?code=old')).handled).toBe(true)
+    expect((await handleOAuthCallbackUrl('pny://oauth/callback?code=old')).handled).toBe(true)
     vi.runAllTimers()
     expect(heard).not.toHaveBeenCalled()
   })
@@ -121,7 +121,7 @@ describe('onPasswordRecovery', () => {
   it('keeps a reset that came in before anybody listened: the app was started by the link', async () => {
     vi.useFakeTimers()
     auth.exchangeCodeForSession.mockResolvedValue(recovered)
-    await handleOAuthCallbackUrl('lu://oauth/callback?code=reset-cold')
+    await handleOAuthCallbackUrl('pny://oauth/callback?code=reset-cold')
     vi.runAllTimers()
     const heard = vi.fn()
     onPasswordRecovery(heard)
@@ -141,7 +141,7 @@ describe('onPasswordRecovery', () => {
     const stays = vi.fn()
     onPasswordRecovery(gone)()
     onPasswordRecovery(stays)
-    await handleOAuthCallbackUrl('lu://oauth/callback?code=reset-2')
+    await handleOAuthCallbackUrl('pny://oauth/callback?code=reset-2')
     vi.runAllTimers()
     expect(gone).not.toHaveBeenCalled()
     expect(stays).toHaveBeenCalledTimes(1)
@@ -154,17 +154,17 @@ describe('a reset link nobody asked for', () => {
     auth.exchangeCodeForSession.mockResolvedValue({ data: { session: {}, user: {}, redirectType: 'recovery' }, error: null })
     const heard = vi.fn()
     onPasswordRecovery(heard)
-    expect(await handleOAuthCallbackUrl('lu://oauth/callback?code=foreign')).toMatchObject({ handled: true, ok: false })
+    expect(await handleOAuthCallbackUrl('pny://oauth/callback?code=foreign')).toMatchObject({ handled: true, ok: false })
     expect(auth.exchangeCodeForSession).not.toHaveBeenCalled()
   })
 
   it('is taken for an hour after the reset was asked for, and a desktop leaves no mark', async () => {
     standOn('mac')
     await requestPasswordReset('someone@example.com')
-    expect(store.has('lu-oauth-expected-until')).toBe(false)
+    expect(store.has('pny-oauth-expected-until')).toBe(false)
     standOn('iphone')
     await requestPasswordReset('someone@example.com')
-    const until = Number(store.get('lu-oauth-expected-until'))
+    const until = Number(store.get('pny-oauth-expected-until'))
     expect(until - Date.now()).toBeGreaterThan(59 * 60_000)
     expect(until - Date.now()).toBeLessThanOrEqual(60 * 60_000)
   })

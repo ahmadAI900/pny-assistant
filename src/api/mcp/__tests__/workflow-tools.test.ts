@@ -56,7 +56,7 @@ function checked(over: Partial<InspectInput> = {}, json: unknown = GRAPH): Check
       SaveImage: { module: 'nodes', options: {} },
       KSampler: { module: 'nodes', options: {} },
     },
-    luPacks: [], registry: {}, catalog: () => null,
+    pnyPacks: [], registry: {}, catalog: () => null,
     source: { kind: 'civitai', host: 'civitai.com' },
     ...over,
   })
@@ -109,7 +109,7 @@ describe('workflow_find', () => {
   it('opens a link only when the user wrote it', async () => {
     userSays('Schau dir den an: https://openart.ai/workflows/abc und bau ihn ein')
     expect(await executeWorkflowFind({ url: 'https://openart.ai/workflows/abc' }, run())).toMatch(/^Workflow link from the user, id url\d+/)
-    expect(await executeWorkflowFind({ url: 'https://evil.example/wf.json' }, run())).toMatch(/^Refused: LU only opens a workflow link the user wrote/)
+    expect(await executeWorkflowFind({ url: 'https://evil.example/wf.json' }, run())).toMatch(/^Refused: PNY only opens a workflow link the user wrote/)
   })
 
   it('a link in the user\'s message leads, whatever the model searched for', async () => {
@@ -255,7 +255,7 @@ describe('workflow_install', () => {
       CheckpointLoaderSimple: { module: 'nodes', options: { ckpt_name: ['sd15.safetensors'] } },
       SaveImage: { module: 'nodes', options: {} }, KSampler: { module: 'nodes', options: {} },
     },
-    luPacks: [{ key: 'videohelpersuite', name: 'ComfyUI-VideoHelperSuite', repo: 'https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite', types: ['VHS_VideoCombine'] }],
+    pnyPacks: [{ key: 'videohelpersuite', name: 'ComfyUI-VideoHelperSuite', repo: 'https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite', types: ['VHS_VideoCombine'] }],
     catalog: (f) => f === 'big.safetensors' ? { filename: f, subfolder: 'checkpoints', url: 'https://huggingface.co/a/resolve/main/big.safetensors', sizeGB: 2, sha256: 'c'.repeat(64) } : null,
   }, { ...GRAPH, '4': { class_type: 'CheckpointLoaderSimple', inputs: { ckpt_name: 'big.safetensors' } }, '10': { class_type: 'VHS_VideoCombine', inputs: { frame_rate: 8 } } })
 
@@ -275,7 +275,7 @@ describe('workflow_install', () => {
     expect(req.strong).toBe(true)
     expect(req.report?.installPacks.map((p) => p.key)).toEqual(['videohelpersuite'])
     const text = await pending
-    expect(h.backendCall).toHaveBeenCalledWith('install_lu_node_pack', { key: 'videohelpersuite' })
+    expect(h.backendCall).toHaveBeenCalledWith('install_pny_node_pack', { key: 'videohelpersuite' })
     expect(h.backendCall.mock.calls.some(([cmd]) => cmd === 'install_custom_node')).toBe(false)
     expect(h.restart).toHaveBeenCalled()
     expect(h.startModelDownload).toHaveBeenCalledWith('https://huggingface.co/a/resolve/main/big.safetensors', 'checkpoints', 'big.safetensors', undefined, 'c'.repeat(64))

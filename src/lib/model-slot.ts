@@ -70,7 +70,7 @@ export const EMBEDDER_NO_ROOM_ALONE_MESSAGE =
  *  is the wrong advice, so this sentence says what happened instead
  *  (iOS check of package 17, N-1). */
 export const EMBEDDER_PORT_BUSY_MESSAGE =
-  'LU could not start the document reader (its local port is busy). Restart LU and try again.'
+  'PNY could not start the document reader (its local port is busy). Restart PNY and try again.'
 
 /**
  * Did the document reader fail to start because its local port is held by

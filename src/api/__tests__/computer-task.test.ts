@@ -64,7 +64,7 @@ async function fakeBackend(cmd: string, args: Record<string, unknown> = {}): Pro
       const request = args.request as { action: Record<string, unknown>; confirmed: boolean }
       if (s.stopped) return refusal('stopped', 'The user stopped computer control. Do not continue. Tell the user what was done so far.')
       if (rust.blocked) return refusal('blocked', 'Terminals and shells are always off limits for computer control.', { app: rust.app })
-      if (!s.allowed.some((g) => g.key === rust.app.key)) return refusal('needs_approval', 'The user has not allowed LU to control Notepad in this session.', { app: rust.app })
+      if (!s.allowed.some((g) => g.key === rust.app.key)) return refusal('needs_approval', 'The user has not allowed PNY to control Notepad in this session.', { app: rust.app })
       if (!request.confirmed && !s.autonomous) return refusal('needs_confirmation', 'This session is supervised. The user confirms each action.', { app: rust.app })
       rust.fired.push(request)
       return { ok: true, performed: `Did ${String(request.action.type)} in Notepad.`, app: rust.app, windowTitle: 'Untitled' }
@@ -311,10 +311,10 @@ describe('the loop', () => {
   })
 })
 
-describe("LU's own panel in the way of a step", () => {
+describe("PNY's own panel in the way of a step", () => {
   const CLOSE = '{"thought":"Close the window.","action":"click","x":985,"y":15}'
   const moved = (frame: number): ComputerStep => ({
-    text: `Error: LU's own panel was over that spot, so this step did not run. The panel has moved to another corner and the spot is free now. Decide again from this new look.\n${shot(frame).text}`,
+    text: `Error: PNY's own panel was over that spot, so this step did not run. The panel has moved to another corner and the spot is free now. Decide again from this new look.\n${shot(frame).text}`,
     end: null,
     again: true,
   })
@@ -346,7 +346,7 @@ describe("LU's own panel in the way of a step", () => {
     // The operator is told in plain words, and gets the picture taken after the move.
     const second = asked[1][asked[1].length - 1]
     expect(second.content).toContain(PANEL_MOVED_CORRECTION)
-    expect(second.content).toContain("LU's own panel was over that spot")
+    expect(second.content).toContain("PNY's own panel was over that spot")
     expect(second.images![0].data).toBe('FRAME2')
     expect(asked[2][asked[2].length - 1].content).not.toContain(PANEL_MOVED_CORRECTION)
     // Asking for the same click again is what it should do: no check of the goal, no "repeats itself".
@@ -365,7 +365,7 @@ describe("LU's own panel in the way of a step", () => {
     const result = await runComputerTask({ goal: 'Close the window' }, run('r1'), undefined, deps)
     expect(result).toMatch(/^The screen task stopped because the same action did not change anything\./)
     // After the allowed moves, each further one is a step that did not work.
-    expect(result).toContain("LU's own panel was over that spot")
+    expect(result).toContain("PNY's own panel was over that spot")
   })
 })
 
@@ -461,7 +461,7 @@ describe('a task that was ended from outside says that it is not done', () => {
   it('stopped before the first action: nothing was typed', () => {
     expect(unfinished([])).toBe('It did NOT finish and the goal is NOT reached. It was stopped before the first action: nothing was typed, clicked or changed on the screen.')
     // A step that did not run is not something that was done.
-    expect(unfinished([{ ok: false, outcome: 'Error: LU paused first.' }])).toMatch(/nothing was typed, clicked or changed on the screen\.$/)
+    expect(unfinished([{ ok: false, outcome: 'Error: PNY paused first.' }])).toMatch(/nothing was typed, clicked or changed on the screen\.$/)
   })
 
   it('stopped after some steps: exactly those are named', () => {
@@ -650,7 +650,7 @@ describe('the same guarded path as computer_use', () => {
     const result = await runComputerTask({ goal: 'g' }, run('r1'), undefined, real(['{"action":"click","x":1,"y":1}']))
     questions.off()
     expect(rust.fired).toEqual([])
-    expect(result).toMatch(/^The screen task stopped\. The user did not allow LU to control that app\./)
+    expect(result).toMatch(/^The screen task stopped\. The user did not allow PNY to control that app\./)
     expect(result).toMatch(/Do not try the same thing again/)
   })
 
@@ -678,20 +678,20 @@ describe('the same guarded path as computer_use', () => {
 
   it('brings the app the task names to the front before the first look', async () => {
     // Found in the real Windows build: asked in the chat to type into
-    // Notepad, the operator typed at LU's own window twice and gave up.
+    // Notepad, the operator typed at PNY's own window twice and gave up.
     const win = (id: number, key: string, name: string, more: Partial<ComputerWindow> = {}): ComputerWindow => ({
       id, pid: id, app: { key, name, exe: null, bundleId: null }, title: `${name} window`, className: null,
       rect: { x: 0, y: 0, width: 10, height: 10 }, minimized: false, elevated: false, isSelf: false,
       verdict: 'needs_approval', blockReason: null, foreground: false, ...more,
     })
-    const lu = win(1, 'locally-uncensored.exe', 'Locally Uncensored', { isSelf: true, verdict: 'blocked', foreground: true })
+    const pny = win(1, 'pny-assistant.exe', 'PNY Assistant', { isSelf: true, verdict: 'blocked', foreground: true })
     const notepad = win(7, 'notepad.exe', 'Editor')
     const edge = win(8, 'msedge.exe', 'Microsoft Edge')
     const cmd = win(9, 'cmd.exe', 'Windows-Befehlsprozessor', { verdict: 'blocked' })
-    const listed = { foreground: lu, windows: [lu, notepad, edge, cmd] }
+    const listed = { foreground: pny, windows: [pny, notepad, edge, cmd] }
 
     // The goal names it, by the program file: the German Windows calls it "Editor".
-    expect(startWindow(listed, null, 'Type hello from LU into Notepad')?.id).toBe(7)
+    expect(startWindow(listed, null, 'Type hello from PNY into Notepad')?.id).toBe(7)
     expect(startWindow(listed, 'Notepad', 'Type hello')?.id).toBe(7)
     expect(startWindow(listed, 'Microsoft Edge', 'Open the page')?.id).toBe(8)
     // Nothing named, two apps named, or an app that is off limits: the operator decides.
@@ -699,15 +699,15 @@ describe('the same guarded path as computer_use', () => {
     expect(startWindow(listed, null, 'Copy from Edge into Notepad')).toBeNull()
     expect(startWindow(listed, 'cmd', 'Run dir')).toBeNull()
     // Another app is in front and only the goal names one: the user's window stays.
-    expect(startWindow({ foreground: edge, windows: [lu, notepad, edge] }, null, 'Type hello into Notepad')).toBeNull()
+    expect(startWindow({ foreground: edge, windows: [pny, notepad, edge] }, null, 'Type hello into Notepad')).toBeNull()
     // It is in front already.
-    expect(startWindow({ foreground: notepad, windows: [lu, notepad] }, 'Notepad', 'Type hello')).toBeNull()
+    expect(startWindow({ foreground: notepad, windows: [pny, notepad] }, 'Notepad', 'Type hello')).toBeNull()
 
     const { deps, calls } = scripted([
-      '{"thought":"Type.","action":"type","text":"hello from LU"}',
-      '{"thought":"Done.","action":"done","summary":"hello from LU is in Notepad."}',
+      '{"thought":"Type.","action":"type","text":"hello from PNY"}',
+      '{"thought":"Done.","action":"done","summary":"hello from PNY is in Notepad."}',
     ], { windows: async () => listed })
-    const result = await runComputerTask({ goal: 'Type hello from LU into Notepad' }, run('r1'), undefined, deps)
+    const result = await runComputerTask({ goal: 'Type hello from PNY into Notepad' }, run('r1'), undefined, deps)
     expect(result).toMatch(/^The screen task is finished\./)
     expect(calls.map((c) => c.action)).toEqual(['screenshot', 'focus_window', 'type'])
     expect(calls[1]).toEqual({ action: 'focus_window', window_id: 7 })
@@ -732,9 +732,9 @@ describe('the same guarded path as computer_use', () => {
 
   it('goes on after a first move that was off limits: the operator picks the window it needs', async () => {
     // Found in the real Windows build. A task asked for in the chat starts
-    // with LU's own window in front. The first key press was refused there,
+    // with PNY's own window in front. The first key press was refused there,
     // and the task used to end on the spot.
-    const refused: ComputerStep = { text: 'Error: LU does not control its own window.', end: 'blocked' }
+    const refused: ComputerStep = { text: 'Error: PNY does not control its own window.', end: 'blocked' }
     let keys = 0
     const { deps, asked, calls } = scripted([
       '{"thought":"Open the start menu.","action":"key","keys":"win"}',
@@ -749,7 +749,7 @@ describe('the same guarded path as computer_use', () => {
     expect(calls.map((c) => c.action)).toEqual(['screenshot', 'screenshot', 'focus_window', 'type'])
     // The operator read why nothing happened, and what to do instead.
     const second = asked[1].map((m) => m.content).join('\n')
-    expect(second).toContain('LU does not control its own window. Nothing was done. Bring the window you need to the front with focus_window')
+    expect(second).toContain('PNY does not control its own window. Nothing was done. Bring the window you need to the front with focus_window')
   })
 
   it('stops in the middle when the user presses Stop, and stays stopped for that run', async () => {

@@ -22,7 +22,7 @@ vi.mock('../../api/providers/client-cache', () => ({ clearProviderCache: vi.fn()
 
 import { useProviderStore } from '../providerStore'
 
-const KEY = 'lu-providers'
+const KEY = 'pny-providers'
 
 function seed(state: Record<string, unknown>) {
   window.localStorage.setItem(KEY, JSON.stringify({ state, version: 1 }))
@@ -46,7 +46,7 @@ describe('engineOptedOut backfill on a blob written before the flag existed', ()
         ollama: { id: 'ollama', name: 'Ollama', enabled: true, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true },
         openai: { id: 'openai', name: 'LU Engine', enabled: false, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: false },
         anthropic: { id: 'anthropic', name: 'Anthropic', enabled: false, baseUrl: 'https://api.anthropic.com', apiKey: '', isLocal: false },
-        'lu-cloud': { id: 'lu-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
+        'pny-cloud': { id: 'pny-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
       },
       hideBackendSelector: false,
       // No `engineOptedOut` key: this is what makes it a pre-3.0.1 blob.
@@ -63,7 +63,7 @@ describe('engineOptedOut backfill on a blob written before the flag existed', ()
         ollama: { id: 'ollama', name: 'Ollama', enabled: false, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true },
         openai: { id: 'openai', name: 'LU Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true },
         anthropic: { id: 'anthropic', name: 'Anthropic', enabled: false, baseUrl: 'https://api.anthropic.com', apiKey: '', isLocal: false },
-        'lu-cloud': { id: 'lu-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
+        'pny-cloud': { id: 'pny-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
       },
       hideBackendSelector: false,
     })
@@ -80,7 +80,7 @@ describe('engineOptedOut backfill on a blob written before the flag existed', ()
         ollama: { id: 'ollama', name: 'Ollama', enabled: false, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true },
         openai: { id: 'openai', name: 'LM Studio', enabled: true, baseUrl: 'http://localhost:1234/v1', apiKey: '', isLocal: true, managed: false, displaced: { name: 'Jan', baseUrl: 'http://localhost:1337/v1', isLocal: true, managed: false } },
         anthropic: { id: 'anthropic', name: 'Anthropic', enabled: false, baseUrl: 'https://api.anthropic.com', apiKey: '', isLocal: false },
-        'lu-cloud': { id: 'lu-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
+        'pny-cloud': { id: 'pny-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
       },
       hideBackendSelector: false,
       engineOptedOut: false,

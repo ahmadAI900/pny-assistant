@@ -45,7 +45,7 @@ import { Rec, HOWTO_OUT } from './rec'
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 test('mac-motion', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   const dir = `${HOWTO_OUT}/mac-motion/assets`
   const clip = readFileSync(`${dir}/result.webm`).toString('base64')
@@ -58,7 +58,7 @@ test('mac-motion', async ({ page }) => {
     },
     // Fixture 4.
     fixtures: async (p) => { await p.addInitScript((b64: string) => {
-      (window as unknown as { __E2E_MEDIA_FILES__: Record<string, string> }).__E2E_MEDIA_FILES__ = { '/tmp/lu-e2e/videos/e2e-vid.mp4': b64 }
+      (window as unknown as { __E2E_MEDIA_FILES__: Record<string, string> }).__E2E_MEDIA_FILES__ = { '/tmp/pny-e2e/videos/e2e-vid.mp4': b64 }
     }, clip) },
   })
   await rec.openCreate('Motion Control')
@@ -82,7 +82,7 @@ test('mac-motion', async ({ page }) => {
   await rec.key(600)
   rec.hold(0.5)
 
-  rec.scene('A start image and a motion clip. LU turns the clip into edges, and the video follows them.')
+  rec.scene('A start image and a motion clip. PNY turns the clip into edges, and the video follows them.')
   await rec.cam(image, 1.35, 0.7)
   let chooser = page.waitForEvent('filechooser')
   await rec.click(image, { dur: 0.5, settle: 60, after: 0.1 })

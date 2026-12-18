@@ -220,9 +220,9 @@ describe('failure cases', () => {
     const on = () => {
       heard += 1
     }
-    window.addEventListener('lu:memory-warning', on)
+    window.addEventListener('pny:memory-warning', on)
     hook.speicherWarnung()
-    window.removeEventListener('lu:memory-warning', on)
+    window.removeEventListener('pny:memory-warning', on)
     expect(heard).toBe(1)
   })
 })
@@ -230,10 +230,10 @@ describe('failure cases', () => {
 describe('install', () => {
   it('puts the object on the window and marks the document', () => {
     const installed = installTestHook()
-    expect(window.__LU_TEST__).toBe(installed)
-    expect(document.documentElement.dataset.luAbnahme).toBe('1')
-    delete window.__LU_TEST__
-    delete document.documentElement.dataset.luAbnahme
+    expect(window.__PNY_TEST__).toBe(installed)
+    expect(document.documentElement.dataset.pnyAbnahme).toBe('1')
+    delete window.__PNY_TEST__
+    delete document.documentElement.dataset.pnyAbnahme
   })
 })
 

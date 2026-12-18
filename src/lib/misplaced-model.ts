@@ -10,7 +10,7 @@
  * ComfyUI rejects such a prompt while validating it, before anything runs.
  * This reads that rejection: a loader that did not find its file, and the
  * file is in the other main-model folder. Then the user is told which file,
- * where it is, where it belongs and what to do. LU does not move a file the
+ * where it is, where it belongs and what to do. PNY does not move a file the
  * user put there (ModelFileInfo.tsx); it says where.
  */
 

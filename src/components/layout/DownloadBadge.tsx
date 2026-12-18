@@ -174,7 +174,7 @@ export function DownloadBadge() {
           <motion.div
             ref={panelRef}
             style={panel.style}
-            className={`absolute right-0 w-72 rounded-lg overflow-x-hidden overflow-y-auto scrollbar-thin z-50 lu-elevated ${panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5'}`}
+            className={`absolute right-0 w-72 rounded-lg overflow-x-hidden overflow-y-auto scrollbar-thin z-50 pny-elevated ${panel.nachOben ? 'bottom-full mb-1.5' : 'top-full mt-1.5'}`}
             initial={{ opacity: 0, y: panel.nachOben ? 6 : -6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: panel.nachOben ? 6 : -6, scale: 0.98 }}
@@ -241,7 +241,7 @@ export function DownloadBadge() {
                         {state.progress.total && state.progress.completed !== undefined && (
                           <>
                             <ProgressBar progress={prog} />
-                            <p className="text-[0.55rem] text-gray-500 mt-0.5 lu-hud-num">
+                            <p className="text-[0.55rem] text-gray-500 mt-0.5 pny-hud-num">
                               {formatBytes(state.progress.completed || 0)} / {formatBytes(state.progress.total)}
                               {prog > 0 && <span className="ml-1.5 text-blue-400">{Math.round(prog)}%</span>}
                               {(state.rate?.speed ?? 0) > 0 && <span className="ml-1.5 text-gray-400">{formatBytes(state.rate!.speed)}/s</span>}
@@ -357,7 +357,7 @@ export function DownloadBadge() {
                       <>
                         {totalBytes > 0 && <ProgressBar progress={bundleProg} />}
                         <div className="flex items-center justify-between mt-0.5">
-                          <p className="text-[0.55rem] text-gray-500 lu-hud-num">
+                          <p className="text-[0.55rem] text-gray-500 pny-hud-num">
                             {totalBytes > 0 ? `${formatBytes(doneBytes)} / ${formatBytes(totalBytes)}` : 'Starting...'}
                             {bundleProg > 0 && <span className="ml-1.5 text-blue-400">{Math.round(bundleProg)}%</span>}
                             {bundleSpeed > 0 && <span className="ml-1.5 text-gray-400">{formatBytes(bundleSpeed)}/s</span>}
@@ -397,7 +397,7 @@ export function DownloadBadge() {
                             {files.map(({ id, d }) => (
                               <div key={id} className="flex items-center justify-between text-[0.55rem] text-gray-500">
                                 <span className="truncate flex-1 font-mono">{d.filename || id}</span>
-                                <span className="shrink-0 ml-2 flex items-center gap-1 lu-hud-num">
+                                <span className="shrink-0 ml-2 flex items-center gap-1 pny-hud-num">
                                   {d.status === 'complete' ? <span className="text-green-400">Done</span>
                                     : d.status === 'error' && isPermanentDownloadError(d.error) ? (
                                       <span className="text-red-400" title={d.error}>Unavailable</span>
@@ -475,7 +475,7 @@ export function DownloadBadge() {
                     {live && job.total > 0 && (
                       <div className="mt-1">
                         <ProgressBar progress={prog} />
-                        <p className="text-[0.55rem] text-gray-500 mt-0.5 lu-hud-num">
+                        <p className="text-[0.55rem] text-gray-500 mt-0.5 pny-hud-num">
                           {formatBytes(job.progress)} / {formatBytes(job.total)}
                           <span className="ml-1.5 text-blue-400">{Math.round(prog)}%</span>
                           {job.speed > 0 && <span className="ml-1.5 text-gray-400">{formatBytes(job.speed)}/s</span>}
@@ -519,7 +519,7 @@ export function DownloadBadge() {
                     ) : e.total > 0 ? (
                       <>
                         <ProgressBar progress={prog} />
-                        <p className="text-[0.55rem] text-gray-500 mt-0.5 lu-hud-num">
+                        <p className="text-[0.55rem] text-gray-500 mt-0.5 pny-hud-num">
                           {formatBytes(e.progress)} / {formatBytes(e.total)}
                           {prog > 0 && <span className="ml-1.5 text-blue-400">{Math.round(prog)}%</span>}
                           {e.speed > 0 && <span className="ml-1.5 text-gray-400">{formatBytes(e.speed)}/s</span>}

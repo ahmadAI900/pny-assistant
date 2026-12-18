@@ -2,7 +2,7 @@
 //! speech-to-text engine next to faster-whisper.
 //!
 //! It runs on NVIDIA's own runtime, NeMo-Speech.cpp, a native program without
-//! Python. LU fetches the release archive for this machine and the model file
+//! Python. PNY fetches the release archive for this machine and the model file
 //! once, keeps each only when size and sha256 match the pins in
 //! `parakeet/manifest.json`, and starts `nemo-speech serve` on 127.0.0.1 the
 //! first time a take is transcribed. The server listens on a free port and
@@ -96,7 +96,7 @@ impl Manifest {
     pub fn parse(text: &str) -> Result<Self, String> {
         let m: Manifest = serde_json::from_str(text).map_err(|e| format!("The Parakeet manifest could not be read: {e}."))?;
         if m.schema != SUPPORTED_SCHEMA {
-            return Err(format!("The Parakeet manifest has schema {}, this LU reads {SUPPORTED_SCHEMA}.", m.schema));
+            return Err(format!("The Parakeet manifest has schema {}, this PNY reads {SUPPORTED_SCHEMA}.", m.schema));
         }
         let remotes = m.runtime.builds.iter().map(|b| (&b.remote, b.dir.as_str())).chain(std::iter::once((&m.model.remote, m.model.file.as_str())));
         for (remote, name) in remotes {
@@ -774,7 +774,7 @@ mod tests {
     }
 
     fn tmp(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("lu-parakeet-test-{name}-{}", uuid::Uuid::new_v4().simple()));
+        let d = std::env::temp_dir().join(format!("pny-parakeet-test-{name}-{}", uuid::Uuid::new_v4().simple()));
         std::fs::create_dir_all(&d).unwrap();
         d
     }

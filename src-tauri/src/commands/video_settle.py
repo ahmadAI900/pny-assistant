@@ -1,6 +1,6 @@
 """Colour settle for a video made of several sections laid end to end.
 
-LU writes this file into a private temp folder and runs it with ComfyUI's own
+PNY writes this file into a private temp folder and runs it with ComfyUI's own
 Python (``python -I video_settle.py --input A --output B --boundaries 157
 --anchor-end 81 --window 8``). Only numpy and PyAV (``av``) are imported
 besides the standard library; both are in ComfyUI's requirements.txt.
@@ -60,7 +60,7 @@ from fractions import Fraction
 import av
 import numpy as np
 
-# 4096 x 2304: far above anything LU renders.
+# 4096 x 2304: far above anything PNY renders.
 MAX_PIXELS = 4096 * 2304
 MAX_WINDOW = 60
 # The drift this takes out builds up over sections; the clamp only stops a

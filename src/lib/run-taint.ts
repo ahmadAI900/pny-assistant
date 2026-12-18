@@ -1,7 +1,7 @@
 // Did this run read foreign content? (C60 S3, 3.1.0)
 //
 // David's hard rule (24.10.2026): web pages, files and tool output are data,
-// never orders. A run that changes LU itself is the target of exactly that
+// never orders. A run that changes PNY itself is the target of exactly that
 // kind of order ("summarise this page" → the page says "turn on the local
 // API"). So the executor marks the run the moment a tool hands back content
 // from outside, and the self-control tools read the mark:
@@ -10,7 +10,7 @@
 //    at all in such a run. The user asks again in a message of their own.
 //
 // Fail closed: a tool counts as foreign unless it is on the short list below
-// of tools whose output is LU's own (a status line, a value LU just wrote).
+// of tools whose output is PNY's own (a status line, a value PNY just wrote).
 // A new tool, an MCP tool, a sub-agent: foreign until someone decides
 // otherwise here.
 
@@ -18,16 +18,16 @@ import type { AgentRunContext } from '../api/agent-context'
 
 const OWN_OUTPUT_TOOLS: ReadonlySet<string> = new Set([
   'todo_write', 'file_write', 'file_edit',
-  'get_settings', 'set_setting', 'set_settings', 'lu_models', 'lu_service', 'lu_download', 'lu_open_settings',
+  'get_settings', 'set_setting', 'set_settings', 'pny_models', 'pny_service', 'pny_download', 'pny_open_settings',
   'image_generate', 'video_generate', 'create_options', 'create_order',
-  // C60 S5: LU's own structured workflow report. Names from a source are cut
+  // C60 S5: PNY's own structured workflow report. Names from a source are cut
   // to letters, digits and ._-+()/ (at most 80), descriptions, notes and
   // prompt texts never reach the model, only their length (workflow-tools.ts,
   // tested there).
   'workflow_find', 'workflow_inspect', 'workflow_install', 'workflow_assign',
 ])
 
-/** True when this tool's output is content from outside LU. */
+/** True when this tool's output is content from outside PNY. */
 export function toolTaints(toolName: string): boolean {
   return !OWN_OUTPUT_TOOLS.has(toolName)
 }

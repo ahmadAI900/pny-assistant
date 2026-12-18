@@ -1,6 +1,6 @@
 /**
  * A LoRA from a pasted link (GitHub wish G2): what the link names, what the
- * host says about the file behind it, and whether LU takes it.
+ * host says about the file behind it, and whether PNY takes it.
  *
  * Pure. The fetching lives in `api/lora-link.ts`, so every rule here is
  * tested against stored answers of the two hosts, with no network.
@@ -13,7 +13,7 @@
  *    of a `.safetensors` file.
  *
  * Nothing is guessed. A CivitAI model that is not a LoRA is refused, a base
- * model LU does not know is named as such, and a Hugging Face file whose page
+ * model PNY does not know is named as such, and a Hugging Face file whose page
  * does not say it is a LoRA is downloaded only after the user has read that.
  */
 import { asNumber, asRecordArray, asString, asStringArray, isRecord, prop } from '../types/json-guards'
@@ -23,7 +23,7 @@ export type LoraLinkRef =
   | { kind: 'civitai'; modelId?: number; versionId?: number }
   | { kind: 'hf'; repo: string; rev: string; path: string }
 
-/** What the link is, or the sentence that says why LU does not take it. */
+/** What the link is, or the sentence that says why PNY does not take it. */
 export type LoraLinkParse = { ok: true; ref: LoraLinkRef } | { ok: false; error: string }
 
 export const LORA_LINK_HOSTS_HINT = 'Paste a link to a LoRA on civitai.com or huggingface.co.'
@@ -48,7 +48,7 @@ export function parseLoraLink(input: string): LoraLinkParse {
   const host = url.hostname.toLowerCase()
   const civitai = host === 'civitai.com' || host === 'www.civitai.com'
   const hf = host === 'huggingface.co' || host === 'www.huggingface.co'
-  if (!civitai && !hf) return { ok: false, error: `LU takes LoRA links from civitai.com and huggingface.co only. ${LORA_LINK_HOSTS_HINT}` }
+  if (!civitai && !hf) return { ok: false, error: `PNY takes LoRA links from civitai.com and huggingface.co only. ${LORA_LINK_HOSTS_HINT}` }
   if (url.protocol !== 'https:') return { ok: false, error: 'Only https links are taken. Copy the link from the address bar of your browser.' }
   if (url.username || url.password || (url.port && url.port !== '443')) {
     return { ok: false, error: `This link carries a user name or a port. ${LORA_LINK_HOSTS_HINT}` }
@@ -86,14 +86,14 @@ export function parseLoraLink(input: string): LoraLinkParse {
   const [owner, repo, , rev, ...rest] = decoded
   const path = rest.join('/')
   if (!/\.safetensors$/i.test(path)) {
-    return { ok: false, error: 'LU loads LoRAs as .safetensors files only, and this link names another kind of file.' }
+    return { ok: false, error: 'PNY loads LoRAs as .safetensors files only, and this link names another kind of file.' }
   }
   return { ok: true, ref: { kind: 'hf', repo: `${owner}/${repo}`, rev, path } }
 }
 
 // ─── Base models ───
 
-/** The base models LU knows by name. `null` from the readers below means
+/** The base models PNY knows by name. `null` from the readers below means
  *  "not one of these", which the panel says in so many words. */
 export type LoraFamily =
   | 'SD 1.5' | 'SD 2' | 'SDXL' | 'SD 3.5'
@@ -175,7 +175,7 @@ export interface LoraLinkInfo {
   name: string
   /** The host's own word for the base model, as it stands there. */
   baseModelRaw?: string
-  /** The family LU reads from it, or null when LU does not know it. */
+  /** The family PNY reads from it, or null when PNY does not know it. */
   family: LoraFamily | null
   filename: string
   sizeBytes?: number
@@ -247,7 +247,7 @@ export function civitaiLoraFromVersion(
     && (asString(prop(f, 'type')) ?? 'Model').toLowerCase() === 'model')
   const file = safetensors.find((f) => prop(f, 'primary') === true) ?? safetensors[0]
   if (!file) {
-    return { ok: false, error: 'This CivitAI version has no .safetensors file. LU loads LoRAs as .safetensors files only.' }
+    return { ok: false, error: 'This CivitAI version has no .safetensors file. PNY loads LoRAs as .safetensors files only.' }
   }
   const versionId = asNumber(prop(version, 'id'))
   const downloadUrl = asString(prop(file, 'downloadUrl'))
@@ -261,7 +261,7 @@ export function civitaiLoraFromVersion(
   const warnings: string[] = []
   if (!family) {
     warnings.push(raw
-      ? `LU does not know the base model "${raw}". Check on the CivitAI page which image model this LoRA is for.`
+      ? `PNY does not know the base model "${raw}". Check on the CivitAI page which image model this LoRA is for.`
       : 'CivitAI names no base model for this LoRA. Check on its page which image model it is for.')
   }
   const versionName = asString(prop(version, 'name'))
@@ -398,7 +398,7 @@ export function hfLoraFromAnswers(
     warnings.push(`The page names more than one base model (${families.join(', ')}). Check which one this file is for.`)
   } else {
     warnings.push(bases.length > 0
-      ? `LU does not know the base model "${bases[0]}". Check on the page which image model this LoRA is for.`
+      ? `PNY does not know the base model "${bases[0]}". Check on the page which image model this LoRA is for.`
       : 'The Hugging Face page names no base model. Check on the page which image model this LoRA is for.')
   }
   const leaf = ref.path.split('/').pop() ?? ref.path
@@ -426,10 +426,10 @@ export function macFamilyWarning(family: LoraFamily | null): string | null {
   return `On this Mac, LoRAs run with ${MAC_LORA_FAMILIES.join(', ')} only.${family ? ` This one is for ${family}.` : ''}`
 }
 
-/** "SDXL (Illustrious)", "Z-Image", or the host's own word when LU does not
+/** "SDXL (Illustrious)", "Z-Image", or the host's own word when PNY does not
  *  know it. */
 export function familyLabel(info: Pick<LoraLinkInfo, 'family' | 'baseModelRaw' | 'source'>): string {
-  if (!info.family) return info.baseModelRaw ? `${info.baseModelRaw} (unknown to LU)` : 'Not stated'
+  if (!info.family) return info.baseModelRaw ? `${info.baseModelRaw} (unknown to PNY)` : 'Not stated'
   const raw = info.baseModelRaw?.trim()
   // CivitAI's word says more than the family when it is a fork of it
   // ("Illustrious", "Pony"); a Hugging Face repo id says nothing more.

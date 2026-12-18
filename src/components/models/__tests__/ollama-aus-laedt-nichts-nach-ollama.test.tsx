@@ -4,7 +4,7 @@
  * 3.1.4, der Vorfall aus dem W69-Echtlauf (27.11.2026): In einer Testapp war
  * Ollama ausgeschaltet, im Chat-Picker stand aber noch ein Ollama-Modell. Ein
  * eingefuegter Hugging-Face-Link ging durch den Dialog, der kein Ziel nannte,
- * und LU zog die Datei als Pull in Ollama. resolveTextDownloadTarget fragte
+ * und PNY zog die Datei als Pull in Ollama. resolveTextDownloadTarget fragte
  * beim aktiven Ollama-Modell nicht, ob Ollama an ist.
  *
  * Hier genau dieser Ablauf am gerenderten Discover: Ollama aus (vom Nutzer
@@ -42,7 +42,7 @@ vi.mock('../../../api/comfyui', async (importOriginal) => ({
 vi.mock('../../../api/discover', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../../api/discover')>()),
   resolveHfGgufFiles: vi.fn(async () => null),
-  luEngineDownloadDir: vi.fn(async () => '/shared/Models'),
+  pnyEngineDownloadDir: vi.fn(async () => '/shared/Models'),
   detectProviderModelPath: vi.fn(async () => '/lmstudio/models'),
   checkDownloadSpace: vi.fn(async () => null),
 }))
@@ -58,7 +58,7 @@ vi.mock('../../../lib/hardware', async (importOriginal) => ({
   getTotalRamGb: vi.fn(async () => 64),
 }))
 vi.mock('../CivitaiSearchPanel', () => ({ CivitaiSearchPanel: () => null }))
-vi.mock('../../chat/LuEngineSwitchBar', () => ({ LuEngineSwitchBar: () => null }))
+vi.mock('../../chat/PnyEngineSwitchBar', () => ({ PnyEngineSwitchBar: () => null }))
 
 import { DiscoverModels } from '../DiscoverModels'
 import { useModelStore } from '../../../stores/modelStore'
@@ -93,7 +93,7 @@ beforeEach(() => {
 })
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
-describe('Ollama switched off in LU: nothing goes into Ollama', () => {
+describe('Ollama switched off in PNY: nothing goes into Ollama', () => {
   it('the rule: an Ollama model left in the picker does not make Ollama the target', () => {
     const openai = { enabled: true, managed: true }
     expect(resolveTextDownloadTarget({ activeChatModel: OLLAMA_MODEL, openai, ollamaEnabled: false })).toBe('builtin')

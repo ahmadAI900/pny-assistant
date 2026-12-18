@@ -37,7 +37,7 @@ export const useCharacterNames = create<CharacterNames>()(
         return { names: rest }
       }),
     }),
-    { name: 'lu-character-names', storage: safeJSONStorage() },
+    { name: 'pny-character-names', storage: safeJSONStorage() },
   ),
 )
 

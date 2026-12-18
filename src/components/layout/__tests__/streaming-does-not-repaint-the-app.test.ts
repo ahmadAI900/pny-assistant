@@ -49,7 +49,7 @@ function message(overrides: Partial<Message> = {}): Message {
  * component would have been woken for.
  */
 function wakeUpsWhileStreaming<T>(selector: (s: ReturnType<typeof useChatStore.getState>) => T): number {
-  const id = useChatStore.getState().createConversation('m', '', 'lu')
+  const id = useChatStore.getState().createConversation('m', '', 'pny')
   const m = message()
   useChatStore.getState().addMessage(id, m)
 
@@ -130,7 +130,7 @@ describe('the projection still reflects everything a row paints', () => {
   it('a mode switch changes the projection', () => {
     const base = { id: '1', title: 'x', messages: [], model: '', systemPrompt: '', createdAt: 0, updatedAt: 0 }
     expect(sameSidebarRows(
-      [toSidebarRow({ ...base, mode: 'lu' })],
+      [toSidebarRow({ ...base, mode: 'pny' })],
       [toSidebarRow({ ...base, mode: 'codex' })],
     )).toBe(false)
   })

@@ -53,17 +53,17 @@ vi.mock('../../mlx-image', async (orig) => ({
     if (io.imageHangs) {
       return new Promise((_r, reject) => watch.signal?.addEventListener('abort', () => reject(new Error('The image was cancelled.'))))
     }
-    return Promise.resolve({ dataUrl: 'data:image/png;base64,AA', width: 1024, height: 1024, localPath: '/Users/t/Library/LU/images/mlx-2.png' })
+    return Promise.resolve({ dataUrl: 'data:image/png;base64,AA', width: 1024, height: 1024, localPath: '/Users/t/Library/PNY/images/mlx-2.png' })
   },
 }))
 vi.mock('../../mlx-video', async (orig) => ({
   ...(await orig<typeof import('../../mlx-video')>()),
-  stageStartImage: async () => { io.staged += 1; return `/Users/t/Library/LU/video/start-images/staged-${io.staged}.png` },
+  stageStartImage: async () => { io.staged += 1; return `/Users/t/Library/PNY/video/start-images/staged-${io.staged}.png` },
   getVideoStatus: async () => ({ available: true, mlxInstalled: true, ltx2MlxInstalled: true }),
   listVideoModels: async () => [
     { id: 'ltx-2.3', name: 'LTX 2.3', installed: true, fps: 24, acceptsImage: true, requiresImage: false, negativePrompt: false },
   ],
-  generateVideo: async (p: Record<string, unknown>) => { io.videoCalls.push(p); return { output: '/Users/t/Library/LU/video/clip-1.mp4' } },
+  generateVideo: async (p: Record<string, unknown>) => { io.videoCalls.push(p); return { output: '/Users/t/Library/PNY/video/clip-1.mp4' } },
   getVideoProgress: async () => ({ status: io.videoStatus }),
   cancelVideo: async () => { io.cancelVideo += 1; return { ok: true } },
 }))
@@ -112,7 +112,7 @@ describe('image_generate on a Mac', () => {
     const out = await registry.execute('image_generate', { prompt: 'a lighthouse', settings: { aspectRatio: '9:16' } }, 1, run)
     expect(out).toBe('Image generated: mlx-2.png (prompt: "a lighthouse")\nfile:///Users/t/Library/LU/images/mlx-2.png')
     expect(mediaCallSucceeded('image_generate', out)).toBe(true)
-    expect(fileUrlToPath(localMediaUrlFromResult(out)!)).toBe('/Users/t/Library/LU/images/mlx-2.png')
+    expect(fileUrlToPath(localMediaUrlFromResult(out)!)).toBe('/Users/t/Library/PNY/images/mlx-2.png')
     const a = io.imageCalls[0].args
     expect(Number(a.height)).toBeGreaterThan(Number(a.width))
     expect(a.images).toBeUndefined()
@@ -125,22 +125,22 @@ describe('image_generate on a Mac', () => {
     expect(mediaCallSucceeded('image_generate', out)).toBe(true)
     const a = io.imageCalls[0].args
     expect(a.model).toBe('qwen-image-2.1')
-    expect(a.images).toEqual(['/Users/t/Library/LU/video/start-images/staged-1.png'])
+    expect(a.images).toEqual(['/Users/t/Library/PNY/video/start-images/staged-1.png'])
     expect(a.strength).toBe(1)
     expect(a.resolution).toBe(1056) // 1024 is the side the engine moves
   })
 
   it('an edit of an earlier picture of the chat: its path, no copy', async () => {
-    io.conversations[0].messages.push(earlierMacImage('/Users/t/Library/LU/images/mlx-1.png'))
+    io.conversations[0].messages.push(earlierMacImage('/Users/t/Library/PNY/images/mlx-1.png'))
     await registry.execute('image_generate', { prompt: 'same at night', inputImage: 'mlx-1.png', denoise: 0.7 }, 1, run)
-    expect(io.imageCalls[0].args.images).toEqual(['/Users/t/Library/LU/images/mlx-1.png'])
+    expect(io.imageCalls[0].args.images).toEqual(['/Users/t/Library/PNY/images/mlx-1.png'])
     expect(io.imageCalls[0].args.strength).toBe(0.7)
     expect(io.staged).toBe(0)
   })
 
   it('no model that edits: said plainly, and no picture from text in its place', async () => {
     io.imageModels = [{ id: 'sd-turbo', name: 'SD-Turbo', installed: true, editImages: 0 }]
-    io.conversations[0].messages.push(earlierMacImage('/Users/t/Library/LU/images/mlx-1.png'))
+    io.conversations[0].messages.push(earlierMacImage('/Users/t/Library/PNY/images/mlx-1.png'))
     const out = await registry.execute('image_generate', { prompt: 'x', inputImage: 'mlx-1.png' }, 1, run)
     expect(out).toMatch(/No installed model on this Mac edits pictures/)
     expect(io.imageCalls).toHaveLength(0)
@@ -148,7 +148,7 @@ describe('image_generate on a Mac', () => {
   })
 
   it('a guessed name: refused with what this chat has', async () => {
-    io.conversations[0].messages.push(earlierMacImage('/Users/t/Library/LU/images/mlx-1.png'))
+    io.conversations[0].messages.push(earlierMacImage('/Users/t/Library/PNY/images/mlx-1.png'))
     const out = await registry.execute('image_generate', { prompt: 'x', inputImage: 'photo.png' }, 1, run)
     expect(out).toContain('There is no picture "photo.png" in this chat')
     expect(out).toContain('"mlx-1.png" (made in this chat)')
@@ -172,10 +172,10 @@ describe('image_generate on a Mac', () => {
 describe('video_generate on a Mac', () => {
   it('a clip from an earlier picture of the chat: its path is the start image, the clip plays from disk', async () => {
     io.videoStatus = 'complete'
-    io.conversations[0].messages.push(earlierMacImage('/Users/t/Library/LU/images/mlx-1.png'))
+    io.conversations[0].messages.push(earlierMacImage('/Users/t/Library/PNY/images/mlx-1.png'))
     const out = await registry.execute('video_generate', { prompt: 'waves', inputImage: 'mlx-1.png', seconds: 5 }, 1, run)
     expect(out).toBe('Video generated: clip-1.mp4 (prompt: "waves")\nfile:///Users/t/Library/LU/video/clip-1.mp4')
-    expect(io.videoCalls[0].initImage).toBe('/Users/t/Library/LU/images/mlx-1.png')
+    expect(io.videoCalls[0].initImage).toBe('/Users/t/Library/PNY/images/mlx-1.png')
     expect(mediaCallSucceeded('video_generate', out)).toBe(true)
   })
 
@@ -183,7 +183,7 @@ describe('video_generate on a Mac', () => {
     io.videoStatus = 'complete'
     io.conversations[0].messages.push({ role: 'user', content: 'animate', images: [{ name: 'me.png', mimeType: 'image/png', data: B64 }] })
     await registry.execute('video_generate', { prompt: 'she waves', inputImage: 'attachment 1' }, 1, run)
-    expect(io.videoCalls[0].initImage).toBe('/Users/t/Library/LU/video/start-images/staged-1.png')
+    expect(io.videoCalls[0].initImage).toBe('/Users/t/Library/PNY/video/start-images/staged-1.png')
   })
 
   it('Stop ends the engine\'s process instead of polling on for an hour', async () => {

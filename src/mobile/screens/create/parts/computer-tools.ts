@@ -1,5 +1,5 @@
 /**
- * The tools of Create on "My computer" (A17, LU 3.0.8): the same tools as
+ * The tools of Create on "My computer" (A17, PNY 3.0.8): the same tools as
  * the cloud tool row (tools.ts), turned into the kinds the computer knows
  * (mobile-docs/remote/CREATE-V2.md). Pure: no store, no network.
  *
@@ -13,7 +13,7 @@
  *
  * A tool is shown when the computer names its feature word; a tool whose
  * kind the computer names as not available stays in the row and says the
- * computer's reason. A computer with LU 3.0.7 names only create-image and
+ * computer's reason. A computer with PNY 3.0.7 names only create-image and
  * create-video, so it gets the two tools it always had.
  */
 import {
@@ -81,7 +81,7 @@ export interface ComputerToolState {
 }
 
 export const TOOL_REASON = {
-  noModel: (what: string) => `Your computer has no model for ${what}. Add one in LU on your computer.`,
+  noModel: (what: string) => `Your computer has no model for ${what}. Add one in PNY on your computer.`,
   noCharacter: 'Your computer has no trained character. Train one in Create on your computer.',
 } as const
 

@@ -4,7 +4,7 @@
          return true;
      }
  
-+    // LU: only the outputs of the real blocks before the last one. Some
++    // PNY: only the outputs of the real blocks before the last one. Some
 +    // graphs keep the full rows in the last block (Qwen3.5 in b9949 does), so
 +    // the row count alone let a last layer through and the layer count no
 +    // longer matched; extra blocks such as MTP/NextN are never l_out here.
@@ -21,10 +21,10 @@
          // calculate diff and remove all zero rows
          auto v_diff_filtered = cb_data.calc_diff();
  
-+        // LU: a model whose layers cannot be read this way gets a clear line
++        // PNY: a model whose layers cannot be read this way gets a clear line
 +        // instead of an abort.
 +        if ((int) v_diff_filtered.size() != n_layers - 1) {
-+            fprintf(stderr, "LU: unsupported model: %d layer outputs for %d blocks\n", (int) v_diff_filtered.size(), n_layers - 1);
++            fprintf(stderr, "PNY: unsupported model: %d layer outputs for %d blocks\n", (int) v_diff_filtered.size(), n_layers - 1);
 +            return 1;
 +        }
 +

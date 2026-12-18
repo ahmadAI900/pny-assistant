@@ -1,8 +1,8 @@
 //! A33 (Discord, 17.11.2026): since 3.1.0 a right click in a text field opens
-//! LU's own menu (W33, src/components/ui/TextContextMenu.tsx) instead of the
+//! PNY's own menu (W33, src/components/ui/TextContextMenu.tsx) instead of the
 //! web view's, and with the web view's menu went the spelling suggestions it
 //! carried. The web view underlines a misspelled word with the spell checker
-//! of the system; this asks that same checker for the word, so LU's own menu
+//! of the system; this asks that same checker for the word, so PNY's own menu
 //! can offer the suggestions again.
 //!
 //! macOS: NSSpellChecker, the checker WKWebView underlines with.

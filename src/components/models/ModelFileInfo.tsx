@@ -1,7 +1,7 @@
 // Details for a ComfyUI file of the Installed list: an image or video model,
 // a LoRA, a VAE (D1, a user on Discord, 01.11.2026: the ⓘ beside the bin
 // did nothing, and LoRA rows had none). What the disk says, the page the file
-// came from when LU downloaded it, and the reason when the file cannot be read.
+// came from when PNY downloaded it, and the reason when the file cannot be read.
 import { ExternalLink, Loader2 } from 'lucide-react'
 import { Modal } from '../ui/Modal'
 import { ModalActions, ModalButton } from '../ui/ModalActions'
@@ -19,13 +19,13 @@ export interface ModelFileInfoState {
   size: number
   facts: ComfyFileFacts | null
   error: string | null
-  /** Hugging Face or CivitAI page, only when LU wrote it down. */
+  /** Hugging Face or CivitAI page, only when PNY wrote it down. */
   page: string | null
 }
 
 /**
  * A27 (GitHub #234): the file's header names another models folder than the
- * one it sits in. LU does not move a file the user put there; it says where
+ * one it sits in. PNY does not move a file the user put there; it says where
  * ComfyUI expects it.
  */
 export function wrongFolderNote(foundIn: string, belongsIn: string): string {
@@ -70,7 +70,7 @@ export function ModelFileInfo({ info, onClose }: { info: ModelFileInfoState | nu
           </dl>
           {facts?.ownFolder && (
             <p className="t-micro text-gray-600 dark:text-gray-300 mb-3">
-              This file is in your own model folder (Settings, Storage). LU reads it from there and does not delete it.
+              This file is in your own model folder (Settings, Storage). PNY reads it from there and does not delete it.
             </p>
           )}
           {facts?.belongsIn && (

@@ -68,7 +68,7 @@ describe('Edit on the last answer', () => {
 
 describe('the thinking line of the last answer', () => {
   const thought = (over: Partial<Message> = {}) => answer({ content: '', thinking: 'Reasoning about it', ...over })
-  const live = () => !!document.querySelector('.lu-tool-shimmer')
+  const live = () => !!document.querySelector('.pny-tool-shimmer')
 
   it('moves while the answer streams', () => {
     render(<MessageBubble message={thought()} isLast isStreaming />)

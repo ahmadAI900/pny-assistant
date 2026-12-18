@@ -271,7 +271,7 @@ describe('das Fenster selbst', () => {
   it('im eigenen Fenster ist der Marker kein stiller Fall: der Knopf sagt, was passiert, und ein Fehler steht da', () => {
     expect(ONBOARDING_TSX).toContain("setHandover({ phase: 'running' })")
     expect(ONBOARDING_TSX).toContain("await backendCall('set_onboarding_done')")
-    expect(ONBOARDING_TSX).toContain("handover.phase === 'running' ? 'Opening LU…'")
+    expect(ONBOARDING_TSX).toContain("handover.phase === 'running' ? 'Opening PNY…'")
     expect(ONBOARDING_TSX).toContain("{handover.phase === 'failed' && (")
   })
 })

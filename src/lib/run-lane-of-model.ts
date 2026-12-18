@@ -98,12 +98,12 @@ export interface LaneFacts {
  * Als `if (id === 'anthropic' || ...)` waere er stillschweigend lokal oder
  * stillschweigend cloud, je nachdem, wohin der Rueckfall zeigt, und niemand
  * bemerkte es, bis eine Karte umraeumt oder eine Warteschlange stockt. Genau
- * das ist in model-locality.ts passiert: `lu-cloud` hat dort keinen Zweig und
+ * das ist in model-locality.ts passiert: `pny-cloud` hat dort keinen Zweig und
  * faellt ans Ende durch. Die Antwort stimmt, aber sie ist nicht entschieden.
  */
 const LANE_BY_PROVIDER: Record<ProviderId, (f: LaneFacts) => RunLane> = {
   // Die eigene Wolke und Anthropic haben gar keinen lokalen Fall.
-  'lu-cloud': () => 'cloud',
+  'pny-cloud': () => 'cloud',
   anthropic: () => 'cloud',
   // Der mehrfach belegte Slot: eigener Motor, LM Studio, oder fremde API.
   openai: (f) => (f.openaiSlotIsLocal ? 'local' : 'cloud'),

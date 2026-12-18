@@ -5,7 +5,7 @@ import type { SamplingOverrides } from '../lib/sampling'
 export type Role = 'user' | 'assistant' | 'system' | 'tool'
 
 export interface ImageAttachment {
-  data: string       // base64 while composing; lu-attachment:v1:<sha256> in saved chats
+  data: string       // base64 while composing; pny-attachment:v1:<sha256> in saved chats
   mimeType: string   // e.g. 'image/png', 'image/jpeg'
   name: string       // filename
 }
@@ -158,7 +158,7 @@ export interface Message {
   hidden?: boolean
   tool_calls?: { id?: string; function: { name: string; arguments: Record<string, unknown> } }[]
   /** OpenAI tool-result linkage on role:'tool' messages. Persisted so id-based
-   *  providers (lu-cloud, OpenAI) can match a tool result to its call
+   *  providers (pny-cloud, OpenAI) can match a tool result to its call
    *  ACROSS turns. Without it, once a tool call is in the history the upstream 422s
    *  "tool_call_id: Field required" on every follow-up turn (Bug 4, 2026-07-11). */
   tool_call_id?: string
@@ -283,7 +283,7 @@ export interface Conversation {
   messages: Message[]
   model: string
   systemPrompt: string
-  mode?: 'lu' | 'codex' | 'openclaw' | 'remote'
+  mode?: 'pny' | 'codex' | 'openclaw' | 'remote'
   /** Shared with the paired phones ("Continue on phone", CHATS-V1.md): the
    *  phone lists it, reads it live and writes into it. */
   remoteShared?: boolean
@@ -342,7 +342,7 @@ export interface Conversation {
   forks?: Record<string, ChatFork>
   /** D26 (3.0.8): set on a chat made from a chatbot export. `fingerprint`
    *  hashes the messages as imported; when the chat's messages no longer
-   *  match it, the user went on in LU and a newer export must not replace
+   *  match it, the user went on in PNY and a newer export must not replace
    *  the chat (see lib/chat-import.ts). `version` is the export's last
    *  change (epoch ms) at import. Absent on every other chat. */
   importedFrom?: { fingerprint: string; version: number }

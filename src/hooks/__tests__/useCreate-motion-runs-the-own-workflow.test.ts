@@ -3,7 +3,7 @@
  * Discord, thread "I can't launch Wan2.2" (15.10.2026): Motion Control never
  * ran a workflow of the user's own. useCreate skipped the workflow lookup for
  * every lane with its own graph, so the Workflow picker of Advanced settings
- * could say a workflow was picked and the run still went out as LU's graph.
+ * could say a workflow was picked and the run still went out as PNY's graph.
  * Driven through the real generate path: the submitted graph is the user's
  * workflow, filled with the picked model, picture and clip.
  *
@@ -39,7 +39,7 @@ vi.mock('../../api/comfyui', async (orig) => ({
   submitWorkflow: vi.fn(async (wf: ComfyApiGraph) => { seen.submitted = wf; throw new Error('stop here') }),
 }))
 vi.mock('../../api/comfyui-ws', () => ({
-  CLIENT_ID: 'lu-test',
+  CLIENT_ID: 'pny-test',
   comfyWS: { connect: vi.fn(async () => { throw new Error('no socket') }), mark: () => 0, onPreview: () => () => {} },
 }))
 vi.mock('../../api/vram-handoff', async (orig) => ({
@@ -113,7 +113,7 @@ describe('Motion Control with a workflow of the user\'s own', () => {
     expect(wf['3'].inputs?.steps).toBe(6)
   })
 
-  it('LU\'s own Motion graph gets no negative prompt typed on another tab', async () => {
+  it('PNY\'s own Motion graph gets no negative prompt typed on another tab', async () => {
     // Motion Control has no prompt field and so no negative field either; a
     // negative left from Image or Video went into its graph unseen (3.0.7).
     useCreateStore.getState().setNegativePrompt('blurry hands, extra fingers')
@@ -123,7 +123,7 @@ describe('Motion Control with a workflow of the user\'s own', () => {
     expect(seen.laneNegative ?? '').toBe('')
   })
 
-  it('without a picked workflow LU builds its own graph as before', async () => {
+  it('without a picked workflow PNY builds its own graph as before', async () => {
     const { result } = renderHook(() => useCreate())
     await result.current.generate()
     expect(seen.built).toBe(1)

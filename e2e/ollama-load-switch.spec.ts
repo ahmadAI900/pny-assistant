@@ -15,7 +15,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
  * to the unload of a busy model and keeps it. The rule under test is written
  * down in src/lib/ollama-switch.ts.
  *
- * Run: LU_E2E_PORT=5407 npx playwright test e2e/ollama-load-switch.spec.ts
+ * Run: PNY_E2E_PORT=5407 npx playwright test e2e/ollama-load-switch.spec.ts
  */
 
 const BUSY = 'busy-model:27b'

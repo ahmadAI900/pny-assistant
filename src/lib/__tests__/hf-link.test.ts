@@ -49,7 +49,7 @@ describe('the second lock on the inbox', () => {
   })
 
   it('refuses shapes that are not the inbox', () => {
-    for (const raw of [null, undefined, 'locallyuncensored://open-model?repo=a/b', 42, [], { kind: 'download', repo: 'a/b' }, { kind: 'model', repo: 7 }, { kind: 'model', repo: 'a/b', file: 3 }]) {
+    for (const raw of [null, undefined, 'pnyassistant://open-model?repo=a/b', 42, [], { kind: 'download', repo: 'a/b' }, { kind: 'model', repo: 7 }, { kind: 'model', repo: 'a/b', file: 3 }]) {
       expect(readInbound(raw)).toBeNull()
     }
   })

@@ -16,7 +16,7 @@ const REPO_ROOT = resolve(__dirname, '../../..')
 const BASH = bashInterpreter()
 // The repo's own llama.cpp patches only apply to the real pinned source; the
 // fake upstreams below get none unless a test hands some in.
-const NO_PATCHES = mkdtempSync(join(tmpdir(), 'lu-no-patches-'))
+const NO_PATCHES = mkdtempSync(join(tmpdir(), 'pny-no-patches-'))
 
 /** Run a snippet with the script sourced. Returns stdout+stderr, both wanted:
  *  the pin guards report through die(), which writes to stderr. */
@@ -28,7 +28,7 @@ function runScript(
     const out = execFileSync(BASH, ['-c', `source '${SCRIPT}'; ${snippet}`], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
-      env: { ...process.env, LLAMA_LU_PATCH_DIR: NO_PATCHES, ...env },
+      env: { ...process.env, LLAMA_PNY_PATCH_DIR: NO_PATCHES, ...env },
     })
     return { code: 0, out: out.trim() }
   } catch (err) {
@@ -134,7 +134,7 @@ describe('build-llama.sh', () => {
     expect(code).not.toBe(0)
   })
 
-  it('appends .exe only for windows targets, and carries the lu- prefix', () => {
+  it('appends .exe only for windows targets, and carries the pny- prefix', () => {
     // GitHub #120: the output name gained the app prefix because Tauri's deb
     // bundler drops every externalBin into /usr/bin, where Debian's own
     // llama.cpp-tools package already owns llama-server and dpkg refuses the
@@ -142,10 +142,10 @@ describe('build-llama.sh', () => {
     // engine.rs and the NSIS hooks) and they have to agree, so the expected
     // strings below are the fourth guard against one of them drifting back.
     expect(callFn('out_name_for', 'x86_64-pc-windows-msvc').out).toBe(
-      'lu-llama-server-x86_64-pc-windows-msvc.exe',
+      'pny-llama-server-x86_64-pc-windows-msvc.exe',
     )
     expect(callFn('out_name_for', 'aarch64-apple-darwin').out).toBe(
-      'lu-llama-server-aarch64-apple-darwin',
+      'pny-llama-server-aarch64-apple-darwin',
     )
   })
 
@@ -408,24 +408,24 @@ describe('build-llama.sh — the llama.cpp revision is pinned to a commit', { ti
   })
 
   // P11 FEHLER 10 (David's test build, 31.10.2026): the vector tool aborted
-  // on Qwen3.5. The fix is LU's own patch to the generator, so the build
+  // on Qwen3.5. The fix is PNY's own patch to the generator, so the build
   // applies reviewed patches and still compiles nothing but the pinned
   // commit plus exactly those patches.
-  it('applies LU\'s patches to a clean checkout and accepts exactly that tree again', () => {
+  it('applies PNY\'s patches to a clean checkout and accepts exactly that tree again', () => {
     const up = fakeUpstream()
     const cache = tmp('llama-cache-patched-')
     const patches = tmp('llama-patches-')
-    writeFileSync(join(patches, '0001-lu.patch'), '--- a/CMakeLists.txt\n+++ b/CMakeLists.txt\n@@ -1 +1,2 @@\n project(fake)\n+# LU\n')
-    const env = { LLAMA_BUILD_CACHE: cache, LLAMA_REPO: up.path, LLAMA_TAG: up.tag, LLAMA_COMMIT: up.sha, LLAMA_LU_PATCH_DIR: patches }
+    writeFileSync(join(patches, '0001-pny.patch'), '--- a/CMakeLists.txt\n+++ b/CMakeLists.txt\n@@ -1 +1,2 @@\n project(fake)\n+# PNY\n')
+    const env = { LLAMA_BUILD_CACHE: cache, LLAMA_REPO: up.path, LLAMA_TAG: up.tag, LLAMA_COMMIT: up.sha, LLAMA_PNY_PATCH_DIR: patches }
     const first = runScript('ensure_src', env)
     expect(first.code, first.out).toBe(0)
-    expect(readFileSync(join(cache, 'llama.cpp', 'CMakeLists.txt'), 'utf8')).toBe('project(fake)\n# LU\n')
+    expect(readFileSync(join(cache, 'llama.cpp', 'CMakeLists.txt'), 'utf8')).toBe('project(fake)\n# PNY\n')
     // The cached, already patched tree is checked, not patched twice.
     const again = runScript('ensure_src', env)
     expect(again.code, again.out).toBe(0)
-    expect(readFileSync(join(cache, 'llama.cpp', 'CMakeLists.txt'), 'utf8')).toBe('project(fake)\n# LU\n')
+    expect(readFileSync(join(cache, 'llama.cpp', 'CMakeLists.txt'), 'utf8')).toBe('project(fake)\n# PNY\n')
     // A change on top of the patch in the patched file is refused.
-    writeFileSync(join(cache, 'llama.cpp', 'CMakeLists.txt'), 'project(fake)\n# LU\nadd_definitions(-DBACKDOOR)\n')
+    writeFileSync(join(cache, 'llama.cpp', 'CMakeLists.txt'), 'project(fake)\n# PNY\nadd_definitions(-DBACKDOOR)\n')
     const tampered = runScript('ensure_src', env)
     expect(tampered.code).not.toBe(0)
     expect(tampered.out).toContain('CMakeLists.txt differs')
@@ -435,8 +435,8 @@ describe('build-llama.sh — the llama.cpp revision is pinned to a commit', { ti
     const up = fakeUpstream()
     const cache = tmp('llama-cache-patched-extra-')
     const patches = tmp('llama-patches-extra-')
-    writeFileSync(join(patches, '0001-lu.patch'), '--- a/CMakeLists.txt\n+++ b/CMakeLists.txt\n@@ -1 +1,2 @@\n project(fake)\n+# LU\n')
-    const env = { LLAMA_BUILD_CACHE: cache, LLAMA_REPO: up.path, LLAMA_TAG: up.tag, LLAMA_COMMIT: up.sha, LLAMA_LU_PATCH_DIR: patches }
+    writeFileSync(join(patches, '0001-pny.patch'), '--- a/CMakeLists.txt\n+++ b/CMakeLists.txt\n@@ -1 +1,2 @@\n project(fake)\n+# PNY\n')
+    const env = { LLAMA_BUILD_CACHE: cache, LLAMA_REPO: up.path, LLAMA_TAG: up.tag, LLAMA_COMMIT: up.sha, LLAMA_PNY_PATCH_DIR: patches }
     expect(runScript('ensure_src', env).code).toBe(0)
     writeFileSync(join(cache, 'llama.cpp', 'extra.cmake'), '# not in the pinned commit\n')
     const smuggled = runScript('ensure_src', env)
@@ -447,11 +447,11 @@ describe('build-llama.sh — the llama.cpp revision is pinned to a commit', { ti
   it('stops when a patch does not apply to the pinned source', () => {
     const up = fakeUpstream()
     const patches = tmp('llama-patches-bad-')
-    writeFileSync(join(patches, '0001-lu.patch'), '--- a/CMakeLists.txt\n+++ b/CMakeLists.txt\n@@ -1 +1,2 @@\n project(other)\n+# LU\n')
-    const env = { LLAMA_BUILD_CACHE: tmp('llama-cache-bad-'), LLAMA_REPO: up.path, LLAMA_TAG: up.tag, LLAMA_COMMIT: up.sha, LLAMA_LU_PATCH_DIR: patches }
+    writeFileSync(join(patches, '0001-pny.patch'), '--- a/CMakeLists.txt\n+++ b/CMakeLists.txt\n@@ -1 +1,2 @@\n project(other)\n+# PNY\n')
+    const env = { LLAMA_BUILD_CACHE: tmp('llama-cache-bad-'), LLAMA_REPO: up.path, LLAMA_TAG: up.tag, LLAMA_COMMIT: up.sha, LLAMA_PNY_PATCH_DIR: patches }
     const r = runScript('ensure_src', env)
     expect(r.code).not.toBe(0)
-    expect(r.out).toContain('0001-lu.patch does not apply')
+    expect(r.out).toContain('0001-pny.patch does not apply')
   })
 
   it('the repo\'s generator patch keeps the vector on the real blocks and exits cleanly on a model it cannot read', () => {
@@ -462,10 +462,10 @@ describe('build-llama.sh — the llama.cpp revision is pinned to a commit', { ti
     // Only the blocks before the last one, picked by their layer index.
     expect(patch).toContain('+    if (il < 0 || il >= cb_data->n_layers - 1) {')
     // A mismatch is a line and exit 1, not GGML_ASSERT's abort.
-    expect(patch).toContain('+            fprintf(stderr, "LU: unsupported model:')
+    expect(patch).toContain('+            fprintf(stderr, "PNY: unsupported model:')
     expect(patch).toContain('+            return 1;')
     // And it is what the build applies.
-    expect(runScript('printf "%s" "$LU_PATCH_DIR"', { LLAMA_LU_PATCH_DIR: '' }).out).toBe(`${REPO_ROOT}/scripts/llama-patches`.replace(/\\/g, '/'))
+    expect(runScript('printf "%s" "$PNY_PATCH_DIR"', { LLAMA_PNY_PATCH_DIR: '' }).out).toBe(`${REPO_ROOT}/scripts/llama-patches`.replace(/\\/g, '/'))
   })
 
   // I1 on the box (31.10.2026): the Windows tool took ~25 min and the app
@@ -485,10 +485,10 @@ describe('build-llama.sh — the llama.cpp revision is pinned to a commit', { ti
   it('the repo\'s generator patches measure the layer lengths a neuron dose is counted in', () => {
     const patch = readFileSync(join(REPO_ROOT, 'scripts', 'llama-patches', '0004-cvector-generator-layer-norms.patch'), 'utf8')
     expect([...patch.matchAll(/^\+\+\+ b\/(.+)$/gm)].map((m) => m[1])).toEqual(['tools/cvector-generator/cvector-generator.cpp'])
-    expect(patch).toContain('+    const bool lu_norms = getenv("LU_LAYER_NORMS") != nullptr;')
+    expect(patch).toContain('+    const bool pny_norms = getenv("PNY_LAYER_NORMS") != nullptr;')
     // The first token (BOS) is left out, as the shared recipes measure it.
     expect(patch).toContain('+                for (int64_t r = 1; r < h->ne[1]; r++) {')
-    expect(patch).toContain('+            printf("LU norm %d %.6f\\n", (int) il, v[v.size() / 2]);')
+    expect(patch).toContain('+            printf("PNY norm %d %.6f\\n", (int) il, v[v.size() / 2]);')
   })
 
   // A40 (GH #259, 3.1.2): b11960's unary shader did not compile on the Metal
@@ -521,7 +521,7 @@ describe('build-llama.sh — the llama.cpp revision is pinned to a commit', { ti
     }
   })
 
-  it("keys the cache and the Windows smoke on LU's llama.cpp patches as well (E1)", () => {
+  it("keys the cache and the Windows smoke on PNY's llama.cpp patches as well (E1)", () => {
     // The patches change the compiled tree without touching this script. Left
     // out of the key, a patch change hits the old cache (assert_patched_tree
     // then stops the build); left out of the path filter, the Windows smoke
@@ -537,7 +537,7 @@ describe('build-llama.sh — the llama.cpp revision is pinned to a commit', { ti
 })
 
 /**
- * E1: the vector tool comes out of the server build on every platform (LU
+ * E1: the vector tool comes out of the server build on every platform (PNY
  * patch 0002 lets it build with GGML_BACKEND_DL), so on Windows/Linux it
  * runs on the server's CPU variants and Vulkan instead of a static baseline
  * build of its own (FEHLER-P11 #8, hours on 9B models). Run with a stand-in
@@ -596,8 +596,8 @@ cmake() {
       expect(r.calls).toContain(`build ${server} llama-cvector-generator`)
       expect(r.calls.some((c) => c.includes(`build-${triple}-cvector`))).toBe(false)
       const exe = triple.includes('windows') ? '.exe' : ''
-      expect(existsSync(join(r.repoRoot, 'src-tauri', 'bin', `lu-llama-cvector-generator-${triple}${exe}`))).toBe(true)
-      expect(existsSync(join(r.repoRoot, 'src-tauri', 'bin', `lu-llama-server-${triple}${exe}`))).toBe(true)
+      expect(existsSync(join(r.repoRoot, 'src-tauri', 'bin', `pny-llama-cvector-generator-${triple}${exe}`))).toBe(true)
+      expect(existsSync(join(r.repoRoot, 'src-tauri', 'bin', `pny-llama-server-${triple}${exe}`))).toBe(true)
     })
   }
 
@@ -607,10 +607,10 @@ cmake() {
     const server = `${r.cache}/build-aarch64-apple-darwin`
     expect(r.calls.filter((c) => c.startsWith('configure '))).toHaveLength(1)
     expect(r.calls).toContain(`build ${server} llama-cvector-generator`)
-    expect(existsSync(join(r.repoRoot, 'src-tauri', 'bin', 'lu-llama-cvector-generator-aarch64-apple-darwin'))).toBe(true)
+    expect(existsSync(join(r.repoRoot, 'src-tauri', 'bin', 'pny-llama-cvector-generator-aarch64-apple-darwin'))).toBe(true)
   })
 
-  // P11's patches 0003 (progress line) and 0004 (LU_LAYER_NORMS, the unit of
+  // P11's patches 0003 (progress line) and 0004 (PNY_LAYER_NORMS, the unit of
   // a single-neuron dose) come into every build through the patch directory;
   // CI runs the built tool on each platform and reads both.
   it('CI runs the patched tool for real on Mac, Windows and Linux', () => {
@@ -633,8 +633,8 @@ cmake() {
       expect(step).toContain('stories260K.gguf')
       expect(step).toContain('--method mean')
       expect(step).toContain('Evaluating prompt')
-      expect(step).toMatch(/LU_LAYER_NORMS\s*=\s*'?1/)
-      expect(step).toContain('^LU norm [0-9]+ [0-9]+')
+      expect(step).toMatch(/PNY_LAYER_NORMS\s*=\s*'?1/)
+      expect(step).toContain('^PNY norm [0-9]+ [0-9]+')
     }
   })
 })
@@ -642,7 +642,7 @@ cmake() {
 describe('build-llama.sh --check: a failed boot leaves no server behind (E1)', { timeout: 30_000 }, () => {
   it('kills the server itself, not only the subshell that started it', async () => {
     if (process.platform === 'win32') return
-    // A port nothing listens on: a real llama-server on 8129 (a running LU, a
+    // A port nothing listens on: a real llama-server on 8129 (a running PNY, a
     // probe build) would answer /health for the fake and turn this green-red.
     const port = await new Promise<number>((done, fail) => {
       const srv = createServer()
@@ -664,7 +664,7 @@ describe('build-llama.sh --check: a failed boot leaves no server behind (E1)', {
       execFileSync('mkdir', ['-p', join(root, 'src-tauri', 'resources', 'llama', triple)])
       const pidFile = join(root, 'server.pid')
       // A server that never answers /health: it only records its PID and waits.
-      const fake = join(bin, `lu-llama-server-${triple}`)
+      const fake = join(bin, `pny-llama-server-${triple}`)
       writeFileSync(fake, `#!/bin/sh\n[ "$1" = "--version" ] && exit 0\necho $$ > '${pidFile}'\nexec sleep 30\n`, { mode: 0o755 })
       const r = runScript('check_binary', { BUILD_LLAMA_REPO_ROOT: root, BUILD_LLAMA_CHECK_TRIES: '3', BUILD_LLAMA_CHECK_PORT: String(port) })
       expect(r.code).not.toBe(0)

@@ -78,7 +78,7 @@ export function CloudSwitch() {
       aria-label="Cloud"
       data-armed={armed ? 'true' : undefined}
       title={on
-        ? "Cloud mode is on. Chat, image and video run on LU's hosted GPUs. Click to go back to Local."
+        ? "Cloud mode is on. Chat, image and video run on PNY's hosted GPUs. Click to go back to Local."
         : armed
           ? 'Click again to move the whole app to Cloud. Answers are then billed to your lu-labs.ai credits.'
           // Der Schalter sagte nur, WAS er tut. Jetzt sagt er auch, wofuer.
@@ -89,9 +89,9 @@ export function CloudSwitch() {
       className={cn(
         'flex items-center gap-1.5 pl-2 pr-1.5 py-[3px] rounded-full border transition-colors',
         on
-          ? 'border-lu-cloud bg-lu-cloud/10 text-lu-cloud dark:text-lu-cloud-lift'
+          ? 'border-pny-cloud bg-pny-cloud/10 text-pny-cloud dark:text-pny-cloud-lift'
           : armed
-            ? 'border-lu-cloud bg-lu-cloud/10 text-lu-cloud dark:text-lu-cloud-lift ring-1 ring-lu-cloud/40'
+            ? 'border-pny-cloud bg-pny-cloud/10 text-pny-cloud dark:text-pny-cloud-lift ring-1 ring-pny-cloud/40'
             : 'border-gray-200 dark:border-white/10 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 hover:border-gray-300 dark:hover:border-white/20',
       )}
     >
@@ -120,7 +120,7 @@ export function CloudSwitch() {
         aria-hidden
         className={cn(
           'relative w-[22px] h-[12px] rounded-full transition-colors shrink-0',
-          on ? 'bg-lu-cloud' : armed ? 'bg-lu-cloud/50' : 'bg-gray-300 dark:bg-white/15',
+          on ? 'bg-pny-cloud' : armed ? 'bg-pny-cloud/50' : 'bg-gray-300 dark:bg-white/15',
         )}
       >
         <span

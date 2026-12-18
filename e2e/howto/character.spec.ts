@@ -3,7 +3,7 @@ import { HOWTO_OUT } from './rec'
 import { hideRigAlert, ASSETS } from './create-fx'
 import { bootNoPrice } from './no-price'
 
-// How Character works. Facts: LU-HowTo/04-inhalte/04-INHALTE.md (Character 1, 2, 3);
+// How Character works. Facts: PNY-HowTo/04-inhalte/04-INHALTE.md (Character 1, 2, 3);
 // Stage.tsx TrainSetBoard ("Drop 4 to 30 photos of your character here"),
 // SpecialIntentControls.tsx CharacterPanel ("Train new" / "Use character",
 // "Put “…” in your prompt to summon the character.", the Download button).
@@ -16,7 +16,7 @@ import { bootNoPrice } from './no-price'
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 test('character', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const a = ASSETS('character')
   const rec = await bootNoPrice(page, 'character', 'How Character works', {

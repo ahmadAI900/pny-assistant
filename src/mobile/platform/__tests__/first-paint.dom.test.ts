@@ -27,12 +27,12 @@ function firstFrame(): { light: boolean; background: string } {
   html.className = 'dark'
   html.style.background = '#161616'
   new Function(SCRIPT)()
-  return { light: html.classList.contains('lu-first-light') && html.classList.contains('light') && !html.classList.contains('dark'), background: html.style.background }
+  return { light: html.classList.contains('pny-first-light') && html.classList.contains('light') && !html.classList.contains('dark'), background: html.style.background }
 }
 
 beforeEach(() => {
   localStorage.clear()
-  delete (window as unknown as Record<string, unknown>).__LU_HOST__
+  delete (window as unknown as Record<string, unknown>).__PNY_HOST__
   window.history.replaceState(null, '', '/')
 })
 afterEach(() => {
@@ -54,7 +54,7 @@ describe('the first frame on a phone', () => {
     // The canvas of the phone shell, the colour the native window has already.
     expect(firstFrame()).toEqual({ light: false, background: 'rgb(20, 20, 20)' })
     expect(document.documentElement.classList.contains('dark')).toBe(true)
-    expect(document.documentElement.classList.contains('lu-first-dark')).toBe(true)
+    expect(document.documentElement.classList.contains('pny-first-dark')).toBe(true)
   })
 
   it('the choice in the app wins over the system, both ways', () => {
@@ -72,10 +72,10 @@ describe('the first frame on a phone', () => {
   it('what the app was built for decides before the navigator does', () => {
     standOn('mac')
     system(false)
-    ;(window as unknown as Record<string, unknown>).__LU_HOST__ = 'ios'
+    ;(window as unknown as Record<string, unknown>).__PNY_HOST__ = 'ios'
     expect(firstFrame().light).toBe(true)
     standOn('ipad')
-    ;(window as unknown as Record<string, unknown>).__LU_HOST__ = 'macos'
+    ;(window as unknown as Record<string, unknown>).__PNY_HOST__ = 'macos'
     expect(firstFrame().light).toBe(false)
   })
 
@@ -94,9 +94,9 @@ describe('the first frame on a phone', () => {
     system(false)
     expect(firstFrame().light).toBe(true)
     expect(applyTheme()).toBe('light')
-    expect(document.documentElement.classList.contains('lu-first-light')).toBe(true)
+    expect(document.documentElement.classList.contains('pny-first-light')).toBe(true)
     expect(applyTheme('dark')).toBe('dark')
-    expect(document.documentElement.classList.contains('lu-first-light')).toBe(false)
+    expect(document.documentElement.classList.contains('pny-first-light')).toBe(false)
   })
 })
 
@@ -111,12 +111,12 @@ describe('index.html', () => {
   it('has the light loading screen only under the mark, so a desktop keeps its dark start', () => {
     // In a stylesheet of the app and not in a style block (round 10, N16: public/first-paint.css says why).
     const css = readFileSync(resolve(root, 'public/first-paint.css'), 'utf8')
-    expect(css).toContain('html.lu-first-light #splash { background: #f3f4f6 !important; }')
-    expect(css).toContain('html.lu-first-dark #splash { background: #141414 !important; }')
+    expect(css).toContain('html.pny-first-light #splash { background: #f3f4f6 !important; }')
+    expect(css).toContain('html.pny-first-dark #splash { background: #141414 !important; }')
     // Every rule in it hangs on the mark only a phone gets.
     const rules = css.replace(/\/\*[\s\S]*?\*\//g, '').split('}').map((r) => r.split('{')[0].trim()).filter(Boolean)
     expect(rules.length).toBeGreaterThan(0)
-    for (const selectors of rules) for (const selector of selectors.split(',')) expect(selector.trim()).toMatch(/^html\.lu-first-(light|dark) /)
+    for (const selectors of rules) for (const selector of selectors.split(',')) expect(selector.trim()).toMatch(/^html\.pny-first-(light|dark) /)
     const link = HTML.indexOf('<link rel="stylesheet" href="/first-paint.css" />')
     expect(link).toBeGreaterThan(0)
     expect(link).toBeLessThan(HTML.indexOf('<body'))

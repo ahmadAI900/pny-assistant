@@ -17,7 +17,7 @@
  * red with the owner's sentence in the failure message.
  *
  * Three surfaces, two files: ChatView is both Chat and Agent (Agent is a toggle
- * inside the LU tab, not a view of its own), CodexView is Code. ChatInput is
+ * inside the PNY tab, not a view of its own), CodexView is Code. ChatInput is
  * the prompt window itself and is checked as a whole.
  *
  * Where a plan is allowed to be instead:
@@ -138,7 +138,7 @@ function scanTree(roots: { label: string; src: string }[]): string[] {
 }
 
 const SURFACES = [
-  { surface: 'Chat and Agent (LU tab)', file: 'ChatView.tsx' },
+  { surface: 'Chat and Agent (PNY tab)', file: 'ChatView.tsx' },
   { surface: 'Code (Code tab)', file: 'CodexView.tsx' },
 ]
 const COMPOSER_PROPS = ['composerAbove', 'composerActions', 'composerModel']
@@ -196,7 +196,7 @@ describe('and nothing sits immediately at the prompt box either', () => {
   // rendered as a sibling right above <ChatInput> would look identical to the
   // user, so each surface also has to prove where its plan actually is.
 
-  it('the LU tab renders its plan at the end of the transcript, inside MessageList', () => {
+  it('the PNY tab renders its plan at the end of the transcript, inside MessageList', () => {
     const view = readFileSync(resolve(CHAT, 'ChatView.tsx'), 'utf8')
     const list = readFileSync(resolve(CHAT, 'MessageList.tsx'), 'utf8')
     // Not in ChatView itself, so nothing can stand as a sibling at the box.

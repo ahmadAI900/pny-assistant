@@ -68,19 +68,19 @@ describe('GH #191: AppImage links', () => {
     const script = `set -euo pipefail\nworkdir="$1"\n${linkCheck()}\n`
     const bash = bashInterpreter()
     const appDir = (kind: 'absolute' | 'relative') => {
-      const workdir = mkdtempSync(join(tmpdir(), `lu-gh191-${kind}-`))
+      const workdir = mkdtempSync(join(tmpdir(), `pny-gh191-${kind}-`))
       const squash = join(workdir, 'squashfs-root')
       mkdirSync(join(squash, 'usr/share/applications'), { recursive: true })
-      writeFileSync(join(squash, 'Locally Uncensored.png'), 'png')
-      writeFileSync(join(squash, 'usr/share/applications/Locally Uncensored.desktop'), '[Desktop Entry]')
+      writeFileSync(join(squash, 'PNY Assistant.png'), 'png')
+      writeFileSync(join(squash, 'usr/share/applications/PNY Assistant.desktop'), '[Desktop Entry]')
       if (kind === 'absolute') {
         // What the old bundler wrote: the build machine's AppDir.
         const buildMachine = '/home/runner/work/lu/target/release/bundle/appimage/Locally Uncensored.AppDir'
-        symlinkSync(`${buildMachine}/Locally Uncensored.png`, join(squash, '.DirIcon'))
-        symlinkSync(`${buildMachine}/usr/share/applications/Locally Uncensored.desktop`, join(squash, 'Locally Uncensored.desktop'))
+        symlinkSync(`${buildMachine}/PNY Assistant.png`, join(squash, '.DirIcon'))
+        symlinkSync(`${buildMachine}/usr/share/applications/PNY Assistant.desktop`, join(squash, 'PNY Assistant.desktop'))
       } else {
-        symlinkSync('Locally Uncensored.png', join(squash, '.DirIcon'))
-        symlinkSync('usr/share/applications/Locally Uncensored.desktop', join(squash, 'Locally Uncensored.desktop'))
+        symlinkSync('PNY Assistant.png', join(squash, '.DirIcon'))
+        symlinkSync('usr/share/applications/PNY Assistant.desktop', join(squash, 'PNY Assistant.desktop'))
       }
       return workdir
     }

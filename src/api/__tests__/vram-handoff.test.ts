@@ -108,7 +108,7 @@ vi.mock('../agent-context', () => ({
 // the G24 warm-up guard stay silent and only the flat deadline applies.
 vi.mock('../comfyui-ws', () => ({
   comfyWS: { on: () => () => {}, connect: () => Promise.resolve(), connected: false },
-  CLIENT_ID: 'lu-test-client',
+  CLIENT_ID: 'pny-test-client',
 }))
 
 // settingsStore is the real module — pure, no services. The orchestrator reads
@@ -296,10 +296,10 @@ describe('resolveI2VResolution', () => {
 
 // ── comfyErrorHint: actionable hints for cryptic ComfyUI node errors ──
 describe('comfyErrorHint', () => {
-  it('FramePack HyVideoModel error → points at the custom-node, not LU', () => {
+  it('FramePack HyVideoModel error → points at the custom-node, not PNY', () => {
     const h = comfyErrorHint('FramePackSampler', 'AttributeError', "'HyVideoModel' object has no attribute 'diffusion_model'")
     expect(h).toMatch(/FramePackWrapper/)
-    expect(h).toMatch(/not in LU/i)
+    expect(h).toMatch(/not in PNY/i)
     expect(h).toMatch(/SVD|Wan 2\.2/)
   })
 
@@ -319,10 +319,10 @@ describe('comfyErrorHint', () => {
     expect(comfyErrorHint(undefined, 'ModuleNotFoundError', "No module named 'comfy_aimdo.storage'")).toBe('')
   })
 
-  it('Windows pagefile too small (os error 1455) → virtual-memory advice, not an LU bug (#61)', () => {
+  it('Windows pagefile too small (os error 1455) → virtual-memory advice, not an PNY bug (#61)', () => {
     const h = comfyErrorHint('CLIPLoader', undefined, 'The paging file is too small for this operation to complete. (os error 1455)')
     expect(h).toMatch(/virtual memory|page file/i)
-    expect(h).toMatch(/not an LU bug/i)
+    expect(h).toMatch(/not an PNY bug/i)
     // matches on the bare os-error code too, regardless of node
     expect(comfyErrorHint(undefined, undefined, 'os error 1455')).toMatch(/virtual memory/i)
   })

@@ -26,8 +26,8 @@ import { Rec, HOWTO_OUT } from './rec'
 //  - components/create/experimental/WorkflowParams.tsx: "Workflow
 //    parameters", one folding row per node, a search, "Reset" ("Back to the
 //    values in the workflow file"), a dot "Changed from the workflow file",
-//    "Set by LU: ..." per node; api/workflow-params.ts luSetInputs: VAE and
-//    text encoder show "Auto (LU picks a match)". Number limits come from the
+//    "Set by PNY: ..." per node; api/workflow-params.ts pnySetInputs: VAE and
+//    text encoder show "Auto (PNY picks a match)". Number limits come from the
 //    node definition (ModelSamplingAuraFlow shift 0 to 100, step 0.01).
 //  - stores/workflowStore.ts: changes are kept per workflow (paramOverrides);
 //    hooks/useCreate.ts hands them to every run.
@@ -56,10 +56,10 @@ test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 const FIX = join(process.cwd(), 'src/api/__tests__/fixtures/comfy-ui')
 
 test('comfy-workflow', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(150_000)
   // Fixture 5.
-  const folder = join(process.env.LU_HOWTO_TMP ?? `/private/tmp/claude-501/howto-comfy-workflow-files`, 'My ComfyUI workflows')
+  const folder = join(process.env.PNY_HOWTO_TMP ?? `/private/tmp/claude-501/howto-comfy-workflow-files`, 'My ComfyUI workflows')
   mkdirSync(folder, { recursive: true })
   writeFileSync(join(folder, 'SDXL text to image.json'), readFileSync(join(FIX, 'sdxl-txt2img.ui.json')))
   writeFileSync(join(folder, 'Wan 2.2 image to video.json'), readFileSync(join(FIX, 'wan22-i2v.ui.json')))

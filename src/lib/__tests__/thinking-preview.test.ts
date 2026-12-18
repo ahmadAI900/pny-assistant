@@ -75,7 +75,7 @@ describe('the streaming peek', () => {
   })
 
   it('the header shimmers like a live tool name, only while still thinking', () => {
-    expect(block).toContain("${streaming ? 'lu-tool-shimmer' : ''}")
-    expect(read('../../index.css')).toContain('.lu-tool-shimmer')
+    expect(block).toContain("${streaming ? 'pny-tool-shimmer' : ''}")
+    expect(read('../../index.css')).toContain('.pny-tool-shimmer')
   })
 })

@@ -1,9 +1,9 @@
 /**
- * GH #198: sampling parameters LU has no field for, as a free list of rows
+ * GH #198: sampling parameters PNY has no field for, as a free list of rows
  * (key, type, value), on a persona and on a chat.
  *
  * Every new sampler of KoboldCpp or llama.cpp (dry_base, xtc_threshold,
- * banned strings, logit_bias ...) would otherwise need its own field in LU.
+ * banned strings, logit_bias ...) would otherwise need its own field in PNY.
  * A row goes to the backend as typed:
  *
  *  - OpenAI compatible servers: a top level field of the request body.
@@ -16,7 +16,7 @@
  * chat each member brings its own persona's rows; the chat's rows hold for
  * every member, as the chat's sliders do (lib/chat-persona.ts).
  *
- * A key LU already sends from one of its own fields (temperature, top_p,
+ * A key PNY already sends from one of its own fields (temperature, top_p,
  * max_tokens, the persona's samplers ...) or that carries the request itself
  * (model, messages, stream ...) is never taken from a row: the field stays
  * the one place for it, and nothing goes out twice. The editor says so on the
@@ -39,7 +39,7 @@ export const MAX_CUSTOM_PARAMS = 32
 /** Longest value kept, enough for a long banned-strings list. */
 export const MAX_CUSTOM_VALUE = 20_000
 
-/** Top level fields of an OpenAI compatible body that LU writes itself. */
+/** Top level fields of an OpenAI compatible body that PNY writes itself. */
 export const OPENAI_FIXED_FIELDS: ReadonlySet<string> = new Set([
   'model', 'messages', 'stream', 'stream_options', 'tools', 'tool_choice',
   'temperature', 'top_p', 'top_k', 'max_tokens', 'max_completion_tokens',
@@ -48,8 +48,8 @@ export const OPENAI_FIXED_FIELDS: ReadonlySet<string> = new Set([
   'response_format', 'n',
 ])
 
-/** Keys of Ollama's `options` that LU writes itself. `num_ctx` is the window,
- *  which LU picks so the model is not loaded again by every request. */
+/** Keys of Ollama's `options` that PNY writes itself. `num_ctx` is the window,
+ *  which PNY picks so the model is not loaded again by every request. */
 export const OLLAMA_FIXED_OPTIONS: ReadonlySet<string> = new Set([
   'temperature', 'top_p', 'top_k', 'num_predict', 'num_ctx',
   'min_p', 'repeat_penalty', 'presence_penalty', 'frequency_penalty',
@@ -90,7 +90,7 @@ export function customParamProblem(row: CustomParam): string | undefined {
   const key = row.key.trim()
   if (!key) return 'Give it a name.'
   if (!KEY_PATTERN.test(key)) return 'Letters, digits, _ . - only.'
-  if (OPENAI_FIXED_FIELDS.has(key) || OLLAMA_FIXED_OPTIONS.has(key)) return 'LU sets this one with its own field.'
+  if (OPENAI_FIXED_FIELDS.has(key) || OLLAMA_FIXED_OPTIONS.has(key)) return 'PNY sets this one with its own field.'
   const parsed = parseCustomParam(row)
   return parsed.ok ? undefined : parsed.error
 }

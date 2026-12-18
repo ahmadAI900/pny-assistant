@@ -39,7 +39,7 @@ const SERVER_ONLY: Record<string, Record<string, string>> = {
   // from public/face/, a fixed path, never a photo.
   'lib/create/face-detect.ts': { FACE_MODEL_PATH: 'the face model under /face/, a fixed path of the app' },
   // The phone. None of the seven reads media; each sends a request to a server address the app builds.
-  'lib/lu-native.ts': { 'request.url': 'the browser stand-in of the native request to a paired desktop: method, headers and body to its http(s) address' },
+  'lib/pny-native.ts': { 'request.url': 'the browser stand-in of the native request to a paired desktop: method, headers and body to its http(s) address' },
   'mobile/remote/remoteClient.ts': { url: 'API routes of a paired desktop, built from its http(s) base address' },
   'mobile/remote/remoteClientStore.ts': { url: 'the plain way to a paired desktop, behind guardPlainFetch: API routes built from its http(s) base address' },
   'mobile/screens/remote/parts/session.ts': { url: 'the address lookup (remote/addressLookup.ts): ADDRESS_LOOKUP_ORIGIN, an https address, plus the desktop id' },

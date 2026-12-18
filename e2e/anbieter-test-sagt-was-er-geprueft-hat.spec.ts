@@ -26,7 +26,7 @@ async function bootAnbieter(page: Page, modelle: string[]) {
   await seedOnboardingDone(page)
   await page.addInitScript((liste: string[]) => {
     window.localStorage.setItem(
-      'lu-providers',
+      'pny-providers',
       JSON.stringify({
         state: {
           // Der Waehler "2 local backends detected" legt sich sonst ueber die
@@ -40,7 +40,7 @@ async function bootAnbieter(page: Page, modelle: string[]) {
             // laeuft und nicht ueber die Abkuerzung fuer den eigenen Motor.
             openai: { id: 'openai', name: 'LM Studio', enabled: true, baseUrl: 'http://localhost:1234/v1', apiKey: '', isLocal: true, managed: false },
             anthropic: { id: 'anthropic', name: 'Anthropic', enabled: false, baseUrl: 'https://api.anthropic.com', apiKey: '', isLocal: false },
-            'lu-cloud': { id: 'lu-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
+            'pny-cloud': { id: 'pny-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
           },
         },
         version: 1,

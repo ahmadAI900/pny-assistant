@@ -13,28 +13,28 @@
  * zustand-persist keys holding SETTINGS / transient state — safe to reset.
  * Deliberately EXCLUDES user DATA so a reset never destroys content:
  *   chat-conversations (chats) · rag-store (knowledge) ·
- *   locally-uncensored-memory (curated memory/brain).
+ *   pny-assistant-memory (curated memory/brain).
  * create-store holds both: its settings go, its gallery and folders stay
  * (see resetSettingsAndReload).
  */
 export const SETTINGS_STORAGE_KEYS = [
   'chat-settings',
-  'lu-providers',
-  'locally-uncensored-voice',
+  'pny-providers',
+  'pny-assistant-voice',
   'chat-models',
   'create-store',
-  'locally-uncensored-codex',
-  'locally-uncensored-mcp-servers',
-  'locally-uncensored-permissions',
-  'locally-uncensored-agent',
-  'locally-uncensored-agent-mode',
-  'locally-uncensored-agent-workflows',
-  'locally-uncensored-model-health',
+  'pny-assistant-codex',
+  'pny-assistant-mcp-servers',
+  'pny-assistant-permissions',
+  'pny-assistant-agent',
+  'pny-assistant-agent-mode',
+  'pny-assistant-agent-workflows',
+  'pny-assistant-model-health',
   'workflow-store',
-  'lu-update-checker-v2',
-  'lu-benchmark-store',
-  'lu_cloud_notice',
-  'lu_comfy_notice',
+  'pny-update-checker-v2',
+  'pny-benchmark-store',
+  'pny_cloud_notice',
+  'pny_comfy_notice',
 ]
 
 /** Force the (initially hidden) Tauri window visible so recovery UI is seen. */
@@ -99,7 +99,7 @@ export function mountFatalError(rootEl: HTMLElement, err: unknown): void {
   // Bewusst console.error: das ist der Boot-Pfad, in dem der Logger selbst
   // schon gescheitert sein kann. `no-console` ist nicht eingeschaltet, die
   // Unterdrueckung hier war folgenlos.
-  try { console.error('[LU] fatal boot error', err) } catch { /* ignore */ }
+  try { console.error('[PNY] fatal boot error', err) } catch { /* ignore */ }
   const message = err instanceof Error ? err.stack || err.message : String(err)
   const btn =
     'cursor:pointer;border-radius:8px;padding:8px 16px;font-size:13px;' +
@@ -108,17 +108,17 @@ export function mountFatalError(rootEl: HTMLElement, err: unknown): void {
     '<div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;' +
     'justify-content:center;gap:14px;background:#171717;color:#e5e5e5;' +
     'font-family:system-ui,-apple-system,sans-serif;padding:24px;text-align:center">' +
-    '<div style="font-size:18px;font-weight:600">LU couldn’t start</div>' +
+    '<div style="font-size:18px;font-weight:600">PNY couldn’t start</div>' +
     '<div style="font-size:12px;color:#9ca3af;max-width:560px;max-height:160px;overflow:auto;' +
     'white-space:pre-wrap;word-break:break-word;text-align:left;background:rgba(0,0,0,0.3);' +
     'padding:10px;border-radius:8px">' + escapeHtml(message) + '</div>' +
     '<div style="display:flex;gap:12px;margin-top:6px">' +
-    '<button id="lu-fatal-reload" style="' + btn + '">Reload</button>' +
-    '<button id="lu-fatal-reset" style="' + btn + '">Reset settings &amp; reload</button>' +
+    '<button id="pny-fatal-reload" style="' + btn + '">Reload</button>' +
+    '<button id="pny-fatal-reset" style="' + btn + '">Reset settings &amp; reload</button>' +
     '</div>' +
     '<div style="font-size:11px;color:#6b7280;max-width:520px">Reset clears app settings ' +
     '(providers, preferences) but keeps your chats &amp; knowledge.</div>' +
     '</div>'
-  document.getElementById('lu-fatal-reload')?.addEventListener('click', () => window.location.reload())
-  document.getElementById('lu-fatal-reset')?.addEventListener('click', resetSettingsAndReload)
+  document.getElementById('pny-fatal-reload')?.addEventListener('click', () => window.location.reload())
+  document.getElementById('pny-fatal-reset')?.addEventListener('click', resetSettingsAndReload)
 }

@@ -1,6 +1,6 @@
 /**
  * D1: the source page of a downloaded model file. Only an https page of
- * Hugging Face or CivitAI is kept and opened; a file LU did not download, or
+ * Hugging Face or CivitAI is kept and opened; a file PNY did not download, or
  * one from before 3.0.9, has none.
  *
  * Run: npx vitest run src/lib/__tests__/model-source-d1.test.ts

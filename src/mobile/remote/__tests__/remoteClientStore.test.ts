@@ -158,13 +158,13 @@ describe('Verbindung', () => {
     desktop = await startFakeDesktop()
     const store = await open({ storage: asyncMemoryStorage().storage })
     const s = () => store.useStore.getState()
-    expect(s().offerLink(`lu://remote?url=${encodeURIComponent(desktop.url)}&code=123456`)).toBe(true)
+    expect(s().offerLink(`pny://remote?url=${encodeURIComponent(desktop.url)}&code=123456`)).toBe(true)
     expect(s().pendingLink).toMatchObject({ baseUrl: desktop.url, code: '123456', source: 'deep-link' })
     expect(s().connection).toBeNull()
     expect(desktop.log).toEqual([])
 
     // Erst die Bestaetigung verbindet, dann aber gleich mit dem Code aus dem Link.
-    await s().connect(`lu://remote?url=${encodeURIComponent(desktop.url)}&code=123456`)
+    await s().connect(`pny://remote?url=${encodeURIComponent(desktop.url)}&code=123456`)
     expect(s().status).toBe('connected')
     expect(s().pendingLink).toBeNull()
 
@@ -291,7 +291,7 @@ describe('Chat', () => {
       { role: 'user', content: 'Tell me about the weather in Hamburg today please' },
     ])
     await expect.poll(() => desktop!.chatEvents.map((e) => e.role)).toEqual(['user', 'assistant'])
-    expect(desktop.chatEvents[1]).toMatchObject({ content: 'Sure thing.', chat_id: chat.id, mode: 'lu' })
+    expect(desktop.chatEvents[1]).toMatchObject({ content: 'Sure thing.', chat_id: chat.id, mode: 'pny' })
   })
 
   it('nimmt den Entwurf, wenn kein Text uebergeben wird, und leert ihn erst nach dem Senden', async () => {

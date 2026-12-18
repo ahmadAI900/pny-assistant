@@ -224,7 +224,7 @@ export function slotDisableOccupantUpdate(slot: HandoverSlot): Partial<ProviderC
  * every other backend the user had set up.
  *
  * Remove is not a new mechanic, it is the handover read the other way round.
- * The four slot ids (`ollama`, `openai`, `anthropic`, `lu-cloud`) are the fixed
+ * The four slot ids (`ollama`, `openai`, `anthropic`, `pny-cloud`) are the fixed
  * shape of the store and none of them can be deleted; what a user really added
  * is a BACKEND placed into the shared `openai` slot on top of something else,
  * and removing it means putting the slot back the way it was before the

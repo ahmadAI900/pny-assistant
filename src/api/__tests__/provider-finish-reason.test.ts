@@ -125,8 +125,8 @@ describe('getContextLength — server catalogue beats name heuristic', () => {
     expect(await provider.getContextLength('Qwen/Qwen3.6-35B-A3B')).toBe(262144)
   })
 
-  it('survives across provider instances (lu-cloud builds a fresh delegate per call)', async () => {
-    // LuCloudProvider constructs a NEW OpenAIProvider for every call because
+  it('survives across provider instances (pny-cloud builds a fresh delegate per call)', async () => {
+    // PnyCloudProvider constructs a NEW OpenAIProvider for every call because
     // the Supabase bearer rotates. listModels runs through one delegate,
     // chatStream/applyMaxTokens through another — the catalogue must be
     // shared per endpoint, not per instance, or the fix never engages.

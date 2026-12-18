@@ -17,7 +17,7 @@ import { openNewChat, expectWorkspaceAsk, answerWorkspaceAsk } from './support/u
  * (commands/computer/desk/engine/tests.rs), the real window on the box.
  */
 
-const SHOTS = process.env.LU_COMPUTER_SHOTS
+const SHOTS = process.env.PNY_COMPUTER_SHOTS
 const MODEL = 'gemma-3-12b-it-q4_k_m'
 const screen = (name: string) => readFileSync(resolve(process.cwd(), 'e2e/fixtures/computer-task', name)).toString('base64')
 const SCREENS = ['01-editor.jpg', '02-save-dialog.jpg', '03-saved.jpg'].map(screen)
@@ -32,14 +32,14 @@ async function boot(page: Page, agentTurns: TauriMockOptions['agentTurns'], dark
   await seedOnboardingDone(page)
   await page.addInitScript(() => {
     // Everything that could be mistaken for a way around the question is on.
-    window.localStorage.setItem('locally-uncensored-permissions', JSON.stringify({
+    window.localStorage.setItem('pny-assistant-permissions', JSON.stringify({
       state: {
         globalPermissions: { filesystem: 'auto', terminal: 'auto', desktop: 'auto', web: 'auto', system: 'auto', image: 'auto', video: 'auto', workflow: 'auto' },
         conversationOverrides: {}, perToolOverrides: {}, modeScope: 'agent',
       },
       version: 2,
     }))
-    window.localStorage.setItem('locally-uncensored-computer', JSON.stringify({
+    window.localStorage.setItem('pny-assistant-computer', JSON.stringify({
       state: { enabled: true, alwaysAllowed: [{ key: 'notepad.exe', name: 'Notepad' }], executorModel: null, screenInput: 'auto' },
       version: 1,
     }))
@@ -96,7 +96,7 @@ test('the first use asks in the conversation, and Deny runs nothing', async ({ p
   const inputBox = (await page.locator('textarea').first().boundingBox())!
   expect(cardBox.y + cardBox.height).toBeLessThanOrEqual(inputBox.y)
   expect(await card(page).evaluate((el) => !!el.closest('form') || !!el.closest('[data-testid="chat-composer"]'))).toBe(false)
-  // Nothing was looked at, nothing shows that LU works, and no other question is up.
+  // Nothing was looked at, nothing shows that PNY works, and no other question is up.
   expect(await calls(page)).toEqual(['computer_chat_ask'])
   await expect(page.getByTestId('computer-control-bar')).toHaveCount(0)
   await expect(page.getByTestId('computer-question')).toHaveCount(0)

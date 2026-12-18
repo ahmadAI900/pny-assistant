@@ -79,7 +79,7 @@ export async function resolveLoraLink(input: string, opts: ResolveOptions = {}):
       return { ok: false, error: requestError('CivitAI', err, !!key) }
     }
     const answer = parseJson(text)
-    if (answer === undefined) return { ok: false, error: 'CivitAI sent an answer LU cannot read. Try again later.' }
+    if (answer === undefined) return { ok: false, error: 'CivitAI sent an answer PNY cannot read. Try again later.' }
     return ref.modelId === undefined
       ? civitaiLoraFromVersionAnswer(answer, host)
       : civitaiLoraFromModel(answer, ref.versionId, host)
@@ -95,7 +95,7 @@ export async function resolveLoraLink(input: string, opts: ResolveOptions = {}):
     return { ok: false, error: requestError('Hugging Face', err, false) }
   }
   const info = parseJson(infoText)
-  if (info === undefined) return { ok: false, error: 'Hugging Face sent an answer LU cannot read. Try again later.' }
+  if (info === undefined) return { ok: false, error: 'Hugging Face sent an answer PNY cannot read. Try again later.' }
   // The folder listing gives size and digest. Without it the file still
   // downloads, only unchecked: a page that answers is enough to go on.
   let tree: unknown = null

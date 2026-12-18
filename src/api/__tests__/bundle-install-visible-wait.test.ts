@@ -8,7 +8,7 @@
  * seconds after a big download lands while ComfyUI is still scanning, the
  * answer for a file that is perfectly fine is "not listed", and the video
  * bundles share files, so starting an overlapping bundle right after one
- * finished produced a red row claiming LU and ComfyUI use different model
+ * finished produced a red row claiming PNY and ComfyUI use different model
  * folders. They do not. The scan was simply still running.
  *
  * The budget inside the click is deliberately short, three rounds against the
@@ -180,7 +180,7 @@ describe('a file complete on disk waits out the ComfyUI scan before it is called
     // The exact moment the old code decided: ComfyUI's scan has not reached the
     // file yet, so the one and only lookup says it is invisible. A path that
     // stops there dispatches comfyui-model-invisible, which downloadStore turns
-    // into a red "LU and ComfyUI are using different model folders" row for a
+    // into a red "PNY and ComfyUI are using different model folders" row for a
     // file that is on disk, intact, and about to be listed. Without the wait
     // this test goes red on the last expect.
     const answers: string[][] = []
@@ -262,7 +262,7 @@ describe('a file complete on disk waits out the ComfyUI scan before it is called
     // loader in 2.6.6 and modelsNotVisibleInComfy was born with it; the install
     // click kept asking four loaders. Both Unfiltered video bundles are GGUF,
     // which is the title of GH #113, so on that path a model ComfyUI serves
-    // perfectly came back "not listed" and the user was told LU and ComfyUI use
+    // perfectly came back "not listed" and the user was told PNY and ComfyUI use
     // different model folders. Without the fifth list this test goes red: the
     // click finds nothing, spends its rounds, and starts an accusation.
     getCheckpoints.mockResolvedValue([])

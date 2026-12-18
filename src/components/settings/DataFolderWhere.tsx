@@ -1,39 +1,39 @@
 // Where the app keeps its data, said for the machine it runs on.
 //
 // Settings, Privacy named one folder, and it was the Windows one:
-// "%APPDATA%/Locally Uncensored on Windows (or the equivalent on Linux/macOS)".
+// "%APPDATA%/PNY Assistant on Windows (or the equivalent on Linux/macOS)".
 // A Mac has no %APPDATA% and the equivalent is not the same name either: chats,
 // memories, generated media, logs and the MLX engines live in
-// ~/Library/Application Support/lu-labs. So on a Mac the sentence names that
+// ~/Library/Application Support/pny-labs. So on a Mac the sentence names that
 // folder, and takes the path from the app itself instead of from this file.
 //
 // 3.0.7: the Windows sentence was wrong as well. `os_paths::data_dir()` is
-// `data_local_dir()`, so on Windows the folder is %LOCALAPPDATA%\lu-labs, and
-// on Linux ~/.local/share/lu-labs. What does sit under %APPDATA%\Locally
+// `data_local_dir()`, so on Windows the folder is %LOCALAPPDATA%\pny-labs, and
+// on Linux ~/.local/share/pny-labs. What does sit under %APPDATA%\Locally
 // Uncensored is the chat backup (`system::persistent_dir`) and the engine's
-// chat models (`os_paths::builtin_models_dir`), so "LU writes nothing else"
+// chat models (`os_paths::builtin_models_dir`), so "PNY writes nothing else"
 // was not true there either. Each platform now names its own folders.
 
 import { useEffect, useState } from 'react'
 import { backendCall, isLinux, isMacOS, isTauri } from '../../api/backend'
 
 /** Shown until the app has answered, and where it cannot be asked (browser). */
-export const MAC_DATA_FOLDER_FALLBACK = '~/Library/Application Support/lu-labs'
+export const MAC_DATA_FOLDER_FALLBACK = '~/Library/Application Support/pny-assistant'
 
 /** The folder of the engine's chat models on a Mac, beside the data folder. */
-export const MAC_CHAT_MODELS_FOLDER = 'Locally Uncensored/models'
+export const MAC_CHAT_MODELS_FOLDER = 'PNY Assistant/models'
 
 /** The data folder on Windows: `data_local_dir()` joined with the app dir. */
-export const WINDOWS_DATA_FOLDER = '%LOCALAPPDATA%\\lu-labs'
+export const WINDOWS_DATA_FOLDER = '%LOCALAPPDATA%\\pny-assistant'
 
 /** On Windows the chat backup and the engine's chat models sit under `data_dir()`. */
-export const WINDOWS_SECOND_FOLDER = '%APPDATA%\\Locally Uncensored'
+export const WINDOWS_SECOND_FOLDER = '%APPDATA%\\PNY Assistant'
 
 /** The data folder on Linux (`data_local_dir()` is ~/.local/share). */
-export const LINUX_DATA_FOLDER = '~/.local/share/lu-labs'
+export const LINUX_DATA_FOLDER = '~/.local/share/pny-assistant'
 
 /** The engine's chat models on Linux, under `data_dir()`. */
-export const LINUX_CHAT_MODELS_FOLDER = '~/.local/share/Locally Uncensored/models'
+export const LINUX_CHAT_MODELS_FOLDER = '~/.local/share/PNY Assistant/models'
 
 /**
  * The data folder out of the log location. `log_file_path` answers
@@ -69,7 +69,7 @@ function useMacDataFolder(mac: boolean): string {
   return folder
 }
 
-/** The data folder of the machine LU runs on. */
+/** The data folder of the machine PNY runs on. */
 export function DataFolderWhere() {
   const mac = isMacOS()
   const folder = useMacDataFolder(mac)
@@ -84,7 +84,7 @@ export function DataFolderWhere() {
 
 /**
  * What follows the folder under "You own your data". No platform can say
- * "LU writes nothing else": the engine's chat models sit in a second folder
+ * "PNY writes nothing else": the engine's chat models sit in a second folder
  * everywhere, and on Windows the chat backup sits there too. Naming it is
  * the honest version.
  */

@@ -124,7 +124,7 @@ fn emit_windows_app_manifest() {
     println!("cargo:rustc-link-arg=/MANIFESTUAC:NO");
 }
 
-/// The version of the package, as `LU_PHONE_VERSION` (see `src/phone_version.rs`).
+/// The version of the package, as `PNY_PHONE_VERSION` (see `src/phone_version.rs`).
 ///
 /// A phone build reads it from the config of its platform, where
 /// `scripts/mobile/release/version-setzen.sh` puts it. A desktop build gets
@@ -139,7 +139,7 @@ fn emit_phone_version() {
     let platform = phone_version::platform_config_name(&target_os).and_then(|name| std::fs::read_to_string(name).ok());
     let main = platform.as_ref().and_then(|_| std::fs::read_to_string("tauri.conf.json").ok());
     let version = phone_version::phone_version(&target_os, platform.as_deref(), main.as_deref(), &crate_version);
-    println!("cargo:rustc-env=LU_PHONE_VERSION={version}");
+    println!("cargo:rustc-env=PNY_PHONE_VERSION={version}");
 }
 
 /// Android only: link the app library for 16 KB memory pages.

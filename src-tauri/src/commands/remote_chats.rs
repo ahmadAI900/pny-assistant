@@ -200,7 +200,7 @@ impl ChatsError {
             ChatsError::TooMany => (StatusCode::TOO_MANY_REQUESTS, Json(json!({ "error": "too_many_streams", "max": MAX_POLLS_PER_DEVICE }))).into_response(),
             ChatsError::Silent => (
                 StatusCode::SERVICE_UNAVAILABLE,
-                Json(json!({ "error": "LU on the computer did not answer. Make sure LU is open on the computer and try again." })),
+                Json(json!({ "error": "PNY on the computer did not answer. Make sure PNY is open on the computer and try again." })),
             )
                 .into_response(),
         }
@@ -454,7 +454,7 @@ impl ChatsHub {
                 chat.push(json!({
                     "type": "error",
                     "turn_id": turn,
-                    "message": "LU on the computer did not start the answer. Make sure LU is open on the computer and try again.",
+                    "message": "PNY on the computer did not start the answer. Make sure PNY is open on the computer and try again.",
                 }));
             }
         }
@@ -600,7 +600,7 @@ impl ChatsHub {
         let read = |book: &Book| -> Result<(Vec<Value>, u64, bool, Arc<tokio::sync::Notify>), ChatsError> {
             let chat = book.chats.get(chat_id).ok_or(ChatsError::NotFound)?;
             let last = chat.next_seq - 1;
-            // Too old, or from before a restart of LU (the seqs start anew):
+            // Too old, or from before a restart of PNY (the seqs start anew):
             // the phone loads the chat again. `after=0` reads what is still
             // buffered, from its start.
             if (after != 0 && after < chat.oldest().saturating_sub(1)) || after > last {

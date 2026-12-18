@@ -14,7 +14,7 @@ import { oeffneSeitenleiste } from './support/ui'
  * The chat is seeded as a group chat with a persona switch and sampling
  * values of its own, the settings the issue names.
  *
- * Run: LU_E2E_PORT=5296 CI=1 npx playwright test e2e/chat-duplicate-and-branch.spec.ts
+ * Run: PNY_E2E_PORT=5296 CI=1 npx playwright test e2e/chat-duplicate-and-branch.spec.ts
  */
 
 const CONV_ID = 'seeded-story'
@@ -36,7 +36,7 @@ function seededChat() {
     state: {
       conversations: [{
         id: CONV_ID, title: TITLE, messages, model: DEFAULT_MODEL_NAME, systemPrompt: 'You are a sea captain.',
-        mode: 'lu', createdAt: now - 20_000, updatedAt: now - 10_000, personaEnabled: true, personaId: 'some-persona',
+        mode: 'pny', createdAt: now - 20_000, updatedAt: now - 10_000, personaEnabled: true, personaId: 'some-persona',
         groupModels: GROUP, groupPersonas: { [GROUP[1]]: 'some-persona' }, sampling: { temperature: 0.35, topP: 0.8 },
       }],
       activeConversationId: CONV_ID,
@@ -80,7 +80,7 @@ interface StoredConv {
 async function stored(page: Page): Promise<StoredConv[]> {
   return page.evaluate(async () => {
     const raw: string | null = await new Promise((res) => {
-      const req = indexedDB.open('locally-uncensored-store', 1)
+      const req = indexedDB.open('pny-assistant-store', 1)
       req.onsuccess = () => {
         const r = req.result.transaction('kv', 'readonly').objectStore('kv').get('chat-conversations')
         r.onsuccess = () => res(typeof r.result === 'string' ? r.result : null)

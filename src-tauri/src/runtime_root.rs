@@ -1,9 +1,9 @@
-//! Where the voice engine, the read-aloud voices and LU's own Python live.
+//! Where the voice engine, the read-aloud voices and PNY's own Python live.
 //!
-//! Discord wish D2: "choose where the models go, LU on another drive". The
+//! Discord wish D2: "choose where the models go, PNY on another drive". The
 //! model folder, the ComfyUI folder and the trainer folder could already be
 //! chosen. These three could not: they sat in the app data folder
-//! (`%LOCALAPPDATA%\lu-labs` on Windows), which is on the system drive, and
+//! (`%LOCALAPPDATA%\pny-labs` on Windows), which is on the system drive, and
 //! the voice engine alone is a few gigabytes.
 //!
 //! One folder for all three, stored in `config.json` under [`CONFIG_KEY`],
@@ -49,7 +49,7 @@ const HISTORY_LEN: usize = 8;
 pub enum Kind {
     /// The voice engine: its Python, venv and models (`voice_loop`).
     Voice,
-    /// LU's own Python for the engines, ComfyUI and the trainer
+    /// PNY's own Python for the engines, ComfyUI and the trainer
     /// (`private_python`).
     Python,
     /// The Piper voices of read-aloud (`commands::tts`).
@@ -70,7 +70,7 @@ impl Kind {
     }
 
     /// Whether `dir` holds an install of this kind, or the remains of one
-    /// that is worth keeping. Only the files LU itself writes count.
+    /// that is worth keeping. Only the files PNY itself writes count.
     pub fn holds(self, dir: &Path) -> bool {
         match self {
             Kind::Voice => {
@@ -239,7 +239,7 @@ pub fn current_here(kind: Kind, app_data_dir: Option<PathBuf>) -> Option<PathBuf
     current(kind, &roots(), &Defaults::here(app_data_dir))
 }
 
-/// The folders below a chosen root that hold code LU runs. The agent's file
+/// The folders below a chosen root that hold code PNY runs. The agent's file
 /// tools keep out of them the way they keep out of the app data folder.
 pub fn owned_outside_defaults() -> Vec<PathBuf> {
     owned_below(&roots())
@@ -258,16 +258,16 @@ fn owned_below(roots: &Roots) -> Vec<PathBuf> {
 
 fn example_path() -> &'static str {
     if cfg!(target_os = "windows") {
-        "D:\\LU Runtime"
+        "D:\\PNY Runtime"
     } else if cfg!(target_os = "macos") {
-        "/Volumes/Data/LU Runtime"
+        "/Volumes/Data/PNY Runtime"
     } else {
-        "/mnt/data/LU Runtime"
+        "/mnt/data/PNY Runtime"
     }
 }
 
 /// Everything a typed or picked folder has to clear before it is stored.
-/// The folder is created when it is not there, and LU writes a file in it
+/// The folder is created when it is not there, and PNY writes a file in it
 /// (and on macOS and Linux a link, which a Python needs and exFAT and FAT32
 /// cannot hold) to find out whether a Python could live there at all.
 pub fn check_candidate(raw: &str, defaults: &Defaults) -> Result<PathBuf, String> {
@@ -291,7 +291,7 @@ pub fn check_candidate(raw: &str, defaults: &Defaults) -> Result<PathBuf, String
         if let Some(default) = defaults.of(kind) {
             if path.starts_with(&default) {
                 return Err(format!(
-                    "{} is inside the folder LU keeps its {} in. Choose a folder outside of it.",
+                    "{} is inside the folder PNY keeps its {} in. Choose a folder outside of it.",
                     path.display(),
                     describe(kind)
                 ));
@@ -300,7 +300,7 @@ pub fn check_candidate(raw: &str, defaults: &Defaults) -> Result<PathBuf, String
     }
     std::fs::create_dir_all(&path).map_err(|e| {
         format!(
-            "LU cannot create {}: {}. Check that the drive is connected and that your account may write there.",
+            "PNY cannot create {}: {}. Check that the drive is connected and that your account may write there.",
             path.display(),
             os_error::io_english(&e)
         )
@@ -310,7 +310,7 @@ pub fn check_candidate(raw: &str, defaults: &Defaults) -> Result<PathBuf, String
 }
 
 fn probe_writable(dir: &Path) -> Result<(), String> {
-    let probe = dir.join(format!(".lu-write-probe-{}", std::process::id()));
+    let probe = dir.join(format!(".pny-write-probe-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&probe);
     let outcome = (|| -> std::io::Result<()> {
         std::fs::create_dir(&probe)?;
@@ -319,17 +319,17 @@ fn probe_writable(dir: &Path) -> Result<(), String> {
         std::os::unix::fs::symlink("file", probe.join("link"))?;
         Ok(())
     })();
-    // Only the probe LU just made goes, and nothing else.
+    // Only the probe PNY just made goes, and nothing else.
     let _ = std::fs::remove_dir_all(&probe);
     outcome.map_err(|e| {
         if cfg!(unix) {
             format!(
-                "LU cannot keep a Python in {}: {}. The folder has to be writable for your account, and the drive has to hold links (exFAT and FAT32 cannot).",
+                "PNY cannot keep a Python in {}: {}. The folder has to be writable for your account, and the drive has to hold links (exFAT and FAT32 cannot).",
                 dir.display(),
                 os_error::io_english(&e)
             )
         } else {
-            format!("LU cannot write to {}: {}. Choose a folder your account may write to.", dir.display(), os_error::io_english(&e))
+            format!("PNY cannot write to {}: {}. Choose a folder your account may write to.", dir.display(), os_error::io_english(&e))
         }
     })
 }
@@ -382,10 +382,10 @@ pub struct MoveOutcome {
     pub detail: String,
 }
 
-/// The staging name next to the target. Never a name LU reads as an install.
+/// The staging name next to the target. Never a name PNY reads as an install.
 fn staging_of(to: &Path) -> PathBuf {
     let mut name = to.file_name().map(|n| n.to_os_string()).unwrap_or_default();
-    name.push(".lu-moving");
+    name.push(".pny-moving");
     to.with_file_name(name)
 }
 
@@ -584,10 +584,10 @@ pub fn move_entry(
     }
     if std::fs::symlink_metadata(&plan.to).is_ok() {
         // An empty folder in the way is a leftover of nothing; anything else
-        // is not LU's to replace.
+        // is not PNY's to replace.
         if std::fs::remove_dir(&plan.to).is_err() {
             return failed(format!(
-                "{} is already there and not empty. LU did not touch it; rename or remove it, then move again.",
+                "{} is already there and not empty. PNY did not touch it; rename or remove it, then move again.",
                 plan.to.display()
             ));
         }
@@ -611,7 +611,7 @@ pub fn move_entry(
     }
     if let Some(parent) = plan.to.parent() {
         if let Err(e) = std::fs::create_dir_all(parent) {
-            return failed(format!("LU cannot create {}: {}.", parent.display(), os_error::io_english(&e)));
+            return failed(format!("PNY cannot create {}: {}.", parent.display(), os_error::io_english(&e)));
         }
     }
     let give_up = |detail: String, leftover: &Path| {
@@ -729,7 +729,7 @@ mod tests {
         let d = defaults(tmp.path());
         let config = tmp.path().join("cfg").join("config.json");
         write(&config, r#"{"comfyui_path":"D:\\ComfyUI","trainer_root":"E:\\Trainer"}"#);
-        let chosen = tmp.path().join("other drive").join("LU Runtime");
+        let chosen = tmp.path().join("other drive").join("PNY Runtime");
         let roots = write_roots(&config, Some(&chosen)).unwrap();
         assert_eq!(read_roots(&config), roots);
         // The other settings in the file are untouched.
@@ -784,7 +784,7 @@ mod tests {
     #[test]
     fn the_folders_below_a_chosen_root_are_named_for_the_agent_jail_and_nothing_else() {
         assert!(owned_below(&Roots::default()).is_empty(), "the defaults are closed as the app data folder already");
-        let (a, b) = (PathBuf::from("/d/LU Runtime"), PathBuf::from("/e/old"));
+        let (a, b) = (PathBuf::from("/d/PNY Runtime"), PathBuf::from("/e/old"));
         let owned = owned_below(&Roots { chosen: Some(a.clone()), history: vec![b.clone()] });
         assert_eq!(owned.len(), 6);
         assert!(owned.contains(&a.join("voice")) && owned.contains(&a.join("python")) && owned.contains(&a.join("piper_voices")));
@@ -809,7 +809,7 @@ mod tests {
     fn a_path_with_spaces_on_another_drive_is_accepted_and_written_to() {
         let tmp = tempfile::tempdir().unwrap();
         let d = defaults(tmp.path());
-        let wanted = tmp.path().join("Other Drive").join("LU Runtime");
+        let wanted = tmp.path().join("Other Drive").join("PNY Runtime");
         let got = check_candidate(&format!("  {}  ", wanted.display()), &d).unwrap();
         assert_eq!(got, wanted);
         assert!(wanted.is_dir());
@@ -820,8 +820,8 @@ mod tests {
     fn a_relative_path_a_tilde_or_a_folder_inside_the_old_place_is_refused() {
         let tmp = tempfile::tempdir().unwrap();
         let d = defaults(tmp.path());
-        assert!(check_candidate("~/LU", &d).unwrap_err().contains("starts with ~"));
-        assert!(check_candidate("LU Runtime", &d).unwrap_err().contains("not a full path"));
+        assert!(check_candidate("~/PNY", &d).unwrap_err().contains("starts with ~"));
+        assert!(check_candidate("PNY Runtime", &d).unwrap_err().contains("not a full path"));
         let inside = d.data_dir.join("voice").join("deeper");
         assert!(check_candidate(&inside.to_string_lossy(), &d).unwrap_err().contains("voice engine"));
         assert!(!inside.exists(), "a refused folder is not created");
@@ -830,10 +830,10 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn a_windows_drive_path_is_a_full_path() {
-        assert!(Path::new("D:\\LU Runtime").is_absolute());
+        assert!(Path::new("D:\\PNY Runtime").is_absolute());
         assert_eq!(
-            replace_prefix("c:/users/u/appdata/local/lu-labs/python", "C:\\Users\\U\\AppData\\Local\\lu-labs", "D:\\LU Runtime").as_deref(),
-            Some("D:\\LU Runtime/python")
+            replace_prefix("c:/users/u/appdata/local/pny-labs/python", "C:\\Users\\U\\AppData\\Local\\pny-labs", "D:\\PNY Runtime").as_deref(),
+            Some("D:\\PNY Runtime/python")
         );
     }
 
@@ -841,10 +841,10 @@ mod tests {
 
     #[test]
     fn a_prefix_is_replaced_only_as_a_whole_path() {
-        assert_eq!(replace_prefix("/a/lu/python/bin", "/a/lu", "/b/x y").as_deref(), Some("/b/x y/python/bin"));
-        assert_eq!(replace_prefix("/a/lu", "/a/lu/", "/b").as_deref(), Some("/b"));
-        assert_eq!(replace_prefix("/a/lu-other/python", "/a/lu", "/b"), None);
-        assert_eq!(replace_prefix("/c/python", "/a/lu", "/b"), None);
+        assert_eq!(replace_prefix("/a/pny/python/bin", "/a/pny", "/b/x y").as_deref(), Some("/b/x y/python/bin"));
+        assert_eq!(replace_prefix("/a/pny", "/a/pny/", "/b").as_deref(), Some("/b"));
+        assert_eq!(replace_prefix("/a/pny-other/python", "/a/pny", "/b"), None);
+        assert_eq!(replace_prefix("/c/python", "/a/pny", "/b"), None);
     }
 
     #[test]
@@ -865,7 +865,7 @@ mod tests {
             assert_eq!(std::fs::read_link(bin.join("python")).unwrap(), new.join("python").join("bin").join("python3.12"));
             assert_eq!(std::fs::read_link(bin.join("python3")).unwrap(), PathBuf::from("python"), "relative links stay");
         }
-        // A venv of a Python somewhere else is not LU's to change.
+        // A venv of a Python somewhere else is not PNY's to change.
         let foreign = tmp.path().join("foreign");
         write(&foreign.join("pyvenv.cfg"), "home = /usr/bin\n");
         assert!(!repoint_venv(&foreign, &old, &new).unwrap());
@@ -893,7 +893,7 @@ mod tests {
     fn a_move_copies_checks_repoints_starts_and_only_then_trashes_the_old_folder() {
         let tmp = tempfile::tempdir().unwrap();
         let from = tmp.path().join("app data").join("voice");
-        let to = tmp.path().join("D drive").join("LU Runtime").join("voice");
+        let to = tmp.path().join("D drive").join("PNY Runtime").join("voice");
         voice_install(&from);
         let trash_dir = tmp.path().join("trash");
         let proved = RefCell::new(false);

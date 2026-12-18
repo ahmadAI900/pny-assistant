@@ -17,7 +17,7 @@ function when(at: number): string {
 }
 
 /**
- * C60 (3.1.0): every change the agent asked for in LU itself, what the user
+ * C60 (3.1.0): every change the agent asked for in PNY itself, what the user
  * answered, and Undo for a setting that still has the value the agent set.
  * Newest first. Names and shown values only, never a key or token.
  */

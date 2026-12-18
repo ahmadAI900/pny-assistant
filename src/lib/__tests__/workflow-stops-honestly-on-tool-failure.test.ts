@@ -1,5 +1,5 @@
 /**
- * B1-2 (lu-301/bau/review-offload2.md, Auflage 2.1): the reviewer's actual
+ * B1-2 (pny-301/bau/review-offload2.md, Auflage 2.1): the reviewer's actual
  * explanation for the box's "run workflow Research Topic: the history of
  * tea" finishing in seconds with idle GPU and only a memory_save receipt to
  * show. `executeWebSearch`/`executeWebFetch` (builtin-tools.ts) used to
@@ -206,7 +206,7 @@ describe('a prompt step with no output is a failed step, not a completed one wit
     expect(messages[0]).toContain('a real answer')
   })
 
-  // R2-1 (lu-301/bau/review-offload2.md, Runde 2): executePromptStep checks
+  // R2-1 (pny-301/bau/review-offload2.md, Runde 2): executePromptStep checks
   // only for empty output, never a prefix, so a real model answer that
   // happens to start with "Error:" or "Web search failed" must NOT be
   // treated as a failed step. Guards against a future "unifier" that widens

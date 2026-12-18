@@ -37,7 +37,7 @@ const baseWorkflow = (): ComfyApiGraph => ({
   },
   '6': {
     class_type: 'SaveImage',
-    inputs: { images: ['5', 0], filename_prefix: 'LU' },
+    inputs: { images: ['5', 0], filename_prefix: 'PNY' },
   },
   '8': {
     class_type: 'EmptyLatentImage',

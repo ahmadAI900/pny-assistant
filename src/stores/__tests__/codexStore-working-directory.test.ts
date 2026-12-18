@@ -44,7 +44,7 @@ globalThis.localStorage = {
 
 const { useCodexStore } = await import('../codexStore')
 
-const KEY = 'locally-uncensored-codex'
+const KEY = 'pny-assistant-codex'
 const persisted = () => JSON.parse(localStorage.getItem(KEY) ?? '{}')
 
 /** What the reporters actually typed at: a drive letter, backslashes, a space. */

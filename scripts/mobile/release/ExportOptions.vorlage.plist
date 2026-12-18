@@ -4,9 +4,9 @@
   Vorlage fuer den Export des Archivs zum IPA fuer den App Store.
   ios-appstore.sh kopiert sie in einen Wegwerfordner und traegt dort ein:
     teamID                 aus APPLE_DEVELOPMENT_TEAM
-    signingStyle           automatic oder manual (LU_IOS_SIGNING)
-    signingCertificate     nur bei manual, aus LU_IOS_SIGN_IDENTITY
-    provisioningProfiles   nur bei manual: Kennung der App und LU_IOS_PROFILE
+    signingStyle           automatic oder manual (PNY_IOS_SIGNING)
+    signingCertificate     nur bei manual, aus PNY_IOS_SIGN_IDENTITY
+    provisioningProfiles   nur bei manual: Kennung der App und PNY_IOS_PROFILE
   In dieser Datei steht nie ein echtes Team und nie ein Profil, das Repo ist oeffentlich.
 
   destination ist export und bleibt export: mit upload wuerde xcodebuild das

@@ -55,7 +55,7 @@ const androidConf = json('src-tauri/tauri.android.conf.json')
 const baseConf = json('src-tauri/tauri.conf.json')
 const cargoToml = read('src-tauri/Cargo.toml')
 const projectYml = read(`${APPLE}/project.yml`)
-const pbxproj = read(`${APPLE}/locally-uncensored.xcodeproj/project.pbxproj`)
+const pbxproj = read(`${APPLE}/pny-assistant.xcodeproj/project.pbxproj`)
 
 describe('Falle 1: die iOS-Mindestversion steht ueberall auf 17.0', () => {
   it('in der Tauri-Konfiguration, aus der `tauri ios init` sie liest', () => {
@@ -141,8 +141,8 @@ describe('Falle 2: keine Team-ID und keine Signaturdaten im Repo', () => {
 
 describe('Falle 3: das Entitlement fuer mehr Speicher haengt nur am Geraete-Bau', () => {
   const KEY = 'com.apple.developer.kernel.increased-memory-limit'
-  const simulator = read(`${APPLE}/locally-uncensored_iOS/locally-uncensored_iOS.entitlements`)
-  const device = read(`${APPLE}/locally-uncensored_iOS/LU-Geraet.entitlements`)
+  const simulator = read(`${APPLE}/pny-assistant_iOS/pny-assistant_iOS.entitlements`)
+  const device = read(`${APPLE}/pny-assistant_iOS/PNY-Geraet.entitlements`)
 
   it('die Datei fuer das Geraet traegt es', () => {
     expect(device).toMatch(new RegExp(`<key>${KEY.replace(/\./g, '\\.')}</key>\\s*<true/>`))
@@ -161,8 +161,8 @@ describe('Falle 3: das Entitlement fuer mehr Speicher haengt nur am Geraete-Bau'
   })
 
   it('project.yml haengt die Geraete-Datei nur an sdk=iphoneos', () => {
-    expect(projectYml).toContain('"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": locally-uncensored_iOS/LU-Geraet.entitlements')
-    expect(projectYml).toMatch(/entitlements:\s*\n\s*path: locally-uncensored_iOS\/locally-uncensored_iOS\.entitlements/)
+    expect(projectYml).toContain('"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": pny-assistant_iOS/PNY-Geraet.entitlements')
+    expect(projectYml).toMatch(/entitlements:\s*\n\s*path: pny-assistant_iOS\/pny-assistant_iOS\.entitlements/)
   })
 
   it('das Xcode-Projekt setzt es in jeder Konfiguration genau so, nie ohne Bedingung', () => {
@@ -170,18 +170,18 @@ describe('Falle 3: das Entitlement fuer mehr Speicher haengt nur am Geraete-Bau'
     const deviceOnly = [...pbxproj.matchAll(/"CODE_SIGN_ENTITLEMENTS\[sdk=iphoneos\*\]" = "([^"]+)";/g)].map((m) => m[1])
     expect(plain.length).toBeGreaterThan(0)
     expect(deviceOnly.length).toBe(plain.length)
-    for (const f of plain) expect(f).toBe('locally-uncensored_iOS/locally-uncensored_iOS.entitlements')
-    for (const f of deviceOnly) expect(f).toBe('locally-uncensored_iOS/LU-Geraet.entitlements')
+    for (const f of plain) expect(f).toBe('pny-assistant_iOS/pny-assistant_iOS.entitlements')
+    for (const f of deviceOnly) expect(f).toBe('pny-assistant_iOS/PNY-Geraet.entitlements')
     expect(pbxproj).not.toMatch(/CODE_SIGN_ENTITLEMENTS\[sdk=iphonesimulator/)
   })
 })
 
 describe('Falle 4: das Feature abnahme steht in keiner Konfiguration, die ein Store-Bau liest', () => {
   it('es schaltet genau tauri/devtools und das gleichnamige Feature der nativen Schicht ein', () => {
-    // Seit der nativen Schicht (plugins/lu-native) liest auch sie das Feature:
+    // Seit der nativen Schicht (plugins/pny-native) liest auch sie das Feature:
     // nur dann nimmt sie simulate_memory_warning und Testserver auf privaten
     // Adressen an. Mehr als diese zwei darf es nicht einschalten.
-    expect(cargoToml).toMatch(/^abnahme = \["tauri\/devtools", "tauri-plugin-lu-native\/abnahme"\]$/m)
+    expect(cargoToml).toMatch(/^abnahme = \["tauri\/devtools", "tauri-plugin-pny-native\/abnahme"\]$/m)
   })
 
   it('kein Standard-Feature und kein anderes Feature zieht es mit', () => {
@@ -271,7 +271,7 @@ describe('Falle 6: die WebView erreicht Kommandos und die Engine', () => {
   it('die WebView hat eine Farbe, bevor die Seite malt', () => {
     // Ohne Hintergrundfarbe ist die WKWebView bis zum ersten Bild weiss: nach
     // dem Startbild blitzte der Schirm rund 300 ms weiss auf (Video vom
-    // 08.10.2026). Der Eintrag macht sie durchsichtig, lu-native legt die
+    // 08.10.2026). Der Eintrag macht sie durchsichtig, pny-native legt die
     // Grundfarbe der Handy-Shell dahinter, hell oder dunkel (Runde 5, N8).
     // Welche Werte das sind und dass alle Schichten dieselben tragen, prueft
     // src/mobile/platform/__tests__/start-colours.test.ts.
@@ -329,7 +329,7 @@ describe('Falle 7: Version und Baunummer', () => {
   it('das eingecheckte Xcode-Projekt traegt Version und Baunummer der Konfiguration', () => {
     expect(projectYml).toContain(`CFBundleShortVersionString: ${mobileVersion}`)
     expect(projectYml).toContain(`CFBundleVersion: "${iosConf.bundle.iOS.bundleVersion}"`)
-    expect(existsSync(join(root, APPLE, 'locally-uncensored_iOS/Info.plist'))).toBe(true)
+    expect(existsSync(join(root, APPLE, 'pny-assistant_iOS/Info.plist'))).toBe(true)
   })
 })
 
@@ -381,7 +381,7 @@ describe('Beiwerk: Berechtigungstexte, Datenschutz-Manifest, Startbild', () => {
   })
 
   it('das Datenschutz-Manifest liegt im App-Ziel und ist Ressource des Projekts', () => {
-    const manifest = read(`${APPLE}/locally-uncensored_iOS/PrivacyInfo.xcprivacy`)
+    const manifest = read(`${APPLE}/pny-assistant_iOS/PrivacyInfo.xcprivacy`)
     expect(manifest).toMatch(/<key>NSPrivacyTracking<\/key>\s*<false\/>/)
     expect(manifest).toContain('NSPrivacyAccessedAPICategoryDiskSpace')
     expect(pbxproj).toContain('PrivacyInfo.xcprivacy in Resources')
@@ -412,8 +412,8 @@ describe('Beiwerk: Berechtigungstexte, Datenschutz-Manifest, Startbild', () => {
 describe('Android-Release: die Signatur kommt nur ueber die Umgebung', () => {
   const gradle = read('src-tauri/gen/android/app/build.gradle.kts')
 
-  it('Gradle liest die Schluesseldatei ueber LU_ANDROID_KEY_PROPERTIES', () => {
-    expect(gradle).toContain('System.getenv("LU_ANDROID_KEY_PROPERTIES")')
+  it('Gradle liest die Schluesseldatei ueber PNY_ANDROID_KEY_PROPERTIES', () => {
+    expect(gradle).toContain('System.getenv("PNY_ANDROID_KEY_PROPERTIES")')
   })
 
   it('und nie eine key.properties aus dem Projektordner', () => {
@@ -448,7 +448,7 @@ describe('Android-Release: die Signatur kommt nur ueber die Umgebung', () => {
     expect(v31).toContain(`<style name="${theme}"`)
     expect(read(`${res}/values/themes.xml`)).toContain(`<style name="${theme}"`)
     for (const d of ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi']) {
-      expect(existsSync(join(root, res, `drawable-${d}/lu_splash_icon.png`)), d).toBe(true)
+      expect(existsSync(join(root, res, `drawable-${d}/pny_splash_icon.png`)), d).toBe(true)
       expect(existsSync(join(root, res, `mipmap-${d}/ic_launcher_monochrome.png`)), d).toBe(true)
     }
   })

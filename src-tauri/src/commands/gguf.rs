@@ -229,7 +229,7 @@ fn scan_header(path: &str, need_blocks: bool) -> Option<HeaderFacts> {
 /// The refusal-removal tool (`commands::abliterate`) reads where a GGUF came
 /// from (`general.source.*`, `general.license.link`, `general.base_model.*`),
 /// what it is called, its license and its quantization (`general.file_type`),
-/// and whether LU made it (`general.description`). Strings only, plus the one
+/// and whether PNY made it (`general.description`). Strings only, plus the one
 /// number; everything else is skipped. Same rules as above: bounded, never
 /// panics, and a file that is not a GGUF answers with nothing.
 #[derive(Debug, Default, PartialEq)]
@@ -245,7 +245,7 @@ impl GeneralFacts {
 }
 
 /// Thinking Machines' usage policy for Inkling covers changed versions and rules
-/// out removing the model's safeguards, so LU's own tools for that stay off it.
+/// out removing the model's safeguards, so PNY's own tools for that stay off it.
 /// Read from the file's architecture: a renamed file is the same model.
 pub(crate) const NO_WEIGHT_TOOLS: &str =
     "Neurons and refusal removal are not available for Inkling 2 Mini because of its maker's usage policy.";
@@ -373,7 +373,7 @@ pub struct TensorInfo {
 
 impl TensorInfo {
     /// Bytes this tensor takes in memory, `None` for a type this table does
-    /// not know (a GGUF from a newer llama.cpp than the one LU ships).
+    /// not know (a GGUF from a newer llama.cpp than the one PNY ships).
     pub fn bytes(&self) -> Option<u64> {
         let (block, size) = ggml_type_block(self.ggml_type)?;
         let first = *self.dims.first().unwrap_or(&1);
@@ -743,7 +743,7 @@ mod tests {
 
     /// A directory these fixtures own for the length of one test.
     ///
-    /// It used to be the FIXED `<temp>/lu-gguf-tests/`, with the fixture names
+    /// It used to be the FIXED `<temp>/pny-gguf-tests/`, with the fixture names
     /// fixed too (`ok.gguf`, `reversed.gguf`, …). Every concurrent copy of this
     /// test binary therefore wrote the same files, and `W::write_to` opens with
     /// `File::create` — which TRUNCATES. One copy truncating `reversed.gguf`

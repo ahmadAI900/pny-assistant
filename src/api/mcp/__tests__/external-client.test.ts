@@ -187,7 +187,7 @@ describe('connecting to an external server', () => {
   })
 
   // Box test 31.10.2026: uvx's first start downloads cryptography, pywin32
-  // and pydantic-core; at 30 s LU stopped it mid-download three times in a row.
+  // and pydantic-core; at 30 s PNY stopped it mid-download three times in a row.
   it('without a handshake time of its own a quiet server gets two minutes, not 30 s', async () => {
     expect(HANDSHAKE_QUIET_MS).toBe(120_000)
     expect(await slowHandshake(undefined, 90_000)).toBe('connected')

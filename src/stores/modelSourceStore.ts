@@ -40,7 +40,7 @@ export const useModelSourceStore = create<ModelSourceState>()(persist((set, get)
     return page && isModelSourcePage(page) ? page : null
   },
 }), {
-  name: 'locally-uncensored-model-sources',
+  name: 'pny-assistant-model-sources',
   storage: safeJSONStorage(),
   version: 1,
   partialize: (s) => ({ pages: s.pages }) as ModelSourceState,

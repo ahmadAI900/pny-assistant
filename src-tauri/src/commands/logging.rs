@@ -1,6 +1,6 @@
 //! The log file, as seen from the frontend.
 //!
-//! Audit finding #01: LU wrote no log file at all. `init_tracing` had a single
+//! Audit finding #01: PNY wrote no log file at all. `init_tracing` had a single
 //! stdout layer, and a shipped desktop app has no stdout — on Windows the
 //! release binary is built with `windows_subsystem = "windows"`, on macOS it is
 //! launched from Finder. Any bug that could not be reproduced on a developer
@@ -31,7 +31,7 @@ const MAX_MESSAGE_CHARS: usize = 4000;
 /// Filename parts of the rolling appender. Kept next to the command that
 /// reports the path so the two cannot drift apart; lib.rs builds the
 /// appender from the same constants.
-pub const LOG_FILE_PREFIX: &str = "lu";
+pub const LOG_FILE_PREFIX: &str = "pny";
 pub const LOG_FILE_SUFFIX: &str = "log";
 
 /// The five levels `tracing` knows, parsed from whatever the frontend sent.
@@ -174,7 +174,7 @@ pub fn log_reveal() -> Result<(), String> {
     };
     #[cfg(all(unix, not(target_os = "macos")))]
     let mut cmd = {
-        // K14: a foreign desktop-integration program, never something LU
+        // K14: a foreign desktop-integration program, never something PNY
         // bundles, and exactly the kind of Linux foreign spawn this posten
         // is about.
         let mut c = crate::process_util::foreign_system_command("xdg-open");
@@ -575,13 +575,13 @@ mod tests {
     fn the_reported_file_name_matches_the_appender_convention() {
         // tracing-appender builds `<prefix>.<date>.<suffix>`; if lib.rs and
         // this command disagree, Settings shows a path that does not exist.
-        assert_eq!(log_file_name("2026-08-31"), "lu.2026-08-31.log");
+        assert_eq!(log_file_name("2026-08-31"), "pny.2026-08-31.log");
     }
 
     #[test]
     fn main_builds_the_appender_from_these_same_constants() {
         // The name is only right because both sides use the constants above.
-        // A refactor that inlines "lu" in lib.rs would break the Settings
+        // A refactor that inlines "pny" in lib.rs would break the Settings
         // path silently, so pin the wiring here.
         let src = include_str!("../lib.rs");
         assert!(

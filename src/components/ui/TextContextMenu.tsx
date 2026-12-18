@@ -1,6 +1,6 @@
 // W33: the right click of the whole window (see lib/text-context-menu.ts).
 // Mounted once at the root (main.tsx), above both windows' trees, desktop only. Listens on the document after React's own handlers,
-// so a menu of LU's own (chat message, model, gallery tile) that already
+// so a menu of PNY's own (chat message, model, gallery tile) that already
 // called preventDefault is left alone.
 import { useEffect, useState } from 'react'
 import { ContextMenu } from './ContextMenu'
@@ -108,7 +108,7 @@ export function TextContextMenu() {
     // The app only: in a browser the browser's own menu belongs to the user.
     if (keepsNativeMenu(import.meta.env.DEV) || !isTauri()) return
     const onMenu = (e: MouseEvent) => {
-      // A menu of LU's own took this click.
+      // A menu of PNY's own took this click.
       if (e.defaultPrevented) return
       e.preventDefault()
       const el = e.target instanceof Element ? e.target : null

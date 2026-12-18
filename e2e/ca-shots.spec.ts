@@ -5,11 +5,11 @@ import { openNewChat, expectWorkspaceAsk, answerWorkspaceAsk } from './support/u
 
 /**
  * Pictures of a coding run for the CA review (Code tab and Agent mode), not a
- * test of anything. Runs only when LU_CA_SHOTS names a folder:
+ * test of anything. Runs only when PNY_CA_SHOTS names a folder:
  *
- *   LU_CA_SHOTS=/path LU_E2E_PORT=5431 npx playwright test e2e/ca-shots.spec.ts --project=chromium
+ *   PNY_CA_SHOTS=/path PNY_E2E_PORT=5431 npx playwright test e2e/ca-shots.spec.ts --project=chromium
  */
-const OUT = process.env.LU_CA_SHOTS
+const OUT = process.env.PNY_CA_SHOTS
 
 const MATH = [
   'export function mean(xs: number[]): number {',
@@ -76,7 +76,7 @@ async function shot(page: Page, name: string) {
 }
 
 test.describe('CA shots', () => {
-  test.skip(!OUT, 'set LU_CA_SHOTS to a folder')
+  test.skip(!OUT, 'set PNY_CA_SHOTS to a folder')
   for (const theme of ['dark', 'light'] as const) {
     for (const width of [1280, 375]) {
       test(`code tab ${theme} ${width}`, async ({ page }) => {
@@ -184,7 +184,7 @@ const PLAN_DONE: Turn[] = [
 ]
 
 test.describe('CA shots: pinned plan', () => {
-  test.skip(!OUT, 'set LU_CA_SHOTS to a folder')
+  test.skip(!OUT, 'set PNY_CA_SHOTS to a folder')
   for (const theme of ['dark', 'light'] as const) {
     for (const width of [1280, 375]) {
       test(`plan ${theme} ${width}`, async ({ page }) => {
@@ -254,11 +254,11 @@ test.describe('CA shots: pinned plan', () => {
       await shot(page, `plan-${theme}-1280-7-history-open`)
     })
 
-    // The same list in the LU tab's transcript (Agent mode, MessageList).
+    // The same list in the PNY tab's transcript (Agent mode, MessageList).
     test(`plan agent ${theme} 1280`, async ({ page }) => {
       await page.addInitScript(() => {
         window.localStorage.setItem(
-          'locally-uncensored-permissions',
+          'pny-assistant-permissions',
           JSON.stringify({
             state: {
               globalPermissions: {

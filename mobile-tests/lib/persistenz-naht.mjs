@@ -9,10 +9,10 @@
 export async function schreibeProbe(L, marke, nurChat) {
   if (!nurChat) {
     const einstellung = { marke, design: 'dunkel', sprache: 'de', zeit: Date.now() }
-    localStorage.setItem('lu-harness-einstellung', JSON.stringify(einstellung))
+    localStorage.setItem('pny-harness-einstellung', JSON.stringify(einstellung))
   }
   const db = await new Promise((res, rej) => {
-    const r = indexedDB.open('lu-harness-persistenz', 1)
+    const r = indexedDB.open('pny-harness-persistenz', 1)
     r.onupgradeneeded = () => r.result.createObjectStore('chats', { keyPath: 'id' })
     r.onsuccess = () => res(r.result)
     r.onerror = () => rej(r.error)
@@ -40,12 +40,12 @@ export async function schreibeProbe(L, marke, nurChat) {
 export async function liesProbe(L) {
   let einstellung = null
   try {
-    einstellung = JSON.parse(localStorage.getItem('lu-harness-einstellung'))
+    einstellung = JSON.parse(localStorage.getItem('pny-harness-einstellung'))
   } catch (e) {}
-  const namen = indexedDB.databases ? (await indexedDB.databases()).map((d) => d.name) : ['lu-harness-persistenz']
-  if (!namen.includes('lu-harness-persistenz')) return { einstellung, chats: [] }
+  const namen = indexedDB.databases ? (await indexedDB.databases()).map((d) => d.name) : ['pny-harness-persistenz']
+  if (!namen.includes('pny-harness-persistenz')) return { einstellung, chats: [] }
   const db = await new Promise((res, rej) => {
-    const r = indexedDB.open('lu-harness-persistenz', 1)
+    const r = indexedDB.open('pny-harness-persistenz', 1)
     r.onupgradeneeded = () => r.result.createObjectStore('chats', { keyPath: 'id' })
     r.onsuccess = () => res(r.result)
     r.onerror = () => rej(r.error)
@@ -71,11 +71,11 @@ export async function liesProbe(L) {
 }
 
 // Startet einen Stream und speichert jeden Teil sofort. Kehrt gleich zurueck,
-// der Stand steht in window.__luStrom. url null: Teile kommen aus einem Zeitgeber.
+// der Stand steht in window.__pnyStrom. url null: Teile kommen aus einem Zeitgeber.
 export async function starteStrom(L, marke, url) {
-  const stand = (window.__luStrom = { marke, teile: 0, gespeichert: 0, fertig: false, fehler: null })
+  const stand = (window.__pnyStrom = { marke, teile: 0, gespeichert: 0, fertig: false, fehler: null })
   const db = await new Promise((res, rej) => {
-    const r = indexedDB.open('lu-harness-persistenz', 1)
+    const r = indexedDB.open('pny-harness-persistenz', 1)
     r.onupgradeneeded = () => r.result.createObjectStore('chats', { keyPath: 'id' })
     r.onsuccess = () => res(r.result)
     r.onerror = () => rej(r.error)
@@ -133,7 +133,7 @@ export const ROH_NAHT = {
   // Muss {einstellung: {marke}, chats: [{marke, nachrichten, zeichen, teile, fertig}]} liefern.
   lies: (d) => d.evalFn(liesProbe),
   starteStream: (d, marke, url) => d.evalFn(starteStrom, marke, url),
-  streamStand: (d) => d.evalJs('window.__luStrom || null'),
+  streamStand: (d) => d.evalJs('window.__pnyStrom || null'),
   // download: {starte(d, marke), stand(d)} fehlt hier, die Variante bleibt offen.
 }
 
@@ -208,6 +208,6 @@ export function schalterNaht({ oeffne, schalter, name = schalter, wartenMs = 800
       return { schalter: name, zurueckAuf: m.vor }
     },
     starteStream: (d, marke, url) => d.evalFn(starteStrom, marke, url),
-    streamStand: (d) => d.evalJs('window.__luStrom || null'),
+    streamStand: (d) => d.evalJs('window.__pnyStrom || null'),
   }
 }

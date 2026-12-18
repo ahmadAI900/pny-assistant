@@ -13,12 +13,12 @@ import { appModules, type AppWindow } from './support/ui'
  * never gone.
  *
  * The stand-in ComfyUI lists the Qwen-Image 2.1 nodes and records every graph
- * posted to /prompt. LU_SHOTS=<folder> writes the screenshots and the posted
+ * posted to /prompt. PNY_SHOTS=<folder> writes the screenshots and the posted
  * graphs there.
  */
 
 const QWEN = 'qwen_image_2.1_int8_convrot.safetensors'
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 const PNG = gradientPng(768, 512).toString('base64')
 
 type Graph = Record<string, { class_type: string; inputs: Record<string, unknown> }>

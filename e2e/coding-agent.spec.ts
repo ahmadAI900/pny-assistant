@@ -173,7 +173,7 @@ async function bootAgentMode(page: Page, agentTurns: Turn[]) {
   // behaviour than the one under test here.
   await page.addInitScript(() => {
     window.localStorage.setItem(
-      'locally-uncensored-permissions',
+      'pny-assistant-permissions',
       JSON.stringify({
         state: {
           globalPermissions: {

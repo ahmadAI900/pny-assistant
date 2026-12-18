@@ -4,11 +4,11 @@
 # Aufruf:  scripts/mobile/release/pruefe-testhaken.sh <dist-ordner> [programm ...]
 #          <dist-ordner>  die gebaute Seite, aus der der Bau das Paket gefuellt hat (dist)
 #          [programm]     die native Bibliothek oder das Programm aus dem Paket
-#                         (Android: lib/arm64-v8a/*.so, iOS: LU.app/LU)
+#                         (Android: lib/arm64-v8a/*.so, iOS: PNY.app/PNY)
 # Ende 0:  kein Fund. Ende 1: mindestens ein Fund. Ende 2: falscher Aufruf.
 #
 # Zwei Stellen, weil keine allein reicht:
-#   1. Die Seite. Der Abnahmebau (VITE_LU_ABNAHME=1) haengt window.__LU_TEST__
+#   1. Die Seite. Der Abnahmebau (VITE_PNY_ABNAHME=1) haengt window.__PNY_TEST__
 #      an die Seite. Im Paket liegt die Seite gepackt in der Bibliothek und
 #      laesst sich dort nicht durchsuchen (BAUEN.md 4.7), deshalb wird der
 #      Ordner dist durchsucht, aus dem der Bau sie genommen hat.
@@ -30,13 +30,13 @@ if [ ! -f "$DIST/index.html" ]; then
   echo "[test-hook] FAIL  $DIST is not a built page (no index.html), nothing to check"
   exit 1
 fi
-TREFFER="$(grep -rl -e '__LU_TEST__' "$DIST" 2>/dev/null || true)"
+TREFFER="$(grep -rl -e '__PNY_TEST__' "$DIST" 2>/dev/null || true)"
 if [ -n "$TREFFER" ]; then
-  echo "[test-hook] FAIL  the test hook __LU_TEST__ is in the built page:"
+  echo "[test-hook] FAIL  the test hook __PNY_TEST__ is in the built page:"
   printf '%s\n' "$TREFFER" | head -5 | sed "s|^$DIST/|[test-hook]         |"
   FUNDE=$((FUNDE + 1))
 else
-  echo "[test-hook] ok    no __LU_TEST__ in the built page ($(find "$DIST" -type f | wc -l | tr -d ' ') files)"
+  echo "[test-hook] ok    no __PNY_TEST__ in the built page ($(find "$DIST" -type f | wc -l | tr -d ' ') files)"
 fi
 
 for PROGRAMM in "$@"; do
@@ -46,7 +46,7 @@ for PROGRAMM in "$@"; do
     continue
   fi
   TEXT="$(strings -a "$PROGRAMM")"
-  for MARKE in __LU_TEST__ setWebContentsDebuggingEnabled developerExtrasEnabled setInspectable; do
+  for MARKE in __PNY_TEST__ setWebContentsDebuggingEnabled developerExtrasEnabled setInspectable; do
     N="$(printf '%s\n' "$TEXT" | grep -c -e "$MARKE" || true)"
     if [ "$N" != "0" ]; then
       echo "[test-hook] FAIL  '$MARKE' is in $(basename "$PROGRAMM") ($N times): this is an acceptance build (feature abnahme) or a debug build"

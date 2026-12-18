@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Locally Uncensored — Developer Setup (Linux/macOS)
-# Runs LU in dev-mode (Vite at localhost:5273). For the installed
+# PNY Assistant — Developer Setup (Linux/macOS)
+# Runs PNY in dev-mode (Vite at localhost:5273). For the installed
 # desktop experience, build with `npm run tauri:build` or grab the
 # AppImage/deb/rpm from Releases once a build is posted for your OS.
 
@@ -16,7 +16,7 @@ NC='\033[0m'
 
 echo ""
 echo -e "${YELLOW}   +---------------------------------------------------------------+${NC}"
-echo -e "${YELLOW}   | This script starts Locally Uncensored in DEVELOPER mode.     |${NC}"
+echo -e "${YELLOW}   | This script starts PNY Assistant in DEVELOPER mode.     |${NC}"
 echo -e "${YELLOW}   | It runs via Vite at http://localhost:5273 in your browser,   |${NC}"
 echo -e "${YELLOW}   | which has fewer features than a standalone desktop build.    |${NC}"
 echo -e "${YELLOW}   |                                                               |${NC}"
@@ -32,7 +32,7 @@ esac
 
 echo -e "${PURPLE}"
 echo "    ╔═══════════════════════════════════════════╗"
-echo "    ║         LOCALLY  UNCENSORED               ║"
+echo "    ║         PNYASSISTANT               ║"
 echo "    ║   Private, local AI on your own machine.  ║"
 echo "    ║   No censorship. Chat + Images + Video.   ║"
 echo "    ╚═══════════════════════════════════════════╝"

@@ -1,6 +1,6 @@
 /**
- * Create with "My computer" as the source (LU 3.0.7, the whole tool row
- * since A17, LU 3.0.8): the user's own computer makes the image, the edit,
+ * Create with "My computer" as the source (PNY 3.0.7, the whole tool row
+ * since A17, PNY 3.0.8): the user's own computer makes the image, the edit,
  * the clip, the track, the enhanced photo or the cutout; the phone sends the
  * job through the sealed channel and gets the result back into its gallery.
  *

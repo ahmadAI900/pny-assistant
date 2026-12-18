@@ -58,7 +58,7 @@ export function pickLegacyWorkspaceSlug(dirNames: string[], convId: string): str
 // in this session gets its pin on first use, so a stale listing cannot cost us
 // anything. Parked on globalThis for the same reason agent-context.ts parks its
 // state there: the bundler duplicates small modules.
-const CACHE_KEY = '__lu_agent_workspace_dirs__'
+const CACHE_KEY = '__pny_agent_workspace_dirs__'
 
 function cache(): { dirs?: Promise<string[]> } {
   const g = globalThis as unknown as Record<string, { dirs?: Promise<string[]> }>

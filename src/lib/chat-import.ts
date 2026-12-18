@@ -1,4 +1,4 @@
-// D26 (3.0.8): turn parsed export conversations into real LU chats.
+// D26 (3.0.8): turn parsed export conversations into real PNY chats.
 //
 // Before this every imported conversation became a markdown document in the
 // RAG store of whichever chat happened to be open. Now each one is its own
@@ -11,7 +11,7 @@
 //   * the chat is still as imported and the export has nothing newer: skip;
 //   * the chat is still as imported and the export is newer (the user went
 //     on in ChatGPT): replace it with the newer copy;
-//   * the chat was changed in LU (messages added, edited or deleted, told by
+//   * the chat was changed in PNY (messages added, edited or deleted, told by
 //     the fingerprint stored at import): never replace it. A newer export
 //     comes in as a second chat, "<title> (from export)", next to it.
 
@@ -30,7 +30,7 @@ function exportVersion(conv: NormalisedConversation): number {
 
 /**
  * Id of the second chat a newer export becomes when the first one was
- * continued in LU. It carries the export's version, so importing the same
+ * continued in PNY. It carries the export's version, so importing the same
  * export again finds this copy too instead of adding a third chat.
  */
 export function separateChatId(conv: NormalisedConversation): string {
@@ -55,10 +55,10 @@ export function changedInLu(chat: Pick<Conversation, 'messages' | 'importedFrom'
 }
 
 /**
- * 'new': not in LU yet. 'present': imported before and the export has nothing
+ * 'new': not in PNY yet. 'present': imported before and the export has nothing
  * newer (or its separate copy is already there). 'newer': imported before,
- * untouched in LU, and the export's copy was updated since, so importing
- * replaces it. 'continued': imported before and continued or edited in LU,
+ * untouched in PNY, and the export's copy was updated since, so importing
+ * replaces it. 'continued': imported before and continued or edited in PNY,
  * and the export is newer, so importing adds a separate chat.
  */
 export type ImportState = 'new' | 'present' | 'newer' | 'continued'
@@ -70,14 +70,14 @@ export function importState(conv: NormalisedConversation, existing: ReadonlyMap<
   if (!have) return 'new'
   if (exportVersion(conv) <= (have.updatedAt || 0) && !changedInLu(have)) return 'present'
   if (!changedInLu(have)) return 'newer'
-  // Changed in LU. Its own updatedAt moved with the LU messages, so the
+  // Changed in PNY. Its own updatedAt moved with the PNY messages, so the
   // export is compared with the version that was imported instead.
   if (exportVersion(conv) <= (have.importedFrom?.version ?? 0)) return 'present'
   if (existing.has(separateChatId(conv))) return 'present'
   return 'continued'
 }
 
-/** The LU chat for one parsed conversation. Pure, so the tests can call it. */
+/** The PNY chat for one parsed conversation. Pure, so the tests can call it. */
 export function toChatConversation(
   conv: NormalisedConversation,
   model: string,
@@ -99,7 +99,7 @@ export function toChatConversation(
     messages,
     model,
     systemPrompt: '',
-    mode: 'lu',
+    mode: 'pny',
     // Same default as a chat made with the New Chat button.
     personaEnabled: false,
     importedFrom: { fingerprint: messagesFingerprint(messages), version: exportVersion(conv) },
@@ -129,7 +129,7 @@ export interface ImportAsChatsResult {
   added: number
   /** Already there with nothing newer; left as they are. */
   skipped: number
-  /** Continued in LU, so the newer export became a second chat. */
+  /** Continued in PNY, so the newer export became a second chat. */
   separate: number
 }
 
@@ -145,7 +145,7 @@ const nextFrame = (): Promise<void> => new Promise(resolve => setTimeout(resolve
  * as it was when the preview was drawn, and only 'new' and 'newer' ever
  * reach a chat id that exists. The store's merge alone would replace any
  * chat whose updatedAt is older than the export, including one the user
- * went on with in LU.
+ * went on with in PNY.
  */
 export async function importAsChats(convs: NormalisedConversation[], opts: ImportAsChatsOptions): Promise<ImportAsChatsResult> {
   const batchSize = Math.max(1, opts.batchSize ?? 100)

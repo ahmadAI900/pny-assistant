@@ -92,10 +92,10 @@ describe('the full restore when only localStorage was dropped (gap L6)', () => {
       'chat-settings': '{"state":{"settings":{}}}',
       // The backup, a second older: chat "a" before its last answer, "b" newer than IndexedDB has it (a refused write), "gone" deleted since.
       'chat-conversations': chats([chat('b', 300, 'b from the backup'), chat('a', 100, 'a old'), chat('gone', 50)]),
-      'locally-uncensored-memory': memories([memory('m1', 100, 'old text'), memory('m-deleted', 20)]),
+      'pny-assistant-memory': memories([memory('m1', 100, 'old text'), memory('m-deleted', 20)]),
     }
     world.idb.set('chat-conversations', chats([chat('new', 400), chat('a', 200, 'a with its last answer'), chat('b', 150, 'b live')]))
-    world.idb.set('locally-uncensored-memory', memories([memory('m1', 200, 'edited text'), memory('m2', 210)]))
+    world.idb.set('pny-assistant-memory', memories([memory('m1', 200, 'edited text'), memory('m2', 210)]))
 
     expect((await start()).kind).toBe('reloading')
 
@@ -103,7 +103,7 @@ describe('the full restore when only localStorage was dropped (gap L6)', () => {
     expect(list.map((c) => c.id)).toEqual(['new', 'b', 'a'])
     expect(list.find((c) => c.id === 'a')!.messages[0].content).toBe('a with its last answer')
     expect(list.find((c) => c.id === 'b')!.messages[0].content).toBe('b from the backup')
-    const mem = JSON.parse(world.idb.get('locally-uncensored-memory')!).state.entries as Array<{ id: string; content: string }>
+    const mem = JSON.parse(world.idb.get('pny-assistant-memory')!).state.entries as Array<{ id: string; content: string }>
     expect(mem.map((m) => m.id)).toEqual(['m1', 'm2'])
     expect(mem[0].content).toBe('edited text')
     // localStorage came back from the backup as before.

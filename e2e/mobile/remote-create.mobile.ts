@@ -1,5 +1,5 @@
 /**
- * "My computer" in Create and "Sign in with my computer" (R53, LU 3.0.7),
+ * "My computer" in Create and "Sign in with my computer" (R53, PNY 3.0.7),
  * in a browser without Tauri.
  *
  * The page runs as on a phone: the commands remote_sealed_* are answered in
@@ -15,7 +15,7 @@
  * Store package has no "My computer"; the page fits 412x915 without
  * scrolling; "Sign in with my computer" only behind its switch.
  *
- *   LU_E2E_PORT=5393 LU_E2E_ONLY=remote-create npx playwright test --project=mobile --workers=2
+ *   PNY_E2E_PORT=5393 PNY_E2E_ONLY=remote-create npx playwright test --project=mobile --workers=2
  */
 import { crc32, deflateSync } from 'node:zlib'
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
@@ -205,7 +205,7 @@ test.describe('My computer in Create', () => {
     await expect(page.getByTestId('m-create-computer-result').locator('img')).toBeVisible()
     await noPrice(page)
     expect(desk.create!.bodies[0]).toMatchObject({ kind: 'image', prompt: 'a lighthouse at dusk', model: 'flux1-schnell.safetensors' })
-    expect(String(desk.create!.bodies[0].client_request_id)).toMatch(/^lu-phone-/)
+    expect(String(desk.create!.bodies[0].client_request_id)).toMatch(/^pny-phone-/)
 
     // The result is in the gallery of the phone.
     await page.getByTestId('m-create-gallery').tap()
@@ -455,10 +455,10 @@ test.describe('Sign in with my computer', () => {
     await expect(page.getByTestId('m-account-computer-error')).toContainText('Sign in was not allowed on your computer.')
     expect(redeemed).toEqual([])
 
-    // LU on the computer is signed out.
+    // PNY on the computer is signed out.
     desk.create!.signin = { status: 409, body: { error: 'desktop_signed_out', message: 'x' } }
     await button.tap()
-    await expect(page.getByTestId('m-account-computer-error')).toContainText('LU on your computer is not signed in.')
+    await expect(page.getByTestId('m-account-computer-error')).toContainText('PNY on your computer is not signed in.')
 
     // The computer gave a code, lu-labs.ai refused it.
     desk.create!.signin = { status: 200, body: { code: 'Zx9_k-2mQpLr7TbWq1r2s3t4u5v6w7x8', expires: 1 } }

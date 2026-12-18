@@ -17,7 +17,7 @@ import { expectWorkspaceAsk, answerWorkspaceAsk } from './support/ui'
  * where the window is set and on the model's row, and nowhere near the
  * composer.
  *
- * Run: LU_E2E_PORT=5403 npx playwright test e2e/ollama-one-window.spec.ts
+ * Run: PNY_E2E_PORT=5403 npx playwright test e2e/ollama-one-window.spec.ts
  */
 
 const MODEL = 'big-model:27b'

@@ -100,7 +100,7 @@ export default function DataImportPage() {
       const model = useRAGStore.getState().embeddingModel
       const now = Date.now()
       useChatStore.getState().importConversations(
-        [{ id: SEARCH_CHAT_ID, title: T.searchChatTitle, messages: [], model: '', systemPrompt: '', mode: 'lu', createdAt: now, updatedAt: now, personaEnabled: false }],
+        [{ id: SEARCH_CHAT_ID, title: T.searchChatTitle, messages: [], model: '', systemPrompt: '', mode: 'pny', createdAt: now, updatedAt: now, personaEnabled: false }],
         'merge',
       )
       const outcome = await makeSearchable(source, SEARCH_CHAT_ID, model, controller.signal)

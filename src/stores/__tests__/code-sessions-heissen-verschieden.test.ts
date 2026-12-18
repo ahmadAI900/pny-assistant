@@ -85,7 +85,7 @@ describe('Eine Code-Sitzung heisst nach ihrer ersten Nachricht', () => {
     // Gegenprobe: die Aenderung darf den Weg, der schon funktionierte, nicht
     // anfassen. Ohne diese Zeile koennte die neue Bedingung den alten Fall
     // stillschweigend mitnehmen.
-    const id = useChatStore.getState().createConversation('gemma4', '', 'lu')
+    const id = useChatStore.getState().createConversation('gemma4', '', 'pny')
     useChatStore.getState().addMessage(id, msg({ content: 'was ist ein Monade' }))
     expect(titelVon(id)).toBe('was ist ein Monade')
   })

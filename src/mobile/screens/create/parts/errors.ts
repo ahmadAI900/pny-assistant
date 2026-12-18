@@ -60,7 +60,7 @@ export function explainError(message: string): ExplainedError {
     const credits = m ? Number(m[1].replace(/[,.]/g, '')) : undefined
     return { ...base, kind: 'price-changed', action: 'review-price', credits: Number.isFinite(credits) ? credits : undefined }
   }
-  if (has(t, 'sign in to your lu cloud', 'not signed in')) return { ...base, kind: 'signed-out', action: 'sign-in' }
+  if (has(t, 'sign in to your pny cloud', 'not signed in')) return { ...base, kind: 'signed-out', action: 'sign-in' }
   if (has(t, 'content policy blocked')) return { ...base, kind: 'policy-account', action: 'policy' }
   if (has(t, 'this prompt was blocked', 'blocked by', 'content policy', 'nsfw', 'safety')) return { ...base, kind: 'policy', action: 'none' }
   if (has(t, 'still rendering')) return { ...base, kind: 'still-rendering', action: 'gallery', notCharged: false }

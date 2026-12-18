@@ -3,9 +3,9 @@
  * (2026-08-28): LoRAs the user dropped into a folder of his own
  * stayed invisible.
  *
- * LU never scans image or video models off the disk, that inventory comes out
+ * PNY never scans image or video models off the disk, that inventory comes out
  * of ComfyUI's own `/object_info` enums, and ComfyUI lists only what sits under
- * its own models tree. So there is nothing for LU to scan here and no honest
+ * its own models tree. So there is nothing for PNY to scan here and no honest
  * way to call such a file Installed; the fix is to hand the folder to ComfyUI
  * through ComfyUI's own extra-model-paths mechanism. Which subfolders qualify,
  * and the fact that a flat folder qualifies for none, is proven in Rust
@@ -31,14 +31,14 @@ beforeEach(() => { backendCall.mockReset() })
 
 describe('handing the folder to ComfyUI', () => {
   it('names the folder and reports back what ComfyUI will get', async () => {
-    backendCall.mockResolvedValue({ written: true, status: 'ok', file: '/data/lu_extra_model_paths.yaml', folders: ['loras', 'vae'] })
+    backendCall.mockResolvedValue({ written: true, status: 'ok', file: '/data/pny_extra_model_paths.yaml', folders: ['loras', 'vae'] })
     const res = await syncCustomModelDir('  G:\\AI\\Models  ')
     expect(backendCall).toHaveBeenCalledWith('sync_custom_model_paths', { dir: 'G:\\AI\\Models' })
     expect(res).toEqual({ status: 'ok', folders: ['loras', 'vae'] })
   })
 
   it('clears the registration when the folder is unset', async () => {
-    backendCall.mockResolvedValue({ written: false, status: 'off', file: '/data/lu_extra_model_paths.yaml', folders: [] })
+    backendCall.mockResolvedValue({ written: false, status: 'off', file: '/data/pny_extra_model_paths.yaml', folders: [] })
     expect(await syncCustomModelDir('')).toEqual({ status: 'off', folders: [] })
     expect(backendCall).toHaveBeenCalledWith('sync_custom_model_paths', { dir: '' })
     expect(await syncCustomModelDir(null)).toEqual({ status: 'off', folders: [] })
@@ -73,14 +73,14 @@ describe('the Storage copy tells the truth', () => {
     // rather than one-directional. A14 shortened the copy again, because the
     // row is now labelled "LU Engine folder" and the two other backends have
     // rows of their own, but both halves of the claim have to survive that.
-    expect(src).toMatch(/LU downloads GGUFs here and reads every/)
+    expect(src).toMatch(/PNY downloads GGUFs here and reads every/)
     expect(src).toMatch(/up to four levels down/)
     expect(src).toMatch(/Models here run on the LU Engine/)
   })
 
   it('is honest that image and video go through ComfyUI', () => {
     expect(src).toMatch(/passes <code className="font-mono">\{result\.folders\.join/)
-    expect(src).toMatch(/Only a ComfyUI that LU starts gets them/)
+    expect(src).toMatch(/Only a ComfyUI that PNY starts gets them/)
     // P3: the folder is scanned again on every ComfyUI start, so the copy is
     // allowed to promise the next start. It was not before: the file was
     // written when the setting changed and never again, and a subfolder
@@ -94,7 +94,7 @@ describe('the Storage copy tells the truth', () => {
   // Negative control, and the load-bearing half of the one above: without it
   // the true sentence could sit next to the false one and both would pass.
   it('no longer says the setting alone takes effect on the next start', () => {
-    expect(src).not.toMatch(/Takes effect the next time LU starts ComfyUI/)
+    expect(src).not.toMatch(/Takes effect the next time PNY starts ComfyUI/)
   })
 
   it('does not promise ComfyUI on a host that never starts one', () => {

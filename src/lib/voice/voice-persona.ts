@@ -52,7 +52,7 @@ export function voicePersonaFrom(
     return picked.prompt.trim() ? picked : null
   }
   if (shown.personaEnabled !== true) return null
-  if ((shown.mode ?? 'lu') !== 'lu') return null
+  if ((shown.mode ?? 'pny') !== 'pny') return null
   if (isGroupChat(shown.groupModels)) return null
   const resolved = resolveChatPersona(shown, personas, activePersonaId)
   if (!resolved.prompt.trim()) return null

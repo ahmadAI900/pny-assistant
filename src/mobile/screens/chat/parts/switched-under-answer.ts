@@ -16,7 +16,7 @@ import { useGenerationStore } from '../../../../stores/generationStore'
 import { useModelStore } from '../../../../stores/modelStore'
 import { isDeviceModel } from '../../../lib/model-place'
 
-export const SWITCHED_KEY = 'lu-mobile-switched-under-answer'
+export const SWITCHED_KEY = 'pny-mobile-switched-under-answer'
 /** Older notes go: a chat shows the sentence for its latest answers, not for ever. */
 export const SWITCHED_MAX = 40
 

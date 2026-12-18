@@ -100,7 +100,7 @@ SETUP_REPORT.md
 
 # Mobile: lokale Bauumgebung, Bauartefakte und Signatur (nie committen)
 /.android-env.sh
-LU_*_arm64.apk
+PNY_*_arm64.apk
 *.apk
 *.aab
 *.ipa

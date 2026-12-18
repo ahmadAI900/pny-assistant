@@ -151,8 +151,8 @@ describe('the PDF worker is bundled, not fetched', () => {
 
 describe('PDF text extraction still works after the pdfjs 6 jump', () => {
   it('reads the text out of a real single-page PDF', async () => {
-    const text = await extractText(asFile(textPdf(['Locally Uncensored RAG probe'])))
-    expect(text).toContain('Locally Uncensored RAG probe')
+    const text = await extractText(asFile(textPdf(['PNY Assistant RAG probe'])))
+    expect(text).toContain('PNY Assistant RAG probe')
   })
 
   it('keeps every page, separated by a blank line', async () => {

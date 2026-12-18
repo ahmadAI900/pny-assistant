@@ -48,7 +48,7 @@ describe('OpenAIProvider', () => {
     })
 
     // Bug K — Heuristik aus Modell-Namen darf 8192-Fallback ueberschreiben
-    // sobald der Name eine bekannte Familie matched. Sonst zeigt LU 8K obwohl
+    // sobald der Name eine bekannte Familie matched. Sonst zeigt PNY 8K obwohl
     // qwen2.5:32b in Wirklichkeit 32K kann.
     it('guesses 131072 for llama-3.1 family from name (cloud)', async () => {
       const provider = new OpenAIProvider(makeConfig())
@@ -621,7 +621,7 @@ describe('OpenAIProvider', () => {
   // Audit finding 17/36: the canned auth/rate-limit texts must be FALLBACKS —
   // LU Cloud sends honest 403/429 bodies ("closed beta", "monthly credit
   // budget exhausted") that were being overwritten with dead-end guidance
-  // ("Check Settings > Providers" — lu-cloud has no key field).
+  // ("Check Settings > Providers" — pny-cloud has no key field).
   describe('parseError server-message precedence', () => {
     it('surfaces a 403 bare-string body verbatim (LU Cloud plan gate)', async () => {
       const provider = new OpenAIProvider(makeConfig({ name: 'LU Cloud' }))
@@ -795,7 +795,7 @@ describe('OpenAIProvider', () => {
       await provider.listModels()
       const headers = fetchSpy.mock.calls[0][1]?.headers as Record<string, string>
       expect(headers['HTTP-Referer']).toBe('https://lu-labs.ai')
-      expect(headers['X-Title']).toBe('LU')
+      expect(headers['X-Title']).toBe('PNY')
       vi.restoreAllMocks()
     })
 

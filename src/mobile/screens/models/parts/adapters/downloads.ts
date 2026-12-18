@@ -23,7 +23,7 @@ export async function startFile(file: FileToFetch, destDir: string): Promise<{ a
   return { answer: res.answer === 'exists' ? 'exists' : 'started' }
 }
 
-/** Continue a paused or broken download where it stopped. False when LU no longer knows where it came from. */
+/** Continue a paused or broken download where it stopped. False when PNY no longer knows where it came from. */
 export function resumeFile(id: string): Promise<boolean> {
   return useDownloadStore.getState().resume(id)
 }

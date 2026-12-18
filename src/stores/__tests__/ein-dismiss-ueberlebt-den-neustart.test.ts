@@ -13,7 +13,7 @@ describe('Dismiss on an update', () => {
   it('is written to storage, so the next start still knows it', () => {
     useUpdateStore.setState({ latestVersion: '3.0.10', updateAvailable: true, dismissed: null })
     useUpdateStore.getState().dismissUpdate()
-    const raw = JSON.parse(localStorage.getItem('lu-update-checker-v2') || '{}')
+    const raw = JSON.parse(localStorage.getItem('pny-update-checker-v2') || '{}')
     expect(raw.state?.dismissed).toBe('3.0.10')
   })
 })

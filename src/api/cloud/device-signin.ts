@@ -8,7 +8,7 @@ import { cloudFetch, CloudJobError, jsonOrError } from './client'
 
 export type DeviceSigninCode =
   | { kind: 'code'; code: string; expires: number }
-  /** LU on this computer is not signed in to an account. */
+  /** PNY on this computer is not signed in to an account. */
   | { kind: 'signed-out' }
   /** lu-labs.ai gave no code (offline, refused, malformed answer). */
   | { kind: 'failed' }

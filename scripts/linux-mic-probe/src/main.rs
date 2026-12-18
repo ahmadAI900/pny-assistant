@@ -1,9 +1,9 @@
 //! linux-mic-probe <mode> [page]
 //!
-//! mode:  stock     a web view as wry builds it, nothing of LU's
+//! mode:  stock     a web view as wry builds it, nothing of PNY's
 //!        settings  media stream switched on, but no permission handler
-//!        lu        `linux_media::answer_microphone_requests`, the app's code
-//! page:  lu        LU's own origin, tauri://localhost/ (default)
+//!        pny        `linux_media::answer_microphone_requests`, the app's code
+//! page:  pny        PNY's own origin, tauri://localhost/ (default)
 //!        foreign   the same page from https://evil.example/
 //!
 //! Prints one line `RESULT {json}` written by the page and exits 0, or exits 2
@@ -46,8 +46,8 @@ function report(o) { document.title = 'RESULT ' + JSON.stringify(o) }
 
 fn main() {
     let mut args = std::env::args().skip(1);
-    let mode = args.next().unwrap_or_else(|| "lu".into());
-    let page = args.next().unwrap_or_else(|| "lu".into());
+    let mode = args.next().unwrap_or_else(|| "pny".into());
+    let page = args.next().unwrap_or_else(|| "pny".into());
     gtk::init().expect("gtk init (is DISPLAY set?)");
 
     let context = WebContext::default().expect("default web context");
@@ -73,7 +73,7 @@ fn main() {
                 settings.set_enable_media_stream(true);
             }
         }
-        "lu" => linux_media::answer_microphone_requests(&view),
+        "pny" => linux_media::answer_microphone_requests(&view),
         other => panic!("unknown mode {other}"),
     }
 
@@ -94,7 +94,7 @@ fn main() {
         }
     });
     match page.as_str() {
-        "lu" => view.load_uri("tauri://localhost/"),
+        "pny" => view.load_uri("tauri://localhost/"),
         "foreign" => view.load_html(PAGE, Some("https://evil.example/")),
         other => panic!("unknown page {other}"),
     }

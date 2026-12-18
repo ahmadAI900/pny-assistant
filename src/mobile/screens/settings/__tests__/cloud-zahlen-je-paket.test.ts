@@ -4,7 +4,7 @@
  * The counts in lib/cloud-pitch.ts are counts of the WHOLE catalogue. A build
  * that leaves models out (App Store, and Play since r56: no model marked as
  * answering without refusals, no `adult` model of Create) would name more models than its user
- * finds: Apple 2.3.1, finding A1 of mobile-docs/plaene/LU-CLOUD-SEITE.md.
+ * finds: Apple 2.3.1, finding A1 of mobile-docs/plaene/PNY-CLOUD-SEITE.md.
  * So a build names a count only where it lists the whole catalogue, and this
  * is checked against the functions that really decide what is listed, not
  * against a second switch.
@@ -25,9 +25,9 @@ afterEach(() => setStorePresetForTests(null))
 
 /** Rows of the kinds a store build may leave out. */
 const MARKED_CHAT = [
-  { name: 'lu-cloud::maker/model-a', displayName: 'Model A', unfiltered: 'full' },
-  { name: 'lu-cloud::maker/model-b', displayName: 'Model B', unrestricted: true },
-  { name: 'lu-cloud::maker/model-c-abliterated', displayName: 'Model C Abliterated' },
+  { name: 'pny-cloud::maker/model-a', displayName: 'Model A', unfiltered: 'full' },
+  { name: 'pny-cloud::maker/model-b', displayName: 'Model B', unrestricted: true },
+  { name: 'pny-cloud::maker/model-c-abliterated', displayName: 'Model C Abliterated' },
 ]
 const ADULT_CREATE = [
   { id: 'video-a', label: 'Video A', adult: true },
@@ -61,7 +61,7 @@ describe('model counts on the LU Cloud page, per preset', () => {
       expect(listsEverything(store)).toBe(false)
       expect(lines).toEqual([SETTINGS_STRINGS.cloud.benefitUncounted])
       expect(hasNumber(lines)).toBe(false)
-      expect(lines.join('\n')).not.toMatch(/plan|price|credit|EUR|subscri|lu-labs|buy|free/i)
+      expect(lines.join('\n')).not.toMatch(/plan|price|credit|EUR|subscri|pny-labs|buy|free/i)
       for (const line of lines) expect(storeFindings(line, store)).toEqual([])
     })
   }

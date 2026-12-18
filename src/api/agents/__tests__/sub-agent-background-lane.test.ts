@@ -81,7 +81,7 @@ describe('eigene Buchung, eigene Identitaet', () => {
 
   it('ein Cloud-Hintergrundagent nebenher blockiert die lokale Spur nicht', async () => {
     // `qwen3:8b` (Ollama, lokal) haelt die Spur; ein Modell mit dem Praefix
-    // eines Anbieters ohne lokalen Fall (lu-cloud/anthropic) laeuft daneben.
+    // eines Anbieters ohne lokalen Fall (pny-cloud/anthropic) laeuft daneben.
     const a = steuerbar()
     const execA = buildDelegateExecutor((async () => a.versprechen) as SubAgentRunner)
     await execA({ goal: 'lokal', background: true }, makeRun('conv-a'))

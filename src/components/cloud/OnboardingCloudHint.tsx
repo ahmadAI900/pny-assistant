@@ -48,7 +48,7 @@ export function OnboardingCloudHint() {
       className="flex items-start gap-1.5 text-left t-micro leading-snug text-gray-500"
       data-testid="onboarding-cloud-hint"
     >
-      <Cloud size={11} className="mt-[2px] shrink-0 text-lu-cloud dark:text-lu-cloud-lift" aria-hidden />
+      <Cloud size={11} className="mt-[2px] shrink-0 text-pny-cloud dark:text-pny-cloud-lift" aria-hidden />
       <span>
         {onboardingHintLine(vramGb)}{' '}
         <button
@@ -57,7 +57,7 @@ export function OnboardingCloudHint() {
             reportCloudGate('cloud_onboarding_hint')
             void openExternal(cloudLink('/pricing', 'onboarding'))
           }}
-          className="inline font-medium text-lu-cloud dark:text-lu-cloud-lift hover:underline underline-offset-2"
+          className="inline font-medium text-pny-cloud dark:text-pny-cloud-lift hover:underline underline-offset-2"
         >
           Run it in LU Cloud instead
         </button>

@@ -231,7 +231,7 @@ export const INTRO_CARDS: Card[] = [
   },
   {
     title: 'Share your mix as coordinates',
-    text: 'Copy your sliders as one short line or a link. Paste lines from others under Coordinates. LU reads only numbers and example sentences from them, never files or commands.',
+    text: 'Copy your sliders as one short line or a link. Paste lines from others under Coordinates. PNY reads only numbers and example sentences from them, never files or commands.',
     art: ArtShare,
   },
 ]
@@ -268,7 +268,7 @@ function IntroCards({ onClose }: { onClose: () => void }) {
   const slide = reduce ? 0 : 24
   return (
       <div className="neuron-intro" data-testid="neuron-intro">
-        <div className="relative h-52 rounded-t-2xl overflow-hidden bg-gradient-to-b from-lu-accent/[0.10] to-transparent flex items-center justify-center px-6 pt-6">
+        <div className="relative h-52 rounded-t-2xl overflow-hidden bg-gradient-to-b from-pny-accent/[0.10] to-transparent flex items-center justify-center px-6 pt-6">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={i}
@@ -283,7 +283,7 @@ function IntroCards({ onClose }: { onClose: () => void }) {
           </AnimatePresence>
         </div>
         <div className="px-6 pt-4 pb-5">
-          <p className="t-label text-lu-accent mb-1.5" data-testid="neuron-intro-step">Step {i + 1} of {INTRO_CARDS.length}</p>
+          <p className="t-label text-pny-accent mb-1.5" data-testid="neuron-intro-step">Step {i + 1} of {INTRO_CARDS.length}</p>
           <h2 className="t-display text-gray-900 dark:text-white" data-testid="neuron-intro-title">{card.title}</h2>
           <p className="t-body text-gray-300 mt-2 min-h-[4.5em]">{card.text}</p>
           <div className="flex items-center justify-between mt-4">
@@ -296,21 +296,21 @@ function IntroCards({ onClose }: { onClose: () => void }) {
                   aria-selected={k === i}
                   aria-label={`Card ${k + 1}: ${c.title}`}
                   onClick={() => go(k)}
-                  className={`h-1.5 rounded-full transition-[width,background-color] ${k === i ? 'w-5 bg-lu-accent' : 'w-1.5 bg-gray-300 dark:bg-white/20'}`}
+                  className={`h-1.5 rounded-full transition-[width,background-color] ${k === i ? 'w-5 bg-pny-accent' : 'w-1.5 bg-gray-300 dark:bg-white/20'}`}
                 />
               ))}
             </div>
             <div className="flex items-center gap-2">
-              {!last && <button type="button" className="lu-control" onClick={onClose} data-testid="neuron-intro-skip">Skip</button>}
+              {!last && <button type="button" className="pny-control" onClick={onClose} data-testid="neuron-intro-skip">Skip</button>}
               {i > 0 && (
-                <button type="button" className="lu-control lu-control--outline" onClick={() => go(i - 1)} aria-label="Back" data-testid="neuron-intro-back">
+                <button type="button" className="pny-control pny-control--outline" onClick={() => go(i - 1)} aria-label="Back" data-testid="neuron-intro-back">
                   <ArrowLeft size={ICON_SM} />
                 </button>
               )}
               {last ? (
-                <button type="button" className="lu-control lu-primary" onClick={onClose} data-testid="neuron-intro-done">Start tweaking</button>
+                <button type="button" className="pny-control pny-primary" onClick={onClose} data-testid="neuron-intro-done">Start tweaking</button>
               ) : (
-                <button type="button" className="lu-control lu-primary" onClick={() => go(i + 1)} data-testid="neuron-intro-next" data-autofocus>
+                <button type="button" className="pny-control pny-primary" onClick={() => go(i + 1)} data-testid="neuron-intro-next" data-autofocus>
                   Next <ArrowRight size={ICON_SM} />
                 </button>
               )}

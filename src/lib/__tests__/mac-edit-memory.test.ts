@@ -1,6 +1,6 @@
 /**
  * Edit on the Mac offers only as many reference slots as the Mac's memory
- * takes (LU 3.0.8). The estimate is the one `mlx_generate` refuses a run by
+ * takes (PNY 3.0.8). The estimate is the one `mlx_generate` refuses a run by
  * (`edit_peak_gb` and `edit_memory_verdict` in src-tauri/src/commands/mlx.rs),
  * held here against the numbers of its own Rust test.
  *

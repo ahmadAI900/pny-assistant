@@ -1,6 +1,6 @@
 /**
  * The shell's view of the native bridge (platform/bridge.ts, every member
- * optional) against the real bridge, src/lib/lu-native.ts.
+ * optional) against the real bridge, src/lib/pny-native.ts.
  *
  * The first half is checked by the compiler: the assignment below only
  * compiles while every function the shell expects has a shape the real one
@@ -8,15 +8,15 @@
  * exists in the real module, except the ones that are absent on purpose.
  */
 import { describe, expect, it } from 'vitest'
-import * as native from '../../../lib/lu-native'
-import { BRIDGE_EVENTS, type LuNativeBridge } from '../bridge'
+import * as native from '../../../lib/pny-native'
+import { BRIDGE_EVENTS, type PnyNativeBridge } from '../bridge'
 
 // `on` is left out of the compiler half: the shell names its events as plain text (BRIDGE_EVENTS),
 // the real function wants one of its own names. The third test below holds the two together.
-const asBridge: Omit<LuNativeBridge, 'on'> = native
+const asBridge: Omit<PnyNativeBridge, 'on'> = native
 
-/** Every member of LuNativeBridge, kept complete by the compiler. */
-const MEMBERS: Record<keyof Required<LuNativeBridge>, true> = {
+/** Every member of PnyNativeBridge, kept complete by the compiler. */
+const MEMBERS: Record<keyof Required<PnyNativeBridge>, true> = {
   on: true,
   deviceInfo: true,
   shareFile: true,
@@ -60,7 +60,7 @@ const MEMBERS: Record<keyof Required<LuNativeBridge>, true> = {
 }
 
 describe('the native bridge has what the shell expects', () => {
-  it('every expected function is exported by src/lib/lu-native.ts', () => {
+  it('every expected function is exported by src/lib/pny-native.ts', () => {
     const real = asBridge as Record<string, unknown>
     for (const name of Object.keys(MEMBERS)) {
       // scanQr exists on iOS only: Android reads the code in the WebView, so there it is undefined on purpose.
@@ -93,7 +93,7 @@ describe('the native bridge has what the shell expects', () => {
   })
 
   it('the event names the shell listens to are events of the bridge', () => {
-    const known: native.LuNativeEventName[] = ['app-background', 'app-foreground', 'memory-warning', 'iap-transaction']
+    const known: native.PnyNativeEventName[] = ['app-background', 'app-foreground', 'memory-warning', 'iap-transaction']
     expect(Object.values(BRIDGE_EVENTS).sort()).toEqual([...known].sort())
   })
 })

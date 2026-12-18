@@ -1,5 +1,5 @@
 /**
- * The pause: the user reached for the mouse or the keyboard while LU worked
+ * The pause: the user reached for the mouse or the keyboard while PNY worked
  * on the screen, or pressed the pause shortcut.
  *
  * Rust holds the pause and refuses everything while it lasts. This file is

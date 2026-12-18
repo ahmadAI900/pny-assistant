@@ -46,7 +46,7 @@ const CONV = 'conv-remembered'
 const LAST = '/Users/x/old-project'
 /** Wortgleich der Satz, den `check_workspace_root` fuer eine fremde Wurzel schickt. */
 const REFUSAL =
-  "Not an allowed workspace folder (only a folder you chose in LU's folder picker " +
+  "Not an allowed workspace folder (only a folder you chose in PNY's folder picker " +
   `can be a workspace, pick it again to allow it): ${LAST}`
 
 const call = vi.mocked(backendCall)

@@ -1,6 +1,6 @@
 /**
  * Nebenbefund 3 of the R9 re-measure on the real 2.6.7 Windows build
- * (2026-08-30, ergebnis-r9-nachmessung.md): the LU CLOUD group in the chat
+ * (2026-08-30, ergebnis-r9-nachmessung.md): the PNY CLOUD group in the chat
  * model picker showed a different set of five on every look. Five measurements,
  * five different groups. The tester's words: whoever wants to find one
  * particular cloud model again is in for a long hunt.
@@ -28,7 +28,7 @@ const here = dirname(fileURLToPath(import.meta.url))
 const repo = resolve(here, '../../..')
 const modelSelector = readFileSync(resolve(repo, 'src/components/models/ModelSelector.tsx'), 'utf8')
 
-const m = (displayName: string) => ({ name: `lu-cloud::${displayName}`, displayName })
+const m = (displayName: string) => ({ name: `pny-cloud::${displayName}`, displayName })
 
 /** The ten models the two measurements between them showed. */
 const CATALOGUE = [

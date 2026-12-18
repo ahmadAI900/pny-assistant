@@ -135,10 +135,10 @@ describe('B47: ein gezoomtes Bild mit gedrueckter Maustaste verschieben', () => 
     fireEvent.mouseMove(window, { clientX: 5000, clientY: -5000 })
     expect(img().dataset.pan).toBe(`${Math.round(400 * (scale - 1))},${-Math.round(300 * (scale - 1))}`)
     fireEvent.mouseUp(window)
-    fireEvent.click(document.querySelector('.lu-on-dark') as HTMLElement)
+    fireEvent.click(document.querySelector('.pny-on-dark') as HTMLElement)
     expect(onClose).not.toHaveBeenCalled()
     // Danach ist ein Klick daneben wieder ein Klick.
-    fireEvent.click(document.querySelector('.lu-on-dark') as HTMLElement)
+    fireEvent.click(document.querySelector('.pny-on-dark') as HTMLElement)
     expect(onClose).toHaveBeenCalledOnce()
   })
 

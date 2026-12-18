@@ -13,7 +13,7 @@ import { MOCK_CHAT_CATALOGUE, mockModelsAnswer } from './support/chat-catalogue'
  * does its own sums ends up outside the window. So the menu and the rate
  * popover are measured here in a real layout, in a large and in small windows.
  *
- * Run: CI=1 LU_E2E_PORT=5311 npx playwright test e2e/cloud-model-picker-search-and-tags.spec.ts
+ * Run: CI=1 PNY_E2E_PORT=5311 npx playwright test e2e/cloud-model-picker-search-and-tags.spec.ts
  */
 
 const OPTS: TauriMockOptions = {
@@ -29,7 +29,7 @@ const menu = (page: Page) => page.getByTestId('model-picker-menu')
 const search = (page: Page) => page.getByTestId('model-picker-search')
 const rows = (page: Page) => menu(page).getByRole('option')
 const count = (page: Page) => page.getByTestId('model-picker-count')
-const cursorName = (page: Page) => menu(page).locator('[role="option"][data-cursor="true"] .lu-picker-name')
+const cursorName = (page: Page) => menu(page).locator('[role="option"][data-cursor="true"] .pny-picker-name')
 
 async function bootIntoCloud(page: Page) {
   await page.addInitScript(tauriMockInit, OPTS)
@@ -72,8 +72,8 @@ test('open, search, narrow by a tag, pick with the keyboard', async ({ page }) =
   // The whole catalogue under one-line family heads, the search has the keyboard.
   await expect(menu(page)).toHaveAttribute('data-picker', 'cloud')
   await expect(count(page)).toHaveText(`${TOTAL} cloud models`)
-  await expect(menu(page).locator('.lu-picker-head b').first()).toHaveText('Qwen')
-  await expect(menu(page).locator('.lu-picker-head b').last()).toHaveText('Other')
+  await expect(menu(page).locator('.pny-picker-head b').first()).toHaveText('Qwen')
+  await expect(menu(page).locator('.pny-picker-head b').last()).toHaveText('Other')
   await expect(search(page)).toBeFocused()
   await expect(page.getByTestId('picker-choose-a-model')).toHaveText('Choose a model to send your message.')
 
@@ -90,7 +90,7 @@ test('open, search, narrow by a tag, pick with the keyboard', async ({ page }) =
   // Typing narrows, the heads give way to a hit list, the hit is underlined.
   await page.keyboard.type('qwen 3.6')
   await expect(rows(page)).toHaveCount(2)
-  await expect(menu(page).locator('.lu-picker-head')).toHaveCount(0)
+  await expect(menu(page).locator('.pny-picker-head')).toHaveCount(0)
   await expect(count(page)).toHaveText(`2 of ${TOTAL}`)
   await expect(rows(page).first().locator('mark').first()).toHaveText('Qwen')
 
@@ -131,7 +131,7 @@ test('open, search, narrow by a tag, pick with the keyboard', async ({ page }) =
 
   // Reopened, the picked row is the selected one and the hint is gone.
   await openPicker(page)
-  await expect(menu(page).locator('[role="option"][aria-selected="true"] .lu-picker-name')).toHaveText(second)
+  await expect(menu(page).locator('[role="option"][aria-selected="true"] .pny-picker-name')).toHaveText(second)
   await expect(page.getByTestId('picker-choose-a-model')).toHaveCount(0)
   // Escape with an empty search closes, and the trigger has the keyboard back.
   await page.keyboard.press('Escape')
@@ -164,7 +164,7 @@ test('the question mark shows credit rates per one million tokens, and never mon
   // It hangs on its question mark, a few pixels away and not a hand's width.
   const gap = await page.evaluate(() => {
     const p = document.querySelector('[data-testid="model-rate-popover"]')!.getBoundingClientRect()
-    const b = document.querySelector('.lu-picker-rate-btn[aria-expanded="true"]')!.getBoundingClientRect()
+    const b = document.querySelector('.pny-picker-rate-btn[aria-expanded="true"]')!.getBoundingClientRect()
     const vertical = p.top >= b.bottom ? p.top - b.bottom : b.top - p.bottom
     return { vertical, right: Math.abs(p.right - b.right) }
   })
@@ -227,8 +227,8 @@ for (const size of [
       await expectInsideWindow(page, 'model-rate-popover')
       await page.keyboard.press('Escape')
     }
-    const name = await last.locator('.lu-picker-name').innerText()
-    await last.locator('.lu-picker-pick').click()
+    const name = await last.locator('.pny-picker-name').innerText()
+    await last.locator('.pny-picker-pick').click()
     await expect(menu(page)).toHaveCount(0)
     await expect(trigger(page)).toContainText(name.slice(0, 8))
   })

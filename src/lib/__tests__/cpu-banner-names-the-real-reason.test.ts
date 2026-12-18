@@ -62,7 +62,7 @@ describe('THE FIX: the CPU banner names the reason that is actually true', () =>
     expect(win).toMatch(/you need a ZLUDA ComfyUI of your own/)
 
     const linux = comfyCpuBannerText({ ...NVIDIA_WINDOWS, hasAmd: true, isLinux: true })
-    expect(linux).toMatch(/LU installs the ROCm build of PyTorch for AMD cards now/)
+    expect(linux).toMatch(/PNY installs the ROCm build of PyTorch for AMD cards now/)
     // the Windows-only dead end three Linux users followed in round 12
     expect(linux).not.toMatch(/ZLUDA/)
   })
@@ -140,14 +140,14 @@ describe('NEGATIVE CONTROL: what the banner did right stays untouched', () => {
   })
 })
 
-// A85 (GitHub #276): a ComfyUI LU did not start this session (an orphan of an
+// A85 (GitHub #276): a ComfyUI PNY did not start this session (an orphan of an
 // earlier one, or the user's own) that reports the processor itself.
 describe('A85: the banner for a ComfyUI that reports the processor itself', () => {
   it('says the processor and the memory, without inventing a reason', () => {
     const text = comfyCpuBannerText({ startedCpu: false, reportedByComfy: true, mode: 'auto', hasAmd: false, isLinux: false })
     expect(text).toBe('ComfyUI is running on the CPU (it reports no graphics card). Generation will be extremely slow and may time out. Each model also has to fit into system memory there.')
   })
-  it('COUNTER-CHECK: neither LU nor ComfyUI says processor: no banner', () => {
+  it('COUNTER-CHECK: neither PNY nor ComfyUI says processor: no banner', () => {
     expect(comfyCpuBannerText({ startedCpu: false, reportedByComfy: false, mode: 'auto', hasAmd: false, isLinux: false })).toBe('')
   })
 })

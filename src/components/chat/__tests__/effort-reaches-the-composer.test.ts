@@ -40,13 +40,13 @@ vi.mock('../VoiceButton', () => ({ VoiceButton: () => null }))
 /** Exactly what the web route answers for these two models. */
 const CATALOGUE = [
   {
-    id: 'zai-org/GLM-5.3-Flash', object: 'model', owned_by: 'lu-labs', name: 'GLM 5.3 Flash',
+    id: 'zai-org/GLM-5.3-Flash', object: 'model', owned_by: 'pny-labs', name: 'GLM 5.3 Flash',
     context_length: 1048576, max_output_length: 8192, input_modalities: ['text', 'image'],
     think: 'always', supports_tools: true,
     reasoning_effort_levels: ['low', 'medium', 'high', 'max'], reasoning_effort_default: 'high',
   },
   {
-    id: 'meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo', object: 'model', owned_by: 'lu-labs',
+    id: 'meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo', object: 'model', owned_by: 'pny-labs',
     name: 'Llama 3.1 8B Turbo', context_length: 131072, max_output_length: 8192,
     input_modalities: ['text'], think: 'never', supports_tools: true,
   },
@@ -80,11 +80,11 @@ function serveCatalogue() {
  *  them away in the test would hide exactly the loss this file exists for. */
 async function loadCatalogueFrom(baseUrl: string): Promise<CloudModel[]> {
   const provider = new OpenAIProvider({
-    id: 'lu-cloud', name: 'LU Cloud', enabled: true, baseUrl, apiKey: 'test-token', isLocal: false,
+    id: 'pny-cloud', name: 'LU Cloud', enabled: true, baseUrl, apiKey: 'test-token', isLocal: false,
   })
   const listed = await provider.listModels()
-  // The rebrand LuCloudProvider.listModels does on the way out.
-  const rows = listed.map((pm) => cloudModelRow({ ...pm, provider: 'lu-cloud', providerName: 'LU Cloud' }))
+  // The rebrand PnyCloudProvider.listModels does on the way out.
+  const rows = listed.map((pm) => cloudModelRow({ ...pm, provider: 'pny-cloud', providerName: 'LU Cloud' }))
   useModelStore.setState({ models: rows, activeModel: rows[0].name })
   return rows
 }

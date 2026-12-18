@@ -30,7 +30,7 @@ export interface TokenVault {
   clear(): Promise<void>
 }
 
-export const TOKEN_VAULT_KEY = 'lu-mobile-remote-token'
+export const TOKEN_VAULT_KEY = 'pny-mobile-remote-token'
 
 interface VaultRecord {
   baseUrl: string

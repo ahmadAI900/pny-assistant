@@ -12,7 +12,7 @@ import { __resetAppUpdateForTests, checkDue, checkForUpdate, isNewer, parseVersi
 
 const url = 'https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.3/LU-3.1.3-Android.apk'
 const digest = `sha256:${'a'.repeat(64)}`
-const release = (over: Record<string, unknown> = {}) => ({ tag: 'v3.1.3', draft: false, prerelease: false, assets: [{ name: 'LU-3.1.3-Android.apk', digest, url }], ...over })
+const release = (over: Record<string, unknown> = {}) => ({ tag: 'v3.1.3', draft: false, prerelease: false, assets: [{ name: 'PNY-3.1.3-Android.apk', digest, url }], ...over })
 
 beforeEach(() => {
   call.mockReset()
@@ -44,8 +44,8 @@ describe('the answer of GitHub', () => {
     expect(readRelease(release({ assets: [] }))).toBeNull()
   })
   it('an APK at any other address is refused', () => {
-    expect(readRelease(release({ assets: [{ name: 'LU-3.1.3-Android.apk', digest, url: 'https://example.com/LU-3.1.3-Android.apk' }] }))).toBeNull()
-    expect(readRelease(release({ assets: [{ name: 'LU-3.1.3-Android.apk', digest, url: url.replace('PurpleDoubleD', 'Someone') }] }))).toBeNull()
+    expect(readRelease(release({ assets: [{ name: 'PNY-3.1.3-Android.apk', digest, url: 'https://example.com/LU-3.1.3-Android.apk' }] }))).toBeNull()
+    expect(readRelease(release({ assets: [{ name: 'PNY-3.1.3-Android.apk', digest, url: url.replace('PurpleDoubleD', 'Someone') }] }))).toBeNull()
   })
 })
 

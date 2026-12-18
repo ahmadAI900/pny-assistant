@@ -1,7 +1,7 @@
 /**
  * A clean end when a run has to stop (CA U6, C59's open L2).
  *
- * At the step budget or a loop-guard halt LU used to end on a bracketed line
+ * At the step budget or a loop-guard halt PNY used to end on a bracketed line
  * ("[Agent halted: …]") and the user had to work out from the tool rows what
  * had been done. Hermes and OpenClaw run one last pass without tools that says
  * what was done, what is open and what comes next. This is that pass: one call,

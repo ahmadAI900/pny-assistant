@@ -53,7 +53,7 @@ export function isExtraStartHerePick(
   if (!model.startHereExtra || host.installed || !footprintGb || !host.budgetGb) return false
   if (footprintGb <= host.budgetGb * 1.15) return true
   // B1 (07.12.2026): beyond the card only where the tile can say "Partly on
-  // the GPU". A pick whose tile says "Runs on CPU, slower" and offers LU
+  // the GPU". A pick whose tile says "Runs on CPU, slower" and offers PNY
   // Cloud under it recommended and discouraged in the same field.
   return runsPartlyOnCard(footprintGb, host.budgetGb, host.ramGb, host.shared)
 }

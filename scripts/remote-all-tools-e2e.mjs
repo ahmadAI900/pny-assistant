@@ -95,9 +95,9 @@ async function main() {
   await step('3. file_write index.html — start the site build', async () => {
     const w = await tool(base, token, chatId, T('file_write'), {
       path: 'site/index.html',
-      content: '<!doctype html><html><head><title>LU E2E</title>' +
+      content: '<!doctype html><html><head><title>PNY E2E</title>' +
         '<link rel="stylesheet" href="style.css"></head>' +
-        '<body><h1 id="hero">Hello LU E2E</h1></body></html>\n',
+        '<body><h1 id="hero">Hello PNY E2E</h1></body></html>\n',
     })
     check('file_write status=saved', w?.status === 'saved', JSON.stringify(w))
     check('file_write path NOT in __remote__', NOT_REMOTE(w?.path), w?.path)
@@ -214,7 +214,7 @@ print('manifest written, file count =', len(files))
   await step('13. file_write summary.md — wrap-up artefact', async () => {
     const w = await tool(base, token, chatId, T('file_write'), {
       path: 'summary.md',
-      content: `# LU Remote Multi-Tool E2E\n\nRun completed at ${new Date().toISOString()}.\nTools exercised: ${[...toolsHit].join(', ')}\n`,
+      content: `# PNY Remote Multi-Tool E2E\n\nRun completed at ${new Date().toISOString()}.\nTools exercised: ${[...toolsHit].join(', ')}\n`,
     })
     check('summary saved', w?.status === 'saved', JSON.stringify(w))
   })

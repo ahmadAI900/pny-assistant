@@ -21,7 +21,7 @@ use std::collections::BTreeSet;
 use std::sync::{Mutex, OnceLock};
 
 /// The header the engine asks for.
-pub(crate) const HEADER: &str = "x-lu-engine-token";
+pub(crate) const HEADER: &str = "x-pny-engine-token";
 
 static TOKEN: OnceLock<String> = OnceLock::new();
 static PORTS: Mutex<BTreeSet<u16>> = Mutex::new(BTreeSet::new());

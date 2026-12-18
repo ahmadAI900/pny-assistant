@@ -10,10 +10,10 @@
  * ever did, so a ComfyUI that dies later stays dead for the rest of the
  * session.
  *
- * House rule, self healing before an error message: if LU started it, LU can
+ * House rule, self healing before an error message: if PNY started it, PNY can
  * start it again. The rules this file follows:
  *
- *   - Only a ComfyUI LU could have started is restarted. A remote host and a
+ *   - Only a ComfyUI PNY could have started is restarted. A remote host and a
  *     missing or half installed local one are somebody else's to fix, and
  *     saying so beats pretending to work on it.
  *   - A start that is already under way is waited out, never doubled. Two
@@ -61,7 +61,7 @@ export const RESTART_BACKOFF_MS = [0, 3000, 10_000]
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
 /**
- * Is this a ComfyUI LU is allowed to start.
+ * Is this a ComfyUI PNY is allowed to start.
  *
  * All three have to hold. `isLocal` false is a ComfyUI on another machine,
  * `found` false is nothing to start, and `complete` false is the carcass case
@@ -75,12 +75,12 @@ export function comfyIsManaged(status: ComfyGuardStatus | null): boolean {
 /**
  * What to tell the user when the guard could not get ComfyUI up.
  *
- * Both lines name the next move. The unmanaged one does not claim LU is
- * working on it, because LU is not.
+ * Both lines name the next move. The unmanaged one does not claim PNY is
+ * working on it, because PNY is not.
  */
 export function comfyGuardMessage(outcome: 'unmanaged' | 'failed'): string {
   return outcome === 'unmanaged'
-    ? 'ComfyUI is not running, and this one is not managed by LU. Start it yourself, or set it up under Settings, AI Backends.'
+    ? 'ComfyUI is not running, and this one is not managed by PNY. Start it yourself, or set it up under Settings, AI Backends.'
     : 'ComfyUI is not running and could not be restarted. See Settings, AI Backends for what it said on the way down.'
 }
 

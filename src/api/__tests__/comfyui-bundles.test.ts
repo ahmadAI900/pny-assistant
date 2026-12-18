@@ -118,7 +118,7 @@ describe('Custom Node Registry', () => {
     }
   })
 
-  // 314-PINS: no LU pack is cloned at the head of a foreign repository.
+  // 314-PINS: no PNY pack is cloned at the head of a foreign repository.
   it('every entry is pinned to a full commit', () => {
     for (const [key, entry] of Object.entries(CUSTOM_NODE_REGISTRY)) {
       expect(entry.commit, key).toMatch(/^[0-9a-f]{40}$/)

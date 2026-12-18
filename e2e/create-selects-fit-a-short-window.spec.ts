@@ -48,7 +48,7 @@ async function opensInsideTheWindow(page: Page, trigger: Locator, what: string, 
   await trigger.scrollIntoViewIfNeeded()
   await trigger.click()
   const m = await measure(page, trigger)
-  if (process.env.LU_SHOTS) await page.screenshot({ path: `${process.env.LU_SHOTS}/short-window-${what.replaceAll(' ', '-')}-${process.env.LU_SHOT_TAG ?? 'after'}.png` })
+  if (process.env.PNY_SHOTS) await page.screenshot({ path: `${process.env.PNY_SHOTS}/short-window-${what.replaceAll(' ', '-')}-${process.env.PNY_SHOT_TAG ?? 'after'}.png` })
   expect(m.rows, `${what}: the list should be long enough to matter`).toBeGreaterThan(8)
   expect(m.top, `${what}: starts above the window`).toBeGreaterThanOrEqual(0)
   expect(m.bottom, `${what}: runs ${Math.round(m.bottom - m.height)} px below the window`).toBeLessThanOrEqual(m.height)

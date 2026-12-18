@@ -52,7 +52,7 @@ function signIn(q: CloudQuota | null) {
 function conversation(mode: 'chat' | 'codex', messages: unknown[]) {
   useChatStore.setState({
     activeConversationId: CONV,
-    conversations: [{ id: CONV, title: 't', mode, messages, model: 'lu-cloud::kimi-k3', systemPrompt: '', createdAt: 0, updatedAt: 0 }] as never,
+    conversations: [{ id: CONV, title: 't', mode, messages, model: 'pny-cloud::kimi-k3', systemPrompt: '', createdAt: 0, updatedAt: 0 }] as never,
   })
 }
 
@@ -61,7 +61,7 @@ beforeEach(() => {
   _resetCreditsRefresh()
   getQuota.mockReset()
   useSettingsStore.getState().updateSettings({ appMode: 'cloud' })
-  useModelStore.setState({ activeModel: 'lu-cloud::kimi-k3' })
+  useModelStore.setState({ activeModel: 'pny-cloud::kimi-k3' })
   signIn(quota(900_000, 300_000))
   conversation('chat', [])
 })
@@ -77,7 +77,7 @@ describe('visible on LU Cloud, in Chat, Agent and Code', () => {
     expect(el.textContent).toBe('1.2M')
     expect(el.getAttribute('title')).toContain('1,200,000 credits left (incl. 300,000 top-up)')
     expect(el.getAttribute('data-tone')).toBe('normal')
-    expect(el.className).toMatch(/lu-hud-num/)
+    expect(el.className).toMatch(/pny-hud-num/)
     expect(el.className).toMatch(/whitespace-nowrap/)
   })
 
@@ -134,8 +134,8 @@ describe('short and empty', () => {
 
   it('red when the next request likely costs more than is left', () => {
     useModelStore.setState({
-      activeModel: 'lu-cloud::kimi-k3',
-      models: [{ name: 'lu-cloud::kimi-k3', creditRates: { inputPerMillion: 10_000_000, outputPerMillion: 10_000_000 } }] as never,
+      activeModel: 'pny-cloud::kimi-k3',
+      models: [{ name: 'pny-cloud::kimi-k3', creditRates: { inputPerMillion: 10_000_000, outputPerMillion: 10_000_000 } }] as never,
     })
     conversation('chat', [{ id: 'a', role: 'assistant', content: 'x', timestamp: 0, usage: { promptTokens: 90_000, completionTokens: 10_000, totalTokens: 100_000 } }])
     signIn(quota(500_000, 400_000))

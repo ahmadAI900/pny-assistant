@@ -64,7 +64,7 @@ export type ActivityItem =
  * What an answer of the chat did, in the order it happened: its thoughts,
  * its tool calls and what it wrote between them. Calls in a row are one
  * band, as in the chat. A call of computer control is a band of its own, so
- * the pictures of what LU saw never fold away with it.
+ * the pictures of what PNY saw never fold away with it.
  */
 export function chatActivity(blocks: readonly AgentBlock[]): ActivityItem[] {
   const items: ActivityItem[] = []
@@ -128,7 +128,7 @@ function useRunActivity(): ActivityItem[] {
 /**
  * What the model is doing, with the chat's own building blocks: the band of
  * tool calls and, on a call of computer control, the small pictures of what
- * LU saw. The thoughts of the model stand between them, folded, as in the
+ * PNY saw. The thoughts of the model stand between them, folded, as in the
  * chat and in the transcript, and so does what it wrote. Shown in the panel
  * and in the paused view.
  */

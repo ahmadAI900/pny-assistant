@@ -32,7 +32,7 @@ const { MarkdownRenderer } = await import('../MarkdownRenderer')
 const VIEW = 'http://localhost:8188/view?filename=LU_00001_.png&subfolder=&type=output'
 const call = (result: string): AgentToolCall => ({
   id: 't1', toolName: 'image_generate', args: { prompt: 'a cat' }, status: 'completed', timestamp: 1,
-  result: `Image generated: LU_00001_.png (prompt: "a cat")\n${result}`,
+  result: `Image generated: PNY_00001_.png (prompt: "a cat")\n${result}`,
 } as AgentToolCall)
 
 let made = 0
@@ -41,7 +41,7 @@ beforeEach(() => {
   tauri.on = true
   made = 0
   vi.stubGlobal('URL', Object.assign(URL, {
-    createObjectURL: () => `blob:lu/${++made}`,
+    createObjectURL: () => `blob:pny/${++made}`,
     revokeObjectURL: () => {},
   }))
 })
@@ -78,7 +78,7 @@ describe('a chat picture the WebView may not load directly', () => {
 
   it('the web build keeps its own retry on the ComfyUI host', async () => {
     tauri.on = false
-    render(createElement(ToolCallBlock, { toolCall: call('/comfyui/view?filename=LU_00001_.png&subfolder=&type=output') }))
+    render(createElement(ToolCallBlock, { toolCall: call('/comfyui/view?filename=PNY_00001_.png&subfolder=&type=output') }))
     fireEvent.error(screen.getByAltText('Generated image'))
     await waitFor(() => expect((screen.getByAltText('Generated image') as HTMLImageElement).getAttribute('src')).toBe(VIEW))
     expect(fetchLocalhostBytes).not.toHaveBeenCalled()

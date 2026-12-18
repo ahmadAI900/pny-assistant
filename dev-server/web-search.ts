@@ -208,7 +208,7 @@ export function registerWebSearchRoutes(routes: RouteMount): void {
         const fetchJSON = (url: string): Promise<unknown> => {
           return new Promise((resolve, reject) => {
             const proto = url.startsWith('https') ? https : http
-            const httpReq = proto.get(url, { headers: { 'User-Agent': 'locally-uncensored/1.0', 'Accept': 'application/json' }, timeout: 8000 }, (response) => {
+            const httpReq = proto.get(url, { headers: { 'User-Agent': 'pny-assistant/1.0', 'Accept': 'application/json' }, timeout: 8000 }, (response) => {
               if (response.statusCode && response.statusCode >= 300 && response.statusCode < 400 && response.headers.location) {
                 fetchJSON(response.headers.location).then(resolve, reject)
                 return

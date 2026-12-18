@@ -36,7 +36,7 @@ function measuringCopy(): HTMLTextAreaElement {
   if (mirror?.isConnected) return mirror
   const host = document.createElement('div')
   host.setAttribute('aria-hidden', 'true')
-  host.setAttribute('data-lu-textarea-mirror', '')
+  host.setAttribute('data-pny-textarea-mirror', '')
   // Out of flow, zero-sized and contained: writing into the copy lays out the
   // copy and nothing else.
   host.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;contain:strict'
@@ -85,7 +85,7 @@ function watchWidth(el: HTMLTextAreaElement, maxPx: number): void {
  * Size `el` to its text, capped at `maxPx` and at its own CSS max-height,
  * without ever resizing the live field on the way there.
  *
- * GH #336 (LU 3.1.6, macOS 27, dark mode): every empty multi-line field
+ * GH #336 (PNY 3.1.6, macOS 27, dark mode): every empty multi-line field
  * showed a white scrollbar over its placeholder. The fields are one row of
  * 12 px text at leading-relaxed, a line of 19.5 px, and scrollHeight is a
  * whole number. The old code wrote that whole number as the border-box

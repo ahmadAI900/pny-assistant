@@ -5,7 +5,7 @@
  *
  *   **R3 Scan code** (Vollbild)
  *   Elemente: R3.1 "Close", R3.2 "Enter address instead", R3.3 Taschenlampe.
- *   Zustaende: Kamera nicht erlaubt: "LU needs the camera to scan the code." mit "Open system settings" und R3.2.
+ *   Zustaende: Kamera nicht erlaubt: "PNY needs the camera to scan the code." mit "Open system settings" und R3.2.
  *   Code erkannt: Adresse wird gezeigt, Passcode wird in R2 abgefragt.
  *
  * Three ways, asked from platform/camera.ts: the scanner of the system, the
@@ -42,7 +42,7 @@ type Phase =
   | 'closed'
   /** A photo of the system camera without a QR code in it (Android). */
   | 'nocode'
-  /** A code, but not one of LU. */
+  /** A code, but not one of PNY. */
   | 'foreign'
   | 'found'
 
@@ -92,9 +92,9 @@ export default function ScanPage() {
     streamRef.current = null
     setFound(reading.address)
     setPhase('found')
-    // A QR code of LU 3.0.7 (sealed) is handed over the same way: R2 names the computer and "Pair" decides.
+    // A QR code of PNY 3.0.7 (sealed) is handed over the same way: R2 names the computer and "Pair" decides.
     if (reading.target.code || reading.target.sealed) {
-      // The picture carries a code. The desktop of LU never puts one into its QR code, so this picture was
+      // The picture carries a code. The desktop of PNY never puts one into its QR code, so this picture was
       // made by somebody: a sticker with a tunnel address and a code would pair the phone with a stranger's
       // machine and end the session it has (review N4). It is handed over like a link: the Connect page
       // shows address and code, and nothing is sent before "Connect" there.

@@ -47,7 +47,7 @@ export function TrainerDownloadLine() {
         {transfer && (
           <>
             <div className="w-full max-w-[360px]" data-testid="trainer-download-bar"><ProgressBar progress={transfer.percent} /></div>
-            <p className="t-label text-gray-500 lu-hud-num" data-testid="trainer-download-bytes">{transfer.line}</p>
+            <p className="t-label text-gray-500 pny-hud-num" data-testid="trainer-download-bytes">{transfer.line}</p>
           </>
         )}
       </div>

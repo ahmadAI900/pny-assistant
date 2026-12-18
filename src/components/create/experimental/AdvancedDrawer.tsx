@@ -73,7 +73,7 @@ export function AdvancedDrawer({
   }
 
   // Motion Control runs its own model list, and a workflow of the user's own
-  // is picked for THAT model (useCreate runs it in place of LU's graph).
+  // is picked for THAT model (useCreate runs it in place of PNY's graph).
   const localOpModel = useCreateStore((state) => state.localOpModel)
   const motionModels = useCreateStore((state) => state.motionModelList)
   const hubPhotoImage = useCreateStore((state) => !!state.hubPhotoImage)
@@ -119,7 +119,7 @@ export function AdvancedDrawer({
                 modelType={modelType}
               />
               {/* Motion Control fills a workflow of its own way
-                  (injectLaneParameters): fewer values are LU's there. */}
+                  (injectLaneParameters): fewer values are PNY's there. */}
               <ActiveWorkflowParams
                 modelName={modelName}
                 modelType={modelType}

@@ -241,7 +241,7 @@ export async function checkWhisperAvailable(): Promise<{
     // fetches went out bare, so the browser path never reached whisper
     // (GitHub #115).
     const res = await fetch("/local-api/transcribe-status", {
-      headers: { "x-locally-uncensored": "true" },
+      headers: { "x-pny-assistant": "true" },
     });
     // A refused probe answers text/plain, which used to blow up in res.json()
     // and left the mic disabled with no reason anywhere (#115).
@@ -288,7 +288,7 @@ export async function transcribeAudio(audioBlob: Blob): Promise<string> {
     headers: {
       "Content-Type": audioBlob.type || "audio/webm",
       // CSRF header the middleware demands on every /local-api call (#115).
-      "x-locally-uncensored": "true",
+      "x-pny-assistant": "true",
     },
     body: audioBlob,
   });
@@ -378,7 +378,7 @@ export function ollamaSpeechUrls(base: string): { stt: string; tts: string } {
   return { stt: `${b}/v1/audio/transcriptions`, tts: `${b}/v1/audio/speech` };
 }
 
-/** The Ollama model LU fills in for speech in and out: Liquid AI LFM3 Audio (N1). */
+/** The Ollama model PNY fills in for speech in and out: Liquid AI LFM3 Audio (N1). */
 export const OLLAMA_SPEECH_MODEL = "lfm3-audio:2b";
 
 // --- LU Cloud voice (appMode 'cloud') ---
@@ -519,7 +519,7 @@ export async function checkTtsAvailable(voice?: string): Promise<{ available: bo
 
 export async function initTtsCheck(voice?: string): Promise<boolean> {
   // Cache only a POSITIVE result. A negative probe at boot is frequently a
-  // race — resolve_lu_python / the ComfyUI venv may not be ready when App.tsx
+  // race — resolve_pny_python / the ComfyUI venv may not be ready when App.tsx
   // fires this — and caching `false` would stick for the whole session, so
   // every read-aloud silently fell back to the Windows SAPI voice and Piper
   // never spoke at all (#77). On a negative we leave ttsChecked

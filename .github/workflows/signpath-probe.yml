@@ -165,7 +165,7 @@ jobs:
 
       - name: Assert sidecar exists
         shell: bash
-        run: test -f "src-tauri/bin/lu-llama-server-$SIDECAR_TRIPLE.exe"
+        run: test -f "src-tauri/bin/pny-llama-server-$SIDECAR_TRIPLE.exe"
 
       - name: Install npm dependencies
         run: npm ci

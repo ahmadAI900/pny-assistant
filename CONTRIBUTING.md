@@ -1,4 +1,4 @@
-# Contributing to Locally Uncensored
+# Contributing to PNY Assistant
 
 Thanks for your interest in contributing! This project thrives on community input.
 
@@ -16,7 +16,7 @@ Thanks for your interest in contributing! This project thrives on community inpu
 
 ```bash
 git clone https://github.com/PurpleDoubleD/locally-uncensored.git
-cd locally-uncensored
+cd pny-assistant
 npm install
 ```
 
@@ -40,7 +40,7 @@ flagging that these commands weren't spelled out here.
 
 #### The LU Engine (llama-server sidecar)
 
-The built-in engine is a llama.cpp `llama-server` that LU ships next to the
+The built-in engine is a llama.cpp `llama-server` that PNY ships next to the
 app (Tauri `externalBin`). It is not in git, and without the file the Rust
 build stops, because `externalBin` must exist. Two ways to get it:
 
@@ -52,7 +52,7 @@ build stops, because `externalBin` must exist. Two ways to get it:
    scripts/build-llama.sh --check  # does the built binary start?
    ```
 
-   It writes `src-tauri/bin/lu-llama-server-<triple>[.exe]` (with the other
+   It writes `src-tauri/bin/pny-llama-server-<triple>[.exe]` (with the other
    sidecars this platform ships, such as the Neuron tweaker's vector tool) and,
    on Windows and Linux, the companion libraries to
    `src-tauri/resources/llama/<triple>/`.
@@ -76,28 +76,28 @@ build stops, because `externalBin` must exist. Two ways to get it:
    install or unpack it, then copy the engine and its libraries to the places
    above, the engine renamed with your target triple
    (`rustc -vV | grep host`):
-   - Windows: `lu-llama-server.exe` and `lu-llama-cvector-generator.exe` (the
+   - Windows: `pny-llama-server.exe` and `pny-llama-cvector-generator.exe` (the
      Neuron tweaker's tool, a second sidecar on Windows only) from the install
      folder, plus the DLLs the installer puts next to them, the files
      `tauri.windows.conf.json` bundles from `resources/llama/x86_64-pc-windows-msvc/`
      (`ggml-*.dll` and the others in that list).
-   - Linux: `./Locally.Uncensored_<version>_amd64.AppImage --appimage-extract`,
-     then `squashfs-root/usr/bin/lu-llama-server` and the files in
-     `squashfs-root/usr/lib/Locally Uncensored/llama/`.
-   - macOS: `lu-llama-server`, `lu-llama-cvector-generator` and
-     `lu-llama-quantize` from `Locally Uncensored.app/Contents/MacOS/` (static
+   - Linux: `./PNY.Assistant_<version>_amd64.AppImage --appimage-extract`,
+     then `squashfs-root/usr/bin/pny-llama-server` and the files in
+     `squashfs-root/usr/lib/PNY Assistant/llama/`.
+   - macOS: `pny-llama-server`, `pny-llama-cvector-generator` and
+     `pny-llama-quantize` from `PNY Assistant.app/Contents/MacOS/` (static
      files, no libraries).
 
 CI creates **empty** placeholder files of these names (`ci.yml`, "Stub
 llama-server sidecar"), because `cargo check`, `cargo test` and `cargo clippy`
 only need the file to exist. Do not copy that step for a build you want to run:
 the app builds, but the LU Engine, its embeddings server and the Neuron
-tweaker cannot start. LU treats an empty or non-program file as no engine and
+tweaker cannot start. PNY treats an empty or non-program file as no engine and
 says so (GH #207).
 
 #### Pins that move with a release
 
-LU downloads a few things at fixed versions with a checksum. Before a release,
+PNY downloads a few things at fixed versions with a checksum. Before a release,
 look at each of them and move the ones that are due:
 
 | What | Where | How to move it |
@@ -106,11 +106,11 @@ look at each of them and move the ones that are due:
 | llama.cpp (LU Engine) | `scripts/build-llama.sh` | Change the tag, rebuild, run `--check` and the Metal shader check. Then the CUDA pack: run `engine-cuda-pack.yml` and pin its zips, or set `module: None` in `cuda_pack_pin.rs` (a cargo test and `check-pin-age.mjs --strict` stop a module of another commit). |
 | CUDA pack (NVIDIA runtime) | `src-tauri/src/commands/cuda_pack_pin.rs`, `scripts/build-llama-cuda-pack.sh`, `engine-cuda-pack.yml` | Only together with the module. Take version, size and SHA-256 from NVIDIA's `redistrib_<version>.json`, the CUDA version llama.cpp's own release workflow builds for Windows at the pinned commit. |
 | ComfyUI | `src-tauri/src/commands/install/comfy_pin.rs` | Only after a real render on a GPU with the new version. |
-| Video node packs | `src-tauri/src/commands/install/lu_node_packs.rs` | `git ls-remote <repo> HEAD`, then one real workflow per pack. |
+| Video node packs | `src-tauri/src/commands/install/pny_node_packs.rs` | `git ls-remote <repo> HEAD`, then one real workflow per pack. |
 
 #### ComfyUI CORS when you run your own instance
 
-If you already have a ComfyUI running **outside** LU (e.g. a long-lived homelab
+If you already have a ComfyUI running **outside** PNY (e.g. a long-lived homelab
 instance) and you point `npm run tauri:dev` at it, Vite on `:5273` won't match
 ComfyUI's origin check and you'll see `403` on `/prompt` + a console warning:
 `request with non matching host and origin localhost:8188 != localhost:5273`.
@@ -121,7 +121,7 @@ Start your ComfyUI with:
 python main.py --listen 127.0.0.1 --port 8188 --enable-cors-header "*"
 ```
 
-LU's own auto-started ComfyUI already passes this flag — you only need it when
+PNY's own auto-started ComfyUI already passes this flag — you only need it when
 you're bringing your own. Thanks to a user for flagging this in Discord.
 
 ### Project Structure

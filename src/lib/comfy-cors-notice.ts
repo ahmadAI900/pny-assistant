@@ -13,14 +13,14 @@
  * `comfyCorsBlocked` lebt im createStore und ist dort ausdruecklich von der
  * Persistenz ausgenommen. Das Wegklicken setzte also genau eine Variable
  * zurueck, die das naechste geladene Vorschaubild sofort wieder auf true zog.
- * Der Nutzer klickt weg, LU sagt es beim naechsten Bild wieder. Zwanzig Renders
+ * Der Nutzer klickt weg, PNY sagt es beim naechsten Bild wieder. Zwanzig Renders
  * lang.
  *
  * Ein Hinweis, den der Nutzer weggeklickt hat, bleibt weg, bis sich die Lage
  * aendert. Genau das ist die Regel hier, und "die Lage" ist keine Meinung,
  * sondern eine Signatur: welches ComfyUI, in welcher Version. Dieselbe
  * Signatur heisst dieselbe Ursache und dieselbe Antwort. Eine andere Signatur
- * (der Nutzer aktualisiert ComfyUI, oder zeigt LU auf ein anderes) darf die
+ * (der Nutzer aktualisiert ComfyUI, oder zeigt PNY auf ein anderes) darf die
  * Leiste ein einziges Mal wieder zeigen, weil dort niemand weggeklickt hat.
  *
  * Der Fix-Weg braucht davon nichts: gelingt "Let me do it for you!", laeuft
@@ -76,7 +76,7 @@ export function comfyCorsSignature(
  * `dismissedFor` die Signatur, fuer die weggeklickt wurde, null wenn nie.
  *
  * Der Fall `dismissedFor` gesetzt und `signature` noch null ist bewusst still:
- * wer einmal weggeklickt hat, bekommt keine Leiste, solange LU nicht belegen
+ * wer einmal weggeklickt hat, bekommt keine Leiste, solange PNY nicht belegen
  * kann, dass sich die Ursache geaendert hat. Ein kurzes Aufblitzen beim Start
  * waere genau die Sorte Laerm, die dieser Befund abstellt.
  */

@@ -42,7 +42,7 @@ function modelNameFromPath(path: string | null): string | null {
  * The Rust event a sidecar's death raises (commands/engine.rs).
  *
  * A16, Windows counter-check 02.09.: the panel read the engine status exactly
- * once, on mount. Kill lu-llama-server with the section standing open and the
+ * once, on mount. Kill pny-llama-server with the section standing open and the
  * line said "Engine running · Port: 8127" for the full thirty seconds the
  * counter-check watched, and only folding the section and unfolding it put it
  * right, because that mounted the panel again and asked again. A display that
@@ -90,7 +90,7 @@ export function BuiltinEngineSettings() {
       setDirty(false)
       setApplied(true)
       // Token counter + context dropdown re-read the live ctx.
-      window.dispatchEvent(new Event('lu-context-reloaded'))
+      window.dispatchEvent(new Event('pny-context-reloaded'))
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     } finally {
@@ -105,7 +105,7 @@ export function BuiltinEngineSettings() {
           Fuellung und fetter Ueberschrift und sah damit aus wie ein Absturz.
           Jetzt eine Zeile im ruhigen Ton. Regel: lib/hinweis.ts. */}
       <Hinweis icon={<Zap size={11} className="shrink-0 mt-[3px]" />}>
-        Expert settings for the LU Engine. The defaults match what LU shipped with and are right for most machines. Every start of the engine uses these values; a running engine needs Apply &amp; Restart below.
+        Expert settings for the LU Engine. The defaults match what PNY shipped with and are right for most machines. Every start of the engine uses these values; a running engine needs Apply &amp; Restart below.
       </Hinweis>
 
       {/* Live status */}
@@ -276,7 +276,7 @@ export function BuiltinEngineSettings() {
           <div className="text-[0.65rem] text-gray-300">Load fully into RAM (disable mmap)</div>
           <div className="text-[0.55rem] text-gray-500 leading-relaxed">
             Slower start, but can smooth out generation on slow disks / network drives.
-            {isWindows() && ' On Windows LU already loads without mmap whenever layers go to the graphics card, so the model is not held in RAM a second time.'}
+            {isWindows() && ' On Windows PNY already loads without mmap whenever layers go to the graphics card, so the model is not held in RAM a second time.'}
           </div>
         </div>
       </label>

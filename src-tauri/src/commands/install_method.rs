@@ -6,7 +6,7 @@
 //! about the machine it is running on. That holds for every install we ship
 //! ourselves and breaks for every install somebody else repackaged.
 //!
-//! The AUR package `locally-uncensored-bin` unpacks our `.deb` into `/usr`.
+//! The AUR package `pny-assistant-bin` unpacks our `.deb` into `/usr`.
 //! The marker travels with the file, so on Arch the updater picks
 //! `linux-x86_64-deb` out of latest.json, downloads a Debian package and runs
 //! `pkexec dpkg -i` on a system that has no dpkg. polkit asks for the
@@ -16,7 +16,7 @@
 //! This module answers the question the plugin skips, by asking the package
 //! managers that are actually installed which one of them owns the file. The
 //! frontend calls it before it downloads anything, and on the installs where
-//! the plugin cannot deliver, LU installs itself into the home folder as an
+//! the plugin cannot deliver, PNY installs itself into the home folder as an
 //! AppImage instead (`self_migrate.rs`) rather than telling the user to go and
 //! do it by hand.
 //!
@@ -31,7 +31,7 @@ use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::time::{Duration, Instant};
 
-/// How a copy of LU got onto the machine, as far as the machine can tell.
+/// How a copy of PNY got onto the machine, as far as the machine can tell.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum InstallKind {
     /// A single `.AppImage` file the user downloaded. The updater may replace
@@ -178,7 +178,7 @@ pub fn collect_probes() -> Probes {
 /// Split out so the proof can be honest: the test containers
 /// run THIS file, unchanged, against the binary the
 /// AUR package and the deb actually put on disk. A harness that could only ask
-/// about itself would prove nothing about `/usr/bin/locally-uncensored`.
+/// about itself would prove nothing about `/usr/bin/pny-assistant`.
 ///
 /// Every probe is best effort: a missing binary, a permission error and a hung
 /// query all answer the same "no".
@@ -284,7 +284,7 @@ pub fn dir_is_writable(dir: &Path) -> bool {
     if dir.as_os_str().is_empty() {
         return false;
     }
-    let probe = dir.join(format!(".lu-update-write-probe-{}", std::process::id()));
+    let probe = dir.join(format!(".pny-update-write-probe-{}", std::process::id()));
     let created = std::fs::File::create(&probe).is_ok();
     let _ = std::fs::remove_file(&probe);
     created
@@ -297,7 +297,7 @@ mod tests {
     /// A machine with no package manager and nothing set.
     fn bare() -> Probes {
         Probes {
-            exe_path: PathBuf::from("/usr/bin/locally-uncensored"),
+            exe_path: PathBuf::from("/usr/bin/pny-assistant"),
             ..Default::default()
         }
     }
@@ -308,7 +308,7 @@ mod tests {
         // by pacman, on a box that has never heard of dpkg. The updater would
         // read the patched-in DEB marker and run pkexec dpkg -i here.
         let p = Probes {
-            exe_path: PathBuf::from("/usr/bin/locally-uncensored"),
+            exe_path: PathBuf::from("/usr/bin/pny-assistant"),
             exe_dir_writable: false,
             has_pacman: true,
             pacman_owns_exe: true,
@@ -323,7 +323,7 @@ mod tests {
         // Same file, same place, but nobody ran makepkg: the data.tar.gz was
         // extracted straight into /. pacman is installed and disowns it.
         let p = Probes {
-            exe_path: PathBuf::from("/usr/bin/locally-uncensored"),
+            exe_path: PathBuf::from("/usr/bin/pny-assistant"),
             has_pacman: true,
             pacman_owns_exe: false,
             ..Default::default()
@@ -335,7 +335,7 @@ mod tests {
     #[test]
     fn ubuntu_with_our_deb() {
         let p = Probes {
-            exe_path: PathBuf::from("/usr/bin/locally-uncensored"),
+            exe_path: PathBuf::from("/usr/bin/pny-assistant"),
             has_dpkg: true,
             dpkg_owns_exe: true,
             ..Default::default()
@@ -346,7 +346,7 @@ mod tests {
     #[test]
     fn fedora_with_our_rpm() {
         let p = Probes {
-            exe_path: PathBuf::from("/usr/bin/locally-uncensored"),
+            exe_path: PathBuf::from("/usr/bin/pny-assistant"),
             has_rpm: true,
             rpm_owns_exe: true,
             ..Default::default()
@@ -357,8 +357,8 @@ mod tests {
     #[test]
     fn an_appimage_in_the_home_folder() {
         let p = Probes {
-            appimage_env: Some("/home/bob/Apps/LU.AppImage".to_string()),
-            exe_path: PathBuf::from("/home/bob/Apps/LU.AppImage"),
+            appimage_env: Some("/home/bob/Apps/PNY.AppImage".to_string()),
+            exe_path: PathBuf::from("/home/bob/Apps/PNY.AppImage"),
             exe_dir_writable: true,
             ..Default::default()
         };
@@ -370,8 +370,8 @@ mod tests {
         // The updater's first step is a rename of this file, which needs write
         // access to /opt. It fails with EACCES and no prompt of any kind.
         let p = Probes {
-            appimage_env: Some("/opt/LU.AppImage".to_string()),
-            exe_path: PathBuf::from("/opt/LU.AppImage"),
+            appimage_env: Some("/opt/PNY.AppImage".to_string()),
+            exe_path: PathBuf::from("/opt/PNY.AppImage"),
             exe_dir_writable: false,
             ..Default::default()
         };
@@ -396,8 +396,8 @@ mod tests {
         // An AppImage on a Debian box: dpkg may well own an older copy under
         // /usr, but the file we are running is the AppImage.
         let p = Probes {
-            appimage_env: Some("/home/bob/LU.AppImage".to_string()),
-            exe_path: PathBuf::from("/home/bob/LU.AppImage"),
+            appimage_env: Some("/home/bob/PNY.AppImage".to_string()),
+            exe_path: PathBuf::from("/home/bob/PNY.AppImage"),
             exe_dir_writable: true,
             has_dpkg: true,
             dpkg_owns_exe: true,
@@ -422,7 +422,7 @@ mod tests {
     #[test]
     fn a_binary_nobody_owns_outside_usr_is_unknown() {
         let p = Probes {
-            exe_path: PathBuf::from("/home/bob/build/locally-uncensored"),
+            exe_path: PathBuf::from("/home/bob/build/pny-assistant"),
             exe_dir_writable: true,
             has_dpkg: true,
             ..Default::default()
@@ -449,10 +449,10 @@ mod tests {
     #[test]
     fn a_missing_program_answers_no_instead_of_panicking() {
         assert!(!query_owner(
-            "lu-no-such-package-manager",
-            &[OsStr::new("-Qo"), OsStr::new("/usr/bin/locally-uncensored")]
+            "pny-no-such-package-manager",
+            &[OsStr::new("-Qo"), OsStr::new("/usr/bin/pny-assistant")]
         ));
-        assert!(!on_path("lu-no-such-package-manager"));
+        assert!(!on_path("pny-no-such-package-manager"));
     }
 
     #[test]
@@ -462,9 +462,9 @@ mod tests {
         let leftovers: Vec<_> = std::fs::read_dir(&dir)
             .expect("temp dir")
             .flatten()
-            .filter(|e| e.file_name().to_string_lossy().starts_with(".lu-update-write-probe-"))
+            .filter(|e| e.file_name().to_string_lossy().starts_with(".pny-update-write-probe-"))
             .collect();
         assert!(leftovers.is_empty(), "probe file was not removed: {leftovers:?}");
-        assert!(!dir_is_writable(Path::new("/lu-does-not-exist-at-all")));
+        assert!(!dir_is_writable(Path::new("/pny-does-not-exist-at-all")));
     }
 }

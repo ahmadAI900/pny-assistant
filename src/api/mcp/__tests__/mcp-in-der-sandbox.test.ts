@@ -199,9 +199,9 @@ describe('Weg unbekannt bei eingeschalteter Sandbox: kein Start', () => {
     })
   }
 
-  it('der Satz sagt, dass LU nicht starten konnte und was hilft', () => {
+  it('der Satz sagt, dass PNY nicht starten konnte und was hilft', () => {
     expect(ROUTE_UNKNOWN_MESSAGE).toMatch(/could not tell whether this server belongs in the agent sandbox/)
-    expect(ROUTE_UNKNOWN_MESSAGE).toMatch(/reopen LU/)
+    expect(ROUTE_UNKNOWN_MESSAGE).toMatch(/reopen PNY/)
   })
 })
 

@@ -35,7 +35,7 @@ async function invoke<T>(cmd: string, args?: unknown, headers?: Record<string, s
 let cached: { at: number; status: BlenderStatus } | null = null
 const FRESH_MS = 30_000
 
-/** Asked when the Download menu opens. A Blender installed while LU runs is
+/** Asked when the Download menu opens. A Blender installed while PNY runs is
  *  seen after half a minute. */
 export async function getBlenderStatus(): Promise<BlenderStatus | null> {
   if (!blenderPossible()) return null
@@ -55,7 +55,7 @@ export function forgetBlenderStatus(): void {
 }
 
 export function blenderHeaders(name: string, extra: Record<string, string> = {}): Record<string, string> {
-  return { 'x-lu-name': encodeURIComponent(name), ...extra }
+  return { 'x-pny-name': encodeURIComponent(name), ...extra }
 }
 
 export async function openInBlender(glb: Uint8Array, name: string): Promise<number> {
@@ -63,7 +63,7 @@ export async function openInBlender(glb: Uint8Array, name: string): Promise<numb
 }
 
 export async function makeWithBlender(glb: Uint8Array, name: string, format: BlenderFormat, job: string): Promise<Uint8Array> {
-  const out = await invoke<ArrayBuffer | Uint8Array | number[]>('blender_convert', glb, blenderHeaders(name, { 'x-lu-format': format, 'x-lu-job': job }))
+  const out = await invoke<ArrayBuffer | Uint8Array | number[]>('blender_convert', glb, blenderHeaders(name, { 'x-pny-format': format, 'x-pny-job': job }))
   return out instanceof Uint8Array ? out : new Uint8Array(out as ArrayBuffer)
 }
 
@@ -79,7 +79,7 @@ export async function stopBlender(job: string): Promise<void> {
  *  the gallery's label for it. */
 export function blenderModelName(item: Pick<GalleryItem, 'prompt' | 'label' | 'sourceName'>): string {
   const from = (item.prompt || item.label || item.sourceName || '').replace(/\s+/g, ' ').trim()
-  if (!from) return 'LU model'
+  if (!from) return 'PNY model'
   if (from.length <= 40) return from
   const cut = from.slice(0, 40)
   // Cut at the last whole word (the cut may already end on one).

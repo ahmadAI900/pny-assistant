@@ -41,7 +41,7 @@ import { contextOverflowOf } from './context-overflow'
  * Nachgemessen ist sie kein Sonderfall von useChat.ts:
  *
  *  1. WOHER er kommt. 422 ist der Status des Upstreams fuer einen schlechten
- *     Parameter; der LU-Cloud-Proxy reicht 400 UND 422 absichtlich durch,
+ *     Parameter; der PNY-Cloud-Proxy reicht 400 UND 422 absichtlich durch,
  *     damit der Abstieg drinnen ueberhaupt greifen kann. Genau so steht es an
  *     der Quelle: api/providers/openai-provider.ts, `sendChat` — dort
  *     behandelt `refused()` beide Nummern als EINE Klasse.

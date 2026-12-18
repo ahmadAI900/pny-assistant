@@ -1,7 +1,7 @@
 /**
  * K1 Create. Route /create, tab root, strand 3 (Create).
  *
- * Create runs on LU Cloud, or (LU 3.0.7, store switch remoteCreate) on the
+ * Create runs on LU Cloud, or (PNY 3.0.7, store switch remoteCreate) on the
  * user's own paired computer: the source "My computer" (ComputerSurface.tsx,
  * parts/computer-*.ts), offered only over the sealed channel and only while
  * the computer names Create for this phone. The page reads the create store, the cloud

@@ -148,7 +148,7 @@ describe('a sent question does not stay behind as a draft (iPhone, package 8, F1
   })
 
   it('pure: which drafts repeat a question that got no answer', () => {
-    const cut = chat('c1', [{ role: 'user', content: 'first' }, { role: 'assistant', content: 'answer' }, { role: 'user', content: 'tell me more ' }, { role: 'assistant', content: 'LU was closed', finishReason: 'interrupted' }])
+    const cut = chat('c1', [{ role: 'user', content: 'first' }, { role: 'assistant', content: 'answer' }, { role: 'user', content: 'tell me more ' }, { role: 'assistant', content: 'PNY was closed', finishReason: 'interrupted' }])
     const bare = chat('c2', [{ role: 'user', content: 'a new question' }])
     const done = chat('c3', [{ role: 'user', content: 'continue' }, { role: 'assistant', content: 'Here it goes on.' }])
     const d = (text: string, editing: string | null = null) => ({ ...EMPTY_DRAFT, text, editing })
@@ -175,7 +175,7 @@ describe('a sent question does not stay behind as a draft (iPhone, package 8, F1
     )
     useChatStore.setState({
       conversations: [
-        chat('c9', [{ role: 'user', content: 'write a long story about a lighthouse' }, { role: 'assistant', content: 'LU was closed', finishReason: 'interrupted' }]),
+        chat('c9', [{ role: 'user', content: 'write a long story about a lighthouse' }, { role: 'assistant', content: 'PNY was closed', finishReason: 'interrupted' }]),
         chat('c1', [{ role: 'user', content: 'hi' }, { role: 'assistant', content: 'Hello.' }, { role: 'user', content: 'tell me more' }]),
         chat('c3', [{ role: 'user', content: 'hi' }, { role: 'assistant', content: 'Hello.' }]),
       ],

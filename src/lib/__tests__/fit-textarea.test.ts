@@ -107,7 +107,7 @@ describe('fitTextarea', () => {
     fitTextarea(el, 200)
     // Tests and page code that look for "the" textarea still find only one.
     expect(document.querySelectorAll('textarea')).toHaveLength(1)
-    const host = document.querySelector('[data-lu-textarea-mirror]')
+    const host = document.querySelector('[data-pny-textarea-mirror]')
     expect(host?.getAttribute('aria-hidden')).toBe('true')
     // Closed: tools that look into open shadow roots (Playwright, CDP) must
     // not find the copy either.

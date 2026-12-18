@@ -27,7 +27,7 @@
 //! `latent_creator/qwen_image21_latent_creator.py`, and the lines this file
 //! builds for an edit were run up to the same point. What Windows offers for
 //! this model and what of it runs here is in
-//! `lu-astra/proof/mac/QWEN-21-PARITAET.md`.
+//! `pny-astra/proof/mac/QWEN-21-PARITAET.md`.
 
 use super::{apply_hf_token, fetch_repo_listing, images_root, run_hub_step, truncate, ImageCatalogEntry};
 use crate::commands::video::{base_python_or_own, run_streamed, venv_python_fits, TORCH_ENGINES_PYTHON};
@@ -381,7 +381,7 @@ fn lora_dir(root: &Path, lora: &Lora) -> PathBuf {
 /// Written when the install ran to its end. It records what was installed, so
 /// a venv from an older pin does not pass for the current engine.
 fn stamp_file(venv: &Path) -> PathBuf {
-    venv.join(".lu-mflux-engine")
+    venv.join(".pny-mflux-engine")
 }
 
 fn stamp() -> String {
@@ -465,7 +465,7 @@ fn ensure_engine_at(slot: &InstallSlot, preferred_base: Option<String>, venv: &P
 /// Written into a pack's folder when every file of it is on disk at the size
 /// the hub lists. It is what tells a whole pack from a download that was
 /// stopped: a folder that merely has something in it proves nothing.
-pub(super) const MANIFEST: &str = ".lu-pack.json";
+pub(super) const MANIFEST: &str = ".pny-pack.json";
 
 #[derive(Serialize, Deserialize, Debug, PartialEq)]
 pub(super) struct ManifestFile {
@@ -513,7 +513,7 @@ fn pack_bytes(dir: &Path) -> u64 {
 /// it would read as installed without anyone having asked for it. Remove then
 /// had nothing it could take away, and the tile contradicted the button.
 pub(super) fn claim(dir: &Path, id: &str) -> PathBuf {
-    dir.join(format!(".lu-used-by-{id}"))
+    dir.join(format!(".pny-used-by-{id}"))
 }
 
 fn claims(dir: &Path) -> Vec<String> {
@@ -521,7 +521,7 @@ fn claims(dir: &Path) -> Vec<String> {
         .into_iter()
         .flatten()
         .flatten()
-        .filter_map(|e| e.file_name().to_str().and_then(|n| n.strip_prefix(".lu-used-by-")).map(str::to_string))
+        .filter_map(|e| e.file_name().to_str().and_then(|n| n.strip_prefix(".pny-used-by-")).map(str::to_string))
         .collect()
 }
 
@@ -687,7 +687,7 @@ pub(super) fn hub_snapshot(slot: &InstallSlot, python: &str, root: &Path, repo: 
     let mut cmd = crate::python::python_command(python);
     cmd.args(["-c", SCRIPT, repo, revision]).arg(target.as_os_str()).args(files);
     hub_env(&mut cmd, root);
-    // The weights through LU's own resumable fetcher; the hub client then
+    // The weights through PNY's own resumable fetcher; the hub client then
     // finds them in place and fetches the small files (hub_prefetch).
     let wanted: Vec<String> = files.iter().map(|f| f.to_string()).collect();
     crate::commands::hub_prefetch::prefetch_patterns(slot, repo, Some(revision), Some(&wanted), crate::commands::hub_prefetch::Place::LocalDir(target), crate::commands::hub_prefetch::Meter::Watched)?;
@@ -816,7 +816,7 @@ pub(super) struct CastPass {
 /// C55: how strongly a character's pass holds on to the composition. The
 /// engine's image strength is the share of the picture kept: at 9 steps 0.35
 /// starts at step 3 and paints 6. Measured on the Mac with two characters
-/// trained in LU (27.11.): 0.45 kept the composition's hair and face too
+/// trained in PNY (27.11.): 0.45 kept the composition's hair and face too
 /// much for the lighter character, 0.35 brought her back with no visible
 /// seam. ComfyUI's paint-over (`REFINE_DENOISE`) is measured apart.
 pub(super) const CAST_KEEP: f32 = 0.35;
@@ -2276,7 +2276,7 @@ mod tests {
         std::fs::write(
             &base,
             format!(
-                "#!/bin/sh\nif [ \"$1\" = -c ]; then echo '3 12'; exit 0; fi\n[ \"$1\" = -m ] && [ \"$2\" = venv ] || exit 3\nmkdir -p \"$4/bin\"\ncat > \"$4/bin/python\" <<'LU_EOF'\n{venv_py}LU_EOF\nchmod +x \"$4/bin/python\"\n"
+                "#!/bin/sh\nif [ \"$1\" = -c ]; then echo '3 12'; exit 0; fi\n[ \"$1\" = -m ] && [ \"$2\" = venv ] || exit 3\nmkdir -p \"$4/bin\"\ncat > \"$4/bin/python\" <<'PNY_EOF'\n{venv_py}PNY_EOF\nchmod +x \"$4/bin/python\"\n"
             ),
         )
         .unwrap();
@@ -2339,7 +2339,7 @@ mod tests {
             // pictures from text on 28.11.2026 (1024x1024, eight steps); a
             // Krea 2 character on it and the Krea 2 training have not run.
             let ran = ["qwen-image-2.1-4bit", "qwen-image-2.1-8bit", "qwen-image-2.1-turbo", "z-image-turbo-4bit", "seedvr2-3b", "krea-2-turbo-4bit"];
-            assert_eq!(c.description.ends_with("Experimental: not yet tested in LU."), !ran.contains(&c.id), "{}", c.id);
+            assert_eq!(c.description.ends_with("Experimental: not yet tested in PNY."), !ran.contains(&c.id), "{}", c.id);
             assert!(!c.retired && !c.unfiltered, "{}", c.id);
             assert_eq!(c.default_size % 32, 0, "{}", c.id);
             // The Qwen-Image 2.1 weights are under a research licence, and
@@ -2594,7 +2594,7 @@ mod tests {
 
     #[test]
     fn the_command_line_is_the_one_the_engine_reads() {
-        let model = Path::new("/c/lu labs/mflux/qwen-image-2.1-8bit");
+        let model = Path::new("/c/pny labs/mflux/qwen-image-2.1-8bit");
         let out = Path::new("/i/mlx-1-2.png");
         let e = entry("qwen-image-2.1-8bit");
         let mut req = request("a red panda");
@@ -2606,7 +2606,7 @@ mod tests {
                 "-m",
                 "mflux.models.qwen21.cli.qwen21_edit_generate",
                 "--model",
-                "/c/lu labs/mflux/qwen-image-2.1-8bit",
+                "/c/pny labs/mflux/qwen-image-2.1-8bit",
                 "--base-model",
                 "qwen-image-2.1",
                 "--prompt=a red panda",
@@ -3496,9 +3496,9 @@ mod tests {
     /// this app, left to launchd. Nothing else, whatever its pid.
     #[test]
     fn only_a_generation_of_ours_without_its_app_is_an_orphan() {
-        let models = Path::new("/Users/x/Library/Caches/lu-labs/mflux");
+        let models = Path::new("/Users/x/Library/Caches/pny-labs/mflux");
         let cmd = |parts: &[&str]| parts.iter().map(|p| p.to_string()).collect::<Vec<_>>();
-        let ours = cmd(&["/d/mlx/venv-mflux/bin/python", "-m", "mflux.models.qwen21.cli.qwen21_edit_generate", "--model", "/Users/x/Library/Caches/lu-labs/mflux/qwen-image-2.1-8bit", "--prompt=a cat"]);
+        let ours = cmd(&["/d/mlx/venv-mflux/bin/python", "-m", "mflux.models.qwen21.cli.qwen21_edit_generate", "--model", "/Users/x/Library/Caches/pny-labs/mflux/qwen-image-2.1-8bit", "--prompt=a cat"]);
         assert!(is_orphaned_run(&Leftover { parent: Some(1), cmd: ours.clone() }, models));
         // The generation of an app that is running.
         assert!(!is_orphaned_run(&Leftover { parent: Some(4242), cmd: ours.clone() }, models));
@@ -3507,16 +3507,16 @@ mod tests {
         let theirs = cmd(&["python", "-m", "mflux.models.qwen21.cli.qwen21_edit_generate", "--model", "/Users/x/models/qwen"]);
         assert!(!is_orphaned_run(&Leftover { parent: Some(1), cmd: theirs }, models));
         // Another program that got the pid.
-        let other = cmd(&["/usr/bin/python3", "server.py", "--model", "/Users/x/Library/Caches/lu-labs/mflux/x"]);
+        let other = cmd(&["/usr/bin/python3", "server.py", "--model", "/Users/x/Library/Caches/pny-labs/mflux/x"]);
         assert!(!is_orphaned_run(&Leftover { parent: Some(1), cmd: other }, models));
         assert!(!is_orphaned_run(&Leftover { parent: Some(1), cmd: Vec::new() }, models));
         // The prompt enhancer takes the same place: our script, on a model
         // in the same folder. A script of somebody else's is not ours.
         let script = format!("{}\nimport json", super::super::enhancer::SCRIPT_MARK);
-        let enhancer = cmd(&["/d/mlx/venv/bin/python", "-c", &script, "--model", "/Users/x/Library/Caches/lu-labs/mflux/qwen-image-2.1-pe-t2i-4bit/4bit", "--out", "/x.json"]);
+        let enhancer = cmd(&["/d/mlx/venv/bin/python", "-c", &script, "--model", "/Users/x/Library/Caches/pny-labs/mflux/qwen-image-2.1-pe-t2i-4bit/4bit", "--out", "/x.json"]);
         assert!(is_orphaned_run(&Leftover { parent: Some(1), cmd: enhancer.clone() }, models));
         assert!(!is_orphaned_run(&Leftover { parent: Some(4242), cmd: enhancer }, models));
-        let foreign = cmd(&["python", "-c", "import mlx_vlm", "--model", "/Users/x/Library/Caches/lu-labs/mflux/x"]);
+        let foreign = cmd(&["python", "-c", "import mlx_vlm", "--model", "/Users/x/Library/Caches/pny-labs/mflux/x"]);
         assert!(!is_orphaned_run(&Leftover { parent: Some(1), cmd: foreign }, models));
     }
 
@@ -3837,8 +3837,8 @@ mod tests {
     /// Run on a Mac with the two files in a folder:
     ///
     /// ```sh
-    /// LU_MFLUX_PYTHON=<venv-mflux>/bin/python LU_SEEDVR2_MODEL=<folder> \
-    /// LU_UPSCALE_IMAGE=<picture> [LU_UPSCALE_FACTOR=4] [LU_UPSCALE_OUT=<folder>] \
+    /// PNY_MFLUX_PYTHON=<venv-mflux>/bin/python PNY_SEEDVR2_MODEL=<folder> \
+    /// PNY_UPSCALE_IMAGE=<picture> [PNY_UPSCALE_FACTOR=4] [PNY_UPSCALE_OUT=<folder>] \
     /// cargo test upscale_on_a_real_model -- --ignored --nocapture
     /// ```
     ///
@@ -3846,18 +3846,18 @@ mod tests {
     /// its peak memory.
     #[cfg(target_os = "macos")]
     #[test]
-    #[ignore = "loads SeedVR2 3B from LU_SEEDVR2_MODEL"]
+    #[ignore = "loads SeedVR2 3B from PNY_SEEDVR2_MODEL"]
     fn upscale_on_a_real_model() {
         let var = |name: &str| std::env::var(name).unwrap_or_else(|_| panic!("{name} is not set"));
-        let python = var("LU_MFLUX_PYTHON");
-        let model = PathBuf::from(var("LU_SEEDVR2_MODEL"));
-        let input = PathBuf::from(var("LU_UPSCALE_IMAGE"));
-        let factor: u32 = std::env::var("LU_UPSCALE_FACTOR").ok().and_then(|f| f.parse().ok()).unwrap_or(2);
+        let python = var("PNY_MFLUX_PYTHON");
+        let model = PathBuf::from(var("PNY_SEEDVR2_MODEL"));
+        let input = PathBuf::from(var("PNY_UPSCALE_IMAGE"));
+        let factor: u32 = std::env::var("PNY_UPSCALE_FACTOR").ok().and_then(|f| f.parse().ok()).unwrap_or(2);
         for part in Family::SeedVR2.parts() {
             assert!(model.join(part).is_file(), "{} has no {part}", model.display());
         }
         let temp = tempfile::tempdir().unwrap();
-        let out_dir = std::env::var("LU_UPSCALE_OUT").map(PathBuf::from).unwrap_or_else(|_| temp.path().to_path_buf());
+        let out_dir = std::env::var("PNY_UPSCALE_OUT").map(PathBuf::from).unwrap_or_else(|_| temp.path().to_path_buf());
         std::fs::create_dir_all(&out_dir).unwrap();
         let out = out_dir.join(format!("enhance-{factor}x.png"));
         let (width, height) = image::image_dimensions(&input).unwrap();

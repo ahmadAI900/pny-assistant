@@ -74,7 +74,7 @@ export function NumberField({ label, value, min, max, step = 1, grid, onChange, 
             }}
             onBlur={commit}
             onKeyDown={(e) => { if (e.key === 'Enter') commit() }}
-            className={cn('bg-transparent outline-none w-full t-control text-gray-200', mono && 'lu-hud-num')}
+            className={cn('bg-transparent outline-none w-full t-control text-gray-200', mono && 'pny-hud-num')}
           />
           {suffix && <span className="t-mono text-gray-600 shrink-0 pl-1">{suffix}</span>}
         </div>

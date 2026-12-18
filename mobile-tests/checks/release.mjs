@@ -9,7 +9,7 @@
 //
 //   Bau:     der Baubeleg neben dem Paket (<paket>.bau.json, geschrieben von
 //            scripts/mobile/bau-beleg.sh am Ende jedes Bauskripts): das Paket
-//            ist ein Release, es nennt sein Store-Preset (VITE_LU_STORE_PRESET
+//            ist ein Release, es nennt sein Store-Preset (VITE_PNY_STORE_PRESET
 //            ist seit der Durchsicht Pflicht), ein Store-Preset hat einen
 //            Meldedienst und keinen Testhaken. Ohne Beleg gilt das Preset als
 //            nicht genannt: am Paket selbst laesst es sich nicht ablesen.
@@ -84,7 +84,7 @@ export function pruefeBaubeleg(pfad, datei, e) {
     beleg = JSON.parse(readFileSync(belegPfad, 'utf8'))
   } catch {}
   if (!beleg) {
-    p('Store-Preset genannt (Baubeleg)', false, `kein Baubeleg ${belegPfad}. Mit dem Bauskript bauen und das Preset nennen, fuer die Abnahme: VITE_LU_STORE_PRESET=open`)
+    p('Store-Preset genannt (Baubeleg)', false, `kein Baubeleg ${belegPfad}. Mit dem Bauskript bauen und das Preset nennen, fuer die Abnahme: VITE_PNY_STORE_PRESET=open`)
     return
   }
   let sha = null
@@ -98,9 +98,9 @@ export function pruefeBaubeleg(pfad, datei, e) {
   }
   p('Baubeleg gehoert zu diesem Paket', true)
   p('Release-Bau (Baubeleg)', e.bau.art === 'release', `Art ${e.bau.art}`)
-  p('Store-Preset genannt (Baubeleg)', STORE_PRESETS.includes(e.bau.preset), e.bau.preset ? `Preset ${e.bau.preset}` : 'VITE_LU_STORE_PRESET war beim Bau nicht gesetzt')
+  p('Store-Preset genannt (Baubeleg)', STORE_PRESETS.includes(e.bau.preset), e.bau.preset ? `Preset ${e.bau.preset}` : 'VITE_PNY_STORE_PRESET war beim Bau nicht gesetzt')
   if (STORE_PRESETS_MIT_PFLICHTEN.includes(e.bau.preset)) {
-    p('Store-Bau hat einen Meldedienst (VITE_LU_REPORT_URL)', e.bau.meldedienst)
+    p('Store-Bau hat einen Meldedienst (VITE_PNY_REPORT_URL)', e.bau.meldedienst)
     p('Store-Bau ohne Testhaken (kein Feature abnahme)', !e.bau.features.includes('abnahme'), e.bau.features.join(' '))
   }
 }

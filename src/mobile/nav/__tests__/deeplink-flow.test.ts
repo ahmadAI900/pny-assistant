@@ -20,7 +20,7 @@ afterEach(async () => {
   __setBridgeForTests(undefined)
 })
 
-async function setup(bridge: import('../../platform/bridge').LuNativeBridge | null) {
+async function setup(bridge: import('../../platform/bridge').PnyNativeBridge | null) {
   const { __setBridgeForTests } = await import('../../platform/bridge')
   __setBridgeForTests(bridge)
   const deeplink = await import('../deeplink')
@@ -40,7 +40,7 @@ describe('links with the plugin', () => {
       onDeepLink: async (handler) => {
         deliver = handler
         // The bridge hands out the start link itself.
-        handler('lu://remote?address=192.168.0.12%3A8080')
+        handler('pny://remote?address=192.168.0.12%3A8080')
         return () => {}
       },
       pendingDeepLink,
@@ -62,10 +62,10 @@ describe('links with the plugin', () => {
         return () => {}
       },
     })
-    deliver!('lu://oauth/callback?code=abc123')
+    deliver!('pny://oauth/callback?code=abc123')
     await flush()
     await flush()
-    expect(handleOAuthCallbackUrl).toHaveBeenCalledWith('lu://oauth/callback?code=abc123')
+    expect(handleOAuthCallbackUrl).toHaveBeenCalledWith('pny://oauth/callback?code=abc123')
     expect(deeplink.currentLinkOffer()).toBeNull()
     expect(navApi.getState().overlays).toEqual([])
   })
@@ -76,7 +76,7 @@ describe('the question opens with its file loaded', () => {
     const { deeplink, navApi } = await setup(null)
     let release: () => void = () => {}
     deeplink.setLinkOfferPreloader(() => new Promise<void>((resolve) => { release = resolve }))
-    expect(deeplink.receiveDeepLink('lu://remote?address=10.0.0.5')).toBe(true)
+    expect(deeplink.receiveDeepLink('pny://remote?address=10.0.0.5')).toBe(true)
     await flush()
     // Not open yet: a sheet now would show a skeleton under the title "Continue?".
     expect(navApi.getState().overlays).toEqual([])
@@ -85,7 +85,7 @@ describe('the question opens with its file loaded', () => {
     expect(navApi.getState().overlays.at(-1)).toMatchObject({ kind: 'sheet', sheet: 'link-offer' })
 
     navApi.closeSheet()
-    deeplink.receiveDeepLink('lu://remote?address=10.0.0.6')
+    deeplink.receiveDeepLink('pny://remote?address=10.0.0.6')
     deeplink.useLinkOfferStore.getState().clear()
     release()
     await flush()
@@ -95,7 +95,7 @@ describe('the question opens with its file loaded', () => {
   it('a file that cannot be loaded does not swallow the question', async () => {
     const { deeplink, navApi } = await setup(null)
     deeplink.setLinkOfferPreloader(() => Promise.reject(new Error('offline')))
-    deeplink.receiveDeepLink('lu://remote?address=10.0.0.5')
+    deeplink.receiveDeepLink('pny://remote?address=10.0.0.5')
     await flush()
     expect(navApi.getState().overlays.at(-1)).toMatchObject({ kind: 'sheet', sheet: 'link-offer' })
   })
@@ -104,14 +104,14 @@ describe('the question opens with its file loaded', () => {
 describe('links without the plugin', () => {
   it('the DOM event of the contract still delivers', async () => {
     const { deeplink } = await setup(null)
-    window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://remote?address=10.0.0.5' } }))
+    window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://remote?address=10.0.0.5' } }))
     await flush()
     expect(deeplink.currentLinkOffer()).toMatchObject({ kind: 'remote', address: '10.0.0.5:11435' })
 
-    window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://oauth/callback?error=access_denied' } }))
+    window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://oauth/callback?error=access_denied' } }))
     await flush()
     await flush()
-    expect(handleOAuthCallbackUrl).toHaveBeenCalledWith('lu://oauth/callback?error=access_denied')
+    expect(handleOAuthCallbackUrl).toHaveBeenCalledWith('pny://oauth/callback?error=access_denied')
   })
 
   it('a link that is not ours is taken by nobody', async () => {
@@ -124,7 +124,7 @@ describe('links without the plugin', () => {
   it('installing twice does not deliver a link twice', async () => {
     const { deeplink, navApi } = await setup(null)
     deeplink.installDeepLinks()
-    window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://remote?address=10.0.0.5' } }))
+    window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://remote?address=10.0.0.5' } }))
     await flush()
     await vi.waitFor(() => expect(navApi.getState().overlays.filter((o) => o.kind === 'sheet' && o.sheet === 'link-offer')).toHaveLength(1), { timeout: 10000 })
     await flush()
@@ -135,8 +135,8 @@ describe('links without the plugin', () => {
 describe('a sign in link that is not the callback', () => {
   it('is no offer and is taken by nobody', async () => {
     const { deeplink, navApi } = await setup(null)
-    expect(await deeplink.deliverIncomingLink('lu://auth?code=abc')).toBe(false)
-    expect(await deeplink.deliverIncomingLink('lu://oauth?code=abc')).toBe(false)
+    expect(await deeplink.deliverIncomingLink('pny://auth?code=abc')).toBe(false)
+    expect(await deeplink.deliverIncomingLink('pny://oauth?code=abc')).toBe(false)
     expect(deeplink.currentLinkOffer()).toBeNull()
     expect(navApi.getState().overlays).toEqual([])
     expect('finishAuthOffer' in deeplink).toBe(false)

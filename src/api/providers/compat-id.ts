@@ -44,5 +44,5 @@ export function compatProviderId(slug: string): CompatProviderId | null {
  * extra slot takes the same path as the shared one.
  */
 export function speaksOpenAIProtocol(id: string): boolean {
-  return id === 'openai' || id === 'lu-cloud' || isCompatProviderId(id)
+  return id === 'openai' || id === 'pny-cloud' || isCompatProviderId(id)
 }

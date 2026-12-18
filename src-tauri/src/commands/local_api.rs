@@ -70,7 +70,7 @@ impl Lane {
     /// Das Namenspraefix nach aussen. Kurz, weil es der Nutzer tippt.
     pub fn prefix(self) -> &'static str {
         match self {
-            Lane::Engine => "lu",
+            Lane::Engine => "pny",
             Lane::Ollama => "ollama",
             Lane::LmStudio => "lmstudio",
         }
@@ -78,7 +78,7 @@ impl Lane {
 
     pub fn from_prefix(p: &str) -> Option<Lane> {
         match p {
-            "lu" => Some(Lane::Engine),
+            "pny" => Some(Lane::Engine),
             "ollama" => Some(Lane::Ollama),
             "lmstudio" => Some(Lane::LmStudio),
             _ => None,
@@ -100,7 +100,7 @@ impl Lane {
 /// Der nach aussen sichtbare Name eines Modells: `lane/upstream-id`.
 ///
 /// Immer qualifiziert, auch wenn der blosse Name eindeutig waere. Ein Client,
-/// der `lu/qwen3-8b` speichert, bekommt morgen dasselbe Modell — auch wenn
+/// der `pny/qwen3-8b` speichert, bekommt morgen dasselbe Modell — auch wenn
 /// jemand inzwischen ein gleichnamiges in Ollama gezogen hat.
 pub fn qualified_id(lane: Lane, upstream_id: &str) -> String {
     format!("{}/{}", lane.prefix(), upstream_id)
@@ -225,7 +225,7 @@ pub enum ResolveError {
     /// Der Name nennt eine Lane, die es gibt — die aber gerade nichts fuehrt.
     ///
     /// Aus dem Kundenbericht vom 02.09.2026, Fund 1: von drei beworbenen Lanes
-    /// lief eine, und wer `lu/…` anfragte, bekam „Unknown model". Das ist
+    /// lief eine, und wer `pny/…` anfragte, bekam „Unknown model". Das ist
     /// wahr und trotzdem irrefuehrend — das Modell ist nicht unbekannt, die
     /// Lane ist aus. Der Kunde hielt das Drei-Wege-Versprechen deshalb fuer
     /// unbelegt, und er konnte es nicht besser wissen: die Schnittstelle hat
@@ -247,7 +247,7 @@ impl ResolveError {
                 candidates.join(", ")
             ),
             ResolveError::LaneLeer { lane, requested } => format!(
-                "Model '{}' asks for the {} lane, but {} currently reports no models — it is most likely not running. Start it, then call GET /v1/models. GET /lu/v1/health shows every lane and what it holds.",
+                "Model '{}' asks for the {} lane, but {} currently reports no models — it is most likely not running. Start it, then call GET /v1/models. GET /pny/v1/health shows every lane and what it holds.",
                 requested,
                 lane.label(),
                 lane.label()
@@ -320,7 +320,7 @@ pub fn koerper_pruefen(json: &serde_json::Value, pflichtfeld: &str) -> Result<()
 ///
 /// Der Sonderfall, an dem eine naive Fassung scheitert: Ollama-IDs enthalten
 /// selbst Schraegstriche (`huihui_ai/qwen3-abliterated:4b`). Faengt so eine ID
-/// zufaellig mit `lu/` an, waere sie sonst als LU-Engine-Modell gelesen und
+/// zufaellig mit `pny/` an, waere sie sonst als PNY-Engine-Modell gelesen und
 /// nicht gefunden. Deshalb faellt Weg 1 bei Misserfolg auf Weg 2 zurueck,
 /// statt sofort aufzugeben.
 pub fn resolve_model(requested: &str, katalog: &[(Lane, String)]) -> Result<ModelRef, ResolveError> {
@@ -544,7 +544,7 @@ impl Upstream {
 /// gerade keine eigene Adresse kennt.
 pub fn default_upstreams() -> Vec<Upstream> {
     vec![
-        Upstream { lane_prefix: "lu".into(), base: format!("http://127.0.0.1:{}/v1", crate::commands::engine::DEFAULT_ENGINE_PORT) },
+        Upstream { lane_prefix: "pny".into(), base: format!("http://127.0.0.1:{}/v1", crate::commands::engine::DEFAULT_ENGINE_PORT) },
         Upstream { lane_prefix: "ollama".into(), base: "http://127.0.0.1:11434/v1".into() },
         Upstream { lane_prefix: "lmstudio".into(), base: "http://127.0.0.1:1234/v1".into() },
     ]
@@ -685,7 +685,7 @@ pub fn usage_lesen(json: &serde_json::Value) -> Option<(u64, u64)> {
 /// Liefert die Adresse einer Lane im Moment der Anfrage, oder nichts.
 ///
 /// Bericht B4 (2026-10-28): die Ollama-Spur ging immer an 127.0.0.1:11434,
-/// auch wenn LU selbst ein Ollama auf einem anderen Port oder Host benutzte.
+/// auch wenn PNY selbst ein Ollama auf einem anderen Port oder Host benutzte.
 /// Die Quelle wird bei jeder Anfrage gefragt und nicht einmal beim Start,
 /// weil der Nutzer die Ollama-Adresse umstellen kann, waehrend die API laeuft
 /// (`set_ollama_host`), und die LU Engine nach einem Neustart auf einem
@@ -722,7 +722,7 @@ async fn upstreams_jetzt(state: &LocalApiState) -> Vec<Upstream> {
     ups
 }
 
-/// Ollamas OpenAI-Adresse zu dem Base, den LU benutzt (`AppState::ollama_base`,
+/// Ollamas OpenAI-Adresse zu dem Base, den PNY benutzt (`AppState::ollama_base`,
 /// ohne `/v1`). Ein Base, der schon auf `/v1` endet, bekommt es nicht doppelt.
 pub fn ollama_v1(base: &str) -> String {
     let b = base.trim().trim_end_matches('/');
@@ -733,7 +733,7 @@ pub fn ollama_v1(base: &str) -> String {
 ///
 /// Ollama: der aufgeloeste Base der App (config.json, dann OLLAMA_HOST, dann
 /// Vorgabe). LU Engine: der Port, auf dem sie gerade wirklich laeuft; laeuft
-/// keine, bleibt der Vorgabeport. LM Studio: LU fuehrt dafuer keine eigene
+/// keine, bleibt der Vorgabeport. LM Studio: PNY fuehrt dafuer keine eigene
 /// Adresse, es erkennt LM Studio selbst an der Vorgabe :1234
 /// (lib/lmstudio-backend-adopt.ts), also bleibt auch hier die Vorgabe.
 pub fn lane_basis_der_app(lane: Lane, ollama_base: Option<&str>, engine_port: Option<u16>) -> Option<String> {
@@ -804,7 +804,7 @@ fn fehler_mit(code: StatusCode, typ: &str, msg: &str, param: Option<&str>, fehle
         // denken.
         antwort.headers_mut().insert(
             header::WWW_AUTHENTICATE,
-            HeaderValue::from_static("Bearer realm=\"LU local API\""),
+            HeaderValue::from_static("Bearer realm=\"PNY local API\""),
         );
     }
     antwort
@@ -813,23 +813,23 @@ fn fehler_mit(code: StatusCode, typ: &str, msg: &str, param: Option<&str>, fehle
 /// Was ein Client bei einer 401 liest.
 ///
 /// GitHub Discussion #14: "API key not working even though I haven't set
-/// one". Die API verlangt IMMER einen Schluessel; LU erzeugt ihn, der Nutzer
+/// one". Die API verlangt IMMER einen Schluessel; PNY erzeugt ihn, der Nutzer
 /// waehlt ihn nicht. Die alte Meldung sagte nur "Missing or wrong API key" und
 /// nicht, wo der Schluessel steht. Jetzt: ob keiner kam oder ein falscher, und
 /// wo der richtige zu finden ist.
 pub fn schluessel_fehlertext(erwartet: &str, gezeigt: &str) -> &'static str {
     if erwartet.trim().is_empty() {
-        "The LU local API has no API key yet. In LU open Settings → Local API, press Generate, then paste that key into your app."
+        "The PNY local API has no API key yet. In PNY open Settings → Local API, press Generate, then paste that key into your app."
     } else if gezeigt.trim().is_empty() {
-        "No API key was sent. The LU local API always needs one, also on this machine: copy it from LU → Settings → Local API (API Key) and paste it into your app's API key field. Raw HTTP: `Authorization: Bearer <key>` or `x-api-key: <key>`."
+        "No API key was sent. The PNY local API always needs one, also on this machine: copy it from PNY → Settings → Local API (API Key) and paste it into your app's API key field. Raw HTTP: `Authorization: Bearer <key>` or `x-api-key: <key>`."
     } else {
-        "Wrong API key. Copy the current one from LU → Settings → Local API (API Key) and paste it into your app. Pressing New in LU replaces the key, and the old one stops working."
+        "Wrong API key. Copy the current one from PNY → Settings → Local API (API Key) and paste it into your app. Pressing New in PNY replaces the key, and the old one stops working."
     }
 }
 
 /// Token-Schranke. Kein Pfad hinter dem Router ist oeffentlich — auch
 /// `/v1/models` nicht, denn die Modellliste verraet, was auf diesem Rechner
-/// liegt, und das ist bei einer App namens Locally Uncensored eine Auskunft
+/// liegt, und das ist bei einer App namens PNY Assistant eine Auskunft
 /// ueber den Nutzer.
 async fn auth(
     AxumState(state): AxumState<LocalApiState>,
@@ -858,7 +858,7 @@ struct ModelZeile {
 /// Was eine Lane auf `/models` meldet.
 ///
 /// C57 (3.1.0): die LU Engine bekommt ihren Schluessel auch hier. Seit
-/// llama.cpp b11960 (LU 3.0.9) ist `/v1/models` dort nicht mehr offen; ohne
+/// llama.cpp b11960 (PNY 3.0.9) ist `/v1/models` dort nicht mehr offen; ohne
 /// Schluessel kam eine 401, und die Lane galt als leer. Die Engine nennt ihr
 /// Modell beim vollen Pfad; nach aussen heisst es wie auf der Modellseite.
 async fn lane_modelle(http: &reqwest::Client, up: &Upstream) -> Vec<String> {
@@ -982,7 +982,7 @@ async fn weiterleiten_mit(
     }
 
     let mut gewuenscht = json.get("model").and_then(|m| m.as_str()).unwrap_or("").to_string();
-    // Eine Engine-ID aus 3.0.8 (`lu/<voller Pfad>`) meint das Modell dieses Namens.
+    // Eine Engine-ID aus 3.0.8 (`pny/<voller Pfad>`) meint das Modell dieses Namens.
     if let Some(neu) = alte_engine_id_lesen(&gewuenscht) {
         gewuenscht = neu;
     }
@@ -1005,7 +1005,7 @@ async fn weiterleiten_mit(
 
     let stream_gewuenscht = json.get("stream").and_then(|v| v.as_bool()).unwrap_or(false);
 
-    // C57: ein LU-Engine-Modell, das nicht geladen ist, wird jetzt geladen,
+    // C57: ein PNY-Engine-Modell, das nicht geladen ist, wird jetzt geladen,
     // wie Ollama es beim ersten Aufruf tut. Embeddings nicht: die laufen in
     // der App ueber einen eigenen Engine-Prozess, nicht ueber den Chat.
     let mut engine_port: Option<u16> = None;
@@ -1244,7 +1244,7 @@ async fn handle_health(AxumState(state): AxumState<LocalApiState>) -> Response {
     .into_response()
 }
 
-/// Die LU-Werkzeuge, die ein Agent auf diesem Rechner hat — mitsamt der Frage,
+/// Die PNY-Werkzeuge, die ein Agent auf diesem Rechner hat — mitsamt der Frage,
 /// welche Erlaubnis jedes braucht.
 ///
 /// ── WOZU DAS GUT IST ───────────────────────────────────────────────────────
@@ -1271,7 +1271,7 @@ async fn handle_health(AxumState(state): AxumState<LocalApiState>) -> Response {
 /// Der Weg dahin ist vorgezeichnet: `gate_for` und der `match`-Block wandern in
 /// ein eigenes Modul mit einer Signatur ohne `RemoteState`, dann rufen ihn
 /// beide Server. Das ist eine Aufgabe fuer sich, mit eigenen Sperren.
-fn lu_werkzeuge() -> serde_json::Value {
+fn pny_werkzeuge() -> serde_json::Value {
     // (Name, Erlaubnis, was es tut) — Erlaubnis `null` heisst: immer offen.
     let liste: [(&str, Option<&str>, &str); 14] = [
         ("file_read",     Some("filesystem"),      "Read a file, windowed by offset/limit."),
@@ -1309,12 +1309,12 @@ fn lu_werkzeuge() -> serde_json::Value {
         // dass es hier keinen Aufrufweg gibt, und wo einer ist. (Die vorige
         // Fassung verwies auf eine Quelldatei, die kein Kunde hat.)
         "callable_here": false,
-        "how_to_call": "This endpoint is a catalogue, not a call surface: there is no POST here. These tools run inside LU itself — from a chat, or over Remote Access after pairing in Settings → Remote Access. An HTTP endpoint for agent runs is planned and not built yet.",
+        "how_to_call": "This endpoint is a catalogue, not a call surface: there is no POST here. These tools run inside PNY itself — from a chat, or over Remote Access after pairing in Settings → Remote Access. An HTTP endpoint for agent runs is planned and not built yet.",
     })
 }
 
 async fn handle_tools() -> Response {
-    Json(lu_werkzeuge()).into_response()
+    Json(pny_werkzeuge()).into_response()
 }
 
 /// Die Selbstauskunft.
@@ -1324,15 +1324,15 @@ async fn handle_tools() -> Response {
 /// Parameter durchgereicht werden, hat der Kunde ausschliesslich durch
 /// Ausprobieren herausgefunden. Genau das steht jetzt hier — an einer Adresse,
 /// die der 404 auch nennt.
-fn lu_doku() -> serde_json::Value {
+fn pny_doku() -> serde_json::Value {
     serde_json::json!({
         "object": "documentation",
-        "name": "LU local model API",
+        "name": "PNY local model API",
         "summary": "One OpenAI-compatible address in front of every model backend on this machine.",
         "auth": {
             "required": "always, also on 127.0.0.1",
             "headers": ["Authorization: Bearer <token>", "x-api-key: <token>"],
-            "where_from": "Settings → Local API in the LU app generates it.",
+            "where_from": "Settings → Local API in the PNY app generates it.",
         },
         "model_names": {
             "form": "<lane>/<id as the backend knows it>",
@@ -1348,11 +1348,11 @@ fn lu_doku() -> serde_json::Value {
             { "method": "POST", "path": "/v1/chat/completions",  "note": "Requires `model` and `messages`. `stream: true` streams." },
             { "method": "POST", "path": "/v1/completions",       "note": "Requires `model` and `prompt`." },
             { "method": "POST", "path": "/v1/embeddings",        "note": "Requires `model` and `input`." },
-            { "method": "GET",  "path": "/lu/v1/health",         "note": "Per-lane state: address, reachable, model count." },
-            { "method": "GET",  "path": "/lu/v1/tools",          "note": "Catalogue of LU agent tools. Not callable over HTTP yet." },
-            { "method": "GET",  "path": "/lu/v1/docs",           "note": "This page." },
+            { "method": "GET",  "path": "/pny/v1/health",         "note": "Per-lane state: address, reachable, model count." },
+            { "method": "GET",  "path": "/pny/v1/tools",          "note": "Catalogue of PNY agent tools. Not callable over HTTP yet." },
+            { "method": "GET",  "path": "/pny/v1/docs",           "note": "This page." },
         ],
-        "loading": "The LU Engine holds one model at a time. A chat or completion for an LU Engine model that is not loaded loads it first, so that first answer takes as long as the load (like Ollama). A swap waits until the engine has finished the answer it is writing. GET /lu/v1/health names the loaded model.",
+        "loading": "The LU Engine holds one model at a time. A chat or completion for an LU Engine model that is not loaded loads it first, so that first answer takes as long as the load (like Ollama). A swap waits until the engine has finished the answer it is writing. GET /pny/v1/health names the loaded model.",
         "passthrough": "Everything other than `model` goes to the backend untouched — temperature, tools, response_format, and whatever else that backend supports. What a lane cannot do, this API cannot add.",
         "errors": {
             "shape": "OpenAI's: { error: { message, type, param, code } }",
@@ -1365,7 +1365,7 @@ fn lu_doku() -> serde_json::Value {
 }
 
 async fn handle_docs() -> Response {
-    Json(lu_doku()).into_response()
+    Json(pny_doku()).into_response()
 }
 
 /// Eine Kennung pro Anfrage, damit ein Fehlerbericht etwas hat, worauf er
@@ -1464,14 +1464,14 @@ pub fn build_local_api_router(state: LocalApiState) -> Router {
         .route("/v1/chat/completions", post(handle_chat))
         .route("/v1/completions", post(handle_completions))
         .route("/v1/embeddings", post(handle_embeddings))
-        .route("/lu/v1/health", get(handle_health))
-        .route("/lu/v1/tools", get(handle_tools))
-        .route("/lu/v1/docs", get(handle_docs))
+        .route("/pny/v1/health", get(handle_health))
+        .route("/pny/v1/tools", get(handle_tools))
+        .route("/pny/v1/docs", get(handle_docs))
         .fallback(|method: Method, uri: axum::http::Uri| async move {
             fehler(
                 StatusCode::NOT_FOUND,
                 "invalid_request_error",
-                &format!("No route {} {}. This server speaks /v1/models, /v1/chat/completions, /v1/completions, /v1/embeddings, /lu/v1/health, /lu/v1/tools and /lu/v1/docs — the last one describes all of them.", method, uri.path()),
+                &format!("No route {} {}. This server speaks /v1/models, /v1/chat/completions, /v1/completions, /v1/embeddings, /pny/v1/health, /pny/v1/tools and /pny/v1/docs — the last one describes all of them.", method, uri.path()),
             )
         })
         .layer(axum::extract::DefaultBodyLimit::max(MAX_KOERPER_BYTES))
@@ -1678,7 +1678,7 @@ pub fn local_api_new_token() -> String {
 mod werkzeugliste {
     use super::*;
 
-    /// Die Liste in `lu_werkzeuge` und das Schloss `gate_for` in remote.rs
+    /// Die Liste in `pny_werkzeuge` und das Schloss `gate_for` in remote.rs
     /// muessen dasselbe sagen.
     ///
     /// Der Fehler, den das verhindert, ist leise: jemand nimmt ein Werkzeug in
@@ -1733,7 +1733,7 @@ mod werkzeugliste {
         }
         assert!(aus_remote.len() >= 10, "gate_for wurde nicht gelesen: {:?}", aus_remote);
 
-        let liste = lu_werkzeuge();
+        let liste = pny_werkzeuge();
         let mut aus_liste: std::collections::BTreeMap<String, Option<String>> = Default::default();
         for e in liste["data"].as_array().unwrap() {
             aus_liste.insert(
@@ -1840,7 +1840,7 @@ mod local_api_echt {
         assert!(!ids.is_empty(), "keine Modelle — laeuft Ollama wirklich?");
         // Jede ID traegt ihre Lane. Ohne das kann ein Client nicht wissen,
         // welches Programm ihm antwortet.
-        assert!(ids.iter().all(|i| i.starts_with("lu/") || i.starts_with("ollama/") || i.starts_with("lmstudio/")),
+        assert!(ids.iter().all(|i| i.starts_with("pny/") || i.starts_with("ollama/") || i.starts_with("lmstudio/")),
             "unqualifizierte ID dabei: {:?}", ids);
         assert!(ids.iter().any(|i| i.starts_with("ollama/")), "Ollama fehlt in der Liste");
         h.abort();
@@ -1938,7 +1938,7 @@ mod local_api_echt {
         if !an() { return }
         let Some((base, h)) = starte().await else { return };
         let v: serde_json::Value = reqwest::Client::new()
-            .get(format!("{}/lu/v1/health", base))
+            .get(format!("{}/pny/v1/health", base))
             .bearer_auth(TOKEN)
             .send().await.unwrap().json().await.unwrap();
         assert_eq!(v["reach"], "localhost");
@@ -1954,22 +1954,22 @@ mod local_api_echt {
     /// Token-Schranke, dieselbe Weiterleitung wie im Betrieb, nur ohne das
     /// App-Fenster, das die Einstellungen sonst bedient.
     ///
-    ///   LIVE_LOCAL_API_HOLD=1 LU_API_PORT=8129 LU_API_TOKEN=... \
+    ///   LIVE_LOCAL_API_HOLD=1 PNY_API_PORT=8129 PNY_API_TOKEN=... \
     ///     cargo test halte_die_api_offen -- --nocapture --test-threads=1
     #[tokio::test]
     async fn halte_die_api_offen() {
         if std::env::var("LIVE_LOCAL_API_HOLD").ok().as_deref() != Some("1") { return }
-        let port: u16 = std::env::var("LU_API_PORT").ok().and_then(|s| s.parse().ok())
+        let port: u16 = std::env::var("PNY_API_PORT").ok().and_then(|s| s.parse().ok())
             .unwrap_or(DEFAULT_LOCAL_API_PORT);
-        let token = std::env::var("LU_API_TOKEN").unwrap_or_else(|_| generate_token());
-        let minuten: u64 = std::env::var("LU_API_MINUTES").ok().and_then(|s| s.parse().ok()).unwrap_or(20);
+        let token = std::env::var("PNY_API_TOKEN").unwrap_or_else(|_| generate_token());
+        let minuten: u64 = std::env::var("PNY_API_MINUTES").ok().and_then(|s| s.parse().ok()).unwrap_or(20);
 
         let state = LocalApiState {
             cfg: Arc::new(RwLock::new(LocalApiConfig {
                 port, lan: false, token: token.clone(), upstreams: default_upstreams(),
                 // Damit auch eine Weboberflaeche gegen diesen Halter geprueft
-                // werden kann: LU_API_CORS="http://localhost:3000".
-                cors_origins: std::env::var("LU_API_CORS")
+                // werden kann: PNY_API_CORS="http://localhost:3000".
+                cors_origins: std::env::var("PNY_API_CORS")
                     .unwrap_or_default()
                     .split(',')
                     .map(|s| s.trim().to_string())
@@ -1999,9 +1999,9 @@ mod local_api_echt {
 
         // Auch die Werkzeugliste ist keine oeffentliche Auskunft: sie sagt,
         // was auf DIESEM Rechner moeglich ist.
-        assert_eq!(c.get(format!("{}/lu/v1/tools", base)).send().await.unwrap().status(), 401);
+        assert_eq!(c.get(format!("{}/pny/v1/tools", base)).send().await.unwrap().status(), 401);
 
-        let v: serde_json::Value = c.get(format!("{}/lu/v1/tools", base))
+        let v: serde_json::Value = c.get(format!("{}/pny/v1/tools", base))
             .bearer_auth(TOKEN).send().await.unwrap().json().await.unwrap();
         let namen: Vec<&str> = v["data"].as_array().unwrap().iter()
             .map(|e| e["name"].as_str().unwrap()).collect();
@@ -2199,7 +2199,7 @@ mod local_api_echt {
         let Some((base, h)) = starte().await else { return };
         let c = reqwest::Client::new();
 
-        let v: serde_json::Value = c.get(format!("{}/lu/v1/docs", base)).bearer_auth(TOKEN)
+        let v: serde_json::Value = c.get(format!("{}/pny/v1/docs", base)).bearer_auth(TOKEN)
             .send().await.unwrap().json().await.unwrap();
         assert!(v["routes"].as_array().unwrap().len() >= 7);
         assert!(v["model_names"]["prefix_optional"].is_string());
@@ -2207,7 +2207,7 @@ mod local_api_echt {
         // Der Weg dorthin steht im 404 — so hat der Kunde die Routen gefunden.
         let v: serde_json::Value = c.get(format!("{}/docs", base)).bearer_auth(TOKEN)
             .send().await.unwrap().json().await.unwrap();
-        assert!(v["error"]["message"].as_str().unwrap().contains("/lu/v1/docs"),
+        assert!(v["error"]["message"].as_str().unwrap().contains("/pny/v1/docs"),
                 "der 404 nennt die Doku nicht: {}", v["error"]["message"]);
         h.abort();
     }
@@ -2242,7 +2242,7 @@ mod local_api_echt {
         if !an() { return }
         let Some((base, h)) = starte().await else { return };
         let c = reqwest::Client::new();
-        let t = c.get(format!("{}/lu/v1/tools", base)).bearer_auth(TOKEN)
+        let t = c.get(format!("{}/pny/v1/tools", base)).bearer_auth(TOKEN)
             .send().await.unwrap().text().await.unwrap();
         assert!(!t.contains("local_api.rs"), "Quelldateiverweis beim Kunden: {}", t);
         assert!(t.contains("\"callable_here\":false"), "sagt nicht, dass hier nichts aufrufbar ist");
@@ -2406,7 +2406,7 @@ mod tests {
         // Keine Engine gestartet: dann gilt der Vorgabeport aus `cfg.upstreams`.
         assert_eq!(lane_basis_aus_state(&app, Lane::Engine), None);
         assert_eq!(lane_basis_der_app(Lane::Engine, None, Some(8129)).as_deref(), Some("http://127.0.0.1:8129/v1"));
-        // LU fuehrt fuer LM Studio keine eigene Adresse.
+        // PNY fuehrt fuer LM Studio keine eigene Adresse.
         assert_eq!(lane_basis_aus_state(&app, Lane::LmStudio), None);
     }
 
@@ -2464,7 +2464,7 @@ mod tests {
         assert_eq!(r.lane, Lane::Ollama);
         assert_eq!(r.upstream_id, "qwen3-8b");
 
-        let r = resolve_model("lu/qwen3-8b", &katalog()).unwrap();
+        let r = resolve_model("pny/qwen3-8b", &katalog()).unwrap();
         assert_eq!(r.lane, Lane::Engine);
     }
 
@@ -2483,11 +2483,11 @@ mod tests {
         let e = resolve_model("qwen3-8b", &katalog()).unwrap_err();
         match &e {
             ResolveError::Ambiguous { candidates, .. } => {
-                assert_eq!(candidates, &vec!["lu/qwen3-8b".to_string(), "ollama/qwen3-8b".to_string()]);
+                assert_eq!(candidates, &vec!["pny/qwen3-8b".to_string(), "ollama/qwen3-8b".to_string()]);
             }
             other => panic!("erwartet Ambiguous, war {:?}", other),
         }
-        assert!(e.message().contains("lu/qwen3-8b"));
+        assert!(e.message().contains("pny/qwen3-8b"));
         assert!(e.message().contains("ollama/qwen3-8b"));
     }
 
@@ -2506,11 +2506,11 @@ mod tests {
     #[test]
     fn ein_modellname_der_wie_ein_praefix_beginnt_geht_nicht_verloren() {
         // Der Fall, an dem eine naive Fassung scheitert: jemand zieht bei
-        // Ollama ein Modell, dessen Namensraum zufaellig "lu" heisst. Wer nach
+        // Ollama ein Modell, dessen Namensraum zufaellig "pny" heisst. Wer nach
         // dem Praefix-Fehlschlag aufgibt, meldet "unbekannt" fuer ein Modell,
         // das direkt vor ihm liegt.
-        let k = vec![(Lane::Ollama, "lu/experiment:latest".to_string())];
-        let r = resolve_model("lu/experiment:latest", &k).unwrap();
+        let k = vec![(Lane::Ollama, "pny/experiment:latest".to_string())];
+        let r = resolve_model("pny/experiment:latest", &k).unwrap();
         assert_eq!(r.lane, Lane::Ollama);
     }
 
@@ -2654,7 +2654,7 @@ mod tests {
 
     #[test]
     fn qualifizierte_namen_sehen_aus_wie_erwartet() {
-        assert_eq!(qualified_id(Lane::Engine, "qwen3-8b"), "lu/qwen3-8b");
+        assert_eq!(qualified_id(Lane::Engine, "qwen3-8b"), "pny/qwen3-8b");
         assert_eq!(qualified_id(Lane::Ollama, "llama3.2:3b"), "ollama/llama3.2:3b");
         assert_eq!(qualified_id(Lane::LmStudio, "m"), "lmstudio/m");
     }
@@ -2700,12 +2700,12 @@ mod tests {
     fn ein_modellname_ueber_der_chunk_grenze_ueberlebt() {
         // Der Fall, an dem jede Fassung scheitert, die im Bytestrom sucht:
         // TCP zerlegt, wo es will, auch mitten im Namen.
-        let mut u = SseModellUmschreiber::neu("lu/qwen3-8b");
+        let mut u = SseModellUmschreiber::neu("pny/qwen3-8b");
         let mut aus = u.schub(b"data: {\"model\":\"qwen3");
         aus.extend(u.schub(b"-8b\",\"object\":\"chat.completion.chunk\"}\n"));
         aus.extend(u.schluss());
         let s = String::from_utf8(aus).unwrap();
-        assert!(s.contains(r#""model":"lu/qwen3-8b""#), "kam an: {}", s);
+        assert!(s.contains(r#""model":"pny/qwen3-8b""#), "kam an: {}", s);
     }
 
     #[test]
@@ -2721,16 +2721,16 @@ mod tests {
 
     #[test]
     fn eine_stille_lane_sagt_dass_sie_still_ist() {
-        // Fund 1: nur Ollama lief. `lu/…` beantwortete das mit „Unknown model",
+        // Fund 1: nur Ollama lief. `pny/…` beantwortete das mit „Unknown model",
         // und der Kunde schloss daraus, das Drei-Wege-Versprechen sei unbelegt.
         let nur_ollama = vec![(Lane::Ollama, "llama3.2:3b".to_string())];
-        let e = resolve_model("lu/qwen3-8b", &nur_ollama).unwrap_err();
-        assert_eq!(e, ResolveError::LaneLeer { lane: Lane::Engine, requested: "lu/qwen3-8b".into() });
+        let e = resolve_model("pny/qwen3-8b", &nur_ollama).unwrap_err();
+        assert_eq!(e, ResolveError::LaneLeer { lane: Lane::Engine, requested: "pny/qwen3-8b".into() });
         assert_eq!(e.code(), "lane_unavailable");
         let m = e.message();
         assert!(m.contains("LU Engine"), "{}", m);
         assert!(m.contains("not running"), "{}", m);
-        assert!(m.contains("/lu/v1/health"), "{}", m);
+        assert!(m.contains("/pny/v1/health"), "{}", m);
     }
 
     #[test]
@@ -2809,7 +2809,7 @@ mod tests {
         // Fund 5 — und eine Doku, die von den Routen abweicht, ist schlimmer
         // als keine. Dieser Test faellt, sobald eine Route dazukommt und die
         // Selbstauskunft sie verschweigt.
-        let d = lu_doku();
+        let d = pny_doku();
         let beschrieben: Vec<String> = d["routes"]
             .as_array()
             .unwrap()
@@ -2821,9 +2821,9 @@ mod tests {
             "/v1/chat/completions",
             "/v1/completions",
             "/v1/embeddings",
-            "/lu/v1/health",
-            "/lu/v1/tools",
-            "/lu/v1/docs",
+            "/pny/v1/health",
+            "/pny/v1/tools",
+            "/pny/v1/docs",
         ] {
             assert!(beschrieben.contains(&pfad.to_string()), "{} fehlt in der Doku", pfad);
         }
@@ -2841,17 +2841,17 @@ mod tests {
 
     #[test]
     fn die_werkzeugliste_verweist_nicht_auf_den_quelltext() {
-        // Fund 6: „see the comment on lu_werkzeuge() in local_api.rs" stand
+        // Fund 6: „see the comment on pny_werkzeuge() in local_api.rs" stand
         // woertlich in einer Kundenantwort. Der Kunde hat kein local_api.rs.
-        let w = lu_werkzeuge().to_string();
+        let w = pny_werkzeuge().to_string();
         assert!(!w.contains(".rs"), "interner Dateiverweis in der Antwort: {}", w);
-        assert!(!w.contains("lu_werkzeuge"), "interner Funktionsname in der Antwort");
+        assert!(!w.contains("pny_werkzeuge"), "interner Funktionsname in der Antwort");
         // Stattdessen wird gesagt, dass es hier keinen Aufrufweg gibt.
-        assert_eq!(lu_werkzeuge()["callable_here"], false);
+        assert_eq!(pny_werkzeuge()["callable_here"], false);
     }
 }
 
-/// C57 (3.1.0): die LU-Engine-Lane der lokalen API.
+/// C57 (3.1.0): die PNY-Engine-Lane der lokalen API.
 ///
 /// Seit 3.0.9 (llama.cpp b11960) ist `/v1/models` der Engine nur noch mit
 /// Schluessel offen, und die API fragte ohne: SillyTavern sah "no models". Die
@@ -2946,17 +2946,17 @@ mod c57_engine_lane {
     /// Schluessel, und `/v1/models` der API listet sie nicht.
     #[tokio::test]
     async fn die_laufende_engine_steht_in_v1_models() {
-        let e = engine_attrappe("/Users/x/Library/Application Support/Locally Uncensored/models/Qwen2.5-0.5B-Instruct-Q8_0.gguf").await;
-        let a = api(vec![Upstream { lane_prefix: "lu".into(), base: format!("http://{}/v1", e) }], None).await;
-        assert_eq!(ids(a).await, vec!["lu/Qwen2.5-0.5B-Instruct-Q8_0".to_string()], "the engine lane must not be empty (C57)");
+        let e = engine_attrappe("/Users/x/Library/Application Support/PNY Assistant/models/Qwen2.5-0.5B-Instruct-Q8_0.gguf").await;
+        let a = api(vec![Upstream { lane_prefix: "pny".into(), base: format!("http://{}/v1", e) }], None).await;
+        assert_eq!(ids(a).await, vec!["pny/Qwen2.5-0.5B-Instruct-Q8_0".to_string()], "the engine lane must not be empty (C57)");
 
         // Chat ueber den Namen aus der Liste, und ueber die Pfad-ID von 3.0.8.
-        let r = chat(a, "lu/Qwen2.5-0.5B-Instruct-Q8_0", false).send().await.unwrap();
+        let r = chat(a, "pny/Qwen2.5-0.5B-Instruct-Q8_0", false).send().await.unwrap();
         assert_eq!(r.status(), 200);
         let v: serde_json::Value = r.json().await.unwrap();
-        assert_eq!(v["model"], "lu/Qwen2.5-0.5B-Instruct-Q8_0");
+        assert_eq!(v["model"], "pny/Qwen2.5-0.5B-Instruct-Q8_0");
         assert_eq!(v["tools_seen"], 1, "tools reach the engine untouched");
-        let r = chat(a, "lu//Users/x/models/Qwen2.5-0.5B-Instruct-Q8_0.gguf", false).send().await.unwrap();
+        let r = chat(a, "pny//Users/x/models/Qwen2.5-0.5B-Instruct-Q8_0.gguf", false).send().await.unwrap();
         assert_eq!(r.status(), 200, "a 3.0.8 path id still works");
     }
 
@@ -3001,42 +3001,42 @@ mod c57_engine_lane {
         let e = engine_attrappe("/m/b.gguf").await;
         let f = falsche(e.port(), None, false);
         let a = api(default_upstreams_ohne_fremde(), Some(f.clone() as Arc<dyn EngineHost>)).await;
-        assert_eq!(ids(a).await, vec!["lu/a".to_string(), "lu/b".to_string()], "installed chat models, no embedder");
+        assert_eq!(ids(a).await, vec!["pny/a".to_string(), "pny/b".to_string()], "installed chat models, no embedder");
 
-        let r = chat(a, "lu/b", false).send().await.unwrap();
+        let r = chat(a, "pny/b", false).send().await.unwrap();
         assert_eq!(r.status(), 200);
         assert_eq!(f.ladungen.load(Ordering::SeqCst), 1, "loaded on demand");
         let v: serde_json::Value = r.json().await.unwrap();
-        assert_eq!(v["model"], "lu/b");
+        assert_eq!(v["model"], "pny/b");
 
         // Geladen und gesund: kein zweites Laden, auch im Stream.
-        let r = chat(a, "lu/b", true).send().await.unwrap();
+        let r = chat(a, "pny/b", true).send().await.unwrap();
         assert_eq!(r.status(), 200);
         let text = r.text().await.unwrap();
-        assert!(text.contains("\"model\":\"lu/b\"") && text.contains("[DONE]"), "{text}");
+        assert!(text.contains("\"model\":\"pny/b\"") && text.contains("[DONE]"), "{text}");
         assert_eq!(f.ladungen.load(Ordering::SeqCst), 1);
 
         // Ein anderes Modell: Wechsel.
-        let r = chat(a, "lu/a", false).send().await.unwrap();
+        let r = chat(a, "pny/a", false).send().await.unwrap();
         assert_eq!(r.status(), 200);
         assert_eq!(f.ladungen.load(Ordering::SeqCst), 2);
 
         let h: serde_json::Value = reqwest::Client::new()
             .get(format!("http://{}/lu/v1/health", a)).bearer_auth(T)
             .send().await.unwrap().json().await.unwrap();
-        assert_eq!(h["lanes"]["lu"]["loaded"], "lu/a");
+        assert_eq!(h["lanes"]["pny"]["loaded"], "pny/a");
     }
 
     #[tokio::test]
     async fn ein_scheiterndes_laden_ist_ein_klarer_fehler() {
         let f = falsche(9, None, true);
         let a = api(default_upstreams_ohne_fremde(), Some(f as Arc<dyn EngineHost>)).await;
-        let r = chat(a, "lu/b", false).send().await.unwrap();
+        let r = chat(a, "pny/b", false).send().await.unwrap();
         assert_eq!(r.status(), 500);
         let v: serde_json::Value = r.json().await.unwrap();
         assert_eq!(v["error"]["code"], "model_load_failed");
         let msg = v["error"]["message"].as_str().unwrap();
-        assert!(msg.contains("lu/b") && msg.contains("Model file not found"), "{msg}");
+        assert!(msg.contains("pny/b") && msg.contains("Model file not found"), "{msg}");
     }
 
     /// Ein Wechsel wartet, bis die Engine fertig geschrieben hat, und gibt
@@ -3063,7 +3063,7 @@ mod c57_engine_lane {
     /// Ohne Ollama und LM Studio, damit der Test kein echtes Programm auf
     /// 11434/1234 fragt.
     fn default_upstreams_ohne_fremde() -> Vec<Upstream> {
-        vec![Upstream { lane_prefix: "lu".into(), base: "http://127.0.0.1:9/v1".into() }]
+        vec![Upstream { lane_prefix: "pny".into(), base: "http://127.0.0.1:9/v1".into() }]
     }
 
     #[test]
@@ -3076,12 +3076,12 @@ mod c57_engine_lane {
     }
 
     /// Gegen die echte LU Engine (llama-server aus `bin/`, b11960) mit einem
-    /// echten GGUF: `LU_C57_GGUF=/pfad/modell.gguf cargo test c57 -- --nocapture`.
+    /// echten GGUF: `PNY_C57_GGUF=/pfad/modell.gguf cargo test c57 -- --nocapture`.
     /// Ohne die Variable uebersprungen.
     #[tokio::test]
-    async fn echt_gegen_die_lu_engine() {
-        let Ok(gguf) = std::env::var("LU_C57_GGUF") else { return };
-        let bin = concat!(env!("CARGO_MANIFEST_DIR"), "/bin/lu-llama-server-aarch64-apple-darwin");
+    async fn echt_gegen_die_pny_engine() {
+        let Ok(gguf) = std::env::var("PNY_C57_GGUF") else { return };
+        let bin = concat!(env!("CARGO_MANIFEST_DIR"), "/bin/pny-llama-server-aarch64-apple-darwin");
         let port = 18931u16;
         let mut kind = std::process::Command::new(bin)
             .args(["-m", &gguf, "--port", &port.to_string(), "-c", "2048"])
@@ -3095,9 +3095,9 @@ mod c57_engine_lane {
         }
         let ohne = http.get(format!("http://127.0.0.1:{}/v1/models", port)).send().await.unwrap().status();
         eprintln!("[c57] engine /v1/models without key: {ohne}");
-        let a = api(vec![Upstream { lane_prefix: "lu".into(), base: format!("http://127.0.0.1:{}/v1", port) }], None).await;
+        let a = api(vec![Upstream { lane_prefix: "pny".into(), base: format!("http://127.0.0.1:{}/v1", port) }], None).await;
         let liste = ids(a).await;
-        let name = format!("lu/{}", name_aus_pfad(&gguf));
+        let name = format!("pny/{}", name_aus_pfad(&gguf));
         let r = chat(a, &name, false).send().await.unwrap();
         let status = r.status();
         let v: serde_json::Value = r.json().await.unwrap_or_default();

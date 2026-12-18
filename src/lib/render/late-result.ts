@@ -2,8 +2,8 @@
  * A render the Create watchdog gave up on can still finish. I1 on the 12 GB
  * box (30.10.2026): a second Z-Image bf16 run took 22 min, its VAE decode
  * went through shared memory and ComfyUI left HTTP unanswered all that time;
- * LU called it stalled at 20 min and the four finished pictures never
- * reached the gallery. After a stall verdict LU keeps asking ComfyUI's
+ * PNY called it stalled at 20 min and the four finished pictures never
+ * reached the gallery. After a stall verdict PNY keeps asking ComfyUI's
  * history for that prompt for a while and hands over what still arrives.
  */
 
@@ -15,7 +15,7 @@ export const LATE_RESULT_WINDOW_MS = 60 * 60_000
 export const LATE_RESULT_EVERY_MS = 30_000
 
 /** The sentence after the stall message: the user knows the run is not lost yet. */
-export const LATE_RESULT_PROMISE = 'LU keeps looking for this render for another hour: if ComfyUI still finishes it, it lands in your gallery.'
+export const LATE_RESULT_PROMISE = 'PNY keeps looking for this render for another hour: if ComfyUI still finishes it, it lands in your gallery.'
 
 interface HistoryLike {
   status?: { status_str?: string; completed?: boolean }
@@ -68,7 +68,7 @@ export function collectLateResult<H extends HistoryLike>(promptId: string, opts:
   return stop
 }
 
-/** Is LU still looking for this prompt? */
+/** Is PNY still looking for this prompt? */
 export function lateResultPending(promptId: string): boolean {
   return watching.has(promptId)
 }

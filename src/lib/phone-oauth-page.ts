@@ -1,12 +1,12 @@
 /**
  * Show the page of Google or GitHub on a phone, for the sign-in.
  *
- * Two ways, both through the plugin lu-native and nothing else:
+ * Two ways, both through the plugin pny-native and nothing else:
  *
  * - iPhone and iPad: the sign-in sheet of the system
  *   (ASWebAuthenticationSession, command `web_auth`). The user never leaves
  *   the app, and the sheet itself hands back the link the provider ended on,
- *   `lu://oauth/callback?code=...`. No deep link follows.
+ *   `pny://oauth/callback?code=...`. No deep link follows.
  * - Android, and an iOS app older than the command: the browser of the
  *   system (command `open_external`, the opener every other link of the
  *   phone shell takes). The link comes back through the system as a deep
@@ -34,7 +34,7 @@ export type PhoneOAuthPage =
   /** The user closed the sheet. Not an error. */
   | { kind: 'cancelled' }
 
-/** The two doors of the native bridge this file uses (src/lib/lu-native.ts). */
+/** The two doors of the native bridge this file uses (src/lib/pny-native.ts). */
 export interface PhoneOAuthDoors {
   webAuth?: (url: string, callbackScheme: string) => Promise<string | null>
   openExternal: (url: string) => Promise<void>
@@ -45,7 +45,7 @@ export interface PhoneOAuthDoors {
  * the caller must then not wait for a link.
  */
 export async function showPhoneOAuthPage(url: string, doors?: PhoneOAuthDoors): Promise<PhoneOAuthPage> {
-  const native: PhoneOAuthDoors = doors ?? (await import('./lu-native'))
+  const native: PhoneOAuthDoors = doors ?? (await import('./pny-native'))
   if (typeof native.webAuth === 'function') {
     try {
       const back = await native.webAuth(url, OAUTH_CALLBACK_SCHEME)

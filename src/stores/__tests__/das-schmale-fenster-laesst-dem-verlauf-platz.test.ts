@@ -42,7 +42,7 @@ import * as ui from '../uiStore'
 const { useUIStore, clampSidebarWidth, clampExplorerWidth } = ui
 
 function persisted(): Record<string, unknown> {
-  return JSON.parse(memory.getItem('locally-uncensored-ui')!).state
+  return JSON.parse(memory.getItem('pny-assistant-ui')!).state
 }
 
 beforeEach(() => {

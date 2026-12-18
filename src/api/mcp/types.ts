@@ -81,7 +81,7 @@ export interface MCPToolDefinition {
 }
 
 /**
- * How LU reaches an external server: 'stdio' starts a local command (npx or
+ * How PNY reaches an external server: 'stdio' starts a local command (npx or
  * uvx) and talks over its stdin and stdout, 'http' posts to one URL
  * (Streamable HTTP, MCP 2025-03-26 and later). An entry from before M1 has no
  * transport and is 'stdio'.

@@ -2,9 +2,9 @@
 // Ein Schritt am Geraet ueber die Treiber aus mobile-tests/driver, fuer das
 // Erkunden von Hand und fuer kurze Belege.
 //
-//   PLATFORM=android ANDROID_SERIAL=emulator-5560 APP_PKG=com.purpledoubled.locallyuncensored \
+//   PLATFORM=android ANDROID_SERIAL=emulator-5560 APP_PKG=com.purpledoubled.pnyassistant \
 //     node scripts/mobile/geraet-schritt.mjs 'await d.tap("[data-testid=m-onboarding-next]"); return d.viewport()'
-//   PLATFORM=ios IOS_SIM=LU-R2Rust-klein APP_PKG=com.purpledoubled.lu \
+//   PLATFORM=ios IOS_SIM=PNY-R2Rust-klein APP_PKG=com.purpledoubled.pny \
 //     node scripts/mobile/geraet-schritt.mjs --ohne 'return d.info()'
 //
 // Das Argument ist der Rumpf einer async-Funktion mit `d` (verbundener

@@ -22,69 +22,69 @@ import { isMobile } from './device-kind'
 
 /** Every store that is worth carrying across an update or a wiped WebView2
  *  profile. Order is irrelevant, presence is not: a key missing from this list
- *  is a store that silently does not survive, which is how `lu_cloud_notice`
+ *  is a store that silently does not survive, which is how `pny_cloud_notice`
  *  came back on every update while its own comment claimed it did not.
  *
  *  The list is asserted against the persist keys actually declared in
  *  src/stores by store-backup-covers-every-store.test.ts — a new persisted
  *  store fails that test rather than quietly not surviving an update. */
 export const STORE_KEYS = [
-  'chat-conversations', 'chat-settings', 'chat-models', 'lu-providers',
-  'create-store', 'locally-uncensored-codex',
-  'locally-uncensored-permissions', 'locally-uncensored-mcp-servers',
+  'chat-conversations', 'chat-settings', 'chat-models', 'pny-providers',
+  'create-store', 'pny-assistant-codex',
+  'pny-assistant-permissions', 'pny-assistant-mcp-servers',
   // CA K4: the commands the user allowed per folder (stores/commandRulesStore).
-  'locally-uncensored-command-rules',
-  'locally-uncensored-agent-mode', 'locally-uncensored-memory',
-  'locally-uncensored-agent-workflows', 'locally-uncensored-agent',
-  'locally-uncensored-voice', 'lu-benchmark-store', 'lu-update-checker-v2',
-  'rag-store', 'workflow-store', 'lu-cloud-catalog', 'lu-cloud-gate',
-  'lu_cloud_notice', 'lu_comfy_notice', 'locally-uncensored-model-health',
+  'pny-assistant-command-rules',
+  'pny-assistant-agent-mode', 'pny-assistant-memory',
+  'pny-assistant-agent-workflows', 'pny-assistant-agent',
+  'pny-assistant-voice', 'pny-benchmark-store', 'pny-update-checker-v2',
+  'rag-store', 'workflow-store', 'pny-cloud-catalog', 'pny-cloud-gate',
+  'pny_cloud_notice', 'pny_comfy_notice', 'pny-assistant-model-health',
   // 3.0.8: which LU Cloud outage sentence was closed (stores/cloudOutageStore).
-  'lu-cloud-outage',
+  'pny-cloud-outage',
   // Neuron tweaker slider values per model and persona (3.0.9, P11).
-  'lu-neuron-tweaker',
+  'pny-neuron-tweaker',
   // Where the Neurons window stood and whether it was folded (3.1.0).
-  'lu-neuron-window',
+  'pny-neuron-window',
   // Chat look, reading zoom and the background references per chat and
   // persona (3.1.0, C58/C42). Also what keeps those background files alive:
   // the attachment collector keeps every reference it finds in the backup.
-  'lu-chat-look',
+  'pny-chat-look',
   // Watchers: the three notification switches (Settings → Agent → Watchers).
-  'lu-watcher-settings',
-  'locally-uncensored-agent-goal',
+  'pny-watcher-settings',
+  'pny-assistant-agent-goal',
   // C59 A7: the skills the user saved, and the proposals waiting for them.
-  'lu-skills',
+  'pny-skills',
   // Computer control: the switch and the always allowed apps.
-  'locally-uncensored-computer',
+  'pny-assistant-computer',
   // Create in chat: the orders of every conversation, so a card and its
   // result survive a lost WebView profile like the chat they stand in.
-  'LU-create-orders',
-  // C60 (3.1.0): what the agent changed in LU itself, with the values to undo
+  'PNY-create-orders',
+  // C60 (3.1.0): what the agent changed in PNY itself, with the values to undo
   // it. Names and shown values only, no key or token.
-  'lu-settings-audit',
+  'pny-settings-audit',
   // Added 2.6.8. Every one of these was persisted and none of them was listed,
   // so the NSIS/WebView2 wipe this file exists to survive destroyed them:
   //   staged-changes            approved edits that are not on disk yet — the
   //                             exact loss Morgan reported on 2026-08-11, one
   //                             layer further down than the fix he got
-  //   locally-uncensored-todos  the plan a long agent run is working through
-  //   locally-uncensored-ui     explorer geometry
-  //   lu_release_notes          which version's notes were already read
-  //   locally-uncensored-downloads  downloadMeta/bundleMap, i.e. which model
+  //   pny-assistant-todos  the plan a long agent run is working through
+  //   pny-assistant-ui     explorer geometry
+  //   pny_release_notes          which version's notes were already read
+  //   pny-assistant-downloads  downloadMeta/bundleMap, i.e. which model
   //                             bundles are installed; re-deriving it means
   //                             re-downloading tens of GB
-  'staged-changes', 'locally-uncensored-todos', 'locally-uncensored-ui',
-  'lu_release_notes', 'locally-uncensored-downloads',
+  'staged-changes', 'pny-assistant-todos', 'pny-assistant-ui',
+  'pny_release_notes', 'pny-assistant-downloads',
   // D1 (3.0.9): the Hugging Face or CivitAI page of each downloaded model
   // file, for "Open source page" in Models. Lost, it cannot be re-derived.
-  'locally-uncensored-model-sources',
+  'pny-assistant-model-sources',
   // C41: the names, notes and hidden marks the user gave the LoRAs.
-  'lu-lora-notes',
+  'pny-lora-notes',
   // Die lokale Modell-API (2.6.8). Sie MUSS hier stehen, denn sie traegt das
   // einzige Geheimnis in dieser Liste: das API-Token. Geht es bei einem Update
   // verloren, antwortet die API allen bereits eingerichteten Programmen des
   // Nutzers mit 401 — und die Fehlermeldung dort sagt nichts ueber ein Update.
-  'lu-local-api',
+  'pny-local-api',
   // The phone shell (3.1). Settings that only a phone has and that live in
   // plain localStorage keys of their own, outside src/stores, so the test
   // that walks src/stores cannot see them: after a restore the theme, the
@@ -93,82 +93,82 @@ export const STORE_KEYS = [
   // Remote token sits in the Keystore or Keychain under its own name and is
   // not listed, on purpose). A desktop never has these keys, and a key that
   // holds nothing is left out of the snapshot, so nothing changes there.
-  //   lu-mobile-theme                 System, Dark or Light
-  //   lu-mobile-settings-prefs        counter opt out, system voice, self test
-  //   lu-mobile-remote-desktops       addresses of desktops paired before
-  //   lu-mobile-resume-seen           which cut off answers were already announced
-  //   lu-mobile-download-wifi-only    model settings: ask before mobile data
-  //   lu-mobile-unload-in-background  model settings: free the model in the background
-  'lu-mobile-theme', 'lu-mobile-settings-prefs', 'lu-mobile-remote-desktops',
-  'lu-mobile-resume-seen', 'lu-mobile-download-wifi-only', 'lu-mobile-unload-in-background',
+  //   pny-mobile-theme                 System, Dark or Light
+  //   pny-mobile-settings-prefs        counter opt out, system voice, self test
+  //   pny-mobile-remote-desktops       addresses of desktops paired before
+  //   pny-mobile-resume-seen           which cut off answers were already announced
+  //   pny-mobile-download-wifi-only    model settings: ask before mobile data
+  //   pny-mobile-unload-in-background  model settings: free the model in the background
+  'pny-mobile-theme', 'pny-mobile-settings-prefs', 'pny-mobile-remote-desktops',
+  'pny-mobile-resume-seen', 'pny-mobile-download-wifi-only', 'pny-mobile-unload-in-background',
   // C46 (3.1.0): the chats deleted on purpose, phone and desktop
   // (lib/chat-deletions.ts). The chat archives of the backup keep them; after
   // a lost storage this note keeps the restore from offering them back.
-  'lu-chats-deleted',
+  'pny-chats-deleted',
   // A26 (3.1.0): the chats the restore hint was dismissed for
   // (lib/chat-rescue.ts). Without it a lost storage brought the hint back
   // for chats the user had already said no to.
-  'lu-chat-rescue-hint-dismissed',
+  'pny-chat-rescue-hint-dismissed',
   // Round 3 (M8). Found missing by the review: the text of the backup says
   // "chats and settings", and these did not come back.
-  //   lu-mobile-remote            the chats held with a paired desktop, on
+  //   pny-mobile-remote            the chats held with a paired desktop, on
   //                               IndexedDB (see IDB_STORE_KEYS). The session
   //                               token is NOT in this state, it sits under
-  //                               `lu-mobile-remote-token` or in the Keystore
+  //                               `pny-mobile-remote-token` or in the Keystore
   //                               or Keychain (mobile/remote/tokenVault.ts)
-  //   lu-mobile-create-presets    Create settings the user saved under a name
-  //   lu-mobile-character-names   the names given to trained characters
-  //   lu-pending-cloud-jobs       paid cloud jobs that are still running, so
+  //   pny-mobile-create-presets    Create settings the user saved under a name
+  //   pny-mobile-character-names   the names given to trained characters
+  //   pny-pending-cloud-jobs       paid cloud jobs that are still running, so
   //                               their result is fetched after a restore
-  //   lu-cloud-submit-intents     a submit that was sent and not answered yet
+  //   pny-cloud-submit-intents     a submit that was sent and not answered yet
   // Guard: src/lib/__tests__/store-backup-covers-mobile.test.ts
-  'lu-mobile-remote', 'lu-mobile-create-presets', 'lu-mobile-character-names',
-  'lu-pending-cloud-jobs', 'lu-cloud-submit-intents',
+  'pny-mobile-remote', 'pny-mobile-create-presets', 'pny-mobile-character-names',
+  'pny-pending-cloud-jobs', 'pny-cloud-submit-intents',
   // Round 39 (gap L7, mobile-docs/r39/restore.md). Phone keys that had only
   // the IndexedDB copy of boot/settings-durable.ts, which does not help when
   // localStorage is dropped as a whole:
-  //   lu-mobile-thinking-default-v1    the mark that thinking was switched off
+  //   pny-mobile-thinking-default-v1    the mark that thinking was switched off
   //                                    once; without it the start switches it
   //                                    off again over the user's choice
-  //   lu-mobile-report-queue           reports the user was told are saved and
+  //   pny-mobile-report-queue           reports the user was told are saved and
   //                                    sent later (at most REPORT_QUEUE_MAX,
   //                                    each field cut, a few dozen KB at most)
-  //   lu-mobile-switched-under-answer  which answers stopped for a model switch
+  //   pny-mobile-switched-under-answer  which answers stopped for a model switch
   //                                    (at most SWITCHED_MAX ids)
   // Guard: src/mobile/boot/__tests__/local-keys-backup.test.ts
-  'lu-mobile-thinking-default-v1', 'lu-mobile-report-queue', 'lu-mobile-switched-under-answer',
+  'pny-mobile-thinking-default-v1', 'pny-mobile-report-queue', 'pny-mobile-switched-under-answer',
   // 3.1.0 (C27): the gallery list without the cap, on IndexedDB
   // (lib/gallery-persist.ts). The create-store blob keeps only a short copy.
-  'lu-gallery',
+  'pny-gallery',
   // L5, check of package 17 (mobile-docs/r41/funde.md). When the settings were
   // last written (boot/settings-durable.ts). The start compares it with the
   // stamp in localStorage when the copy in IndexedDB is gone, and takes the
   // settings of this backup when they are newer. Listed last, so a snapshot
   // reads it after the settings it stamps.
-  'lu-mobile-settings-stamp',
+  'pny-mobile-settings-stamp',
 ]
 
 /** The phone keys of STORE_KEYS, for the tests that hold the two lists together. */
 export const MOBILE_STORE_KEYS: readonly string[] = [
-  'lu-mobile-theme', 'lu-mobile-settings-prefs', 'lu-mobile-remote-desktops',
-  'lu-mobile-resume-seen', 'lu-mobile-download-wifi-only', 'lu-mobile-unload-in-background',
+  'pny-mobile-theme', 'pny-mobile-settings-prefs', 'pny-mobile-remote-desktops',
+  'pny-mobile-resume-seen', 'pny-mobile-download-wifi-only', 'pny-mobile-unload-in-background',
 ]
 
 // ── No secrets in a phone backup ────────────────────────────────────────
 //
 // On the desktop store_backup.json is a file in the app's own data folder
 // that nothing but the app reads, and it exists to carry the stores across a
-// WebView2 wipe, API token of the local API included (see 'lu-local-api'
+// WebView2 wipe, API token of the local API included (see 'pny-local-api'
 // above). On a phone the same folder is what the system copies off the
 // device: the cloud backup of Android, a transfer to a new phone, an iTunes
 // or Finder backup. That makes the file one that travels, and a key must not
 // travel with it.
 //
-// What would: `lu-providers` keeps a provider key in localStorage, reversed
+// What would: `pny-providers` keeps a provider key in localStorage, reversed
 // and base64 encoded, whenever the secure storage is missing or a write to it
 // failed (stores/providerStore.ts, partialize). That is obfuscation, not
 // encryption. `chat-settings` holds the Brave and Tavily keys of the web
-// search as plain text. `lu-local-api` holds a token, and an MCP server entry
+// search as plain text. `pny-local-api` holds a token, and an MCP server entry
 // can carry tokens in its environment. So on a phone these four are written
 // into the snapshot WITHOUT those values. A provider whose key was left out
 // keeps its entry and its address; after a restore the key is read from the
@@ -227,10 +227,10 @@ function blankMcpEnvironments(node: Json): boolean {
 
 /** The stores that can hold a credential, and how each one is cleaned. */
 const SECRET_CLEANERS: Record<string, (parsed: Json) => boolean> = {
-  'lu-providers': blankSecretFields,
+  'pny-providers': blankSecretFields,
   'chat-settings': blankSecretFields,
-  'lu-local-api': blankSecretFields,
-  'locally-uncensored-mcp-servers': (parsed) => {
+  'pny-local-api': blankSecretFields,
+  'pny-assistant-mcp-servers': (parsed) => {
     const a = blankSecretFields(parsed)
     const b = blankMcpEnvironments(parsed)
     return a || b
@@ -282,11 +282,11 @@ function valueForSnapshot(key: string, raw: string | null): string | null {
  *  read them from there: the one-time migration deleted their localStorage
  *  copy, so localStorage.getItem answers nothing. */
 export const IDB_STORE_KEYS = new Set([
-  'chat-conversations', 'locally-uncensored-memory', 'staged-changes',
+  'chat-conversations', 'pny-assistant-memory', 'staged-changes',
   // The Remote chats of the phone shell (mobile/remote/remoteClientStore.ts).
-  'lu-mobile-remote',
+  'pny-mobile-remote',
   // The gallery list (lib/gallery-persist.ts, 3.1.0).
-  'lu-gallery',
+  'pny-gallery',
 ])
 
 /**
@@ -467,7 +467,7 @@ function dispatchWrite(job: SnapshotWrite): void {
     if (next) dispatchWrite(next)
   }
   try {
-    try { localStorage.setItem('lu-restore-complete', '1') } catch { /* quota must not block the file backup */ }
+    try { localStorage.setItem('pny-restore-complete', '1') } catch { /* quota must not block the file backup */ }
     const data = JSON.stringify({ __ts: new Date().toISOString(), ...job.body })
     void backendCall('backup_stores', { data }).then(() => complete(true), () => complete(false))
   } catch {

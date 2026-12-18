@@ -10,16 +10,16 @@ import { openNewChat } from './support/ui'
  * the width of the chat text. A strong card keeps a thin red frame close
  * around its text, a red Accept and its red risk line.
  *
- * Pictures: LU_CARD_SHOTS=<dir> LU_CARD_PHASE=nachher LU_E2E_PORT=5671 npx playwright test e2e/freigabekarte.spec.ts
+ * Pictures: PNY_CARD_SHOTS=<dir> PNY_CARD_PHASE=nachher PNY_E2E_PORT=5671 npx playwright test e2e/freigabekarte.spec.ts
  */
 
-const SHOTS = process.env.LU_CARD_SHOTS
-const PHASE = process.env.LU_CARD_PHASE ?? 'v2'
+const SHOTS = process.env.PNY_CARD_SHOTS
+const PHASE = process.env.PNY_CARD_PHASE ?? 'v2'
 type Theme = 'dark' | 'light'
 
 const VRAM = { freeMib: 3072, totalMib: 16384, usedMib: 13312 }
-const FREE = { name: 'lu_service', args: { service: 'vram', action: 'free' } }
-const REMOTE = { name: 'lu_service', args: { service: 'remote', action: 'start' } }
+const FREE = { name: 'pny_service', args: { service: 'vram', action: 'free' } }
+const REMOTE = { name: 'pny_service', args: { service: 'remote', action: 'start' } }
 
 async function boot(page: Page, extra: Partial<TauriMockOptions>, theme: Theme, width: number) {
   const opts: TauriMockOptions = { assistantReply: 'unused', modelName: DEFAULT_MODEL_NAME, platform: 'windows', replyChunkDelayMs: 5, vramReading: VRAM, ...extra }
@@ -49,7 +49,7 @@ async function askAgent(page: Page, text: string) {
 /** The tool row with its card, a little room around it. */
 async function shot(page: Page, name: string) {
   if (!SHOTS) return
-  const block = page.locator('[data-tool="lu_service"]').last()
+  const block = page.locator('[data-tool="pny_service"]').last()
   const box = await block.boundingBox()
   if (!box) return
   const pad = 12

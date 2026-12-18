@@ -154,12 +154,12 @@ export interface TauriMockOptions {
      * Default true.
      */
     shrinks?: boolean
-    /** How long an action takes, so a test can look at the pill while LU acts. Default: no time. */
+    /** How long an action takes, so a test can look at the pill while PNY acts. Default: no time. */
     actionMs?: number
     /** After this many actions a password field has the focus: every look is withheld. */
     passwordAfterActions?: number
     /**
-     * The panel counts as LU's own window on the mocked desktop, as in the
+     * The panel counts as PNY's own window on the mocked desktop, as in the
      * app: its place is black in every look, a pointer action that aims at
      * it does not run, and the panel moves to another corner instead.
      * Without it the panel is only drawn. Default false.
@@ -334,7 +334,7 @@ export interface TauriMockOptions {
    * counts) turns the mocked LM Studio on: its server reports as running,
    * `/v1/models` on port 1234 lists these, and the load, unload and loaded
    * list commands of the bridge keep state. A spec still has to switch the
-   * provider on (`lu-providers` in localStorage). Without it every LM Studio
+   * provider on (`pny-providers` in localStorage). Without it every LM Studio
    * command keeps its historical answer. Every load the bridge was asked for
    * is kept in `window.__E2E_LMSTUDIO_LOADS__`, every cancel in
    * `window.__E2E_LMSTUDIO_CANCELS__`, every unload in
@@ -440,7 +440,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
     }
   }
 
-  const MODELS_DIR = '/tmp/lu-e2e/models'
+  const MODELS_DIR = '/tmp/pny-e2e/models'
 
   // Filenames whose download the app kicked off — reported "complete" on the
   // very next `download_progress` poll so `awaitDownloadComplete` resolves fast.
@@ -528,13 +528,13 @@ export function tauriMockInit(opts: TauriMockOptions) {
     { id: 'chroma1-hd', name: 'Chroma1-HD', repo: 'lodestones/Chroma1-HD', sizeGB: 27.5, minRamGB: 48, steps: 40, guidance: 3.0, defaultSize: 1024, unfiltered: true, description: 'Large open model built on FLUX and trained without content limits. The strongest pick on this side.' },
     { id: 'qwen-image-2512', name: 'Qwen-Image 2512', repo: 'Qwen/Qwen-Image-2512', sizeGB: 57.7, minRamGB: 64, steps: 40, guidance: 4.0, defaultSize: 1024, unfiltered: false, description: '20B model for complex scenes and long text inside images. For Macs with 64 GB and more.' },
     // The packs of the second engine, mflux (image_mflux.rs).
-    { id: 'flux2-klein-4b-4bit', name: 'FLUX.2 klein 4B 4-bit', family: 'mflux', repo: 'mflux-community/flux2-klein-4b-mflux-q4', sizeGB: 4.6, minRamGB: 16, steps: 4, guidance: 1.0, defaultSize: 1024, unfiltered: false, description: 'The small FLUX.2, quantized to 4-bit for the MLX image engine. Four steps and a small download. Experimental: not yet tested in LU.' },
+    { id: 'flux2-klein-4b-4bit', name: 'FLUX.2 klein 4B 4-bit', family: 'mflux', repo: 'mflux-community/flux2-klein-4b-mflux-q4', sizeGB: 4.6, minRamGB: 16, steps: 4, guidance: 1.0, defaultSize: 1024, unfiltered: false, description: 'The small FLUX.2, quantized to 4-bit for the MLX image engine. Four steps and a small download. Experimental: not yet tested in PNY.' },
     { id: 'z-image-turbo-4bit', name: 'Z-Image Turbo 4-bit', family: 'mflux', repo: 'mflux-community/z-image-turbo-mflux-q4', sizeGB: 5.9, minRamGB: 16, steps: 9, guidance: 0.0, defaultSize: 1024, unfiltered: false, description: 'Z-Image Turbo, quantized to 4-bit for the MLX image engine. Nine steps, for Macs from 16 GB.' },
     { id: 'qwen-image-2.1-4bit', name: 'Qwen-Image 2.1 4-bit', family: 'mflux', repo: 'OsaurusAI/Qwen-Image-2.1-mflux-4bit', sizeGB: 10.6, minRamGB: 16, steps: 25, guidance: 1.0, defaultSize: 1024, editImages: 10, userSampling: true, unfiltered: false, description: 'Qwen-Image 2.1, quantized to 4-bit for the MLX image engine. Generates from a prompt and edits images from a prompt. Strong at text inside images, for Macs from 16 GB. Research license, non-commercial use only.' },
-    { id: 'z-image-turbo-8bit', name: 'Z-Image Turbo 8-bit', family: 'mflux', repo: 'mflux-community/z-image-turbo-mflux-q8', sizeGB: 11.0, minRamGB: 24, steps: 9, guidance: 0.0, defaultSize: 1024, unfiltered: false, description: 'Z-Image Turbo, quantized to 8-bit for the MLX image engine. Closer to the full model than the 4-bit pack. Experimental: not yet tested in LU.' },
+    { id: 'z-image-turbo-8bit', name: 'Z-Image Turbo 8-bit', family: 'mflux', repo: 'mflux-community/z-image-turbo-mflux-q8', sizeGB: 11.0, minRamGB: 24, steps: 9, guidance: 0.0, defaultSize: 1024, unfiltered: false, description: 'Z-Image Turbo, quantized to 8-bit for the MLX image engine. Closer to the full model than the 4-bit pack. Experimental: not yet tested in PNY.' },
     { id: 'qwen-image-2.1-8bit', name: 'Qwen-Image 2.1 8-bit', family: 'mflux', repo: 'OsaurusAI/Qwen-Image-2.1-mflux-8bit', sizeGB: 18.5, minRamGB: 24, steps: 25, guidance: 1.0, defaultSize: 1024, editImages: 10, userSampling: true, unfiltered: false, description: 'Qwen-Image 2.1, quantized to 8-bit for the MLX image engine. Generates from a prompt and edits images from a prompt. Strong at text inside images. Research license, non-commercial use only.' },
     { id: 'qwen-image-2.1-turbo', name: 'Qwen-Image 2.1 Turbo 8-bit', family: 'mflux', repo: 'OsaurusAI/Qwen-Image-2.1-mflux-8bit', sizeGB: 19.9, minRamGB: 24, steps: 6, guidance: 1.0, defaultSize: 1024, editImages: 10, unfiltered: false, description: 'Qwen-Image 2.1 8-bit with the Viggle Turbo LoRA: six steps in place of 25. Generates and edits. Shares its download with the 8-bit model. Research license, non-commercial use only.' },
-    { id: 'qwen-image-2512-8bit', name: 'Qwen-Image 2512 8-bit', family: 'mflux', repo: 'mflux-community/qwen-image-2512-mflux-q8', sizeGB: 36.1, minRamGB: 48, steps: 20, guidance: 3.5, defaultSize: 1024, unfiltered: false, description: 'Qwen-Image 2512, the 20B model, quantized to 8-bit for the MLX image engine. For Macs from 48 GB. Experimental: not yet tested in LU.' },
+    { id: 'qwen-image-2512-8bit', name: 'Qwen-Image 2512 8-bit', family: 'mflux', repo: 'mflux-community/qwen-image-2512-mflux-q8', sizeGB: 36.1, minRamGB: 48, steps: 20, guidance: 3.5, defaultSize: 1024, unfiltered: false, description: 'Qwen-Image 2512, the 20B model, quantized to 8-bit for the MLX image engine. For Macs from 48 GB. Experimental: not yet tested in PNY.' },
     // The Qwen-Image 2.1 prompt enhancers (mlx_enhancer.rs). They are listed
     // with the image models and make no images.
     { id: 'qwen-image-2.1-pe-t2i-4bit', name: 'Qwen-Image 2.1 Prompt Enhancer 4-bit', family: 'enhancer', enhancer: 't2i', repo: 'prithivMLmods/Qwen-Image-2.1-PE-T2I-MLX', sizeGB: 6.0, minRamGB: 16, steps: 0, guidance: 0, defaultSize: 0, unfiltered: false, description: 'The official Qwen prompt enhancer for Qwen-Image 2.1, quantized to 4-bit for MLX. With Improve my prompt on, it rewrites your prompt into the long description the model was trained on, on this Mac, before the picture starts. Research license, non-commercial use only.' },
@@ -553,35 +553,35 @@ export function tauriMockInit(opts: TauriMockOptions) {
   const mlxVideoCatalog = [
     { id: 'ltx-2.3-q4', name: 'LTX-2.3 Distilled 4-bit', family: 'ltx_2q', repo: 'dgrauet/ltx-2.3-mlx-q4', sizeGB: 20.5, minRamGB: 16, measuredRunSecondsPerClipSecond: 32, textEncoderGB: 8.1, starter: true, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'LTX-2.3 in 4-bit, ready to run with no convert step. Video with sound from text or from an image, for Macs from 16 GB.' },
     { id: 'wan21-t2v-1.3b', name: 'Wan 2.1 T2V 1.3B', family: 'wan_2', repo: 'Wan-AI/Wan2.1-T2V-1.3B', sizeGB: 18.0, minRamGB: 16, measuredRunSecondsPerClipSecond: 345, recommendedRamGB: 32, defaultFrames: 81, fps: 16, defaultWidth: 832, defaultHeight: 480, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: false, requiresImage: false, description: 'Slow on a Mac: about half an hour for five seconds on an M5 Pro, and without sound. 480p text to video, with a one-time convert step after the download.' },
-    { id: 'wan22-ti2v-5b-q8', name: 'Wan 2.2 TI2V 5B 8-bit', family: 'wan_2', repo: 'Anes1032/Wan2.2-TI2V-5B-mlx-q8', sizeGB: 19.6, minRamGB: 32, defaultFrames: 81, fps: 24, defaultWidth: 1280, defaultHeight: 704, negativePrompt: true, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'The 5B model in 8-bit, ready to run with no convert step and at half the download. 720p from text or from an image. Experimental: not yet tested in LU.' },
-    { id: 'ltx-2.5-q4', name: 'LTX-2.5 Distilled 4-bit', family: 'ltx_2q', repo: 'dgrauet/ltx-2.5-mlx-q4', sizeGB: 28.8, minRamGB: 24, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'The newest LTX generation in 4-bit, with its text encoder in the download. Its repository asks for a free Hugging Face token. Experimental: not yet tested in LU.' },
-    { id: 'ltx-2.3-q8', name: 'LTX-2.3 Distilled 8-bit', family: 'ltx_2q', repo: 'dgrauet/ltx-2.3-mlx-q8', sizeGB: 29.8, minRamGB: 24, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'LTX-2.3 in 8-bit, ready to run with no convert step. Closer to full quality than 4-bit, for Macs from 24 GB. Experimental: not yet tested in LU.' },
+    { id: 'wan22-ti2v-5b-q8', name: 'Wan 2.2 TI2V 5B 8-bit', family: 'wan_2', repo: 'Anes1032/Wan2.2-TI2V-5B-mlx-q8', sizeGB: 19.6, minRamGB: 32, defaultFrames: 81, fps: 24, defaultWidth: 1280, defaultHeight: 704, negativePrompt: true, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'The 5B model in 8-bit, ready to run with no convert step and at half the download. 720p from text or from an image. Experimental: not yet tested in PNY.' },
+    { id: 'ltx-2.5-q4', name: 'LTX-2.5 Distilled 4-bit', family: 'ltx_2q', repo: 'dgrauet/ltx-2.5-mlx-q4', sizeGB: 28.8, minRamGB: 24, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'The newest LTX generation in 4-bit, with its text encoder in the download. Its repository asks for a free Hugging Face token. Experimental: not yet tested in PNY.' },
+    { id: 'ltx-2.3-q8', name: 'LTX-2.3 Distilled 8-bit', family: 'ltx_2q', repo: 'dgrauet/ltx-2.3-mlx-q8', sizeGB: 29.8, minRamGB: 24, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'LTX-2.3 in 8-bit, ready to run with no convert step. Closer to full quality than 4-bit, for Macs from 24 GB. Experimental: not yet tested in PNY.' },
     { id: 'wan22-ti2v-5b', name: 'Wan 2.2 TI2V 5B', family: 'wan_2', repo: 'Wan-AI/Wan2.2-TI2V-5B', sizeGB: 35.0, minRamGB: 32, defaultFrames: 81, fps: 24, defaultWidth: 1280, defaultHeight: 704, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: false, requiresImage: false, description: '720p from text or from an image in one 5B model. The balanced pick for 32 GB Macs.' },
-    { id: 'ltx-2.5-q8', name: 'LTX-2.5 Distilled 8-bit', family: 'ltx_2q', repo: 'dgrauet/ltx-2.5-mlx-q8', sizeGB: 43.5, minRamGB: 32, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'The newest LTX generation in 8-bit, with its text encoder in the download. Its repository asks for a free Hugging Face token. Experimental: not yet tested in LU.' },
-    { id: 'ltx-2.3-bf16', name: 'LTX-2.3 Distilled Full Precision', family: 'ltx_2q', repo: 'dgrauet/ltx-2.3-mlx', sizeGB: 47.1, minRamGB: 48, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'LTX-2.3 with nothing rounded away, ready to run with no convert step. Below 64 GB it is read from disk block by block, which is slower. Experimental: not yet tested in LU.' },
-    { id: 'ltx-2.3-distilled-1.1', name: 'LTX-2.3 Distilled 1.1', family: 'ltx_2', repo: 'Lightricks/LTX-2.3', sizeGB: 47.1, minRamGB: 64, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: true, unfiltered: false, requiresImage: false, description: 'The newest fast LTX-2.3 weights from the official release, converted once after the download. Half the download of LTX-2.3 Distilled. Experimental: not yet tested in LU.' },
+    { id: 'ltx-2.5-q8', name: 'LTX-2.5 Distilled 8-bit', family: 'ltx_2q', repo: 'dgrauet/ltx-2.5-mlx-q8', sizeGB: 43.5, minRamGB: 32, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'The newest LTX generation in 8-bit, with its text encoder in the download. Its repository asks for a free Hugging Face token. Experimental: not yet tested in PNY.' },
+    { id: 'ltx-2.3-bf16', name: 'LTX-2.3 Distilled Full Precision', family: 'ltx_2q', repo: 'dgrauet/ltx-2.3-mlx', sizeGB: 47.1, minRamGB: 48, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'LTX-2.3 with nothing rounded away, ready to run with no convert step. Below 64 GB it is read from disk block by block, which is slower. Experimental: not yet tested in PNY.' },
+    { id: 'ltx-2.3-distilled-1.1', name: 'LTX-2.3 Distilled 1.1', family: 'ltx_2', repo: 'Lightricks/LTX-2.3', sizeGB: 47.1, minRamGB: 64, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: true, unfiltered: false, requiresImage: false, description: 'The newest fast LTX-2.3 weights from the official release, converted once after the download. Half the download of LTX-2.3 Distilled. Experimental: not yet tested in PNY.' },
     { id: 'ltx-2.3-dev', name: 'LTX-2.3 Dev', family: 'ltx_2', repo: 'prince-canuma/LTX-2.3-dev', sizeGB: 58.0, minRamGB: 64, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: true, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'The current LTX generation at full quality. Text to video with sound.' },
-    { id: 'wan21-t2v-14b-q4', name: 'Wan 2.1 T2V 14B 4-bit', family: 'wan_2', repo: 'Wan-AI/Wan2.1-T2V-14B', sizeGB: 70.0, minRamGB: 48, defaultFrames: 81, fps: 16, defaultWidth: 1280, defaultHeight: 704, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: false, requiresImage: false, description: 'The 14B Wan, reduced to 4-bit during the one-time convert. Lighter to run and half the size on disk, with some loss in detail. Experimental: not yet tested in LU.' },
+    { id: 'wan21-t2v-14b-q4', name: 'Wan 2.1 T2V 14B 4-bit', family: 'wan_2', repo: 'Wan-AI/Wan2.1-T2V-14B', sizeGB: 70.0, minRamGB: 48, defaultFrames: 81, fps: 16, defaultWidth: 1280, defaultHeight: 704, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: false, requiresImage: false, description: 'The 14B Wan, reduced to 4-bit during the one-time convert. Lighter to run and half the size on disk, with some loss in detail. Experimental: not yet tested in PNY.' },
     { id: 'wan21-t2v-14b', name: 'Wan 2.1 T2V 14B', family: 'wan_2', repo: 'Wan-AI/Wan2.1-T2V-14B', sizeGB: 70.0, minRamGB: 48, defaultFrames: 81, fps: 16, defaultWidth: 1280, defaultHeight: 704, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: false, requiresImage: false, description: '720p Wan at the full 14B size, with a one-time convert step after the download.' },
     { id: 'ltx-2.3-distilled', name: 'LTX-2.3 Distilled', family: 'ltx_2', repo: 'prince-canuma/LTX-2.3-distilled', sizeGB: 96.0, minRamGB: 64, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'The fast LTX-2.3 with its upscaler stages. High resolution video with sound on 64 GB Macs.' },
-    { id: 'ltx-2-dev', name: 'LTX-2 Dev', family: 'ltx_2', repo: 'prince-canuma/LTX-2-dev', sizeGB: 101.0, minRamGB: 64, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: true, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'The 19B LTX-2 at full quality, slower than its distilled form. Video with sound, from text or from an image. Experimental: not yet tested in LU.' },
+    { id: 'ltx-2-dev', name: 'LTX-2 Dev', family: 'ltx_2', repo: 'prince-canuma/LTX-2-dev', sizeGB: 101.0, minRamGB: 64, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: true, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'The 19B LTX-2 at full quality, slower than its distilled form. Video with sound, from text or from an image. Experimental: not yet tested in PNY.' },
     { id: 'ltx-2-distilled', name: 'LTX-2 Distilled', family: 'ltx_2', repo: 'prince-canuma/LTX-2-distilled', sizeGB: 109.0, minRamGB: 64, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: false, requiresImage: false, description: 'The 19B LTX-2 in its fast form. Video with sound, from text or from an image.' },
     { id: 'wan22-t2v-a14b', name: 'Wan 2.2 T2V A14B', family: 'wan_2', repo: 'Wan-AI/Wan2.2-T2V-A14B', sizeGB: 127.0, minRamGB: 96, defaultFrames: 81, fps: 16, defaultWidth: 1280, defaultHeight: 704, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: false, requiresImage: false, description: 'The Wan 2.2 flagship with two expert models. The strongest video model a Mac can run, for 96 GB and more.' },
-    { id: 'wan22-i2v-a14b', name: 'Wan 2.2 I2V A14B', family: 'wan_2', repo: 'Wan-AI/Wan2.2-I2V-A14B', sizeGB: 127.0, minRamGB: 96, defaultFrames: 81, fps: 16, defaultWidth: 1280, defaultHeight: 704, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: false, requiresImage: true, description: 'The Wan 2.2 flagship for image to video, with two expert models. It needs a start image and 96 GB or more. Experimental: not yet tested in LU.' },
-    { id: 'nsfw-wan21-1.3b', name: 'NSFW Wan 1.3B', family: 'wan_2', repo: 'NSFW-API/NSFW_Wan_1.3b', sizeGB: 14.7, minRamGB: 16, recommendedRamGB: 32, defaultFrames: 81, fps: 16, defaultWidth: 832, defaultHeight: 480, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: true, requiresImage: false, description: 'Wan 2.1 1.3B fine-tuned for adult content. 480p text to video, the smallest model on this side. Experimental: not yet tested in LU.' },
-    { id: 'sulphur-2-distill-q4', name: 'Sulphur 2 Distilled 4-bit', family: 'ltx_2q', repo: 'MLXBits/sulphur-2-distill-mlx-q4', sizeGB: 19.9, minRamGB: 32, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'Sulphur 2, an adult fine-tune of LTX-2.3, in 4-bit. Its makers name 32 GB as the least it was run on. Experimental: not yet tested in LU.' },
-    { id: 'ltx-2.3-q4-abliterated', name: 'LTX-2.3 Distilled 4-bit Abliterated', family: 'ltx_2q', repo: 'dgrauet/ltx-2.3-mlx-q4', sizeGB: 20.5, minRamGB: 16, textEncoderGB: 6.7, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'LTX-2.3 in 4-bit read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Distilled 4-bit, so with that one installed only the encoder is fetched. Experimental: not yet tested in LU.' },
-    { id: '10eros-v1.3-dmd-q4', name: 'LTX-2.3 10Eros v1.3 DMD 4-bit', family: 'ltx_2q', repo: 'MLXBits/ltx-2.3-10eros-v1.3-dmd-mlx-q4', sizeGB: 21.6, minRamGB: 16, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'The 10Eros adult fine-tune of LTX-2.3 in 4-bit, ready to run with no convert step. Video with sound from text or from an image, for Macs from 16 GB. Experimental: not yet tested in LU.' },
-    { id: '10eros-v1.3-dmd-q8', name: 'LTX-2.3 10Eros v1.3 DMD 8-bit', family: 'ltx_2q', repo: 'MLXBits/ltx-2.3-10eros-v1.3-dmd-mlx-q8', sizeGB: 29.7, minRamGB: 24, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: '10Eros v1.3 in 8-bit, ready to run with no convert step. Closer to full quality than 4-bit, for Macs from 24 GB. Experimental: not yet tested in LU.' },
-    { id: '10eros-v1.5-dmd-hybrid-q8', name: 'LTX-2.3 10Eros v1.5 DMD Hybrid 8-bit', family: 'ltx_2q', repo: 'MLXBits/ltx-2.3-10eros-v1.5-dmd-hybrid-mlx-q8', sizeGB: 29.7, minRamGB: 24, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'The newest 10Eros in 8-bit, ready to run with no convert step. Video with sound from text or from an image, for Macs from 24 GB. Experimental: not yet tested in LU.' },
-    { id: 'ltx-2.3-q8-abliterated', name: 'LTX-2.3 Distilled 8-bit Abliterated', family: 'ltx_2q', repo: 'dgrauet/ltx-2.3-mlx-q8', sizeGB: 29.8, minRamGB: 24, textEncoderGB: 6.7, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'LTX-2.3 in 8-bit read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Distilled 8-bit, so with that one installed only the encoder is fetched. Experimental: not yet tested in LU.' },
-    { id: 'nsfw-wan21-14b-q4', name: 'NSFW Wan 14B 4-bit', family: 'wan_2', repo: 'NSFW-API/NSFW_Wan_14b', sizeGB: 40.5, minRamGB: 48, defaultFrames: 81, fps: 16, defaultWidth: 1280, defaultHeight: 704, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: true, requiresImage: false, description: 'The adult fine-tune of Wan 2.1 14B, reduced to 4-bit during the one-time convert. Lighter to run, with some loss in detail. Experimental: not yet tested in LU.' },
-    { id: 'nsfw-wan21-14b', name: 'NSFW Wan 14B', family: 'wan_2', repo: 'NSFW-API/NSFW_Wan_14b', sizeGB: 40.5, minRamGB: 48, defaultFrames: 81, fps: 16, defaultWidth: 1280, defaultHeight: 704, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: true, requiresImage: false, description: 'Wan 2.1 14B fine-tuned for adult content. 720p text to video, with a one-time convert step after the download. Experimental: not yet tested in LU.' },
-    { id: 'ltx23-10eros', name: 'LTX-2.3 10Eros v1.5', family: 'ltx_2', repo: 'TenStrip/LTX2.3-10Eros', sizeGB: 46.1, minRamGB: 64, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: true, requiresImage: false, description: 'The most downloaded adult fine-tune of LTX-2.3. Text to video with sound, converted once after the download. Experimental: not yet tested in LU.' },
-    { id: 'ltx23-10eros-abliterated', name: 'LTX-2.3 10Eros v1.5 Abliterated', family: 'ltx_2', repo: 'TenStrip/LTX2.3-10Eros', sizeGB: 46.1, minRamGB: 64, textEncoderGB: 6.7, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: true, requiresImage: false, description: '10Eros read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 10Eros v1.5, so with that one installed only the encoder is fetched. Experimental: not yet tested in LU.' },
-    { id: 'ltx23-pinkcherry', name: 'PinkCherry LTX-2.3 v1.8', family: 'ltx_2', repo: 'SexGod1979/PinkCherry_NSFW_LTX23', sizeGB: 46.1, minRamGB: 64, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: true, requiresImage: false, description: 'An adult fine-tune of LTX-2.3 Dev. Text to video with sound, converted once after the download. Experimental: not yet tested in LU.' },
-    { id: 'ltx-2.3-dev-abliterated', name: 'LTX-2.3 Dev Abliterated', family: 'ltx_2', repo: 'prince-canuma/LTX-2.3-dev', sizeGB: 58.0, minRamGB: 64, textEncoderGB: 6.7, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: true, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'LTX-2.3 Dev read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Dev, so with that one installed only the encoder is fetched. Experimental: not yet tested in LU.' },
-    { id: 'ltx-2.3-distilled-abliterated', name: 'LTX-2.3 Distilled Abliterated', family: 'ltx_2', repo: 'prince-canuma/LTX-2.3-distilled', sizeGB: 96.0, minRamGB: 64, textEncoderGB: 6.7, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'The fast LTX-2.3 read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Distilled, so with that one installed only the encoder is fetched. Experimental: not yet tested in LU.' },
+    { id: 'wan22-i2v-a14b', name: 'Wan 2.2 I2V A14B', family: 'wan_2', repo: 'Wan-AI/Wan2.2-I2V-A14B', sizeGB: 127.0, minRamGB: 96, defaultFrames: 81, fps: 16, defaultWidth: 1280, defaultHeight: 704, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: false, requiresImage: true, description: 'The Wan 2.2 flagship for image to video, with two expert models. It needs a start image and 96 GB or more. Experimental: not yet tested in PNY.' },
+    { id: 'nsfw-wan21-1.3b', name: 'NSFW Wan 1.3B', family: 'wan_2', repo: 'NSFW-API/NSFW_Wan_1.3b', sizeGB: 14.7, minRamGB: 16, recommendedRamGB: 32, defaultFrames: 81, fps: 16, defaultWidth: 832, defaultHeight: 480, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: true, requiresImage: false, description: 'Wan 2.1 1.3B fine-tuned for adult content. 480p text to video, the smallest model on this side. Experimental: not yet tested in PNY.' },
+    { id: 'sulphur-2-distill-q4', name: 'Sulphur 2 Distilled 4-bit', family: 'ltx_2q', repo: 'MLXBits/sulphur-2-distill-mlx-q4', sizeGB: 19.9, minRamGB: 32, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'Sulphur 2, an adult fine-tune of LTX-2.3, in 4-bit. Its makers name 32 GB as the least it was run on. Experimental: not yet tested in PNY.' },
+    { id: 'ltx-2.3-q4-abliterated', name: 'LTX-2.3 Distilled 4-bit Abliterated', family: 'ltx_2q', repo: 'dgrauet/ltx-2.3-mlx-q4', sizeGB: 20.5, minRamGB: 16, textEncoderGB: 6.7, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'LTX-2.3 in 4-bit read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Distilled 4-bit, so with that one installed only the encoder is fetched. Experimental: not yet tested in PNY.' },
+    { id: '10eros-v1.3-dmd-q4', name: 'LTX-2.3 10Eros v1.3 DMD 4-bit', family: 'ltx_2q', repo: 'MLXBits/ltx-2.3-10eros-v1.3-dmd-mlx-q4', sizeGB: 21.6, minRamGB: 16, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'The 10Eros adult fine-tune of LTX-2.3 in 4-bit, ready to run with no convert step. Video with sound from text or from an image, for Macs from 16 GB. Experimental: not yet tested in PNY.' },
+    { id: '10eros-v1.3-dmd-q8', name: 'LTX-2.3 10Eros v1.3 DMD 8-bit', family: 'ltx_2q', repo: 'MLXBits/ltx-2.3-10eros-v1.3-dmd-mlx-q8', sizeGB: 29.7, minRamGB: 24, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: '10Eros v1.3 in 8-bit, ready to run with no convert step. Closer to full quality than 4-bit, for Macs from 24 GB. Experimental: not yet tested in PNY.' },
+    { id: '10eros-v1.5-dmd-hybrid-q8', name: 'LTX-2.3 10Eros v1.5 DMD Hybrid 8-bit', family: 'ltx_2q', repo: 'MLXBits/ltx-2.3-10eros-v1.5-dmd-hybrid-mlx-q8', sizeGB: 29.7, minRamGB: 24, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'The newest 10Eros in 8-bit, ready to run with no convert step. Video with sound from text or from an image, for Macs from 24 GB. Experimental: not yet tested in PNY.' },
+    { id: 'ltx-2.3-q8-abliterated', name: 'LTX-2.3 Distilled 8-bit Abliterated', family: 'ltx_2q', repo: 'dgrauet/ltx-2.3-mlx-q8', sizeGB: 29.8, minRamGB: 24, textEncoderGB: 6.7, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'LTX-2.3 in 8-bit read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Distilled 8-bit, so with that one installed only the encoder is fetched. Experimental: not yet tested in PNY.' },
+    { id: 'nsfw-wan21-14b-q4', name: 'NSFW Wan 14B 4-bit', family: 'wan_2', repo: 'NSFW-API/NSFW_Wan_14b', sizeGB: 40.5, minRamGB: 48, defaultFrames: 81, fps: 16, defaultWidth: 1280, defaultHeight: 704, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: true, requiresImage: false, description: 'The adult fine-tune of Wan 2.1 14B, reduced to 4-bit during the one-time convert. Lighter to run, with some loss in detail. Experimental: not yet tested in PNY.' },
+    { id: 'nsfw-wan21-14b', name: 'NSFW Wan 14B', family: 'wan_2', repo: 'NSFW-API/NSFW_Wan_14b', sizeGB: 40.5, minRamGB: 48, defaultFrames: 81, fps: 16, defaultWidth: 1280, defaultHeight: 704, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: true, requiresImage: false, description: 'Wan 2.1 14B fine-tuned for adult content. 720p text to video, with a one-time convert step after the download. Experimental: not yet tested in PNY.' },
+    { id: 'ltx23-10eros', name: 'LTX-2.3 10Eros v1.5', family: 'ltx_2', repo: 'TenStrip/LTX2.3-10Eros', sizeGB: 46.1, minRamGB: 64, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: true, requiresImage: false, description: 'The most downloaded adult fine-tune of LTX-2.3. Text to video with sound, converted once after the download. Experimental: not yet tested in PNY.' },
+    { id: 'ltx23-10eros-abliterated', name: 'LTX-2.3 10Eros v1.5 Abliterated', family: 'ltx_2', repo: 'TenStrip/LTX2.3-10Eros', sizeGB: 46.1, minRamGB: 64, textEncoderGB: 6.7, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: true, requiresImage: false, description: '10Eros read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 10Eros v1.5, so with that one installed only the encoder is fetched. Experimental: not yet tested in PNY.' },
+    { id: 'ltx23-pinkcherry', name: 'PinkCherry LTX-2.3 v1.8', family: 'ltx_2', repo: 'SexGod1979/PinkCherry_NSFW_LTX23', sizeGB: 46.1, minRamGB: 64, textEncoderGB: 8.1, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: true, userSampling: false, needsConvert: true, unfiltered: true, requiresImage: false, description: 'An adult fine-tune of LTX-2.3 Dev. Text to video with sound, converted once after the download. Experimental: not yet tested in PNY.' },
+    { id: 'ltx-2.3-dev-abliterated', name: 'LTX-2.3 Dev Abliterated', family: 'ltx_2', repo: 'prince-canuma/LTX-2.3-dev', sizeGB: 58.0, minRamGB: 64, textEncoderGB: 6.7, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: true, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'LTX-2.3 Dev read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Dev, so with that one installed only the encoder is fetched. Experimental: not yet tested in PNY.' },
+    { id: 'ltx-2.3-distilled-abliterated', name: 'LTX-2.3 Distilled Abliterated', family: 'ltx_2', repo: 'prince-canuma/LTX-2.3-distilled', sizeGB: 96.0, minRamGB: 64, textEncoderGB: 6.7, defaultFrames: 49, fps: 24, defaultWidth: 768, defaultHeight: 512, negativePrompt: false, userSampling: false, needsConvert: false, unfiltered: true, requiresImage: false, description: 'The fast LTX-2.3 read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Distilled, so with that one installed only the encoder is fetched. Experimental: not yet tested in PNY.' },
   ]
   const mlx = {
     engineInstalled: opts.mlx?.engineInstalled ?? true,
@@ -702,7 +702,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
   /**
    * The user's hand. A test sets `window.__E2E_COMPUTER_HAND__ = true`; the
    * next thing an autonomous session does or asks finds it and pauses, as
-   * the engine does when the pointer is not where LU left it.
+   * the engine does when the pointer is not where PNY left it.
    */
   const computerHandSeen = (): boolean => {
     const w = window as unknown as { __E2E_COMPUTER_HAND__?: boolean }
@@ -712,7 +712,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
     }
     return computer.paused
   }
-  const COMPUTER_PAUSED = 'The user moved the mouse or pressed a key, so computer control is paused. Nothing runs until the user decides whether to take over or to let LU continue.'
+  const COMPUTER_PAUSED = 'The user moved the mouse or pressed a key, so computer control is paused. Nothing runs until the user decides whether to take over or to let PNY continue.'
   const computerScreens = opts.computer?.screens?.length ? opts.computer.screens : null
   const computerWindow = () => ({
     id: 4242, pid: 100, app: computerApp, title: `Untitled - ${computerApp.name}`, className: null,
@@ -1286,7 +1286,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
           computer.seenBlack = null
           return Promise.resolve(look)
         }
-        // As the engine does it: the panel is LU's own window, so its place is black and named.
+        // As the engine does it: the panel is PNY's own window, so its place is black and named.
         const black = panelGrid(computer.corner)
         computer.seenBlack = black
         record('__E2E_COMPUTER_LOOKS__', { frameId: look.frameId, corner: computer.corner, covered: black })
@@ -1307,7 +1307,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
         if (action.type === 'wait') return Promise.resolve({ ok: true, performed: `Waited ${action.ms} ms.`, app: null, windowTitle: null })
         if (opts.computer?.blocked) return computerRefusal('blocked', 'Terminals and shells are always off limits for computer control.', { app: computerApp })
         const grant = session.allowed.find((g) => g.key === computerApp.key)
-        if (!grant) return computerRefusal('needs_approval', `The user has not allowed LU to control ${computerApp.name} in this session.`, { app: computerApp })
+        if (!grant) return computerRefusal('needs_approval', `The user has not allowed PNY to control ${computerApp.name} in this session.`, { app: computerApp })
         if (opts.computer?.panelInTheWay && computer.window === 'panel') {
           // A spot under the panel, now or in the look the model chose from:
           // nothing runs, and the panel moves where no point of the action is.
@@ -1319,13 +1319,13 @@ export function tauriMockInit(opts: TauriMockOptions) {
           const wasThere = aims.some(([x, y]) => inGrid(computer.seenBlack, x, y))
           if (thereNow) {
             const next = panelWayOut(aims)
-            if (!next) return computerRefusal('blocked', 'LU does not control its own window.')
+            if (!next) return computerRefusal('blocked', 'PNY does not control its own window.')
             computer.needed = [...computer.needed.filter((corner) => corner !== computer.corner), computer.corner]
             record('__E2E_COMPUTER_CORNER__', { by: 'action', from: computer.corner, corner: next, action })
             computer.corner = next
-            return computerRefusal('covered', "LU's own panel was over that spot, so this step did not run. The panel has moved to another corner and the spot is free now.", { corner: next })
+            return computerRefusal('covered', "PNY's own panel was over that spot, so this step did not run. The panel has moved to another corner and the spot is free now.", { corner: next })
           }
-          if (wasThere) return computerRefusal('covered', 'A window of LU itself was over that spot in the last screenshot, so this step did not run. It is not there any more.')
+          if (wasThere) return computerRefusal('covered', 'A window of PNY itself was over that spot in the last screenshot, so this step did not run. It is not there any more.')
         }
         if (!args.request?.confirmed) {
           // The reason comes first, as in the engine: a supervised session names it too.
@@ -1346,7 +1346,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
         record('__E2E_COMPUTER_CALLS__', { cmd, args })
         if (!computer.session) return computerRefusal('no_session', 'There is no computer control session. Start one first.')
         if (!computer.session.allowed.some((g) => g.key === computerApp.key)) {
-          return computerRefusal('needs_approval', `The user has not allowed LU to control ${computerApp.name} in this session.`, { app: computerApp })
+          return computerRefusal('needs_approval', `The user has not allowed PNY to control ${computerApp.name} in this session.`, { app: computerApp })
         }
         return Promise.resolve({
           ok: true, window: computerWindow(), dropped: 0, passwordFocused: false,
@@ -1368,7 +1368,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
           supported,
           unsupportedReason: opts.voiceLoop?.unsupportedReason ?? null,
           installed: voice.installed,
-          installDir: '/tmp/lu-e2e/voice',
+          installDir: '/tmp/pny-e2e/voice',
           python: supported ? { version: '3.12.15', installed: voice.installed, downloadBytes: python } : null,
           packages: {
             installed: voice.installed,
@@ -1422,7 +1422,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
             packages: { 'pipecat-ai': '1.12.0', 'faster-whisper': '1.2.1', 'pocket-tts': '2.1.0', torch: '2.14.1', uvicorn: '0.54.0' },
             models: voiceModels().map(({ id, name, role, revision }) => ({ id, name, role, revision })),
           },
-          installDir: '/tmp/lu-e2e/voice',
+          installDir: '/tmp/pny-e2e/voice',
           memoryBytes: voice.running ? opts.voiceLoop?.memoryBytes ?? 1_181_000_000 : null,
         })
       case 'fs_whole_computer':
@@ -1448,7 +1448,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
         const wanted = String(args?.voice ?? '')
         record('__E2E_VOICE_LOOP_CALLS__', { cmd, voice: wanted })
         if (voice.polls !== null) return Promise.reject('The voice setup is still running. Wait until it has finished, then pick the voice.')
-        if (!VOICE_CHOICES.some((choice) => choice.name === wanted)) return Promise.reject(`LU has no voice named ${wanted}. Pick one from the list.`)
+        if (!VOICE_CHOICES.some((choice) => choice.name === wanted)) return Promise.reject(`PNY has no voice named ${wanted}. Pick one from the list.`)
         // On an installed engine the voice is fetched first, which takes a moment.
         if (voice.installed && !voice.voicesOnDisk.has(wanted)) voice.fetching = wanted
         return new Promise((resolve) => setTimeout(() => {
@@ -1589,7 +1589,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
           height: m?.height ?? 512,
           steps: m?.model === 'qwen-image-2.1-turbo' ? 6 : (m?.steps ?? 4),
           guidance: m?.model === 'qwen-image-2.1-turbo' ? null : (m?.guidance ?? null),
-          output: '/tmp/lu-e2e/images/mlx-e2e.png',
+          output: '/tmp/pny-e2e/images/mlx-e2e.png',
         }
         if (!opts.mlx?.imageGenerateWaits) return Promise.resolve(made)
         // A generation that is under way until Cancel ends it, the way the
@@ -1609,13 +1609,13 @@ export function tauriMockInit(opts: TauriMockOptions) {
         // Recorded, so a spec can say that Windows never asks for it.
         record('__E2E_MLX_CALLS__', { cmd })
         return Promise.resolve({
-          dir: '/tmp/lu-e2e/loras',
+          dir: '/tmp/pny-e2e/loras',
           loras: w.__E2E_MLX_LORAS__.map((l) => ({ name: l.name, sizeBytes: l.sizeBytes ?? 150_000_000, keys: l.keys ?? 'peft', alpha: l.alpha ?? 'none' })),
         })
       }
       case 'mlx_loras_open_folder':
         record('__E2E_MLX_CALLS__', { cmd })
-        return Promise.resolve({ ok: true, dir: '/tmp/lu-e2e/loras' })
+        return Promise.resolve({ ok: true, dir: '/tmp/pny-e2e/loras' })
       case 'mlx_lora_delete': {
         const w = window as unknown as { __E2E_MLX_LORAS__?: Array<{ name: string }> }
         record('__E2E_MLX_CALLS__', { cmd, name: m?.name })
@@ -1656,9 +1656,9 @@ export function tauriMockInit(opts: TauriMockOptions) {
           mlxVersion: mlx.videoEngineInstalled ? '0.4.0' : null,
           ltx2MlxInstalled: mlx.ltx2EngineInstalled,
           ltx2MlxVersion: mlx.ltx2EngineInstalled ? '0.16.2' : null,
-          pythonBin: '/tmp/lu-e2e/venv/bin/python',
-          modelsRoot: '/tmp/lu-e2e/mlx-video',
-          outputsRoot: '/tmp/lu-e2e/videos',
+          pythonBin: '/tmp/pny-e2e/venv/bin/python',
+          modelsRoot: '/tmp/pny-e2e/mlx-video',
+          outputsRoot: '/tmp/pny-e2e/videos',
           // Motion Control's LoRA installs through the same slot under its own
           // id (`motion::ID` in video.rs), and is no model of the catalogue.
           installedModels: [...mlx.videos].filter((id) => id !== 'ltx-2.3-motion-control'),
@@ -1746,35 +1746,35 @@ export function tauriMockInit(opts: TauriMockOptions) {
         return Promise.resolve({ ok: true, id: m?.id })
       case 'video_generate':
         record('__E2E_MLX_CALLS__', { cmd, id: m?.id, prompt: m?.prompt, seconds: m?.seconds, fps: m?.fps, init_image: m?.init_image, negative_prompt: m?.negative_prompt, loras: m?.loras, width: m?.width, height: m?.height, steps: m?.steps, audio: m?.audio, motion_video: m?.motion_video })
-        return Promise.resolve({ ok: true, jobId: 'e2e-vid', pid: 4242, output: '/tmp/lu-e2e/videos/e2e-vid.mp4' })
+        return Promise.resolve({ ok: true, jobId: 'e2e-vid', pid: 4242, output: '/tmp/pny-e2e/videos/e2e-vid.mp4' })
       case 'mlx_upscale': {
         // Enhance Image on a Mac: SeedVR2 on the second engine enlarges the
         // staged picture (commands/mlx.rs mlx_upscale). Never a ComfyUI graph.
         record('__E2E_MLX_CALLS__', { cmd, image: m?.image, scale: m?.scale, seed: m?.seed, run: m?.run })
         const factor = Number(m?.scale ?? 2)
-        return Promise.resolve({ image_base64: opts.mlx?.imageBase64 ?? TINY_PNG, width: 512 * factor, height: 512 * factor, steps: 1, output: '/tmp/lu-e2e/images/enhance-e2e.png' })
+        return Promise.resolve({ image_base64: opts.mlx?.imageBase64 ?? TINY_PNG, width: 512 * factor, height: 512 * factor, steps: 1, output: '/tmp/pny-e2e/images/enhance-e2e.png' })
       }
       case 'mlx_cutout':
         // Remove Background on a Mac: macOS Vision cuts the staged image out
         // (commands/mlx_cutout.rs). Never a ComfyUI graph.
         record('__E2E_MLX_CALLS__', { cmd, image: m?.image })
-        return Promise.resolve({ image_base64: opts.mlx?.imageBase64 ?? TINY_PNG, width: 512, height: 512, output: '/tmp/lu-e2e/images/cutout-e2e.png' })
+        return Promise.resolve({ image_base64: opts.mlx?.imageBase64 ?? TINY_PNG, width: 512, height: 512, output: '/tmp/pny-e2e/images/cutout-e2e.png' })
       case 'video_stage_start_image': {
         // As in Rust: the bytes land on disk and the answer is their path.
         // A small picture keeps its bytes in the record, so a spec can read
         // what was staged (a painted mask, C76).
         const data = String(m?.data ?? '')
         record('__E2E_MLX_CALLS__', { cmd, bytes: data.length, ...(data.length < 200_000 ? { data } : {}) })
-        return Promise.resolve({ path: '/tmp/lu-e2e/videos/start-images/e2e-start.png' })
+        return Promise.resolve({ path: '/tmp/pny-e2e/videos/start-images/e2e-start.png' })
       }
       case 'video_stage_motion_video':
         // Motion Control on a Mac: the clip lands on disk the same way.
         record('__E2E_MLX_CALLS__', { cmd, bytes: String(m?.data ?? '').length })
-        return Promise.resolve({ path: '/tmp/lu-e2e/videos/motion-videos/e2e-motion.mp4' })
+        return Promise.resolve({ path: '/tmp/pny-e2e/videos/motion-videos/e2e-motion.mp4' })
       case 'video_stage_voice':
         // The voice of a Talking Character run, as the start image above.
         record('__E2E_MLX_CALLS__', { cmd, bytes: String(m?.data ?? '').length })
-        return Promise.resolve({ path: '/tmp/lu-e2e/videos/voices/e2e-voice.wav' })
+        return Promise.resolve({ path: '/tmp/pny-e2e/videos/voices/e2e-voice.wav' })
       case 'video_progress':
         // Completes on the first poll — specs assert the wiring, not patience.
         return Promise.resolve({ running: false, status: 'complete', logs: ['done'], error: null })
@@ -1789,7 +1789,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
           engineInstalled: mlx.music, engineVersion: mlx.music ? '1.5.0' : null,
           engineCommit: 'ca1e85fe9430179831e6bc6be790c332190a3866',
           installed: mlx.music, running: !!musicRun && musicRun.polls < (opts.mlx?.musicPolls ?? 1) && !musicRun.cancelled,
-          outputsRoot: '/tmp/lu-e2e/music',
+          outputsRoot: '/tmp/pny-e2e/music',
           model: {
             id: 'acestep-v15-turbo', name: 'ACE-Step 1.5 Turbo', repo: 'ACE-Step/Ace-Step1.5', sizeGB: 10.1, minRamGB: 48, unfiltered: false,
             description: 'Songs with vocals or instrumentals from a style prompt and your lyrics, up to four minutes. Runs on Apple Silicon through MLX. The download is the official ACE-Step 1.5 release with its song-writing language model.',
@@ -1821,7 +1821,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
         const job = `e2e-music-${++musicRuns}`
         musicRun = { job, polls: 0, cancelled: false }
         const seed = typeof m?.seed === 'number' && m.seed >= 0 ? m.seed : 777
-        return Promise.resolve({ ok: true, jobId: job, pid: 4343, output: `/tmp/lu-e2e/music/music-${job}.wav`, seconds: m?.seconds ?? 120, seed, steps: 8 })
+        return Promise.resolve({ ok: true, jobId: job, pid: 4343, output: `/tmp/pny-e2e/music/music-${job}.wav`, seconds: m?.seconds ?? 120, seed, steps: 8 })
       }
       case 'mlx_music_progress': {
         if (!musicRun) return Promise.resolve({ job: null, status: 'idle', phase: '', detail: '', percent: 0, step: 0, steps: 0, error: null, output: null, logs: [], running: false })
@@ -1859,7 +1859,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
         // The file the Rust side names by kind (mlx_train.rs `trained_file`, 3.0.9 P8).
         const file = `${m?.kind === 'style' ? 'style' : 'char'}_${String(m?.trigger)}_zimage.safetensors`
         trainRun = { job: 'e2e-train-1', polls: 0, cancelled: false, trigger: String(m?.trigger), steps, file }
-        return Promise.resolve({ ok: true, jobId: trainRun.job, pid: 4545, base: 'z-image-turbo-4bit', photos, epochs: steps / photos, steps, output: `/tmp/lu-e2e/loras/${file}` })
+        return Promise.resolve({ ok: true, jobId: trainRun.job, pid: 4545, base: 'z-image-turbo-4bit', photos, epochs: steps / photos, steps, output: `/tmp/pny-e2e/loras/${file}` })
       }
       case 'mlx_train_progress': {
         if (!trainRun) return Promise.resolve({ job: null, status: 'idle', phase: '', percent: 0, step: 0, steps: 0, trigger: null, error: null, output: null, logs: [], running: false })
@@ -1877,7 +1877,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
           job: trainRun.job, status, phase: done ? '' : 'Training', percent: done ? 100 : 40,
           step: done ? trainRun.steps : Math.round(trainRun.steps / 3), steps: trainRun.steps, trigger: trainRun.trigger,
           error: status === 'error' ? opts.mlx?.trainError : status === 'cancelled' ? 'cancelled' : null,
-          output: status === 'complete' ? `/tmp/lu-e2e/loras/${trainRun.file}` : null, logs: [], running: status === 'running',
+          output: status === 'complete' ? `/tmp/pny-e2e/loras/${trainRun.file}` : null, logs: [], running: status === 'running',
         })
       }
       case 'mlx_train_cancel':
@@ -2196,7 +2196,7 @@ export function tauriMockInit(opts: TauriMockOptions) {
       if (listener.event === event) callbacks[listener.handler]?.({ event, id: listener.handler, payload })
     }
   }
-  // A spec raises a backend event the way Rust would (lu-sidecar-gone, N3).
+  // A spec raises a backend event the way Rust would (pny-sidecar-gone, N3).
   w.__E2E_EMIT__ = emit
 
   w.__TAURI_INTERNALS__ = {

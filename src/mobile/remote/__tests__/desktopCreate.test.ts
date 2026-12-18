@@ -207,7 +207,7 @@ describe('through the sealed channel', () => {
     expect(up.id).toMatch(/^upl_[0-9a-f]{32}$/)
     expect(r.desk.create!.uploads[0].bytes).toBe(PNG.length)
 
-    const { job, duplicate } = await createJob(r.channel(), { kind: 'image', prompt: 'a red fox', count: 1, client_request_id: 'lu-phone-1' })
+    const { job, duplicate } = await createJob(r.channel(), { kind: 'image', prompt: 'a red fox', count: 1, client_request_id: 'pny-phone-1' })
     expect(duplicate).toBe(false)
     expect(job.state).toBe('queued')
     let j = job
@@ -228,8 +228,8 @@ describe('through the sealed channel', () => {
 
   it('the same client_request_id gives the same job (200), no second one', async () => {
     const r = await rig()
-    const a = await createJob(r.channel(), { kind: 'image', prompt: 'x', client_request_id: 'lu-phone-same' })
-    const b = await createJob(r.channel(), { kind: 'image', prompt: 'x', client_request_id: 'lu-phone-same' })
+    const a = await createJob(r.channel(), { kind: 'image', prompt: 'x', client_request_id: 'pny-phone-same' })
+    const b = await createJob(r.channel(), { kind: 'image', prompt: 'x', client_request_id: 'pny-phone-same' })
     expect(b.duplicate).toBe(true)
     expect(b.job.id).toBe(a.job.id)
     expect(r.desk.create!.jobs.length).toBe(1)

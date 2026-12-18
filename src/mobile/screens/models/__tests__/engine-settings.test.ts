@@ -44,7 +44,7 @@ vi.mock('../../../../api/engine', () => ({
   }),
   deleteBundledModel: vi.fn(async () => ({ deleted: 1, bytes: 1 })),
 }))
-vi.mock('../../../../api/discover', () => ({ clearDownloadEntry: vi.fn(async () => {}), checkDownloadSpace: vi.fn(async () => null), luEngineDownloadDir: vi.fn(async () => null) }))
+vi.mock('../../../../api/discover', () => ({ clearDownloadEntry: vi.fn(async () => {}), checkDownloadSpace: vi.fn(async () => null), pnyEngineDownloadDir: vi.fn(async () => null) }))
 vi.mock('../parts/device', () => ({ refreshDevice: vi.fn() }))
 vi.mock('../parts/installed', () => ({
   bareName: (leaf: string) => leaf.replace(/\.gguf$/i, ''),
@@ -241,7 +241,7 @@ describe('a changed setting takes effect', () => {
 })
 
 describe('the question before a model is deleted (iPhone review, N11)', () => {
-  it('promises a new download only for a file LU has an address for', () => {
+  it('promises a new download only for a file PNY has an address for', () => {
     // A catalogue model, and another packing of one.
     expect(canDownloadAgain('SmolLM2-360M-Instruct-Q4_K_M', {})).toBe(true)
     expect(canDownloadAgain('Qwen3.5-2B-UD-IQ2_XXS', {})).toBe(true)

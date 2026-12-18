@@ -22,7 +22,7 @@ for (const platform of ['windows', 'linux', 'macos']) {
 }
 
 /**
- * T8 hat am 11.09. `apt show locally-uncensored` auf Ubuntu 22.04 und 26.04
+ * T8 hat am 11.09. `apt show pny-assistant` auf Ubuntu 22.04 und 26.04
  * gelesen und im ganzen Kopf gezaehlt: GPU 0 Treffer, VRAM 0, RAM 0, GB 0,
  * CPU 0. Zur Hardware stand genau ein Satzteil da, "Local inference requires
  * compatible hardware and downloaded models", also kein Mass, an dem jemand

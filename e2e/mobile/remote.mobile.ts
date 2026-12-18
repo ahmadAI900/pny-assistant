@@ -24,7 +24,7 @@ const ADDRESS = '192.168.1.20:11435'
 const BASE = `http://${ADDRESS}`
 const CODE = '482913'
 
-const SHOTS = process.env.LU_REMOTE_SHOTS
+const SHOTS = process.env.PNY_REMOTE_SHOTS
 
 async function shot(page: Page, name: string): Promise<void> {
   if (!SHOTS) return
@@ -50,7 +50,7 @@ async function bridge(page: Page, desk: FakeDesktop, base: string = BASE): Promi
     if (state.down) return route.abort('connectionrefused')
     const cors = {
       'access-control-allow-origin': '*',
-      'access-control-expose-headers': 'x-lu-refreshed-token, x-lu-remote-memory-revoked',
+      'access-control-expose-headers': 'x-pny-refreshed-token, x-pny-remote-memory-revoked',
     }
     if (state.foreign) return route.fulfill({ status: 200, contentType: 'text/html', body: '<html>router</html>', headers: cors })
     const headers: Record<string, string> = {}
@@ -64,7 +64,7 @@ async function bridge(page: Page, desk: FakeDesktop, base: string = BASE): Promi
         body: request.postData() ?? undefined,
       })
       const out: Record<string, string> = { ...cors, 'content-type': answer.headers.get('content-type') ?? 'text/plain' }
-      for (const name of ['x-lu-refreshed-token', 'x-lu-remote-memory-revoked']) {
+      for (const name of ['x-pny-refreshed-token', 'x-pny-remote-memory-revoked']) {
         const value = answer.headers.get(name)
         if (value) out[name] = value
       }
@@ -96,7 +96,7 @@ interface DeviceBridge {
  */
 async function deviceBridge(context: BrowserContext, desk: FakeDesktop): Promise<DeviceBridge> {
   const state: DeviceBridge = { secrets: new Map(), requests: [] }
-  // With a bridge the app probes the network at the cloud of LU: answered here, nothing leaves the machine.
+  // With a bridge the app probes the network at the cloud of PNY: answered here, nothing leaves the machine.
   await context.route(CLOUD_PROBE, (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '' }))
   await context.exposeFunction('__e2eSecret', (op: string, account: string, value?: string): string | null => {
     if (op === 'set') state.secrets.set(account, String(value ?? ''))
@@ -115,8 +115,8 @@ async function deviceBridge(context: BrowserContext, desk: FakeDesktop): Promise
       return {
         status: answer.status,
         body: answer.status === 204 ? '' : await answer.text(),
-        refreshedToken: answer.headers.get('x-lu-refreshed-token'),
-        memoryRevoked: answer.headers.get('x-lu-remote-memory-revoked') === '1',
+        refreshedToken: answer.headers.get('x-pny-refreshed-token'),
+        memoryRevoked: answer.headers.get('x-pny-remote-memory-revoked') === '1',
       }
     },
   )
@@ -174,11 +174,11 @@ async function withCamera(page: Page, text: string): Promise<void> {
   await page.addInitScript((qr) => {
     class FakeDetector {
       async detect(): Promise<Array<{ rawValue: string }>> {
-        const shown = (window as unknown as { __luQr?: string }).__luQr
+        const shown = (window as unknown as { __pnyQr?: string }).__pnyQr
         return shown ? [{ rawValue: shown }] : []
       }
     }
-    ;(window as unknown as { __luQr?: string }).__luQr = qr
+    ;(window as unknown as { __pnyQr?: string }).__pnyQr = qr
     Object.defineProperty(window, 'BarcodeDetector', { value: FakeDetector, configurable: true })
     const media = {
       getUserMedia: async () => {
@@ -314,7 +314,7 @@ test.describe('remote desktop', () => {
     await backHome(page)
     await expect(page.getByTestId('m-remote-screen')).toHaveAttribute('data-m-status', 'connected')
     await expect(page.getByTestId('m-remote-connected')).toContainText(`Connected to ${ADDRESS}`)
-    await expect(page.getByTestId('m-remote-connected')).toContainText('Wi-Fi, desktop LU 3.0.5')
+    await expect(page.getByTestId('m-remote-connected')).toContainText('Wi-Fi, desktop PNY 3.0.5')
     await expect(page.getByTestId('m-remote-chats').locator('.m-row-title')).toHaveText(['What is the capital of France?'])
     expect(await measureLayout(page)).toEqual({ overflow: [], small: [], pageScrolls: false })
     await shot(page, 'r1-connected')
@@ -364,11 +364,11 @@ test.describe('remote desktop', () => {
     await expect(page.getByTestId('m-remote-home-needs-code')).toContainText(`Your desktop at ${ADDRESS} answered`)
     await shot(page, 'r1-needs-code')
 
-    // A router answers at the address, not LU.
+    // A router answers at the address, not PNY.
     net.foreign = true
     await page.getByTestId('m-remote-home-enter-code').tap()
     await page.getByTestId('m-remote-connect-submit').tap()
-    await expect(page.locator('.m-field-error')).toContainText('it is not LU Remote Access')
+    await expect(page.locator('.m-field-error')).toContainText('it is not PNY Remote Access')
   })
 
   test('a wrong code is said under the code field, three of them lock the form for the time the desktop names', async ({ page }) => {
@@ -707,9 +707,9 @@ test.describe('remote desktop', () => {
     await bridge(page, desk)
     // Two desktops were paired earlier; none is set up now.
     await page.addInitScript(() => {
-      if (localStorage.getItem('lu-mobile-remote-desktops')) return
+      if (localStorage.getItem('pny-mobile-remote-desktops')) return
       localStorage.setItem(
-        'lu-mobile-remote-desktops',
+        'pny-mobile-remote-desktops',
         JSON.stringify([
           { baseUrl: 'http://192.168.1.20:11435', lastConnectedAt: Date.now() - 3_600_000 },
           { baseUrl: 'https://quiet-river-1234.trycloudflare.com', lastConnectedAt: Date.now() - 86_400_000 },
@@ -741,11 +741,11 @@ test.describe('remote desktop', () => {
     await withoutScanner(page)
     await bridge(page, desk)
     await openShell(page)
-    // The system hands the app a link, the way a tap on lu://remote... does.
+    // The system hands the app a link, the way a tap on pny://remote... does.
     const taken = await page.evaluate(async (link) => {
       const { receiveDeepLink } = (await import(/* @vite-ignore */ `${location.origin}/src/mobile/nav/deeplink.ts`)) as { receiveDeepLink: (url: string) => boolean }
       return receiveDeepLink(link)
-    }, `lu://remote?url=${encodeURIComponent(`${BASE}/mobile`)}&code=${CODE}`)
+    }, `pny://remote?url=${encodeURIComponent(`${BASE}/mobile`)}&code=${CODE}`)
     expect(taken).toBe(true)
     await expect(page.getByTestId('m-link-offer-kind')).toHaveAttribute('data-kind', 'remote')
     await page.getByTestId('m-link-offer-continue').tap()
@@ -794,7 +794,7 @@ test.describe('remote desktop', () => {
   test('a scanned picture that carries a code pairs nothing by itself: address and code are shown, "Connect" decides', async ({ page }) => {
     const errors = watchErrors(page)
     // Review N4: a sticker with an address and a code. The QR code of the desktop never has the code.
-    await withCamera(page, `lu://remote?url=${encodeURIComponent(`${BASE}/mobile`)}&code=${CODE}`)
+    await withCamera(page, `pny://remote?url=${encodeURIComponent(`${BASE}/mobile`)}&code=${CODE}`)
     await bridge(page, desk)
     await openHome(page)
     await page.getByTestId('m-remote-scan').tap()
@@ -813,12 +813,12 @@ test.describe('remote desktop', () => {
     expect(errors()).toEqual([])
   })
 
-  test('scanning: a code that is not from LU is said, a missing camera and a missing scanner lead to typing', async ({ page }) => {
+  test('scanning: a code that is not from PNY is said, a missing camera and a missing scanner lead to typing', async ({ page }) => {
     await withCamera(page, 'WIFI:S:guests;T:WPA;P:secret;;')
     await bridge(page, desk)
     await openShell(page, { route: '/remote/scan' })
     await expect(page.getByTestId('m-remote-scan-phase')).toHaveAttribute('data-m-phase', 'live')
-    await expect(page.getByTestId('m-toast-remote-scan-foreign')).toContainText('not a code from LU Remote Access')
+    await expect(page.getByTestId('m-toast-remote-scan-foreign')).toContainText('not a code from PNY Remote Access')
     expect(await measureLayout(page)).toEqual({ overflow: [], small: [], pageScrolls: false })
     await shot(page, 'r3-live')
     // The camera goes on looking, and the way to typing is always there.
@@ -833,12 +833,12 @@ test.describe('remote desktop', () => {
       })
     })
     await page.getByTestId('m-remote-connect-scan').tap()
-    await expect(page.getByTestId('m-remote-scan-denied')).toContainText('LU needs the camera to scan the code.')
+    await expect(page.getByTestId('m-remote-scan-denied')).toContainText('PNY needs the camera to scan the code.')
     expect(await measureLayout(page)).toEqual({ overflow: [], small: [], pageScrolls: false })
     await shot(page, 'r3-denied')
     // No native layer in a browser: the button says what to do instead of doing nothing.
     await page.getByTestId('m-remote-scan-settings').tap()
-    await expect(page.getByTestId('m-toast-remote-scan-settings')).toContainText('allow the camera for LU')
+    await expect(page.getByTestId('m-toast-remote-scan-settings')).toContainText('allow the camera for PNY')
     await page.getByTestId('m-remote-scan-close').tap()
     await expect(page.getByTestId('m-remote-scan-screen')).toHaveCount(0)
   })
@@ -847,7 +847,7 @@ test.describe('remote desktop', () => {
     await withoutScanner(page)
     await bridge(page, desk)
     await openShell(page, { route: '/remote/scan' })
-    await expect(page.getByTestId('m-remote-scan-none')).toContainText('This phone cannot scan codes inside LU')
+    await expect(page.getByTestId('m-remote-scan-none')).toContainText('This phone cannot scan codes inside PNY')
     await shot(page, 'r3-none')
     await page.getByTestId('m-remote-scan-enter').tap()
     await expect(page.getByTestId('m-remote-connect-screen')).toBeVisible()
@@ -965,7 +965,7 @@ test.describe('remote desktop', () => {
       await page.addInitScript(() => {
         if (localStorage.getItem('__e2e_seeded')) return
         localStorage.setItem('__e2e_seeded', '1')
-        localStorage.setItem('lu-mobile-remote-desktops', JSON.stringify([{ baseUrl: 'http://192.168.1.30:11435', lastConnectedAt: 1, name: 'Office PC' }]))
+        localStorage.setItem('pny-mobile-remote-desktops', JSON.stringify([{ baseUrl: 'http://192.168.1.30:11435', lastConnectedAt: 1, name: 'Office PC' }]))
       })
       await openShell(page, { fontScale: 200 })
       await page.evaluate(async () => {
@@ -1058,8 +1058,8 @@ test.describe('remote desktop', () => {
     await expect(page.getByTestId('m-remote-chat-answer')).toHaveAttribute('data-m-state', 'done')
 
     // One entry, under the name the native layer uses, bound to the address. Every call went through Rust.
-    expect([...device.secrets.keys()]).toEqual(['lu-remote-token'])
-    const stored = JSON.parse(device.secrets.get('lu-remote-token') ?? '{}') as { baseUrl?: string; token?: string }
+    expect([...device.secrets.keys()]).toEqual(['pny-remote-token'])
+    const stored = JSON.parse(device.secrets.get('pny-remote-token') ?? '{}') as { baseUrl?: string; token?: string }
     expect(stored.baseUrl).toBe(BASE)
     expect(stored.token).toBeTruthy()
     expect(device.requests).toContain('POST /remote-api/auth')
@@ -1070,8 +1070,8 @@ test.describe('remote desktop', () => {
       const { idbStorage } = await import(/* @vite-ignore */ `${location.origin}/src/lib/idbStorage.ts`)
       const { getRemoteClientStore } = await import(/* @vite-ignore */ `${location.origin}/src/mobile/remote/remoteClientStore.ts`)
       await getRemoteClientStore().flush()
-      const old = await idbStorage.getItem('lu-mobile-remote-token')
-      const state = String((await idbStorage.getItem('lu-mobile-remote')) ?? '')
+      const old = await idbStorage.getItem('pny-mobile-remote-token')
+      const state = String((await idbStorage.getItem('pny-mobile-remote')) ?? '')
       const local = Object.keys(localStorage).map((key) => localStorage.getItem(key) ?? '').join('\n')
       return { old, inState: state.includes(token), inLocal: local.includes(token), hasState: state.includes('remember me') }
     }, stored.token ?? '')
@@ -1356,7 +1356,7 @@ test.describe('resilience', () => {
     let reachable = false
     let probes = 0
     // The probe of the developer server asks the app's own origin (resilience/useOnline.ts).
-    await page.route('**/LU-monogram.svg?t=*', (route) => {
+    await page.route('**/PNY-monogram.svg?t=*', (route) => {
       probes += 1
       return reachable ? route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg"/>' }) : route.abort('internetdisconnected')
     })
@@ -1411,8 +1411,8 @@ test.describe('resilience', () => {
     const errors = watchErrors(page)
     await page.clock.install()
     await openShell(page)
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:storage-quota-exceeded', { detail: { key: 'chat-conversations' } })))
-    await expect(page.getByTestId('m-toast-storage-full')).toContainText('LU is running out of space for chats.')
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:storage-quota-exceeded', { detail: { key: 'chat-conversations' } })))
+    await expect(page.getByTestId('m-toast-storage-full')).toContainText('PNY is running out of space for chats.')
 
     const health = '/src/lib/storage-health.ts'
     await page.evaluate(async (file) => {
@@ -1451,7 +1451,7 @@ test.describe('resilience', () => {
     await page.addInitScript(() => {
       const started = Date.now() - 120_000
       localStorage.setItem(
-        'lu-pending-cloud-jobs',
+        'pny-pending-cloud-jobs',
         JSON.stringify([
           { id: 'job-1', kind: 'image', op: 'generate', model: 'm', prompt: 'p', startedAt: started, deadlineAt: started + 3_600_000, landing: 'gallery' },
           { id: 'job-2', kind: 'video', op: 'generate', model: 'm', prompt: 'p', startedAt: started, deadlineAt: started + 3_600_000, landing: 'gallery' },
@@ -1466,7 +1466,7 @@ test.describe('resilience', () => {
     await expect(page.getByTestId('m-create-gallery-screen')).toBeVisible()
   })
 
-  test('an answer that was cut when the phone closed LU is said once, with the way to the chat', async ({ page }) => {
+  test('an answer that was cut when the phone closed PNY is said once, with the way to the chat', async ({ page }) => {
     const errors = watchErrors(page)
     await openShell(page, { route: '/dev/ui' })
     await expect(page.getByTestId('m-app-resume')).toHaveCount(0)
@@ -1492,7 +1492,7 @@ test.describe('resilience', () => {
       })
     })
     const notice = page.getByTestId('m-app-resume')
-    await expect(notice).toContainText('LU was closed while answering')
+    await expect(notice).toContainText('PNY was closed while answering')
     await expect(notice).toContainText('The answer is saved up to that point.')
     // No chat is on the screen: nothing to mix it up with, the chat is not named.
     await expect(notice).not.toContainText('another chat')
@@ -1506,7 +1506,7 @@ test.describe('resilience', () => {
     await expect(page.locator('.m-page:not([data-m-hidden])')).toHaveAttribute('data-route', '/chat/:id')
     await expect(notice).toHaveCount(0)
     // Said once: it does not come back after a restart.
-    expect(await page.evaluate(() => localStorage.getItem('lu-mobile-resume-seen'))).toBe('["a1"]')
+    expect(await page.evaluate(() => localStorage.getItem('pny-mobile-resume-seen'))).toBe('["a1"]')
     expect(errors()).toEqual([])
   })
 
@@ -1577,8 +1577,8 @@ test.describe('resilience', () => {
     })
     const fatal = page.getByTestId('m-fatal-screen')
     // The app was running: the screen says so, and not that it could not start. One title, not two.
-    await expect(fatal).toContainText('LU ran into a problem.')
-    await expect(fatal).not.toContainText('LU could not start.')
+    await expect(fatal).toContainText('PNY ran into a problem.')
+    await expect(fatal).not.toContainText('PNY could not start.')
     await expect(fatal.locator('h1, h2, h3')).toHaveCount(1)
     await expect(page.getByTestId('m-fatal-safe')).toContainText('Nothing was deleted')
     expect(await measureLayout(page)).toEqual({ overflow: [], small: [], pageScrolls: false })
@@ -1587,9 +1587,9 @@ test.describe('resilience', () => {
     await page.getByTestId('m-fatal-copy').tap()
     await expect(page.getByTestId('m-fatal-copy-result')).toHaveAttribute('data-m-copied', 'yes')
     const report = await page.evaluate(() => navigator.clipboard.readText())
-    expect(report).toContain('LU error report')
+    expect(report).toContain('PNY error report')
     expect(report).toContain('Screen: /remote/chat/:id')
-    expect(report).toContain('LU diagnostics')
+    expect(report).toContain('PNY diagnostics')
     // The report holds figures, never what was written in a chat.
     expect(report).not.toContain('before the crash')
     expect(report).not.toContain('Hello from the desktop model.')

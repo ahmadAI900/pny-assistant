@@ -14,23 +14,23 @@ const read = (path: string) => readFileSync(resolve(ROOT, path), 'utf8')
 
 describe('M4: a store build needs the address of the report service', () => {
   for (const preset of ['play', 'appstore']) {
-    it(`${preset} without VITE_LU_REPORT_URL is refused`, () => {
-      const problems = storeBuildProblems({ VITE_LU_STORE_PRESET: preset })
+    it(`${preset} without VITE_PNY_REPORT_URL is refused`, () => {
+      const problems = storeBuildProblems({ VITE_PNY_STORE_PRESET: preset })
       expect(problems).toHaveLength(1)
-      expect(problems[0]).toContain('VITE_LU_REPORT_URL is not set')
-      expect(() => assertStoreBuild({ VITE_LU_STORE_PRESET: preset })).toThrow(/This build is refused/)
+      expect(problems[0]).toContain('VITE_PNY_REPORT_URL is not set')
+      expect(() => assertStoreBuild({ VITE_PNY_STORE_PRESET: preset })).toThrow(/This build is refused/)
     })
     it(`${preset} with an address that is not https is refused`, () => {
-      expect(storeBuildProblems({ VITE_LU_STORE_PRESET: preset, VITE_LU_REPORT_URL: 'http://lu-labs.ai/api/reports' })).toHaveLength(1)
-      expect(storeBuildProblems({ VITE_LU_STORE_PRESET: preset, VITE_LU_REPORT_URL: '   ' })).toHaveLength(1)
+      expect(storeBuildProblems({ VITE_PNY_STORE_PRESET: preset, VITE_PNY_REPORT_URL: 'http://lu-labs.ai/api/reports' })).toHaveLength(1)
+      expect(storeBuildProblems({ VITE_PNY_STORE_PRESET: preset, VITE_PNY_REPORT_URL: '   ' })).toHaveLength(1)
     })
     it(`${preset} with an https address is built`, () => {
-      expect(storeBuildProblems({ VITE_LU_STORE_PRESET: preset, VITE_LU_REPORT_URL: 'https://lu-labs.ai/api/reports' })).toEqual([])
+      expect(storeBuildProblems({ VITE_PNY_STORE_PRESET: preset, VITE_PNY_REPORT_URL: 'https://lu-labs.ai/api/reports' })).toEqual([])
     })
   }
 
   it('the open build and a build without any preset (desktop, tests) are not asked', () => {
-    expect(storeBuildProblems({ VITE_LU_STORE_PRESET: 'open' })).toEqual([])
+    expect(storeBuildProblems({ VITE_PNY_STORE_PRESET: 'open' })).toEqual([])
     expect(storeBuildProblems({})).toEqual([])
     expect(() => assertStoreBuild({})).not.toThrow()
   })
@@ -47,17 +47,17 @@ describe('M5: a release build names its preset', () => {
   it('no preset is refused when the build asks for one', () => {
     const problems = storeBuildProblems({}, { requirePreset: true })
     expect(problems).toHaveLength(1)
-    expect(problems[0]).toContain('VITE_LU_STORE_PRESET is not set')
-    expect(storeBuildProblems({ VITE_LU_STORE_PRESET: '  ' }, { requirePreset: true })).toHaveLength(1)
+    expect(problems[0]).toContain('VITE_PNY_STORE_PRESET is not set')
+    expect(storeBuildProblems({ VITE_PNY_STORE_PRESET: '  ' }, { requirePreset: true })).toHaveLength(1)
   })
 
   it('a preset the app does not know is refused, it would have become "open" silently', () => {
-    expect(storeBuildProblems({ VITE_LU_STORE_PRESET: 'playstore' })[0]).toContain('Known presets')
-    expect(storeBuildProblems({ VITE_LU_STORE_PRESET: 'Play' })).toHaveLength(1)
+    expect(storeBuildProblems({ VITE_PNY_STORE_PRESET: 'playstore' })[0]).toContain('Known presets')
+    expect(storeBuildProblems({ VITE_PNY_STORE_PRESET: 'Play' })).toHaveLength(1)
   })
 
   it('an explicit open is a choice and is built', () => {
-    expect(storeBuildProblems({ VITE_LU_STORE_PRESET: 'open' }, { requirePreset: true })).toEqual([])
+    expect(storeBuildProblems({ VITE_PNY_STORE_PRESET: 'open' }, { requirePreset: true })).toEqual([])
   })
 
   it('both release scripts refuse a release without the preset, before anything is built', () => {
@@ -68,22 +68,22 @@ describe('M5: a release build names its preset', () => {
       expect(check, script).toBeLessThan(text.indexOf('npx tauri'))
     }
     const check = read('scripts/mobile/store-bau-pruefen.sh')
-    expect(check).toContain('VITE_LU_STORE_PRESET')
-    expect(check).toContain('VITE_LU_REPORT_URL')
+    expect(check).toContain('VITE_PNY_STORE_PRESET')
+    expect(check).toContain('VITE_PNY_REPORT_URL')
     expect(check).toMatch(/exit 2/)
   })
 })
 
 describe('a build for a phone carries the mobile shell', () => {
   for (const platform of ['android', 'ios']) {
-    it(`${platform} without VITE_LU_BUILD_TARGET=mobile is refused`, () => {
+    it(`${platform} without VITE_PNY_BUILD_TARGET=mobile is refused`, () => {
       expect(storeBuildProblems({ TAURI_ENV_PLATFORM: platform })).toHaveLength(1)
-      expect(storeBuildProblems({ TAURI_ENV_PLATFORM: platform })[0]).toContain('VITE_LU_BUILD_TARGET is not set')
-      expect(storeBuildProblems({ TAURI_ENV_PLATFORM: platform, VITE_LU_BUILD_TARGET: 'desktop' })).toHaveLength(1)
+      expect(storeBuildProblems({ TAURI_ENV_PLATFORM: platform })[0]).toContain('VITE_PNY_BUILD_TARGET is not set')
+      expect(storeBuildProblems({ TAURI_ENV_PLATFORM: platform, VITE_PNY_BUILD_TARGET: 'desktop' })).toHaveLength(1)
       expect(() => assertStoreBuild({ TAURI_ENV_PLATFORM: platform })).toThrow(/This build is refused/)
     })
     it(`${platform} with it is built`, () => {
-      expect(storeBuildProblems({ TAURI_ENV_PLATFORM: platform, VITE_LU_BUILD_TARGET: 'mobile' })).toEqual([])
+      expect(storeBuildProblems({ TAURI_ENV_PLATFORM: platform, VITE_PNY_BUILD_TARGET: 'mobile' })).toEqual([])
     })
   }
 

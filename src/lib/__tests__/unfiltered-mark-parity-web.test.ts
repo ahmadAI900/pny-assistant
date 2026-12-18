@@ -16,7 +16,7 @@
  * Without a web checkout next to this one the guard is skipped and says so.
  * A checkout from before the second mark existed is skipped the same way.
  *
- * Run: LU_WEB_REPO=/path/to/web npx vitest run src/lib/__tests__/unfiltered-mark-parity-web.test.ts
+ * Run: PNY_WEB_REPO=/path/to/web npx vitest run src/lib/__tests__/unfiltered-mark-parity-web.test.ts
  */
 import { describe, it, expect } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'

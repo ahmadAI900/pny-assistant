@@ -70,7 +70,7 @@ const fetchMock = vi.fn()
 
 beforeEach(() => {
   __resetReportsForTests()
-  vi.stubEnv('VITE_LU_REPORT_URL', ENDPOINT)
+  vi.stubEnv('VITE_PNY_REPORT_URL', ENDPOINT)
   vi.stubGlobal('fetch', fetchMock)
   fetchMock.mockReset()
   fetchMock.mockImplementation(async (_url: string, init: RequestInit) => new Response('{"ok":true}', { status: serverAnswer(init) }))

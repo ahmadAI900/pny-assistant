@@ -2,14 +2,14 @@
  * @vitest-environment jsdom
  *
  * A16, Windows counter-check 02.09. (A15-4a): the LU Engine panel read the
- * engine status once, on mount. Kill lu-llama-server with the section standing
+ * engine status once, on mount. Kill pny-llama-server with the section standing
  * open and the line kept saying "Engine running · Port: 8127" through all
  * sixteen samples the counter-check took over thirty seconds. Folding the
  * section and unfolding it corrected it, because that mounted the panel again
  * and asked again, which is exactly the wrong thing to have to know.
  *
  * The panel follows the engine now: Rust's watch reaps the dead handle and
- * emits `lu-sidecar-gone`, and this is the belt behind it, a three second poll
+ * emits `pny-sidecar-gone`, and this is the belt behind it, a three second poll
  * for the case where the event never lands.
  *
  * Run: npx vitest run src/components/settings/__tests__/engine-status-follows-a-dead-sidecar.test.ts
@@ -63,7 +63,7 @@ async function panelWithARunningEngine() {
   expect(screen.getByTestId('builtin-engine-port').textContent).toContain('8127')
 }
 
-/** What `taskkill /F /IM lu-llama-server.exe` leaves behind. */
+/** What `taskkill /F /IM pny-llama-server.exe` leaves behind. */
 function theEngineIsKilledFromOutside() {
   bundledEngineStatus.mockResolvedValue(DEAD)
 }

@@ -104,11 +104,11 @@ describe('Add a LoRA from a link', () => {
   })
 
   it('a warning turns the button into Download anyway', async () => {
-    io.resolve.mockResolvedValueOnce({ ok: true, info: { ...INFO, family: null, baseModelRaw: 'Krea 2', warnings: ['LU does not know the base model "Krea 2".'] } })
+    io.resolve.mockResolvedValueOnce({ ok: true, info: { ...INFO, family: null, baseModelRaw: 'Krea 2', warnings: ['PNY does not know the base model "Krea 2".'] } })
     render(createElement(LoraLinkPanel, { installed: [] }))
     paste('https://civitai.com/models/1')
     expect(await screen.findByRole('button', { name: /Download anyway/ })).toBeTruthy()
-    expect(screen.getByTestId('lora-link-info').textContent).toContain('Krea 2 (unknown to LU)')
+    expect(screen.getByTestId('lora-link-info').textContent).toContain('Krea 2 (unknown to PNY)')
   })
 
   it('a file of the same name in the folder is never overwritten', async () => {

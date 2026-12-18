@@ -52,8 +52,8 @@ function provider(refusals: number, err: () => Error) {
   } as never
 }
 
-const limit = () => new ProviderError('Too many requests for this model, try again in 8 s.', 'lu-cloud', 'rate_limit', 429)
-const wallet = () => new ProviderError('Out of credits.', 'lu-cloud', 'credits_exhausted', 429)
+const limit = () => new ProviderError('Too many requests for this model, try again in 8 s.', 'pny-cloud', 'rate_limit', 429)
+const wallet = () => new ProviderError('Out of credits.', 'pny-cloud', 'credits_exhausted', 429)
 
 type Msg = DecayMessage & { content: string }
 function run(steps: number): Msg[] {
@@ -70,7 +70,7 @@ function run(steps: number): Msg[] {
 
 function seed(): string {
   useChatStore.setState({ conversations: [], activeConversationId: null })
-  const convId = useChatStore.getState().createConversation('lu-cloud::sim', '')
+  const convId = useChatStore.getState().createConversation('pny-cloud::sim', '')
   useChatStore.getState().addMessage(convId, { id: 'u1', role: 'user', content: 'fix the login', timestamp: 1 })
   useChatStore.getState().addMessage(convId, { id: 'a1', role: 'assistant', content: '', timestamp: 2 })
   return convId
@@ -88,13 +88,13 @@ beforeEach(() => {
 describe('A103: a summary call refused for the request limit', () => {
   it('runCompactSummary names it a throttle, an empty wallet not', async () => {
     vi.mocked(getProviderForModel).mockImplementation(() => provider(1, limit))
-    const r = await runCompactSummary({ turns: [{ role: 'user', content: 'x'.repeat(4000) }], activeModel: 'lu-cloud::sim' })
+    const r = await runCompactSummary({ turns: [{ role: 'user', content: 'x'.repeat(4000) }], activeModel: 'pny-cloud::sim' })
     expect(r.ok).toBe(false)
     expect(r.throttled).toBe(true)
 
     calls = 0
     vi.mocked(getProviderForModel).mockImplementation(() => provider(1, wallet))
-    const w = await runCompactSummary({ turns: [{ role: 'user', content: 'x'.repeat(4000) }], activeModel: 'lu-cloud::sim' })
+    const w = await runCompactSummary({ turns: [{ role: 'user', content: 'x'.repeat(4000) }], activeModel: 'pny-cloud::sim' })
     expect(w.ok).toBe(false)
     expect(w.throttled).toBeUndefined()
   })
@@ -104,7 +104,7 @@ describe('A103: a summary call refused for the request limit', () => {
     vi.mocked(getProviderForModel).mockImplementation(() => provider(2, limit))
     const state = newRunCompactState()
     let messages = run(30)
-    const args = { budgetTokens: 16384, modelWindow: 32768, activeModel: 'lu-cloud::sim', convId, state }
+    const args = { budgetTokens: 16384, modelWindow: 32768, activeModel: 'pny-cloud::sim', convId, state }
     expect((await compactRunMidway({ ...args, messages })).compacted).toBe(false)
     messages = [...messages, ...run(5).slice(2)]
     expect((await compactRunMidway({ ...args, messages })).compacted).toBe(false)
@@ -121,7 +121,7 @@ describe('A103: a summary call refused for the request limit', () => {
     vi.mocked(getProviderForModel).mockImplementation(() => provider(1000, limit))
     const state = newRunCompactState()
     let messages = run(30)
-    const args = { budgetTokens: 16384, modelWindow: 32768, activeModel: 'lu-cloud::sim', convId, state }
+    const args = { budgetTokens: 16384, modelWindow: 32768, activeModel: 'pny-cloud::sim', convId, state }
     for (let i = 0; i < MAX_RUN_THROTTLED + MAX_RUN_FAILURES; i++) {
       await compactRunMidway({ ...args, messages })
       messages = [...messages, ...run(5).slice(2)]
@@ -135,7 +135,7 @@ describe('A103: a summary call refused for the request limit', () => {
     const convId = seed()
     vi.mocked(getProviderForModel).mockImplementation(() => provider(1000, wallet))
     const state = newRunCompactState()
-    await compactRunMidway({ budgetTokens: 16384, modelWindow: 32768, activeModel: 'lu-cloud::sim', convId, state, messages: run(30) })
+    await compactRunMidway({ budgetTokens: 16384, modelWindow: 32768, activeModel: 'pny-cloud::sim', convId, state, messages: run(30) })
     expect(state.failures).toBe(1)
     expect(warnings(convId)).toHaveLength(1)
   })

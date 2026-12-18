@@ -1,6 +1,6 @@
 /**
  * A140: with every Agent Permission on Auto, the agent asked before every web
- * page it opened in the LU browser.
+ * page it opened in the PNY browser.
  *
  * The card is not the permission level: 'web' is on Auto and browser_open is
  * judged by it as 'auto'. It is the gate for web addresses the model put

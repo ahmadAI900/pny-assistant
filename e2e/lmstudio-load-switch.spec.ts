@@ -21,8 +21,8 @@ import { seedOnboardingDone } from './support/cloud-mock'
  * "Cancelling" until the app has unloaded what arrived
  * (src/lib/lmstudio-ended-loads.ts). No LM Studio runs here.
  *
- * Run: LU_E2E_PORT=5402 npx playwright test e2e/lmstudio-load-switch.spec.ts
- * Pictures: add LU_E2E_SHOT_DIR=/path/to/folder
+ * Run: PNY_E2E_PORT=5402 npx playwright test e2e/lmstudio-load-switch.spec.ts
+ * Pictures: add PNY_E2E_SHOT_DIR=/path/to/folder
  */
 
 const FIRST = 'first-model-7b'
@@ -31,7 +31,7 @@ const THIRD = 'third-model-4b'
 
 type LmStudio = Pick<TauriMockOptions, 'lmStudioLoaded' | 'lmStudioHoldLoads' | 'lmStudioLoadRefusal' | 'lmStudioKeepsLoaded' | 'lmStudioFinishesLoadsAfterMs' | 'lmStudioUnloadTakesMs' | 'lmStudioUnloadEndsLoads'>
 
-const SHOTS = process.env.LU_E2E_SHOT_DIR
+const SHOTS = process.env.PNY_E2E_SHOT_DIR
 const shot = async (page: Page, name: string) => {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}.png` })
 }
@@ -48,7 +48,7 @@ async function boot(page: Page, lmStudio: LmStudio) {
   await seedOnboardingDone(page)
   await page.addInitScript(() => {
     window.localStorage.setItem(
-      'lu-providers',
+      'pny-providers',
       JSON.stringify({
         state: {
           hideBackendSelector: true,
@@ -56,7 +56,7 @@ async function boot(page: Page, lmStudio: LmStudio) {
             ollama: { id: 'ollama', name: 'Ollama', enabled: false, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true },
             openai: { id: 'openai', name: 'LM Studio', enabled: true, baseUrl: 'http://localhost:1234/v1', apiKey: '', isLocal: true, managed: false },
             anthropic: { id: 'anthropic', name: 'Anthropic', enabled: false, baseUrl: 'https://api.anthropic.com', apiKey: '', isLocal: false },
-            'lu-cloud': { id: 'lu-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
+            'pny-cloud': { id: 'pny-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
           },
         },
         version: 1,

@@ -88,13 +88,13 @@ Stand: `ios.mjs` ist im Simulator iOS 26.5 gebaut und gemessen (iPhone SE 3 und 
 | `rotate` | `user_rotation` | WebDriverAgent `orientation` | `env(safe-area-inset-*)` bleibt nach dem Drehen auf den Werten des Hochformats (Befund aus dem Bauweg, betrifft die App, nicht den Treiber). |
 | `setFontScale(x)` | freier Faktor | naechste der zwoelf Stufen von Dynamic Type: 1.0 `large`, 1.3 `extra-extra-extra-large` (1,35), 2.0 `accessibility-large` (1,94) | Wirkt nur auf Schriften, die an `-apple-system-body` und Verwandten haengen. `rem` und Pixel bleiben gleich. `snapshotSettings().fontScale` nennt den Faktor der Stufe, nicht den gewuenschten. |
 | `setDark` | `cmd uimode night` | `simctl ui appearance` | keine |
-| `network(false)` | WLAN und Mobilfunk aus | Ersatz: Der Inspector faengt jede Anfrage der Seite ab und laesst sie scheitern. `navigator.onLine` meldet `false`, die Ereignisse `offline` und `online` werden ausgeloest. Der Zustand uebersteht ein Neuladen. | Der Simulator hat keinen Netzschalter. Der Ersatz wirkt NUR auf Anfragen aus der WebView. Anfragen der Rust-Seite, WebSockets und Hintergrund-Downloads laufen weiter. `navigator.onLine` ist ueberschrieben, nicht echt. Naht fuer den Rest: Der Treiber ruft `window.__LU_TEST__.netz(bool)`, falls die App es anbietet. Adressen auf dem Geraet selbst bleiben frei, mit `{lokalFrei: false}` auch die nicht. |
+| `network(false)` | WLAN und Mobilfunk aus | Ersatz: Der Inspector faengt jede Anfrage der Seite ab und laesst sie scheitern. `navigator.onLine` meldet `false`, die Ereignisse `offline` und `online` werden ausgeloest. Der Zustand uebersteht ein Neuladen. | Der Simulator hat keinen Netzschalter. Der Ersatz wirkt NUR auf Anfragen aus der WebView. Anfragen der Rust-Seite, WebSockets und Hintergrund-Downloads laufen weiter. `navigator.onLine` ist ueberschrieben, nicht echt. Naht fuer den Rest: Der Treiber ruft `window.__PNY_TEST__.netz(bool)`, falls die App es anbietet. Adressen auf dem Geraet selbst bleiben frei, mit `{lokalFrei: false}` auch die nicht. |
 | `kill` | `am force-stop` | `simctl terminate` | keine |
 | `launch` | `am start` | `simctl launch` | keine |
 | `clearData` | `pm clear` | App sichern, deinstallieren, wieder einspielen | Eintraege im Schluesselbund ueberleben das, wie auf dem Geraet. |
 | `installApk` / `installApp` | `adb install -r` | `simctl install` einer `.app` fuer den Simulator, auch aus `.ipa` oder `.zip` | Nur Simulator-Bauten. Ein Paket fuer das echte Geraet laeuft im Simulator nicht. |
 | `pushFile(lokal, ziel)` | beliebiger Pfad | `fotos`, `dateien[/name]` (Dateien-App), `app/<pfad>` (Daten-Container) | Jeder andere Pfad: Fehler `nicht-unterstuetzt`. iOS hat kein `/sdcard`. |
-| `lowMemory` | `am send-trim-memory` mit Stufe | Naht: `window.__LU_TEST__.speicherWarnung()` in der App, oder ein JS-Aufruf in `IOS_LOWMEM_JS` | Von aussen geht es nicht: `notifyutil -p UISimulatedMemoryWarningNotification` kommt nicht an. Ohne Naht: Fehler `nicht-unterstuetzt`. iOS kennt keine Stufen. |
+| `lowMemory` | `am send-trim-memory` mit Stufe | Naht: `window.__PNY_TEST__.speicherWarnung()` in der App, oder ein JS-Aufruf in `IOS_LOWMEM_JS` | Von aussen geht es nicht: `notifyutil -p UISimulatedMemoryWarningNotification` kommt nicht an. Ohne Naht: Fehler `nicht-unterstuetzt`. iOS kennt keine Stufen. |
 | `backgroundKill` | Home, dann `am kill` | Home, dann `simctl terminate` | Speicherdruck des Systems laesst sich nicht herstellen. Der Prozess endet aber genauso ohne Vorwarnung. |
 | `openUrl` | `am start -a VIEW` | `simctl openurl`, der Dialog "In ... oeffnen?" wird bestaetigt, wenn er kommt | Befund aus dem Bauweg: Bei beendeter App kommt der Deeplink in einer Tauri-App nicht an. Das ist ein Fehler der App-Seite, der Treiber liefert die Adresse ab. |
 | `background`, `activate` | Home-Taste, `am start` | Home-Taste, `mobile: activateApp` | Im Hintergrund haelt iOS die App nach wenigen Sekunden an. Der Inspector antwortet dann nicht, bis sie wieder vorn ist. |
@@ -113,8 +113,8 @@ Nur im Pruefbau, nie im Store-Paket (siehe `TESTIDS.md`, Abschnitt Testhaken):
 
 | Naht | Wozu |
 |---|---|
-| `window.__LU_TEST__.speicherWarnung()` | Loest im Simulator die echte Speicherwarnung aus (`didReceiveMemoryWarning`). Vorlage: `fixture/ios-testbett/plugin`. |
-| `window.__LU_TEST__.netz(bool)` | Schaltet die Rust-Seite und die Hintergrund-Downloads offline, weil der Ersatz von `network` nur die WebView erreicht. |
+| `window.__PNY_TEST__.speicherWarnung()` | Loest im Simulator die echte Speicherwarnung aus (`didReceiveMemoryWarning`). Vorlage: `fixture/ios-testbett/plugin`. |
+| `window.__PNY_TEST__.netz(bool)` | Schaltet die Rust-Seite und die Hintergrund-Downloads offline, weil der Ersatz von `network` nur die WebView erreicht. |
 | Zurueck-Geste | Die App muss sie anbieten, sonst hat `back()` nichts, was es ausloesen kann. |
 
 ## Der dritte Treiber: vorschau

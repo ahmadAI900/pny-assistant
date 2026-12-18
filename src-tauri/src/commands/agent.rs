@@ -14,7 +14,7 @@ fn agent_workspace_root() -> PathBuf {
     crate::os_paths::agent_workspace_root()
 }
 
-/// Per-chat workspace directory. Each LU chat / Remote chat / Codex chat
+/// Per-chat workspace directory. Each PNY chat / Remote chat / Codex chat
 /// gets its own isolated subfolder so writes from one agent don't clobber
 /// another's files. If `chat_id` is None (legacy callers, CLI, etc.),
 /// we fall back to `agent-workspace/default/` so nobody pollutes the
@@ -204,7 +204,7 @@ mod path_tests {
     #[test]
     fn workspace_override_wins() {
         let state = AppState::new();
-        let target = std::env::temp_dir().join("lu-test-remote-workspace");
+        let target = std::env::temp_dir().join("pny-test-remote-workspace");
         // Insert override under the magic remote key.
         state
             .chat_workspace_overrides
@@ -220,7 +220,7 @@ mod path_tests {
     #[test]
     fn workspace_override_clear_falls_back_to_default() {
         let state = AppState::new();
-        let target = std::env::temp_dir().join("lu-test-remote-workspace-2");
+        let target = std::env::temp_dir().join("pny-test-remote-workspace-2");
         state
             .chat_workspace_overrides
             .lock()
@@ -249,7 +249,7 @@ mod path_tests {
     #[test]
     fn resolve_relative_uses_override_subfolder() {
         let state = AppState::new();
-        let target = std::env::temp_dir().join("lu-test-remote-resolve-relative");
+        let target = std::env::temp_dir().join("pny-test-remote-resolve-relative");
         state
             .chat_workspace_overrides
             .lock()
@@ -268,7 +268,7 @@ mod path_tests {
     #[test]
     fn resolve_absolute_inside_override_is_allowed_outside_is_rejected() {
         let state = AppState::new();
-        let target = std::env::temp_dir().join("lu-test-remote-jail");
+        let target = std::env::temp_dir().join("pny-test-remote-jail");
         state
             .chat_workspace_overrides
             .lock()
@@ -555,7 +555,7 @@ pub async fn execute_code(
     #[allow(non_snake_case)] chatId: Option<String>,
     #[allow(non_snake_case)] workingDirectory: Option<String>,
     #[allow(non_snake_case)] callId: Option<String>,
-    // 314: with LU's approval guard on (agent_approval.rs), the code runs only
+    // 314: with PNY's approval guard on (agent_approval.rs), the code runs only
     // with an approval Rust issued for exactly this code and chat.
     #[allow(non_snake_case)] approvalId: Option<String>,
 ) -> Result<serde_json::Value, String> {
@@ -586,7 +586,7 @@ pub async fn execute_code(
 /// commands/whisper.rs is the same problem and used to carry its own unfixed
 /// copy of this code.
 fn write_private_script(code: &str) -> Result<(tempfile::TempDir, PathBuf), String> {
-    crate::private_tmp::write_private_temp("lu-agent-code-", "agent-code.py", code.as_bytes())
+    crate::private_tmp::write_private_temp("pny-agent-code-", "agent-code.py", code.as_bytes())
 }
 
 #[allow(non_snake_case)]
@@ -926,7 +926,7 @@ fn format_bytes(bytes: u64) -> String {
 /// ── Why these two no longer share a directory with every other copy ────────
 ///
 /// `lists_only_directory_names_sorted` used the FIXED path
-/// `<temp>/lu-test-agent-workspace-listing`, and it began by deleting it. Every
+/// `<temp>/pny-test-agent-workspace-listing`, and it began by deleting it. Every
 /// concurrent copy of this test binary used the same one, so one copy's
 /// `remove_dir_all` ran between another's `create_dir_all` and its `read_dir`.
 /// Measured on 01.09.2026 under the apparatus the finding was raised in — the
@@ -999,7 +999,7 @@ mod script_file_tests {
         assert_ne!(dir_a.path(), dir_b.path(), "two runs shared a directory");
         // No timestamp, no pid: nothing a second process can compute.
         let name = dir_a.path().file_name().unwrap().to_string_lossy().to_string();
-        let suffix = name.trim_start_matches("lu-agent-code-");
+        let suffix = name.trim_start_matches("pny-agent-code-");
         assert!(suffix.len() >= 6, "name is too short to be unguessable: {name}");
         assert!(
             !suffix.chars().all(|c| c.is_ascii_digit()),

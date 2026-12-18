@@ -133,7 +133,7 @@ export class Standstill {
         message:
           `Standstill: the last ${this.idle} steps changed nothing on the screen.${why} ` +
           'Do not repeat them. Try a different way: use read_tree and act on the control by its number ("element"), use the keyboard instead of the mouse, or bring another window to the front with focus_window. ' +
-          `If nothing works, stop and tell the user what is in the way. LU pauses the task after ${STANDSTILL_PAUSE_AT} steps without effect.`,
+          `If nothing works, stop and tell the user what is in the way. PNY pauses the task after ${STANDSTILL_PAUSE_AT} steps without effect.`,
       }
     }
     return { kind: 'ok' }

@@ -1,7 +1,7 @@
 /**
  * A17: one line above the remote pages that says how the phone reaches the
  * computer: on Wi-Fi, over the internet, reconnecting, or not reachable
- * (asleep or LU closed). Reconnecting runs by itself (remote/reconnect.ts);
+ * (asleep or PNY closed). Reconnecting runs by itself (remote/reconnect.ts);
  * "Try now" only skips the wait.
  */
 import { LINE_TEXT, connectionLine, useReconnect } from '../../../remote/reconnect'

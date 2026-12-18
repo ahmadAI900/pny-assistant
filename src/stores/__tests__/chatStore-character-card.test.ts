@@ -37,7 +37,7 @@ describe('a chat with a character card persona', () => {
 
   it('switches the greeting, and refuses once the user has answered', () => {
     const store = useChatStore.getState()
-    const id = store.createConversation('m', mira.systemPrompt, 'lu', { persona: mira })
+    const id = store.createConversation('m', mira.systemPrompt, 'pny', { persona: mira })
     const greetingId = conv(id).messages[0].id
     store.selectGreeting(id, greetingId, 2)
     expect(conv(id).messages[0].content).toBe('A gull screams outside.')

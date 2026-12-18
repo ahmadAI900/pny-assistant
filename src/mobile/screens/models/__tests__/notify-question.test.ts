@@ -32,7 +32,7 @@ vi.mock('../parts/adapters/downloads', () => ({
   },
 }))
 vi.mock('../../../../api/discover', () => ({
-  luEngineDownloadDir: async () => '/models',
+  pnyEngineDownloadDir: async () => '/models',
   checkDownloadSpace: async () => ({ ok: true, freeBytes: 64e9, neededBytes: 0 }),
 }))
 vi.mock('../parts/download-state', async (orig) => ({ ...(await orig<typeof import('../parts/download-state')>()), spaceShortfall: () => null }))
@@ -211,11 +211,11 @@ describe('the switch on the storage page', () => {
 })
 
 describe('native code', () => {
-  const PLUGIN = resolve(__dirname, '../../../../../src-tauri/plugins/lu-native')
+  const PLUGIN = resolve(__dirname, '../../../../../src-tauri/plugins/pny-native')
   const read = (path: string) => readFileSync(resolve(PLUGIN, path), 'utf8')
 
   it('Android: the command asks the rule, notes the question before it is put, and can be asked for the state alone', () => {
-    const plugin = read('android/src/main/java/com/purpledoubled/lunative/LuNativePlugin.kt')
+    const plugin = read('android/src/main/java/com/purpledoubled/pnynative/PnyNativePlugin.kt')
     const command = plugin.slice(plugin.indexOf('fun requestNotificationPermission'), plugin.indexOf('fun notificationPermissionResult'))
     expect(command).toContain('NotifyRule.step(')
     expect(command).toContain('args.ask')
@@ -224,9 +224,9 @@ describe('native code', () => {
     expect(read('src/commands.rs')).toContain('"ask": ask.unwrap_or(true)')
   })
 
-  it('iOS: LU posts no notification, so nothing is needed and nothing is asked', () => {
-    const sources = ['Downloads.swift', 'LuNativePlugin.swift', 'Extras.swift'].map((f) => read(`ios/Sources/${f}`)).join('\n')
+  it('iOS: PNY posts no notification, so nothing is needed and nothing is asked', () => {
+    const sources = ['Downloads.swift', 'PnyNativePlugin.swift', 'Extras.swift'].map((f) => read(`ios/Sources/${f}`)).join('\n')
     expect(sources).not.toMatch(/UNUserNotificationCenter|UNMutableNotificationContent|requestAuthorization/)
-    expect(read('ios/Sources/LuNativePlugin.swift')).toContain('"needed": false')
+    expect(read('ios/Sources/PnyNativePlugin.swift')).toContain('"needed": false')
   })
 })

@@ -28,9 +28,9 @@ import {
 } from '../compact-call'
 import { useModelStore } from '../../stores/modelStore'
 
-const ABL = 'lu-cloud::direct/abliterated-large-v2'
-const FLASH = `lu-cloud::${CLOUD_SUMMARISER_ID}`
-const GLM = 'lu-cloud::zai-org/GLM-5.3'
+const ABL = 'pny-cloud::direct/abliterated-large-v2'
+const FLASH = `pny-cloud::${CLOUD_SUMMARISER_ID}`
+const GLM = 'pny-cloud::zai-org/GLM-5.3'
 
 const ROWS: SummariserRow[] = [
   { name: ABL, thinkMode: 'always', effortLevels: [], unrestricted: true },
@@ -58,8 +58,8 @@ function route(plan: Record<string, Answer>) {
       chatStream: async function* (_m: string, _msgs: unknown, o: { maxTokens: number; thinking?: boolean }) {
         seen.push({ model: name, maxTokens: o.maxTokens, thinking: o.thinking })
         const a = plan[name] ?? 'ok'
-        if (a === 'error') throw new ProviderError('upstream failed', 'lu-cloud', 'network', 502)
-        if (a === 'throttled') throw new ProviderError('Too many requests', 'lu-cloud', 'rate_limit', 429)
+        if (a === 'error') throw new ProviderError('upstream failed', 'pny-cloud', 'network', 502)
+        if (a === 'throttled') throw new ProviderError('Too many requests', 'pny-cloud', 'rate_limit', 429)
         if (a === 'empty') { yield { content: '', done: false }; yield { content: '', done: true, finishReason: 'length' }; return }
         if (a === 'cut') { yield { content: RECORD.slice(0, RECORD.length - 6), done: false }; yield { content: '', done: true, finishReason: 'length' }; return }
         yield { content: RECORD, done: false }

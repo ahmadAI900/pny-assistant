@@ -1,5 +1,5 @@
 /**
- * When the small LU mark above the composer shows.
+ * When the small PNY mark above the composer shows.
  *
  * The run status line stands at the end of the transcript. Whoever scrolls up
  * while the model works loses sight of it, and with it the one sign that the

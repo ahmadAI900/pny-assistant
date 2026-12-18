@@ -300,7 +300,7 @@ export async function routeCloud(page: Page, scenario: CloudScenario): Promise<v
             {
               id: 'meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo',
               object: 'model',
-              owned_by: 'lu-labs',
+              owned_by: 'pny-labs',
               name: 'Llama 3.1 8B Turbo',
               context_length: 131072,
               max_output_length: 8192,
@@ -310,7 +310,7 @@ export async function routeCloud(page: Page, scenario: CloudScenario): Promise<v
             {
               id: 'Qwen/Qwen3-30B-A3B',
               object: 'model',
-              owned_by: 'lu-labs',
+              owned_by: 'pny-labs',
               name: 'Qwen3 30B A3B',
               context_length: 40960,
               max_output_length: 8192,
@@ -330,7 +330,7 @@ export async function routeCloud(page: Page, scenario: CloudScenario): Promise<v
               // only ever exercise the toggle case.
               id: 'zai-org/GLM-5.3-Flash',
               object: 'model',
-              owned_by: 'lu-labs',
+              owned_by: 'pny-labs',
               name: 'GLM 5.3 Flash',
               context_length: 1048576,
               max_output_length: 8192,
@@ -430,7 +430,7 @@ export async function seedOnboardingDone(page: Page): Promise<void> {
     // Same key and shape zustand's persist writes for useReleaseNotesStore
     // (no `version` option there, so the envelope version is 0).
     window.localStorage.setItem(
-      'lu_release_notes',
+      'pny_release_notes',
       JSON.stringify({ state: { lastNotesVersion: version }, version: 0 }),
     )
   }, APP_VERSION)

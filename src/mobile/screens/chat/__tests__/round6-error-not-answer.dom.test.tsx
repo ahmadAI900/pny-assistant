@@ -38,7 +38,7 @@ afterEach(cleanup)
 describe('G8: the sentence is in the box, the answer has no text', () => {
   it('a cloud answer whose stream broke before any text: the box, and no sentence as the answer', () => {
     place.of = 'cloud'
-    show(answer({ content: DISCONNECT_WITHOUT_ANSWER, finishReason: 'disconnect', modelId: 'lu-cloud::small' }))
+    show(answer({ content: DISCONNECT_WITHOUT_ANSWER, finishReason: 'disconnect', modelId: 'pny-cloud::small' }))
     expect(screen.queryByTestId('m-chat-answer')).toBeNull()
     expect(screen.getByTestId('m-chat-error').textContent).toContain(S.errors.networkTitle)
     expect(screen.getByTestId('m-chat-copy').hasAttribute('disabled') || screen.getByTestId('m-chat-copy').getAttribute('aria-disabled') === 'true').toBe(true)

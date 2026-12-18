@@ -30,7 +30,7 @@ describe('Settings update section uses the in-app updater', () => {
     // One use left, and it is the browser fallback outside Tauri. The second
     // one belonged to the installs the updater refused to touch (an AUR
     // install, an AppImage in a folder the user cannot write to, a binary no
-    // package manager claims); there LU now installs itself and the release
+    // package manager claims); there PNY now installs itself and the release
     // page is not an answer anybody needs.
     const uses = updateSection.match(/onClick=\{openReleasePage\}/g) ?? []
     expect(uses).toHaveLength(1)

@@ -66,7 +66,7 @@ const DEUTSCH_MIT_GRUND: Record<string, string> = {
   'lib/create/media-wish.ts': 'Deutsche Medienwuensche, gegen die getippte Saetze gelesen werden (aus dem Web gespiegelt).',
   'lib/create/chat-control.ts': 'Muster, gegen die der Schlusstext eines Modells gelesen wird, auch der deutsche (aus dem Web gespiegelt). Nichts davon wird angezeigt.',
   'lib/explicit-search.ts': 'Deutsche Suchauftraege, gegen die getippte Saetze gelesen werden.',
-  'lib/settings-tool-names.ts': 'Deutsche Wendungen fuer LUs Aussehen, gegen die getippte Saetze gelesen werden (C60). Nichts davon wird angezeigt.',
+  'lib/settings-tool-names.ts': 'Deutsche Wendungen fuer PNYs Aussehen, gegen die getippte Saetze gelesen werden (C60). Nichts davon wird angezeigt.',
   'lib/session-search.ts': 'Deutsche Fuellwoerter, die aus einer getippten Suchanfrage fallen.',
   'lib/voice/unkept-promise.ts': 'Deutsche Ankuendigungen eines Modells (\u201eIch suche\u2026\u201c), gegen die seine gesprochene Antwort gelesen wird (3.1.4). Nichts davon wird angezeigt.',
   'lib/unfinished-announcement.ts': 'Deutsche Ankuendigungen eines Modells (\u201eJetzt erstelle ich\u2026\u201c), gegen die das Ende einer Agentenrunde gelesen wird (A135). Nichts davon wird angezeigt.',

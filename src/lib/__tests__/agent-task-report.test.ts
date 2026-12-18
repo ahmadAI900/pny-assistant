@@ -11,7 +11,7 @@
  *    the beginning") — dieselbe Regel, an der schon die Verdichtungsnotiz
  *    hängt (compaction-system-position.test.ts). Als `role:'tool'` ginge sie
  *    auch nicht: die braucht eine `tool_call_id`, die zu einem WIRKLICH
- *    gestellten Aufruf gehört, sonst brechen openai, anthropic und lu-cloud
+ *    gestellten Aufruf gehört, sonst brechen openai, anthropic und pny-cloud
  *    mit 400/422 ab. Nutzer-Material ist der einzige Kanal, der über alle vier
  *    Anbieter und alle drei Werkzeugschemata (native, template_fix,
  *    hermes_xml) gleich gültig ist.
@@ -191,7 +191,7 @@ describe('appendTaskReport: anhängen nur, wenn es auch sicher ist', () => {
     // Die Form ist die halbe Miete dieses Moduls. `role:'system'` an dieser
     // Stelle weisen strenge Jinja-Vorlagen ab ("System message must be at the
     // beginning"), und eine `tool_call_id`, die zu keinem wirklich gestellten
-    // Aufruf gehört, lässt openai, anthropic und lu-cloud mit 400/422
+    // Aufruf gehört, lässt openai, anthropic und pny-cloud mit 400/422
     // abbrechen. Geprüft wird deshalb der Schlüsselsatz selbst und nicht nur
     // die Rolle: ein mitgeschlepptes Zusatzfeld ist derselbe Fehler.
     const messages: Turn[] = [{ role: 'user', content: 'los' }]

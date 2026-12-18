@@ -6,10 +6,10 @@
 #          <code>     die Baunummer dazu (30007001)
 #          <team>     die Team-ID, mit der es signiert sein muss
 #          <kennung>  die Kennung der App (CFBundleIdentifier)
-# Umgebung: LU_RELEASE_DIST (freiwillig): der Ordner der gebauten Seite, Standard dist.
+# Umgebung: PNY_RELEASE_DIST (freiwillig): der Ordner der gebauten Seite, Standard dist.
 # Ende 0:  alles bestanden. Ende 1: mindestens ein Punkt nicht. Ende 2: falscher Aufruf.
 #
-# Die Grundpruefungen (Schema lu, Berechtigungstexte des Presets appstore,
+# Die Grundpruefungen (Schema pny, Berechtigungstexte des Presets appstore,
 # Privacy Manifest, Metal, Mindest-iOS, keine inspizierbare WebView) machen
 # scripts/mobile/ios/pruefe-paket.sh und pruefe-geraete-paket.sh. Hier kommt dazu, was nur ein Store-Paket braucht:
 # Verteilungs-Signatur des genannten Teams, kein get-task-allow, ein Profil
@@ -46,9 +46,9 @@ plist() { $PB -c "Print :$1" "$APP/Info.plist" 2>/dev/null || echo "(missing)"; 
 BIN="$APP/$(plist CFBundleExecutable)"
 
 echo "== Basic checks of every iOS package (pruefe-paket.sh)"
-if VITE_LU_STORE_PRESET=appstore sh "$WURZEL/scripts/mobile/ios/pruefe-paket.sh" "$APP"; then ok "pruefe-paket.sh passed"; else fail "pruefe-paket.sh found problems, see above"; fi
+if VITE_PNY_STORE_PRESET=appstore sh "$WURZEL/scripts/mobile/ios/pruefe-paket.sh" "$APP"; then ok "pruefe-paket.sh passed"; else fail "pruefe-paket.sh found problems, see above"; fi
 echo "== Checks of a signed device package (pruefe-geraete-paket.sh --signiert)"
-if VITE_LU_STORE_PRESET=appstore sh "$WURZEL/scripts/mobile/ios/pruefe-geraete-paket.sh" "$APP" --signiert; then ok "pruefe-geraete-paket.sh passed"; else fail "pruefe-geraete-paket.sh found problems, see above"; fi
+if VITE_PNY_STORE_PRESET=appstore sh "$WURZEL/scripts/mobile/ios/pruefe-geraete-paket.sh" "$APP" --signiert; then ok "pruefe-geraete-paket.sh passed"; else fail "pruefe-geraete-paket.sh found problems, see above"; fi
 
 echo "== What only a store package needs"
 if [ "$(plist CFBundleIdentifier)" = "$KENNUNG" ]; then ok "bundle id $KENNUNG"; else fail "bundle id is $(plist CFBundleIdentifier), expected $KENNUNG"; fi
@@ -101,7 +101,7 @@ fi
 
 # Ein Probe-Paket (--probe: Platzhalter statt der Meldeadresse) besteht nur als Probe.
 BELEG_PROBE="$(node -e 'try { process.stdout.write(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).probe === true ? "1" : "0") } catch { process.stdout.write("0") }' "$PAKET.bau.json")"
-if [ "${LU_RELEASE_PROBE:-}" = "1" ]; then
+if [ "${PNY_RELEASE_PROBE:-}" = "1" ]; then
   if [ "$BELEG_PROBE" = "1" ]; then ok "the build receipt says probe"; else fail "this is a probe run, but the build receipt of the package does not say probe: the package is not from this run"; fi
 else
   if [ "$BELEG_PROBE" = "1" ]; then fail "this package comes from a probe run (--probe) and must never be published: a probe of a store preset carries a placeholder instead of the report service address"; else ok "not a probe package"; fi
@@ -114,7 +114,7 @@ HEIM_TREFFER="$(strings -a "$BIN" | grep -c -F "${HOME%/}/" || true)"
 if [ "$HEIM_TREFFER" = "0" ]; then ok "no build path of this machine (home folder, user name) in the program"; else fail "$HEIM_TREFFER build path(s) with the home folder of this machine in the program (CFLAGS/CXXFLAGS of the build did not rewrite them)"; fi
 
 echo "== Test hook"
-if "$HIER/pruefe-testhaken.sh" "${LU_RELEASE_DIST:-$WURZEL/dist}" "$BIN"; then :; else FEHLER=$((FEHLER + 1)); fi
+if "$HIER/pruefe-testhaken.sh" "${PNY_RELEASE_DIST:-$WURZEL/dist}" "$BIN"; then :; else FEHLER=$((FEHLER + 1)); fi
 
 # Der lange Produktname steht nicht im Paket (mobile-docs/r19/name-im-programm.md).
 echo "== Product name"

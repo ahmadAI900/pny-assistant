@@ -9,7 +9,7 @@
  *  - the model could not start, with the reason, "Try again" and
  *    "Pick another model"
  *  - "The model was unloaded to free memory." with "Load again"
- *  - "Graphics acceleration is not available. LU is running on the
+ *  - "Graphics acceleration is not available. PNY is running on the
  *    processor, which is slower." with "Details"
  *  - on the engine pages only: the model runs, but not with the chosen
  *    flash attention and cache settings (`tuningNote` of the start), with
@@ -17,11 +17,11 @@
  *
  * It reads the engine state the strand keeps (screens/models/parts/engine.ts)
  * and the failures the logic layer announces when the chat itself loads a
- * model (stores/luEngineSwitchStore.ts, tone "error").
+ * model (stores/pnyEngineSwitchStore.ts, tone "error").
  */
 import { useState, type ReactNode } from 'react'
 import { Cpu, Loader, SlidersHorizontal } from 'lucide-react'
-import { useLuEngineSwitchStore } from '../../stores/luEngineSwitchStore'
+import { usePnyEngineSwitchStore } from '../../stores/pnyEngineSwitchStore'
 import { nav } from '../nav'
 import { loadModel, useEngine, useEngineUi } from '../screens/models/parts/engine'
 import { MODELS_STRINGS as S } from '../strings/models'
@@ -44,7 +44,7 @@ export function EngineNotices({ variant = 'line', only }: EngineNoticesProps) {
   const failure = useEngineUi((s) => s.failure)
   const unloaded = useEngineUi((s) => s.unloaded)
   const tuningNote = useEngineUi((s) => s.tuningNote)
-  const note = useLuEngineSwitchStore((s) => (s.tone === 'error' ? s.note : null))
+  const note = usePnyEngineSwitchStore((s) => (s.tone === 'error' ? s.note : null))
   const [, setTick] = useState(0)
   const box = variant === 'box'
   const t = (part: string) => (box ? `m-settings-engine-notice-${part}` : `m-engine-notice-${part}`)
@@ -52,7 +52,7 @@ export function EngineNotices({ variant = 'line', only }: EngineNoticesProps) {
 
   const pickAnother = () => {
     useEngineUi.getState().setFailure(null)
-    useLuEngineSwitchStore.getState().dismiss()
+    usePnyEngineSwitchStore.getState().dismiss()
     if (box) nav.resetTo('models')
     else nav.openSheet('model')
   }
@@ -121,7 +121,7 @@ export function EngineNotices({ variant = 'line', only }: EngineNoticesProps) {
               <span className="m-btn-long">{S.notices.pickAnother}</span>
               <span className="m-btn-short">{S.notices.pickAnotherShort}</span>
             </Button>
-            <Button compact variant="quiet" testid={t('dismiss')} onPress={() => useLuEngineSwitchStore.getState().dismiss()}>
+            <Button compact variant="quiet" testid={t('dismiss')} onPress={() => usePnyEngineSwitchStore.getState().dismiss()}>
               {S.notices.dismiss}
             </Button>
           </>

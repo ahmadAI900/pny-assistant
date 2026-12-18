@@ -23,19 +23,19 @@ beforeEach(() => {
 
 describe('resolveToolSupport — one precedence for every surface', () => {
   it('a plain hosted model does native tool calling', () => {
-    expect(resolveToolSupport({ name: 'lu-cloud::qwen3-32b' })).toBe('native')
+    expect(resolveToolSupport({ name: 'pny-cloud::qwen3-32b' })).toBe('native')
   })
 
   it('a hosted model the server declares tool-less is out entirely', () => {
     // LU Cloud sets supports_tools:false on its story/roleplay models. Offering
     // them in Code meant a paid round-trip that always ended in a 405.
-    expect(resolveToolSupport({ name: 'lu-cloud::mythomax-13b', supportsTools: false })).toBe('none')
-    expect(canUseTools({ name: 'lu-cloud::mythomax-13b', supportsTools: false })).toBe(false)
+    expect(resolveToolSupport({ name: 'pny-cloud::mythomax-13b', supportsTools: false })).toBe('none')
+    expect(canUseTools({ name: 'pny-cloud::mythomax-13b', supportsTools: false })).toBe(false)
   })
 
   it('a hosted model PROVEN to reject tools is out even without the flag', () => {
-    markToolsUnsupported('lu-cloud::euryale-70b')
-    expect(resolveToolSupport({ name: 'lu-cloud::euryale-70b' })).toBe('none')
+    markToolsUnsupported('pny-cloud::euryale-70b')
+    expect(resolveToolSupport({ name: 'pny-cloud::euryale-70b' })).toBe('none')
   })
 
   // Ollama models are stored BARE (no `provider::` prefix) — that is what
@@ -64,14 +64,14 @@ describe('resolveToolSupport — one precedence for every surface', () => {
 
   it('supportsTools true does not override a proven rejection for cloud', () => {
     // The cache is evidence from a real run; the flag is a claim. Evidence wins.
-    markToolsUnsupported('lu-cloud::some-model')
-    expect(resolveToolSupport({ name: 'lu-cloud::some-model', supportsTools: true })).toBe('none')
+    markToolsUnsupported('pny-cloud::some-model')
+    expect(resolveToolSupport({ name: 'pny-cloud::some-model', supportsTools: true })).toBe('none')
   })
 })
 
 describe('toolStrategyFor — the run gets the shape the UI promised', () => {
   it('sends native for a capable hosted model', () => {
-    expect(toolStrategyFor({ name: 'lu-cloud::qwen3-32b' })).toBe('native')
+    expect(toolStrategyFor({ name: 'pny-cloud::qwen3-32b' })).toBe('native')
   })
 
   it('never sends native for a model that already rejected it', () => {
@@ -96,12 +96,12 @@ describe('toolStrategyFor — the run gets the shape the UI promised', () => {
 // installed copy.
 describe('unrestricted models follow the server, no app update needed', () => {
   const UNRESTRICTED = [
-    'lu-cloud::Sao10K/L3-8B-Lunaris-v1-Turbo',
-    'lu-cloud::Gryphe/MythoMax-L2-13b',
-    'lu-cloud::NousResearch/Hermes-3-Llama-3.1-70B',
-    'lu-cloud::NousResearch/Hermes-3-Llama-3.1-405B',
-    'lu-cloud::Sao10K/L3.1-70B-Euryale-v2.2',
-    'lu-cloud::meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8',
+    'pny-cloud::Sao10K/L3-8B-Lunaris-v1-Turbo',
+    'pny-cloud::Gryphe/MythoMax-L2-13b',
+    'pny-cloud::NousResearch/Hermes-3-Llama-3.1-70B',
+    'pny-cloud::NousResearch/Hermes-3-Llama-3.1-405B',
+    'pny-cloud::Sao10K/L3.1-70B-Euryale-v2.2',
+    'pny-cloud::meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8',
   ]
 
   it('a server-declared yes puts every one of them in Agent and Code', () => {
@@ -146,7 +146,7 @@ describe('G32: a local openai-compatible server that says no tools gets the prom
     // Cloud listings declare true or say nothing; neither may downgrade.
     expect(toolStrategyFor({ name: 'anthropic::claude-sonnet-4-20250514' })).toBe('native')
     expect(toolStrategyFor({ name: 'openai::gpt-4o' })).toBe('native')
-    expect(toolStrategyFor({ name: 'lu-cloud::qwen3-32b', supportsTools: true })).toBe('native')
+    expect(toolStrategyFor({ name: 'pny-cloud::qwen3-32b', supportsTools: true })).toBe('native')
   })
 })
 

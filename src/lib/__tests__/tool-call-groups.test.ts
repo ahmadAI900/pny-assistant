@@ -131,10 +131,10 @@ describe('groupAgentBlocks', () => {
 // REAL persisted R17d sequence (47 rounds of thinking+call pairs, each pair
 // sharing one timestamp, pulled from the app's IndexedDB) proves the grouping
 // itself is correct: ONE band, every interior thought absorbed. The loose
-// chips were the band EXPANDED BY THE HARNESS: __luTools clicks every
+// chips were the band EXPANDED BY THE HARNESS: __pnyTools clicks every
 // "N steps" header once a minute to count the trail and left them open, and
 // ToolCallBand renders `expanded` above `live`. Fixed in the harness
-// (__luTools collapses what it opened); this test pins the app side down.
+// (__pnyTools collapses what it opened); this test pins the app side down.
 describe('G34: the real R17d shape groups into one band', () => {
   function r17dSequence(rounds: number): AgentBlock[] {
     // Exactly the persisted shape: per round one thinking block and one call

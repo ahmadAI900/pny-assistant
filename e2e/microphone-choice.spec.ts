@@ -20,13 +20,13 @@ import { appModules, openNewChat, type AppWindow } from './support/ui'
  * played the same way. Opening a device, and refusing an id that does not
  * exist, is the browser's own doing.
  *
- * A screenshot of each state goes to LU_MIC_PROOF_DIR when that is set.
+ * A screenshot of each state goes to PNY_MIC_PROOF_DIR when that is set.
  */
 test.use({
   launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] },
 })
 
-const proofDir = process.env.LU_MIC_PROOF_DIR
+const proofDir = process.env.PNY_MIC_PROOF_DIR
 
 async function proof(page: Page, name: string) {
   if (proofDir) await page.screenshot({ path: `${proofDir}/${name}.png` })

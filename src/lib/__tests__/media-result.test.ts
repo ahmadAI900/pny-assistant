@@ -24,7 +24,7 @@ describe('media-result — failed generations must not pass as delivered media',
 
   const REAL_SUCCESSES = [
     'Generated image: http://localhost:8188/view?filename=LU_00012_.png&type=output',
-    'Generated video: /comfyui/view?filename=LU_00003_.mp4&type=output',
+    'Generated video: /comfyui/view?filename=PNY_00003_.mp4&type=output',
     'Saved to /view?filename=out.webp&type=output',
   ]
 
@@ -102,7 +102,7 @@ describe('media-result: budget, stop and cancel are not delivered media', () => 
   }
 
   it('passes the real result lines of ComfyUI and of the Mac engines', () => {
-    expect(isMediaFailureResult('Image generated: LU_00012_.png (prompt: "a cat")\nhttp://127.0.0.1:8188/view?filename=LU_00012_.png&subfolder=&type=output')).toBe(false)
+    expect(isMediaFailureResult('Image generated: PNY_00012_.png (prompt: "a cat")\nhttp://127.0.0.1:8188/view?filename=LU_00012_.png&subfolder=&type=output')).toBe(false)
     expect(isMediaFailureResult('Video generated: clip.mp4 (prompt: "a cat")\nfile:///Users/a/Library/clip.mp4')).toBe(false)
     expect(isMediaFailureResult('Image generated: mlx-1.png (prompt: "a cat")\ndata:image/png;base64,iVBOR')).toBe(false)
   })

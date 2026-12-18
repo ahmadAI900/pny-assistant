@@ -52,7 +52,7 @@ mod delete_message_tests {
 
     fn scratch(name: &str) -> std::path::PathBuf {
         let dir = std::env::temp_dir()
-            .join("lu-delete-msg")
+            .join("pny-delete-msg")
             .join(format!("{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
@@ -60,7 +60,7 @@ mod delete_message_tests {
     }
 
     /// The button used to end in a flat "was not found" for a LoRA that lives
-    /// in the user's own folder, which reads like a bug. LU still does not
+    /// in the user's own folder, which reads like a bug. PNY still does not
     /// delete it: the folder is his.
     #[test]
     fn a_file_in_the_users_own_folder_is_named_as_such() {
@@ -109,7 +109,7 @@ mod delete_message_tests {
 /// Discord help-chat 2026-09-02: FramePack F1 and Wan 2.1 both
 /// downloaded through the Get button and appeared in no picker, and moving the
 /// files into a different ComfyUI folder by hand fixed it. That sentence is
-/// this test: the download went where LU guessed, the picker reads what the
+/// this test: the download went where PNY guessed, the picker reads what the
 /// running ComfyUI enumerates, and on his box those were two different trees.
 #[cfg(test)]
 mod model_folder_tests {
@@ -120,7 +120,7 @@ mod model_folder_tests {
 
     fn scratch(name: &str) -> PathBuf {
         let dir = std::env::temp_dir()
-            .join("lu-model-folders")
+            .join("pny-model-folders")
             .join(format!("{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
@@ -373,7 +373,7 @@ mod civitai_auth_tests {
     fn the_key_goes_to_civitai_and_its_mirror_and_nowhere_else() {
         assert!(is_civitai_host("https://civitai.com/api/download/models/12345"));
         assert!(is_civitai_host("https://CIVITAI.COM/api/download/models/1"));
-        // GH #53: the mirror LU offers where .com is blocked.
+        // GH #53: the mirror PNY offers where .com is blocked.
         assert!(is_civitai_host("https://civitai.red/api/download/models/1"));
         assert!(is_civitai_host("https://api.civitai.com/v1/x"));
     }
@@ -721,7 +721,7 @@ pub(crate) fn split_model_ref(name: &str) -> (String, String) {
     }
 }
 
-/// The model subdirs LU downloads into / ComfyUI enumerates from. Delete
+/// The model subdirs PNY downloads into / ComfyUI enumerates from. Delete
 /// searches exactly these — never custom_nodes, never arbitrary paths.
 /// embeddings and style_models joined on 2026-08-30, with the five folders the
 /// R5 re-measure found missing from the inventory. A file the Installed list
@@ -741,7 +741,7 @@ const MODEL_SUBDIRS: &[&str] = &[
 /// Why a file ComfyUI listed is not in the ComfyUI models tree.
 ///
 /// Two different answers, and the difference is the whole point: a file in the
-/// user's own folder is there because he put it there, and LU deleting out of
+/// user's own folder is there because he put it there, and PNY deleting out of
 /// a folder it does not own would be worse than the button not working.
 pub(crate) fn not_ours_to_delete(filename: &str, base: &str, extra_dirs: &[String]) -> String {
     for raw in extra_dirs {
@@ -753,7 +753,7 @@ pub(crate) fn not_ours_to_delete(filename: &str, base: &str, extra_dirs: &[Strin
         for (_, folder) in crate::commands::custom_models::comfy_shaped_subdirs(root) {
             if folder.join(base).is_file() {
                 return format!(
-                    "{} sits in your own model folder ({}). LU does not delete from a folder you keep yourself. Remove the file there and it disappears from this list.",
+                    "{} sits in your own model folder ({}). PNY does not delete from a folder you keep yourself. Remove the file there and it disappears from this list.",
                     filename,
                     folder.display(),
                 );
@@ -763,7 +763,7 @@ pub(crate) fn not_ours_to_delete(filename: &str, base: &str, extra_dirs: &[Strin
     format!("{} was not found in the ComfyUI models folders", filename)
 }
 
-/// Every copy of one ComfyUI model file in the folders LU downloads into and
+/// Every copy of one ComfyUI model file in the folders PNY downloads into and
 /// ComfyUI enumerates from. Delete and Details look a file up the same way,
 /// so the two buttons beside a row can never disagree about which file it is.
 async fn comfy_model_hits(
@@ -817,7 +817,7 @@ async fn comfy_model_hits(
 /// ComfyUI enum entry; we jail-check it and look for the single file match
 /// across the known model subdirs.
 ///
-/// `extraDirs` is the folder the user named under Storage. LU tells
+/// `extraDirs` is the folder the user named under Storage. PNY tells
 /// ComfyUI about the ComfyUI-shaped subfolders in it (GH #122), so ComfyUI now
 /// lists files that are NOT ours to delete. It stays that way on purpose: a
 /// folder the user keeps by hand is his. The button used to end in a flat
@@ -833,7 +833,7 @@ pub async fn delete_comfy_model(
 ) -> Result<serde_json::Value, String> {
     if let Some(remote) = remote_comfy(&state) {
         return Err(format!(
-            "{} is on the ComfyUI machine ({}), and LU cannot delete files there. Remove it from the models folder of ComfyUI on that machine.",
+            "{} is on the ComfyUI machine ({}), and PNY cannot delete files there. Remove it from the models folder of ComfyUI on that machine.",
             filename, remote.host
         ));
     }
@@ -895,7 +895,7 @@ pub async fn comfy_model_info(
 ) -> Result<serde_json::Value, String> {
     if let Some(remote) = remote_comfy(&state) {
         return Err(format!(
-            "{} is on the ComfyUI machine ({}). LU cannot read files there.",
+            "{} is on the ComfyUI machine ({}). PNY cannot read files there.",
             filename, remote.host
         ));
     }
@@ -1142,7 +1142,7 @@ fn models_path_with(
 }
 
 /// A ComfyUI on another machine (GH #143: Ollama and ComfyUI as
-/// services on a LAN box, LU on a Windows PC). Its model folders are on THAT
+/// services on a LAN box, PNY on a Windows PC). Its model folders are on THAT
 /// machine and nothing here can write into them: the folder names it reports
 /// are paths over there, and a ComfyUI install found on this PC is not the one
 /// rendering. Downloads went to one or the other and ended in "Create models
@@ -1179,7 +1179,7 @@ fn remote_models_root() -> PathBuf {
         _ => dirs::download_dir()
             .or_else(dirs::home_dir)
             .unwrap_or_else(std::env::temp_dir)
-            .join("LU ComfyUI models"),
+            .join("PNY ComfyUI models"),
     }
 }
 
@@ -1318,7 +1318,7 @@ mod chat_download_tests {
 /// A27: the directories the header may send a main model file to, for a
 /// download whose folder came from a title. None for any other folder (a
 /// LoRA, a VAE, an upscaler: their search type says what they are) and for
-/// a ComfyUI on another machine, whose files LU does not read back.
+/// a ComfyUI on another machine, whose files PNY does not read back.
 async fn header_folder_dirs(
     state: &State<'_, AppState>,
     comfy_path: &Option<String>,
@@ -1605,7 +1605,7 @@ fn resumed_bytes(resume_offset: u64, status: u16) -> u64 {
 // ── Download speed limit (Discord 2026-09-23) ─────────────
 //
 // "is there a way to limit download speed that this app does whenever it
-// downloads anything?" Every model file LU fetches itself runs through
+// downloads anything?" Every model file PNY fetches itself runs through
 // do_download, so the limit sits there, shared by all downloads at once:
 // two downloads under a 10 MB/s limit get 10 MB/s together, not 20. Ollama
 // pulls and package installs run in other programs and are not limited.
@@ -1643,7 +1643,7 @@ fn throttle_wait(slot: &mut Option<Instant>, limit_bps: u64, bytes: u64, now: In
 
 /// The wait for `bytes` just received on the shared line, for a fetcher
 /// outside `do_download` (the hub weights, the voice and 3D packs): every
-/// model file LU fetches itself counts against the one limit from Settings.
+/// model file PNY fetches itself counts against the one limit from Settings.
 pub(crate) fn shared_throttle_wait(bytes: u64) -> Duration {
     let mut slot = DOWNLOAD_NEXT_SLOT.lock().unwrap_or_else(|p| p.into_inner());
     throttle_wait(&mut slot, DOWNLOAD_LIMIT_BPS.load(Ordering::Relaxed), bytes, Instant::now())
@@ -1834,7 +1834,7 @@ const BUNDLE_SPACE_RESERVE: u64 = 2 * 1024 * 1024 * 1024;
 /// first, then the three numbers it comes from.
 fn bundle_space_message(required: u64, reserved: u64, needed: u64, free: u64) -> String {
     format!(
-        "Not enough free space: {} short. The download is {}, LU keeps {} of the drive free, and the drive has {} free.{} Free up some space and start it again.",
+        "Not enough free space: {} short. The download is {}, PNY keeps {} of the drive free, and the drive has {} free.{} Free up some space and start it again.",
         gib(needed.saturating_sub(free)),
         gib(required),
         gib(BUNDLE_SPACE_RESERVE),
@@ -1867,7 +1867,7 @@ fn gib(bytes: u64) -> String {
 
 /// Is this a CivitAI download URL?
 ///
-/// `civitai.red` is the mirror LU offers for regions where `.com` is blocked
+/// `civitai.red` is the mirror PNY offers for regions where `.com` is blocked
 /// (GH #53), so both count. Parsed with the same URL parser the request itself
 /// goes through, never picked apart by hand: a hand written host split does not
 /// know that a backslash ends the host in a special scheme, so
@@ -2353,7 +2353,7 @@ async fn do_download_once(
 ) -> Result<(), String> {
     let CatalogClaims { expected_bytes, expected_sha256, auth_token } = claims;
 
-    // W69: one writer per file, across computers. In a folder several LUs
+    // W69: one writer per file, across computers. In a folder several PNYs
     // share, the in-memory claim of `claim_download` sees only this app; the
     // lock file beside the download is what the other computers see too.
     // Taken before the first byte is asked for, held until this function
@@ -2693,7 +2693,7 @@ async fn do_download_once(
     Ok(())
 }
 
-// Phone builds register the lu-native variant from download_mobile.rs under
+// Phone builds register the pny-native variant from download_mobile.rs under
 // the same name, and one name can carry only one command macro.
 #[cfg_attr(desktop, tauri::command)]
 #[cfg_attr(mobile, allow(dead_code))]
@@ -2730,7 +2730,7 @@ pub fn pause_download(id: String, state: State<'_, AppState>) -> Result<serde_js
 /// text promised "start it again to resume", the user pressed the button the UI
 /// offered, and the button deleted the 36 GB it was about to resume from. On a
 /// bad line that never converges.
-// Phone builds register the lu-native variant from download_mobile.rs under
+// Phone builds register the pny-native variant from download_mobile.rs under
 // the same name, and one name can carry only one command macro.
 #[cfg_attr(desktop, tauri::command)]
 #[cfg_attr(mobile, allow(dead_code))]
@@ -2878,7 +2878,7 @@ mod image_part_removal_tests {
 /// Refuses to touch a transfer that is still live: "connecting", "downloading"
 /// and "pausing" own their entry, and dropping it under them would leave a
 /// running tokio task writing into a file nothing knows about.
-// Phone builds register the lu-native variant from download_mobile.rs under
+// Phone builds register the pny-native variant from download_mobile.rs under
 // the same name, and one name can carry only one command macro.
 #[cfg_attr(desktop, tauri::command)]
 #[cfg_attr(mobile, allow(dead_code))]
@@ -3069,7 +3069,7 @@ fn orphan_roots(state: &State<'_, AppState>, extra: &[String]) -> Vec<PathBuf> {
 /// Entries the running app is already working on are left out: those are not
 /// orphans, they have a row.
 #[allow(non_snake_case)]
-// Phone builds register the lu-native variant from download_mobile.rs under
+// Phone builds register the pny-native variant from download_mobile.rs under
 // the same name, and one name can carry only one command macro.
 #[cfg_attr(desktop, tauri::command)]
 #[cfg_attr(mobile, allow(dead_code))]
@@ -3178,7 +3178,7 @@ pub fn delete_orphan_download(
 }
 
 #[allow(non_snake_case)]
-// Phone builds register the lu-native variant from download_mobile.rs under
+// Phone builds register the pny-native variant from download_mobile.rs under
 // the same name, and one name can carry only one command macro.
 #[cfg_attr(desktop, tauri::command)]
 #[cfg_attr(mobile, allow(dead_code))]
@@ -3294,7 +3294,7 @@ pub async fn resume_download(
     Ok(serde_json::json!({"status": "resuming", "offset": resume_offset}))
 }
 
-// Phone builds register the lu-native variant from download_mobile.rs under
+// Phone builds register the pny-native variant from download_mobile.rs under
 // the same name, and one name can carry only one command macro.
 #[cfg_attr(desktop, tauri::command)]
 #[cfg_attr(mobile, allow(dead_code))]
@@ -3314,7 +3314,7 @@ pub fn download_progress(state: State<'_, AppState>) -> Result<serde_json::Value
 #[allow(clippy::match_like_matches_macro)]
 pub(crate) fn is_builtin_provider(provider_lower: &str) -> bool {
     match provider_lower {
-        "builtin" | "lu engine" | "built-in engine" | "built in engine" => true,
+        "builtin" | "pny engine" | "built-in engine" | "built in engine" => true,
         _ => false,
     }
 }
@@ -3336,8 +3336,8 @@ pub fn detect_model_path(provider: String) -> Result<serde_json::Value, String> 
     let home = dirs::home_dir().ok_or("Cannot find home directory")?;
 
     // Providers with managed model directories. Checked in order, first
-    // existing path wins. Falls through to LU fallback dir if none match —
-    // that dir is then indexed by LU's own scanner (future work) or the
+    // existing path wins. Falls through to PNY fallback dir if none match —
+    // that dir is then indexed by PNY's own scanner (future work) or the
     // user can point their backend at it manually.
     //
     // Covers the 15 providers in src/api/providers/types.ts — only the ones
@@ -3353,7 +3353,7 @@ pub fn detect_model_path(provider: String) -> Result<serde_json::Value, String> 
         //
         // That answer is given at the top of this function now, before the
         // home lookup, so no arm for those names is left in this match.
-        // Ollama manages its own blob store — treat as a pointer so LU can
+        // Ollama manages its own blob store — treat as a pointer so PNY can
         // later auto-create a Modelfile pointing at the downloaded GGUF.
         "ollama" => vec![
             home.join(".ollama").join("models"),
@@ -3399,7 +3399,7 @@ pub fn detect_model_path(provider: String) -> Result<serde_json::Value, String> 
             home.join("llama.cpp").join("models"),
         ],
         // vLLM, SGLang, TabbyAPI, Aphrodite, TGI: all CLI-run, no conventional
-        // dir. Fall through to LU's fallback.
+        // dir. Fall through to PNY's fallback.
         //
         // Cloud providers (OpenRouter, Groq, Together, DeepSeek, Mistral,
         // OpenAI, Custom) don't use a local model dir at all.
@@ -3412,14 +3412,14 @@ pub fn detect_model_path(provider: String) -> Result<serde_json::Value, String> 
         }
     }
 
-    // No managed dir exists yet for this provider. For the two providers LU
+    // No managed dir exists yet for this provider. For the two providers PNY
     // actively writes downloads into (Ollama, LM Studio), pre-create the
     // conventional path so the first download just works on a fresh box —
     // this is the Plug & Play path. Frontend gating ensures we only ever
     // direct-write into the LM Studio dir; Ollama's path is here purely so
     // legacy callers don't get an Err — see download_model_to_path callers.
     //
-    // The previous `~/locally-uncensored/models` fallback was unreachable
+    // The previous `~/pny-assistant/models` fallback was unreachable
     // by any backend and produced the "downloaded but invisible" bug
     // (Discord, GH disc #35). We remove it: if a
     // user picked a backend with no conventional dir, return an explicit
@@ -3500,7 +3500,7 @@ pub fn lmstudio_dir_in(home: &Path) -> Option<PathBuf> {
 }
 
 #[allow(non_snake_case)]
-// Phone builds register the lu-native variant from download_mobile.rs under
+// Phone builds register the pny-native variant from download_mobile.rs under
 // the same name, and one name can carry only one command macro.
 #[cfg_attr(desktop, tauri::command)]
 #[cfg_attr(mobile, allow(dead_code))]
@@ -4038,7 +4038,7 @@ mod tests {
 
     #[test]
     fn d1_details_read_a_file_in_the_users_own_folder_and_nothing_outside() {
-        let dir = std::env::temp_dir().join(format!("lu-d1-own-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-d1-own-{}", std::process::id()));
         let loras = dir.join("loras");
         fs::create_dir_all(&loras).unwrap();
         fs::write(loras.join("style.safetensors"), b"12345").unwrap();
@@ -4684,7 +4684,7 @@ mod shared_folder_wait_tests {
         assert!(!dest.with_extension("download").exists());
     }
 
-    /// The row tells a second LU on this computer apart from another
+    /// The row tells a second PNY on this computer apart from another
     /// computer, and a writer that went quiet from one that writes.
     #[tokio::test]
     async fn the_waiting_row_says_who_and_when_honestly() {
@@ -4695,7 +4695,7 @@ mod shared_folder_wait_tests {
         let cases = [
             ("another computer, writing", LockNote { beat: now, ..other(64) }, false, None),
             ("another computer, quiet for a minute", LockNote { beat: now - 60, ..other(64) }, false, Some(STALE_LOCK.as_secs() - 60)),
-            ("a second LU on this computer", LockNote { id: machine_id(), pid: std::process::id() + 1, beat: now, ..other(64) }, true, None),
+            ("a second PNY on this computer", LockNote { id: machine_id(), pid: std::process::id() + 1, beat: now, ..other(64) }, true, None),
         ];
         for (what, note, here, takeover) in cases {
             std::fs::write(lock_path(&dest), serde_json::to_vec(&note).unwrap()).unwrap();
@@ -4931,7 +4931,7 @@ mod retry_tests {
         assert!(!dest.with_extension("download").exists(), "and its part is gone too");
     }
 
-    /// 3.1.4, report 314 6e: LU was ended hard in the middle of a download.
+    /// 3.1.4, report 314 6e: PNY was ended hard in the middle of a download.
     /// Its lock stayed beside the part, naming this computer and the dead
     /// process. The next start continues the part at once: no two minutes of
     /// "waiting", no row that says this computer is downloading it.

@@ -6,7 +6,7 @@
  * (`plugin:shell|open`, which starts a program) cannot work on a phone.
  * `window.open`, the fallback behind it, does nothing in a mobile WebView.
  *
- * Now there is one way, the plugin lu-native (`open_external`), reached
+ * Now there is one way, the plugin pny-native (`open_external`), reached
  * through two doors and nothing else:
  *   - src/mobile/platform/open-external.ts, the door of the phone shell,
  *   - src/api/backend.ts openExternal, the door of the shared logic, which
@@ -60,7 +60,7 @@ describe('one opener on the phone', () => {
     expect(windows).toEqual(['mobile/platform/open-external.ts'])
   })
 
-  it('the door of the shell goes to the bridge of lu-native first, and inside the app to nothing else', () => {
+  it('the door of the shell goes to the bridge of pny-native first, and inside the app to nothing else', () => {
     const text = code(join(MOBILE, 'platform', 'open-external.ts'))
     const body = text.slice(text.indexOf('export async function openExternal'), text.indexOf('export async function openSystemSettings'))
     expect(body).toContain('tryBridge((bridge) => bridge.openExternal?.(url))')
@@ -72,7 +72,7 @@ describe('one opener on the phone', () => {
     expect(body).not.toMatch(/backendCall|callNative|invoke\(/)
   })
 
-  it('the door of the shared logic hands a phone to lu-native before the shell plugin is reached', () => {
+  it('the door of the shared logic hands a phone to pny-native before the shell plugin is reached', () => {
     const text = code(join(SRC, 'api', 'backend.ts'))
     const body = text.slice(text.indexOf('export async function openExternal'))
     const fn = body.slice(0, body.indexOf('\n}\n') + 2)
@@ -81,7 +81,7 @@ describe('one opener on the phone', () => {
     expect(phone).toBeGreaterThan(0)
     expect(shell).toBeGreaterThan(phone)
     const branch = fn.slice(phone, fn.indexOf('if (isTauri())'))
-    expect(branch).toContain("await import('../lib/lu-native')")
+    expect(branch).toContain("await import('../lib/pny-native')")
     expect(branch).toContain('await native.openExternal(url)')
     expect(branch).toMatch(/\n\s*return\n/)
     expect(branch).not.toContain('window.open')
@@ -108,7 +108,7 @@ describe('one opener on the phone', () => {
     // goes through openExternal of api/backend (held above) or is the bridge itself.
     const allowed = new Set([
       'api/backend.ts', // the door, held above
-      'lib/lu-native.ts', // the bridge: window.open only outside the app, in a plain browser
+      'lib/pny-native.ts', // the bridge: window.open only outside the app, in a plain browser
     ])
     const found: string[] = []
     for (const dir of ['lib', 'hooks', 'stores', 'api']) {
@@ -119,7 +119,7 @@ describe('one opener on the phone', () => {
       }
     }
     expect(found).toEqual([])
-    const bridge = code(join(SRC, 'lib', 'lu-native.ts'))
+    const bridge = code(join(SRC, 'lib', 'pny-native.ts'))
     const open = bridge.slice(bridge.indexOf('export async function openExternal'))
     const fn = open.slice(0, open.indexOf('\n}\n'))
     expect(fn.indexOf('if (!hasNative())')).toBeLessThan(fn.indexOf('window.open('))
@@ -128,14 +128,14 @@ describe('one opener on the phone', () => {
 
   it('the notice about an old web view opens the Play Store through the same plugin', () => {
     const text = readFileSync(join(ROOT, 'public', 'webview-check.js'), 'utf8')
-    expect(text).toContain("tauri.invoke('plugin:lu-native|open_external', { url: STORE_PAGE })")
+    expect(text).toContain("tauri.invoke('plugin:pny-native|open_external', { url: STORE_PAGE })")
     expect(text).not.toMatch(/invoke\('plugin:shell/)
   })
 
   it('the capability of the phone still carries what the opener needs', () => {
     const capability = JSON.parse(readFileSync(join(ROOT, 'src-tauri', 'capabilities', 'mobile.json'), 'utf8')) as { permissions: string[] }
-    expect(capability.permissions).toContain('lu-native:default')
-    const plugin = readFileSync(join(ROOT, 'src-tauri', 'plugins', 'lu-native', 'permissions', 'default.toml'), 'utf8')
+    expect(capability.permissions).toContain('pny-native:default')
+    const plugin = readFileSync(join(ROOT, 'src-tauri', 'plugins', 'pny-native', 'permissions', 'default.toml'), 'utf8')
     expect(plugin).toContain('"allow-open-external"')
     expect(plugin).toContain('"allow-web-auth"')
   })

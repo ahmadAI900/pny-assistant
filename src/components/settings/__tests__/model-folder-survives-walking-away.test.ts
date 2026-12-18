@@ -53,7 +53,7 @@ vi.mock('../../../api/engine', async () => {
 const { HfDownloadPathSetting } = await import('../SettingsPage')
 const { useSettingsStore } = await import('../../../stores/settingsStore')
 
-const TYPED = 'C:\\lu-e2e-models'
+const TYPED = 'C:\\pny-e2e-models'
 /** Longer than the debounce that used to sit here, so a timer that came back
  *  would fire inside this window and be caught. */
 const A_PAUSE_MS = 700
@@ -134,22 +134,22 @@ describe('a folder typed into the LU Engine field', () => {
   it('and the model list is told, so a refresh sees the folder', async () => {
     const refreshes: Event[] = []
     const onRefresh = (e: Event) => refreshes.push(e)
-    window.addEventListener('lu-models-refresh', onRefresh)
+    window.addEventListener('pny-models-refresh', onRefresh)
     const box = await fieldWithTypedPath()
     fireEvent.blur(box)
-    window.removeEventListener('lu-models-refresh', onRefresh)
+    window.removeEventListener('pny-models-refresh', onRefresh)
     expect(refreshes.length).toBeGreaterThan(0)
   })
 
   // NEGATIVE CONTROL: nothing is written while the user is still typing. A
-  // path stored half finished sends the scan against "C:\lu" while the user is
+  // path stored half finished sends the scan against "C:\pny" while the user is
   // on the second syllable, and the scan's verdict about that folder is worse
   // than no verdict at all.
   it('is not stored mid word, however long the pause', async () => {
     render(createElement(HfDownloadPathSetting))
     await act(async () => { await Promise.resolve() })
     const box = screen.getByLabelText('LU Engine folder')
-    fireEvent.change(box, { target: { value: 'C:\\lu' } })
+    fireEvent.change(box, { target: { value: 'C:\\pny' } })
     await act(async () => { await vi.advanceTimersByTimeAsync(A_PAUSE_MS * 5) })
     expect(storedFolder(), 'a half typed path reached the store').toBe('')
     fireEvent.change(box, { target: { value: TYPED } })
@@ -186,11 +186,11 @@ describe('a folder typed into the LU Engine field', () => {
     useSettingsStore.getState().updateSettings({ hfDownloadPathOverride: 'D:\\models' })
     const writes: Event[] = []
     const onRefresh = (e: Event) => writes.push(e)
-    window.addEventListener('lu-models-refresh', onRefresh)
+    window.addEventListener('pny-models-refresh', onRefresh)
     render(createElement(HfDownloadPathSetting))
     await act(async () => { await Promise.resolve() })
     cleanup()
-    window.removeEventListener('lu-models-refresh', onRefresh)
+    window.removeEventListener('pny-models-refresh', onRefresh)
     expect(writes, 'leaving the panel wrote the setting again').toHaveLength(0)
     expect(storedFolder()).toBe('D:\\models')
   })

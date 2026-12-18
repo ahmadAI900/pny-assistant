@@ -67,7 +67,7 @@ async function fakeBackend(cmd: string, args: Record<string, unknown> = {}): Pro
     case 'computer_action': {
       if (!s || args.sessionId !== s.id) return refusal('no_session', 'There is no computer control session. Start one first.')
       const request = args.request as { action: { type: string }; confirmed: boolean }
-      if (!s.allowed.some((g) => g.key === APP.key)) return refusal('needs_approval', 'The user has not allowed LU to control Notepad in this session.', { app: APP })
+      if (!s.allowed.some((g) => g.key === APP.key)) return refusal('needs_approval', 'The user has not allowed PNY to control Notepad in this session.', { app: APP })
       if (!request.confirmed && !s.autonomous) return refusal('needs_confirmation', 'This session is supervised. The user confirms each action.', { app: APP })
       rust.fired.push(request)
       return { ok: true, performed: `Did ${request.action.type} in Notepad.`, app: APP, windowTitle: 'Untitled' }
@@ -131,7 +131,7 @@ describe('the first use in a chat asks, whatever is set', () => {
     const call = executeComputerUse({ action: 'screenshot' }, run('r1', 'chat-a'))
     const ask = await question()
     expect(ask).toMatchObject({ chatKey: 'chat-a', conversationId: 'chat-a', voice: false })
-    // Rust was asked about the chat and nothing else. LU does not look busy: the window stays the window.
+    // Rust was asked about the chat and nothing else. PNY does not look busy: the window stays the window.
     expect(commands()).toEqual(['computer_chat_ask'])
     expect(useComputerStore.getState().working).toBe(false)
     expect(useComputerStore.getState().session).toBeNull()
@@ -264,7 +264,7 @@ describe('who can answer', () => {
     const call = executeComputerUse({ action: 'screenshot' }, voice)
     const ask = await question()
     expect(ask).toMatchObject({ chatKey: 'voice-1', voice: true })
-    // LU comes to the front: the user may be looking at another app.
+    // PNY comes to the front: the user may be looking at another app.
     expect(commands()).toContain('computer_request_attention')
     voiceAnswered(ask.id, 'yes')
     await tick()

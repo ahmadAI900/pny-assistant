@@ -3,7 +3,7 @@
  * order.
  *
  * Nebenbefund 3 of the R9 re-measure on the 2.6.7 Windows build (2026-08-30):
- * in five looks at the picker, the LU CLOUD group showed five different groups
+ * in five looks at the picker, the PNY CLOUD group showed five different groups
  * of five, once "DeepSeek V4 Flash 0731, Qwen3 VL 30B, DeepSeek R1, Qwen 3.5
  * 397B A17B, Kimi K3", shortly after "gpt-oss 120B, GLM 5, Hermes 3 405B, Qwen
  * 3.6 27B, Qwen 3.6 35B A3B". It reads like a deliberately rotating taster.

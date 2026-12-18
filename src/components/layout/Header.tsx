@@ -11,6 +11,8 @@ import { useProviderStore } from '../../stores/providerStore'
 import { UpdateBadge } from './UpdateBadge'
 import { DownloadBadge } from './DownloadBadge'
 import { CloudSwitch } from '../cloud/CloudSwitch'
+import { RouterIndicator } from '../router/RouterIndicator'
+import { RouterBridge } from '../router/RouterBridge'
 import { loadModel } from '../../api/ollama'
 import { log } from '../../lib/logger'
 import { getProviderIdFromModel } from '../../api/providers'
@@ -70,13 +72,13 @@ export function Header() {
   // one-click refresh that re-pulls the model (progress tracked in DownloadBadge).
   const [staleError, setStaleError] = useState<{ model: string; message: string } | null>(null)
   // Models whose stale chip the user dismissed this session (Posten 3,
-  // bau/review-lanes.md "Runde 3 der Pruefung": lu-300-desktop 1f19b7b8,
+  // bau/review-lanes.md "Runde 3 der Pruefung": pny-300-desktop 1f19b7b8,
   // ported here because the two repos' Header.tsx have since diverged too
   // far for a clean cherry-pick). Without this list the X below only clears
   // local state, and the effect two below rebuilds the chip from the health
   // store in the very same pass, so the click did nothing a user could see.
   const [dismissedStale, setDismissedStale] = useState<string[]>([])
-  const { pullModel, isPullingModel, fetchModels } = useModels()
+  const { pullModel, isPullingModel, fetchModels, setActiveModel } = useModels()
   const healthStaleModels = useModelHealthStore((s) => s.staleModels)
   const addStaleToHealth = useModelHealthStore((s) => s.setStaleModels)
   const markHealthFresh = useModelHealthStore((s) => s.markFresh)
@@ -380,7 +382,7 @@ export function Header() {
        abgeschnitten, und im normalen Fall (keine der beiden Ausnahmen sichtbar)
        bleibt die Zentrierung bei 0px, weil der Inhalt dann so oder so unter dem
        1fr-Anteil liegt. */
-    <header className="h-10 grid grid-cols-[1fr_auto_1fr] items-center px-3 bg-gray-200 dark:bg-lu-canvas z-40 gap-4">
+    <header className="h-10 grid grid-cols-[1fr_auto_1fr] items-center px-3 bg-gray-200 dark:bg-pny-canvas z-40 gap-4">
       {/* Left: Sidebar + Logo */}
       <div className="flex items-center gap-2 min-w-0">
         <button
@@ -397,7 +399,7 @@ export function Header() {
             setView('chat')
           }}
           className="flex items-center shrink-0 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition"
-          aria-label="LU"
+          aria-label="PNY Assistant"
         >
           {/* Top-panel brand mark: the black/white monogram only (no wordmark),
               inverted per theme. Matches the web companion.
@@ -482,7 +484,7 @@ export function Header() {
               onKeyDown={onMenuKeyDown}
               ref={moreMenuRef}
               style={moreMenu.style}
-              className={`absolute left-1/2 -translate-x-1/2 w-40 rounded-lg lu-elevated z-50 flex flex-col gap-0.5 p-1.5 overflow-y-auto scrollbar-thin ${moreMenu.nachOben ? 'bottom-full mb-2' : 'top-full mt-2'}`}
+              className={`absolute left-1/2 -translate-x-1/2 w-40 rounded-lg pny-elevated z-50 flex flex-col gap-0.5 p-1.5 overflow-y-auto scrollbar-thin ${moreMenu.nachOben ? 'bottom-full mb-2' : 'top-full mt-2'}`}
             >
               {navTargets.map((t, i) => (
                 <button
@@ -512,6 +514,8 @@ export function Header() {
           Regel aus D-S47. Die Navigation, die hier stand, ist in die Mitte
           gezogen. */}
       <div className="flex items-center justify-end gap-2.5">
+        <RouterBridge setActiveModel={setActiveModel} />
+        <RouterIndicator />
         {/* Der Stale-Hinweis stand bis 04.09.2026 in der Mitte-Gruppe und
             schob die Navigation zur Seite, sobald er auftauchte. Er gehoert
             ohnehin hierher: er zeigt einen ZUSTAND, und das ist genau die

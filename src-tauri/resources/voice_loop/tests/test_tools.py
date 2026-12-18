@@ -7,8 +7,8 @@ import pytest
 from pipecat.processors.frameworks.rtvi import RTVIProcessor
 
 from conftest import CLOCK_TOOL, _chunk, text_reply, tool_reply
-from lu_voice_loop import tools
-from lu_voice_loop.tools import RESULT_HOOK, RelayRTVIProcessor, ToolRelay, result_for_llm
+from pny_voice_loop import tools
+from pny_voice_loop.tools import RESULT_HOOK, RelayRTVIProcessor, ToolRelay, result_for_llm
 from wire import message_frame, rtvi, tool_result
 
 COMPLETED = {"status": "completed", "text": "It is 14:32.", "truncated": False}
@@ -385,7 +385,7 @@ async def test_the_end_of_a_session_wakes_every_parked_call_as_cancelled():
 
 
 def test_an_announcement_is_folded_into_the_call_it_announced():
-    from lu_voice_loop.pipeline import fold_announcements
+    from pny_voice_loop.pipeline import fold_announcements
 
     call = {"id": "c1", "type": "function", "function": {"name": "file_write", "arguments": "{}"}}
     messages = [
@@ -405,7 +405,7 @@ def test_an_announcement_is_folded_into_the_call_it_announced():
 
 
 def test_nothing_else_is_folded():
-    from lu_voice_loop.pipeline import fold_announcements
+    from pny_voice_loop.pipeline import fold_announcements
 
     call = {"id": "c1", "type": "function", "function": {"name": "file_read", "arguments": "{}"}}
     # An answer after a result, a call that carries its own text, a call after a user turn.

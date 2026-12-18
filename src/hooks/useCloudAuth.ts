@@ -1,6 +1,6 @@
 // Account lifecycle for the LU Cloud tier: keychain session restore on boot,
 // email+password login/logout, and a 5-minute /api/me + quota probe. Also
-// auto-enables the 'lu-cloud' chat provider whenever the account has token
+// auto-enables the 'pny-cloud' chat provider whenever the account has token
 // budget, so cloud models appear in the chat picker without any manual
 // provider setup.
 
@@ -130,18 +130,18 @@ function syncAppMode(): void {
   }
 }
 
-// Chat side of the account: the lu-cloud provider is enabled exactly when the
+// Chat side of the account: the pny-cloud provider is enabled exactly when the
 // whole cloud axis is (signed in + licensed + gate + credit budget). Uses the
 // store action so the registry cache clears.
 function syncChatProvider(): void {
   const enabled = deriveCloudAvailable(useCloudAuthStore.getState())
-  const current = useProviderStore.getState().providers['lu-cloud']
+  const current = useProviderStore.getState().providers['pny-cloud']
   if (current && current.enabled !== enabled) {
-    useProviderStore.getState().setProviderConfig('lu-cloud', { enabled })
+    useProviderStore.getState().setProviderConfig('pny-cloud', { enabled })
     // setProviderConfig alone doesn't refetch anyone's model list — kick the
     // shared refresh event so the hosted catalog appears in the chat picker
     // the moment the account signs in (and vanishes on sign-out).
-    window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+    window.dispatchEvent(new CustomEvent('pny-models-refresh'))
   }
 }
 

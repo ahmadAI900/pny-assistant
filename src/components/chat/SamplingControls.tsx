@@ -293,7 +293,7 @@ export function SamplingControls() {
         type="button"
         // The composer row's own recipe, like Think and Docs beside it. It
         // was plain text-xs (12px) in a row of 9.6px controls.
-        className="lu-control"
+        className="pny-control"
         aria-expanded={open}
         aria-controls={panelId}
         data-testid="sampling-trigger"
@@ -346,7 +346,7 @@ export function SamplingControls() {
             overflowY: 'auto',
             ...lage.style,
           }}
-          className="z-50 space-y-2 rounded-lg p-2.5 lu-elevated scrollbar-thin"
+          className="z-50 space-y-2 rounded-lg p-2.5 pny-elevated scrollbar-thin"
         >
           <div className="flex justify-end">
             <button

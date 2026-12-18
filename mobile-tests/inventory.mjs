@@ -23,7 +23,7 @@ export async function inventar(d, opts = {}) {
   if (typeof d.axInfo === 'function') {
     for (const e of inv.elemente) {
       if (!e.sichtbar) continue
-      const ax = await d.axInfo(`[data-lu-inv="${e.idx}"]`).catch(() => null)
+      const ax = await d.axInfo(`[data-pny-inv="${e.idx}"]`).catch(() => null)
       if (!ax) continue
       axBenutzt = true
       e.axName = ax.name

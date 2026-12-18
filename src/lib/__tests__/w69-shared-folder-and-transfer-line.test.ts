@@ -93,8 +93,8 @@ describe('Settings, Storage, shared', () => {
   })
 
   it('a shared plan says the Python stays here', () => {
-    const plan = { modelsDir: 'S:\\LU\\Models', galleryDir: null, runtimeDir: 'S:\\LU\\Runtime', shared: true } as unknown as StoragePlan
-    expect(layoutLines(plan)).toEqual(['Models: S:\\LU\\Models', 'Voice engine and Python: stay on this computer'])
-    expect(layoutLines({ ...plan, shared: false })[1]).toBe('Voice engine and Python: S:\\LU\\Runtime')
+    const plan = { modelsDir: 'S:\\PNY\\Models', galleryDir: null, runtimeDir: 'S:\\PNY\\Runtime', shared: true } as unknown as StoragePlan
+    expect(layoutLines(plan)).toEqual(['Models: S:\\PNY\\Models', 'Voice engine and Python: stay on this computer'])
+    expect(layoutLines({ ...plan, shared: false })[1]).toBe('Voice engine and Python: S:\\PNY\\Runtime')
   })
 })

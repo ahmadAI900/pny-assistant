@@ -60,7 +60,7 @@ describe('applied to a list (Models and the LoRA stack of Create)', () => {
 describe('kept like the other stores', () => {
   it('is in the backup list, so an update does not lose it', () => {
     const src = readFileSync(resolve(__dirname, '../../lib/store-backup.ts'), 'utf8')
-    expect(src).toContain("'lu-lora-notes'")
+    expect(src).toContain("'pny-lora-notes'")
   })
 
   it('Create reads the notes for its LoRA stack', () => {

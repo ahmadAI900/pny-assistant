@@ -27,7 +27,7 @@
  *
  * Ollama fuehrt `glm-5.3` und `glm-5.3-flash` ausschliesslich als `:cloud`,
  * ohne lokale Gewichte. Ein `ollamaModel`-Eintrag dafuer verspraeche in einer
- * App namens Locally Uncensored etwas, das auf fremden Rechnern rechnet.
+ * App namens PNY Assistant etwas, das auf fremden Rechnern rechnet.
  *
  * ── WARUM DAS EINE SPERRE BRAUCHT UND NICHT NUR EINEN KOMMENTAR ────────────
  *

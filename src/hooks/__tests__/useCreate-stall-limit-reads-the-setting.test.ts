@@ -36,7 +36,7 @@ vi.mock('../../api/comfyui', async (orig) => ({
 }))
 vi.mock('../../api/comfyui-ws', async (orig) => ({
   ...((await orig()) as Record<string, unknown>),
-  CLIENT_ID: 'lu-test',
+  CLIENT_ID: 'pny-test',
   comfyWS: {
     connect: vi.fn(async () => {}),
     mark: () => 0,

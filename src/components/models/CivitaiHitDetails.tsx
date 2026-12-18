@@ -73,7 +73,7 @@ function Body({ hit, onClose, onDownload }: { hit: CivitAIModelResult; onClose: 
           <label className="flex items-center gap-2 t-label text-gray-700 dark:text-gray-200">
             Version
             <select
-              className="lu-control"
+              className="pny-control"
               value={version.id}
               onChange={(e) => {
                 const next = versions.find((v) => v.id === Number(e.target.value))
@@ -112,7 +112,7 @@ function Body({ hit, onClose, onDownload }: { hit: CivitAIModelResult; onClose: 
         </div>
       )}
       {versions.length === 0 && (
-        <p className="t-micro text-gray-500 dark:text-gray-400">CivitAI lists no safetensors or GGUF file for this model, so LU offers no file choice for it.</p>
+        <p className="t-micro text-gray-500 dark:text-gray-400">CivitAI lists no safetensors or GGUF file for this model, so PNY offers no file choice for it.</p>
       )}
 
       <ModalActions>

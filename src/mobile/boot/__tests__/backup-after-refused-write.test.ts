@@ -12,7 +12,7 @@ vi.mock('../../../api/backend', () => ({ isTauri: () => true, backendCall: async
 vi.mock('../../../lib/ragDB', () => ({ ragChunksRevision: () => 0, exportAllChunks: async () => ({}), onChunksSaved: () => () => {} }))
 vi.mock('../../../lib/memoryEmbedDB', () => ({ exportAll: async () => ({}), memoryVectorsRevision: () => 0 }))
 vi.mock('../../../lib/store-backup', () => ({
-  IDB_STORE_KEYS: new Set(['chat-conversations', 'locally-uncensored-memory', 'staged-changes', 'lu-mobile-remote']),
+  IDB_STORE_KEYS: new Set(['chat-conversations', 'pny-assistant-memory', 'staged-changes', 'pny-mobile-remote']),
   backupStoresIfChanged: async () => {
     world.backups++
     return 'written'
@@ -50,7 +50,7 @@ describe('the store backup after a write IndexedDB refused (D-VW)', () => {
   it('a refused memory goes into the native backup well before the 5 s beat, once for a burst', async () => {
     const { health, BACKUP_SOON_MS, first } = await started()
     for (let i = 0; i < 3; i++) {
-      health.reportStorageWriteFailure({ key: 'locally-uncensored-memory', bytes: 10, savedTo: 'nowhere', error: 'UnknownError: Internal error opening backing store' })
+      health.reportStorageWriteFailure({ key: 'pny-assistant-memory', bytes: 10, savedTo: 'nowhere', error: 'UnknownError: Internal error opening backing store' })
     }
     await vi.advanceTimersByTimeAsync(BACKUP_SOON_MS + 10)
     expect(world.backups - first).toBe(1)
@@ -59,7 +59,7 @@ describe('the store backup after a write IndexedDB refused (D-VW)', () => {
   it('a chat has its own debounce, a write saved elsewhere asks for nothing', async () => {
     const { health, BACKUP_SOON_MS, first } = await started()
     health.reportStorageWriteFailure({ key: 'chat-conversations', bytes: 10, savedTo: 'nowhere', error: 'x' })
-    health.reportStorageWriteFailure({ key: 'locally-uncensored-memory', bytes: 10, savedTo: 'localStorage', error: 'x' })
+    health.reportStorageWriteFailure({ key: 'pny-assistant-memory', bytes: 10, savedTo: 'localStorage', error: 'x' })
     await vi.advanceTimersByTimeAsync(BACKUP_SOON_MS + 10)
     expect(world.backups - first).toBe(0)
   })

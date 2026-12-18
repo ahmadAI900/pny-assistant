@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * Edit on the Mac sends only as many references as the Mac's memory takes at
- * the canvas set in Create (lib/mac-edit-memory, LU 3.0.8), the number the
+ * the canvas set in Create (lib/mac-edit-memory, PNY 3.0.8), the number the
  * reference strip offers. The ones past it stay in the strip and are not sent,
  * so the engine never refuses the run for them.
  *

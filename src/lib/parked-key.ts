@@ -45,7 +45,7 @@ export function slugifyBackendId(name: string): string | null {
 
 /**
  * The exact two strings `secret.rs` returns for "no keychain here" (Linux/
- * web stub, or the `LU_NO_KEYCHAIN` test switch), same check
+ * web stub, or the `PNY_NO_KEYCHAIN` test switch), same check
  * `api/cloud/supabase.ts`'s `keychainMissing` already makes for the ordinary
  * `secret_*` commands. A `refused: ...` error (invalid id, a programming
  * error since ids are validated on this side too before the call) is

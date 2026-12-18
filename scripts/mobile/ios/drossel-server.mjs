@@ -27,7 +27,7 @@ createServer((req, res) => {
     let start = 0;
     const m = /bytes=(\d+)-/.exec(req.headers.range ?? "");
     if (m) start = Number(m[1]);
-    const kopf = { "content-type": "application/octet-stream", "accept-ranges": "bytes", etag: '"lu-test-1"', "last-modified": "Wed, 01 Jan 2025 00:00:00 GMT", ...cors };
+    const kopf = { "content-type": "application/octet-stream", "accept-ranges": "bytes", etag: '"pny-test-1"', "last-modified": "Wed, 01 Jan 2025 00:00:00 GMT", ...cors };
     if (m) res.writeHead(206, { ...kopf, "content-length": gesamt - start, "content-range": `bytes ${start}-${gesamt - 1}/${gesamt}` });
     else res.writeHead(200, { ...kopf, "content-length": gesamt });
     let gesendet = start;

@@ -1,4 +1,4 @@
-"""More than one voice: which ones LU offers, which are installed, how one is heard.
+"""More than one voice: which ones PNY offers, which are installed, how one is heard.
 
 The manifest lists every voice. The app installs the chosen one and fetches
 another when the user picks it, so the sidecar has to start with any one of
@@ -15,15 +15,15 @@ import httpx
 import pytest
 from conftest import FakeTTS, FakeWhisper
 
-from lu_voice_loop.engines import Engines
-from lu_voice_loop.errors import FatalStartupError
-from lu_voice_loop.log import pipeline_error_line, safe_error_text, safe_text
-from lu_voice_loop.models import MANIFEST_PATH, check_installed, installed_voices, load_manifest, voices
-from lu_voice_loop.server import SAMPLE_TEXT
+from pny_voice_loop.engines import Engines
+from pny_voice_loop.errors import FatalStartupError
+from pny_voice_loop.log import pipeline_error_line, safe_error_text, safe_text
+from pny_voice_loop.models import MANIFEST_PATH, check_installed, installed_voices, load_manifest, voices
+from pny_voice_loop.server import SAMPLE_TEXT
 
 # Licenses that allow commercial use. Anything else does not belong in the list.
 ALLOWED_LICENSES = {"CC-BY-4.0", "CC0-1.0"}
-# What the model card names for each voice LU offers (kyutai/tts-voices).
+# What the model card names for each voice PNY offers (kyutai/tts-voices).
 ALLOWED_ORIGINS = ("alba-mackenna/", "vctk/", "voice-donations/")
 PINNED = "e041936c75475d350b405bc870bcf7c22da4e9e6"
 

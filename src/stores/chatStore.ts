@@ -226,7 +226,7 @@ interface ChatState {
   createConversation: (
     model: string,
     systemPrompt: string,
-    mode?: 'lu' | 'codex' | 'openclaw' | 'remote',
+    mode?: 'pny' | 'codex' | 'openclaw' | 'remote',
     opts?: { persona?: Persona | null },
   ) => string
   /** Show another of the opening greetings of a character card chat. Does
@@ -530,7 +530,7 @@ export const useChatStore = create<ChatState>()(
         const id = uuid()
         // Character card chats: plain chats only, never Code, Remote or the
         // agent entry points (they do not pass a persona).
-        const rp = (mode ?? 'lu') === 'lu' && opts?.persona ? cardChatStart(opts.persona) : null
+        const rp = (mode ?? 'pny') === 'pny' && opts?.persona ? cardChatStart(opts.persona) : null
         // Auto-number remote chats so users can distinguish sessions in the sidebar
         let title: string
         // 'codex' is the internal back-compat mode id; the user-facing
@@ -558,7 +558,7 @@ export const useChatStore = create<ChatState>()(
             : [],
           model,
           systemPrompt: rp ? rp.systemPrompt : systemPrompt,
-          mode: mode || 'lu',
+          mode: mode || 'pny',
           createdAt: Date.now(),
           updatedAt: Date.now(),
           // Per the owner's request: persona starts OFF by default on every

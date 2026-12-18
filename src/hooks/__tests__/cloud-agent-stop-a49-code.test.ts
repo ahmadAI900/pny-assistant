@@ -46,7 +46,7 @@ import { _resetCreditLedger } from '../../lib/agent-core/credit-ledger'
 import { toolRegistry, registerBuiltinTools } from '../../api/mcp'
 import { truncationNotice } from '../../lib/answer-notes'
 
-const MODEL = 'lu-cloud::direct/deepseek-v4.1-flash'
+const MODEL = 'pny-cloud::direct/deepseek-v4.1-flash'
 const STOPS = {
   agent_loop_detected: 'agent stopped: it repeated the same steps 3 times. Nothing more was charged. Send a new message to go on.',
   agent_run_limit: 'agent stopped: this run reached the limit of 200 steps. Send a new message to go on.',
@@ -99,7 +99,7 @@ beforeEach(() => {
   useTodoStore.setState({ byConversation: {}, updatedAt: {} })
   useToolAuditStore.setState({ entries: {} })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
-  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
+  useProviderStore.setState((s) => ({ providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } } }))
   useModelStore.setState({ models: [], activeModel: MODEL })
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input instanceof Request ? input.url : input)

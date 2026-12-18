@@ -867,7 +867,7 @@ mod tests {
     /// Repo-Ordners, und wurden deshalb nicht gezaehlt.
     #[test]
     fn the_shared_cache_counts_what_this_run_added_to_it() {
-        let root = std::env::temp_dir().join(format!("lu-shared-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("pny-shared-{}", std::process::id()));
         let xet = root.join("xet");
         std::fs::create_dir_all(&xet).unwrap();
         // Was beim Start schon dalag, gehoert einem anderen Modell.
@@ -949,7 +949,7 @@ mod tests {
     /// between two downloads every second.
     #[test]
     fn the_watcher_of_a_stopped_install_does_not_report_into_the_next_one() {
-        let root = std::env::temp_dir().join(format!("lu-watch-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("pny-watch-{}", std::process::id()));
         let (first, second) = (root.join("first"), root.join("second"));
         std::fs::create_dir_all(&first).unwrap();
         std::fs::create_dir_all(&second).unwrap();
@@ -1002,7 +1002,7 @@ mod tests {
 
     #[test]
     fn dir_size_sums_nested_files() {
-        let root = std::env::temp_dir().join(format!("lu-dirsize-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("pny-dirsize-{}", std::process::id()));
         let sub = root.join("sub");
         std::fs::create_dir_all(&sub).unwrap();
         std::fs::write(root.join("a.bin"), vec![0u8; 100]).unwrap();

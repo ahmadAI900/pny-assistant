@@ -6,7 +6,7 @@
  *    level of the body, under the name typed.
  *  - Ollama: inside `options`.
  *  - LU Cloud and Anthropic: none.
- *  - A key LU sets from its own field (temperature, top_p, num_ctx ...) never
+ *  - A key PNY sets from its own field (temperature, top_p, num_ctx ...) never
  *    comes from a row, so the body holds it once, with the field's value.
  *
  * The values are the examples from the issue.
@@ -91,7 +91,7 @@ const REMOTE: ProviderConfig = {
   baseUrl: 'https://api.openai.com/v1', isLocal: false,
 }
 const HOSTED: ProviderConfig = {
-  id: 'lu-cloud', name: 'Hosted', apiKey: 'tok', enabled: true,
+  id: 'pny-cloud', name: 'Hosted', apiKey: 'tok', enabled: true,
   baseUrl: 'https://lu-labs.ai/api/inference/v1', isLocal: false,
 }
 
@@ -126,7 +126,7 @@ describe('OpenAI compatible', () => {
     expect(body.temperature).toBe(0.8)
     expect(raw.match(/"temperature"/g)).toHaveLength(1)
     expect('top_p' in body).toBe(false)
-    expect('num_ctx' in body).toBe(true) // not an OpenAI field LU writes: it goes as typed
+    expect('num_ctx' in body).toBe(true) // not an OpenAI field PNY writes: it goes as typed
     expect(body.model).toBe('m')
     expect(Array.isArray(body.messages) && body.messages.length).toBe(1)
   })
@@ -153,7 +153,7 @@ describe('OpenAI compatible', () => {
 })
 
 describe('Ollama', () => {
-  it('every row inside options, never at the top level; num_ctx stays LU\'s', async () => {
+  it('every row inside options, never at the top level; num_ctx stays PNY\'s', async () => {
     vi.resetModules()
     const bodies: Body[] = []
     const reply = (_url: string, init?: { body?: unknown }) => {

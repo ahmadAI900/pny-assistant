@@ -56,7 +56,7 @@ async function boot(page: Page) {
   // bleibt auf der Vorgabe 'confirm' stehen: das ist der Punkt des Tests.
   await page.addInitScript(() => {
     window.localStorage.setItem(
-      'locally-uncensored-permissions',
+      'pny-assistant-permissions',
       JSON.stringify({
         state: {
           globalPermissions: {

@@ -1,7 +1,7 @@
 //! Die beiden Sprachhälften nachinstallieren: Zuhören und Sprechen.
 //!
 //! Der geteilte Zustand ist der Interpreter, in den beide gehen. faster-whisper
-//! und Piper werden in DENSELBEN Python installiert, den `resolve_lu_python`
+//! und Piper werden in DENSELBEN Python installiert, den `resolve_pny_python`
 //! liefert — in aller Regel ComfyUIs venv — und aus genau diesem Python
 //! werden sie später auch gestartet. Fällt das auseinander, ist der Import
 //! zur Laufzeit nicht da, obwohl die Installation gemeldet hat, sie sei
@@ -28,7 +28,7 @@ use super::base_python::machine_or_own;
 use super::piper_env;
 use super::pip::{pip_install_streaming_with_retry_cancellable, venv_pip_install_streaming_with_retry_cancellable};
 use super::pip_scratch::{own_cache_cleared_line, OwnPipCache};
-use super::venv::{pip_escape_args_for, resolve_lu_python};
+use super::venv::{pip_escape_args_for, resolve_pny_python};
 
 // ── Whisper (faster-whisper) installer (§24.9 — STT install affordance) ──────
 
@@ -57,14 +57,14 @@ const WHISPER_PACKAGE: &str = "faster-whisper==1.2.1";
 /// §24.9 — Install faster-whisper so STT works, then start the persistent
 /// whisper server so the Settings STT badge flips ✗ → ✓ without a restart.
 ///
-/// Installs into the SAME Python the rest of LU's Python tooling uses: the
+/// Installs into the SAME Python the rest of PNY's Python tooling uses: the
 /// ComfyUI venv when one exists (matches `install_custom_node` /
 /// `start_comfyui`), else the resolved system Python. The whisper server is
 /// then started with that exact interpreter — critical, because starting it
 /// with a different Python than we installed into would fail the
 /// `import faster_whisper` check and leave the badge red.
 ///
-/// A139: async plus `spawn_blocking`. resolve_lu_python can look for ComfyUI
+/// A139: async plus `spawn_blocking`. resolve_pny_python can look for ComfyUI
 /// on the disk and start Python, which on the main thread froze the window.
 /// The "installing" slot below is taken under one lock, so two clicks that
 /// now arrive side by side still start one install.
@@ -94,7 +94,7 @@ fn install_whisper_blocking(app: tauri::AppHandle, state: &AppState) -> Result<s
 
     // Resolve the target Python: ComfyUI venv (if present) → system Python,
     // re-resolving a stale cache (Bug B8 — Python installed after launch).
-    let target_python = resolve_lu_python(state);
+    let target_python = resolve_pny_python(state);
 
     if target_python.is_empty() || !crate::python::is_real_python(&target_python) {
         let mut install = state.whisper_install.lock().unwrap();
@@ -129,7 +129,7 @@ fn install_whisper_blocking(app: tauri::AppHandle, state: &AppState) -> Result<s
         // with the escape hatch so STT installs there too (Arch). No-op
         // on Windows/macOS and in any venv, which pip refuses `--user` for.
         args.extend(pip_escape_args_for(&target_python));
-        // B2: pip loads into LU's own folder, not the user's global pip cache.
+        // B2: pip loads into PNY's own folder, not the user's global pip cache.
         let pip_cache = OwnPipCache::enter("whisper");
         // Stopped from the Downloads tray (install_jobs).
         match pip_install_streaming_with_retry_cancellable(&args, &target_python, 3, &install_state, Some(&cancel)) {
@@ -222,9 +222,9 @@ fn install_tts_blocking(app: tauri::AppHandle, state: &AppState) -> Result<serde
 
     info!("tts install start");
 
-    // LU's default Python is asked first; it no longer has to exist, LU's own
+    // PNY's default Python is asked first; it no longer has to exist, PNY's own
     // Python stands in when nothing on the machine fits.
-    let default_python = resolve_lu_python(state);
+    let default_python = resolve_pny_python(state);
     let install_state = state.tts_install.clone();
     let cancel = crate::commands::install_jobs::fresh_cancel_flag("tts");
 
@@ -316,7 +316,7 @@ fn install_tts_blocking(app: tauri::AppHandle, state: &AppState) -> Result<serde
 }
 
 /// Piper's environment, built from a Python in onnxruntime's range: the
-/// machine's (LU's default first), else LU's own. Returns the venv's
+/// machine's (PNY's default first), else PNY's own. Returns the venv's
 /// interpreter once `import piper` works in it, or the sentence to show.
 fn build_piper_env(
     default_python: &str,
@@ -342,7 +342,7 @@ fn build_piper_env(
     let machine = piper_env::choose_machine_python(&found);
     if machine.is_none() {
         update("installing", &format!(
-            "No Python on this computer fits Piper ({}; this computer has {}). Setting up LU's own Python 3.12, the Pythons already installed stay as they are...",
+            "No Python on this computer fits Piper ({}; this computer has {}). Setting up PNY's own Python 3.12, the Pythons already installed stay as they are...",
             piper_env::PIPER_PYTHON_RANGE,
             if found.is_empty() { "none that starts".to_string() } else { found.iter().map(|(_, v)| v.as_str()).collect::<Vec<_>>().join(" and ") },
         ));
@@ -363,19 +363,19 @@ fn build_piper_env(
     let venv_python = match piper_env::build_venv(&base, dir) {
         Ok(py) => py,
         // A machine Python without its venv module (Debian without
-        // python3-venv): LU's own Python has one.
+        // python3-venv): PNY's own Python has one.
         Err(why) if machine.is_some() => {
-            update("installing", &format!("{base} could not make a venv ({why}). Trying LU's own Python..."));
+            update("installing", &format!("{base} could not make a venv ({why}). Trying PNY's own Python..."));
             let own = machine_or_own(None, piper_env::piper_accepts, &progress, why_own())?
-                .ok_or_else(|| format!("{base} could not make a venv ({why}), and LU has no Python of its own for this system."))?;
-            piper_env::build_venv(&own, dir).map_err(|e| format!("LU's own Python could not make a venv for Piper: {e}"))?
+                .ok_or_else(|| format!("{base} could not make a venv ({why}), and PNY has no Python of its own for this system."))?;
+            piper_env::build_venv(&own, dir).map_err(|e| format!("PNY's own Python could not make a venv for Piper: {e}"))?
         }
         Err(why) => return Err(format!("Python {version} at {base} could not make a venv for Piper: {why}")),
     };
 
     update("installing", &format!("Installing {} (this can take a few minutes)…", piper_env::PIPER_TTS));
     let args = piper_env::pip_args(std::env::consts::OS);
-    // B2: pip loads into LU's own folder, not the user's global pip cache.
+    // B2: pip loads into PNY's own folder, not the user's global pip cache.
     let pip_cache = OwnPipCache::enter("tts");
     if let Err(diagnosis) = venv_pip_install_streaming_with_retry_cancellable(&args, &venv_python, 3, install_state, Some(cancel)) {
         if diagnosis == "cancelled" {
@@ -417,17 +417,17 @@ pub fn install_tts_status(state: State<'_, AppState>) -> Result<serde_json::Valu
 mod tests {
     use super::*;
 
-    /// A34 / #254 from end to end on a real machine: LU's default Python is
+    /// A34 / #254 from end to end on a real machine: PNY's default Python is
     /// a 3.15 (onnxruntime has no wheel for it, the case of the report), the
     /// install passes it over, builds Piper's environment from a Python in
     /// range and installs the pinned wheels; `import piper` works there.
     /// Downloads about 40 MB from PyPI, so it only runs when asked:
-    /// `LU_PIPER_E2E_PY315=<python 3.15> LU_PIPER_E2E_DIR=<empty folder> cargo test piper_env_end_to_end -- --ignored --nocapture`
+    /// `PNY_PIPER_E2E_PY315=<python 3.15> PNY_PIPER_E2E_DIR=<empty folder> cargo test piper_env_end_to_end -- --ignored --nocapture`
     #[test]
-    #[ignore = "downloads piper-tts and onnxruntime, see LU_PIPER_E2E_PY315"]
+    #[ignore = "downloads piper-tts and onnxruntime, see PNY_PIPER_E2E_PY315"]
     fn piper_env_end_to_end_passes_a_python_3_15_over() {
-        let py315 = std::env::var("LU_PIPER_E2E_PY315").expect("LU_PIPER_E2E_PY315");
-        let dir = std::path::PathBuf::from(std::env::var("LU_PIPER_E2E_DIR").expect("LU_PIPER_E2E_DIR")).join("piper-venv");
+        let py315 = std::env::var("PNY_PIPER_E2E_PY315").expect("PNY_PIPER_E2E_PY315");
+        let dir = std::path::PathBuf::from(std::env::var("PNY_PIPER_E2E_DIR").expect("PNY_PIPER_E2E_DIR")).join("piper-venv");
         let state = std::sync::Arc::new(std::sync::Mutex::new(crate::state::InstallState::default()));
         let update = |_: &str, msg: &str| {
             println!("{msg}");

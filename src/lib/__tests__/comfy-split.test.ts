@@ -1,7 +1,7 @@
 /**
  * C56 (3.1.0): one picture or video model across two cards, without a real
  * two-card machine. What is checked here:
- *   - the graph surgery on graphs LU's own builders make (Flux, Wan 2.2) and
+ *   - the graph surgery on graphs PNY's own builders make (Flux, Wan 2.2) and
  *     on the real LTX 2.5 template of Comfy-Org (two VAEs, two text models,
  *     a subgraph), with node definitions written down from ComfyUI v0.42.4
  *   - the shapes it must leave alone (a LoRA chain, a graph that already
@@ -100,7 +100,7 @@ function everyPartGoesThroughTheSecondCard(g: ComfyApiGraph, outs: (c: string) =
 }
 
 describe('the graph surgery', () => {
-  it('Flux as LU builds it: one CLIP node and one VAE node, every reader rewired, input untouched', async () => {
+  it('Flux as PNY builds it: one CLIP node and one VAE node, every reader rewired, input untouched', async () => {
     vi.mocked(localFetch).mockResolvedValue({
       ok: true,
       json: async () => ({
@@ -128,7 +128,7 @@ describe('the graph surgery', () => {
     everyPartGoesThroughTheSecondCard(graph, outputsOf)
   })
 
-  it('Wan 2.2 as LU builds it: the UMT5 encoder and the Wan VAE move, the latent node reads the moved VAE', async () => {
+  it('Wan 2.2 as PNY builds it: the UMT5 encoder and the Wan VAE move, the latent node reads the moved VAE', async () => {
     vi.mocked(getAllNodeInfo).mockResolvedValue({
       UNETLoader: { input: { required: { unet_name: [['wan2.2_ti2v_5B_fp16.safetensors']] } } },
       CLIPLoader: { input: { required: { clip_name: [['umt5_xxl_fp8_e4m3fn_scaled.safetensors']] } } },
@@ -234,7 +234,7 @@ describe('the graph surgery', () => {
   })
 })
 
-/** /system_stats of ComfyUI v0.42.4 on the 4090 + 5080 machine, as LU starts
+/** /system_stats of ComfyUI v0.42.4 on the 4090 + 5080 machine, as PNY starts
  *  it with the split on: the model card first. */
 const STATS_SPLIT = [
   { name: 'cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync', type: 'cuda', index: 0, vram_total: 25757220864 },
@@ -250,7 +250,7 @@ describe('does the running ComfyUI see the split', () => {
     expect(comfySeesSplit([{ name: 'cpu', type: 'cpu' }], 'a', 'b')).toBe(false)
     expect(comfySeesSplit(undefined, 'a', 'b')).toBe(false)
   })
-  it('the cards the other way round (a ComfyUI LU did not start): no', () => {
+  it('the cards the other way round (a ComfyUI PNY did not start): no', () => {
     expect(comfySeesSplit([...STATS_SPLIT].reverse(), 'NVIDIA GeForce RTX 4090', 'NVIDIA GeForce RTX 5080')).toBe(false)
   })
   it('two identical cards: yes', () => {

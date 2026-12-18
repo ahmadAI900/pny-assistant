@@ -136,7 +136,7 @@ function ChatLookPanel({ onClose }: { onClose: () => void }) {
     const { customCssOn: _on, ...rest } = look
     void _on
     try {
-      await navigator.clipboard.writeText(JSON.stringify({ luChatLook: 1, look: rest }, null, 2))
+      await navigator.clipboard.writeText(JSON.stringify({ pnyChatLook: 1, look: rest }, null, 2))
       setNote('Look copied. Paste it on another computer with "Paste look".')
     } catch { setNote('Could not copy to the clipboard.') }
   }
@@ -166,13 +166,13 @@ function ChatLookPanel({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-label="Chat look"
         data-testid="chat-look-panel"
-        className="absolute right-2 top-12 bottom-2 w-[min(340px,calc((100vw-16px)/var(--ui-scale)))] lu-dialog rounded-xl overflow-hidden flex flex-col"
+        className="absolute right-2 top-12 bottom-2 w-[min(340px,calc((100vw-16px)/var(--ui-scale)))] pny-dialog rounded-xl overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-3 py-2 border-b border-gray-100 dark:border-white/[0.06] shrink-0">
           <span className="flex items-center gap-1.5 t-small font-semibold text-gray-800 dark:text-gray-100"><Palette size={13} className="text-purple-500" /> Chat look</span>
           <span className="flex items-center gap-1">
-            <button type="button" onClick={() => { resetLook(); setNote('Back to the LU default look.') }} className={BTN} title="Back to the LU default look"><RotateCcw size={10} /> Reset</button>
+            <button type="button" onClick={() => { resetLook(); setNote('Back to the PNY default look.') }} className={BTN} title="Back to the PNY default look"><RotateCcw size={10} /> Reset</button>
             <button type="button" onClick={onClose} className="p-1 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-white/10" aria-label="Close"><X size={13} /></button>
           </span>
         </div>
@@ -255,7 +255,7 @@ function ChatLookPanel({ onClose }: { onClose: () => void }) {
             </div>
             <div className={ROW}>
               <span className={TEXT}>Layout</span>
-              <Segmented<ChatLayout> label="Chat layout" value={look.layout} onChange={set('layout')} options={[{ id: 'default', label: 'LU' }, { id: 'bubbles', label: 'Bubbles' }, { id: 'document', label: 'Document' }]} />
+              <Segmented<ChatLayout> label="Chat layout" value={look.layout} onChange={set('layout')} options={[{ id: 'default', label: 'PNY' }, { id: 'bubbles', label: 'Bubbles' }, { id: 'document', label: 'Document' }]} />
             </div>
           </Section>
 
@@ -277,12 +277,12 @@ function ChatLookPanel({ onClose }: { onClose: () => void }) {
                   spellCheck={false}
                   rows={7}
                   aria-label="Custom CSS"
-                  placeholder={'.lu-msg-model-text { letter-spacing: .01em }\n.lu-quote { font-weight: 600 }\n:scope[data-mode="dark"] .lu-msg-user-bubble { border-radius: 14px }'}
+                  placeholder={'.pny-msg-model-text { letter-spacing: .01em }\n.pny-quote { font-weight: 600 }\n:scope[data-mode="dark"] .pny-msg-user-bubble { border-radius: 14px }'}
                   className="w-full rounded-md border border-gray-200 dark:border-white/10 bg-white dark:bg-black/20 px-2 py-1 font-mono t-micro leading-snug text-gray-800 dark:text-gray-200 placeholder-gray-400"
                 />
                 <p className={QUIET}>
                   Applies to the messages only. No url(), @import, fonts or pictures from the web, no fixed boxes.
-                  Hooks: .lu-msg-user-text, .lu-msg-model-text, .lu-msg-user-bubble, .lu-quote, .lu-action, :scope.
+                  Hooks: .pny-msg-user-text, .pny-msg-model-text, .pny-msg-user-bubble, .pny-quote, .pny-action, :scope.
                 </p>
                 {dropped.length > 0 && (
                   <div className="rounded-md border border-red-500/30 bg-red-500/[0.05] px-2 py-1 t-micro text-red-700 dark:text-red-300" data-testid="chat-css-dropped">

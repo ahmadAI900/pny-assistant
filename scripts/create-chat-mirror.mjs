@@ -136,7 +136,7 @@ export const PATCHES = {
     {
       why: "A13: a job the server has (it was sent and polled) whose answer did not arrive is not \"could not start\": it keeps rendering. It is marked lost, and the store follows it to its end (catchUp), as after a reload.",
       from: "        const text = err instanceof HandleError ? err.message : failure.text ?? 'Could not start this item.'\n",
-      to: "        const sentId = order.items.find((i) => i.n === item.n)!.runs[index].jobId\n        if (polling && sentId) {\n          emit({\n            ...replaceRun(order, item.n, index, { status: 'failed', refunded: false, error: LOST_TRACK_ERROR, interrupted: true, lostTrack: true }),\n            state: 'stopped',\n            note: `Item ${item.n} is with LU Cloud, but its answer did not arrive (${failure.text ?? 'no reply'}). LU keeps checking; it is charged only if it finishes.`,\n          })\n          return order\n        }\n        const text = err instanceof HandleError ? err.message : failure.text ?? 'Could not start this item.'\n",
+      to: "        const sentId = order.items.find((i) => i.n === item.n)!.runs[index].jobId\n        if (polling && sentId) {\n          emit({\n            ...replaceRun(order, item.n, index, { status: 'failed', refunded: false, error: LOST_TRACK_ERROR, interrupted: true, lostTrack: true }),\n            state: 'stopped',\n            note: `Item ${item.n} is with LU Cloud, but its answer did not arrive (${failure.text ?? 'no reply'}). PNY keeps checking; it is charged only if it finishes.`,\n          })\n          return order\n        }\n        const text = err instanceof HandleError ? err.message : failure.text ?? 'Could not start this item.'\n",
     },
     {
       why: "A13: the text of a lost run.",
@@ -215,19 +215,19 @@ export const CLASSES = {
     ['text-[0.74rem]', 'text-xs'],
     ['h-10 w-10', 'size-10'],
     ['h-8', 'h-[var(--control-h-md)]'],
-    ['dark:bg-[#1b1b1b]', 'dark:bg-lu-panel'],
-    ['text-lu-success', 'text-emerald-600 dark:text-emerald-400'],
-    ['bg-lu-success/10', 'bg-emerald-500/10'],
-    ['border-lu-success/40', 'border-emerald-500/40'],
-    ['text-lu-danger/80', 'text-red-600 dark:text-red-400'],
-    ['text-lu-danger', 'text-red-600 dark:text-red-400'],
+    ['dark:bg-[#1b1b1b]', 'dark:bg-pny-panel'],
+    ['text-pny-success', 'text-emerald-600 dark:text-emerald-400'],
+    ['bg-pny-success/10', 'bg-emerald-500/10'],
+    ['border-pny-success/40', 'border-emerald-500/40'],
+    ['text-pny-danger/80', 'text-red-600 dark:text-red-400'],
+    ['text-pny-danger', 'text-red-600 dark:text-red-400'],
   ],
   'components/chat/create/CreateMedia.tsx': [
     ['text-[0.62rem]', 't-micro'],
     ['text-[0.64rem]', 't-micro'],
     ['h-9 w-9', 'h-[var(--control-h-md)] w-[var(--control-h-md)]'],
     ['h-9', 'h-[var(--control-h-md)]'],
-    ['dark:bg-[#1b1b1b]', 'dark:bg-lu-panel'],
+    ['dark:bg-[#1b1b1b]', 'dark:bg-pny-panel'],
   ],
 }
 
@@ -235,7 +235,7 @@ const escapeRe = (text) => text.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
 
 /** Replaces every listed class, as a whole class only. One pass over the
  *  text, longest name first, so `h-9 w-9` wins over `h-9` and
- *  `text-lu-danger/80` over `text-lu-danger`, and no result is translated a
+ *  `text-pny-danger/80` over `text-pny-danger`, and no result is translated a
  *  second time. */
 function translateClasses(webPath, text) {
   const pairs = CLASSES[webPath]

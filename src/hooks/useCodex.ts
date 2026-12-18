@@ -64,7 +64,7 @@ import { copyFailedMessage, fileMessageFields, placeChatFiles, toolRoutingText, 
 import { fitFilesForSend, requestTextOf } from './chat-file-room'
 import type { FileAttachment } from '../types/chat'
 import { useAgentModeStore } from '../stores/agentModeStore'
-import { loadLurules, renderRulesSection } from '../lib/lurules'
+import { loadPnyrules, renderRulesSection } from '../lib/pnyrules'
 import { loadProjectFile, renderProjectFileSection } from '../lib/project-instructions'
 import {
   parseAgentCommand, parseLoopSpec, buildLoopRecheck,
@@ -80,6 +80,7 @@ import { fetchRepoMap, renderRepoMapSection } from '../api/agents/repo-map'
 import { isLocalModelByName } from '../api/agents/model-locality'
 import { useStagedChangesStore, flushStagedPersist } from '../stores/stagedChangesStore'
 import { log } from '../lib/logger'
+import { autoRouteForSend } from '../lib/router/auto-route'
 import type { AgentToolCall } from '../types/agent-mode'
 import { isThinkingCompatible, isPlainTextPlanner, declaredVision } from '../lib/model-compatibility'
 import { buildVisionFeedback, modelCanSee } from '../api/vision-feedback'
@@ -147,7 +148,7 @@ import { commandAllowedHere, ruleScope } from '../stores/commandRulesStore'
 // Jedes dieser Module haelt EINEN geteilten Zustand oder EINE Regel, die
 // mehrere Stellen hier gemeinsam brauchen; der Dateikopf dort sagt jeweils,
 // welchen. Was hier bleibt, ist die Reihenfolge des Zuges.
-import { codexReadCtx, readWorkspaceFile, makeLurulesReader } from './codex/workspace-fs'
+import { codexReadCtx, readWorkspaceFile, makePnyrulesReader } from './codex/workspace-fs'
 import { resolveCodexWorkspace } from './codex/workspace-precedence'
 import { codexModeRefusal } from './codex/mode-refusal'
 import { createAgentBlockSink } from './codex/agent-blocks'
@@ -187,7 +188,7 @@ function diagLog(tag: string, data: Record<string, unknown>): void {
 // framing for a read-only reviewer and would fight the executor gate. The
 // list-stripping below (MUTATING_TOOLS) still enforces
 // read-only programmatically even if the model tries a write tool anyway.
-const CODEX_REVIEW_SYSTEM_PROMPT = `You are the Coding Agent in REVIEW MODE, a read-only code reviewer inside LU. You DO NOT modify any files or change any state. Your job is to read code with file_read / file_list / file_search plus inspection commands over shell_execute (git status, git log, git diff, git show, git blame, ls, cat, pwd) and return INLINE COMMENTS only.
+const CODEX_REVIEW_SYSTEM_PROMPT = `You are the Coding Agent in REVIEW MODE, a read-only code reviewer inside PNY. You DO NOT modify any files or change any state. Your job is to read code with file_read / file_list / file_search plus inspection commands over shell_execute (git status, git log, git diff, git show, git blame, ls, cat, pwd) and return INLINE COMMENTS only.
 
 REVIEW MODE CONTRACT (binding):
 - You MAY call: file_read, file_list, file_search, web_fetch, web_search, and shell_execute for INSPECTION ONLY (git status/log/diff/show/blame, ls, cat, pwd; one command, no chaining).
@@ -195,7 +196,7 @@ REVIEW MODE CONTRACT (binding):
 - Output format: a markdown report with sections "## Summary", "## Findings (priority order)", "## Suggested follow-ups". For each finding cite the file + line range (path:line or path:start-end).
 - Be direct. No flattery, no boilerplate. If the code is fine, say so in one sentence and stop.`
 
-const CODEX_SYSTEM_PROMPT = `You are the Coding Agent, an autonomous coding agent inside LU. You execute coding tasks end-to-end by reading files, writing code, and running shell commands. You MUST use tools, never guess file contents.
+const CODEX_SYSTEM_PROMPT = `You are the Coding Agent, an autonomous coding agent inside PNY. You execute coding tasks end-to-end by reading files, writing code, and running shell commands. You MUST use tools, never guess file contents.
 
 AUTONOMY CONTRACT (read carefully):
 - You are expected to COMPLETE multi-step tasks without the user prompting between steps.
@@ -274,7 +275,7 @@ const CODEX_ASSET_LINE = `- Asset generation: when the task needs an image or a 
 // workflow prose costs more than it buys. Keep only the essentials and stay
 // faithful to the native tool-call format. Selected at the injection point
 // below when settings.smallModelMode is on (review mode still wins).
-const CODEX_SYSTEM_PROMPT_LEAN = `You are a coding agent in LU. Use tools to do the work, never guess file contents.
+const CODEX_SYSTEM_PROMPT_LEAN = `You are a coding agent in PNY. Use tools to do the work, never guess file contents.
 
 Rules:
 - Put independent tool calls into one response (several reads or edits at once). Every step costs the user money.
@@ -442,8 +443,9 @@ export function useCodex() {
       shownMode?: CodexMode
     },
   ) => {
-    const { activeModel } = useModelStore.getState()
-    if (!activeModel) return
+    const initialModel = useModelStore.getState().activeModel
+    if (!initialModel) return
+    let activeModel: string = initialModel
 
 
     // Coding-Agent slash commands (2026-06-12): "/review", "/commit",
@@ -520,12 +522,29 @@ export function useCodex() {
     // A wrapping try/catch, not just the identity-checked cleanup deep in the
     // body's own finally (below): the body has many awaited calls BEFORE that
     // inner try (resolveChatWorkspaceSlug, runCompactForConversation,
-    // getModelMaxTokens, memory retrieval, .lurules, ...), and an unhandled
+    // getModelMaxTokens, memory retrieval, .pnyrules, ...), and an unhandled
     // throw from any of them used to leave `convId` claimed FOREVER: every
     // later send on that conversation would silently hit the guard above and
     // do nothing, with no error and no way out short of reloading the app.
     // This is the safety net for that whole stretch, not just the happy path.
     try {
+
+    // Auto-router (Phase 2): the Code view is always coding-agent work, so
+    // classify it as `code` and let the router pick the model before the lane
+    // and the request read `activeModel`. Routing happens after the
+    // conversation was resolved and claimed above, so the send stays bound to
+    // its own chat while the switch is in flight. Loop passes, background
+    // wake-ups and commands handled locally (they never call a model) leave
+    // the model where it is.
+    if (!opts?.loop && !opts?.hiddenUser && !slash?.command.handledLocally) {
+      const routed = await autoRouteForSend({
+        text: slash?.expanded ?? rawInstruction,
+        tab: 'code',
+        files: opts?.files?.length ?? 0,
+        appMode: settings.appMode,
+      })
+      if (routed?.switched && routed.decision.model) activeModel = routed.decision.model
+    }
 
     // Lane admission (Runde 4, review-lanes.md Blocker 1+6): everything from
     // here on (workspace resolution, RAG, memory, the tool loop, the /loop
@@ -851,7 +870,7 @@ export function useCodex() {
       // Wortgleich mit der Karte, die die Hauptschleife zeigt: die
       // Begruendung entscheidet mit, welche Einstellung ein "stop asking"
       // ausschaltet, und sie gehoert dem Lauf, nicht dem Unteragenten.
-      cloudReason: !settings.codexConfirmShell && codexMode !== 'ask' && providerId === 'lu-cloud',
+      cloudReason: !settings.codexConfirmShell && codexMode !== 'ask' && providerId === 'pny-cloud',
     }
     // W76: image_read asks before it opens a picture, with the answer the
     // vision feedback after the results gives (api/vision-feedback).
@@ -947,7 +966,7 @@ export function useCodex() {
       // Memory injection is best-effort
     }
 
-    // `.lurules` per-repo configuration (B16). Read project conventions
+    // `.pnyrules` per-repo configuration (B16). Read project conventions
     // from the workspace root and append them to the system prompt as a
     // fenced section so the model treats them as project rules. Skipped
     // for sandbox mode (no real workDir) — there's no checkout to look
@@ -955,10 +974,10 @@ export function useCodex() {
     // by the reader so the codex loop still starts.
     if (workDir && workDir !== '.') {
       try {
-        const reader = makeLurulesReader(convId, workDir)
-        // C59 A6: AGENTS.md (or CLAUDE.md without one) next to .lurules.
+        const reader = makePnyrulesReader(convId, workDir)
+        // C59 A6: AGENTS.md (or CLAUDE.md without one) next to .pnyrules.
         systemPrompt += renderProjectFileSection(await loadProjectFile(workDir, reader))
-        const rules = await loadLurules(workDir, reader)
+        const rules = await loadPnyrules(workDir, reader)
         if (rules) {
           systemPrompt += renderRulesSection(rules)
         }
@@ -1076,7 +1095,7 @@ export function useCodex() {
           // tool_call_id on role:'tool' messages INSIDE the loop, but the
           // persist+rebuild round-trip below dropped it — so the SECOND user
           // turn replayed tool results with no tool_call_id and the upstream
-          // (lu-cloud) 422'd "tool_call_id: Field required", wedging the chat.
+          // (pny-cloud) 422'd "tool_call_id: Field required", wedging the chat.
           if (m.tool_call_id) msg.tool_call_id = m.tool_call_id
           return msg
         }),
@@ -1380,7 +1399,7 @@ export function useCodex() {
         // 3.1.2 (A38, GitHub #256): the token limit per run from Settings, 0 = none;
         // the halt names credits only where LU Cloud bills them.
         runHaltTokens: useSettingsStore.getState().settings.agentRunHaltTokens,
-        luCloud: providerId === 'lu-cloud',
+        pnyCloud: providerId === 'pny-cloud',
       })
       // Which read produced which result message. The request builder reports
       // back the results it sent CAPPED, and this map turns those messages
@@ -1414,7 +1433,7 @@ export function useCodex() {
       // ("please provide the path to the source file") instead of emitting the
       // next tool call — which ends the ReAct loop after a single step. Strong
       // models (Cloud Opus/Sonnet, local 70B — what the the web app reference targets)
-      // don't need this; small LOCAL models (LU's whole point) do. When a turn
+      // don't need this; small LOCAL models (PNY's whole point) do. When a turn
       // produces text with NO tool call and NO genuine completion signal, push
       // one synthetic "act, don't narrate" nudge and loop again instead of
       // stopping. Capped so a model that simply refuses to act can't loop
@@ -1742,7 +1761,7 @@ export function useCodex() {
           // which is exactly the kind of per-schema drift the 2.6.3 matrix is
           // looking for.
           const codexToolsAll = toolRegistry.getAvailableTools(permissions).filter(
-            // web_research and the LU browser (P-L) are for Chat and Agent; a
+            // web_research and the PNY browser (P-L) are for Chat and Agent; a
             // coding turn reads pages with web_fetch and keeps its tool budget
             // for files (lib/browser-tools.ts, NOT_IN_CODE_TAB).
             (t) => (CODEX_CATEGORIES as readonly string[]).includes(t.category) && !NOT_IN_CODE_TAB.has(t.name),
@@ -1813,7 +1832,7 @@ export function useCodex() {
           // C59 A2: on the compact profile the cut tools stay reachable
           // through tool_search, and whatever a search unlocked rides along.
           searchCatalog = codexTools
-          // C60: on a turn about LU itself the self-control tools come back
+          // C60: on a turn about PNY itself the self-control tools come back
           // past the cap, before C59's skills and tool_search are added.
           const skilled = withSkillTools(withSelfControlTools(gatedDefs, codexTools, lastUserMsg), codexTools, {
             skills: useSkillStore.getState().activeSkills().length > 0,
@@ -2454,7 +2473,7 @@ export function useCodex() {
         // us one; a call recovered from prose or rebuilt from Hermes XML had
         // none, and the next turn then sent `tool_call_id: undefined` next to
         // an assistant tool_calls entry with no id. A strict OpenAI-compatible
-        // provider (lu-cloud) 422s that and the whole run dies — on
+        // provider (pny-cloud) 422s that and the whole run dies — on
         // exactly the weak models that need the prose fallback in the first
         // place.
         toolCalls = toolCalls.map((tc) => (tc.id ? tc : { ...tc, id: uuid() }))
@@ -2651,7 +2670,7 @@ export function useCodex() {
         // race only exists so a tool whose timer never fires cannot hold the
         // loop forever — and the timer is cleared when the tool wins (B10),
         // instead of parking a live closure for up to 615 s per call.
-        // `callRun` only for the tools LU's approval guard checks (314): they
+        // `callRun` only for the tools PNY's approval guard checks (314): they
         // need the call's id to find the user's yes on the card. Every other
         // tool keeps the run exactly as before.
         const withTimeout = (name: string, args: ToolArgs, signal?: AbortSignal, callRun?: AgentRunContext) =>
@@ -2735,7 +2754,7 @@ export function useCodex() {
           // cloud arm only survives Bypass for a user who opted in.
           // Ask also asks before every external (MCP) tool, REA included (A37,
           // Davids Entscheidung 26.10.2026); Bypass does not.
-          // 314: LU's approval guard in Rust comes first, also under Bypass.
+          // 314: PNY's approval guard in Rust comes first, also under Bypass.
           // A call Rust will ask about gets this card in position "on"; in
           // position "system" the system dialog asks and the card stays away.
           awaitApproval: withApprovalGuard(withReachCard(knobs.confirmExec
@@ -2765,7 +2784,7 @@ export function useCodex() {
                   // "we ask because it is a cloud model" only holds when the
                   // user did not ask for it themselves and Ask mode is not
                   // what put the gate up.
-                  cloudReason: !settings.codexConfirmShell && codexMode !== 'ask' && providerId === 'lu-cloud',
+                  cloudReason: !settings.codexConfirmShell && codexMode !== 'ask' && providerId === 'pny-cloud',
                   ...(convId ? { conversationId: convId } : {}),
                   ...(scope ? { ruleScope: scope } : {}),
                   toolCallId: req.id,
@@ -2899,7 +2918,7 @@ export function useCodex() {
           return truncateToolResult(text, resultCharsFor(codexProfile))
         }
 
-        // lu-cloud is OpenAI-compatible and STRICTLY validates the
+        // pny-cloud is OpenAI-compatible and STRICTLY validates the
         // OpenAI tool shape: assistant tool_calls carry ids and every tool-result
         // message needs a matching tool_call_id. Route it through the id-based
         // branch (not the id-less `native` one below) — otherwise the upstream 422s
@@ -3168,7 +3187,7 @@ export function useCodex() {
         // A request limit is not a crash either. The server's sentence stands
         // as it is, without a code and a status in front (lib/request-limit.ts).
         if (status === 429) {
-          const limit = requestLimitMessageOf(err, { nothingCharged: getProviderIdFromModel(activeModel) === 'lu-cloud' })
+          const limit = requestLimitMessageOf(err, { nothingCharged: getProviderIdFromModel(activeModel) === 'pny-cloud' })
           fullContent += `\n\n${limit}`
           useChatStore.getState().updateMessageContent(convId, assistantMsg.id, fullContent)
           codexStore.addEvent(convId, {
@@ -3228,7 +3247,7 @@ export function useCodex() {
             tool_calls: tm.tool_calls,
             // Persist the tool-result linkage so the next turn's history
             // builder can replay it — without this, follow-up turns 422 on
-            // lu-cloud (see types/chat.ts Message.tool_call_id, Bug 4).
+            // pny-cloud (see types/chat.ts Message.tool_call_id, Bug 4).
             tool_call_id: tm.tool_call_id,
           })))
         }
@@ -3437,7 +3456,7 @@ export function useCodex() {
    * `beginSend` runs SYNCHRONOUSLY, before the first await inside, which is
    * the point: `setThreadStatus('running')` is five awaits down the page
    * (workspace slug over IPC, server tool support, token budget, memory
-   * search, .lurules), and both folder buttons used to be free for that whole
+   * search, .pnyrules), and both folder buttons used to be free for that whole
    * stretch. The marker lives out here rather than inside the body because the
    * body has four early returns and a handful of unguarded awaits: one finally
    * around the call covers every exit, a thrown error included. A leaked

@@ -9,10 +9,10 @@ import { Rec } from './rec'
  *
  * Rule of these films: a credit figure is on screen only where it is public
  * and only as the app itself computes it. Public are the balance of the Hosted
- * plan (900000, lu-howto-site docs/cloud-facts.json, plans.hosted) and the
+ * plan (900000, pny-howto-site docs/cloud-facts.json, plans.hosted) and the
  * per-image prices of the image models on the live price page
- * (lu-labs.ai/pricing, read 2026-10-14, LU-HowTo/videos/_template/
- * lu-labs-pricing-models.json) and in cloud-facts.json. Nothing else is: not
+ * (lu-labs.ai/pricing, read 2026-10-14, PNY-HowTo/videos/_template/
+ * pny-labs-pricing-models.json) and in cloud-facts.json. Nothing else is: not
  * Cutout, Erase, Enhance, Lipsync, voice, Music, Motion or a character
  * training.
  *

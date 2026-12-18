@@ -4,27 +4,27 @@
  * ## Was war
  *
  * `mobile-client/client.js` zog an vier Stellen — Anmeldung 64px, Kopfzeile
- * 22px, Schublade 18px, Willkommensbild 82px — `/LU-monogram-white.png`,
+ * 22px, Schublade 18px, Willkommensbild 82px — `/PNY-monogram-white.png`,
  * dieselbe 512x512-Bitmap, viermal heruntergerechnet. Die Desktop-App war zu
- * dem Zeitpunkt seit `0b9c0f66` komplett auf `public/LU-monogram.svg` und von
+ * dem Zeitpunkt seit `0b9c0f66` komplett auf `public/PNY-monogram.svg` und von
  * `src/components/layout/__tests__/kein-raster-als-hauszeichen.test.ts`
  * verriegelt; jene Wache nimmt `mobile-client/` ausdruecklich aus, weil
  * `mobile-html-content.test.ts` den PNG-Pfad woertlich forderte. Der
  * Mobile-Client war damit die letzte Rasterstelle im Baum, und der Test, der
  * ihn hielt, war der Grund, warum niemand ihn anfasste.
  *
- * ## Warum <symbol> + <use> und nicht `<img src="/LU-monogram.svg">`
+ * ## Warum <symbol> + <use> und nicht `<img src="/PNY-monogram.svg">`
  *
  * Gemessen, nicht vermutet: der Remote-Server liefert KEINE Datei aus
  * `mobile-client/` aus. `src-tauri/src/mobile_page.rs` baut aus den sechs
  * Quelldateien EINE HTML-Seite und `build.rs` bettet sie ein. Als das hier
  * geschrieben wurde, kannte der Router in `src-tauri/src/commands/remote.rs`
- * genau EINE Bildroute (`/LU-monogram-white.png` →
+ * genau EINE Bildroute (`/PNY-monogram-white.png` →
  * `include_bytes!("../../../public/…")`); seit KF-33 kennt er KEINE mehr —
  * mit dem Vektor im Dokument hatte sie keinen Aufrufer mehr und ist samt
  * Datei gegangen (Wache: `keine-bildroute-ohne-aufrufer.test.ts`). Es gibt
  * kein `ServeDir`, keinen statischen Zweig, und der Fallback ist ein 302 auf
- * `/mobile`. Ein `<img src="/LU-monogram.svg">` haette also nichts geladen,
+ * `/mobile`. Ein `<img src="/PNY-monogram.svg">` haette also nichts geladen,
  * sondern die Anmeldeseite als Bild angefordert — und wuerde es heute erst
  * recht nicht.
  *
@@ -35,7 +35,7 @@
  * ## Wovor diese Datei schuetzt
  *
  * Eine Kopie driftet. Die Pfaddaten im Sprite muessen Zeichen fuer Zeichen die
- * aus `public/LU-monogram.svg` sein — dieselbe Datei, die die Desktop-Wache
+ * aus `public/PNY-monogram.svg` sein — dieselbe Datei, die die Desktop-Wache
  * prueft. Wer das SVG neu exportiert und den Mobile-Client vergisst, wird
  * hier rot.
  *
@@ -52,7 +52,7 @@ const read = (...teile: string[]) => readFileSync(resolve(ROOT, ...teile), 'utf8
 const HTML = read('mobile-client', 'index.html')
 const JS = read('mobile-client', 'client.js')
 const CSS = read('mobile-client', 'styles.css')
-const VEKTOR = read('public', 'LU-monogram.svg')
+const VEKTOR = read('public', 'PNY-monogram.svg')
 
 /** Die eine Zeichengruppe einer dieser Dateien — der eigentliche Inhalt. */
 function zeichengruppe(quelle: string): string {
@@ -71,11 +71,11 @@ describe('das Hauszeichen auf dem Telefon ist der Vektor aus public/', () => {
     // Das waere derselbe Befund in neuer Verpackung.
     expect(HTML).not.toMatch(/<image\b/)
     expect(HTML).not.toContain('data:image/')
-    expect([...zeichengruppe(HTML).matchAll(/<path d="/g)]).toHaveLength(3)
+    expect([...zeichengruppe(HTML).matchAll(/<path\b[^>]*\sd="/g)]).toHaveLength(3)
   })
 
   it('das viewBox kommt mit — sonst zeichnet <use> ins Leere', () => {
-    const symbol = HTML.match(/<symbol id="lu-monogram"[^>]*>/)?.[0] ?? ''
+    const symbol = HTML.match(/<symbol id="pny-monogram"[^>]*>/)?.[0] ?? ''
     const wurzel = VEKTOR.match(/<svg[^>]*>/)?.[0] ?? ''
     const viewBox = (s: string) => s.match(/viewBox="([^"]+)"/)?.[1]
     expect(viewBox(symbol)).toBe(viewBox(wurzel))
@@ -96,7 +96,7 @@ describe('und die Seite holt sich kein Bild mehr ueber HTTP', () => {
       ['client.js', codeOnly(JS)],
       ['styles.css', codeOnly(CSS)],
     ] as const) {
-      const treffer = [...quelle.matchAll(/(?:src|href|url\()\s*=?\s*["']?(\/LU-[^"')\s]+)/g)].map(
+      const treffer = [...quelle.matchAll(/(?:src|href|url\()\s*=?\s*["']?(\/PNY-[^"')\s]+)/g)].map(
         (m) => m[1],
       )
       expect(treffer, `${name} laedt ${treffer.join(', ')} — der Server routet das nicht`).toEqual([])
@@ -104,9 +104,9 @@ describe('und die Seite holt sich kein Bild mehr ueber HTTP', () => {
   })
 
   it('die vier Anzeigestellen teilen sich das eine Symbol', () => {
-    expect(codeOnly(JS).match(/<use href="#lu-monogram"\/>/g)).toHaveLength(1)
+    expect(codeOnly(JS).match(/<use href="#pny-monogram"\/>/g)).toHaveLength(1)
     expect(codeOnly(JS).match(/monogram\('/g)).toHaveLength(4)
-    expect(codeOnly(HTML).match(/id="lu-monogram"/g)).toHaveLength(1)
+    expect(codeOnly(HTML).match(/id="pny-monogram"/g)).toHaveLength(1)
   })
 
   it('der Sprite-Traeger ist unsichtbar, ohne display:none zu benutzen', () => {

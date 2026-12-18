@@ -81,7 +81,7 @@ for (const size of WINDOWS_SIZES) {
 
     const picture = page.getByTestId('create-stage').locator('img[src^="data:image/png"]').first()
     await expect(picture).toBeVisible({ timeout: 30_000 })
-    if (process.env.LU_SHOTS) await page.screenshot({ path: `${process.env.LU_SHOTS}/long-prompt-result-${size.width}.png` })
+    if (process.env.PNY_SHOTS) await page.screenshot({ path: `${process.env.PNY_SHOTS}/long-prompt-result-${size.width}.png` })
     await expect(picture).toBeInViewport({ ratio: 1 })
     await expectInside(picture, page.getByTestId('create-stage'))
     // Large enough to see what was made, not a strip.
@@ -113,7 +113,7 @@ test('windows local: a long prompt leaves the stage its room for the result show
   await expect(picture).toBeVisible({ timeout: 15_000 })
 
   await page.locator('textarea').first().fill(LONG)
-  if (process.env.LU_SHOTS) await page.screenshot({ path: `${process.env.LU_SHOTS}/long-prompt-windows.png` })
+  if (process.env.PNY_SHOTS) await page.screenshot({ path: `${process.env.PNY_SHOTS}/long-prompt-windows.png` })
   await expectFieldScrolls(page)
   await expect(picture).toBeInViewport({ ratio: 1 })
   await expectInside(picture, page.getByTestId('create-stage'))

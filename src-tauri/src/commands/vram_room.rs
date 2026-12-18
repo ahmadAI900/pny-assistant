@@ -1,6 +1,6 @@
 //! Making room on the graphics card: one way for every run (3.1.4).
 //!
-//! Four programs can hold graphics memory on a machine LU runs on: the LU
+//! Four programs can hold graphics memory on a machine PNY runs on: the PNY
 //! Engine (with its embedding helper and dictation), ComfyUI, Ollama and LM
 //! Studio. Before 3.1.4 each kind of run freed the others in its own way: the
 //! engine start asked ComfyUI and Ollama and forgot LM Studio, a render made
@@ -12,7 +12,7 @@
 //! `make_room` is the one way now. The caller says which holders it needs to
 //! leave alone, everything else is asked to let go, and the answer says what
 //! was freed, what could not be freed and why, and how much is free once the
-//! releases have landed. Nothing here ends a program that is not LU's: Ollama
+//! releases have landed. Nothing here ends a program that is not PNY's: Ollama
 //! and LM Studio are asked to unload their models, ComfyUI to drop its cache.
 //!
 //! On a Mac the card is the machine's memory, so "free" is the memory the
@@ -78,7 +78,7 @@ impl Holder {
     }
 }
 
-/// Every holder, in the order they are asked: LU's own processes first, they
+/// Every holder, in the order they are asked: PNY's own processes first, they
 /// end at once; then the three that release in their own time.
 pub(crate) const ALL_HOLDERS: [Holder; 6] =
     [Holder::Voice, Holder::Engine, Holder::Embed, Holder::Ollama, Holder::LmStudio, Holder::Comfyui];
@@ -132,8 +132,8 @@ impl Room {
 // ── What other programs hold ─────────────────────────────────────────────
 
 /// Graphics memory in use at the moment of a reading: the desktop, a browser
-/// playing a video, a game, and whatever of LU's own holders is still loaded.
-/// Read right after `make_room` it is what LU cannot free. `None` when the
+/// playing a video, a game, and whatever of PNY's own holders is still loaded.
+/// Read right after `make_room` it is what PNY cannot free. `None` when the
 /// probe did not say the card's size or measured no free memory.
 pub(crate) fn held_by_others(reading: &VramReading) -> Option<u64> {
     if !reading.free {
@@ -147,7 +147,7 @@ pub(crate) fn held_by_others(reading: &VramReading) -> Option<u64> {
 /// (`vram_plan::RESERVE_MEASURED`) was measured on such a machine and already
 /// covers it.
 ///
-/// Measured on the owner's PC (RTX 5080, 28.11.2026, nothing of LU loaded,
+/// Measured on the owner's PC (RTX 5080, 28.11.2026, nothing of PNY loaded,
 /// the desktop and the app's own windows): `nvidia-smi` says 1200 MiB used
 /// and 14778 of 16303 MiB free, so total minus free, which is what
 /// `held_by_others` reads, is 1525 MiB (the driver keeps about 300 MiB that
@@ -344,14 +344,14 @@ fn list(names: &[&str]) -> String {
     }
 }
 
-/// The sentence that goes with "it does not fit": what LU already freed, and
+/// The sentence that goes with "it does not fit": what PNY already freed, and
 /// what other programs still hold. `None` when there is nothing to say, which
 /// is the case on a machine where nothing else was loaded.
 pub(crate) fn room_sentence(room: &Room, unified: bool) -> Option<String> {
     let mut out = String::new();
     if !room.freed.is_empty() {
         let names: Vec<&str> = room.freed.iter().map(|h| h.label()).collect();
-        out.push_str(&format!("LU already unloaded {}", list(&names)));
+        out.push_str(&format!("PNY already unloaded {}", list(&names)));
         if room.gained() >= 100 * MIB {
             out.push_str(&format!(", which freed {}", gb(room.gained())));
         }
@@ -543,12 +543,12 @@ mod tests {
         let room = make_room_on(&mut m, &[Holder::Engine]);
         assert_eq!(
             room_sentence(&room, false).unwrap(),
-            "LU already unloaded Ollama and ComfyUI, which freed 6.8 GB. Other programs hold 4.0 GB of the graphics memory; closing a video, a game or a browser gives it back."
+            "PNY already unloaded Ollama and ComfyUI, which freed 6.8 GB. Other programs hold 4.0 GB of the graphics memory; closing a video, a game or a browser gives it back."
         );
     }
 
     #[test]
-    fn the_sentence_names_only_other_programs_when_lu_had_nothing_to_free() {
+    fn the_sentence_names_only_other_programs_when_pny_had_nothing_to_free() {
         let mut m = Fake::new(16000, 6144, &[]);
         let room = make_room_on(&mut m, &[]);
         assert_eq!(
@@ -563,7 +563,7 @@ mod tests {
         let room = make_room_on(&mut m, &[Holder::Engine]);
         assert_eq!(
             room_sentence(&room, true).unwrap(),
-            "LU already unloaded ComfyUI, which freed 8.8 GB. The other programs on this Mac use 20 GB of its memory; closing some of them gives it back."
+            "PNY already unloaded ComfyUI, which freed 8.8 GB. The other programs on this Mac use 20 GB of its memory; closing some of them gives it back."
         );
     }
 

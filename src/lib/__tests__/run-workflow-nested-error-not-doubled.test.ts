@@ -1,5 +1,5 @@
 /**
- * R2-5 (lu-301/bau/review-offload2.md, Runde 2, kosmetisch): `run_workflow`'s
+ * R2-5 (pny-301/bau/review-offload2.md, Runde 2, kosmetisch): `run_workflow`'s
  * own tool result needs an "Error:" prefix so an OUTER engine's
  * `executeToolStep` (`startsWith('Error:')`) recognizes a nested workflow
  * failure (see the long comment on `onStepError` in

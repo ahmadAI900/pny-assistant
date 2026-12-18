@@ -1659,7 +1659,7 @@ html[data-m-room='cramped'] .m-chat-scroll > .m-empty {
   padding-top: var(--m-s1);
 }
 /* Very large text and a notice above the chat: the notice and the composer leave the greeting a strip, and
-   at its full size "Ask LU anything" was half under the composer and the line below it out of sight (small
+   at its full size "Ask PNY anything" was half under the composer and the line below it out of sight (small
    iPhone, K10). In little room the greeting is a heading of the size of a title with its line right under it,
    and the mark, which is decoration, gives its room away. */
 html[data-m-room] .m-chat-scroll > .m-empty {
@@ -1674,14 +1674,14 @@ html[data-m-room] .m-chat-scroll > .m-empty > .m-empty-title {
    phone there is room for it above the three lines (iPhone, package 8, B1). The chat page says so
    with data-m-mark-fits (screens/chat/parts/mark-room.ts).
    Check Android package 18, A1 rest: outside little room (320x487 upright, text zoom 1.0, a notice above) the mark
-   that did not fit stayed in its place, only invisible under data-m-greeting, and pushed "Ask LU anything" under the
+   that did not fit stayed in its place, only invisible under data-m-greeting, and pushed "Ask PNY anything" under the
    composer; the measure counts the greeting without it. So wherever it does not fit, it goes. */
 html[data-m-room] .m-chat-scroll:not([data-m-mark-fits]) > .m-empty > .m-empty-mark,
 /* data-m-greeting="words": every word fits, the mark does not (screens/chat/parts/mark-room.ts). */
 .m-chat-scroll[data-m-greeting] > .m-empty > .m-empty-mark {
   display: none !important;
 }
-/* Check Android package 17, A1: on its side at 511x272, text zoom 2.0 and a notice above, "Ask LU anything" lay
+/* Check Android package 17, A1: on its side at 511x272, text zoom 2.0 and a notice above, "Ask PNY anything" lay
    half under the composer. A greeting without buttons shows what fits whole: the heading alone, or nothing (the
    notice and the composer say what to do). Measured like the mark (screens/chat/parts/mark-room.ts); hidden keeps
    the place, so the measure stays the same. */

@@ -1,5 +1,5 @@
 /**
- * The hint at the top of the browser page (mobile-client/client.js): the LU
+ * The hint at the top of the browser page (mobile-client/client.js): the PNY
  * app is the better way in. It links the download page, says nothing about
  * credits, and stays hidden once closed. The shipped function runs here.
  */
@@ -40,7 +40,7 @@ describe('the app hint on the browser page', () => {
   it('sits under the header of the shell and remembers the close in this browser', () => {
     const src = clientSource()
     expect(src).toContain("appHintHtml(navigator.userAgent, appHintHidden())")
-    expect(src).toContain("var APP_HINT_KEY = 'lu-remote-app-hint-hidden';")
+    expect(src).toContain("var APP_HINT_KEY = 'pny-remote-app-hint-hidden';")
     expect(src.indexOf('appHintHtml(navigator.userAgent')).toBeGreaterThan(src.indexOf("'<div class=\"app-header\">'"))
   })
 })

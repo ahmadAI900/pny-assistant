@@ -52,7 +52,7 @@ export class StudioQuoteChangedError extends CloudJobError {
  *  - a raw network/CORS failure (the route has no `withCors`/`OPTIONS` at
  *    all, the browser never lets the response reach this code; the
  *    documented pre-P0 state of both routes today). cloudFetch already turns
- *    that into its own CloudJobError(status 0, "Could not reach the LU
+ *    that into its own CloudJobError(status 0, "Could not reach the PNY
  *    Cloud server...") for every OTHER cloud call; here it is reworded once
  *    more, because "try again in a moment" reads as a blip and this is a
  *    version gap. Any other rejection (401 not signed in, 408 timeout, a

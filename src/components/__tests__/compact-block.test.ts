@@ -58,7 +58,7 @@ describe('Eine Zeile wie ein Werkzeugaufruf', () => {
   it('waehrend des Laufs: "Compacting conversation…" mit dem Schimmer eines laufenden Werkzeugs', () => {
     const html = rendern()
     expect(html).toContain('Compacting conversation…')
-    expect(html).toContain('lu-tool-shimmer')
+    expect(html).toContain('pny-tool-shimmer')
     expect(html).toContain('data-testid="compact-running"')
   })
 
@@ -68,7 +68,7 @@ describe('Eine Zeile wie ein Werkzeugaufruf', () => {
     // stuenden zwei verschiedene Zahlen fuer denselben Stand nebeneinander.
     const html = rendern(schnitt())
     expect(html).toContain('Compacted, 28.9K → 17.9K')
-    expect(html).not.toContain('lu-tool-shimmer')
+    expect(html).not.toContain('pny-tool-shimmer')
   })
 
   it('kein Logo, kein Kasten: ein Symbol in Werkzeuggroesse und Text', () => {

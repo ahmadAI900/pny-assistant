@@ -63,7 +63,7 @@ describe('what must NOT change', () => {
   it('NEGATIVE CONTROL: a cloud model declaring no tools stays disabled', () => {
     // This is the reason the serverTools rule existed. Losing it would hand
     // the user a mid-run 400 on the cloud models without function calling.
-    expect(canUseTools({ name: 'lu-cloud::some-model', supportsTools: false })).toBe(false)
+    expect(canUseTools({ name: 'pny-cloud::some-model', supportsTools: false })).toBe(false)
   })
 
   it('a proven rejection disables a CLOUD model, and only a cloud one', async () => {
@@ -73,7 +73,7 @@ describe('what must NOT change', () => {
       useProviderStore: { getState: () => ({ providers: { openai: { isLocal: true } } }) },
     }))
     const fresh = await import('../../../lib/tool-support')
-    expect(fresh.canUseTools({ name: 'lu-cloud::some-model', supportsTools: true })).toBe(false)
+    expect(fresh.canUseTools({ name: 'pny-cloud::some-model', supportsTools: true })).toBe(false)
     // Locally a proven rejection only means "no NATIVE tools". The XML path is
     // pure prompting and is exactly what it falls back to, which is also why
     // the toggle must no longer treat that verdict as a hard no.

@@ -1,6 +1,6 @@
 /**
  * GH #235 (Ducky-94): "free VRAM without restarting", an idle timer that
- * unloads the chat model. LU had it for the LU Engine only (engine_idle.rs).
+ * unloads the chat model. PNY had it for the LU Engine only (engine_idle.rs).
  * The same setting now reaches Ollama as `keep_alive` and LM Studio as its
  * own idle TTL (`lms load --ttl`, `ttl` on a request), and it sits in a
  * section of its own under AI Backends, not inside the LU Engine section that

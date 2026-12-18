@@ -141,7 +141,7 @@ export function IntentBar() {
             {(hub || meta.isNew) && (
               // The area is new in 3.1.0, Scene to Video in 3.1.3: one quiet
               // mark, accent text on a faint accent ground, as in the sketches.
-              <span className="mr-[5px] rounded-full bg-lu-accent/15 px-[5px] py-px lu-new-mark text-lu-accent" aria-hidden>
+              <span className="mr-[5px] rounded-full bg-pny-accent/15 px-[5px] py-px pny-new-mark text-pny-accent" aria-hidden>
                 NEW
               </span>
             )}

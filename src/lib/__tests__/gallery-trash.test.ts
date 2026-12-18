@@ -7,7 +7,7 @@ import { deleteFate, deleteFateOf, deleteFates, isTrashableMacRender, isTrashabl
 import type { GalleryItem } from '../../stores/createStore'
 
 const item = (over: Partial<GalleryItem> = {}): GalleryItem => ({
-  id: 'a', type: 'image', filename: 'locally_uncensored_00001_.png', subfolder: '', prompt: '', negativePrompt: '',
+  id: 'a', type: 'image', filename: 'pny_assistant_00001_.png', subfolder: '', prompt: '', negativePrompt: '',
   model: 'm', modelType: 'sdxl', seed: 1, steps: 1, cfgScale: 1, sampler: 'euler', scheduler: 'normal',
   width: 1, height: 1, batchSize: 1, createdAt: 1, ...over,
 }) as GalleryItem
@@ -17,7 +17,7 @@ beforeEach(() => { backend.call.mockReset().mockResolvedValue({ trashed: true, m
 describe('gallery delete reaches the file (Discord 2026-09-25)', () => {
   it('a local ComfyUI render goes to the Recycle Bin', async () => {
     expect(await trashGalleryFile(item({ subfolder: 'x' }), [])).toBeNull()
-    expect(backend.call).toHaveBeenCalledWith('trash_comfy_output', { filename: 'locally_uncensored_00001_.png', subfolder: 'x' })
+    expect(backend.call).toHaveBeenCalledWith('trash_comfy_output', { filename: 'pny_assistant_00001_.png', subfolder: 'x' })
   })
 
   it('cloud, input files and files another entry still shows are left alone, and an MLX file is not a ComfyUI one', () => {
@@ -37,8 +37,8 @@ describe('gallery delete reaches the file (Discord 2026-09-25)', () => {
   // Persona walk of the Mac app, 09.10.2026, Fund 13: on a Mac the entry went
   // and the file stayed in the app's output folder.
   describe('a render of the Mac engines goes to the Trash', () => {
-    const still = () => item({ filename: 'mlx-1.png', localPath: '/Users/x/Library/Application Support/lu-labs/images/mlx-1-2.png' })
-    const clip = () => item({ type: 'video', filename: '', localPath: '/Users/x/Library/Application Support/lu-labs/videos/abc.mp4' })
+    const still = () => item({ filename: 'mlx-1.png', localPath: '/Users/x/Library/Application Support/pny-labs/images/mlx-1-2.png' })
+    const clip = () => item({ type: 'video', filename: '', localPath: '/Users/x/Library/Application Support/pny-labs/videos/abc.mp4' })
 
     it('a still and a clip are handed to mlx_output_trash by their path, and to nothing else', async () => {
       expect(await trashGalleryFile(still(), [])).toBeNull()

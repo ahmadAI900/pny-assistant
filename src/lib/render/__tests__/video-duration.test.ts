@@ -10,9 +10,9 @@
  * contract" vergleicht API- gegen Worker-Kopie im selben Repo; dafuer gibt es
  * im Desktop keine Entsprechung. Stattdessen haelt der Fall unten
  * video-durations.json byteidentisch gegen den Web-Worktree, wenn
- * LU_WEB_REPO gesetzt ist, und ueberspringt sonst sauber.
+ * PNY_WEB_REPO gesetzt ist, und ueberspringt sonst sauber.
  *
- * Run mit Drift-Pruefung: LU_WEB_REPO=/pfad/zum/web npx vitest run \
+ * Run mit Drift-Pruefung: PNY_WEB_REPO=/pfad/zum/web npx vitest run \
  *   src/lib/render/__tests__/video-duration.test.ts
  */
 import { describe, expect, it } from 'vitest'

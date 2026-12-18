@@ -95,7 +95,7 @@ export async function deleteAccount(online: () => boolean = isOnlineNow): Promis
  *
  * Resolves true only for `stored: true`. Never throws and never retries: the
  * code is dead after five minutes or one use anyway. False is not an error of
- * the deletion, it only means LU cannot say the Apple link was ended.
+ * the deletion, it only means PNY cannot say the Apple link was ended.
  */
 export async function handAppleCode(code: string): Promise<boolean> {
   if (!code) return false

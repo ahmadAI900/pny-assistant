@@ -108,7 +108,7 @@ describe('an old stored temperature', () => {
 describe('a request a backend refused over the temperature', () => {
   const cloud400 = new ProviderError(
     'inference upstream error ({"error":"temperature must be at least 0 and at most 1.","request_id":"x"})',
-    'lu-cloud',
+    'pny-cloud',
     undefined,
     400,
   )
@@ -122,7 +122,7 @@ describe('a request a backend refused over the temperature', () => {
   })
 
   it('NEGATIVKONTROLLE: any other 400 keeps the generic sentence', () => {
-    const other = new ProviderError('max_tokens is too large', 'lu-cloud', undefined, 400)
+    const other = new ProviderError('max_tokens is too large', 'pny-cloud', undefined, 400)
     expect(explainSendRefusal(other)?.startsWith(BAD_REQUEST_SENTENCE)).toBe(true)
   })
 })

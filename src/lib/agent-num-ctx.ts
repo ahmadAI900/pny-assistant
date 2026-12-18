@@ -11,7 +11,7 @@
  * (2026-07-25): the chat request went out with `num_ctx: 32768` and the memory
  * extraction that follows EVERY agent turn went out with no options at all, so
  * Ollama threw away the 32k allocation and reloaded the model at its own
- * default. `ollama ps` then reported `context_length: 4096` while LU's own bar
+ * default. `ollama ps` then reported `context_length: 4096` while PNY's own bar
  * still said "ctx 32K", and each turn paid for two model loads instead of one.
  *
  * So: same model, same num_ctx, no reload. Callers that talk to a different
@@ -26,9 +26,9 @@ import { getModelMaxTokens } from './context-compaction'
 
 /**
  * @param modelId       provider-local model id (already stripped of any prefix)
- * @param providerId    'ollama' | 'openai' | 'lu-cloud' | …
+ * @param providerId    'ollama' | 'openai' | 'pny-cloud' | …
  * @param override      the user's contextWindowOverride (0 = none)
- * @param fullModelName the UNstripped model name ('lu-cloud:Qwen/…') — needed
+ * @param fullModelName the UNstripped model name ('pny-cloud:Qwen/…') — needed
  *                      to resolve a cloud model's real window from the catalog
  *
  * The override wins outright. Without one, Ollama models get their REAL context

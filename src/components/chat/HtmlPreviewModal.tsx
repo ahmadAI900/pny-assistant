@@ -43,7 +43,7 @@ export function HtmlPreviewModal({ code, language, onClose }: Props) {
   return createPortal(
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 z-[200] flex items-center justify-center lu-dialog-scrim p-4"
+        className="fixed inset-0 z-[200] flex items-center justify-center pny-dialog-scrim p-4"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -51,7 +51,7 @@ export function HtmlPreviewModal({ code, language, onClose }: Props) {
         onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
       >
         <motion.div
-          className="lu-dialog rounded-lg outline-none flex flex-col overflow-hidden w-full max-w-[95vw] h-[calc(90vh/var(--ui-scale))] max-h-[900px]"
+          className="pny-dialog rounded-lg outline-none flex flex-col overflow-hidden w-full max-w-[95vw] h-[calc(90vh/var(--ui-scale))] max-h-[900px]"
           initial={{ scale: 0.96, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.96, opacity: 0 }}

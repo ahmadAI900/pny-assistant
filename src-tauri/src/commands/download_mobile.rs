@@ -4,7 +4,7 @@
 //! app. On a phone that task dies with the app: iOS suspends the process a
 //! few seconds after it leaves the screen, Android stops its network. A
 //! model takes minutes to hours, so there the transfer belongs to the
-//! operating system (plugins/lu-native: URLSession in the background on iOS,
+//! operating system (plugins/pny-native: URLSession in the background on iOS,
 //! a foreground service on Android). It keeps running when the app is gone,
 //! and it checks size and SHA-256 and renames the file into place without
 //! any of this code being loaded.
@@ -22,7 +22,7 @@
 
 use std::collections::HashMap;
 
-use tauri_plugin_lu_native::{BgDownload, BgState};
+use tauri_plugin_pny_native::{BgDownload, BgState};
 
 use crate::state::DownloadProgress;
 
@@ -137,8 +137,8 @@ mod phone {
 
     use serde_json::{json, Value};
     use tauri::{AppHandle, State};
-    use tauri_plugin_lu_native::download::BgCommand;
-    use tauri_plugin_lu_native::{BgStart, LuNativeExt};
+    use tauri_plugin_pny_native::download::BgCommand;
+    use tauri_plugin_pny_native::{BgStart, PnyNativeExt};
 
     use super::*;
     use crate::commands::download::{
@@ -173,7 +173,7 @@ mod phone {
             headers,
             title: Some(title),
         };
-        app.lu_native().bg_start(start).await.map_err(String::from)
+        app.pny_native().bg_start(start).await.map_err(String::from)
     }
 
     #[tauri::command]
@@ -223,7 +223,7 @@ mod phone {
         let own = state.downloads.lock().map(|d| d.clone()).unwrap_or_default();
         // A native side that cannot answer yet (the app is still starting)
         // is an empty list, not an error: the poll comes again.
-        let native = app.lu_native().bg_list().await.unwrap_or_default();
+        let native = app.pny_native().bg_list().await.unwrap_or_default();
         Ok(serde_json::to_value(merge_progress(own, &native)).unwrap_or_default())
     }
 
@@ -235,7 +235,7 @@ mod phone {
     #[tauri::command]
     pub async fn set_download_limit(app: AppHandle, mb_per_sec: f64) -> Result<(), String> {
         let bps = crate::commands::download::download_limit_bps(mb_per_sec)?;
-        match app.lu_native().bg_limit(Some(bps)).await.map_err(String::from)? {
+        match app.pny_native().bg_limit(Some(bps)).await.map_err(String::from)? {
             Some(_) => Ok(()),
             None if bps == 0 => Ok(()),
             None => Err("This phone cannot limit the download speed: the system carries the download itself.".to_string()),
@@ -244,7 +244,7 @@ mod phone {
 
     #[tauri::command]
     pub async fn pause_download(app: AppHandle, id: String) -> Result<Value, String> {
-        match app.lu_native().bg_command(&id, BgCommand::Pause).await {
+        match app.pny_native().bg_command(&id, BgCommand::Pause).await {
             Ok("not_found") => Ok(json!({"status": "not_active"})),
             Ok(_) => Ok(json!({"status": "pausing"})),
             // Finished, failed or being checked: nothing to pause.
@@ -256,7 +256,7 @@ mod phone {
     /// file goes, as on the desktop.
     #[tauri::command]
     pub async fn cancel_download(app: AppHandle, id: String) -> Result<Value, String> {
-        let native = app.lu_native();
+        let native = app.pny_native();
         // A finished download is not cancelled, its row is only taken away.
         if native.bg_command(&id, BgCommand::Cancel).await.is_err() {
             let _ = native.bg_command(&id, BgCommand::Forget).await;
@@ -267,7 +267,7 @@ mod phone {
     /// Take a settled row out of the list and leave the disk alone.
     #[tauri::command]
     pub async fn clear_download_entry(app: AppHandle, id: String) -> Result<Value, String> {
-        match app.lu_native().bg_command(&id, BgCommand::Forget).await {
+        match app.pny_native().bg_command(&id, BgCommand::Forget).await {
             Ok("not_found") => Ok(json!({"status": "not_found"})),
             Ok(_) => Ok(json!({"status": "cleared"})),
             Err(_) => Ok(json!({"status": "still_active"})),
@@ -289,7 +289,7 @@ mod phone {
         // `subfolder` names a ComfyUI folder and `authToken` is a CivitAI
         // key. A phone downloads text models into the app's model folder.
         let _ = (subfolder, authToken);
-        let native = app.lu_native();
+        let native = app.pny_native();
         if let Some(existing) = native.bg_find(&id).await.map_err(String::from)? {
             return match native.bg_command(&id, BgCommand::Resume).await {
                 Ok("already_running") => Ok(json!({"status": "already_running", "id": id})),
@@ -329,7 +329,7 @@ mod phone {
                 roots.push(path);
             }
         }
-        let native = app.lu_native().bg_list().await.unwrap_or_default();
+        let native = app.pny_native().bg_list().await.unwrap_or_default();
         let live = owned_stems(&native);
         tokio::task::spawn_blocking(move || scan_for_partials(roots, live))
             .await

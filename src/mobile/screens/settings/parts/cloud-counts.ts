@@ -3,7 +3,7 @@
  *
  * The page names a number BEFORE anybody is signed in, so there is no list
  * to count yet: the numbers stand here, counted by the one rule of
- * cloud-count-rule.ts (decision D1, mobile-docs/plaene/LU-CLOUD-SEITE.md)
+ * cloud-count-rule.ts (decision D1, mobile-docs/plaene/PNY-CLOUD-SEITE.md)
  * from the catalogue this app carries. The total is computed, never typed.
  * Once an account is signed in and its lists are loaded, the page counts the
  * lists it really shows instead (cloudCountsSeen below).

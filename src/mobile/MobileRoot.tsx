@@ -99,7 +99,7 @@ function AppServices() {
       if (awayMs < REFRESH_AFTER_MS) return
       // Also the fallback for a sign in whose deep link was lost: the account is asked again.
       void refresh()
-      window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+      window.dispatchEvent(new CustomEvent('pny-models-refresh'))
     },
   })
 

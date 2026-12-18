@@ -38,7 +38,7 @@
  *   Workflows, Sub agents) und Segment Blocked, Ask, Auto. "Use app defaults" setzt zurueck.
  *   - C5.15 "Set a goal": Unterseite mit Textfeld und "Set goal" (entspricht `/goal`).
  *   - C5.16 "Repeat a task": Unterseite mit Textfeld, Intervall und "Start loop" (entspricht `/loop`), Hinweis
- *   "Runs only while LU is open."
+ *   "Runs only while PNY is open."
  *   - C5.17 "Close".
  *   Zustaende: Gesperrte Zeilen zeigen den Grund im Zusatz, nie nur grau.
  */

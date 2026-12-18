@@ -4,7 +4,7 @@
  * went into the model twice and the pictures came out as noise. 3.0.9 had
  * the same with the lightx2v speed LoRA in the Wan 14B graph.
  *
- * This walks every model chain of every graph LU builds itself, for each
+ * This walks every model chain of every graph PNY builds itself, for each
  * family that loads a LoRA, with a stack that holds one LoRA twice (two
  * spellings of one file) and the LoRA the graph adds on its own. No chain may
  * hold one file twice. A LoRA-imported workflow (C72) is checked the same way.

@@ -88,7 +88,7 @@
   text-align: center;
 }
 
-/* An address is one word: it never breaks at its hyphen ("lu-" / "labs.ai"). */
+/* An address is one word: it never breaks at its hyphen ("pny-" / "labs.ai"). */
 .m-nobr {
   white-space: nowrap;
 }

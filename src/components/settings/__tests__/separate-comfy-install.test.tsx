@@ -45,7 +45,7 @@ describe('C80: a separate ComfyUI next to the found one', () => {
     expect(onInstall).not.toHaveBeenCalled()
   })
 
-  it('refuses the folder LU already uses', async () => {
+  it('refuses the folder PNY already uses', async () => {
     picked = 'C:\\Users\\a'
     const onInstall = vi.fn()
     render(<SeparateComfyInstall currentPath={'C:\\Users\\a\\ComfyUI'} onInstall={onInstall} />)

@@ -45,7 +45,7 @@ const nurCode = (src: string) =>
 
 /** Die Hinweis- und Fehlerbauteile aus der Inventur, die dort nicht mehr
  *  eingehaengt werden duerfen. */
-const HINWEIS_BAUTEILE = ['LuEngineSwitchBar', 'RetrievalErrorBar'] as const
+const HINWEIS_BAUTEILE = ['PnyEngineSwitchBar', 'RetrievalErrorBar'] as const
 
 describe('der Composer haengt keine Hinweis-Bauteile mehr ein', () => {
   it('ChatInput ZEICHNET keinen einzigen Hinweis mehr', () => {

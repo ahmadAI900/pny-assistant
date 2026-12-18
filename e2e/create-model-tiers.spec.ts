@@ -47,7 +47,7 @@ test('server with tiers: Best on top with its mark, Older models collected below
   await expect(page.getByText('Older models', { exact: true })).toHaveCount(0)
 
   await picker(page).click()
-  const list = page.locator('.lu-elevated')
+  const list = page.locator('.pny-elevated')
   await expect(list).toBeVisible()
   const names = await list.locator('button').evaluateAll((btns) => btns.map((b) => b.querySelector('.truncate')?.textContent ?? ''))
   // Z-Image Turbo is best, Nucleus follows, the two Flux models are older and go last.
@@ -72,7 +72,7 @@ test('server of today: every row stands neutral, no mark, no Older models row, n
   await bootIntoCloudCreate(page, { license: 'active', access: true, mediaLive: true })
   await expect(picker(page)).toBeVisible({ timeout: 15_000 })
   await picker(page).click()
-  const list = page.locator('.lu-elevated')
+  const list = page.locator('.pny-elevated')
   await expect(list).toBeVisible()
   const names = await list.locator('button').evaluateAll((btns) => btns.map((b) => b.querySelector('.truncate')?.textContent ?? ''))
   expect(names).toEqual(['Flux Schnell (fast)', 'Flux Dev (quality)'])

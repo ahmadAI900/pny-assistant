@@ -1,7 +1,7 @@
 /**
  * Notices of the computer (A17): "Answer ready", "Render ready", "Approval
- * needed" while LU is not on the screen, as notifications of the system
- * (lu-native local_notify). On the screen a short toast says it instead,
+ * needed" while PNY is not on the screen, as notifications of the system
+ * (pny-native local_notify). On the screen a short toast says it instead,
  * unless the user looks at that very chat. A switch in Settings, Remote turns
  * them off.
  *
@@ -12,7 +12,7 @@
  * Android allows a start only then, and let go when nothing waits.
  *
  * Honest limit: without a push service nothing comes once the system has
- * ended LU.
+ * ended PNY.
  */
 import { create } from 'zustand'
 import { noticeUrl, type NoticeTarget } from '../../../remote/noticeLink'
@@ -21,7 +21,7 @@ import { lifecycleState } from '../../../platform/lifecycle'
 import { notifyStatusOf, type NotifyStatus } from '../../../platform/notifications'
 import { REMOTE_STRINGS as S } from '../../../strings/remote'
 
-export const NOTICES_KEY = 'lu-remote-notices'
+export const NOTICES_KEY = 'pny-remote-notices'
 
 function readOn(): boolean {
   try {
@@ -76,7 +76,7 @@ export function setNoticeScreen(opts: { toast: (text: string) => void; isOpen: (
   isOpen = opts.isOpen
 }
 
-/** Say it: a notification when LU is away, a toast when it is on the screen and the user looks elsewhere. */
+/** Say it: a notification when PNY is away, a toast when it is on the screen and the user looks elsewhere. */
 export async function sayNotice(n: Notice): Promise<'system' | 'toast' | 'none'> {
   if (!useRemoteNotices.getState().on) return 'none'
   if (lifecycleState() === 'foreground') {
@@ -117,7 +117,7 @@ export async function noticeStatus(ms = 1_500): Promise<NotifyStatus> {
 }
 
 /** Set once the app put its own question ("Get notified ...?") in front of the user, whatever the answer was. */
-export const NOTICES_OFFERED_KEY = 'lu-remote-notices-offered'
+export const NOTICES_OFFERED_KEY = 'pny-remote-notices-offered'
 
 function offeredBefore(): boolean {
   try {
@@ -183,7 +183,7 @@ export function setWaiting(source: string, on: boolean, text = ''): void {
   waiting.set(source, on)
   const any = [...waiting.values()].some(Boolean)
   if (any === held) return
-  // Android starts the service only while LU is on the screen; a start in the background is not tried.
+  // Android starts the service only while PNY is on the screen; a start in the background is not tried.
   if (any && lifecycleState() !== 'foreground') return
   held = any
   void tryBridge((bridge) => bridge.remoteWatch?.(any, text)).catch(() => undefined)

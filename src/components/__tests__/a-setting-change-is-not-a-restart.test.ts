@@ -5,7 +5,7 @@ import { join } from 'node:path'
 /**
  * Making the text bigger must not take the app down with it.
  *
- * Measured on the emulator, with nothing running but LU: `settings put system
+ * Measured on the emulator, with nothing running but PNY: `settings put system
  * font_scale 1.15` while the app was open ended in
  *
  *   signal 6 (SIGABRT)
@@ -57,7 +57,7 @@ describe('the activity survives a system setting change', () => {
     // side twice in one process. onDestroy asks for a fresh start and ends
     // the process BEFORE super.onDestroy() tells Rust anything.
     const activity = readFileSync(
-      join(process.cwd(), 'src-tauri/gen/android/app/src/main/java/com/purpledoubled/locallyuncensored/MainActivity.kt'),
+      join(process.cwd(), 'src-tauri/gen/android/app/src/main/java/com/purpledoubled/pnyassistant/MainActivity.kt'),
       'utf8',
     )
     const at = activity.indexOf('override fun onDestroy()')

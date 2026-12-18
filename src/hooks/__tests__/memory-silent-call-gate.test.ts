@@ -1,5 +1,5 @@
 /**
- * A7: the auto-memory extraction is a PAID call on lu-cloud, so it only fires
+ * A7: the auto-memory extraction is a PAID call on pny-cloud, so it only fires
  * with the explicit opt-in, and then on the cheapest catalogue model instead of
  * the active one.
  *
@@ -12,7 +12,7 @@
  * NEGATIVE CONTROL (verified by hand, documented so the next reader can redo
  * it): drop the `if (!call) return` in useMemory.ts's extractMemoriesFromPair,
  * or make silentCallAllowed return true unconditionally, and
- * "fires no request on lu-cloud without the opt-in" goes red.
+ * "fires no request on pny-cloud without the opt-in" goes red.
  *
  * Run: npx vitest run src/hooks/__tests__/memory-silent-call-gate.test.ts
  */
@@ -121,8 +121,8 @@ beforeEach(() => {
   memoryEntries = []
   memorySettings = { autoExtractEnabled: true, autoExtractInAllModes: false }
   models = [
-    { name: 'lu-cloud::Qwen/Qwen3-Coder-480B-A35B-Instruct', type: 'text' },
-    { name: 'lu-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo', type: 'text' },
+    { name: 'pny-cloud::Qwen/Qwen3-Coder-480B-A35B-Instruct', type: 'text' },
+    { name: 'pny-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo', type: 'text' },
     { name: 'qwen3:8b', type: 'text' },
   ]
 })
@@ -211,9 +211,9 @@ describe('project extraction isolation', () => {
   })
 })
 
-describe('lu-cloud', () => {
+describe('pny-cloud', () => {
   it('fires no request without the opt-in (the shipped default)', async () => {
-    activeModel = 'lu-cloud::Qwen/Qwen3-Coder-480B-A35B-Instruct'
+    activeModel = 'pny-cloud::Qwen/Qwen3-Coder-480B-A35B-Instruct'
     memoryCloudOptIn = false
 
     await threeTurns()
@@ -222,7 +222,7 @@ describe('lu-cloud', () => {
   })
 
   it('fires on the cheapest catalogue model once the user opts in', async () => {
-    activeModel = 'lu-cloud::Qwen/Qwen3-Coder-480B-A35B-Instruct'
+    activeModel = 'pny-cloud::Qwen/Qwen3-Coder-480B-A35B-Instruct'
     memoryCloudOptIn = true
 
     await threeTurns()
@@ -350,8 +350,8 @@ describe('a session digest', () => {
     expect(chatStream).toHaveBeenCalledTimes(1)
   })
 
-  it('still fires no request on lu-cloud without the opt-in', async () => {
-    activeModel = 'lu-cloud::Qwen/Qwen3-Coder-480B-A35B-Instruct'
+  it('still fires no request on pny-cloud without the opt-in', async () => {
+    activeModel = 'pny-cloud::Qwen/Qwen3-Coder-480B-A35B-Instruct'
     memoryCloudOptIn = false
     await extractMemoriesFromPair('question', LONG_REPLY, 'voice-1', digest)
     expect(chatStream).not.toHaveBeenCalled()

@@ -71,10 +71,10 @@ const NON_CACHEABLE_TOOLS = new Set<string>([
   'set_setting',
   // C60: the batch change and the actions read and change live state.
   'set_settings',
-  'lu_models',
-  'lu_service',
-  'lu_download',
-  'lu_open_settings',
+  'pny_models',
+  'pny_service',
+  'pny_download',
+  'pny_open_settings',
   // C60-S5: a search may differ a minute later, and install and assign ask the user.
   'workflow_find',
   'workflow_inspect',
@@ -111,7 +111,7 @@ function isNonCacheableTool(name: string): boolean {
   // cache answered 97 of 101 calls with the picture and the sentence of the
   // first ones, no window moved, and the model never saw that.
   if (MUTATING_TOOLS.has(name)) return true
-  // A tool of a connected MCP server acts in a program LU knows nothing
+  // A tool of a connected MCP server acts in a program PNY knows nothing
   // about. Whether it reads or writes there is not ours to guess.
   if (toolRegistry.getToolByName(name)?.source === 'external') return true
   // git_* covers the redirected typed git tools, reads and writes alike.

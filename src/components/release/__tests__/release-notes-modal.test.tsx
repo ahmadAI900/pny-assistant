@@ -173,13 +173,13 @@ describe('grouped changes', () => {
     // The row's own colour lives on the button that wraps the span
     // (ReleaseNotesModal.tsx's ReleaseNoteRow), so the check has to run
     // against `closest('button')`, the element whose class list is real.
-    // Proven by mutation: setting the button's className to text-lu-accent
+    // Proven by mutation: setting the button's className to text-pny-accent
     // made this assertion fail before this fix; it now catches that.
     render(<ReleaseNoteBody note={withGroups} onClose={() => {}} />)
     const sectionHeading = screen.getByText('Engine and hardware')
-    expect(sectionHeading.className).toContain('text-lu-accent')
+    expect(sectionHeading.className).toContain('text-pny-accent')
     const itemTitleButton = screen.getByText('Engine title one.').closest('button')!
-    expect(itemTitleButton.className).not.toContain('text-lu-accent')
+    expect(itemTitleButton.className).not.toContain('text-pny-accent')
   })
 
   it('an item with no title (plain string) renders its own text directly, with nothing to click', () => {

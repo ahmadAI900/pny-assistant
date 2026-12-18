@@ -51,7 +51,7 @@ async function refusedBy(kind: 'openai' | 'anthropic', id: ProviderConfig['id'],
 
 describe('the cloud names the limit of one model', () => {
   it('and the sentence arrives word for word, with the wait and as something worth another try', async () => {
-    const err = await refusedBy('openai', 'lu-cloud',
+    const err = await refusedBy('openai', 'pny-cloud',
       JSON.stringify({ error: MODEL_LIMIT, code: 'model_rate_limited', model: 'qwen', retry_after_seconds: 12 }),
       { 'retry-after': '12' })
     expect(err.message).toBe(MODEL_LIMIT)
@@ -64,7 +64,7 @@ describe('the cloud names the limit of one model', () => {
 
 describe('a server that sends only the label', () => {
   it('the cloud: our sentence, with the wait, and nothing about an account', async () => {
-    const err = await refusedBy('openai', 'lu-cloud', JSON.stringify({ error: 'too many requests' }), { 'retry-after': '37' })
+    const err = await refusedBy('openai', 'pny-cloud', JSON.stringify({ error: 'too many requests' }), { 'retry-after': '37' })
     expect(err.message).toBe('The server is limiting requests right now. Please send your message again in about 37 seconds. Nothing was charged.')
     expect(err.message).not.toMatch(/account/i)
   })

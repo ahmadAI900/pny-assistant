@@ -237,14 +237,14 @@ const writing: Motif = {
   },
 }
 
-// ── Shell: L turns into a prompt, U drops to a blinking cursor ──────────────
+// ── Shell: the P turns into a prompt, the N and Y drop to a blinking cursor ─
 const cursor = (i: number, x: number): Track =>
   token([0, { ...moveTo(tokenId(i), x, 14), sx: 1.3, o: 1 }], [0.5, {}], [0.52, { o: 0 }], [0.98, {}], [1, { o: 1 }])
 const running: Motif = {
   dur: 1.1,
   still: 0.25,
   tracks: {
-    // The bar is cut to the foot's length so both arms of the prompt match.
+    // The bar is cut back so the turned P reads as one prompt mark.
     lb: hold(fromFloor('lb', 0.56)),
     GL: hold(turnAbout('GL', { x: 5, y: 14 }, -135, { x: 7.6, y: 10 })),
     GU: hold({ ...fromFloor('GU', 0.2), o: 0 }),

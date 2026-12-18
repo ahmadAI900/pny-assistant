@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * WAECHTER. Eigner am 21.09.2026: "die LU engine missing meldung ist schon
+ * WAECHTER. Eigner am 21.09.2026: "die PNY engine missing meldung ist schon
  * wieder im prompt fenster! NICHTS im prompt fenster!"
  *
  * Harte Regel seit diesem Tag: ueber oder in der Eingabezeile des Chats

@@ -6,9 +6,9 @@
 //!   own installers, the stores and the package managers put it are looked at
 //!   (see `candidates`). A path never comes from the frontend, a web page or a
 //!   model file: what runs is always a binary found here.
-//! * `blender_open` saves the GLB into LU's own folder and starts Blender with
+//! * `blender_open` saves the GLB into PNY's own folder and starts Blender with
 //!   its window and our script, which imports the model, names it and frames
-//!   the view. LU does not wait for it.
+//!   the view. PNY does not wait for it.
 //! * `blender_convert` runs Blender in the background (`-b --factory-startup`,
 //!   so the user's own preferences and add-ons stay out of it and are never
 //!   written) to make a `.blend` with the textures packed in, or an `.fbx`.
@@ -36,7 +36,7 @@ use serde::Serialize;
 use tauri::Manager;
 
 const SCRIPT: &str = include_str!("blender_lu.py");
-const SCRIPT_NAME: &str = "lu_blender.py";
+const SCRIPT_NAME: &str = "pny_blender.py";
 
 /// Older Blenders lack what the script uses (`temp_override` came in 3.2);
 /// 3.3 is the oldest LTS that has it.
@@ -47,15 +47,15 @@ const CONVERT_TIMEOUT: Duration = Duration::from_secs(600);
 const VERSION_TIMEOUT: Duration = Duration::from_secs(20);
 #[cfg(target_os = "macos")]
 const SPOTLIGHT_TIMEOUT: Duration = Duration::from_secs(4);
-/// A GLB larger than this is not something LU made.
+/// A GLB larger than this is not something PNY made.
 const MAX_GLB_BYTES: usize = 1024 * 1024 * 1024;
-/// Models handed to "Open in Blender" that stay in LU's folder.
+/// Models handed to "Open in Blender" that stay in PNY's folder.
 const KEEP_OPENED: usize = 20;
 const MAX_NAME_CHARS: usize = 60;
 
 pub const NOT_FOUND: &str = "Blender is not installed on this computer.";
 pub const CANCELLED: &str = "Stopped.";
-const NOT_A_MODEL: &str = "This is not a 3D model LU can hand to Blender.";
+const NOT_A_MODEL: &str = "This is not a 3D model PNY can hand to Blender.";
 
 // ── Finding Blender ─────────────────────────────────────────────────────────
 
@@ -162,7 +162,7 @@ pub(crate) fn windows_candidates(registered: &[PathBuf], program_dirs: &[PathBuf
 pub(crate) fn linux_candidates(home: Option<&Path>, path_dirs: &[PathBuf]) -> Vec<Install> {
     let mut files: Vec<(PathBuf, &'static str)> = Vec::new();
     // Only absolute PATH folders: an empty entry means "the current folder",
-    // and LU must not run a `blender` that happens to lie where it started.
+    // and PNY must not run a `blender` that happens to lie where it started.
     for d in path_dirs.iter().filter(|d| d.is_absolute()) {
         files.push((d.join("blender"), "path"));
     }
@@ -377,7 +377,7 @@ pub(crate) fn blender_name(raw: &str) -> String {
     let clean = clean.split_whitespace().collect::<Vec<_>>().join(" ");
     let cut: String = clean.chars().take(MAX_NAME_CHARS).collect();
     let cut = cut.trim().to_string();
-    if cut.is_empty() { "LU model".into() } else { cut }
+    if cut.is_empty() { "PNY model".into() } else { cut }
 }
 
 /// A file name part from the model's name: ASCII letters, digits, dashes.
@@ -394,7 +394,7 @@ pub(crate) fn file_stem(name: &str) -> String {
         }
     }
     let out = out.trim_matches('-').to_string();
-    if out.is_empty() { "lu-model".into() } else { out }
+    if out.is_empty() { "pny-model".into() } else { out }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -441,9 +441,9 @@ pub(crate) fn is_glb(bytes: &[u8]) -> bool {
     bytes.len() >= 20 && bytes.len() <= MAX_GLB_BYTES && &bytes[..4] == b"glTF" && u32::from_le_bytes([bytes[4], bytes[5], bytes[6], bytes[7]]) == 2
 }
 
-/// The `LU_BLENDER {json}` line the script prints last.
+/// The `PNY_BLENDER {json}` line the script prints last.
 pub(crate) fn parse_report(stdout: &str) -> Option<serde_json::Value> {
-    stdout.lines().rev().find_map(|l| l.strip_prefix("LU_BLENDER ")).and_then(|j| serde_json::from_str(j).ok())
+    stdout.lines().rev().find_map(|l| l.strip_prefix("PNY_BLENDER ")).and_then(|j| serde_json::from_str(j).ok())
 }
 
 // ── Files ───────────────────────────────────────────────────────────────────
@@ -456,7 +456,7 @@ fn create_private_dir(dir: &Path) -> Result<(), String> {
         use std::os::unix::fs::DirBuilderExt;
         b.mode(0o700);
     }
-    b.create(dir).map_err(|e| format!("Could not make LU's Blender folder: {}", crate::os_error::english(&e)))
+    b.create(dir).map_err(|e| format!("Could not make PNY's Blender folder: {}", crate::os_error::english(&e)))
 }
 
 /// Write a file under a hidden name, then move it into place.
@@ -509,7 +509,7 @@ fn first_usable() -> Result<(Install, Option<String>), String> {
     }
     if let Some(v) = best.1.as_deref() {
         if too_old(v) {
-            return Err(format!("Your Blender is {v}. LU needs Blender {}.{} or newer.", MIN_VERSION.0, MIN_VERSION.1));
+            return Err(format!("Your Blender is {v}. PNY needs Blender {}.{} or newer.", MIN_VERSION.0, MIN_VERSION.1));
         }
     }
     Ok(best)
@@ -614,7 +614,7 @@ fn open_with(root: &Path, name: &str, glb: &[u8], install: &Install) -> Result<u
     cmd.args(open_args(&script, &src, &name)).current_dir(&dir).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
     #[cfg(unix)]
     {
-        // Its own process group: closing LU does not close the user's Blender.
+        // Its own process group: closing PNY does not close the user's Blender.
         use std::os::unix::process::CommandExt;
         cmd.process_group(0);
     }
@@ -629,7 +629,7 @@ fn open_with(root: &Path, name: &str, glb: &[u8], install: &Install) -> Result<u
     }
     let mut child = cmd.spawn().map_err(|e| format!("Could not start Blender: {}", crate::os_error::english(&e)))?;
     let pid = child.id();
-    // LU does not wait for Blender; this only collects the exit so no zombie stays.
+    // PNY does not wait for Blender; this only collects the exit so no zombie stays.
     std::thread::spawn(move || {
         let _ = child.wait();
     });
@@ -686,24 +686,24 @@ fn body(request: &tauri::ipc::Request<'_>) -> Result<Vec<u8>, String> {
     }
 }
 
-/// Body: the GLB. Header `x-lu-name`: the model's name (URI-encoded).
+/// Body: the GLB. Header `x-pny-name`: the model's name (URI-encoded).
 /// Answers the process id of the Blender it started.
 #[tauri::command]
 pub async fn blender_open(app: tauri::AppHandle, request: tauri::ipc::Request<'_>) -> Result<u32, String> {
     let glb = body(&request)?;
-    let name = header(&request, "x-lu-name");
+    let name = header(&request, "x-pny-name");
     let root = blender_root(&app)?;
     tokio::task::spawn_blocking(move || open_blocking(&root, &name, &glb)).await.map_err(|e| e.to_string())?
 }
 
-/// Body: the GLB. Headers `x-lu-name`, `x-lu-format` (blend or fbx) and
-/// `x-lu-job` (for `blender_cancel`). Answers the bytes of the file.
+/// Body: the GLB. Headers `x-pny-name`, `x-pny-format` (blend or fbx) and
+/// `x-pny-job` (for `blender_cancel`). Answers the bytes of the file.
 #[tauri::command]
 pub async fn blender_convert(app: tauri::AppHandle, request: tauri::ipc::Request<'_>) -> Result<tauri::ipc::Response, String> {
     let glb = body(&request)?;
-    let name = header(&request, "x-lu-name");
-    let job = header(&request, "x-lu-job");
-    let format = Format::parse(&header(&request, "x-lu-format"))?;
+    let name = header(&request, "x-pny-name");
+    let job = header(&request, "x-pny-job");
+    let format = Format::parse(&header(&request, "x-pny-format"))?;
     let root = blender_root(&app)?;
     let bytes = tokio::task::spawn_blocking(move || convert_blocking(&root, &job, format, &name, &glb))
         .await
@@ -855,26 +855,26 @@ mod tests {
     fn names_stay_names() {
         assert_eq!(blender_name("  a red\tmug \n"), "a red mug");
         assert_eq!(blender_name("\u{1b}[31mred"), "[31mred");
-        assert_eq!(blender_name(""), "LU model");
+        assert_eq!(blender_name(""), "PNY model");
         assert_eq!(blender_name(&"x".repeat(200)).chars().count(), 60);
         assert_eq!(file_stem("A small, friendly Robot!"), "a-small-friendly-robot");
         assert_eq!(file_stem("../../etc/passwd"), "etc-passwd");
-        assert_eq!(file_stem("日本"), "lu-model");
+        assert_eq!(file_stem("日本"), "pny-model");
         assert!(file_stem(&"ab ".repeat(100)).len() <= 41);
     }
 
     #[test]
     fn background_runs_never_touch_the_users_settings_and_take_paths_as_data() {
-        let a = background_args(Path::new("/s/lu_blender.py"), Format::Fbx, Path::new("/w/model.glb"), "--python evil.py", Path::new("/w/model.fbx"));
+        let a = background_args(Path::new("/s/pny_blender.py"), Format::Fbx, Path::new("/w/model.glb"), "--python evil.py", Path::new("/w/model.fbx"));
         let a: Vec<String> = a.iter().map(|s| s.to_string_lossy().into_owned()).collect();
         assert_eq!(a[..5], ["-b", "--factory-startup", "--python-exit-code", "1", "-P"]);
-        assert_eq!(a[5], "/s/lu_blender.py");
+        assert_eq!(a[5], "/s/pny_blender.py");
         let sep = a.iter().position(|s| s == "--").unwrap();
         assert_eq!(sep, 6, "every value comes after --, where Blender stops reading options");
         assert_eq!(a[sep + 1..], ["fbx", "/w/model.glb", "--python evil.py", "/w/model.fbx"]);
 
-        let o: Vec<String> = open_args(Path::new("/s/lu_blender.py"), Path::new("/o/m.glb"), "Mug").iter().map(|s| s.to_string_lossy().into_owned()).collect();
-        assert_eq!(o, ["--python", "/s/lu_blender.py", "--", "open", "/o/m.glb", "Mug"]);
+        let o: Vec<String> = open_args(Path::new("/s/pny_blender.py"), Path::new("/o/m.glb"), "Mug").iter().map(|s| s.to_string_lossy().into_owned()).collect();
+        assert_eq!(o, ["--python", "/s/pny_blender.py", "--", "open", "/o/m.glb", "Mug"]);
         assert!(!o.iter().any(|s| s == "--factory-startup"), "the window is the user's own Blender");
     }
 
@@ -924,7 +924,7 @@ mod tests {
         prune_opened(t.path(), 2);
         let mut left: Vec<String> = std::fs::read_dir(t.path()).unwrap().flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect();
         left.sort();
-        assert_eq!(left, vec!["lu_blender.py", "m3.glb", "m4.glb"]);
+        assert_eq!(left, vec!["pny_blender.py", "m3.glb", "m4.glb"]);
     }
 
     #[test]
@@ -979,7 +979,7 @@ mod tests {
         let t = tmp();
         let fake = t.path().join("bin/blender");
         std::fs::create_dir_all(fake.parent().unwrap()).unwrap();
-        std::fs::write(&fake, b"#!/bin/sh\necho 'LU_BLENDER {\"ok\": false, \"error\": \"The model file holds nothing to show.\"}'\nexit 1\n").unwrap();
+        std::fs::write(&fake, b"#!/bin/sh\necho 'PNY_BLENDER {\"ok\": false, \"error\": \"The model file holds nothing to show.\"}'\nexit 1\n").unwrap();
         {
             use std::os::unix::fs::PermissionsExt;
             std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
@@ -994,33 +994,33 @@ mod tests {
 
     /// Opens the real Blender with its window and prints its process id, for
     /// a look and a screenshot; whoever runs it closes that one Blender.
-    /// LU_BLENDER_TEST_GLB as above, LU_BLENDER_TEST_ROOT a folder of one's own.
+    /// PNY_BLENDER_TEST_GLB as above, PNY_BLENDER_TEST_ROOT a folder of one's own.
     #[test]
     #[ignore]
     fn real_blender_opens_a_window() {
-        let (Ok(path), Ok(root)) = (std::env::var("LU_BLENDER_TEST_GLB"), std::env::var("LU_BLENDER_TEST_ROOT")) else { return };
+        let (Ok(path), Ok(root)) = (std::env::var("PNY_BLENDER_TEST_GLB"), std::env::var("PNY_BLENDER_TEST_ROOT")) else { return };
         let glb = std::fs::read(path).unwrap();
         let (install, _) = first_usable().expect("no Blender on this computer");
-        let pid = open_with(Path::new(&root), "LU test chair", &glb, &install).unwrap();
+        let pid = open_with(Path::new(&root), "PNY test chair", &glb, &install).unwrap();
         eprintln!("BLENDER_PID {pid}");
         let opened: Vec<_> = std::fs::read_dir(Path::new(&root).join("open")).unwrap().flatten().map(|e| e.file_name()).collect();
         eprintln!("opened folder: {opened:?}");
     }
 
     /// The real Blender of this computer, when there is one:
-    /// `cargo test --lib blender -- --ignored`. Set LU_BLENDER_TEST_GLB to a
-    /// GLB made by LU.
+    /// `cargo test --lib blender -- --ignored`. Set PNY_BLENDER_TEST_GLB to a
+    /// GLB made by PNY.
     #[test]
     #[ignore]
     fn real_blender_makes_a_blend_and_an_fbx() {
-        let Ok(path) = std::env::var("LU_BLENDER_TEST_GLB") else { return };
+        let Ok(path) = std::env::var("PNY_BLENDER_TEST_GLB") else { return };
         let glb = std::fs::read(path).unwrap();
         let (install, version) = first_usable().expect("no Blender on this computer");
         eprintln!("Blender {version:?} at {}", install.exe.display());
         let t = tmp();
         for format in [Format::Blend, Format::Fbx] {
             let started = Instant::now();
-            let out = convert_with(t.path(), "real", format, "LU test model", &glb, &install, CONVERT_TIMEOUT).unwrap();
+            let out = convert_with(t.path(), "real", format, "PNY test model", &glb, &install, CONVERT_TIMEOUT).unwrap();
             eprintln!("{} {} bytes in {:?}", format.ext(), out.len(), started.elapsed());
             match format {
                 Format::Blend => assert!(out.starts_with(b"BLENDER") || out.starts_with(&[0x28, 0xb5, 0x2f, 0xfd]), "a .blend (plain or zstd)"),

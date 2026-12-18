@@ -3,15 +3,15 @@
  *
  * ## Was da war
  *
- * `public/LU-monogram-white.png` (3.219 B, 512x512, byteidentisch mit
- * `LU-monogram-bw.png`) wurde ueber genau einen Weg ausgeliefert:
+ * `public/PNY-monogram-white.png` (3.219 B, 512x512, byteidentisch mit
+ * `PNY-monogram-bw.png`) wurde ueber genau einen Weg ausgeliefert:
  *
- *     remote.rs:3256   .route("/LU-monogram-white.png", get(mobile_monogram))
- *     remote.rs:3276   const MONOGRAM: &[u8] = include_bytes!("../../../public/LU-monogram-white.png");
- *     remote.rs:287    //   • /LU-monogram-white.png         — the single branding asset
+ *     remote.rs:3256   .route("/PNY-monogram-white.png", get(mobile_monogram))
+ *     remote.rs:3276   const MONOGRAM: &[u8] = include_bytes!("../../../public/PNY-monogram-white.png");
+ *     remote.rs:287    //   • /PNY-monogram-white.png         — the single branding asset
  *
  * Beide Aufrufer sind vor dieser Wache weggefallen: `0b9c0f66` hat die
- * Desktop-App auf `public/LU-monogram.svg` umgestellt, `b133160b` den
+ * Desktop-App auf `public/PNY-monogram.svg` umgestellt, `b133160b` den
  * Mobile-Client auf ein <symbol>/<use> mit denselben Pfaddaten. Danach
  * blieben eine ausgelieferte Datei und ein HTTP-Endpunkt, die nichts mehr
  * bedienen — kein Fehler, aber Ballast, den niemand mehr anfassen wird.
@@ -62,7 +62,7 @@ const RASTER_MARKE = /[\w@-]*(?:monogram|logo|brand|wordmark)[\w@-]*\.(?:png|jpe
 
 describe('der Remote-Server liefert keine Raster-Marke mehr aus', () => {
   it('die Datei ist aus public/ verschwunden', () => {
-    expect(existsSync(resolve(ROOT, 'public', 'LU-monogram-white.png'))).toBe(false)
+    expect(existsSync(resolve(ROOT, 'public', 'PNY-monogram-white.png'))).toBe(false)
   })
 
   it('remote.rs bettet keine Datei aus public/ mehr ein', () => {
@@ -86,7 +86,7 @@ describe('der Remote-Server liefert keine Raster-Marke mehr aus', () => {
 
 describe('die Gegenprobe: das Zeichen selbst ist nicht verschwunden', () => {
   it('der Vektor, aus dem beide Seiten ihre Marke nehmen, liegt weiter in public/', () => {
-    const svg = resolve(ROOT, 'public', 'LU-monogram.svg')
+    const svg = resolve(ROOT, 'public', 'PNY-monogram.svg')
     expect(existsSync(svg)).toBe(true)
     expect(readFileSync(svg, 'utf8')).toContain('<path')
   })

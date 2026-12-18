@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * GitHub #112 (DwarfStar): a server can serve a model id it does not list in
- * /models, and LU offered only what the list said. Ids typed for an endpoint
+ * /models, and PNY offered only what the list said. Ids typed for an endpoint
  * now join that endpoint's list, through the real provider adapter and the
  * field in the provider card.
  *
@@ -66,7 +66,7 @@ describe('the field in the provider card', () => {
   it('stores the ids for its endpoint when it is left and asks for the model list again', async () => {
     const { ExtraModelIdsFieldForTest } = await import('../../../components/settings/ProviderConfig')
     const refresh = vi.fn()
-    window.addEventListener('lu-models-refresh', refresh)
+    window.addEventListener('pny-models-refresh', refresh)
     render(createElement(ExtraModelIdsFieldForTest, { baseUrl: base }))
     const field = screen.getByTestId('extra-model-ids') as HTMLTextAreaElement
     fireEvent.change(field, { target: { value: 'deepseek-chat\nqwen3:8b' } })
@@ -76,6 +76,6 @@ describe('the field in the provider card', () => {
     fireEvent.change(field, { target: { value: '' } })
     fireEvent.blur(field)
     expect(useSettingsStore.getState().settings.extraModelIds).toEqual({})
-    window.removeEventListener('lu-models-refresh', refresh)
+    window.removeEventListener('pny-models-refresh', refresh)
   })
 })

@@ -10,13 +10,13 @@ describe('splitModels', () => {
       { name: 'openai::old', type: 'text', provider: 'openai', providerName: LEGACY_ENGINE_NAME },
       { name: 'openai::gpt', type: 'text', provider: 'openai', providerName: 'OpenRouter' },
       { name: 'anthropic::c', type: 'text', provider: 'anthropic', providerName: 'Anthropic' },
-      { name: 'lu-cloud::m', type: 'text', provider: 'lu-cloud', providerName: 'LU Cloud' },
-      { name: 'flux', type: 'image', provider: 'lu-cloud' },
+      { name: 'pny-cloud::m', type: 'text', provider: 'pny-cloud', providerName: 'LU Cloud' },
+      { name: 'flux', type: 'image', provider: 'pny-cloud' },
     ]
     const split = splitModels(rows)
     expect(split.device.map((m) => m.name)).toEqual(['openai::qwen', 'openai::old'])
     expect(split.providers.map((m) => m.name)).toEqual(['openai::gpt', 'anthropic::c'])
-    expect(split.cloud.map((m) => m.name)).toEqual(['lu-cloud::m'])
+    expect(split.cloud.map((m) => m.name)).toEqual(['pny-cloud::m'])
   })
 })
 

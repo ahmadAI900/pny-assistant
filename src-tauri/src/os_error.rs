@@ -83,7 +83,7 @@ fn code_phrase(code: i32) -> Option<&'static str> {
         232 => "the pipe is closing",
         10013 => "the port is blocked, by permissions or by a firewall",
         // hyper-util logs a failed set_nodelay with this one, and that log
-        // line is what showed German text in lu-app-exit.log on the box.
+        // line is what showed German text in pny-app-exit.log on the box.
         10022 => "an invalid argument was supplied",
         10048 => "the port is already in use",
         10049 => "the address is not available on this machine",
@@ -155,7 +155,7 @@ where
 /// `english_dyn` above can only help where we hold the error value. A log line
 /// written INSIDE a dependency is past that point: hyper-util renders a failed
 /// `set_nodelay` with `warn!("tcp set_nodelay error: {}", e)`, and on the
-/// German Windows box that reached lu-app-exit.log as
+/// German Windows box that reached pny-app-exit.log as
 /// `tcp set_nodelay error: Ein ungueltiges Argument wurde angegeben.
 /// (os error 10022)`. We cannot patch the crate, but the log sink is ours, so
 /// the wording is repaired on the way out.
@@ -564,7 +564,7 @@ mod tests {
 
     #[test]
     fn a_log_line_written_inside_a_dependency_loses_the_system_wording() {
-        // The exact shape from lu-app-exit.log on the box, with this machine's
+        // The exact shape from pny-app-exit.log on the box, with this machine's
         // own code standing in for 10022: hyper-util formats the io::Error
         // itself, so what lands in the log is the operating system's wording.
         let e = Error::from_raw_os_error(REFUSED);
@@ -597,7 +597,7 @@ mod tests {
     #[test]
     fn an_ordinary_log_line_is_returned_untouched() {
         for line in [
-            "LU starting version=2.6.7",
+            "PNY starting version=2.6.7",
             "engine loaded mlabonne_gemma-3-4b-it-abliterated-Q4_K_M",
             "the file is in use by another process",
             // A number that is not a code, and a marker that never closes.
@@ -727,7 +727,7 @@ mod tests {
             // 9c: Umlaute und japanische Zeichen im Pfad sind bestanden und
             // duerfen es bleiben. Eine ASCII-Wache haette genau das kaputt
             // getestet.
-            r#"  File "C:\lu-nightshift\Übung 日本語 äöüß\ComfyUI\venv\Lib\site-packages\torch\__init__.py", line 309, in <module>"#,
+            r#"  File "C:\pny-nightshift\Übung 日本語 äöüß\ComfyUI\venv\Lib\site-packages\torch\__init__.py", line 309, in <module>"#,
             // Das Wort ohne die Klammer ist keine Marke.
             "WinError is just a word here",
             // Ein Code, den die Tabelle nicht kennt, behaelt seinen Satz.

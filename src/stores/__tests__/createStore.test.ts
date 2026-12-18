@@ -897,7 +897,7 @@ describe('createStore', () => {
     })
 
     it('keeps animate — its local I2V lane is back (2026-07-17)', () => {
-      // The lu-labs port cleared i2v on every local flip ("no local lane");
+      // The pny-labs port cleared i2v on every local flip ("no local lane");
       // with the lane restored, a cloud → local switch must keep the user's
       // animate setup (sub-mode AND source) exactly like edit/removebg do.
       const s = useCreateStore.getState()

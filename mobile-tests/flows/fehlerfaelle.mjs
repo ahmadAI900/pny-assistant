@@ -15,7 +15,7 @@
 //
 // Mittel: Netz, Abschuss und Hintergrund kommen vom Treiber (adb, simctl).
 // Guthaben leer, Sitzung abgelaufen und ein zu kleines Geraet lassen sich von
-// aussen nicht herstellen und brauchen den Testhaken window.__LU_TEST__
+// aussen nicht herstellen und brauchen den Testhaken window.__PNY_TEST__
 // (lib/haken.mjs). Fehlt er, ist der Schritt "offen". Speicher voll braucht
 // einen wirklich vollen Speicher (SPEICHER_ECHT=1): Die Frage vor dem Download
 // beantwortet die native Seite, der Haken erreicht sie nicht.
@@ -219,7 +219,7 @@ export async function fehlerfaelle({ d, config, laufDir }, env = process.env) {
   // traegt das System (URLSession), er laeuft weiter, solange die App keinen Haken netz(bool) anbietet.
   async function netzAusTrifftDownloads() {
     if (d.plattform !== 'ios') return true
-    return !!(await d.evalJs(`!!(window.__LU_TEST__ && typeof window.__LU_TEST__.netz === 'function')`).catch(() => false))
+    return !!(await d.evalJs(`!!(window.__PNY_TEST__ && typeof window.__PNY_TEST__.netz === 'function')`).catch(() => false))
   }
 
   // ---------- 1 Netz ----------
@@ -292,7 +292,7 @@ export async function fehlerfaelle({ d, config, laufDir }, env = process.env) {
       // Echt fuellen: bis auf rund 30 MB. Die Datei wird im finally wieder geloescht.
       const frei = Number((await d.shell("df -k /data | tail -1 | awk '{print $4}'")).trim())
       if (!Number.isFinite(frei) || frei < 100000) throw new Error(`freier Speicher nicht lesbar oder schon knapp (${frei} kB)`)
-      echt = '/data/local/tmp/lu-harness-fuellung.bin'
+      echt = '/data/local/tmp/pny-harness-fuellung.bin'
       await d.shell(`fallocate -l ${frei - 30000}k ${echt}`, { timeoutMs: 120000 })
       f.notiz(`Speicher echt gefuellt: ${Math.round((frei - 30000) / 1024)} MB in ${echt}`)
     } else {

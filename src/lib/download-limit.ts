@@ -1,5 +1,5 @@
 // The download speed limit lives in Rust, next to the one loop every model
-// file LU fetches runs through (commands/download.rs, do_download). Settings
+// file PNY fetches runs through (commands/download.rs, do_download). Settings
 // holds the number; this hands it over at boot and whenever it changes.
 import { backendCall, isTauri } from '../api/backend'
 import { log } from './logger'

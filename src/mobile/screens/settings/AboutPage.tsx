@@ -1,5 +1,5 @@
 /**
- * E20 About LU. Route /settings/about, page, strand 5 (Account, cloud, settings).
+ * E20 About PNY. Route /settings/about, page, strand 5 (Account, cloud, settings).
  *
  * Name, version, and the ways out: what is new, licenses, website, source.
  * A store build is updated by its store and the page says so. The open
@@ -95,7 +95,7 @@ export default function AboutPage() {
         <Row icon={Sparkles} title={T.whatsNew} onPress={() => nav.push('/whats-new')} testid="m-settings-about-whats-new" el="E20.1" />
         <Row icon={FileText} title={T.licenses} onPress={() => nav.openSheet('settings-licenses')} testid="m-settings-about-licenses" el="E20.2" />
         {/* Store switch externalLinks: a build with the legal links only has neither the website nor the repository here. */}
-        {appLinkAllowed(LINKS.website) ? <Row icon={Globe} title={T.website} subtitle={C.onLuLabs} chevron={false} onPress={() => void openLink(LINKS.website)} risk="leaves-app" testid="m-settings-about-website" el="E20.3" /> : null}
+        {appLinkAllowed(LINKS.website) ? <Row icon={Globe} title={T.website} subtitle={C.onPnyLabs} chevron={false} onPress={() => void openLink(LINKS.website)} risk="leaves-app" testid="m-settings-about-website" el="E20.3" /> : null}
         {appLinkAllowed(LINKS.source) ? <Row icon={Code2} title={T.source} subtitle={T.sourceOpens} chevron={false} onPress={() => void openLink(LINKS.source)} risk="leaves-app" testid="m-settings-about-source" /> : null}
       </ListGroup>
 
@@ -103,8 +103,8 @@ export default function AboutPage() {
         <ListGroup title={T.contactGroup} testid="m-settings-about-contact-group">
           <Row icon={Mail} title={T.contact} subtitle={SUPPORT_EMAIL} chevron={false} onPress={() => void contact()} risk="leaves-app" testid="m-settings-about-contact" />
           <Row icon={Copy} title={T.contactCopy} subtitle={T.contactCopySub} chevron={false} onPress={() => void copyAddress()} testid="m-settings-about-contact-copy" />
-          <Row icon={ShieldCheck} title={T.privacyPolicy} subtitle={C.onLuLabs} chevron={false} onPress={() => void openLink(LINKS.privacy)} risk="leaves-app" testid="m-settings-about-privacy" />
-          <Row icon={ScrollText} title={T.terms} subtitle={C.onLuLabs} chevron={false} onPress={() => void openLink(LINKS.terms)} risk="leaves-app" testid="m-settings-about-terms" />
+          <Row icon={ShieldCheck} title={T.privacyPolicy} subtitle={C.onPnyLabs} chevron={false} onPress={() => void openLink(LINKS.privacy)} risk="leaves-app" testid="m-settings-about-privacy" />
+          <Row icon={ScrollText} title={T.terms} subtitle={C.onPnyLabs} chevron={false} onPress={() => void openLink(LINKS.terms)} risk="leaves-app" testid="m-settings-about-terms" />
         </ListGroup>
       ) : null}
 

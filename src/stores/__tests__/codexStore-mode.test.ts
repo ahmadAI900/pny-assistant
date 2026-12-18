@@ -28,7 +28,7 @@ globalThis.localStorage = {
 
 const { useCodexStore } = await import('../codexStore')
 
-const KEY = 'locally-uncensored-codex'
+const KEY = 'pny-assistant-codex'
 
 beforeEach(() => {
   localStorage.clear()

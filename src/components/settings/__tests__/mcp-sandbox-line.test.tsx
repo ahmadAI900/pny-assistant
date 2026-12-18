@@ -32,7 +32,7 @@ vi.mock('../../../api/mcp/stdio-sandbox', async (importOriginal) => ({
   // The sentences are the real ones.
   staleRouteNote: (await importOriginal<typeof import('../../../api/mcp/stdio-sandbox')>()).staleRouteNote,
   mcpRoute: async () => {
-    if (routeFails) throw new Error('LU could not tell')
+    if (routeFails) throw new Error('PNY could not tell')
     return info
   },
   setMcpSandboxExempt: async (server: MCPServerConfig, exempt: boolean) => {
@@ -188,7 +188,7 @@ describe('the sandbox line of an MCP server', () => {
   // the switch sprang back and the row said nothing.
   it('says why when the system window cannot be shown, and the next try clears it', async () => {
     info = { route: 'sandbox', sandboxOn: true, exempt: false, blockNetwork: false }
-    noSystemWindow = 'LU asks this in a system window, and on Linux that window needs the program zenity, which is not installed here. Nothing was changed.'
+    noSystemWindow = 'PNY asks this in a system window, and on Linux that window needs the program zenity, which is not installed here. Nothing was changed.'
     useMCPStore.setState({ servers: [{ ...stdio, id: 'sb5' }] })
     render(createElement(MCPServerSettings))
     await flush()

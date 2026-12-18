@@ -1,8 +1,8 @@
 {
-  "name": "lu-harness-testbett",
+  "name": "pny-harness-testbett",
   "private": true,
   "version": "0.1.0",
-  "description": "Wegwerf-App fuer den Selbsttest des iOS-Treibers. Kein Teil von LU.",
+  "description": "Wegwerf-App fuer den Selbsttest des iOS-Treibers. Kein Teil von PNY.",
   "scripts": { "tauri": "tauri" },
   "devDependencies": { "@tauri-apps/cli": "^2" }
 }

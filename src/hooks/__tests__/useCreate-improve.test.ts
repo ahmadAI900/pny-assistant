@@ -68,7 +68,7 @@ beforeEach(() => {
   improve.calls.length = 0
   improve.outcome = { status: 'improved', prompt: 'A rewritten prompt.' }
   improve.gate = null
-  useModelStore.setState({ activeModel: 'lu-cloud::glm-5.3' } as never)
+  useModelStore.setState({ activeModel: 'pny-cloud::glm-5.3' } as never)
   useCreateStore.setState({
     backend: 'local', isGenerating: false, error: null, gallery: [], promptHistory: [], improvePrompt: false,
     cloudOp: null, utilityOp: null, removebg: false, source: null, mask: null, references: [],

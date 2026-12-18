@@ -87,7 +87,7 @@ function isTrustedImageSrc(src: string): boolean {
   if (u.protocol !== 'https:' && u.protocol !== 'http:') return false
   const h = u.hostname.toLowerCase()
   if (h === 'localhost' || h === '127.0.0.1') return true // local engine previews
-  if (h === 'lrrhheztdytyfpizvuup.supabase.co') return true // LU cloud storage
+  if (h === 'lrrhheztdytyfpizvuup.supabase.co') return true // PNY cloud storage
   if (h === 'civitai.com' || h.endsWith('.civitai.com')) return true
   if (h.endsWith('.githubusercontent.com')) return true
   return false

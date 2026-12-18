@@ -54,7 +54,7 @@ import { useProviderStore } from '../../stores/providerStore'
 import { DEFAULT_SETTINGS } from '../../lib/constants'
 import { RETRIEVAL_FAILED_MESSAGE } from '../../lib/rag-prompt'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 const HIT = 'The service level target for the Bergheim site is 99.95 percent.'
 
 const okStream = () =>
@@ -136,7 +136,7 @@ beforeEach(() => {
   useProviderStore.setState((s) => ({
     providers: {
       ...s.providers,
-      'lu-cloud': { ...s.providers['lu-cloud'], enabled: true },
+      'pny-cloud': { ...s.providers['pny-cloud'], enabled: true },
     },
   }))
 })

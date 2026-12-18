@@ -49,7 +49,7 @@ const SUMMARY: CompactSummary = {
   progress: 'Read src/auth.ts, found the null at line 40.',
   decisions: 'No refactoring.',
   files: 'src/auth.ts read, line 40 is the null check.',
-  facts: 'Ticket LU-4711, commit 49795cca7.',
+  facts: 'Ticket PNY-4711, commit 49795cca7.',
   open: 'Write the test.',
 }
 
@@ -165,7 +165,7 @@ describe('compactRunMidway', () => {
     expect(out.messages[1].role).toBe('user')
     expect(String(out.messages[1].content)).toContain('fix the login, no refactoring')
     expect(String(out.messages[1].content)).toContain(COMPACT_OPEN)
-    expect(String(out.messages[1].content)).toContain('LU-4711')
+    expect(String(out.messages[1].content)).toContain('PNY-4711')
     // The newest steps are the same objects, untouched.
     const tail = out.messages.slice(2)
     expect(tail).toEqual(messages.slice(messages.length - tail.length))

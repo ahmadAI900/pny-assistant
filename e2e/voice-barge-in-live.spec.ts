@@ -5,7 +5,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
 import { LIVE, LIVE_READY, spokenScript, startSidecar, warmLocalModel, type LiveSidecar } from './support/voice-live'
 
 /**
- * Speaking while LU speaks, against the REAL voice loop and a real local
+ * Speaking while PNY speaks, against the REAL voice loop and a real local
  * model: the sentence that interrupts an answer arrives whole.
  *
  * The microphone is Chromium's fake capture device playing a recording, so
@@ -14,29 +14,29 @@ import { LIVE, LIVE_READY, spokenScript, startSidecar, warmLocalModel, type Live
  * control), while the answer is playing on the output.
  *
  * Run (five times, one fresh browser and session each):
- *   LU_E2E_PORT=5273 LU_VOICE_PYTHON=<venv>/bin/python LU_VOICE_MODELS_DIR=<models> \
- *   LU_VOICE_LLM_MODEL=<ollama tag> LU_VOICE_MEASURE_OUT=<file.jsonl> \
+ *   PNY_E2E_PORT=5273 PNY_VOICE_PYTHON=<venv>/bin/python PNY_VOICE_MODELS_DIR=<models> \
+ *   PNY_VOICE_LLM_MODEL=<ollama tag> PNY_VOICE_MEASURE_OUT=<file.jsonl> \
  *   npx playwright test e2e/voice-barge-in-live.spec.ts --project=chromium --repeat-each=5
  */
 
-const MEASURE_OUT = process.env.LU_VOICE_MEASURE_OUT
+const MEASURE_OUT = process.env.PNY_VOICE_MEASURE_OUT
 const STORY = 'Tell me a very long story about a lighthouse keeper.'
 const CUT = 'Hold on, how many days are in a week?'
 // The answer starts one to three seconds after the story request ends, and
 // the user speaks again two to three seconds into it.
 const script = LIVE_READY
-  ? spokenScript([{ text: STORY, pauseSecs: Number(process.env.LU_VOICE_CUT_AFTER_SECS ?? 4.5) }, { text: CUT, pauseSecs: 30, voice: 'Daniel' }], 15)
+  ? spokenScript([{ text: STORY, pauseSecs: Number(process.env.PNY_VOICE_CUT_AFTER_SECS ?? 4.5) }, { text: CUT, pauseSecs: 30, voice: 'Daniel' }], 15)
   : { file: '', lines: [] }
 
-test.skip(!LIVE_READY, 'Needs LU_VOICE_PYTHON, LU_VOICE_MODELS_DIR and LU_VOICE_LLM_MODEL (a real voice loop and a local model).')
+test.skip(!LIVE_READY, 'Needs PNY_VOICE_PYTHON, PNY_VOICE_MODELS_DIR and PNY_VOICE_LLM_MODEL (a real voice loop and a local model).')
 test.describe.configure({ mode: 'serial' })
 test.setTimeout(240_000)
 test.use({
-  // LU_VOICE_CHANNEL=chromium runs the full browser build instead of the headless shell.
-  channel: process.env.LU_VOICE_CHANNEL || undefined,
+  // PNY_VOICE_CHANNEL=chromium runs the full browser build instead of the headless shell.
+  channel: process.env.PNY_VOICE_CHANNEL || undefined,
   launchOptions: {
     args: [
-      ...(process.env.LU_VOICE_BROWSER_ARGS ?? '').split(' ').filter(Boolean),
+      ...(process.env.PNY_VOICE_BROWSER_ARGS ?? '').split(' ').filter(Boolean),
       '--use-fake-ui-for-media-stream',
       '--use-fake-device-for-media-stream',
       `--use-file-for-fake-audio-capture=${script.file}%noloop`,
@@ -72,14 +72,14 @@ async function boot(page: Page) {
     localStorage.setItem('chat-models', JSON.stringify({
       state: { activeModel: model, lastLocalModel: model, lastCloudModel: null, categoryFilter: 'all' }, version: 0,
     }))
-    localStorage.setItem('lu-providers', JSON.stringify({
+    localStorage.setItem('pny-providers', JSON.stringify({
       state: {
         hideBackendSelector: true,
         providers: {
           ollama: { id: 'ollama', name: 'Ollama', enabled: true, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true },
           openai: { id: 'openai', name: 'LU Engine', enabled: false, baseUrl: 'http://localhost:8127/v1', apiKey: '', isLocal: true },
           anthropic: { id: 'anthropic', name: 'Anthropic', enabled: false, baseUrl: 'https://api.anthropic.com', apiKey: '', isLocal: false },
-          'lu-cloud': { id: 'lu-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
+          'pny-cloud': { id: 'pny-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
         },
       },
       version: 1,
@@ -138,7 +138,7 @@ test('a sentence spoken into the answer arrives whole', async ({ page }) => {
   if (MEASURE_OUT) appendFileSync(MEASURE_OUT, `${JSON.stringify(result)}\n`)
   console.log('[barge-in]', JSON.stringify(result))
 
-  expect(activityAtCut, 'LU was speaking when the user began').toBe('speaking')
+  expect(activityAtCut, 'PNY was speaking when the user began').toBe('speaking')
   expect(after).toBe(words(CUT))
   // And the new question is the one that gets answered.
   await expect(transcript.locator('[data-role="assistant"]').last()).toContainText(/seven|7/i, { timeout: 60_000 })

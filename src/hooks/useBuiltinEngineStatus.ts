@@ -21,7 +21,7 @@ import { isTauri } from '../api/backend'
 import { onAppForeground } from '../lib/app-lifecycle'
 
 /** Rust meldet den eingesammelten toten Griff hierunter. */
-export const SIDECAR_GONE_EVENT = 'lu-sidecar-gone'
+export const SIDECAR_GONE_EVENT = 'pny-sidecar-gone'
 
 /**
  * Der Rueckfall-Takt, fuer den Fall, dass das Ereignis nie ankommt.

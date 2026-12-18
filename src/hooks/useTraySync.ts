@@ -1,11 +1,11 @@
 // Keeps the tray menu's grey lines current (T2, 3.0.9; lines: lib/tray-menu).
 //
 // Sent on every change of mode, account or selected model, and again when the
-// tray icon is hovered or clicked (`lu-tray-opened`) and every 15 seconds:
+// tray icon is hovered or clicked (`pny-tray-opened`) and every 15 seconds:
 // then the engine, Ollama and the memory are asked fresh, and the account at
 // most once a minute. The lines must be fresh BEFORE the click: an open menu
 // on a Mac does not change (tray_menu.rs).
-// `lu-tray-action` is the click on "Plan & Credits…" or "Models…"; the window
+// `pny-tray-action` is the click on "Plan & Credits…" or "Models…"; the window
 // is already in front by then (tray_menu.rs).
 
 import { useEffect } from 'react'
@@ -18,7 +18,7 @@ import { isMobile } from '../lib/device-kind'
 import { creditsLeft } from '../lib/credits-left'
 import { builtinModelMatches, builtinModelNameFromPath } from '../lib/builtin-model-identity'
 import { isBuiltinEngineEntry } from '../lib/lmstudio-match'
-import { LU_ENGINE_NAME } from '../lib/engine-name'
+import { PNY_ENGINE_NAME } from '../lib/engine-name'
 import { modelDisplayLabel } from '../lib/model-label'
 import {
   cloudTrayStatus,
@@ -33,8 +33,8 @@ import { useSettingsStore } from '../stores/settingsStore'
 import { useUIStore } from '../stores/uiStore'
 import { probeAccount } from './useCloudAuth'
 
-const OPENED_EVENT = 'lu-tray-opened'
-const ACTION_EVENT = 'lu-tray-action'
+const OPENED_EVENT = 'pny-tray-opened'
+const ACTION_EVENT = 'pny-tray-action'
 /** Hovering the icon on the way to somewhere else must not hammer anything. */
 const LOCAL_REFRESH_MS = 3_000
 const ACCOUNT_REFRESH_MS = 60_000
@@ -53,7 +53,7 @@ const probe: { local: LocalProbe | null; memory: Memory } = { local: null, memor
 
 export function trayEngineName(activeModel: string): string {
   const row = useModelStore.getState().models.find((m) => m.name === activeModel)
-  if (row && isBuiltinEngineEntry(row)) return LU_ENGINE_NAME
+  if (row && isBuiltinEngineEntry(row)) return PNY_ENGINE_NAME
   if (row?.providerName) return row.providerName
   return getProviderIdFromModel(activeModel) === 'ollama' ? 'Ollama' : 'Local'
 }
@@ -74,7 +74,7 @@ export function currentTrayStatus(): TrayStatus {
   }
   const { models, activeModel } = useModelStore.getState()
   // A cloud model kept from the Cloud mode is not a local model.
-  const local = activeModel && getProviderIdFromModel(activeModel) !== 'lu-cloud' ? activeModel : null
+  const local = activeModel && getProviderIdFromModel(activeModel) !== 'pny-cloud' ? activeModel : null
   const measured = local && probe.local?.model === local ? probe.local.state : 'unknown'
   return localTrayStatus({
     engine: local ? trayEngineName(local) : null,
@@ -87,7 +87,7 @@ export function currentTrayStatus(): TrayStatus {
 /** Ask the engine that serves `model` how far it is. */
 export async function probeModelState(model: string): Promise<TrayModelState> {
   const engine = trayEngineName(model)
-  if (engine === LU_ENGINE_NAME) {
+  if (engine === PNY_ENGINE_NAME) {
     const s = await backendCall<EngineStatus>('bundled_engine_status').catch(() => null)
     if (!s?.running) return 'idle'
     if (!builtinModelNameFromPath(s.model_path) || !builtinModelMatches(s.model_path, model)) return 'idle'

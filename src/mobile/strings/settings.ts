@@ -15,7 +15,7 @@ import { POLICY } from './policy'
  */
 export const SETTINGS_STRINGS = {
   common: {
-    get onLuLabs() {
+    get onPnyLabs() {
       return linked('Opens lu-labs.ai in your browser', 'Opens in your browser')
     },
     get linkFailed() {
@@ -42,7 +42,7 @@ export const SETTINGS_STRINGS = {
     groupData: 'Data',
     groupHelp: 'Help',
     accountSignedOutTitle: 'Sign in to LU Cloud',
-    accountSignedOutText: 'Chat, Create and voice on LU hosted models. Everything on this phone works without an account.',
+    accountSignedOutText: 'Chat, Create and voice on PNY hosted models. Everything on this phone works without an account.',
     accountChecking: 'Checking your account',
     accountOffline: 'Offline, your session is kept',
     get accountNoPlan() {
@@ -66,7 +66,7 @@ export const SETTINGS_STRINGS = {
     privacy: 'Privacy',
     contentPolicy: 'Content policy',
     troubleshooting: 'Troubleshooting',
-    about: 'About LU',
+    about: 'About PNY',
     themeSystem: 'System',
     themeDark: 'Dark',
     themeLight: 'Light',
@@ -105,13 +105,13 @@ export const SETTINGS_STRINGS = {
     computerCancel: 'Stop',
     computerWait: (s: number) => `Your computer was asked too often. Try again in ${s} ${s === 1 ? 'second' : 'seconds'}.`,
     errApple: 'Sign in with Apple did not work. Try again, or sign in another way.',
-    oauthWaiting: 'Waiting for your browser. Finish signing in there, then come back to LU.',
+    oauthWaiting: 'Waiting for your browser. Finish signing in there, then come back to PNY.',
     oauthCancel: 'Cancel',
     /** The page of Google or GitHub did not open. Said, with the way on. */
     oauthNotOpened: 'The sign-in page did not open. Try again, or sign in with your email and password.',
     oauthRetry: 'Try again',
     /** Back in the app from the browser, and the sign in did not come with it (round 43). */
-    oauthNotBack: 'Sign-in did not come back to LU. Try again, or sign in with your email and password.',
+    oauthNotBack: 'Sign-in did not come back to PNY. Try again, or sign in with your email and password.',
     oauthCancelled: 'Sign in was cancelled.',
     forgot: 'Forgot password?',
     forgotSub: 'Get a link by email and choose a new one',
@@ -156,7 +156,7 @@ export const SETTINGS_STRINGS = {
     },
     offlineTitle: 'Offline, your session is kept',
     get offlineText() {
-      return priced('LU could not reach LU Cloud. You stay signed in. Plan and credits show again when you are back online.', 'LU could not reach LU Cloud. You stay signed in. Your credits show again when you are back online.')
+      return priced('PNY could not reach LU Cloud. You stay signed in. Plan and credits show again when you are back online.', 'PNY could not reach LU Cloud. You stay signed in. Your credits show again when you are back online.')
     },
     noPlanText: 'Pick a plan to use LU Cloud for chat, Create and voice.',
     manage: 'Manage subscription',
@@ -220,25 +220,25 @@ export const SETTINGS_STRINGS = {
     pausedPlain: 'LU Cloud is paused for this account.',
     deleteSignInAgain: 'Sign in again',
     // Sign in with Apple before a deletion (iPhone only, Apple 5.1.1(v))
-    deleteAppleCancelled: 'Nothing was deleted. This account uses Sign in with Apple, and Apple asks once more so that LU can end that link too.',
+    deleteAppleCancelled: 'Nothing was deleted. This account uses Sign in with Apple, and Apple asks once more so that PNY can end that link too.',
     deleteWithoutApple: 'Delete without Apple',
-    deleteAppleLeft: 'Your account is deleted. LU could not end Sign in with Apple for it. To end it yourself, open Settings on this iPhone, tap your name, then Sign-In & Security, then Sign in with Apple, and remove LU.',
+    deleteAppleLeft: 'Your account is deleted. PNY could not end Sign in with Apple for it. To end it yourself, open Settings on this iPhone, tap your name, then Sign-In & Security, then Sign in with Apple, and remove PNY.',
     deleteClose: 'Close',
     pictureAlt: 'Your profile picture',
   },
 
   reset: {
     title: 'Reset password',
-    intro: 'Enter the email of your LU Cloud account. LU sends a link to choose a new password.',
+    intro: 'Enter the email of your LU Cloud account. PNY sends a link to choose a new password.',
     send: 'Send reset link',
     sending: 'Sending',
     sentTitle: 'Check your inbox',
     sent: 'If this address has an account, an email is on its way.',
-    sentNext: 'Open the link in that email on this phone. It brings you back to LU, where you choose the new password.',
+    sentNext: 'Open the link in that email on this phone. It brings you back to PNY, where you choose the new password.',
     sentSpam: 'Nothing after a few minutes? Look in the spam folder, then send the link again.',
     again: 'Send again',
     /** Back in the app after the mail, and no link came with it (round 43). Maybe the mail is still unread: asked, not claimed. */
-    notBack: 'Did the link open a web page instead of LU? Then the reset did not reach this app. Send a new link and open it on this phone.',
+    notBack: 'Did the link open a web page instead of PNY? Then the reset did not reach this app. Send a new link and open it on this phone.',
     retry: 'Try again',
     done: 'Done',
     cancel: 'Cancel',
@@ -297,7 +297,7 @@ export const SETTINGS_STRINGS = {
     openAccount: 'Open your account',
     readyTitle: "You're in. Cloud is ready.",
     get readyText() {
-      return priced('Turn on Cloud to chat, create and talk with LU hosted models. Answers are billed to your lu-labs.ai credits.', 'Turn on Cloud to chat, create and talk with LU hosted models. Answers use the credits of your account.')
+      return priced('Turn on Cloud to chat, create and talk with PNY hosted models. Answers are billed to your lu-labs.ai credits.', 'Turn on Cloud to chat, create and talk with PNY hosted models. Answers use the credits of your account.')
     },
     turnOn: 'Turn on Cloud',
     alreadyOn: 'Cloud is on',
@@ -311,7 +311,7 @@ export const SETTINGS_STRINGS = {
     benefitVideo: (n: number) => `${n} video models`,
     benefitImage: (n: number) => `${n} image models`,
     // A build that lists only part of the catalogue: no count, because the counts are of the whole catalogue.
-    benefitUncounted: 'Chat, image and video models on LU hardware',
+    benefitUncounted: 'Chat, image and video models on PNY hardware',
     // The number band (round 51): one large total, the parts small below it. Numbers from parts/cloud-counts.ts.
     countLabel: 'AI models on LU Cloud',
     countChat: 'chat',
@@ -359,7 +359,7 @@ export const SETTINGS_STRINGS = {
     nameOff: 'Cloud, off',
     question: 'Switch to Cloud?',
     get text() {
-      return priced('Chat, Create and voice then run on LU hosted GPUs. Answers are billed to your lu-labs.ai credits.', 'Chat, Create and voice then run on LU hosted GPUs. Answers use the credits of your account.')
+      return priced('Chat, Create and voice then run on PNY hosted GPUs. Answers are billed to your lu-labs.ai credits.', 'Chat, Create and voice then run on PNY hosted GPUs. Answers use the credits of your account.')
     },
     confirm: 'Switch to Cloud',
     stay: 'Stay on device',
@@ -431,7 +431,7 @@ export const SETTINGS_STRINGS = {
     maxTokensHint: 'Longest answer in tokens. 0 lets the model decide.',
     maxTokensAuto: 'Auto',
     compact: 'Compact automatically at',
-    compactHint: 'When a chat fills this share of the model memory, LU sums up the older part. 0 turns it off.',
+    compactHint: 'When a chat fills this share of the model memory, PNY sums up the older part. 0 turns it off.',
     compactOff: 'Off',
     readAloud: 'Read every answer aloud',
     readAloudSub: 'Switched under Voice, with the voice that reads',
@@ -472,7 +472,7 @@ export const SETTINGS_STRINGS = {
     get dictationNoPlan() {
       return buyHinted('Off. Dictation runs on LU Cloud, and this account has no credits for it yet.', 'Off. Dictation runs on LU Cloud, and this account has no credits for it.')
     },
-    dictationBlocked: 'Off. The microphone is blocked for LU. Allow it in the system settings of this phone.',
+    dictationBlocked: 'Off. The microphone is blocked for PNY. Allow it in the system settings of this phone.',
     dictationOffline: 'Off right now. Dictation needs internet.',
     dictationChecking: 'Checking your account',
     dictationWhy: 'There is no switch for dictation. The microphone in the message box starts it when LU Cloud is usable, and says what is missing when it is not.',
@@ -491,7 +491,7 @@ export const SETTINGS_STRINGS = {
     previewFailed: 'The preview could not be played. Check the connection and try again.',
     previewNoCredits: 'You are out of credits, so the preview could not be played.',
     previewOffline: 'No internet. The preview needs a connection.',
-    previewNeedsConsent: 'Nothing was sent. The preview runs on LU Cloud, and LU needs your consent for that.',
+    previewNeedsConsent: 'Nothing was sent. The preview runs on LU Cloud, and PNY needs your consent for that.',
     test: 'Test voice',
     testSystem: 'Test system voice',
     readAloudOff: 'Turn on Read aloud first',
@@ -509,8 +509,8 @@ export const SETTINGS_STRINGS = {
     systemGroup: 'System voice',
     remoteGroup: 'Voice with your computer',
     remoteReadAloud: 'Read the answer aloud',
-    remoteReadAloudSub: 'When you speak to LU on your computer, its answer is read aloud. With the voice of this phone, or the voice of the computer when this phone has none.',
-    remoteHow: 'In a chat with your computer, hold the microphone to talk and let go to send. Tap it to talk hands free: LU listens, answers and listens again until you tap End. Your computer writes down what you say, nothing goes to LU Cloud.',
+    remoteReadAloudSub: 'When you speak to PNY on your computer, its answer is read aloud. With the voice of this phone, or the voice of the computer when this phone has none.',
+    remoteHow: 'In a chat with your computer, hold the microphone to talk and let go to send. Tap it to talk hands free: PNY listens, answers and listens again until you tap End. Your computer writes down what you say, nothing goes to LU Cloud.',
     speed: 'Speed',
     pitch: 'Pitch',
     systemVoiceNote: 'Speed and pitch apply to the system voice.',
@@ -521,14 +521,14 @@ export const SETTINGS_STRINGS = {
     systemVoiceOn: 'While Cloud is off or does not answer, answers are read by the voice of this phone.',
     systemVoiceOff: 'Reading aloud then only works with LU Cloud. Without it nothing is read.',
     micDeniedTitle: 'Microphone is blocked',
-    micDeniedText: 'LU may not use the microphone. Allow it in the system settings of this phone to dictate.',
+    micDeniedText: 'PNY may not use the microphone. Allow it in the system settings of this phone to dictate.',
     openSystemSettings: 'Open system settings',
-    systemSettingsFailed: 'Open the settings of this phone, then Apps, LU, Permissions.',
+    systemSettingsFailed: 'Open the settings of this phone, then Apps, PNY, Permissions.',
   },
 
   providers: {
     title: 'Providers',
-    intro: 'LU runs models on this phone and on LU Cloud. You can also add your own key for another provider.',
+    intro: 'PNY runs models on this phone and on LU Cloud. You can also add your own key for another provider.',
     groupBuiltIn: 'Built in',
     groupOwn: 'Your own keys',
     engine: 'On device engine',
@@ -605,7 +605,7 @@ export const SETTINGS_STRINGS = {
     stepPaired: 'Tap Connect to use it again.',
     stepNeedsCode: 'Tap Enter code and type the code the desktop shows.',
     stepBlocked: 'Tap Connect and pair with a new code.',
-    stepOffline: 'Check that the computer is on, that LU is open there and that both are on the same Wi-Fi. Then tap Try again.',
+    stepOffline: 'Check that the computer is on, that PNY is open there and that both are on the same Wi-Fi. Then tap Try again.',
     retry: 'Try again',
     retrying: 'Trying',
     stillOffline: (name: string) => `${name} still does not answer`,
@@ -649,7 +649,7 @@ export const SETTINGS_STRINGS = {
     backupSharedNote: (n: number, name: string) => `Backup of ${n} ${n === 1 ? 'chat' : 'chats'} handed to the share sheet as ${name}. Where it is kept depends on the app you picked.`,
     backupRestoreHint: 'To get it back, tap Restore from a backup file and pick that file.',
     restore: 'Restore from a backup file',
-    restoreSub: 'Pick a backup made by LU',
+    restoreSub: 'Pick a backup made by PNY',
     restoreReading: 'Reading the file',
     restoreFound: (n: number) => `${n} ${n === 1 ? 'chat' : 'chats'} found`,
     restoreFoundText: 'Chats you already have are kept. Newer copies from the file replace older ones.',
@@ -659,19 +659,19 @@ export const SETTINGS_STRINGS = {
       added > 0
         ? `${added} ${added === 1 ? 'chat' : 'chats'} restored${skipped ? `, ${skipped} already here` : ''}`
         : `Nothing new. All ${skipped} ${skipped === 1 ? 'chat was' : 'chats were'} already here.`,
-    restoreWriting: 'Saving the chats on this phone. Keep LU open.',
+    restoreWriting: 'Saving the chats on this phone. Keep PNY open.',
     restoreNotSaved: 'The chats are in your list, but they could not be saved on this phone. Free some storage, then restore the file again.',
     fileUnreadable: 'This file could not be read.',
-    fileNotJson: 'This is not a backup file. Pick a file that LU made as a backup of your chats.',
+    fileNotJson: 'This is not a backup file. Pick a file that PNY made as a backup of your chats.',
     fileNoChats: 'No chats were found in this file.',
     importOther: 'Import from ChatGPT, Claude or Gemini',
     importOtherSub: 'Bring over an export from another app',
     groupAuto: 'Automatic backup',
     autoLabel: 'Automatic backup',
-    autoNever: 'Not written yet since LU was opened',
+    autoNever: 'Not written yet since PNY was opened',
     autoNeedsApp: 'Written by the installed app, not in this preview',
     autoAt: (when: string) => `Last written ${when}`,
-    autoText: 'LU keeps a copy of chats and settings in its own folder on this phone and restores it if the app storage is lost. Keys and passwords are never part of it.',
+    autoText: 'PNY keeps a copy of chats and settings in its own folder on this phone and restores it if the app storage is lost. Keys and passwords are never part of it.',
     autoNow: 'Back up now',
     autoDone: 'Backup written',
     autoUnavailable: 'The automatic backup is not available on this device.',
@@ -698,7 +698,7 @@ export const SETTINGS_STRINGS = {
     deleteWord: 'DELETE',
     deleted: (n: number) => `${n} ${n === 1 ? 'chat' : 'chats'} deleted`,
     deleting: 'Deleting the chats on this phone',
-    deleteNotSaved: 'The chats are gone from the list, but the change could not be saved on this phone. Keep LU open and delete them again.',
+    deleteNotSaved: 'The chats are gone from the list, but the change could not be saved on this phone. Keep PNY open and delete them again.',
   },
 
   dataImport: {
@@ -708,9 +708,9 @@ export const SETTINGS_STRINGS = {
     choose: 'Choose export file',
     chooseAnother: 'Choose another file',
     reading: 'Reading the export',
-    tooLarge: 'This export is very large. Keep LU open until it is done.',
+    tooLarge: 'This export is very large. Keep PNY open until it is done.',
     unreadable: 'This file could not be read. Pick the export as you downloaded it.',
-    empty: 'No chats were found. LU reads exports from ChatGPT, Claude and Gemini.',
+    empty: 'No chats were found. PNY reads exports from ChatGPT, Claude and Gemini.',
     found: (n: number, from: string) => `${n} ${n === 1 ? 'chat' : 'chats'} found${from ? ` from ${from}` : ''}`,
     skipped: (n: number) => `${n} ${n === 1 ? 'entry' : 'entries'} could not be read and ${n === 1 ? 'is' : 'are'} left out.`,
     searchable: 'Make them searchable in chat',
@@ -727,7 +727,7 @@ export const SETTINGS_STRINGS = {
     saving: 'Saving the chats on this phone',
     notSaved: 'The chats are in your list, but they could not be saved on this phone. Free some storage, then import the file again.',
     indexFailed: (n: number) => `${n} could not be made searchable. They are still in your chat list.`,
-    indexNotKept: (n: number) => `LU could not save ${n} of them on this phone, so ${n === 1 ? 'it cannot' : 'they cannot'} be searched. LU needs a restart before it can save documents again. The chats are still in your chat list.`,
+    indexNotKept: (n: number) => `PNY could not save ${n} of them on this phone, so ${n === 1 ? 'it cannot' : 'they cannot'} be searched. PNY needs a restart before it can save documents again. The chats are still in your chat list.`,
     openChats: 'Open chats',
     platformChatgpt: 'ChatGPT',
     platformClaude: 'Claude',
@@ -745,30 +745,30 @@ export const SETTINGS_STRINGS = {
     cloud:
       'With Cloud on, your message, the chat so far and any files you attach go to LU Cloud to be answered. Create sends your prompt and source images. Voice sends the recording or the text to read. Your account email and your credit use are known to LU Cloud.',
     ownKeysTitle: 'Your own providers',
-    ownKeys: 'With your own key for another provider, your messages go to that provider under its terms. LU does not see them.',
+    ownKeys: 'With your own key for another provider, your messages go to that provider under its terms. PNY does not see them.',
     counterTitle: 'The anonymous counter',
     counter:
-      'LU counts one thing: taps on the Cloud switch. A tap sends which way the switch went, the platform and the app version. No account, no content, no device ID. Nothing is sent before you tap that switch, so a phone that never touches it is never counted. You can turn the counter off here.',
+      'PNY counts one thing: taps on the Cloud switch. A tap sends which way the switch went, the platform and the app version. No account, no content, no device ID. Nothing is sent before you tap that switch, so a phone that never touches it is never counted. You can turn the counter off here.',
     counterSwitch: 'Send anonymous switch count',
     counterSwitchSub: 'Counts presses of the Cloud switch, nothing else',
     backupTitle: 'The backup',
     backup:
-      'LU keeps a backup of your chats and settings in its own app folder on this phone. The backup of the phone itself may take that folder along. Keys, passwords and your sign in are never written into it. A backup file of your chats leaves the phone only when you share it yourself.',
+      'PNY keeps a backup of your chats and settings in its own app folder on this phone. The backup of the phone itself may take that folder along. Keys, passwords and your sign in are never written into it. A backup file of your chats leaves the phone only when you share it yourself.',
     counterOn: 'The switch count is on',
     counterOff: 'The switch count is off',
-    nothingElse: 'Apart from that one counter LU has no analytics. No ad tracking, and your chats are not read for training.',
-    nothingElseOff: 'With the counter off LU has no analytics at all. No ad tracking, and your chats are not read for training.',
+    nothingElse: 'Apart from that one counter PNY has no analytics. No ad tracking, and your chats are not read for training.',
+    nothingElseOff: 'With the counter off PNY has no analytics at all. No ad tracking, and your chats are not read for training.',
     policy: 'Open privacy policy',
     aiTitle: 'AI data sharing',
-    aiText: 'Before content goes to LU Cloud for the first time, LU asks you. You can take your answer back here at any time.',
+    aiText: 'Before content goes to LU Cloud for the first time, PNY asks you. You can take your answer back here at any time.',
     aiRow: 'AI data sharing',
     aiAllowedSince: (when: string) => `Allowed since ${when}`,
     aiAllowed: 'Allowed',
-    aiNotAllowed: 'Not allowed yet. LU asks before the first Cloud request.',
+    aiNotAllowed: 'Not allowed yet. PNY asks before the first Cloud request.',
     aiNotNeeded: 'This version does not ask',
     aiWithdraw: 'Withdraw',
     aiWithdrawQuestion: 'Withdraw your consent?',
-    aiWithdrawText: 'LU then asks again before it sends anything to LU Cloud. On device chat is not affected.',
+    aiWithdrawText: 'PNY then asks again before it sends anything to LU Cloud. On device chat is not affected.',
     aiWithdrawConfirm: 'Withdraw',
     aiWithdrawn: 'Consent withdrawn',
     aiAllow: 'Allow now',
@@ -836,8 +836,8 @@ export const SETTINGS_STRINGS = {
     logShared: 'Log handed over',
     logCancelled: 'Log was not shared',
     logFailed: 'The log could not be shared from this phone.',
-    logNoErrors: 'No errors were recorded since LU was opened.',
-    logHeading: 'Errors since LU was opened',
+    logNoErrors: 'No errors were recorded since PNY was opened.',
+    logHeading: 'Errors since PNY was opened',
     storageHeading: 'Storage writes that failed',
     copyDetails: 'Copy details',
     copyDetailsSub: 'Version, device and storage',
@@ -845,7 +845,7 @@ export const SETTINGS_STRINGS = {
     setupAgain: 'Run setup again',
     setupAgainSub: 'Models you already have are found again',
     setupQuestion: 'Run setup again?',
-    setupText: 'The first steps of LU start over. Your chats, models and settings stay.',
+    setupText: 'The first steps of PNY start over. Your chats, models and settings stay.',
     setupConfirm: 'Start setup',
     reset: 'Reset all settings',
     resetSub: 'Chats and models stay',
@@ -858,14 +858,14 @@ export const SETTINGS_STRINGS = {
     groupActions: 'Help yourself',
     // Diagnostics
     diagTitle: 'Diagnostics',
-    diagIntro: 'What LU knows about this phone and the engine. Nothing here is sent anywhere.',
+    diagIntro: 'What PNY knows about this phone and the engine. Nothing here is sent anywhere.',
     device: 'Device',
     appVersion: 'App version',
     storePreset: 'Build',
     memory: 'Memory',
-    memoryFree: 'Memory available to LU',
+    memoryFree: 'Memory available to PNY',
     storageFree: 'Storage free',
-    storageUsed: 'Storage used by LU',
+    storageUsed: 'Storage used by PNY',
     storageBreakdown: (models: string, rest: string) => `Models ${models}, chats and files ${rest}`,
     storageModelsOnly: (models: string) => `Models ${models}. This phone does not report the size of chats and files.`,
     storageWithoutModels: 'Chats and files. The size of the models could not be read.',
@@ -897,7 +897,7 @@ export const SETTINGS_STRINGS = {
     lastCrashNone: 'None recorded',
     lastCrashNote: 'The full record is part of Share log',
     selfTest: 'Run engine self test',
-    selfTestRunning: 'Testing the engine. Keep LU open.',
+    selfTestRunning: 'Testing the engine. Keep PNY open.',
     selfTestNoEngine: 'The self test needs the installed app.',
     selfTestNoModel: 'No model is installed. Download one under Models first.',
     selfTestBusy: 'A chat is answering right now. Try again when it is done.',
@@ -910,7 +910,7 @@ export const SETTINGS_STRINGS = {
     reportCopied: 'Report copied',
     shareReport: 'Share report',
     reportShared: 'Report handed over',
-    reportTitle: 'LU diagnostics report',
+    reportTitle: 'PNY diagnostics report',
     reportFailed: 'The report could not be shared from this phone.',
     reportCancelled: 'Report was not shared',
     platform: 'System',
@@ -921,9 +921,9 @@ export const SETTINGS_STRINGS = {
   },
 
   about: {
-    title: 'About LU',
+    title: 'About PNY',
     get name() {
-      return marketed('Locally Uncensored', 'LU')
+      return marketed('PNY Assistant', 'PNY')
     },
     tagline: 'Private AI on your phone.',
     version: 'Version',
@@ -937,13 +937,13 @@ export const SETTINGS_STRINGS = {
     source: 'Source code',
     // The row leaves the app, so it says where to, like the three rows around it (second check on Android, F3).
     sourceOpens: 'Opens github.com in your browser',
-    updates: 'Updates come through the store you installed LU from.',
-    updatesOpen: 'LU asks GitHub once a day for the newest version number. Nothing about you is sent. Install a new APK over this one and your chats and settings stay.',
+    updates: 'Updates come through the store you installed PNY from.',
+    updatesOpen: 'PNY asks GitHub once a day for the newest version number. Nothing about you is sent. Install a new APK over this one and your chats and settings stay.',
     updateTo: (version: string) => `Update to ${version}`,
     updateSub: 'Opens the official download in your browser',
     updateGet: 'Get it',
     updateFailed: 'The download could not be opened.',
-    license: 'LU is free software under the GNU Affero General Public License, version 3.',
+    license: 'PNY is free software under the GNU Affero General Public License, version 3.',
     contactGroup: 'Contact',
     contact: 'Contact support',
     privacyPolicy: 'Privacy policy',
@@ -956,9 +956,9 @@ export const SETTINGS_STRINGS = {
 
   licenses: {
     title: 'Licenses',
-    intro: 'LU is built on open source software. Thank you to everyone who made these.',
+    intro: 'PNY is built on open source software. Thank you to everyone who made these.',
     get own() {
-      return marketed('Locally Uncensored', 'LU')
+      return marketed('PNY Assistant', 'PNY')
     },
     ownLicense: 'GNU Affero General Public License, version 3',
     full: 'Read the full license texts',
@@ -1010,7 +1010,7 @@ export const SETTINGS_STRINGS = {
   iap: {
     title: 'Add credits',
     open: 'Add credits',
-    lead: 'Credits are added to your LU account and work on every device you sign in on.',
+    lead: 'Credits are added to your PNY account and work on every device you sign in on.',
     loading: 'Loading packs',
     emptyTitle: 'No packs right now',
     emptyText: 'There is nothing to add at the moment. Try again later.',
@@ -1039,7 +1039,7 @@ export const SETTINGS_STRINGS = {
 
   linkOffer: {
     titleRemote: (address: string) => `Connect to ${address}?`,
-    textRemote: 'A link asked LU to connect to this desktop. Only continue if you opened the link yourself.',
+    textRemote: 'A link asked PNY to connect to this desktop. Only continue if you opened the link yourself.',
     titleGone: 'This link has expired',
     textGone: 'Links are valid for 5 minutes. Start again from the page you came from.',
     unreadable: 'This link could not be read. Type the address on the Connect page instead.',

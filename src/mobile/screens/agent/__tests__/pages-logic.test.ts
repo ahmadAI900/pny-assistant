@@ -105,10 +105,10 @@ describe('C9 compare', () => {
   })
 
   it('knows where a model runs and how it is called', () => {
-    expect(whereOf('lu-cloud::big')).toBe('cloud')
+    expect(whereOf('pny-cloud::big')).toBe('cloud')
     expect(whereOf('openai::small')).toBe('local')
-    expect(localCount(['openai::a', 'lu-cloud::b', 'openai::c', ''])).toBe(2)
-    expect(modelLabel('lu-cloud::big', [{ name: 'lu-cloud::big', displayName: 'Big Model' } as never])).toBe('Big Model')
+    expect(localCount(['openai::a', 'pny-cloud::b', 'openai::c', ''])).toBe(2)
+    expect(modelLabel('pny-cloud::big', [{ name: 'pny-cloud::big', displayName: 'Big Model' } as never])).toBe('Big Model')
     expect(modelLabel('openai::small', [])).toBe('small')
     // N1: a model of this phone reads as in the catalogue, not as its file or its routed id.
     expect(modelLabel('openai::SmolLM2-360M-Instruct-Q4_K_M', [])).toBe('SmolLM2 360M')

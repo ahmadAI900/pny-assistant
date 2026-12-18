@@ -8,9 +8,9 @@ import { openChat } from './model'
 // next to Agent in a local chat, the agent's folder dialog and
 // the local Character stage. Each opens its card, the film plays and the line
 // follows it, and the card names its handbook page. Fixture: the films are
-// answered from LU_HOWTO_FILMS (<name>.mp4), every other request is the rig's.
-const FILMS = process.env.LU_HOWTO_FILMS ?? ''
-const SHOTS = process.env.LU_HOWTO_SHOTS ?? ''
+// answered from PNY_HOWTO_FILMS (<name>.mp4), every other request is the rig's.
+const FILMS = process.env.PNY_HOWTO_FILMS ?? ''
+const SHOTS = process.env.PNY_HOWTO_SHOTS ?? ''
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
 
 async function openCard(page: Page, topic: string, shot: string) {
@@ -27,7 +27,7 @@ async function openCard(page: Page, topic: string, shot: string) {
 }
 
 test('local entries', async ({ page }) => {
-  test.skip(!FILMS || !SHOTS, 'set LU_HOWTO_FILMS and LU_HOWTO_SHOTS')
+  test.skip(!FILMS || !SHOTS, 'set PNY_HOWTO_FILMS and PNY_HOWTO_SHOTS')
   test.setTimeout(150_000)
   await Rec.boot(page, '_entry-local', 'entry', {
     mode: 'local',
@@ -71,7 +71,7 @@ test('local entries', async ({ page }) => {
 })
 
 test('agent folder dialog entry', async ({ page }) => {
-  test.skip(!FILMS || !SHOTS, 'set LU_HOWTO_FILMS and LU_HOWTO_SHOTS')
+  test.skip(!FILMS || !SHOTS, 'set PNY_HOWTO_FILMS and PNY_HOWTO_SHOTS')
   test.setTimeout(120_000)
   await Rec.boot(page, '_entry-agent', 'entry', {
     fixtures: async (p) => {

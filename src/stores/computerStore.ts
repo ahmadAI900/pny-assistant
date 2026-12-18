@@ -38,7 +38,7 @@ export interface ComputerChatAsk {
 export type ComputerPrompt =
   | { kind: 'app'; id: string; app: ComputerApp; windowTitle: string | null }
   | { kind: 'confirm'; id: string; app: ComputerApp | null; description: string; reason: string | null; sensitive: boolean }
-  /** The operating system has not granted LU a permission yet. Answered by granting it, not by a button here. */
+  /** The operating system has not granted PNY a permission yet. Answered by granting it, not by a button here. */
   | { kind: 'permission'; id: string; permission: ComputerPermission }
 
 /** Why computer control stopped. Rust knows the first three; the time of a call running out is the interface's. */
@@ -134,15 +134,15 @@ interface ComputerState {
   paused: boolean
   /** The user asked for this pause by voice, without touching the mouse or the keyboard. */
   pauseAsked: boolean
-  /** LU paused by itself because its steps changed nothing. The sentence the paused view shows. */
+  /** PNY paused by itself because its steps changed nothing. The sentence the paused view shows. */
   pauseWhy: string | null
   /**
    * The user just allowed computer control in a chat: the short note above
-   * the input field says that LU controls the computer now. Epoch ms of the
+   * the input field says that PNY controls the computer now. Epoch ms of the
    * yes; the note takes itself down.
    */
   startNote: number | null
-  /** Does the window become the small panel while LU works? Null until Rust has answered once. */
+  /** Does the window become the small panel while PNY works? Null until Rust has answered once. */
   shrinks: boolean | null
   /** What the main window is right now, as Rust last applied it. */
   surface: SurfaceMode
@@ -245,7 +245,7 @@ export const useComputerStore = create<ComputerState>()(
       removeQuestionSlot: (id) => set((state) => (state.questionSlots.includes(id) ? { questionSlots: state.questionSlots.filter((slot) => slot !== id) } : state)),
     }),
     {
-      name: 'locally-uncensored-computer',
+      name: 'pny-assistant-computer',
       storage: safeJSONStorage(),
       version: 1,
       migrate: migrateComputerState,

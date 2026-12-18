@@ -19,14 +19,14 @@ import { routeCloud, seedOnboardingDone, signInViaGate, cloudSwitch } from './su
  * Nothing is booked: the cloud is mocked, ComfyUI is a stand-in. The clips are
  * e2e/fixtures/scene-room.mp4 (a grey room blockout rendered in Blender, a
  * five second dolly) and scene-short.mp4 (its first 1.2 s).
- * LU_SCENE_SHOTS=<folder> receives screenshots in the dark and light theme.
+ * PNY_SCENE_SHOTS=<folder> receives screenshots in the dark and light theme.
  */
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const CLIP = readFileSync(join(HERE, 'fixtures', 'scene-room.mp4'))
 const SHORT = readFileSync(join(HERE, 'fixtures', 'scene-short.mp4'))
 const PNG_1PX = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64')
-const SHOTS = process.env.LU_SCENE_SHOTS
+const SHOTS = process.env.PNY_SCENE_SHOTS
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS' }
 
 const SCENE_CATALOG = [
@@ -211,7 +211,7 @@ test('cloud: without a connection the upload fails, the app says so and nothing 
   await promptField(page).fill('a forest clearing at dawn')
   await expect(createButton(page)).toBeEnabled({ timeout: 15_000 })
   // The line drops: every upload fails at the network.
-  await page.route(/lu-labs\.ai\/api\/jobs\/upload/, (route) => (route.request().method() === 'OPTIONS' ? route.fallback() : route.abort('internetdisconnected')))
+  await page.route(/pny-labs\.ai\/api\/jobs\/upload/, (route) => (route.request().method() === 'OPTIONS' ? route.fallback() : route.abort('internetdisconnected')))
   await createButton(page).click()
   await expect(page.getByRole('alert').first()).toBeVisible({ timeout: 20_000 })
   expect(seen.submits).toHaveLength(0)

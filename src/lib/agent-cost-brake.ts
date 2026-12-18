@@ -38,7 +38,7 @@ export const RUN_HALT_TOKENS = 2_000_000
  * 3.1.2 (A38, GitHub #256): the choices of Settings → Agent → Agent
  * Permissions for the token limit per run. 0 is "No limit". The limit used to
  * be fixed at 2M, which also stopped long runs on a provider with the user's
- * own key, where LU has no credits to protect.
+ * own key, where PNY has no credits to protect.
  */
 export const RUN_HALT_CHOICES: readonly number[] = [RUN_HALT_TOKENS, 5_000_000, 10_000_000, 0]
 
@@ -78,7 +78,7 @@ export class AgentCostBrake {
   private readonly mayHalt: boolean
   private readonly largeAt: number
   private readonly haltAt: number
-  private readonly luCloud: boolean
+  private readonly pnyCloud: boolean
   private sum = 0
   private calls = 0
   private largeWarned = false
@@ -98,7 +98,7 @@ export class AgentCostBrake {
     runHaltTokens?: number
     /** The run is billed by LU Cloud in credits. Off: the user's own key or
      *  another provider, and the halt speaks of an API budget instead. */
-    luCloud?: boolean
+    pnyCloud?: boolean
     /** The model's declared credit price (LU Cloud catalogue). */
     rates?: CreditRates | null
     /** 0 switches the credit limit off. */
@@ -110,7 +110,7 @@ export class AgentCostBrake {
     this.largeAt = opts.largeRequestTokens ?? LARGE_REQUEST_TOKENS
     const halt = opts.runHaltTokens ?? RUN_HALT_TOKENS
     this.haltAt = Number.isFinite(halt) && halt > 0 ? halt : Number.POSITIVE_INFINITY
-    this.luCloud = opts.luCloud === true
+    this.pnyCloud = opts.pnyCloud === true
     this.rates = opts.rates && opts.rates.inputPerMillion >= 0 && opts.rates.outputPerMillion >= 0 ? opts.rates : null
     this.runCreditLimit = opts.runCreditLimit ?? RUN_CREDIT_LIMIT
     this.hourCreditLimit = opts.hourCreditLimit ?? HOUR_CREDIT_LIMIT
@@ -184,7 +184,7 @@ export class AgentCostBrake {
           action: 'halt',
           reason: `cost brake: this run sent ${fmtTokens(this.sum)} tokens of input in ${this.calls} model calls (limit ${fmtTokens(this.haltAt)})`,
           message:
-            `Stopped to protect your ${this.luCloud ? 'credits' : 'API budget'}: this run has sent ${fmtTokens(this.sum)} tokens to the model in ${this.calls} steps, ` +
+            `Stopped to protect your ${this.pnyCloud ? 'credits' : 'API budget'}: this run has sent ${fmtTokens(this.sum)} tokens to the model in ${this.calls} steps, ` +
             `the latest step alone ${fmtTokens(n)}. Every step re-reads the whole conversation, so long runs get expensive fast. ` +
             'Send a new message to go on, or start a new chat to begin with a small context. ' +
             'The token limit per run is in Settings → Agent → Agent Permissions.',

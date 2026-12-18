@@ -9,9 +9,9 @@
     full: '[Terse. Fragments OK. No fluff.]',
     ultra: '[Max brevity. Telegraphic.]'
   };
-/*@@LU_TOOLING_ONLY@@*/
+/*@@PNY_TOOLING_ONLY@@*/
 // Cut out by src-tauri/build.rs: a classic <script> cannot carry `export`.
 // It is here so the tests import the shipped constants instead of keeping a
 // second copy of them — the copy is what let the two drift apart.
 export { CAVEMAN_PROMPTS, CAVEMAN_REMINDERS }
-/*@@LU_END@@*/
+/*@@PNY_END@@*/

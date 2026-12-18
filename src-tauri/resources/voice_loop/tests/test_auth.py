@@ -5,7 +5,7 @@ import pytest
 import websockets
 
 from conftest import ORIGIN, TOKEN
-from lu_voice_loop import auth
+from pny_voice_loop import auth
 
 
 def test_launch_token_is_removed_from_the_environment():
@@ -17,7 +17,7 @@ def test_launch_token_is_removed_from_the_environment():
 @pytest.mark.parametrize("value", [None, "", "short", "x" * 31])
 def test_missing_or_weak_launch_token_is_refused(value):
     environ = {} if value is None else {auth.TOKEN_ENV: value}
-    with pytest.raises(ValueError, match="LU_VOICE_TOKEN"):
+    with pytest.raises(ValueError, match="PNY_VOICE_TOKEN"):
         auth.read_launch_token(environ)
 
 

@@ -10,7 +10,7 @@
  * Audit W-T2: Cache und Fabrik saßen zusammen in registry.ts. Der Store wollte
  * nur `clearProviderCache()` und importierte damit die Fabrik — die ihrerseits
  * OpenAIProvider zieht, das über builtin-ensure.ts wieder im Store landet:
- * providerStore → registry → lu-cloud-provider → openai-provider →
+ * providerStore → registry → pny-cloud-provider → openai-provider →
  * builtin-ensure → providerStore.
  *
  * Der Cache braucht die Fabrik nicht, nur die Formen. Er liegt deshalb hier,

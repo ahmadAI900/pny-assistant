@@ -3,7 +3,7 @@
 // own (ComfyUI 0.44, comfy_extras/nodes_wan.py: WanImageToVideo and
 // WanFirstLastFrameToVideo width and height in steps of 16, length in steps
 // of 4 from 1; nodes_hunyuan.py EmptyHunyuanLatentVideo the same). A value
-// off that grid was quietly made into another one by the node. LU puts it on
+// off that grid was quietly made into another one by the node. PNY puts it on
 // the nearest value of the grid itself and says so.
 import type { ModelType } from '../api/comfyui'
 
@@ -19,7 +19,7 @@ const GRIDS: Partial<Record<ModelType, ComfyVideoGrid>> = {
   hunyuan: { side: 16, frameStep: 4 },
 }
 
-/** The grid of the family's ComfyUI video nodes, or null where LU's own
+/** The grid of the family's ComfyUI video nodes, or null where PNY's own
  *  builder of that family already snaps (MiniMax H3, LTX 2.5, Wan 2.2 TI2V). */
 export function comfyVideoGrid(type: ModelType | string | undefined): ComfyVideoGrid | null {
   return (type && GRIDS[type as ModelType]) || null

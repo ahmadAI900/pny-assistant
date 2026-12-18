@@ -234,7 +234,7 @@ export interface Settings {
   loopMaxPasses: number
   /** Override for the HuggingFace GGUF download directory. Empty = auto-detect from active openai-compat provider (e.g. LM Studio models folder). */
   hfDownloadPathOverride: string
-  /** Cap for the model files LU downloads itself, in MB/s, shared by all
+  /** Cap for the model files PNY downloads itself, in MB/s, shared by all
    *  downloads at once. 0 = no limit (Discord 2026-09-23). */
   downloadLimitMBps: number
   /** Unload the LU Engine's chat model after this many minutes without a
@@ -273,7 +273,7 @@ export interface Settings {
    * Die Fensterwahl des Nutzers je Endpunkt UND Modell, in Tokens.
    * Schluessel: `<baseUrl>|<modelId>` (lib/context-source.ts).
    *
-   * GH #129: ein eigener OpenAI-kompatibler Server hat kein LU-seitiges
+   * GH #129: ein eigener OpenAI-kompatibler Server hat kein PNY-seitiges
    * Wissen ueber sein Fenster. Wo keine Abfrage antwortet, ist die Wahl des
    * Nutzers die einzige Zahl, die stimmen kann. Je Modell und nicht global,
    * weil `contextWindowOverride` Ollamas num_ctx ist und ein zweites Modell
@@ -354,7 +354,7 @@ export interface Settings {
    */
   attachmentTokenLimit: number
   /**
-   * Auto memory extraction on lu-cloud only with explicit opt-in (2.6.6, plan
+   * Auto memory extraction on pny-cloud only with explicit opt-in (2.6.6, plan
    * A7): every extraction is a paid model call. Local and BYOK providers are
    * not gated by this.
    */
@@ -377,7 +377,7 @@ export interface Settings {
   // (mobile-docs/geruest-wuensche/models.md, wish 5).
   /** Phone: ask before a model is downloaded on mobile data (E14.5). */
   mobileDownloadWifiOnly?: boolean
-  /** Phone: free the loaded model when LU leaves the screen (E13.7). */
+  /** Phone: free the loaded model when PNY leaves the screen (E13.7). */
   mobileUnloadInBackground?: boolean
   // Bug BB v2.5.0 — Discord 2026-05-26. GPU vendor + indices to
   // forward as CUDA_VISIBLE_DEVICES / HIP_VISIBLE_DEVICES /
@@ -391,7 +391,7 @@ export interface Settings {
   gpuIndices: number[]
   // Feature EE v2.5.0 — VRAM hand-off for the image/video generation MCP tool.
   // When the agent generates an image/video via ComfyUI, the local text model
-  // and the ComfyUI model both want the GPU. This governs whether LU evicts the
+  // and the ComfyUI model both want the GPU. This governs whether PNY evicts the
   // resident Ollama text model from VRAM for the duration of the generation
   // (then reloads it afterwards) to avoid an OOM on single-GPU machines.
   //   'auto'   — evict only when (text VRAM + estimated model footprint) won't
@@ -527,7 +527,7 @@ export interface Settings {
    * User profile picture as a base64 data URL (downscaled to ≤256px PNG on
    * upload so it stays small in persisted state). Empty string = show the
    * default user icon. Rendered next to the user's chat / code / agent
-   * messages. The AI's avatar is always the LU monogram (not user-settable).
+   * messages. The AI's avatar is always the PNY monogram (not user-settable).
    */
   userAvatarDataUrl: string
   // ── v9 (v2.5.3) — Model-Picker preferences ────────────────────────
@@ -568,7 +568,7 @@ export interface Persona {
    *  persona speaks (its chat, or its seat in a group); a chat's own values
    *  from the Sampling popup still win. Absent on every persona from before. */
   sampling?: SamplerValues
-  /** GH #198: sampling parameters LU has no field for, sent as typed where
+  /** GH #198: sampling parameters PNY has no field for, sent as typed where
    *  the backend takes them (lib/custom-params.ts). A chat's own row with the
    *  same key wins. Absent on every persona from before. */
   customParams?: CustomParam[]
@@ -600,7 +600,7 @@ export interface SamplerValues {
 }
 
 /**
- * The fields of an imported character card that LU keeps. Names follow LU's
+ * The fields of an imported character card that PNY keeps. Names follow PNY's
  * casing; lib/character-card.ts maps them to and from the card's own
  * snake_case keys.
  */

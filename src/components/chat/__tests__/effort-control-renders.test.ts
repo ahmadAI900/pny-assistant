@@ -34,23 +34,23 @@ vi.mock('../VoiceButton', () => ({ VoiceButton: () => null }))
 
 const cloudModel = (over: Partial<AIModel> & { name: string }): AIModel =>
   ({
-    model: over.name, size: 0, type: 'text', provider: 'lu-cloud',
+    model: over.name, size: 0, type: 'text', provider: 'pny-cloud',
     providerName: 'LU Cloud', contextLength: 128000, supportsTools: true,
     ...over,
   }) as AIModel
 
 /** GLM 5.3 Flash: reasons no matter what, and declares four rungs. */
 const ALWAYS = cloudModel({
-  name: 'lu-cloud::zai-org/GLM-5.3-Flash',
+  name: 'pny-cloud::zai-org/GLM-5.3-Flash',
   thinkMode: 'always',
   effortLevels: ['low', 'medium', 'high', 'max'],
   effortDefault: 'high',
 })
 /** Llama 3.1 8B: an instruct model, so the server declares no ladder. */
-const NEVER = cloudModel({ name: 'lu-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo', thinkMode: 'never' })
+const NEVER = cloudModel({ name: 'pny-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo', thinkMode: 'never' })
 /** Qwen3 30B: the switch works, and the rungs only matter while it is on. */
 const TOGGLE = cloudModel({
-  name: 'lu-cloud::Qwen/Qwen3-30B-A3B',
+  name: 'pny-cloud::Qwen/Qwen3-30B-A3B',
   thinkMode: 'toggle',
   effortLevels: ['low', 'medium', 'high'],
   effortDefault: 'high',

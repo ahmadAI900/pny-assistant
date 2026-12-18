@@ -16,7 +16,7 @@ use crate::os_error;
 const SUPPORTED_SCHEMA: u32 = 1;
 
 /// The role of an entry that is one voice of the speech output. The list
-/// names every voice LU offers; an installation holds the chosen one, and
+/// names every voice PNY offers; an installation holds the chosen one, and
 /// another is fetched when the user picks it.
 pub const VOICE_ROLE: &str = "tts-voice";
 const VOICE_ID_PREFIX: &str = "tts-voice-";
@@ -110,7 +110,7 @@ impl ModelManifest {
             .map_err(|e| format!("The voice model list (models.json) could not be read: {e}."))?;
         if manifest.schema != SUPPORTED_SCHEMA {
             return Err(format!(
-                "The voice model list (models.json) has schema {}, this version of LU reads schema {SUPPORTED_SCHEMA}.",
+                "The voice model list (models.json) has schema {}, this version of PNY reads schema {SUPPORTED_SCHEMA}.",
                 manifest.schema
             ));
         }
@@ -167,7 +167,7 @@ impl ModelManifest {
         self.files().map(|f| f.remote.size).sum()
     }
 
-    /// Every voice LU offers, in the order of the list.
+    /// Every voice PNY offers, in the order of the list.
     pub fn voices(&self) -> impl Iterator<Item = &ModelEntry> {
         self.models.iter().filter(|m| m.voice().is_some())
     }
@@ -214,7 +214,7 @@ impl ModelManifest {
     }
 
     /// What reading in `language` with `voice` needs: the speech model of the
-    /// language and the voice's file for it. None when LU offers no such pair.
+    /// language and the voice's file for it. None when PNY offers no such pair.
     pub fn language_parts(&self, language: &str, voice: &str) -> Option<ModelManifest> {
         let model = self.languages().find(|m| m.language_name() == Some(language))?;
         let voice = self.language_voice(language, voice)?;
@@ -244,7 +244,7 @@ impl PythonManifest {
             .map_err(|e| format!("The voice Python list (python.json) could not be read: {e}."))?;
         if manifest.schema != SUPPORTED_SCHEMA {
             return Err(format!(
-                "The voice Python list (python.json) has schema {}, this version of LU reads schema {SUPPORTED_SCHEMA}.",
+                "The voice Python list (python.json) has schema {}, this version of PNY reads schema {SUPPORTED_SCHEMA}.",
                 manifest.schema
             ));
         }
@@ -269,7 +269,7 @@ impl PythonManifest {
 fn read_sidecar_file(sidecar_dir: &Path, name: &str) -> Result<String, String> {
     std::fs::read_to_string(sidecar_dir.join(name)).map_err(|e| {
         format!(
-            "The voice loop file {name} could not be read: {}. Reinstall LU to restore it.",
+            "The voice loop file {name} could not be read: {}. Reinstall PNY to restore it.",
             os_error::io_english(&e)
         )
     })
@@ -484,7 +484,7 @@ mod tests {
     }
 
     #[test]
-    fn the_shipped_python_list_covers_every_platform_lu_ships() {
+    fn the_shipped_python_list_covers_every_platform_pny_ships() {
         let manifest = PythonManifest::load(&sidecar()).unwrap();
         let raw: serde_json::Value =
             serde_json::from_str(&std::fs::read_to_string(sidecar().join("python.json")).unwrap()).unwrap();
@@ -586,7 +586,7 @@ numpy==2.3.0
         assert_eq!(sidecar_version("\"\"\"doc\"\"\"\n\n__version__ = \"0.1.0\"\n").as_deref(), Some("0.1.0"));
         assert_eq!(sidecar_version("__version__='2.3'").as_deref(), Some("2.3"));
         assert_eq!(sidecar_version("version = 1"), None);
-        let real = std::fs::read_to_string(sidecar().join("lu_voice_loop").join("__init__.py")).unwrap();
+        let real = std::fs::read_to_string(sidecar().join("pny_voice_loop").join("__init__.py")).unwrap();
         assert!(sidecar_version(&real).is_some());
     }
 }

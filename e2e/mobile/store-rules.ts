@@ -68,12 +68,12 @@ export function isPlaySentencePlace(where: string): boolean {
 
 /**
  * The name of the product spelled out. Decided 10.10.2026: in both stores the
- * app is called "LU" and nothing else, so no store build shows the long name,
+ * app is called "PNY" and nothing else, so no store build shows the long name,
  * in no spelling (switch unfilteredMarketing, texts through `marketed`).
  */
-export const FULL_NAME = 'Locally Uncensored'
+export const FULL_NAME = 'PNY Assistant'
 
-/** Every spelling of it: "Locally Uncensored", "LocallyUncensored", "locally-uncensored", "locally_uncensored", "locallyuncensored". */
+/** Every spelling of it: "PNY Assistant", "PnyAssistant", "pny-assistant", "pny_assistant", "pnyassistant". */
 export const FULL_NAME_SPELLINGS = /locally[\s_.-]*uncensored/i
 
 /** The four addresses a store build may open by itself (policy/links.ts LEGAL_LINKS). */
@@ -113,14 +113,14 @@ const PRODUCT_NAME: readonly WordRule[] = [{ name: 'product name', re: FULL_NAME
 
 /**
  * The id of a model as the app routes it ("openai::Qwen3.5-0.8B-Q4_K_M",
- * "lu-cloud::maker/model"). A person reads the name of a model, never this:
+ * "pny-cloud::maker/model"). A person reads the name of a model, never this:
  * the id of a Cloud model is the one place a word can stand that its neutral
  * name was chosen to avoid.
  */
 const RAW_ID: readonly WordRule[] = [{ name: 'raw model id', re: /\b[a-z][\w-]*::[\w./-]+/i }]
 
 /** The website as a place to go. */
-const WEBSITE: readonly WordRule[] = [{ name: 'lu-labs.ai', re: /lu-labs\.ai/i }]
+const WEBSITE: readonly WordRule[] = [{ name: 'lu-labs.ai', re: /pny-labs\.ai/i }]
 const WEBSITE_WORD: readonly WordRule[] = [{ name: 'website', re: /\bwebsites?\b/i }]
 
 /** Answers without limits, as a promise or as a technical term. */

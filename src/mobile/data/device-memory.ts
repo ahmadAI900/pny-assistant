@@ -1,5 +1,5 @@
 /**
- * Device memory table for LU Mobile.
+ * Device memory table for PNY Mobile.
  *
  * Pure data. Two things live here:
  *

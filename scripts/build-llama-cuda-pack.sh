@@ -2,11 +2,11 @@
 #
 # build-llama-cuda-pack.sh: build the CUDA module of the LU Engine (314-CUDA).
 #
-# The engine LU ships on Windows and Linux is llama-server built with
+# The engine PNY ships on Windows and Linux is llama-server built with
 # GGML_BACKEND_DL (scripts/build-llama.sh): its CPU kernels and Vulkan are
 # loadable modules next to it. This script builds ONE more module,
 # ggml-cuda.dll / libggml-cuda.so, from the SAME pinned llama.cpp commit with
-# the SAME LU patches, so it fits the ggml-base that ships with the app. It
+# the SAME PNY patches, so it fits the ggml-base that ships with the app. It
 # builds nothing else: the exe and the other modules stay what the release
 # built. The app downloads the result on request (cuda_pack_pin.rs,
 # engine_cuda.rs); NVIDIA's runtime libraries come from NVIDIA, not from here.
@@ -22,7 +22,7 @@
 #   scripts/build-llama-cuda-pack.sh x86_64-unknown-linux-gnu
 #   scripts/build-llama-cuda-pack.sh x86_64-pc-windows-msvc  # Git Bash + MSVC env
 #
-# Output: dist/engine-cuda/lu-ggml-cuda-<tag>-cuda<ver>-<platform>.zip with
+# Output: dist/engine-cuda/pny-ggml-cuda-<tag>-cuda<ver>-<platform>.zip with
 # the module as its only entry, and the size and SHA-256 of zip and module
 # printed as the lines that go into cuda_pack_pin.rs.
 set -euo pipefail
@@ -58,7 +58,7 @@ cuda_module_name_for() {
 
 # The cmake flags for the module. GGML_CPU=OFF: the CPU backends ship with
 # the app already. GGML_CUDA_NCCL=OFF: NCCL is one more NVIDIA library the
-# pack would have to carry, for multi-card tensor parallel LU does not use.
+# pack would have to carry, for multi-card tensor parallel PNY does not use.
 # Linux: $ORIGIN RPATH as for the engine (build-llama.sh, BLOCKER B3), so the
 # module finds the NVIDIA libraries the app puts next to it.
 cuda_cmake_flags_for() {
@@ -128,7 +128,7 @@ build_cuda_module() {
   rm -rf "$stage"
   mkdir -p "$stage"
   cp "$built" "$stage/$module"
-  local zip_name="lu-ggml-cuda-$LLAMA_TAG-cuda$CUDA_EXPECTED-$platform.zip"
+  local zip_name="pny-ggml-cuda-$LLAMA_TAG-cuda$CUDA_EXPECTED-$platform.zip"
   rm -f "$OUT_DIR/$zip_name"
   # cmake's own zip writer: there on every machine that got this far.
   (cd "$stage" && cmake -E tar cf "$OUT_DIR/$zip_name" --format=zip "$module")
@@ -143,7 +143,7 @@ build_cuda_module() {
   cat <<EOF_PIN
 --- cuda_pack_pin.rs, $platform (llama.cpp $LLAMA_TAG, $tag_short, CUDA $CUDA_EXPECTED) ---
     module: Some(PackArchive {
-        label: "LU CUDA module $LLAMA_TAG",
+        label: "PNY CUDA module $LLAMA_TAG",
         url: "https://github.com/purpledoubled/locally-uncensored/releases/download/<release tag>/$zip_name",
         bytes: $zip_bytes,
         sha256: "$zip_sha",

@@ -7,7 +7,7 @@
 // Without IndexedDB (tests, a locked-down webview) the stills live in memory
 // for the session, and the tile shows the cube until one is drawn.
 
-const DB = 'lu-3d-posters'
+const DB = 'pny-3d-posters'
 const STORE = 'posters'
 const memory = new Map<string, string>()
 const listeners = new Set<(id: string) => void>()

@@ -9,11 +9,11 @@ import { isMacOS } from '../../api/backend'
 const stopShortcut = () => (isMacOS() ? 'Control+Option+Esc' : 'Ctrl+Alt+Esc')
 
 /**
- * What computer control has to say while LU is its ordinary window: one
+ * What computer control has to say while PNY is its ordinary window: one
  * small line, in the middle, directly above the input field. The owner's
  * second exception to "nothing above the input field" (09.10.2026).
  *
- * Two kinds. "LU is controlling this computer" comes after the first yes in
+ * Two kinds. "PNY is controlling this computer" comes after the first yes in
  * a chat and takes itself down. A stop with its reason has to be seen: it
  * stays until the user writes on, sends a message or closes it. One note at
  * a time, the newer one wins. It takes no room of its own, so nothing moves
@@ -85,12 +85,12 @@ export function ComputerNote() {
         data-kind={start ? 'start' : 'stopped'}
         data-lift={lift}
         style={lift > 0 ? { bottom: `calc(100% + ${NOTE_GAP_PX + lift}px)` } : undefined}
-        className={`lu-computer-note ${start ? 'lu-computer-note--passing' : ''}`}
+        className={`pny-computer-note ${start ? 'pny-computer-note--passing' : ''}`}
       >
         {start ? (
           <>
-            <span className="lu-computer-note-dot" aria-hidden="true" />
-            <span className="truncate">LU is controlling this computer</span>
+            <span className="pny-computer-note-dot" aria-hidden="true" />
+            <span className="truncate">PNY is controlling this computer</span>
             <span className="shrink-0 text-gray-500 dark:text-gray-400">Stop: {stopShortcut()}</span>
           </>
         ) : (
@@ -98,7 +98,7 @@ export function ComputerNote() {
             <span className="min-w-0">
               Computer control stopped. <span className="text-gray-500 dark:text-gray-400">{stopped!.message}</span>
             </span>
-            <button type="button" aria-label="Dismiss" className="lu-computer-note-close" onClick={dismissComputerStop}>
+            <button type="button" aria-label="Dismiss" className="pny-computer-note-close" onClick={dismissComputerStop}>
               <X size={11} />
             </button>
           </>

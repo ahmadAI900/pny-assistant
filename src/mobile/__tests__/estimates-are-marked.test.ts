@@ -1,5 +1,5 @@
 /**
- * Acceptance row L2.4: a speed or a fit that LU did not measure on this phone
+ * Acceptance row L2.4: a speed or a fit that PNY did not measure on this phone
  * is an estimate, and the text says so.
  *
  * Two kinds of statement are shown:
@@ -34,11 +34,11 @@ const fit = MODELS_STRINGS.fit as Record<string, unknown>
  * Anything else in the group has to carry a mark, also an entry that is added later.
  */
 const NO_ESTIMATE: Record<string, string> = {
-  tooLarge: 'the rule LU acts on: it does not download such a file. The sentence next to it gives the numbers with "about"',
+  tooLarge: 'the rule PNY acts on: it does not download such a file. The sentence next to it gives the numbers with "about"',
   unknown: 'says that nothing is known',
   unknownDevice: 'says that nothing is known',
   unknownLong: 'says that nothing is known yet',
-  unknownDeviceLong: 'says that LU cannot say how well the model runs',
+  unknownDeviceLong: 'says that PNY cannot say how well the model runs',
   tooSmallDevice: 'a fact about the phone, no model is judged',
   tightTitle: 'a heading, the text under it carries the mark',
   coarseTitle: 'carries "may"; listed so the reason is written down',

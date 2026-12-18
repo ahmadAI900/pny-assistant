@@ -1,5 +1,5 @@
 /**
- * Remote-Client: reine Protokollfunktionen gegen ein Desktop-LU.
+ * Remote-Client: reine Protokollfunktionen gegen ein Desktop-PNY.
  *
  * Gegenstueck zur Handy-Webseite `mobile-client/client.js`, die der Desktop
  * unter `/mobile` ausliefert. Die Protokollbeschreibung steht in
@@ -24,7 +24,7 @@ import {
   RemoteError,
   RemoteInvalidCodeError,
   RemoteMemoryRevokedError,
-  RemoteNotLuError,
+  RemoteNotPnyError,
   RemotePermissionError,
   RemoteProtocolError,
   RemoteRateLimitedError,
@@ -53,16 +53,16 @@ export interface RemoteFetchInit {
  *   - Jeder HTTP-Status wird als Response geliefert, auch 401, 403, 429, 409.
  *   - Geworfen wird nur, wenn keine Antwort zustande kam (Netz, DNS, Abbruch).
  *   - Ein Abbruch ueber `signal` wirft einen Fehler mit `name === 'AbortError'`.
- *   - Die Antwort-Kopfzeilen `x-lu-refreshed-token` und
- *     `x-lu-remote-memory-revoked` muessen lesbar sein, sonst endet jede
+ *   - Die Antwort-Kopfzeilen `x-pny-refreshed-token` und
+ *     `x-pny-remote-memory-revoked` muessen lesbar sein, sonst endet jede
  *     Sitzung hart nach 60 Minuten.
  */
 export type RemoteFetch = (url: string, init?: RemoteFetchInit) => Promise<Response>
 
 /** Kopfzeile, in der der Server ein verlaengertes Token zurueckgibt. */
-export const REFRESH_HEADER = 'x-lu-refreshed-token'
+export const REFRESH_HEADER = 'x-pny-refreshed-token'
 /** Kopfzeile neben dem Status 409, wenn der Desktop die Sitzung gesperrt hat. */
-export const MEMORY_REVOKED_HEADER = 'x-lu-remote-memory-revoked'
+export const MEMORY_REVOKED_HEADER = 'x-pny-remote-memory-revoked'
 
 /** Lebensdauer eines Tokens (remote.rs, JWT_TTL_SECS). */
 export const TOKEN_TTL_MS = 60 * 60 * 1000
@@ -198,7 +198,7 @@ export interface ChatEvent {
   role: 'user' | 'assistant'
   content: string
   model?: string
-  mode?: 'lu' | 'codex'
+  mode?: 'pny' | 'codex'
   chatId: string
   chatTitle?: string
 }
@@ -424,7 +424,7 @@ interface RawResponse {
 
 export interface RemoteClient {
   readonly baseUrl: string
-  /** Erreichbar und wirklich ein LU? Ohne Token. Gibt den Status zurueck (mit `features` ab 3.0.7). */
+  /** Erreichbar und wirklich ein PNY? Ohne Token. Gibt den Status zurueck (mit `features` ab 3.0.7). */
   probe(signal?: AbortSignal): Promise<Record<string, unknown>>
   /** Code gegen Token tauschen. Das Token geht auch an `onToken`. */
   pair(code: string, signal?: AbortSignal): Promise<string>
@@ -617,7 +617,7 @@ export function createRemoteClient(options: RemoteClientOptions): RemoteClient {
       const data = asRecord(parseJson(r.text))
       if (r.status === 200 && data?.status === 'ok') return data
       if (viaTunnel && r.status >= 500) throw new RemoteUnreachableError(true, `HTTP ${r.status}`)
-      throw new RemoteNotLuError(r.status, r.text.slice(0, 200))
+      throw new RemoteNotPnyError(r.status, r.text.slice(0, 200))
     },
 
     async pair(code, signal) {
@@ -637,19 +637,19 @@ export function createRemoteClient(options: RemoteClientOptions): RemoteClient {
       if (r.status === 403) throw new RemoteInvalidCodeError(r.text)
       if (r.status === 429) throw new RemoteRateLimitedError(parseRetryAfterSeconds(r.text), r.text)
       if (r.status < 200 || r.status >= 300) {
-        throw r.status >= 500 ? new RemoteBackendError(r.status, r.text) : new RemoteNotLuError(r.status, r.text.slice(0, 200))
+        throw r.status >= 500 ? new RemoteBackendError(r.status, r.text) : new RemoteNotPnyError(r.status, r.text.slice(0, 200))
       }
       const token = asRecord(parseJson(r.text))?.token
-      if (typeof token !== 'string' || !token) throw new RemoteNotLuError(r.status, r.text.slice(0, 200))
+      if (typeof token !== 'string' || !token) throw new RemoteNotPnyError(r.status, r.text.slice(0, 200))
       options.onToken?.(token)
       return token
     },
 
     async checkSession(signal) {
       const data = asRecord(await json('/remote-api/status/full', { auth: true, timeoutMs: timeouts.requestMs, signal }))
-      if (!data || data.app !== 'LU') throw new RemoteNotLuError(200, JSON.stringify(data).slice(0, 200))
+      if (!data || data.app !== 'PNY') throw new RemoteNotPnyError(200, JSON.stringify(data).slice(0, 200))
       return {
-        app: 'LU',
+        app: 'PNY',
         version: typeof data.version === 'string' ? data.version : '',
         connectedDevices: typeof data.connected_devices === 'number' ? data.connected_devices : 0,
         hostName: cleanHostName(data.hostname) || cleanHostName(data.name),
@@ -857,7 +857,7 @@ export function createRemoteClient(options: RemoteClientOptions): RemoteClient {
             role: ev.role,
             content: ev.content,
             model: ev.model ?? '',
-            mode: ev.mode ?? 'lu',
+            mode: ev.mode ?? 'pny',
             chat_id: ev.chatId,
             chat_title: ev.chatTitle ?? '',
           }),

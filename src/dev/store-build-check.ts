@@ -8,7 +8,7 @@
 //
 // Two rules (durchsicht-mobile M4 and M5):
 //
-//   1. A build with the preset `play` or `appstore` needs VITE_LU_REPORT_URL,
+//   1. A build with the preset `play` or `appstore` needs VITE_PNY_REPORT_URL,
 //      an https address. Both stores demand that a report of generated
 //      content reaches the maker. Without the address every report would stay
 //      on the phone for good, so such a build does not come into being.
@@ -18,7 +18,7 @@
 //      ask for; a plain `vite build` (desktop, tests) keeps its default.
 //
 //   3. A build that Tauri runs for Android or iOS carries the mobile shell:
-//      VITE_LU_BUILD_TARGET=mobile. Without the variable the bundle is a
+//      VITE_PNY_BUILD_TARGET=mobile. Without the variable the bundle is a
 //      desktop bundle (src/main.tsx), and the phone would show the desktop
 //      interface. Tauri names the platform in TAURI_ENV_PLATFORM while it
 //      runs beforeBuildCommand.
@@ -32,10 +32,10 @@ export type StoreBuildPreset = (typeof STORE_BUILD_PRESETS)[number]
 export const STORE_PRESETS_WITH_DUTIES: readonly StoreBuildPreset[] = ['play', 'appstore']
 
 export interface StoreBuildEnv {
-  VITE_LU_STORE_PRESET?: string
-  VITE_LU_REPORT_URL?: string
+  VITE_PNY_STORE_PRESET?: string
+  VITE_PNY_REPORT_URL?: string
   /** `mobile` packs the mobile shell. Anything else is a desktop bundle. */
-  VITE_LU_BUILD_TARGET?: string
+  VITE_PNY_BUILD_TARGET?: string
   /** Set by the Tauri CLI: android, ios, darwin, windows, linux. */
   TAURI_ENV_PLATFORM?: string
 }
@@ -56,26 +56,26 @@ function named(value: string | undefined): string {
 export function storeBuildProblems(env: StoreBuildEnv, options: StoreBuildCheckOptions = {}): string[] {
   const problems: string[] = []
   const platform = named(env.TAURI_ENV_PLATFORM)
-  if (PHONE_PLATFORMS.includes(platform) && named(env.VITE_LU_BUILD_TARGET) !== 'mobile') {
-    problems.push(`VITE_LU_BUILD_TARGET is ${named(env.VITE_LU_BUILD_TARGET) ? `"${named(env.VITE_LU_BUILD_TARGET)}"` : 'not set'} in a build for ${platform}. Only VITE_LU_BUILD_TARGET=mobile packs the phone interface, without it the phone would show the desktop one.`)
+  if (PHONE_PLATFORMS.includes(platform) && named(env.VITE_PNY_BUILD_TARGET) !== 'mobile') {
+    problems.push(`VITE_PNY_BUILD_TARGET is ${named(env.VITE_PNY_BUILD_TARGET) ? `"${named(env.VITE_PNY_BUILD_TARGET)}"` : 'not set'} in a build for ${platform}. Only VITE_PNY_BUILD_TARGET=mobile packs the phone interface, without it the phone would show the desktop one.`)
   }
-  const preset = named(env.VITE_LU_STORE_PRESET)
+  const preset = named(env.VITE_PNY_STORE_PRESET)
   const known = (STORE_BUILD_PRESETS as readonly string[]).includes(preset)
   if (!preset) {
     if (options.requirePreset) {
-      problems.push(`VITE_LU_STORE_PRESET is not set. A release build names its preset: ${STORE_BUILD_PRESETS.join(', ')}. Without it the app would silently be the open build.`)
+      problems.push(`VITE_PNY_STORE_PRESET is not set. A release build names its preset: ${STORE_BUILD_PRESETS.join(', ')}. Without it the app would silently be the open build.`)
     }
     return problems
   }
   if (!known) {
     // The app would fall back to `open` for a value it does not know. A typo must not do that.
-    problems.push(`VITE_LU_STORE_PRESET is "${preset}". Known presets: ${STORE_BUILD_PRESETS.join(', ')}.`)
+    problems.push(`VITE_PNY_STORE_PRESET is "${preset}". Known presets: ${STORE_BUILD_PRESETS.join(', ')}.`)
     return problems
   }
   if ((STORE_PRESETS_WITH_DUTIES as readonly string[]).includes(preset)) {
-    const url = named(env.VITE_LU_REPORT_URL)
+    const url = named(env.VITE_PNY_REPORT_URL)
     if (!/^https:\/\/[^\s/]+/.test(url)) {
-      problems.push(`VITE_LU_REPORT_URL is ${url ? `"${url}", which is not an https address` : 'not set'}. A build with the preset "${preset}" has to deliver reports of generated content to the maker, both stores demand it. Set the address of the report service, or build the preset "open".`)
+      problems.push(`VITE_PNY_REPORT_URL is ${url ? `"${url}", which is not an https address` : 'not set'}. A build with the preset "${preset}" has to deliver reports of generated content to the maker, both stores demand it. Set the address of the report service, or build the preset "open".`)
     }
   }
   return problems
@@ -85,5 +85,5 @@ export function storeBuildProblems(env: StoreBuildEnv, options: StoreBuildCheckO
 export function assertStoreBuild(env: StoreBuildEnv, options: StoreBuildCheckOptions = {}): void {
   const problems = storeBuildProblems(env, options)
   if (problems.length === 0) return
-  throw new Error(`[lu-store-build] This build is refused:\n${problems.map((p) => `  - ${p}`).join('\n')}`)
+  throw new Error(`[pny-store-build] This build is refused:\n${problems.map((p) => `  - ${p}`).join('\n')}`)
 }

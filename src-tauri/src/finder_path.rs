@@ -81,9 +81,9 @@ pub fn resolve_tool(name: &str, extra: &[PathBuf]) -> Option<PathBuf> {
 /// likes before or after (a greeting, a version manager's banner), so the
 /// value is cut out and never taken as "all of stdout".
 #[cfg(unix)]
-const PATH_START: &str = "__LU_PATH_START__";
+const PATH_START: &str = "__PNY_PATH_START__";
 #[cfg(unix)]
-const PATH_END: &str = "__LU_PATH_END__";
+const PATH_END: &str = "__PNY_PATH_END__";
 
 /// How long the login shell gets. A healthy profile answers in well under a
 /// tenth of a second; one that waits for a network mount or a prompt must not
@@ -288,7 +288,7 @@ mod tests {
 
     #[test]
     fn nothing_anywhere_is_none() {
-        assert_eq!(resolve_tool_from("ollama", None, &[PathBuf::from("/nonexistent-lu")], &[]), None);
+        assert_eq!(resolve_tool_from("ollama", None, &[PathBuf::from("/nonexistent-pny")], &[]), None);
     }
 
     #[test]

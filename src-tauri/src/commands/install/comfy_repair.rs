@@ -53,7 +53,7 @@ use super::CREATE_NO_WINDOW;
 /// Whether a rebuild whose new environment failed its check should put the
 /// old one back.
 ///
-/// GH #266: LU 3.1.2 died half way through the PyTorch download and left a
+/// GH #266: PNY 3.1.2 died half way through the PyTorch download and left a
 /// venv holding nothing but pip. Its start dies on the first import
 /// (`No module named 'yaml'`), which is what sends the user to Repair. A
 /// repair whose new environment then fails its check put exactly that carcass
@@ -166,7 +166,7 @@ pub fn repair_comfyui_env(state: State<'_, AppState>) -> Result<serde_json::Valu
         };
 
         // Set when `pip install -r requirements.txt` failed and the run carried
-        // on with the packages LU knows about. Folder plus reason, so the live
+        // on with the packages PNY knows about. Folder plus reason, so the live
         // log line and the line the finished run leaves behind agree (A15).
         let mut requirements_fallback: Option<(String, &'static str)> = None;
 
@@ -227,7 +227,7 @@ pub fn repair_comfyui_env(state: State<'_, AppState>) -> Result<serde_json::Valu
         // exact "a healthy venv must never be destroyed for a run that then
         // fails anyway" case. Moving the check here, before `venv_dir` is
         // touched at all, means a repair that cannot proceed leaves the old
-        // venv exactly as it was. Also folds in B1(b): LU picks the newest
+        // venv exactly as it was. Also folds in B1(b): PNY picks the newest
         // interpreter that actually has a torch wheel itself, no Settings
         // picker, and the picked interpreter is what builds the new venv
         // further down instead of always `python_bin`.
@@ -235,7 +235,7 @@ pub fn repair_comfyui_env(state: State<'_, AppState>) -> Result<serde_json::Valu
         let torch_package_refs: Vec<&str> = torch_packages.iter().map(|s| s.as_str()).collect();
         // Repair always rebuilds the venv from this interpreter, so the
         // strict ensurepip probe applies (Runde 6, F11).
-        // Nothing on the machine fits: LU's own Python 3.12 instead of a
+        // Nothing on the machine fits: PNY's own Python 3.12 instead of a
         // dead end (Discord 14.10.2026, a machine with only 3.15). Fetched
         // here, before the old venv is touched, like everything above.
         let decision = super::torch::choose_torch_python(&python_bin, torch_index.as_deref(), &torch_package_refs, "press \"Repair environment\" again", true);
@@ -246,7 +246,7 @@ pub fn repair_comfyui_env(state: State<'_, AppState>) -> Result<serde_json::Valu
         let chosen_python = match super::torch::base_for_new_venv(decision, &python_bin, &progress, &|line| update("installing", line)) {
             Ok(path) => path,
             Err(e) if e == "cancelled" => {
-                update("cancelled", "Repair cancelled while LU's own Python was being set up. Nothing was changed.");
+                update("cancelled", "Repair cancelled while PNY's own Python was being set up. Nothing was changed.");
                 return;
             }
             Err(msg) => {
@@ -282,7 +282,7 @@ pub fn repair_comfyui_env(state: State<'_, AppState>) -> Result<serde_json::Valu
             update(
                 "installing",
                 &format!(
-                    "This venv also holds {}. Rebuilding it removes them, so LU will \
+                    "This venv also holds {}. Rebuilding it removes them, so PNY will \
                      reinstall them once the new environment is verified; do not close the app \
                      until that step is done.",
                     names.join(" and ")
@@ -939,7 +939,7 @@ pub(crate) fn stop_own_idle_comfyui(state: &AppState) -> OwnComfyStop {
                     // following `KILL_GRACE` (800 ms) later on a background
                     // thread; `shell::kill_tree` on Windows likewise does not
                     // wait for the tree to actually exit. The immediate check
-                    // therefore caught a ComfyUI LU had just killed a moment
+                    // therefore caught a ComfyUI PNY had just killed a moment
                     // before, still mid-shutdown, and told the customer it
                     // "did not stop" -- untrue, and it pointed them at a Stop
                     // button with nothing left to stop. Poll instead, capped
@@ -985,7 +985,7 @@ fn reset_install_status_for_new_run(state: &AppState) {
 
 /// Update an existing ComfyUI install in place: `git pull --ff-only` plus a
 /// venv-aware `pip install -r requirements.txt`. Since 3.0.9 a ComfyUI that
-/// LU cloned itself is set to the pinned release instead of pulled
+/// PNY cloned itself is set to the pinned release instead of pulled
 /// (comfy_pin.rs); a ComfyUI the customer brought keeps the pull. The 2.5.8 local Create lanes
 /// (music / talking character / extend / motion) need node classes that ship
 /// with current ComfyUI cores, and the UI gates on node PRESENCE, so when the
@@ -1064,13 +1064,13 @@ pub fn update_comfyui(state: State<'_, AppState>, app: tauri::AppHandle) -> Resu
         // box-gruen/n9 Punkt 87 (ENG-18): the button used to start "Installing
         // ComfyUI…" with no lock at all, even with a ComfyUI already serving
         // the configured port, be that the app's own or a copy started
-        // outside LU. A Cancel taken 1-2 seconds later left a real Windows
+        // outside PNY. A Cancel taken 1-2 seconds later left a real Windows
         // box with a pulled core and a venv that never finished,
         // `ModuleNotFoundError: No module named 'comfy_aimdo.storage'` on the
         // next start.
         //
         // Same split Stop already draws (`find_orphaned_comfyui`, T-68): a
-        // process LU itself started, whether the tracked child from this run
+        // process PNY itself started, whether the tracked child from this run
         // or one it started in an earlier run and lost the handle to, is
         // stopped cleanly here before anything touches the checkout. A
         // process this app never launched is left alone; the update is
@@ -1129,7 +1129,7 @@ pub fn update_comfyui(state: State<'_, AppState>, app: tauri::AppHandle) -> Resu
 
         // Runde 6, F12: same reasoning as install_comfyui's call. Without this,
         // an Update pressed after a Repair that crashed mid rebuild reads
-        // `comfy_venv_state` below as `Absent` (the retired `venv.lu-old-*`
+        // `comfy_venv_state` below as `Absent` (the retired `venv.pny-old-*`
         // sibling is not named `venv`), falls back to the system Python, and
         // never notices the several-gigabyte orphan sitting right next to it.
         // A no-op once a usable `venv` already exists.
@@ -1150,7 +1150,7 @@ pub fn update_comfyui(state: State<'_, AppState>, app: tauri::AppHandle) -> Resu
                 return;
             }
             // Discord 14.10.2026: the Python that holds this install's torch,
-            // not whatever LU resolves as its default today.
+            // not whatever PNY resolves as its default today.
             crate::python::ComfyVenv::Absent => {
                 let default = state.python_bin.lock().unwrap().clone();
                 match crate::commands::process::bound_comfy_python(&comfy_dir, &default) {
@@ -1165,14 +1165,14 @@ pub fn update_comfyui(state: State<'_, AppState>, app: tauri::AppHandle) -> Resu
             }
         };
         if python_bin.is_empty() || !crate::python::is_real_python(&python_bin) {
-            let msg = "No usable Python found for this ComfyUI. Press \"Repair environment\" in Settings: LU builds ComfyUI an environment of its own, then retry the update.";
+            let msg = "No usable Python found for this ComfyUI. Press \"Repair environment\" in Settings: PNY builds ComfyUI an environment of its own, then retry the update.";
             error!("comfyui update aborted: {}", msg);
             update("error", msg);
             return;
         }
 
         // Set when `pip install -r requirements.txt` failed and the run carried
-        // on with the packages LU knows about. Folder plus reason, so the live
+        // on with the packages PNY knows about. Folder plus reason, so the live
         // log line and the line the finished run leaves behind agree (A15).
         let mut requirements_fallback: Option<(String, &'static str)> = None;
 
@@ -1253,8 +1253,8 @@ pub fn update_comfyui(state: State<'_, AppState>, app: tauri::AppHandle) -> Resu
             },
             Ok(dirty) => {
                 // box-gruen/n9 punkt 87, final review (B5): `dirty` already
-                // excludes LU's own venv rebuild siblings
-                // (`venv.lu-old-*`/`venv.lu-new-*`/`venv.lu-failed-*`), so
+                // excludes PNY's own venv rebuild siblings
+                // (`venv.pny-old-*`/`venv.pny-new-*`/`venv.pny-failed-*`), so
                 // whatever is left here is genuinely the customer's, and the
                 // message names it instead of a blanket "you changed
                 // something".
@@ -1278,11 +1278,11 @@ pub fn update_comfyui(state: State<'_, AppState>, app: tauri::AppHandle) -> Resu
             }
         };
 
-        // 3.0.9: a ComfyUI LU cloned itself is set to the release LU tested
+        // 3.0.9: a ComfyUI PNY cloned itself is set to the release PNY tested
         // (comfy_pin.rs: fetch the tags, check the pinned one out), never
-        // pulled to master. A ComfyUI the customer brought along has no LU
+        // pulled to master. A ComfyUI the customer brought along has no PNY
         // marker and keeps the fast-forward pull of its own branch below.
-        if super::comfy_pin::is_lu_installed(&comfy_dir) {
+        if super::comfy_pin::is_pny_installed(&comfy_dir) {
             let tag = super::comfy_pin::COMFYUI_PINNED_TAG;
             update("installing", &format!("Step 1/3: Setting ComfyUI to the tested release {tag}..."));
             match super::comfy_pin::checkout_pinned_tag(&comfy_dir, super::comfy_pin::COMFYUI_PIN, true) {
@@ -1414,7 +1414,7 @@ pub fn update_comfyui(state: State<'_, AppState>, app: tauri::AppHandle) -> Resu
         }
 
         println!("[Update] ComfyUI update complete");
-        // The box, 03.10.2026: the guard at the top stopped LU's own ComfyUI,
+        // The box, 03.10.2026: the guard at the top stopped PNY's own ComfyUI,
         // and the run ended on "Restart ComfyUI to load the new nodes" with
         // the status on Stopped. It comes back up here, before `complete`:
         // the panel and a render that asked for this update both stop
@@ -1447,35 +1447,35 @@ fn update_finished_line(restarted: &Result<(), String>) -> (String, bool) {
     }
 }
 
-/// LU's own throwaway siblings inside a ComfyUI checkout, none of them named
+/// PNY's own throwaway siblings inside a ComfyUI checkout, none of them named
 /// in ComfyUI's own `.gitignore`.
 ///
 /// box-gruen/n9 punkt 87, final review (B5): `retire_venv` (`venv.rs`) parks
-/// the previous venv at `venv.lu-old-<stamp>` right next to the checkout
+/// the previous venv at `venv.pny-old-<stamp>` right next to the checkout
 /// while the new one is built, and a rebuild that fails leaves a half-built
-/// one at `venv.lu-failed-<stamp>` until a background thread deletes it
-/// (`restore_after_failed_rebuild`); `venv.lu-new-*` is the same idea during
+/// one at `venv.pny-failed-<stamp>` until a background thread deletes it
+/// (`restore_after_failed_rebuild`); `venv.pny-new-*` is the same idea during
 /// a build that has not yet been renamed to plain `venv`. A crash or a
 /// cancelled Repair can leave one of these sitting in the checkout, and
 /// without this list `git status --porcelain` sees it as a local change:
 /// Update would then refuse every single time afterwards and blame the
-/// customer for LU's own leftovers, on exactly the boxes where something
+/// customer for PNY's own leftovers, on exactly the boxes where something
 /// already went wrong once.
-const LU_VENV_SCRATCH_PREFIXES: [&str; 3] = ["venv.lu-old-", "venv.lu-new-", "venv.lu-failed-"];
+const PNY_VENV_SCRATCH_PREFIXES: [&str; 3] = ["venv.pny-old-", "venv.pny-new-", "venv.pny-failed-"];
 
-/// Does this one `git status --porcelain` line belong to one of LU's own
+/// Does this one `git status --porcelain` line belong to one of PNY's own
 /// venv rebuild siblings? Porcelain lines are two status characters, a
-/// space, then the path (`"?? venv.lu-old-171.../"` for an untracked
+/// space, then the path (`"?? venv.pny-old-171.../"` for an untracked
 /// directory), so the path starts at byte 3; that slice is always a valid
 /// UTF-8 boundary because the status characters and the separator are ASCII.
-fn is_lu_venv_scratch_status_line(line: &str) -> bool {
+fn is_pny_venv_scratch_status_line(line: &str) -> bool {
     let path = line.get(3..).unwrap_or("").trim_start();
-    LU_VENV_SCRATCH_PREFIXES.iter().any(|prefix| path.starts_with(prefix))
+    PNY_VENV_SCRATCH_PREFIXES.iter().any(|prefix| path.starts_with(prefix))
 }
 
 /// The `git status --porcelain` lines that count as "dirty" for Update's
-/// rollback safety check: every real line except LU's own venv rebuild
-/// siblings (`LU_VENV_SCRATCH_PREFIXES`), which Update and Repair produce
+/// rollback safety check: every real line except PNY's own venv rebuild
+/// siblings (`PNY_VENV_SCRATCH_PREFIXES`), which Update and Repair produce
 /// themselves and must never blame on the customer. Empty means the tree is
 /// safe to pull and, if needed later, safe to `git reset --hard` back out of.
 fn git_dirty_lines(dir: &Path) -> Result<Vec<String>, String> {
@@ -1493,7 +1493,7 @@ fn git_dirty_lines(dir: &Path) -> Result<Vec<String>, String> {
     let text = String::from_utf8_lossy(&out.stdout);
     Ok(text
         .lines()
-        .filter(|line| !line.trim().is_empty() && !is_lu_venv_scratch_status_line(line))
+        .filter(|line| !line.trim().is_empty() && !is_pny_venv_scratch_status_line(line))
         .map(str::to_string)
         .collect())
 }
@@ -1521,7 +1521,7 @@ fn git_current_commit(dir: &Path) -> Result<String, String> {
 /// Move `dir` back to `commit` with `git reset --hard`.
 ///
 /// Only ever called from `update_comfyui`, and only on a checkout
-/// `git_dirty_lines` found empty (LU's own venv scratch siblings aside)
+/// `git_dirty_lines` found empty (PNY's own venv scratch siblings aside)
 /// right before the pull that moved it away from `commit`: a hard reset
 /// otherwise destroys uncommitted work, which is exactly what recording the
 /// commit only on a clean tree exists to prevent.
@@ -1850,7 +1850,7 @@ mod tests {
 
     /// Runde 6, F12: Update reads `comfy_venv_state` synchronously, before
     /// even spawning its worker thread, to decide which Python to install
-    /// requirements into. Without recovering an orphaned `venv.lu-old-*`
+    /// requirements into. Without recovering an orphaned `venv.pny-old-*`
     /// first, that read comes back `Absent` and Update silently falls back
     /// to the system Python instead of adopting the recoverable venv, the
     /// exact failure mode F12 is about, just from the Update button instead
@@ -1956,19 +1956,19 @@ mod tests {
     }
 
     #[test]
-    fn lu_own_venv_scratch_siblings_never_count_as_dirty() {
+    fn pny_own_venv_scratch_siblings_never_count_as_dirty() {
         // box-gruen/n9 punkt 87, final review (B5): a crashed or cancelled
         // Repair can leave one of these next to the checkout. Update must
         // treat the tree as clean anyway, or it refuses forever afterwards
-        // and blames the customer for LU's own leftovers.
+        // and blames the customer for PNY's own leftovers.
         let (_tmp, dir, _a, _b) = two_commit_repo();
-        for name in ["venv.lu-old-1737400000", "venv.lu-new-1737400001", "venv.lu-failed-1737400002"] {
+        for name in ["venv.pny-old-1737400000", "venv.pny-new-1737400001", "venv.pny-failed-1737400002"] {
             std::fs::create_dir(dir.join(name)).unwrap();
             std::fs::write(dir.join(name).join("marker"), "x").unwrap();
         }
 
         let dirty = git_dirty_lines(&dir).expect("status failed");
-        assert!(dirty.is_empty(), "LU's own venv rebuild siblings were treated as customer changes: {dirty:?}");
+        assert!(dirty.is_empty(), "PNY's own venv rebuild siblings were treated as customer changes: {dirty:?}");
 
         // Gegenprobe: a look-alike name that is NOT one of the three exact
         // prefixes still counts as dirty, so the filter is not accidentally
@@ -2224,7 +2224,7 @@ mod tests {
         );
     }
 
-    /// The box, 03.10.2026: the update stops LU's own ComfyUI before it
+    /// The box, 03.10.2026: the update stops PNY's own ComfyUI before it
     /// touches the checkout and then ended on "Restart ComfyUI to load the
     /// new nodes" with the status on Stopped. Nothing restarted it, so the
     /// customer had to find the Start button, and a render that had asked for
@@ -2634,12 +2634,12 @@ mod carcass_restore_guard {
     #[test]
     fn a_venv_with_torch_is_restored_and_a_pip_only_carcass_is_not() {
         let tmp = tempfile::tempdir().unwrap();
-        let carcass = tmp.path().join("venv.lu-old-1");
-        // What LU 3.1.2 left after the download died: pip and nothing else.
+        let carcass = tmp.path().join("venv.pny-old-1");
+        // What PNY 3.1.2 left after the download died: pip and nothing else.
         std::fs::create_dir_all(carcass.join("lib").join("python3.14").join("site-packages").join("pip")).unwrap();
         assert!(!retired_is_worth_restoring(Some(&carcass)));
 
-        let real = tmp.path().join("venv.lu-old-2");
+        let real = tmp.path().join("venv.pny-old-2");
         std::fs::create_dir_all(real.join("lib").join("site-packages").join("torch")).unwrap();
         assert!(retired_is_worth_restoring(Some(&real)));
 

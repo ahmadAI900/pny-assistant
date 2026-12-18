@@ -3,7 +3,7 @@
  *
  * Gemessen am 03.09.2026 auf dem Windows-Release-Build. Eine absichtlich
  * abgeschnittene GGUF (gueltiger Magic, 2 MB Nullen) ueber den Use-Knopf
- * gestartet, ein Prozesswaechter zaehlte mit: VIER lu-llama-server, in zwei
+ * gestartet, ein Prozesswaechter zaehlte mit: VIER pny-llama-server, in zwei
  * Paaren 5,7 s auseinander, alle vier mit identischem argv. Auf dem Schirm
  * stand "It was tried twice".
  *

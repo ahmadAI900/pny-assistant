@@ -14,7 +14,7 @@ import { __resetModelSlotForTests, embedderFit, getMobileContextCap } from '../.
 import { __resetSaveOrShareForTests, mobileShare, mobileShareAcceptsUrl } from '../../../lib/save-or-share'
 import { getDeviceOverride, setDeviceOverride, MOBILE_MAX_CTX } from '../../lib/device-fit'
 import { useNavStore } from '../../nav/store'
-import { __setBridgeForTests, type LuNativeBridge } from '../../platform/bridge'
+import { __setBridgeForTests, type PnyNativeBridge } from '../../platform/bridge'
 import { useToastStore } from '../../ui/Toast'
 import { COMMON } from '../../strings/common'
 import { __resetWiringForTests, contextCapFor, embedderFitFor, onJobsResumed, shareForLogic, wireLogic } from '../wiring'
@@ -80,7 +80,7 @@ describe('the share handler for the logic layer', () => {
 
   it('an address is downloaded by the native side when the plugin can', async () => {
     const calls: string[] = []
-    const bridge: LuNativeBridge = {
+    const bridge: PnyNativeBridge = {
       downloadToTemp: async (url) => { calls.push(`download:${url}`); return { path: '/tmp/v.mp4' } },
       shareFile: async (source) => { calls.push(`share:${source.path}`); return { presented: true } },
       deleteTempFile: async () => true,
@@ -116,8 +116,8 @@ describe('wireLogic', () => {
     const seen: string[] = []
     onAppBackground(() => void seen.push('bg'))
     onAppForeground(() => void seen.push('fg'))
-    window.dispatchEvent(new CustomEvent('lu:background'))
-    window.dispatchEvent(new CustomEvent('lu:foreground'))
+    window.dispatchEvent(new CustomEvent('pny:background'))
+    window.dispatchEvent(new CustomEvent('pny:foreground'))
     expect(seen).toEqual(['bg', 'fg'])
   })
 
@@ -141,7 +141,7 @@ describe('wireLogic', () => {
     wireLogic()
     let count = 0
     onAppBackground(() => void (count += 1))
-    window.dispatchEvent(new CustomEvent('lu:background'))
+    window.dispatchEvent(new CustomEvent('pny:background'))
     expect(count).toBe(1)
   })
 })

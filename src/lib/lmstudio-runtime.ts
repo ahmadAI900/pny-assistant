@@ -3,7 +3,7 @@
  *
  * Liquid LFM3 needs LM Studio's llama.cpp runtime 2.65.1 or newer (model card
  * of LiquidAI/LFM3-1.7B-GGUF). The Mac this was written on had 2.55.0, where
- * the load fails without a word about why. LU reads the runtime LM Studio uses
+ * the load fails without a word about why. PNY reads the runtime LM Studio uses
  * (command lmstudio_gguf_runtime, read only) and says what to do before it
  * asks LM Studio for a load that cannot work. Unknown runtime: nothing said.
  */

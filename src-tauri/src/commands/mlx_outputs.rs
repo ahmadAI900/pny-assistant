@@ -26,7 +26,7 @@ use crate::state::AppState;
 /// Nothing else in these folders is a render.
 const MEDIA_EXTENSIONS: &[&str] = &["png", "jpg", "jpeg", "webp", "mp4", "mov", "webm", "wav", "glb"];
 
-const NOT_OURS: &str = "That gallery entry does not name a file in LU's output folders.";
+const NOT_OURS: &str = "That gallery entry does not name a file in PNY's output folders.";
 
 /// The folders a gallery entry of the Mac may name a file in.
 pub(crate) fn output_roots() -> Vec<PathBuf> {
@@ -119,7 +119,7 @@ pub fn mlx_output_trash(_state: &AppState, args: &Value) -> CmdResult {
 pub fn mlx_output_reveal(_state: &AppState, args: &Value) -> CmdResult {
     let path = args.get("path").and_then(Value::as_str).ok_or_else(|| crate::commands::bad_request("missing path"))?;
     match resolve(&output_roots(), path).map_err(crate::commands::bad_request)? {
-        None => Err(crate::commands::bad_request("The file is no longer in LU's output folder.")),
+        None => Err(crate::commands::bad_request("The file is no longer in PNY's output folder.")),
         Some(file) => {
             crate::commands::download::reveal_in_file_manager(&file).map_err(crate::commands::internal)?;
             Ok(json!({ "revealed": true }))

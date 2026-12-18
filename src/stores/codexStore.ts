@@ -175,7 +175,7 @@ function omit<T>(map: Record<string, T>, key: string): Record<string, T> {
 export const useCodexStore = create<CodexState>()(
   persist(
     (set, get) => ({
-      chatMode: 'lu',
+      chatMode: 'pny',
       threads: {},
       sendsInFlight: 0,
       workingDirectory: '',
@@ -387,11 +387,11 @@ export const useCodexStore = create<CodexState>()(
         })),
     }),
     {
-      // Persist key kept as 'locally-uncensored-codex' for storage
+      // Persist key kept as 'pny-assistant-codex' for storage
       // back-compat — renaming it would orphan every existing user's
       // coding working-directory. Internal id only; user-facing label is
       // "Coding Agent".
-      name: 'locally-uncensored-codex',
+      name: 'pny-assistant-codex',
       // chatMode is intentionally NOT persisted: newcomers should always land in
       // the Chat tab on startup, not whatever tab they left off in. If a user
       // wants to stay in the Coding Agent, they pick it from the sidebar
@@ -417,7 +417,7 @@ export const useCodexStore = create<CodexState>()(
       // switches tabs. Force it back to the default on every rehydrate so the
       // fix takes effect on existing users too, not just fresh installs.
       onRehydrateStorage: () => (state) => {
-        if (state) state.chatMode = 'lu'
+        if (state) state.chatMode = 'pny'
       },
     }
   )

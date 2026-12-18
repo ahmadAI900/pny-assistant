@@ -46,7 +46,7 @@ describe('a binary lands byte for byte', () => {
     expect(res.status).toBe(200)
     expect(res.json()).toMatchObject({ status: 'saved', bytes: raw.length })
     expect([...readFileSync(join(ws, 'game.nes'))]).toEqual(raw)
-    expect(existsSync(join(ws, '.game.nes.lu-part'))).toBe(false)
+    expect(existsSync(join(ws, '.game.nes.pny-part'))).toBe(false)
   })
 
   it('chunks are joined, and the file only appears with the last one', async () => {
@@ -80,7 +80,7 @@ describe('what it refuses', () => {
     const res = await put({ path: '../eingeschleust.bin', base64: b64([1]), offset: 0, last: true, workingDirectory: ws })
     expect(res.status).toBe(403)
     expect(existsSync(join(ws, '..', 'eingeschleust.bin'))).toBe(false)
-    expect(existsSync(join(ws, '..', '.eingeschleust.bin.lu-part'))).toBe(false)
+    expect(existsSync(join(ws, '..', '.eingeschleust.bin.pny-part'))).toBe(false)
   })
 
   it('a request that names no file', async () => {

@@ -358,12 +358,12 @@ describe('renderTaskReport', () => {
       goal: 'Das Protokoll holen',
       status: 'failed',
       output: undefined,
-      error: 'ENOENT: /var/log/lu.log gibt es nicht',
+      error: 'ENOENT: /var/log/pny.log gibt es nicht',
     })
     const text = renderTaskReport([kaputt], now)
     expect(text).toContain('] failed (')
     expect(text).not.toContain('] ok (')
-    expect(text).toContain('ENOENT: /var/log/lu.log gibt es nicht')
+    expect(text).toContain('ENOENT: /var/log/pny.log gibt es nicht')
   })
 
   it('sagt es ausdruecklich, wenn eine Aufgabe ohne Antwort endet', () => {

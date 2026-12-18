@@ -40,16 +40,16 @@ import { modelSkin, type RailEntry } from './skin'
 import { useMlxMedia } from '../../hooks/useMlxMedia'
 import { backendCall } from '../../api/backend'
 import { addGgufFile, bundledEngineStatus, customModelDirs, stopBundledEngine } from '../../api/engine'
-import { luEngineHolds } from '../../lib/lu-engine-loaded'
+import { pnyEngineHolds } from '../../lib/pny-engine-loaded'
 import { counterView } from '../../lib/inventory-counter'
-import { groupInstalledByProvider, needsBackendSwitchHeading, foldedRowsSentence, LU_ENGINE_GROUP } from '../../lib/lu-engine-rows'
+import { groupInstalledByProvider, needsBackendSwitchHeading, foldedRowsSentence, PNY_ENGINE_GROUP } from '../../lib/pny-engine-rows'
 import { isBuiltinEngineEntry } from '../../lib/lmstudio-match'
 import { externalDeleteHint, servesItsOwnFiles } from '../../lib/external-model-hint'
 import { catalogNamesFor, installedModelMatchesSearch, installedRowMatchesSearch } from '../../lib/model-search'
 import { installedCatalogNames } from '../../lib/installed-catalog-names'
 import { isLoraRow } from '../../lib/lora-rows'
 import { useBuiltinEngineStatus, engineIsIdle } from '../../hooks/useBuiltinEngineStatus'
-import { LuEngineSwitchBar } from '../chat/LuEngineSwitchBar'
+import { PnyEngineSwitchBar } from '../chat/PnyEngineSwitchBar'
 import type { InstalledModelLike } from '../../lib/lmstudio-match'
 import type { ModelCategory, AIModel } from '../../types/models'
 import { usePageMemoryStore } from '../../stores/pageMemoryStore'
@@ -106,7 +106,7 @@ export function ModelManager() {
   const ollamaEnabled = useProviderStore(s => s.providers.ollama.enabled)
   // A14: whether the LU Engine itself is serving the chat. Decides whether its
   // group needs a heading even when it is the only group (review 7).
-  const luEngineHoldsChat = useProviderStore(s => s.providers.openai.enabled && s.providers.openai.managed === true)
+  const pnyEngineHoldsChat = useProviderStore(s => s.providers.openai.enabled && s.providers.openai.managed === true)
   const foldedRows = useModelStore((s) => s.foldedRows)
   // A16 (A14-4a): which row's Use button is mid swap. The engine has to stop,
   // reload a GGUF that can be several gigabytes and come back healthy, and a
@@ -118,7 +118,7 @@ export function ModelManager() {
   // 3.1.3: the row whose Unload is running. Stopping the engine frees its
   // memory; the pick stays and the next chat loads the model again.
   const [unloadingModel, setUnloadingModel] = useState<string | null>(null)
-  const unloadLuEngine = async (name: string) => {
+  const unloadPnyEngine = async (name: string) => {
     setUnloadingModel(name)
     try {
       await stopBundledEngine()
@@ -246,11 +246,11 @@ export function ModelManager() {
   // on the right act on. .dan_48 (help chat, 2026-09-05, 2.6.7): the row had
   // no bin and Details asked Ollama, which knows nothing about it, so a
   // downloaded model could neither be deleted nor found.
-  const luEngineFile = (m: AIModel): m is AIModel & { path: string } =>
+  const pnyEngineFile = (m: AIModel): m is AIModel & { path: string } =>
     m.type === 'text' && isBuiltinEngineEntry(m) && 'path' in m && typeof m.path === 'string' && m.path.length > 0
 
   // A chat model another app serves (LM Studio, any OpenAI-compatible
-  // server). Neither Ollama nor LU can delete it, and Details used to ask
+  // server). Neither Ollama nor PNY can delete it, and Details used to ask
   // Ollama about it and then show nothing at all.
   const externalTextModel = (m: AIModel): boolean =>
     m.type === 'text' && 'provider' in m && !isBuiltinEngineEntry(m)
@@ -258,8 +258,8 @@ export function ModelManager() {
 
   const handleInfo = async (name: string) => {
     const model = models.find((m: AIModel) => m.name === name)
-    if (model && luEngineFile(model)) {
-      setModelInfo({ name, file: model.path, size: model.size, engine: model.providerName ?? LU_ENGINE_GROUP })
+    if (model && pnyEngineFile(model)) {
+      setModelInfo({ name, file: model.path, size: model.size, engine: model.providerName ?? PNY_ENGINE_GROUP })
       setInfoOpen(true)
       return
     }
@@ -331,7 +331,7 @@ export function ModelManager() {
   /** C17: what the uninstall dialog is asked about for this row. */
   const uninstallRequestFor = (model: AIModel): UninstallRequest => {
     if (model.type === 'image' || model.type === 'video') return { kind: 'comfy-file', name: model.name }
-    if (luEngineFile(model)) return { kind: 'engine', name: displayModelName(model.name), path: model.path, active: model.name === activeModel }
+    if (pnyEngineFile(model)) return { kind: 'engine', name: displayModelName(model.name), path: model.path, active: model.name === activeModel }
     return { kind: 'ollama', name: model.name, bytes: model.size ?? 0 }
   }
   const handleDelete = async (name: string) => {
@@ -341,7 +341,7 @@ export function ModelManager() {
         // ComfyUI file model (Discord): delete the file from
         // the models tree, then rescan so the enum and the list drop it.
         // The folder the user named under Storage goes along: ComfyUI
-        // lists files from it now (GH #122) and LU does not delete out of it,
+        // lists files from it now (GH #122) and PNY does not delete out of it,
         // so the backend needs it to say that instead of "was not found".
         await backendCall('delete_comfy_model', { filename: name, extraDirs: customModelDirs() })
         // Nebenbefund 2 of the R8 re-measure: the rescan below is the slow
@@ -376,7 +376,7 @@ export function ModelManager() {
   // encoders and the rest of the addon folders stay exactly where they were,
   // since nothing else has a place to go to.
   const loraModels = models.filter((m: AIModel) => isLoraRow(m))
-  // C41: the user's names, notes and hidden marks, kept by LU beside the files.
+  // C41: the user's names, notes and hidden marks, kept by PNY beside the files.
   const loraNotes = useLoraNotesStore((s) => s.notes)
   const showHiddenLoras = usePageMemoryStore((s) => s.lorasShowHidden)
   const loraRows: LoraRow[] = loraModels.map((m) => {
@@ -616,12 +616,12 @@ export function ModelManager() {
                         {/* A14: a click on an LU Engine card can move the chat
                             backend, so the same line the composer shows stands
                             here too, from the same store. */}
-                        <LuEngineSwitchBar />
+                        <PnyEngineSwitchBar />
                         {/* Gegenprobe G1, 04.09.2026: sobald LM Studio den
                             Steckplatz haelt, faellt `Qwen3-4B-Q4_K_M`, eine
                             echte installierte Datei des Kunden von 2,3 GB,
                             aus dieser Liste weg. Die Seite zeigte "Installed
-                            11" und unter LU ENGINE vier statt fuenf Dateien,
+                            11" und unter PNY ENGINE vier statt fuenf Dateien,
                             ohne ein Wort. Der Waehler hatte den Satz laengst,
                             hier fehlte er, und genau hier hat der Kunde
                             gesucht. Ein Satz, zwei Leser. */}
@@ -633,7 +633,7 @@ export function ModelManager() {
                             {foldedRowsSentence(foldedRows)}
                           </p>
                         )}
-                        {/* A14: grouped by the backend that serves the row, LU
+                        {/* A14: grouped by the backend that serves the row, PNY
                             Engine first. Its rows are listed here even while
                             Ollama or LM Studio holds the chat, and using one
                             of them moves the chat backend, so the heading says
@@ -645,7 +645,7 @@ export function ModelManager() {
                           // is an LU Engine group while another backend holds
                           // the chat: then the heading is not decoration, it is
                           // the warning that a click here moves the backend.
-                          const showHeadings = needsBackendSwitchHeading(providerGroups.map((g) => g.label), luEngineHoldsChat ? null : LU_ENGINE_GROUP)
+                          const showHeadings = needsBackendSwitchHeading(providerGroups.map((g) => g.label), pnyEngineHoldsChat ? null : PNY_ENGINE_GROUP)
                           let drawn = 0
                           return providerGroups.map(({ label, models: rows }) => (
                             <div key={label} className="space-y-1.5">
@@ -689,8 +689,8 @@ export function ModelManager() {
                               onUnload={
                                 isBuiltinEngineEntry(model as unknown as InstalledModelLike)
                                   && engineView.status?.running
-                                  && luEngineHolds(engineView.status.model_path, model.name)
-                                  ? () => { void unloadLuEngine(model.name) }
+                                  && pnyEngineHolds(engineView.status.model_path, model.name)
+                                  ? () => { void unloadPnyEngine(model.name) }
                                   : undefined
                               }
                               unloadBusy={unloadingModel === model.name}
@@ -711,7 +711,7 @@ export function ModelManager() {
                               // A14: where the file names its original weights
                               // and is not itself a copy the tool made.
                               onRemoveRefusals={
-                                luEngineFile(model) && 'sourceRepo' in model && model.sourceRepo && !model.refusalsRemoved
+                                pnyEngineFile(model) && 'sourceRepo' in model && model.sourceRepo && !model.refusalsRemoved
                                   ? () => openRemoveRefusals(model.path)
                                   : undefined
                               }
@@ -719,10 +719,10 @@ export function ModelManager() {
                               canDelete={
                                 // Ollama text models via the Ollama API; image/video
                                 // models are ComfyUI files we can delete from disk;
-                                // an LU Engine row is a GGUF LU can delete itself.
+                                // an LU Engine row is a GGUF PNY can delete itself.
                                 (ollamaEnabled && model.type === 'text' && (!('provider' in model) || model.provider === 'ollama'))
                                 || model.type === 'image' || model.type === 'video'
-                                || luEngineFile(model)
+                                || pnyEngineFile(model)
                               }
                             />
                           </motion.div>

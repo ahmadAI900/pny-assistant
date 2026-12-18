@@ -1,5 +1,5 @@
 /**
- * Discord help-chat 2026-09-02 (Windows 11 25H2, RTX 5060, LU
+ * Discord help-chat 2026-09-02 (Windows 11 25H2, RTX 5060, PNY
  * 2.6.7, ComfyUI backend): FramePack F1 and Wan 2.1 install through our own Get
  * button and never appear in the picker. Moving the files into a different
  * ComfyUI folder by hand fixed it.
@@ -153,7 +153,7 @@ function serve(root: string) {
  * disk stays empty, so the tree costs no real bytes on any filesystem.
  */
 function runTheGet(files: DiscoverModel[]): string {
-  const root = mkdtempSync(join(tmpdir(), 'lu-comfy-tree-'))
+  const root = mkdtempSync(join(tmpdir(), 'pny-comfy-tree-'))
   createdRoots.add(root)
   for (const f of files) {
     if (!f.filename || !f.subfolder) continue

@@ -7,7 +7,7 @@
  * `prefers-reduced-motion`, or out of the corner of an eye, a grey word in
  * text size stood where an answer would otherwise begin.
  *
- * Until 3.0.5 a pill with a dot set the line apart. Now the LU mark does: a
+ * Until 3.0.5 a pill with a dot set the line apart. Now the PNY mark does: a
  * drawn sign in front of the word, which is a sign with or without motion.
  * This test pins what works WITHOUT movement: the mark, the type step, the
  * number recipe, and the announcement for screen readers.
@@ -40,7 +40,7 @@ describe('in a still image it is a status, not a paragraph', () => {
   it('there is no pill around it any more, and nothing took its place', () => {
     expect(CHIP).not.toMatch(/rounded-full/)
     expect(CHIP).not.toMatch(/bg-gray-50|bg-white\//)
-    expect(ANCHOR).not.toMatch(/lu-band-dot/)
+    expect(ANCHOR).not.toMatch(/pny-band-dot/)
   })
 
   it('the mark stands still as a drawn sign when nothing may move', () => {
@@ -49,12 +49,12 @@ describe('in a still image it is a status, not a paragraph', () => {
   })
 
   it('the word takes its size from the type ladder and keeps the house shimmer', () => {
-    expect(CHIP).toMatch(/lu-tool-shimmer t-control/)
+    expect(CHIP).toMatch(/pny-tool-shimmer t-control/)
     expect(CHIP).not.toMatch(/text-\[/)
   })
 
   it('the clock uses the house recipe for numbers', () => {
-    expect(CHIP).toMatch(/lu-hud-num/)
+    expect(CHIP).toMatch(/pny-hud-num/)
     expect(CHIP).not.toMatch(/font-mono tabular-nums/)
   })
 })
@@ -91,9 +91,9 @@ describe('the colours of the mark are calculated, not guessed', () => {
   const DARK = lum(30, 30, 30) // chat surface, dark (#1e1e1e)
 
   it('the letters carry the accent edge on light, because the accent itself is too weak there', () => {
-    expect(ratio(lum(160, 148, 248), WHITE)).toBeLessThan(3) // --color-lu-accent #a094f8
-    expect(ratio(lum(139, 124, 240), WHITE)).toBeGreaterThanOrEqual(3) // --color-lu-accent-edge #8b7cf0
-    expect(GLYPH).toContain('text-lu-accent-edge dark:text-lu-accent')
+    expect(ratio(lum(160, 148, 248), WHITE)).toBeLessThan(3) // --color-pny-accent #a094f8
+    expect(ratio(lum(139, 124, 240), WHITE)).toBeGreaterThanOrEqual(3) // --color-pny-accent-edge #8b7cf0
+    expect(GLYPH).toContain('text-pny-accent-edge dark:text-pny-accent')
   })
 
   it('on dark the accent itself is enough by a wide margin', () => {

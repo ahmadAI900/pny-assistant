@@ -59,7 +59,7 @@ describe('the adapters round 2 was to remove', () => {
 
 describe('isCloudModel', () => {
   it('goes by the provider in the name', () => {
-    expect(isCloudModel('lu-cloud::some-model')).toBe(true)
+    expect(isCloudModel('pny-cloud::some-model')).toBe(true)
     expect(isCloudModel('openai::qwen')).toBe(false)
     expect(isCloudModel('plain')).toBe(false)
     expect(isCloudModel(null)).toBe(false)
@@ -244,7 +244,7 @@ describe('sendFromOutside and continueReply', () => {
     expect(await sendFromOutside('c1', 'x')).toBe('no-model')
     expect(navCalls.openSheet).toEqual([['model']])
     ready.answer = true
-    useModelStore.setState({ activeModel: 'lu-cloud::big' } as never)
+    useModelStore.setState({ activeModel: 'pny-cloud::big' } as never)
     consent.answer = false
     expect(await sendFromOutside('c1', 'x')).toBe('declined')
     expect(takePendingSend('c1')).toBeNull()

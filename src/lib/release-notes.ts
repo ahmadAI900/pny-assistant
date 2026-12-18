@@ -162,7 +162,7 @@ const NOTE_309: ReleaseNote = {
       items: [
         {
           title: 'A status menu in the menu bar and tray.',
-          detail: 'With LU Cloud it shows your plan and credits left, locally the engine, the loaded model and the memory in use, with Open LU and Quit LU. On Linux it needs the tray library.',
+          detail: 'With LU Cloud it shows your plan and credits left, locally the engine, the loaded model and the memory in use, with Open PNY and Quit PNY. On Linux it needs the tray library.',
         },
       ],
     },
@@ -191,7 +191,7 @@ const NOTE_310: ReleaseNote = {
     },
     {
       title: 'Watchers do tasks on a schedule.',
-      detail: 'Ask for "every morning at 8, sum up the news" and confirm the card. LU runs it at that time, also with its window closed to the tray, and tells you when it ran.',
+      detail: 'Ask for "every morning at 8, sum up the news" and confirm the card. PNY runs it at that time, also with its window closed to the tray, and tells you when it ran.',
     },
     {
       title: '3D in Create.',
@@ -202,7 +202,7 @@ const NOTE_310: ReleaseNote = {
       detail: 'Pick, train or upload a character, then make pictures with it, copy a motion, let it talk or swap it into a video.',
     },
     {
-      title: 'LU runs itself from the Agent chat.',
+      title: 'PNY runs itself from the Agent chat.',
       detail: 'Ask for a lighter theme, a different model or a ComfyUI restart, confirm the card, and undo it any time under Settings, Agent.',
     },
     {
@@ -256,7 +256,7 @@ const NOTE_310: ReleaseNote = {
         },
         {
           title: 'Agents keep to their task.',
-          detail: 'They stay inside their working folder, end a search that finds nothing with an honest answer, compact a full context instead of stopping without a word, and keep working while LU\'s window is hidden.',
+          detail: 'They stay inside their working folder, end a search that finds nothing with an honest answer, compact a full context instead of stopping without a word, and keep working while PNY\'s window is hidden.',
         },
       ],
     },
@@ -265,7 +265,7 @@ const NOTE_310: ReleaseNote = {
       items: [
         {
           title: 'A watcher does only what its chat allows.',
-          detail: 'Anything that would need a question is refused, and a watcher cannot change LU\'s settings or make more watchers. Pause, resume or delete it in the watcher row of its chat.',
+          detail: 'Anything that would need a question is refused, and a watcher cannot change PNY\'s settings or make more watchers. Pause, resume or delete it in the watcher row of its chat.',
         },
       ],
     },
@@ -274,7 +274,7 @@ const NOTE_310: ReleaseNote = {
       items: [
         {
           title: '3D on your own computer.',
-          detail: 'On a Mac TripoSR and Stable Fast 3D (with your Hugging Face token), on Windows and Linux TRELLIS.2 through ComfyUI. With Blender installed, LU opens a model in Blender or saves it as .blend or FBX.',
+          detail: 'On a Mac TripoSR and Stable Fast 3D (with your Hugging Face token), on Windows and Linux TRELLIS.2 through ComfyUI. With Blender installed, PNY opens a model in Blender or saves it as .blend or FBX.',
         },
         {
           title: 'From a video, only still frames leave your computer.',
@@ -294,7 +294,7 @@ const NOTE_310: ReleaseNote = {
         },
         {
           title: 'Images per run and Batch size are two settings.',
-          detail: 'LU makes the pictures in batches one after another, so a small graphics card is not handed all of them at once, and a missed completion message no longer holds the next batch.',
+          detail: 'PNY makes the pictures in batches one after another, so a small graphics card is not handed all of them at once, and a missed completion message no longer holds the next batch.',
         },
       ],
     },
@@ -303,7 +303,7 @@ const NOTE_310: ReleaseNote = {
       items: [
         {
           title: 'A credit pack next to the subscription.',
-          detail: 'The sign-up window shows both side by side, "Already bought? Sign in" sits at the top, and LU opens again after the checkout.',
+          detail: 'The sign-up window shows both side by side, "Already bought? Sign in" sits at the top, and PNY opens again after the checkout.',
         },
         {
           title: 'Ways into LU Cloud are counted anonymously.',
@@ -316,7 +316,7 @@ const NOTE_310: ReleaseNote = {
       items: [
         {
           title: 'Dictate with Parakeet.',
-          detail: 'Parakeet TDT 0.6B v3 is a fourth choice in Settings, Voice (GitHub #233). LU downloads and checks it once and runs it on your computer without Python.',
+          detail: 'Parakeet TDT 0.6B v3 is a fourth choice in Settings, Voice (GitHub #233). PNY downloads and checks it once and runs it on your computer without Python.',
         },
         {
           title: 'See that the microphone hears you.',
@@ -341,7 +341,7 @@ const NOTE_310: ReleaseNote = {
         },
         {
           title: 'ComfyUI workflows from the chat (Windows, Linux).',
-          detail: 'Agent and Code find a workflow (your own, ComfyUI\'s templates, CivitAI with your key, GitHub, or a link you send), check it with a traffic light and install it after you confirm. Node packs come only from LU\'s own pinned list.',
+          detail: 'Agent and Code find a workflow (your own, ComfyUI\'s templates, CivitAI with your key, GitHub, or a link you send), check it with a traffic light and install it after you confirm. Node packs come only from PNY\'s own pinned list.',
         },
         {
           title: 'Neurons is back as a plugin.',
@@ -357,14 +357,14 @@ const NOTE_310: ReleaseNote = {
         },
         {
           title: 'DeepSeek R1 answers a plain hi.',
-          detail: 'R1 and its distills get no system message, as their makers advise. LU puts a persona, the agent role and tools into the first message instead, so the model no longer puzzles over LU\'s rules.',
+          detail: 'R1 and its distills get no system message, as their makers advise. PNY puts a persona, the agent role and tools into the first message instead, so the model no longer puzzles over PNY\'s rules.',
         },
         {
           title: 'Chat tools work in any language.',
           detail: 'They used to reach only messages in English and German (GitHub #224).',
         },
         {
-          title: 'The agent reads its input pictures through LU.',
+          title: 'The agent reads its input pictures through PNY.',
           detail: 'Edits, reference pictures and start images no longer fail with "Failed to fetch" on Qwen-Image 2.1 and MiniMax H3.',
         },
         {
@@ -393,11 +393,11 @@ const NOTE_310: ReleaseNote = {
         },
         {
           title: 'Vision models get their image part back.',
-          detail: 'When the LU Engine runs a vision model without its image part, LU reloads it before it sends a picture, and names the real reason if that fails.',
+          detail: 'When the LU Engine runs a vision model without its image part, PNY reloads it before it sends a picture, and names the real reason if that fails.',
         },
         {
           title: 'Set the context window of an API model.',
-          detail: 'When the server does not report one, set it from the context button. LU shows where the number comes from.',
+          detail: 'When the server does not report one, set it from the context button. PNY shows where the number comes from.',
         },
       ],
     },
@@ -405,8 +405,8 @@ const NOTE_310: ReleaseNote = {
       title: 'Web',
       items: [
         {
-          title: 'The LU browser (Windows and macOS).',
-          detail: 'The agent can open and read pages in a window next to LU while you watch, and you can take over at any time. It only reads; it never types, logs in or downloads.',
+          title: 'The PNY browser (Windows and macOS).',
+          detail: 'The agent can open and read pages in a window next to PNY while you watch, and you can take over at any time. It only reads; it never types, logs in or downloads.',
         },
         {
           title: 'Page text is data.',
@@ -444,7 +444,7 @@ const NOTE_310: ReleaseNote = {
         },
         {
           title: 'Uninstall a model with one click.',
-          detail: 'LU first shows every file and the space it frees, and keeps files another model still needs.',
+          detail: 'PNY first shows every file and the space it frees, and keeps files another model still needs.',
         },
         {
           title: 'Pick the version and file you want.',
@@ -476,7 +476,7 @@ const NOTE_310: ReleaseNote = {
         },
         {
           title: 'MOSS Image runs the workflow you assign.',
-          detail: 'It is recognised as an image model, and a workflow assigned to a model LU does not know is used (GitHub #192).',
+          detail: 'It is recognised as an image model, and a workflow assigned to a model PNY does not know is used (GitHub #192).',
         },
         {
           title: 'Downloads land in the right folder.',
@@ -504,12 +504,12 @@ const NOTE_310: ReleaseNote = {
           detail: 'Any factor from 1x to 8x, or a long side in pixels, and a choice of upscale model.',
         },
         {
-          title: 'Start ComfyUI when LU starts, right on the Start ComfyUI card.',
+          title: 'Start ComfyUI when PNY starts, right on the Start ComfyUI card.',
           detail: 'It is the same setting as the one in Settings.',
         },
         {
           title: 'Install a separate ComfyUI.',
-          detail: 'Next to one LU already found, from Settings or the setup. The path field says that only Connect applies a typed path.',
+          detail: 'Next to one PNY already found, from Settings or the setup. The path field says that only Connect applies a typed path.',
         },
         {
           title: 'Mac image models keep going past 15 minutes.',
@@ -541,7 +541,7 @@ const NOTE_310: ReleaseNote = {
         },
         {
           title: 'ComfyUI from Comfy Desktop finds its own model folders.',
-          detail: 'LU finds the model folders of a ComfyUI installed with Comfy Desktop (GitHub #196).',
+          detail: 'PNY finds the model folders of a ComfyUI installed with Comfy Desktop (GitHub #196).',
         },
         {
           title: 'The chat image tool runs the model\'s workflow.',
@@ -569,12 +569,12 @@ const NOTE_310: ReleaseNote = {
           detail: 'All installed LU Engine models are in /v1/models, and a request for a model that is not loaded loads it first. A short guide is in Settings, Local API.',
         },
         {
-          title: 'Quitting LU stops the LU Engine.',
+          title: 'Quitting PNY stops the LU Engine.',
           detail: 'A kill, Ctrl+C or a service stop no longer leaves the engine running on macOS and Linux.',
         },
         {
-          title: 'LU says why the LU Engine stopped.',
-          detail: 'When the engine stops on its own, LU logs its exit code and last output lines and tells you what happened, for example that the graphics card ran out of memory.',
+          title: 'PNY says why the LU Engine stopped.',
+          detail: 'When the engine stops on its own, PNY logs its exit code and last output lines and tells you what happened, for example that the graphics card ran out of memory.',
         },
         {
           title: 'Uninstalling on Windows leaves nothing behind.',
@@ -582,7 +582,7 @@ const NOTE_310: ReleaseNote = {
         },
         {
           title: 'Linux finds the graphics card without pciutils.',
-          detail: 'On Distrobox, Toolbox and minimal systems LU finds AMD, NVIDIA and Intel cards through the kernel, so ComfyUI gets the GPU build of PyTorch.',
+          detail: 'On Distrobox, Toolbox and minimal systems PNY finds AMD, NVIDIA and Intel cards through the kernel, so ComfyUI gets the GPU build of PyTorch.',
         },
         {
           title: 'Linux keeps keys in the system keyring.',
@@ -593,8 +593,8 @@ const NOTE_310: ReleaseNote = {
           detail: 'No gvfs warnings from the Linux AppImage, dialogs are no longer see-through in the light theme, and how-it-works videos open large.',
         },
         {
-          title: 'REA installs the dependencies LU checked.',
-          detail: 'The agent plugin installs its dependencies as they were when LU checked the package, and npm warnings stay out of the server log.',
+          title: 'REA installs the dependencies PNY checked.',
+          detail: 'The agent plugin installs its dependencies as they were when PNY checked the package, and npm warnings stay out of the server log.',
         },
       ],
     },
@@ -643,8 +643,8 @@ const NOTE_310: ReleaseNote = {
           detail: 'Enhance on the Mac stays at 2x and 4x, LU Cloud at 2K, 4K and 8K.',
         },
         {
-          title: 'Watchers run while LU runs.',
-          detail: 'After LU was quit, a missed time is not caught up.',
+          title: 'Watchers run while PNY runs.',
+          detail: 'After PNY was quit, a missed time is not caught up.',
         },
         {
           title: '3D depends on your card and your account.',
@@ -668,7 +668,7 @@ const NOTE_311: ReleaseNote = {
   lines: [
     {
       title: 'Long conversations on paid models cost what they should again.',
-      detail: 'Once a conversation was long enough to be shortened, LU cut it at a different place on every message, so the provider could not reuse what it had already read and every step was charged in full. Now the cut stays at the same place, and the part before it is reused. To keep that cut steady, LU fills a little less of a paid model\'s context window than before.',
+      detail: 'Once a conversation was long enough to be shortened, PNY cut it at a different place on every message, so the provider could not reuse what it had already read and every step was charged in full. Now the cut stays at the same place, and the part before it is reused. To keep that cut steady, PNY fills a little less of a paid model\'s context window than before.',
     },
     {
       title: 'An older ComfyUI offers its update for 3D.',
@@ -687,11 +687,11 @@ const NOTE_313: ReleaseNote = {
   lines: [
     {
       title: 'Scene to Video in Create.',
-      detail: 'Drop in a short video of a scene and a prompt, and LU turns it into a finished clip that keeps the camera and the layout. On LU Cloud, and on Windows and Linux also locally through ComfyUI with Wan 2.1 VACE.',
+      detail: 'Drop in a short video of a scene and a prompt, and PNY turns it into a finished clip that keeps the camera and the layout. On LU Cloud, and on Windows and Linux also locally through ComfyUI with Wan 2.1 VACE.',
     },
     {
       title: 'One rule for the people in a video.',
-      detail: 'In Swap on LU Cloud each person in the video is a row with its place and its character. What a model cannot do is said at that row, and LU never changes the model by itself.',
+      detail: 'In Swap on LU Cloud each person in the video is a row with its place and its character. What a model cannot do is said at that row, and PNY never changes the model by itself.',
     },
     {
       title: 'Erase is now only on LU Cloud.',
@@ -711,7 +711,7 @@ const NOTE_313: ReleaseNote = {
     },
     {
       title: 'MiniMax H3 is no longer a download.',
-      detail: 'Its license leaves out the EU, the UK, South Korea and the USA, so LU no longer offers MiniMax H3 and FastH3. Files you already have stay and keep working, and MiniMax H3 Image now runs on LU\'s own workflow with them.',
+      detail: 'Its license leaves out the EU, the UK, South Korea and the USA, so PNY no longer offers MiniMax H3 and FastH3. Files you already have stay and keep working, and MiniMax H3 Image now runs on PNY\'s own workflow with them.',
     },
   ],
   details: [
@@ -757,7 +757,7 @@ const NOTE_313: ReleaseNote = {
         },
         {
           title: 'A model in the wrong folder is named.',
-          detail: 'LU says where the file is and where it belongs, instead of ComfyUI\'s "Value not in list".',
+          detail: 'PNY says where the file is and where it belongs, instead of ComfyUI\'s "Value not in list".',
         },
         {
           title: 'The Character tab has a short menu.',
@@ -808,7 +808,7 @@ const NOTE_313: ReleaseNote = {
 // oder standardmaessig aus ist, sagt die Zeile selbst.
 const NOTE_314: ReleaseNote = {
   version: '3.1.4',
-  headline: 'Two or three of your characters in one picture, long videos from scenes, and LU makes room on the graphics card by itself.',
+  headline: 'Two or three of your characters in one picture, long videos from scenes, and PNY makes room on the graphics card by itself.',
   lines: [
     {
       title: 'Two or three trained characters in one picture.',
@@ -819,8 +819,8 @@ const NOTE_314: ReleaseNote = {
       detail: 'Video and Animate have Scenes under Output: up to six, each with its own words and length. Every scene starts where the one before ends, and you get one clip in the gallery.',
     },
     {
-      title: 'LU frees the graphics card before a run.',
-      detail: 'Before a chat, picture, video or training that needs the memory, LU unloads what is not needed and waits until the memory is back. In Agent mode you can ask the model to free it.',
+      title: 'PNY frees the graphics card before a run.',
+      detail: 'Before a chat, picture, video or training that needs the memory, PNY unloads what is not needed and waits until the memory is back. In Agent mode you can ask the model to free it.',
     },
     {
       title: 'Edit and translate pictures from the gallery.',
@@ -898,12 +898,12 @@ const NOTE_314: ReleaseNote = {
       title: 'Agent and chat',
       items: [
         {
-          title: 'The agent works in the LU browser on a Mac.',
-          detail: 'It clicks, types, chooses and sends with the rights of Desktop Control, never into password or payment fields, and asks before a form is sent. On Windows it reads in the LU browser and does not act.',
+          title: 'The agent works in the PNY browser on a Mac.',
+          detail: 'It clicks, types, chooses and sends with the rights of Desktop Control, never into password or payment fields, and asks before a form is sent. On Windows it reads in the PNY browser and does not act.',
         },
         {
-          title: 'LU browser or Computer Control.',
-          detail: 'A task in the LU browser goes to the browser tools, a task on your own screen to Computer Control.',
+          title: 'PNY browser or Computer Control.',
+          detail: 'A task in the PNY browser goes to the browser tools, a task on your own screen to Computer Control.',
         },
         {
           title: 'A sandbox for agent commands, off by default.',
@@ -911,7 +911,7 @@ const NOTE_314: ReleaseNote = {
         },
         {
           title: 'An approval check for agent commands, off by default.',
-          detail: 'When on, a command runs only with an approval LU\'s core gave for exactly that command, and loosening it asks in a window of the system.',
+          detail: 'When on, a command runs only with an approval PNY\'s core gave for exactly that command, and loosening it asks in a window of the system.',
         },
         {
           title: 'Right-click Paste and Delete.',
@@ -977,7 +977,7 @@ const NOTE_314: ReleaseNote = {
         },
         {
           title: 'A model download goes on where it stopped.',
-          detail: 'After a lost connection, a stop or a restart of LU, also for the models LU fetches as a whole Hugging Face repository. A line under the bar says how much was already there.',
+          detail: 'After a lost connection, a stop or a restart of PNY, also for the models PNY fetches as a whole Hugging Face repository. A line under the bar says how much was already there.',
         },
         {
           title: 'Paste a Hugging Face link into the Models search.',
@@ -1010,11 +1010,11 @@ const NOTE_315: ReleaseNote = {
   lines: [
     {
       title: 'Compaction in a long agent run no longer repeats until it ends.',
-      detail: 'When the summary of a run no longer fitted, LU asked the model twice for every compaction and lost the earlier summary. Your requests, open items and values from it stay now. After two such attempts in a row LU only shortens older steps itself, so a very long run can still lose detail.',
+      detail: 'When the summary of a run no longer fitted, PNY asked the model twice for every compaction and lost the earlier summary. Your requests, open items and values from it stay now. After two such attempts in a row PNY only shortens older steps itself, so a very long run can still lose detail.',
     },
     {
-      title: 'LU\'s own tools read LU, and the question card is smaller.',
-      detail: 'The tools read "LU Service", "LU Models", "LU Download" and "LU Open Settings" instead of "Lu service" and so on. The card that asks before LU changes something is smaller and plainer.',
+      title: 'PNY\'s own tools read PNY, and the question card is smaller.',
+      detail: 'The tools read "PNY Service", "PNY Models", "PNY Download" and "PNY Open Settings" instead of "PNY service" and so on. The card that asks before PNY changes something is smaller and plainer.',
     },
     ...NOTE_314.lines,
   ],
@@ -1045,7 +1045,7 @@ const NOTE_316: ReleaseNote = {
     },
     {
       title: 'Installing an image model on a Mac no longer stops with "exit code 1".',
-      detail: 'When the image engine\'s Python packages were left in a mixed state, the install failed. LU now installs them at fixed versions with checksums, repairs a mixed package before the next install, and an install that still fails names the Python error.',
+      detail: 'When the image engine\'s Python packages were left in a mixed state, the install failed. PNY now installs them at fixed versions with checksums, repairs a mixed package before the next install, and an install that still fails names the Python error.',
     },
     {
       title: 'Free space is measured where your model folder really is.',
@@ -1053,7 +1053,7 @@ const NOTE_316: ReleaseNote = {
     },
     {
       title: 'The card before an agent command shows everything it runs with.',
-      detail: 'The shell, its arguments and its input are on the card, and "Always allow" covers only plain commands. A model from LU\'s model list downloads only the file the list was checked against.',
+      detail: 'The shell, its arguments and its input are on the card, and "Always allow" covers only plain commands. A model from PNY\'s model list downloads only the file the list was checked against.',
     },
     ...NOTE_315.lines,
   ],
@@ -1072,7 +1072,7 @@ const NOTE_317: ReleaseNote = {
     },
     {
       title: 'Windows: the main window no longer freezes after setup.',
-      detail: 'On a PC without ComfyUI, LU searched the whole disk for it at every start, on the thread that draws the window. That search and the other startup checks now run in the background, and a window whose page does not load after a minute gets a frame and a notice with the steps that help.',
+      detail: 'On a PC without ComfyUI, PNY searched the whole disk for it at every start, on the thread that draws the window. That search and the other startup checks now run in the background, and a window whose page does not load after a minute gets a frame and a notice with the steps that help.',
     },
     {
       title: 'The agent no longer stops in the middle of a task.',
@@ -1184,7 +1184,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
   // CHANGELOG unter Known limits ausfuehrlich.
   {
     version: '3.0.8',
-    headline: 'Web search finds answers again, a video from the chat plays in the chat and renders while you write on, and LU can read and change its own settings when you ask.',
+    headline: 'Web search finds answers again, a video from the chat plays in the chat and renders while you write on, and PNY can read and change its own settings when you ask.',
     lines: [
       {
         title: 'Web search asks five services in turn, no key needed.',
@@ -1200,7 +1200,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       },
       {
         title: 'Ask the chat to read or change a setting.',
-        detail: 'Questions like "what is my temperature?" or "turn on auto compact" reach LU\'s settings. Every change shows a card with the old and the new value, Accept and Decline, and stays as a row with Undo. Computer control, remote access, the Local API, permissions, keys, paths, plugins and persona texts cannot be changed this way.',
+        detail: 'Questions like "what is my temperature?" or "turn on auto compact" reach PNY\'s settings. Every change shows a card with the old and the new value, Accept and Decline, and stays as a row with Undo. Computer control, remote access, the Local API, permissions, keys, paths, plugins and persona texts cannot be changed this way.',
       },
       {
         title: 'The temperature stops at 1.5, where models still write sense.',
@@ -1241,7 +1241,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           },
           {
             title: 'REA finds Node.js and keeps its tools.',
-            detail: 'REA looks for Node.js where a terminal finds it, also when LU starts from a menu, and its tools stay on a follow-up message. A model that repeats the same plan in alternation is steered once and then stopped.',
+            detail: 'REA looks for Node.js where a terminal finds it, also when PNY starts from a menu, and its tools stay on a follow-up message. A model that repeats the same plan in alternation is steered once and then stopped.',
           },
           {
             title: 'Binary files reach the tools with their full path.',
@@ -1254,7 +1254,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         items: [
           {
             title: 'Wan 2.2 14B runs from Animate and Video.',
-            detail: 'LU loaded the 5B model\'s VAE for the 14B models and the run stopped with a tensor size error. With the high noise and the low noise model in the same folder, LU runs both one after the other (GitHub #193). A real 14B render has not run on our machines.',
+            detail: 'PNY loaded the 5B model\'s VAE for the 14B models and the run stopped with a tensor size error. With the high noise and the low noise model in the same folder, PNY runs both one after the other (GitHub #193). A real 14B render has not run on our machines.',
           },
           {
             title: 'Native HiRes in Edit, and HiRes at the right size on every model.',
@@ -1283,7 +1283,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         items: [
           {
             title: 'Remove refusals from a local model (Abliteration).',
-            detail: 'A button in the Model Manager makes a copy of an installed GGUF that refuses fewer requests, next to the original, which stays untouched. LU shows the license, plans memory, disk and time first, and checks original and copy with the same short prompts. It has run from the command line on a Mac; the run through the app is new.',
+            detail: 'A button in the Model Manager makes a copy of an installed GGUF that refuses fewer requests, next to the original, which stays untouched. PNY shows the license, plans memory, disk and time first, and checks original and copy with the same short prompts. It has run from the command line on a Mac; the run through the app is new.',
           },
           {
             title: 'The LU Engine plans memory from the model file.',
@@ -1329,8 +1329,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
   // 3.0.7, vorbereitet am 14.10.2026 auf integ/307, am 15.10.2026 um alles aus
   // 3.0.8 erweitert (Davids Wort: 3.0.8 kommt in 3.0.7; Stand e5dc1f4a0). Umfang:
   // alle Commits seit 3.0.6 (origin/master..HEAD), der Pruefstand in
-  // Zentrale/desktop-307-stand.md, der Windows-Lauf d308-a (lu-astra/proof/
-  // d308-a/BERICHT.md) und die Mac-Echtlaeufe (lu-astra/proof/mac/
+  // Zentrale/desktop-307-stand.md, der Windows-Lauf d308-a (pny-astra/proof/
+  // d308-a/BERICHT.md) und die Mac-Echtlaeufe (pny-astra/proof/mac/
   // release-saetze-307-mac.md, deren Saetze hier und im CHANGELOG stehen).
   // Vorn stehen die fuenf groessten Neuerungen: Charaktere ueberall (C1),
   // Workflows im normalen ComfyUI-Format mit Node packs (D8, D9), Edit mit
@@ -1348,7 +1348,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
   // Nachzug 18.10.2026 auf integ/307 de9cd0de6: die Zweige mac/307-funde,
   // mac/307-rea, mac/307-gate, mac/307-comfy-edit, mac/307-civitai-installed,
   // mac/307-persona-note und feat/howto-into-307, dazu der Windows-Lauf d307-j
-  // (lu-astra/proof/d307-j/BERICHT.md), der die Issues 165, 167, 170 bis 177
+  // (pny-astra/proof/d307-j/BERICHT.md), der die Issues 165, 167, 170 bis 177
   // in der App geprueft hat. Die Saetze ueber den Pruefstand folgen ihm.
   {
     version: '3.0.7',
@@ -1357,12 +1357,12 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       // Baustein C1
       {
         title: 'A trained character works in every part of Create and in chat.',
-        detail: 'When Create runs on ComfyUI, Image, Edit and every video tab have a character chip next to the model chip. On Image and Edit the character\'s LoRA and trigger word go into the run, and the pick sets the Z Image model it was trained for. Edit with a mask does not take a character. On Video, Animate, Extend, Multishot, MiniMax H3, Motion Control and Talking Character, LU first makes a picture of the character and then starts the clip from it, shown as Step 1 of 2 and Step 2 of 2. A start image of your own wins. A video model that only takes text, or a tab with no video model installed, says so before anything runs. In chat, the image and video tools take a character by name or trigger word. We checked this in the app on Windows with a stand-in character, and the clip step has not run with a real video model yet.',
+        detail: 'When Create runs on ComfyUI, Image, Edit and every video tab have a character chip next to the model chip. On Image and Edit the character\'s LoRA and trigger word go into the run, and the pick sets the Z Image model it was trained for. Edit with a mask does not take a character. On Video, Animate, Extend, Multishot, MiniMax H3, Motion Control and Talking Character, PNY first makes a picture of the character and then starts the clip from it, shown as Step 1 of 2 and Step 2 of 2. A start image of your own wins. A video model that only takes text, or a tab with no video model installed, says so before anything runs. In chat, the image and video tools take a character by name or trigger word. We checked this in the app on Windows with a stand-in character, and the clip step has not run with a real video model yet.',
       },
       // Baustein D8 und D9
       {
         title: 'ComfyUI workflows import the way ComfyUI saves them, with their node packs.',
-        detail: 'The Workflows view takes a workflow saved with Save or Export in ComfyUI, not only the API format, and imports a whole folder at once. Subgraphs, such as in the stock Z-Image templates, are unpacked. When a workflow needs nodes ComfyUI does not know, LU offers the node pack where it knows it, and Settings, AI Backends lists, installs, updates and removes node packs on Windows and Linux. A ComfyUI that runs is needed for the import. We imported templates, one of them with a subgraph, and installed a pack in the app on Windows; a picture from a subgraph template has not been made yet.',
+        detail: 'The Workflows view takes a workflow saved with Save or Export in ComfyUI, not only the API format, and imports a whole folder at once. Subgraphs, such as in the stock Z-Image templates, are unpacked. When a workflow needs nodes ComfyUI does not know, PNY offers the node pack where it knows it, and Settings, AI Backends lists, installs, updates and removes node packs on Windows and Linux. A ComfyUI that runs is needed for the import. We imported templates, one of them with a subgraph, and installed a pack in the app on Windows; a picture from a subgraph template has not been made yet.',
       },
       // Baustein D11
       {
@@ -1387,7 +1387,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein C6
           {
             title: 'Use frames of a video for a character.',
-            detail: 'The lightbox and the large view of a video offer Use frames for a character. LU takes 8 frames spread evenly over the clip, 4 to 20 with the slider. Untick the frames that do not show the figure, then train with the rest in Character Studio or save them as a character. This has run in automated tests only.',
+            detail: 'The lightbox and the large view of a video offer Use frames for a character. PNY takes 8 frames spread evenly over the clip, 4 to 20 with the slider. Untick the frames that do not show the figure, then train with the rest in Character Studio or save them as a character. This has run in automated tests only.',
           },
           // Baustein C7
           {
@@ -1397,7 +1397,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein C8
           {
             title: 'A Z-Image character trained on LU Cloud can run on your machine.',
-            detail: 'Use locally on the cloud character shelf saves a Z Image character into the LoRA folder of this machine, so the local Use character shelf lists it. If a file of that name is already there, LU stops and says so instead of replacing it. Characters of other model families are refused with the reason. This has run in automated tests only, not yet against the real service.',
+            detail: 'Use locally on the cloud character shelf saves a Z Image character into the LoRA folder of this machine, so the local Use character shelf lists it. If a file of that name is already there, PNY stops and says so instead of replacing it. Characters of other model families are refused with the reason. This has run in automated tests only, not yet against the real service.',
           },
           // Baustein C9
           {
@@ -1432,7 +1432,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein C2
           {
             title: 'Enhance Image runs on your own machine.',
-            detail: 'On Windows and Linux, Enhance Image is a local tab that runs on ComfyUI and makes a picture 2x or 4x larger. Without an upscale model the stage offers Real-ESRGAN x4plus, a 67 MB download that LU checks against its checksum. The result lands in the gallery with the model it ran on and its real size. A Mac runs Enhance Image with a model of its own, see below.',
+            detail: 'On Windows and Linux, Enhance Image is a local tab that runs on ComfyUI and makes a picture 2x or 4x larger. Without an upscale model the stage offers Real-ESRGAN x4plus, a 67 MB download that PNY checks against its checksum. The result lands in the gallery with the model it ran on and its real size. A Mac runs Enhance Image with a model of its own, see below.',
           },
           // Baustein C4
           {
@@ -1442,12 +1442,12 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein D10 (issue 8)
           {
             title: 'Every setting of an imported workflow can be changed in Create.',
-            detail: 'Under Advanced settings, a workflow from the Workflows view shows its nodes with their values, such as the VAE, LoRA strength, denoise or any value of a custom node, with the limits and choices ComfyUI states. What LU sets on its own is named and not offered twice. Changes are kept per workflow, and Reset goes back to the values in the file. Windows and Linux. We checked it in the app on Windows (issue 8).',
+            detail: 'Under Advanced settings, a workflow from the Workflows view shows its nodes with their values, such as the VAE, LoRA strength, denoise or any value of a custom node, with the limits and choices ComfyUI states. What PNY sets on its own is named and not offered twice. Changes are kept per workflow, and Reset goes back to the values in the file. Windows and Linux. We checked it in the app on Windows (issue 8).',
           },
           // Baustein D12
           {
             title: 'A LoRA from a CivitAI or Hugging Face link.',
-            detail: 'Models, LoRAs, Get new takes a CivitAI model link or a Hugging Face link to a .safetensors file. LU reads the name, base model and size before anything is downloaded, checks the file against its SHA256 when the site states one, and puts it in the LoRA folder. A checkpoint or any other model that is not a LoRA is refused, and a file of the same name is never replaced. We downloaded a LoRA and saw checkpoints refused in the app on Windows.',
+            detail: 'Models, LoRAs, Get new takes a CivitAI model link or a Hugging Face link to a .safetensors file. PNY reads the name, base model and size before anything is downloaded, checks the file against its SHA256 when the site states one, and puts it in the LoRA folder. A checkpoint or any other model that is not a LoRA is refused, and a file of the same name is never replaced. We downloaded a LoRA and saw checkpoints refused in the app on Windows.',
           },
           // Baustein D13
           {
@@ -1462,12 +1462,12 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein D2
           {
             title: 'Animate can start from a reference picture with Wan 2.1 VACE.',
-            detail: 'With a Wan 2.1 VACE model installed, Animate uses your picture as the reference for the clip. Phantom, MAGREF, the VACE add-on modules, Wan 2.2 VACE Fun and reference files LU does not know are listed in Animate with the reason they do not run yet. Wan 2.1 VACE has not run with a real model yet.',
+            detail: 'With a Wan 2.1 VACE model installed, Animate uses your picture as the reference for the clip. Phantom, MAGREF, the VACE add-on modules, Wan 2.2 VACE Fun and reference files PNY does not know are listed in Animate with the reason they do not run yet. Wan 2.1 VACE has not run with a real model yet.',
           },
           // Nachzug fix/307-comfy-shared-dirs (issue 183)
           {
             title: 'Downloads and trained LoRAs go to the folders you set up for ComfyUI.',
-            detail: 'With a shared model folder set up in extra_model_paths.yaml, LU still put downloads, trained LoRAs and gallery deletes against the ComfyUI folder itself (issue 183). LU now reads that file the way ComfyUI does, the input, output and model path folders of ComfyUI\'s start script and the setup of ComfyUI Desktop. A model goes into the folder marked is_default, else the first folder you set for that kind, else the ComfyUI folder as before, and a ComfyUI that LU starts gets the folders of your start script too. Models already in the ComfyUI folder still count as installed. Settings, ComfyUI lists the folder LU uses for each kind of model and for input and output. We checked it in the app on Windows with a shared folder and a stand-in ComfyUI.',
+            detail: 'With a shared model folder set up in extra_model_paths.yaml, PNY still put downloads, trained LoRAs and gallery deletes against the ComfyUI folder itself (issue 183). PNY now reads that file the way ComfyUI does, the input, output and model path folders of ComfyUI\'s start script and the setup of ComfyUI Desktop. A model goes into the folder marked is_default, else the first folder you set for that kind, else the ComfyUI folder as before, and a ComfyUI that PNY starts gets the folders of your start script too. Models already in the ComfyUI folder still count as installed. Settings, ComfyUI lists the folder PNY uses for each kind of model and for input and output. We checked it in the app on Windows with a shared folder and a stand-in ComfyUI.',
           },
           // Baustein D3
           {
@@ -1487,7 +1487,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein D7 (D27)
           {
             title: 'Create honours the image and video timeouts from Settings.',
-            detail: 'A run that shows no progress is stopped after the minutes set in Settings, General. Before, Create always waited 20 minutes for images and 60 for video, whatever was set there. Before it stops a run, LU asks ComfyUI whether the run is still going, so a long silent step at the end is not cut off. The defaults are unchanged.',
+            detail: 'A run that shows no progress is stopped after the minutes set in Settings, General. Before, Create always waited 20 minutes for images and 60 for video, whatever was set there. Before it stops a run, PNY asks ComfyUI whether the run is still going, so a long silent step at the end is not cut off. The defaults are unchanged.',
           },
           // Baustein D14
           {
@@ -1507,7 +1507,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Nachzug mac/307-comfy-edit (Discord)
           {
             title: 'An Edit with several images on ComfyUI fits the graphics card.',
-            detail: 'An Edit with more than two images could end in aimdo memory compile error, which ComfyUI raises when the card has no more memory for the run. With Qwen-Image 2.1 the images now share a budget by the card: two at full size below 16 GB, three on a 16 GB card, four on larger cards or when LU cannot read the size, and more images are each made smaller. Qwen-Image-Edit is refused before the run when the images do not fit, with how many to remove. A Mac is not affected. This has run in automated tests only.',
+            detail: 'An Edit with more than two images could end in aimdo memory compile error, which ComfyUI raises when the card has no more memory for the run. With Qwen-Image 2.1 the images now share a budget by the card: two at full size below 16 GB, three on a 16 GB card, four on larger cards or when PNY cannot read the size, and more images are each made smaller. Qwen-Image-Edit is refused before the run when the images do not fit, with how many to remove. A Mac is not affected. This has run in automated tests only.',
           },
           // Nachzug mac/307-funde (Discord)
           {
@@ -1567,7 +1567,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein E13
           {
             title: 'A ChatGPT export becomes real chats.',
-            detail: 'Settings, General, Import from other chatbots takes the .zip of ChatGPT\'s data export. Each conversation you pick becomes its own chat with its title, date and the messages of the thread you saw. A conversation imported before is not added twice, and a chat you went on with in LU is never replaced. Images and files are not copied. We imported an export built in ChatGPT\'s format in the app on Windows; a real export has not been tried yet.',
+            detail: 'Settings, General, Import from other chatbots takes the .zip of ChatGPT\'s data export. Each conversation you pick becomes its own chat with its title, date and the messages of the thread you saw. A conversation imported before is not added twice, and a chat you went on with in PNY is never replaced. Images and files are not copied. We imported an export built in ChatGPT\'s format in the app on Windows; a real export has not been tried yet.',
           },
           // Baustein E1
           {
@@ -1602,7 +1602,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein E4
           {
             title: 'The User-Agent of web search can be set.',
-            detail: 'Settings, Search Provider has a User-Agent field. Empty keeps what LU sent before. A value goes with the DuckDuckGo and Wikipedia searches and with every page the agent fetches. A value that cannot be sent is replaced by the default, and the field says so. Search services with a key and a local SearXNG keep their own requests.',
+            detail: 'Settings, Search Provider has a User-Agent field. Empty keeps what PNY sent before. A value goes with the DuckDuckGo and Wikipedia searches and with every page the agent fetches. A value that cannot be sent is replaced by the default, and the field says so. Search services with a key and a local SearXNG keep their own requests.',
           },
           // Baustein E5
           {
@@ -1627,7 +1627,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Nachzug mac/307-rea
           {
             title: 'REA, a plugin for reverse engineering in Agent and Code.',
-            detail: 'Plugins has a new switch, REA (Reverse Engineer Anything, MIT license), off by default and only in the desktop app. LU fetches the official package, checks it against the checksum the npm registry publishes, and starts it with Node.js. Its tools reach Agent and Code behind the confirmation every external tool gets, and a turn gets only the REA tools its words point at. It works best with a model of about 27B and a context window of 64K or more. Use it on software you own or are allowed to examine. It has run on a Mac with LU\'s tool code outside the app; a start from the built app has not been tried yet.',
+            detail: 'Plugins has a new switch, REA (Reverse Engineer Anything, MIT license), off by default and only in the desktop app. PNY fetches the official package, checks it against the checksum the npm registry publishes, and starts it with Node.js. Its tools reach Agent and Code behind the confirmation every external tool gets, and a turn gets only the REA tools its words point at. It works best with a model of about 27B and a context window of 64K or more. Use it on software you own or are allowed to examine. It has run on a Mac with PNY\'s tool code outside the app; a start from the built app has not been tried yet.',
           },
           // Nachzug mac/307-funde
           {
@@ -1647,7 +1647,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Nachzug mac/307-gate
           {
             title: 'Two turns of one role in a row are merged on every request.',
-            detail: 'The chat templates of Mistral and Devstral refuse two user or two assistant turns in a row. LU merged them only on a request without tools; it now merges them on every request, and tool calls keep their own pairs.',
+            detail: 'The chat templates of Mistral and Devstral refuse two user or two assistant turns in a row. PNY merged them only on a request without tools; it now merges them on every request, and tool calls keep their own pairs.',
           },
         ],
       },
@@ -1667,66 +1667,66 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein F11
           {
             title: 'Use a GGUF file from anywhere on your drive as a chat model.',
-            detail: 'On the Chat lane of the Model Manager, GGUF file next to Pull picks the file, and LU links it into the LU Engine folder without copying. The file must be on the same drive as that folder. The image part of a vision model comes along when it sits next to the model.',
+            detail: 'On the Chat lane of the Model Manager, GGUF file next to Pull picks the file, and PNY links it into the LU Engine folder without copying. The file must be on the same drive as that folder. The image part of a vision model comes along when it sits next to the model.',
           },
           // Baustein F1
           {
             title: 'GPU layers -1 lets the LU Engine fit the layers itself.',
-            detail: 'On AMD and Intel cards on Windows and Linux, LU only knows the total memory of the card and guessed the number of layers from it, so -1 could run as slowly as the processor (issue 156). With -1 the LU Engine now fits the layers against the free memory it measures itself. We have no AMD or Intel card to check it on.',
+            detail: 'On AMD and Intel cards on Windows and Linux, PNY only knows the total memory of the card and guessed the number of layers from it, so -1 could run as slowly as the processor (issue 156). With -1 the LU Engine now fits the layers against the free memory it measures itself. We have no AMD or Intel card to check it on.',
           },
           // Baustein F2
           {
             title: 'ComfyUI starts when no Python on your machine has PyTorch.',
-            detail: 'With Python 3.15 as the only or the default Python, ComfyUI did not start, and Install, Repair environment and Update asked for another Python. Install and Repair environment now build ComfyUI\'s environment from a Python that PyTorch supports, and when there is none, from LU\'s own Python 3.12, which needs no administrator rights. A ComfyUI without its own environment starts on the Python that holds its PyTorch, and the character trainer takes the same way. We checked this on a Windows machine whose only Python was 3.15.',
+            detail: 'With Python 3.15 as the only or the default Python, ComfyUI did not start, and Install, Repair environment and Update asked for another Python. Install and Repair environment now build ComfyUI\'s environment from a Python that PyTorch supports, and when there is none, from PNY\'s own Python 3.12, which needs no administrator rights. A ComfyUI without its own environment starts on the Python that holds its PyTorch, and the character trainer takes the same way. We checked this on a Windows machine whose only Python was 3.15.',
           },
           // Baustein F3
           {
             title: 'A render no longer starts LM Studio.',
-            detail: 'Before a picture or a clip, LU asks LM Studio to unload its models to free graphics memory. With LM Studio closed, that call started LM Studio in the background. LU now checks first whether LM Studio is running and skips the call when it is not.',
+            detail: 'Before a picture or a clip, PNY asks LM Studio to unload its models to free graphics memory. With LM Studio closed, that call started LM Studio in the background. PNY now checks first whether LM Studio is running and skips the call when it is not.',
           },
           // Baustein F4
           {
             title: 'A chat model with image input no longer warns at every render.',
-            detail: 'Before a render, LU saves where the chat model stands in the conversation, so the next answer starts faster. The LU Engine cannot do that for a model loaded with its image part, so every render tried, failed and warned. LU now skips it for such a model.',
+            detail: 'Before a render, PNY saves where the chat model stands in the conversation, so the next answer starts faster. The LU Engine cannot do that for a model loaded with its image part, so every render tried, failed and warned. PNY now skips it for such a model.',
           },
           // Baustein F5
           {
             title: 'Importing a model follows the LU Engine folder you set.',
-            detail: 'With an LU Engine folder set under Model Storage, an import now links the model into that folder, and the error for a link across drives names that setting and a copy into the folder as the two ways out. A model imported into LU\'s own folder earlier still shows as imported.',
+            detail: 'With an LU Engine folder set under Model Storage, an import now links the model into that folder, and the error for a link across drives names that setting and a copy into the folder as the two ways out. A model imported into PNY\'s own folder earlier still shows as imported.',
           },
           // Baustein F6
           {
-            title: 'The voice engine and LU\'s own Python can live on another drive.',
-            detail: 'Settings, Model Storage has a new row, Voice and Python folder. New installs of the voice engine, the read-aloud voices and LU\'s own Python go to the folder you choose, and what is installed keeps working where it is. Move to this folder copies the files, checks the copy, starts it once and only then puts the old files in the Recycle Bin or Trash. Nothing is deleted for good. We moved a real voice engine install on Windows and it started from the new folder. Moving LU\'s own Python has run in automated tests only.',
+            title: 'The voice engine and PNY\'s own Python can live on another drive.',
+            detail: 'Settings, Model Storage has a new row, Voice and Python folder. New installs of the voice engine, the read-aloud voices and PNY\'s own Python go to the folder you choose, and what is installed keeps working where it is. Move to this folder copies the files, checks the copy, starts it once and only then puts the old files in the Recycle Bin or Trash. Nothing is deleted for good. We moved a real voice engine install on Windows and it started from the new folder. Moving PNY\'s own Python has run in automated tests only.',
           },
           // Baustein F7
           {
             title: 'A model whose server names no context length is no longer held at 4K.',
-            detail: 'KoboldCpp behind its Ollama API sends no context length, so LU took 4096 as the model\'s maximum: the context picker offered only 4K, and the history of a long chat was cut to fit 4K while a much larger window from Settings went out with each message. LU now also asks KoboldCpp itself and the list of loaded models. When nobody names a length, the picker offers every size, says that LU cannot check them, and shows the value set in Settings. In plain chat, a group round and Compare, the history is now trimmed and compacted to the window that is sent to Ollama, not to the model\'s maximum (issue 166). This has run in automated tests only, not yet against a running KoboldCpp.',
+            detail: 'KoboldCpp behind its Ollama API sends no context length, so PNY took 4096 as the model\'s maximum: the context picker offered only 4K, and the history of a long chat was cut to fit 4K while a much larger window from Settings went out with each message. PNY now also asks KoboldCpp itself and the list of loaded models. When nobody names a length, the picker offers every size, says that PNY cannot check them, and shows the value set in Settings. In plain chat, a group round and Compare, the history is now trimmed and compacted to the window that is sent to Ollama, not to the model\'s maximum (issue 166). This has run in automated tests only, not yet against a running KoboldCpp.',
           },
           // Baustein F8
           {
             title: 'LM Studio keeps the context size you picked for a model.',
-            detail: 'A size picked in the context picker is now saved for that model and used whenever LU loads it, also after you switch to another model and back, and it no longer changes the Ollama context window. A size picked before this update needs to be picked once more. Making another model the main model no longer unloads a model that still speaks in the group chat on screen; outside a group chat, the previous local model is unloaded as before (issue 168). This has run in automated tests only, not yet with LM Studio itself.',
+            detail: 'A size picked in the context picker is now saved for that model and used whenever PNY loads it, also after you switch to another model and back, and it no longer changes the Ollama context window. A size picked before this update needs to be picked once more. Making another model the main model no longer unloads a model that still speaks in the group chat on screen; outside a group chat, the previous local model is unloaded as before (issue 168). This has run in automated tests only, not yet with LM Studio itself.',
           },
           // Baustein F9
           {
             title: 'Japanese, Chinese and Korean text is counted closer to its real token cost.',
-            detail: 'LU estimated every text at four characters per token. Japanese takes about 1.4 characters per token on Gemma, so a long Japanese chat sent about 2.8 times more tokens than its budget, and the trim and auto compact only started after the server had already run over. The estimate now counts by script: plain English text as before, Japanese, Chinese and Korean at 1.25 characters per token, emoji and symbols higher. It lands a little above the real count on purpose. The same estimate now also sizes the reply limit sent to OpenAI compatible servers and the memory block. In a group chat the context counter no longer switches between speakers without a word: it names the speaker it counts for, the one answering or the one who opens the next round, and shows that speaker\'s own prompt over its own window (issue 167). LU does not ask the server to count tokens yet. On Windows the estimate for a long Japanese text file on the LU Engine came within 1 percent of the count the engine reported.',
+            detail: 'PNY estimated every text at four characters per token. Japanese takes about 1.4 characters per token on Gemma, so a long Japanese chat sent about 2.8 times more tokens than its budget, and the trim and auto compact only started after the server had already run over. The estimate now counts by script: plain English text as before, Japanese, Chinese and Korean at 1.25 characters per token, emoji and symbols higher. It lands a little above the real count on purpose. The same estimate now also sizes the reply limit sent to OpenAI compatible servers and the memory block. In a group chat the context counter no longer switches between speakers without a word: it names the speaker it counts for, the one answering or the one who opens the next round, and shows that speaker\'s own prompt over its own window (issue 167). PNY does not ask the server to count tokens yet. On Windows the estimate for a long Japanese text file on the LU Engine came within 1 percent of the count the engine reported.',
           },
           // Nachzug fix/307-token-overflow (Windows-Lauf d307-k, B5)
           {
             title: 'Numbers, hex and Base64 are counted at their real token cost.',
-            detail: 'LU counted a digit at a quarter of a token. Most local models give every digit a token of its own, so a chat with a long numeric log, hex or Base64 could send more than the model\'s window holds, and the LU Engine refused it with "exceeds the available context size". Digits and such encoded text are now counted at their real cost, text without digits as before, and Japanese text with many numbers a little higher than before. When the engine still refuses a message as too long, plain chat shortens the history it sends once and tries again instead of only showing the error; the chat itself keeps every message. Where auto compact is on, it now writes its summary before older turns are cut to fit the window, also in chats the model counts with few tokens. This has run in automated tests against token counts from the Qwen 2.5 and Gemma 3 tokenizers, not yet in the app.',
+            detail: 'PNY counted a digit at a quarter of a token. Most local models give every digit a token of its own, so a chat with a long numeric log, hex or Base64 could send more than the model\'s window holds, and the LU Engine refused it with "exceeds the available context size". Digits and such encoded text are now counted at their real cost, text without digits as before, and Japanese text with many numbers a little higher than before. When the engine still refuses a message as too long, plain chat shortens the history it sends once and tries again instead of only showing the error; the chat itself keeps every message. Where auto compact is on, it now writes its summary before older turns are cut to fit the window, also in chats the model counts with few tokens. This has run in automated tests against token counts from the Qwen 2.5 and Gemma 3 tokenizers, not yet in the app.',
           },
           // Nachzug fix/307-gpu-amd-intel (Funde aus Discord, ohne AMD- oder Intel-Karte geprueft)
           {
             title: 'Picking the outer folder of a ComfyUI portable build works.',
-            detail: 'The Windows portable builds, the Intel and AMD ones too, unpack as one folder that holds ComfyUI and python_embeded. Picking that outer folder said main.py not found, and the search on the disk only found folders named ComfyUI. LU now takes the ComfyUI folder inside, whatever the outer one is called, and keeps using the python_embeded beside it. This has run in automated tests only.',
+            detail: 'The Windows portable builds, the Intel and AMD ones too, unpack as one folder that holds ComfyUI and python_embeded. Picking that outer folder said main.py not found, and the search on the disk only found folders named ComfyUI. PNY now takes the ComfyUI folder inside, whatever the outer one is called, and keeps using the python_embeded beside it. This has run in automated tests only.',
           },
           {
             title: 'Auto runs ComfyUI on an Intel Arc card.',
-            detail: 'On a machine without an NVIDIA card, Auto asks the PyTorch in the ComfyUI environment whether it has a usable GPU, and it only asked about CUDA. A PyTorch built for Intel XPU answered no, so ComfyUI started on the processor with a working Arc card. LU now asks about XPU too, and the Force GPU warning stays away when XPU is there. This has run in automated tests only, without an Intel card.',
+            detail: 'On a machine without an NVIDIA card, Auto asks the PyTorch in the ComfyUI environment whether it has a usable GPU, and it only asked about CUDA. A PyTorch built for Intel XPU answered no, so ComfyUI started on the processor with a working Arc card. PNY now asks about XPU too, and the Force GPU warning stays away when XPU is there. This has run in automated tests only, without an Intel card.',
           },
           {
             title: 'A change of the ComfyUI GPU mode says that ComfyUI has to restart.',
@@ -1745,7 +1745,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein G1
           {
             title: 'Voice and dictation may use the microphone on Linux.',
-            detail: 'The Linux web view refused every request for the microphone, so Voice failed at once (issue 162). LU now lets its own page use the microphone. A camera, a screen share and any other page are still refused. We built this for Linux and have not tried it on a real Linux machine with a microphone.',
+            detail: 'The Linux web view refused every request for the microphone, so Voice failed at once (issue 162). PNY now lets its own page use the microphone. A camera, a screen share and any other page are still refused. We built this for Linux and have not tried it on a real Linux machine with a microphone.',
           },
           // Baustein G2
           {
@@ -1755,7 +1755,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein G3
           {
             title: 'Settings, Privacy names the real data folders on Windows and Linux.',
-            detail: 'On Windows the data folder is %LOCALAPPDATA%\\lu-labs. The chat backup and the chat models of the LU Engine sit under %APPDATA%\\Locally Uncensored, and Privacy now names both instead of saying that LU writes nothing else. Linux gets its own folders named the same way.',
+            detail: 'On Windows the data folder is %LOCALAPPDATA%\\pny-labs. The chat backup and the chat models of the LU Engine sit under %APPDATA%\\PNY Assistant, and Privacy now names both instead of saying that PNY writes nothing else. Linux gets its own folders named the same way.',
           },
           // Baustein G4 (issue 19)
           {
@@ -1780,7 +1780,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Nachzug mac/307-gate
           {
             title: 'The window behind the Cloud switch lists the cloud models.',
-            detail: 'Signed out, or with an account that cannot use them yet, the window has one list each for Chat, Code and Create. A model opens a short window with the two ways to get it, a plan or a pack, and a model too big for this machine says so. LU keeps the pick for a week and opens that model once your account can use it. A click there is counted like a press of the switch, never with the name of the model, and Settings, Privacy says so. This has run in automated tests only.',
+            detail: 'Signed out, or with an account that cannot use them yet, the window has one list each for Chat, Code and Create. A model opens a short window with the two ways to get it, a plan or a pack, and a model too big for this machine says so. PNY keeps the pick for a week and opens that model once your account can use it. A click there is counted like a press of the switch, never with the name of the model, and Settings, Privacy says so. This has run in automated tests only.',
           },
         ],
       },
@@ -1789,13 +1789,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         items: [
           // Baustein S1
           {
-            title: 'ComfyUI and LM Studio, when LU starts them, answer to LU only.',
+            title: 'ComfyUI and LM Studio, when PNY starts them, answer to PNY only.',
             detail: 'Other pages open in your browser can no longer read them.',
           },
           // Baustein S2
           {
-            title: 'The LU Engine runs models for LU only.',
-            detail: 'Each time LU starts the engine, it gets a key that only this run of LU holds, and LU\'s own features send it. Other pages open in your browser can no longer run its model or read what it is doing.',
+            title: 'The LU Engine runs models for PNY only.',
+            detail: 'Each time PNY starts the engine, it gets a key that only this run of PNY holds, and PNY\'s own features send it. Other pages open in your browser can no longer run its model or read what it is doing.',
           },
           // Baustein S3
           {
@@ -1834,7 +1834,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein M12
           {
             title: 'On a Mac, Motion Control runs locally.',
-            detail: 'A motion clip and a start image become a video that follows the motion, with LTX-2.3 4-bit and the IC-LoRA Union Control (about 650 MB, offered on the tab). LU turns the motion clip into edges first. A 2 second clip at 512 x 512 took 103 seconds on an M5 Pro. This is on macOS only.',
+            detail: 'A motion clip and a start image become a video that follows the motion, with LTX-2.3 4-bit and the IC-LoRA Union Control (about 650 MB, offered on the tab). PNY turns the motion clip into edges first. A 2 second clip at 512 x 512 took 103 seconds on an M5 Pro. This is on macOS only.',
           },
           // Nachzug mac/307-funde
           {
@@ -1909,7 +1909,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein M9
           {
             title: 'Reset and ask again shows while a permission is missing.',
-            detail: 'In the computer control permissions on a Mac, the link appeared only after Open System Settings was clicked in the same view. It now shows whenever a permission is missing, and the hint names the case it is for: an entry left by an older test copy of LU. This is on macOS only.',
+            detail: 'In the computer control permissions on a Mac, the link appeared only after Open System Settings was clicked in the same view. It now shows whenever a permission is missing, and the hint names the case it is for: an entry left by an older test copy of PNY. This is on macOS only.',
           },
         ],
       },
@@ -1929,7 +1929,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
   // Posten B3a sind fuer das kleine Feld geschrieben, B3c ist die Erlaubnis je
   // Chat, B20 die Grenze fuer abgelehnte Aufrufe, B21 das Lesen von Webseiten.
   // MAC: dieser Eintrag sagt nichts ueber einen Mac-Bau. Der Platzhalter dafuer
-  // liegt in lu-306-texte/release-notes-entry.md (Baustein S2) und kommt erst
+  // liegt in pny-306-texte/release-notes-entry.md (Baustein S2) und kommt erst
   // hinein, wenn der Mac-Bau am Release haengt; der Test daneben haelt das fest.
   // Nachzug 10.10.2026 abends: die Gruppe Local models (Ollama, LM Studio,
   // LU Engine, Model Manager) und was sonst seit der letzten Fassung kam. Die
@@ -1945,22 +1945,22 @@ export const RELEASE_NOTES: ReleaseNote[] = [
   // 3.0.5 darunter bleibt unveraendert.
   {
     version: '3.0.6',
-    headline: 'You can talk to LU and hear it answer, and a model can use the mouse and keyboard in apps you approve. Both are in beta, and the app marks them with the word Beta. Local models with image input download with their image part, a running task says what it is doing, and LU Cloud lists ten more chat models, also in beta.',
+    headline: 'You can talk to PNY and hear it answer, and a model can use the mouse and keyboard in apps you approve. Both are in beta, and the app marks them with the word Beta. Local models with image input download with their image part, a running task says what it is doing, and LU Cloud lists ten more chat models, also in beta.',
     lines: [
       // Baustein B1
       {
-        title: 'Voice (Beta): talk to LU and hear it answer.',
-        detail: 'Voice is a new surface in the main navigation. Speech recognition, the voice and the turn taking run on your own machine, and the model that answers is the chat model you picked. The first time, LU shows what it downloads and where it goes, then installs its own voice engine with one click. You can interrupt an answer by speaking, and the session is saved as a normal conversation. It is English only for now. Voice is in beta: it is new, and your computer may still show rough edges. The word Beta stands next to the title.',
+        title: 'Voice (Beta): talk to PNY and hear it answer.',
+        detail: 'Voice is a new surface in the main navigation. Speech recognition, the voice and the turn taking run on your own machine, and the model that answers is the chat model you picked. The first time, PNY shows what it downloads and where it goes, then installs its own voice engine with one click. You can interrupt an answer by speaking, and the session is saved as a normal conversation. It is English only for now. Voice is in beta: it is new, and your computer may still show rough edges. The word Beta stands next to the title.',
       },
       // Baustein B3
       {
         title: 'Computer control (Beta): a model works in the apps you approve. Off by default.',
-        detail: 'Computer control is in beta: it is new and not proven in every app yet, so watch what it does and stop it when it goes wrong. It stays off until you switch it on under Settings, Agent, Agent Permissions, Computer control. In every new chat LU asks once whether it may use computer control there, before it looks at the screen or acts. It also asks before it touches an app for the first time and, by default, before every action. Autonomous, for one session, asks only before sending, buying, deleting or changing permissions. Terminals, password managers, system sign-in and permission dialogs, security settings, the Run dialog and windows with administrator rights are always off limits, and LU never types into a password field. Ctrl+Alt+Space pauses and Ctrl+Alt+Esc stops, from anywhere. Our check in the real app ran on Windows.',
+        detail: 'Computer control is in beta: it is new and not proven in every app yet, so watch what it does and stop it when it goes wrong. It stays off until you switch it on under Settings, Agent, Agent Permissions, Computer control. In every new chat PNY asks once whether it may use computer control there, before it looks at the screen or acts. It also asks before it touches an app for the first time and, by default, before every action. Autonomous, for one session, asks only before sending, buying, deleting or changing permissions. Terminals, password managers, system sign-in and permission dialogs, security settings, the Run dialog and windows with administrator rights are always off limits, and PNY never types into a password field. Ctrl+Alt+Space pauses and Ctrl+Alt+Esc stops, from anywhere. Our check in the real app ran on Windows.',
       },
       // Baustein B10
       {
         title: 'Local models with image input download with their image part.',
-        detail: 'A local chat model of the LU Engine takes pictures only when a second file, its image part, lies next to the model. LU now fetches both as one download on the Models page, in onboarding and for a model you find through the hub search, with one progress bar and a checksum for each file. The two download dialogs have a ticked box, Include image input, with the size it adds. For a model you already have, Add image input fetches the missing file: on the model\'s row under Models and at the top of a chat once a picture is attached. The catalog lists 42 image parts, each with its exact size and checksum. If the graphics memory has no room for the part next to the model, the model loads without it and LU says so.',
+        detail: 'A local chat model of the LU Engine takes pictures only when a second file, its image part, lies next to the model. PNY now fetches both as one download on the Models page, in onboarding and for a model you find through the hub search, with one progress bar and a checksum for each file. The two download dialogs have a ticked box, Include image input, with the size it adds. For a model you already have, Add image input fetches the missing file: on the model\'s row under Models and at the top of a chat once a picture is attached. The catalog lists 42 image parts, each with its exact size and checksum. If the graphics memory has no room for the part next to the model, the model loads without it and PNY says so.',
       },
       // Baustein B11
       {
@@ -1970,7 +1970,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       // Baustein B5
       {
         title: 'A running task says what it is doing.',
-        detail: 'The status line shows the LU mark and plain words such as Reading, Writing, Searching or Working on the screen in place of internal tool names, with the seconds the step has taken. This also holds while the model is still writing a tool call. When you scroll up during a run, the mark floats above the composer in Chat, Agent and Code, and a click takes you back to the end.',
+        detail: 'The status line shows the PNY mark and plain words such as Reading, Writing, Searching or Working on the screen in place of internal tool names, with the seconds the step has taken. This also holds while the model is still writing a tool call. When you scroll up during a run, the mark floats above the composer in Chat, Agent and Code, and a click takes you back to the end.',
       },
       // Baustein B8
       {
@@ -1995,7 +1995,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein B2
           {
             title: 'You decide how far the tools reach.',
-            detail: 'Workspace only is the default: files stay inside the folder of the session, LU asks before every command, and there is no screen. Whole computer opens files by any path your user account can open, commands in any folder and the screen. LU asks once before that level is used for the first time, and your system asks once more each time LU was started. A session that is starting waits for that answer and says so. System folders and the folders that hold keys and passwords stay closed at both levels.',
+            detail: 'Workspace only is the default: files stay inside the folder of the session, PNY asks before every command, and there is no screen. Whole computer opens files by any path your user account can open, commands in any folder and the screen. PNY asks once before that level is used for the first time, and your system asks once more each time PNY was started. A session that is starting waits for that answer and says so. System folders and the folders that hold keys and passwords stay closed at both levels.',
           },
           // Baustein B2
           {
@@ -2005,12 +2005,12 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein B2
           {
             title: 'Thinking is a switch, and a thought is never read aloud.',
-            detail: 'Thinking is off by default. Switched on, the thought appears in the transcript as the folded Thinking block you know from the chat. Thinking length in the Voice settings limits a thought to between 128 and 4096 tokens, 512 by default. When a thought runs longer, LU ends it and asks the model again for a direct answer.',
+            detail: 'Thinking is off by default. Switched on, the thought appears in the transcript as the folded Thinking block you know from the chat. Thinking length in the Voice settings limits a thought to between 128 and 4096 tokens, 512 by default. When a thought runs longer, PNY ends it and asks the model again for a direct answer.',
           },
           // Baustein B2
           {
             title: 'A light switch unloads Voice.',
-            detail: 'While the voice engine is in memory, a switch next to the title shows how much memory it holds. LU measures that number, and on our Windows test machine it was about 1 GB. One click ends the session and stops the engine, and if the voice session loaded the chat model, that model is unloaded too. Without the click, the engine shuts down five minutes after the last session.',
+            detail: 'While the voice engine is in memory, a switch next to the title shows how much memory it holds. PNY measures that number, and on our Windows test machine it was about 1 GB. One click ends the session and stops the engine, and if the voice session loaded the chat model, that model is unloaded too. Without the click, the engine shuts down five minutes after the last session.',
           },
           // Baustein B2
           {
@@ -2029,11 +2029,11 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           },
           {
             title: 'Choose your microphone in the settings.',
-            detail: 'Settings, Voice & Remote, Speech has a Microphone field that lists the system default and your input devices by name (discussion 152). The choice holds for dictation in the chat and for Voice. If the chosen microphone is unplugged, LU records from the system default and keeps your choice for when the device is back. The names appear once the app may use the microphone, and a button under the field asks for that. This has run in automated tests and not yet with a real microphone.',
+            detail: 'Settings, Voice & Remote, Speech has a Microphone field that lists the system default and your input devices by name (discussion 152). The choice holds for dictation in the chat and for Voice. If the chosen microphone is unplugged, PNY records from the system default and keeps your choice for when the device is back. The names appear once the app may use the microphone, and a button under the field asks for that. This has run in automated tests and not yet with a real microphone.',
           },
           {
             title: 'Dictation in the chat works again on installs with Python 3.12 or newer.',
-            detail: 'A fresh speech-to-text install on Python 3.12 or newer got PyAV 19, an audio library that dropped an argument the speech recognition still passes (issue 155). Every take then failed with "open() got an unexpected keyword argument \'metadata_errors\'". The dictation server that ships with LU now leaves the argument out when PyAV refuses it. The fix comes with the app, so an install that was hit needs no reinstall.',
+            detail: 'A fresh speech-to-text install on Python 3.12 or newer got PyAV 19, an audio library that dropped an argument the speech recognition still passes (issue 155). Every take then failed with "open() got an unexpected keyword argument \'metadata_errors\'". The dictation server that ships with PNY now leaves the argument out when PyAV refuses it. The fix comes with the app, so an install that was hit needs no reinstall.',
           },
           // Baustein B2
           {
@@ -2056,7 +2056,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           },
           {
             title: 'A spoken yes at the card for computer control gets an answer.',
-            detail: 'In a voice session, a spoken yes while the card "Allow computer control in this chat?" was open went to the model as a new request, and the card stayed. LU now says aloud that it waits for your click and answers a spoken yes with "This one needs your click on the screen." A spoken no or stop declines, like Deny.',
+            detail: 'In a voice session, a spoken yes while the card "Allow computer control in this chat?" was open went to the model as a new request, and the card stayed. PNY now says aloud that it waits for your click and answers a spoken yes with "This one needs your click on the screen." A spoken no or stop declines, like Deny.',
           },
         ],
       },
@@ -2066,37 +2066,37 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein B3c
           {
             title: 'Every chat asks once before computer control starts.',
-            detail: 'The first time a chat wants the screen, a card in the conversation asks "Allow computer control in this chat?" with Allow and Deny. Until you click, LU takes no screenshot and does nothing. The yes holds for that one chat. A new chat asks again, and so does every chat after the app was restarted. No setting and no autonomous session skips the card. In a voice session LU says aloud that it waits for your click. A spoken yes does not allow it, and a spoken no or stop declines.',
+            detail: 'The first time a chat wants the screen, a card in the conversation asks "Allow computer control in this chat?" with Allow and Deny. Until you click, PNY takes no screenshot and does nothing. The yes holds for that one chat. A new chat asks again, and so does every chat after the app was restarted. No setting and no autonomous session skips the card. In a voice session PNY says aloud that it waits for your click. A spoken yes does not allow it, and a spoken no or stop declines.',
           },
           // Baustein B3a
           {
-            title: 'LU gets out of the way while it works.',
-            detail: 'On Windows the LU window shrinks to a small window in the top right corner of the screen LU works on, and comes back at its old size and place when the work is over. The small window shows what LU is doing and names the two shortcuts. The edge of that screen glows softly in purple for as long as LU works there. On Linux the window stays as it is and a bar at the top says "LU is controlling this computer".',
+            title: 'PNY gets out of the way while it works.',
+            detail: 'On Windows the PNY window shrinks to a small window in the top right corner of the screen PNY works on, and comes back at its old size and place when the work is over. The small window shows what PNY is doing and names the two shortcuts. The edge of that screen glows softly in purple for as long as PNY works there. On Linux the window stays as it is and a bar at the top says "PNY is controlling this computer".',
           },
           // Baustein B3a
           {
             title: 'Questions stand above the input field.',
-            detail: 'A question about an app or an action stands directly above the input field in the chat, and above the session controls in Voice. While the LU window is small, the question appears there with a Stop button. You answer it with the mouse. It does not take the keyboard, so the app LU works in keeps the focus.',
+            detail: 'A question about an app or an action stands directly above the input field in the chat, and above the session controls in Voice. While the PNY window is small, the question appears there with a Stop button. You answer it with the mouse. It does not take the keyboard, so the app PNY works in keeps the focus.',
           },
           // Baustein B3
           {
             title: 'A sensitive action always needs your click.',
-            detail: 'Anything that sends, buys, deletes or changes permissions is asked with the reason in red, in a supervised session as in an autonomous one. The same goes for a click whose target LU cannot name, for a button, link or menu item without a name, and on Windows and Linux for Alt with a letter, which presses a button or opens a menu from anywhere in a window. A spoken yes never confirms such an action, because speech recognition can mishear and the microphone hears the whole room.',
+            detail: 'Anything that sends, buys, deletes or changes permissions is asked with the reason in red, in a supervised session as in an autonomous one. The same goes for a click whose target PNY cannot name, for a button, link or menu item without a name, and on Windows and Linux for Alt with a letter, which presses a button or opens a menu from anywhere in a window. A spoken yes never confirms such an action, because speech recognition can mishear and the microphone hears the whole room.',
           },
           // Baustein B3a
           {
-            title: 'A hand on the mouse pauses LU.',
-            detail: 'In an autonomous session LU pauses when you move the mouse. The paused view shows what LU did so far and asks whether you take over or let it continue, and you can add an instruction for the rest of the task. After Let it continue, LU brings the window it works in back to the front and looks at the screen again before it acts. Ctrl+Alt+Esc still stops at once, also during a pause.',
+            title: 'A hand on the mouse pauses PNY.',
+            detail: 'In an autonomous session PNY pauses when you move the mouse. The paused view shows what PNY did so far and asks whether you take over or let it continue, and you can add an instruction for the rest of the task. After Let it continue, PNY brings the window it works in back to the front and looks at the screen again before it acts. Ctrl+Alt+Esc still stops at once, also during a pause.',
           },
           // Baustein B3b
           {
             title: 'Ask for something on the screen by voice.',
-            detail: 'With Where it may work set to Whole computer, a voice session can carry out a task on the screen and tell you the result. LU asks its questions aloud, and yes or no answers an ordinary action. Say stop or wait and the task pauses. Only the word alone does that: "Wait, what is two plus two?" is a question for the model. In our test on Windows, typing a note in Notepad by voice took 11 to 22 seconds from the end of the command to the spoken result, with a local 9B model that works from the list of buttons and fields.',
+            detail: 'With Where it may work set to Whole computer, a voice session can carry out a task on the screen and tell you the result. PNY asks its questions aloud, and yes or no answers an ordinary action. Say stop or wait and the task pauses. Only the word alone does that: "Wait, what is two plus two?" is a question for the model. In our test on Windows, typing a note in Notepad by voice took 11 to 22 seconds from the end of the command to the spoken result, with a local 9B model that works from the list of buttons and fields.',
           },
           // Baustein B3
           {
             title: 'Screen tasks follow what the chat model can see.',
-            detail: 'The model that looks at the screen is the chat model by default, and LU does not ask how it should run. A model that can see images gets the screenshots, and on Windows the list of buttons and fields of the window next to them. A model that cannot see images works on Windows from that list alone, without a picture. A local model sees images while it is loaded with its image part. You can choose another local model or a cloud model with image input instead.',
+            detail: 'The model that looks at the screen is the chat model by default, and PNY does not ask how it should run. A model that can see images gets the screenshots, and on Windows the list of buttons and fields of the window next to them. A model that cannot see images works on Windows from that list alone, without a picture. A local model sees images while it is loaded with its image part. You can choose another local model or a cloud model with image input instead.',
           },
           // Baustein B3
           {
@@ -2116,11 +2116,11 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein B12
           {
             title: 'A security review of everything new in this release led to ten fixes.',
-            detail: 'Among the ten findings we fixed before shipping: no key press puts a character into a password field, and pasting is refused there as well. Typed text is checked again after every tab and line break. A letter or the space bar outside a text field is judged like a click, so it cannot press a focused Send button without a question. A double click on a program, an installer, a script or a shortcut asks first. Sensitive buttons are recognised in eleven more languages. The question about an app starts with the focus on Deny. Whole computer keeps token files, mail and browser data and LU\'s own folders closed, and Workspace only has no screen through any tool. Four Rust libraries (rustls, rustls-webpki, h2 and crossbeam-epoch) moved past published advisories.',
+            detail: 'Among the ten findings we fixed before shipping: no key press puts a character into a password field, and pasting is refused there as well. Typed text is checked again after every tab and line break. A letter or the space bar outside a text field is judged like a click, so it cannot press a focused Send button without a question. A double click on a program, an installer, a script or a shortcut asks first. Sensitive buttons are recognised in eleven more languages. The question about an app starts with the focus on Deny. Whole computer keeps token files, mail and browser data and PNY\'s own folders closed, and Workspace only has no screen through any tool. Four Rust libraries (rustls, rustls-webpki, h2 and crossbeam-epoch) moved past published advisories.',
           },
           {
             title: 'Computer control asks before two more kinds of action.',
-            detail: 'A button, link or menu item without a name went through without a question in an autonomous session, because no sensitive word was found in an empty name. It is now asked like any target LU cannot name. On Windows and Linux, Alt with a letter is asked too, because it presses a button or opens a menu from anywhere in a window. Neither takes a spoken yes.',
+            detail: 'A button, link or menu item without a name went through without a question in an autonomous session, because no sensitive word was found in an empty name. It is now asked like any target PNY cannot name. On Windows and Linux, Alt with a letter is asked too, because it presses a button or opens a menu from anywhere in a window. Neither takes a spoken yes.',
           },
           {
             title: 'With Whole computer, the start files of the shell can be read and not changed.',
@@ -2133,11 +2133,11 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         items: [
           {
             title: 'An Ollama model that runs partly on the processor says so.',
-            detail: 'A context window that is too large for the graphics memory does not fail on Ollama. Part of the model moves to the processor, and every answer gets slower with nothing on screen to say why. After a load LU now asks Ollama how much of the model sits in graphics memory. It shows the answer in the list where you pick the context window and, in short, on the model\'s row in the model picker, with the numbers in the tooltip. LU shows what Ollama measured after the load and predicts nothing before it.',
+            detail: 'A context window that is too large for the graphics memory does not fail on Ollama. Part of the model moves to the processor, and every answer gets slower with nothing on screen to say why. After a load PNY now asks Ollama how much of the model sits in graphics memory. It shows the answer in the list where you pick the context window and, in short, on the model\'s row in the model picker, with the numbers in the tooltip. PNY shows what Ollama measured after the load and predicts nothing before it.',
           },
           {
             title: 'Switching to another Ollama model after a voice session no longer hangs.',
-            detail: 'After a voice session or a chat turn, LU reads the exchange once more in the background to keep memories. That step asked Ollama for a different context window than the one the model was loaded with, so Ollama loaded the model again and kept it busy, and a model you picked next waited behind it. The step now uses the window the model is loaded with, stops after 60 seconds at the latest, and gives way as soon as you pick, load or unload a model.',
+            detail: 'After a voice session or a chat turn, PNY reads the exchange once more in the background to keep memories. That step asked Ollama for a different context window than the one the model was loaded with, so Ollama loaded the model again and kept it busy, and a model you picked next waited behind it. The step now uses the window the model is loaded with, stops after 60 seconds at the latest, and gives way as soon as you pick, load or unload a model.',
           },
           {
             title: 'Loading an Ollama model can be cancelled, and unloading says what happened.',
@@ -2145,15 +2145,15 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           },
           {
             title: 'Going from Chat to Voice no longer loads an Ollama model again.',
-            detail: 'Ollama keeps a model loaded for one context window and loads it again when a request names another. Chat, Voice and the calls LU makes in the background (a prompt rewrite, a compaction, a sub-agent, the comparison view, a benchmark, a workflow) each worked that number out for themselves. A voice session now asks for the window of the chat, and a background call for the window the model was last sent, so neither is a reason for a load. Your own setting for the window still wins. The context counter of an agent session now counts against the window that session sends.',
+            detail: 'Ollama keeps a model loaded for one context window and loads it again when a request names another. Chat, Voice and the calls PNY makes in the background (a prompt rewrite, a compaction, a sub-agent, the comparison view, a benchmark, a workflow) each worked that number out for themselves. A voice session now asks for the window of the chat, and a background call for the window the model was last sent, so neither is a reason for a load. Your own setting for the window still wins. The context counter of an agent session now counts against the window that session sends.',
           },
           {
             title: 'Loading an LM Studio model can be cancelled, has a limit and says what failed.',
-            detail: 'The load switch of an LM Studio model turned for as long as the load took, and nothing could stop it. It is now Cancel while the model loads, a load ends after five minutes at the latest, and a failed load shows the sentence LM Studio\'s own command gave. After an unload the switch shows what LM Studio\'s list of loaded models says, so a model that is still loaded is not called unloaded. LM Studio goes on loading after a cancel, so LU now tells it to unload the model right away, and unloads it once it is loaded if LM Studio did not take that. The switch reads Cancelling until the model has left memory and does not show On in between. On LM Studio 0.4.12 we have seen the unload end a running load in about a second.',
+            detail: 'The load switch of an LM Studio model turned for as long as the load took, and nothing could stop it. It is now Cancel while the model loads, a load ends after five minutes at the latest, and a failed load shows the sentence LM Studio\'s own command gave. After an unload the switch shows what LM Studio\'s list of loaded models says, so a model that is still loaded is not called unloaded. LM Studio goes on loading after a cancel, so PNY now tells it to unload the model right away, and unloads it once it is loaded if LM Studio did not take that. The switch reads Cancelling until the model has left memory and does not show On in between. On LM Studio 0.4.12 we have seen the unload end a running load in about a second.',
           },
           {
             title: 'A stop of the LU Engine while a model loads no longer restarts it on the processor.',
-            detail: 'A stop during a load was read as a crash, and LU started the model again without the graphics card. That could happen when you switched to the Cloud, picked another backend, started a render that needs the memory or quit the app. A stop now ends the start.',
+            detail: 'A stop during a load was read as a crash, and PNY started the model again without the graphics card. That could happen when you switched to the Cloud, picked another backend, started a render that needs the memory or quit the app. A stop now ends the start.',
           },
           {
             title: 'The Model Manager on Windows and Linux has new colours.',
@@ -2174,7 +2174,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         items: [
           {
             title: 'A message, an instruction in Code and a voice start no longer wait behind the memory step.',
-            detail: 'After an answer LU reads the exchange once more in the background to keep memories, and a message sent right after that answer waited behind it. Sending now ends the step first when the model runs on your own machine. The memories of that one turn are then not kept.',
+            detail: 'After an answer PNY reads the exchange once more in the background to keep memories, and a message sent right after that answer waited behind it. Sending now ends the step first when the model runs on your own machine. The memories of that one turn are then not kept.',
           },
           {
             title: 'An answer cut off by a model switch says so.',
@@ -2182,7 +2182,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           },
           {
             title: 'A compacted conversation keeps its code blocks.',
-            detail: 'When a long conversation is compacted, LU reads the summary back section by section. A line such as OPEN or TASK inside a code block was taken for a section heading, which tore the block and the summary apart. Code blocks now stay whole, a block the model left open is closed, and a summary that a model hands back wrapped in one code block is still read. Thanks to ALANDVO for the fix (pull request 154).',
+            detail: 'When a long conversation is compacted, PNY reads the summary back section by section. A line such as OPEN or TASK inside a code block was taken for a section heading, which tore the block and the summary apart. Code blocks now stay whole, a block the model left open is closed, and a summary that a model hands back wrapped in one code block is still read. Thanks to ALANDVO for the fix (pull request 154).',
           },
           {
             title: 'Restart Now starts the app again on Linux.',
@@ -2198,7 +2198,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           },
           {
             title: 'A catalogue search reads at most 16 MB.',
-            detail: 'When LU searches a model catalogue or reads a file list from the internet, it stops at 16 MB and says so. There was no limit before.',
+            detail: 'When PNY searches a model catalogue or reads a file list from the internet, it stops at 16 MB and says so. There was no limit before.',
           },
           // Baustein B4
           {
@@ -2213,7 +2213,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein B5
           {
             title: 'Compare and the background agents panel show the same status mark.',
-            detail: 'Both use the LU mark with one word per state, like the status line in the chat.',
+            detail: 'Both use the PNY mark with one word per state, like the status line in the chat.',
           },
           // Baustein B5x
           {
@@ -2243,7 +2243,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           // Baustein B15
           {
             title: 'Settings, Privacy and the README say what the app sends.',
-            detail: 'The Privacy section said "No telemetry" next to a counter and called that counter daily. What the app sends has not changed. The texts now describe it. LU has no analytics kit and sends no crash reports. On its own it asks GitHub Releases for a new version a few seconds after start and at most every six hours after that, and it counts each press of the Cloud switch: which way it was pressed, the platform and the app version, without an identifier. While you are signed in to LU Cloud, the app also checks your account every five minutes, and a press of the Cloud switch is counted for your account as well. Remote Access over the internet runs through a Cloudflare tunnel, encrypted between each device and Cloudflare and not end to end. Onboarding and the importer no longer promise more than that.',
+            detail: 'The Privacy section said "No telemetry" next to a counter and called that counter daily. What the app sends has not changed. The texts now describe it. PNY has no analytics kit and sends no crash reports. On its own it asks GitHub Releases for a new version a few seconds after start and at most every six hours after that, and it counts each press of the Cloud switch: which way it was pressed, the platform and the app version, without an identifier. While you are signed in to LU Cloud, the app also checks your account every five minutes, and a press of the Cloud switch is counted for your account as well. Remote Access over the internet runs through a Cloudflare tunnel, encrypted between each device and Cloudflare and not end to end. Onboarding and the importer no longer promise more than that.',
           },
         ],
       },
@@ -2264,7 +2264,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           },
           {
             title: 'A CUDA "unknown error" in Create comes with an explanation.',
-            detail: 'When ComfyUI stops a run with "CUDA error: unknown error", LU now says that the error comes from the graphics driver and not from the model or your prompt, that it usually clears after restarting ComfyUI or the computer, and that a driver update is the next step if it keeps coming back (discussion 130). An out-of-memory error keeps its own hint.',
+            detail: 'When ComfyUI stops a run with "CUDA error: unknown error", PNY now says that the error comes from the graphics driver and not from the model or your prompt, that it usually clears after restarting ComfyUI or the computer, and that a driver update is the next step if it keeps coming back (discussion 130). An out-of-memory error keeps its own hint.',
           },
           {
             title: 'Long LoRA names are shown in full.',
@@ -2478,7 +2478,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       },
       {
         title: 'A download speed limit, and usage numbers for the Local API.',
-        detail: 'Settings, Model Storage takes a limit in MB/s for the model files LU downloads, shared by all downloads at once. While the Local API runs, its panel shows requests, failures, tokens in and out as the model server reports them, and the last model.',
+        detail: 'Settings, Model Storage takes a limit in MB/s for the model files PNY downloads, shared by all downloads at once. While the Local API runs, its panel shows requests, failures, tokens in and out as the model server reports them, and the last model.',
       },
       {
         title: 'Fixes from GitHub and Discord.',
@@ -2531,7 +2531,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     ],
   },
   // Stand 28.09.2026: 3.0.3 IST veroeffentlicht und bleibt unveraendert
-  // (Gedaechtnis lu-265-plan-2026-08-10, "release-notes.ts vergessen = stummes
+  // (Gedaechtnis pny-265-plan-2026-08-10, "release-notes.ts vergessen = stummes
   // Release"). 3.0.2 IST veroeffentlicht (v3.0.2 auf 1472e7ad, 22.09.2026) und bleibt
   // wie 3.0.1 und 3.0.0 darunter unveraendert. Der Hotfix 3.0.3 bringt den
   // Chat-Speicherfix, die Create-Fehler aus Discord und die GitHub-Issues 139
@@ -2657,11 +2657,11 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       },
       {
         title: 'Pip installs work again on Linux distros that block system Python.',
-        detail: 'On a platform where pip refuses to write into the system Python (Arch, Debian 12+, Fedora 38+, Ubuntu 23.04+), the isolated venv LU already built there no longer dies at the first pip call, and the same fix keeps the Coding Agent\'s own terminal from picking up the same poisoned environment for every git, pip or python command typed into it.',
+        detail: 'On a platform where pip refuses to write into the system Python (Arch, Debian 12+, Fedora 38+, Ubuntu 23.04+), the isolated venv PNY already built there no longer dies at the first pip call, and the same fix keeps the Coding Agent\'s own terminal from picking up the same poisoned environment for every git, pip or python command typed into it.',
       },
       {
         title: 'ComfyUI installs now pick a Python version PyTorch supports.',
-        detail: 'Installing or repairing ComfyUI, LU now searches the interpreters already on your machine for one PyTorch actually ships wheels for, and uses that one automatically, with no picker in Settings. If none is found, it says so and tells you what to install before starting the roughly 2 GB PyTorch download, instead of that download running for minutes and then failing with pip\'s own generic error.',
+        detail: 'Installing or repairing ComfyUI, PNY now searches the interpreters already on your machine for one PyTorch actually ships wheels for, and uses that one automatically, with no picker in Settings. If none is found, it says so and tells you what to install before starting the roughly 2 GB PyTorch download, instead of that download running for minutes and then failing with pip\'s own generic error.',
       },
     ],
     // Auflage 3 (Bauer, 19.09.2026): dieselben 30 Zeilen wie zuvor, kein
@@ -2857,11 +2857,11 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           },
           {
             title: 'Linux: a ComfyUI install missing python3-venv now says so.',
-            detail: 'The install used to end with "venv creation failed:" and nothing after the colon, because Python prints its python3-venv hint on stdout, and LU only read stderr.',
+            detail: 'The install used to end with "venv creation failed:" and nothing after the colon, because Python prints its python3-venv hint on stdout, and PNY only read stderr.',
           },
           {
             title: 'The Models folders tab now opens faster on the first click.',
-            detail: 'The first click into the Models folders tab is faster, since it asks the running engine directly instead of falling back to a stale cache, and the onboarding VRAM hint asks LU\'s own probe first so it works before ComfyUI is installed.',
+            detail: 'The first click into the Models folders tab is faster, since it asks the running engine directly instead of falling back to a stale cache, and the onboarding VRAM hint asks PNY\'s own probe first so it works before ComfyUI is installed.',
           },
           {
             title: 'Settings now says when Ollama is reachable but switched off.',
@@ -2893,7 +2893,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           },
           {
             title: 'Update ComfyUI now asks first and refuses while ComfyUI is busy.',
-            detail: 'Update ComfyUI in Settings now shows a confirmation dialog before it starts. It stops LU\'s own running ComfyUI first if there is one, refuses while a ComfyUI this app did not start or one that is generating something holds the port, and puts the ComfyUI code back to the version it had before if you cancel partway through; Python packages already installed during that attempt are not undone.',
+            detail: 'Update ComfyUI in Settings now shows a confirmation dialog before it starts. It stops PNY\'s own running ComfyUI first if there is one, refuses while a ComfyUI this app did not start or one that is generating something holds the port, and puts the ComfyUI code back to the version it had before if you cancel partway through; Python packages already installed during that attempt are not undone.',
           },
         ],
       },
@@ -2995,7 +2995,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       'Known in this release: after you switch Cloud off, the LU Engine stays stopped until you press Use on your model under Models. One click, a few seconds.',
       'The top bar and the Create toolbar are back to the 2.6.7 layout after your feedback on Discord: every entry stays where it is, nothing scrolls, nothing is cut off.',
       'The context size menu in Chat opens upwards when there is no room below it, so 16K, 32K and the hint line are reachable again.',
-      'Linux: LU installed from the AUR package or unpacked by hand no longer downloads a Debian package and fails after the password prompt. It fetches the signed AppImage into your home folder, points the start menu entry at it and restarts; from then on updates install in place, without a password.',
+      'Linux: PNY installed from the AUR package or unpacked by hand no longer downloads a Debian package and fails after the password prompt. It fetches the signed AppImage into your home folder, points the start menu entry at it and restarts; from then on updates install in place, without a password.',
       'The Cloud teaser says how much VRAM your own GPU has when a model does not fit, and its button leads straight into signup and the Hosted checkout.',
     ],
     details: [
@@ -3010,7 +3010,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         title: 'Linux updates',
         items: [
           'The updater used to decide between AppImage, deb and rpm from a marker written into the binary at build time. A copy repackaged by the AUR or unpacked by hand carried the wrong marker, downloaded a .deb and ran dpkg through polkit, which asked for your password and then failed.',
-          'LU now asks pacman, dpkg and rpm who owns the running file. On an install none of them may overwrite, it downloads the AppImage from the release page, verifies its signature, places it under ~/.local/share/locally-uncensored, writes a start menu entry for it and relaunches. An AppImage in a folder you cannot write to takes the same route.',
+          'PNY now asks pacman, dpkg and rpm who owns the running file. On an install none of them may overwrite, it downloads the AppImage from the release page, verifies its signature, places it under ~/.local/share/pny-assistant, writes a start menu entry for it and relaunches. An AppImage in a folder you cannot write to takes the same route.',
           'Debian, Ubuntu and Fedora installs from our .deb and .rpm keep the normal package install, including the system password prompt.',
         ],
       },
@@ -3042,7 +3042,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Auto-compact is opt-in and off by default. Set a percentage under Settings, General, Generation, 80 for example, and the older turns are summarised once the context is that full, instead of being dropped without a word. Every automatic compaction announces itself in the transcript. On a thinking model the summary is written with thinking off, because with it on the whole budget went into the thinking channel and no summary came out at all.',
           'Background agents. In Agent and Code mode the agent can delegate a self-contained task to a sub-agent that works in the background while the main run goes on. The panel on the right lists the running agents, and when one finishes the main agent is woken and continues with the result, whether the chat runs on a cloud model or a local one. Delegating asks no question of its own: a sub-agent inherits the permissions of the run that started it, every tool call it makes still passes the same gate as the main run, and a read-only run stays read-only.',
           'A sub-agent that hits its step cap or is cancelled hands back what it gathered on the way, marked as raw material rather than an answer, and counts its failed lookups instead of quoting them. The caps for sub-agents have a section of their own under Settings, Agent, Sub-agents.',
-          'Local API. Settings, Local API starts an OpenAI-compatible server on your machine, port 8129 by default, that lists every local model from the LU Engine, Ollama and LM Studio under one address and streams the answers through, so any tool that talks to OpenAI can talk to your own machine. It listens on localhost unless you allow the LAN, always asks for a token, and the browser origins that may call it are an allow list that starts empty. A tool on that API can also ask which LU tools this machine has, behind the same token.',
+          'Local API. Settings, Local API starts an OpenAI-compatible server on your machine, port 8129 by default, that lists every local model from the LU Engine, Ollama and LM Studio under one address and streams the answers through, so any tool that talks to OpenAI can talk to your own machine. It listens on localhost unless you allow the LAN, always asks for a token, and the browser origins that may call it are an allow list that starts empty. A tool on that API can also ask which PNY tools this machine has, behind the same token.',
           'Ctrl+K opens a command palette over the actions the app already has: the views, the keyboard shortcuts, switching models, the side panel, and Quit once you search for it. Right-click menus follow one pattern across the app.',
           'First-run setup runs in a small window of its own, centred by the operating system, and the main window appears the moment setup is done.',
           'The side panel folds away. While it is closed your latest chats sit on the main screen, and they belong to the panel again the moment you open it. The collapsed panel is an icon rail with a way back rather than a gap, the chat column can be dragged wider, and a chat title is shown in full instead of cut at 30 characters.',
@@ -3053,7 +3053,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'The tabs at the top and the tool row in Create scroll instead of wrapping. The entry you picked sits in the middle, the ones beside it fade towards the edges, and a click slides your pick to the centre. On a narrow window the Create row used to break onto a second line and shove the stage below it down by 36 pixels. It stays one line now.',
           'A run on a local model waits for the card instead of fighting for it. Two local runs on one card swap memory back and forth and both end up slower than one, so a second local run queues and starts when the first is done. Cloud runs start at once.',
           '/review, /plan, /diff and the other read-only commands tell the model which inspection commands it may still run, git status, git log, git diff and the like, instead of claiming it has no shell at all, which left /review unable to find the changes it was asked to review.',
-          'LU starts MCP servers through npx and uvx only. The app window used to be allowed to launch node, python, deno, bun, docker and the package managers as well. Each of those takes a one line script (node -e, python -c) or hands out the whole disk (docker run -v /:/host), so any scripting bug anywhere in the window was code execution on your machine. If a server of yours is set to run one of them, LU names it and says what it can run instead.',
+          'PNY starts MCP servers through npx and uvx only. The app window used to be allowed to launch node, python, deno, bun, docker and the package managers as well. Each of those takes a one line script (node -e, python -c) or hands out the whole disk (docker run -v /:/host), so any scripting bug anywhere in the window was code execution on your machine. If a server of yours is set to run one of them, PNY names it and says what it can run instead.',
           'A server set to run through node, python or another launcher is named before the start, with the two launchers that work and the option of starting the server yourself and connecting by URL, and the message has a button that takes you to the entry.',
           'The Memory section reads its own Markdown export again. Since 2.5.9 the export wrote a comma between title and body while the import still looked for a dash, so an exported file came back with half a raw line as the title and the tags, source and date gone.',
           'German phrasing reaches the chat tools. Plain chat offers its tools only when it recognises what you asked for, and its German half misread two common cases. The filler word "mal", which turns up in most casual German sentences, was read as the command to paint, so ordinary questions were sent to image generation. And no German word for the internet was on any list, so a request like "schau im Netz nach" matched nothing and the model answered from memory instead of looking anything up. Both are fixed, along with two smaller gaps in the German verb lists.',
@@ -3066,7 +3066,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         title: 'Local',
         items: [
           'The built-in engine goes by LU Engine now. It is the same engine with the same models in the same folder; only the name in Settings, in the model list and in the messages changed.',
-          'An LU Engine model can be deleted from the Installed list. The rows had Bench and Details and no bin, and Details asked Ollama about a file Ollama had never seen, so a model LU downloaded could neither be removed nor found. Each row has a bin now, the confirmation names the file it removes, a split model goes as one, Details shows the file and its size, and the loaded model is taken out of the engine first. Reported in the Discord help chat.',
+          'An LU Engine model can be deleted from the Installed list. The rows had Bench and Details and no bin, and Details asked Ollama about a file Ollama had never seen, so a model PNY downloaded could neither be removed nor found. Each row has a bin now, the confirmation names the file it removes, a split model goes as one, Details shows the file and its size, and the loaded model is taken out of the engine first. Reported in the Discord help chat.',
           'The LU Engine moves to a free port when 8127 is taken or reserved by the system, and after a start that fails it retries once instead of giving up until the next restart. The next start begins at 8127 again rather than staying on the port it had to move to. Windows port reservations are marked as researched rather than proven, because no such reservation could be staged here.',
           'A chat model you downloaded stays visible as Installed even while the engine is not running, and its tile has a Use button that starts the engine and loads that model, rather than leaving you with a file you cannot reach. The model you just downloaded also becomes the active chat model, so the first message goes to it instead of swapping the engine back to the previous one, and the engine starts on it once rather than twice.',
           'A running LM Studio stays in the model picker after the chat has moved to the LU Engine. Its models keep their own heading in the list, and picking one hands the local slot back to LM Studio, with a line that says so. The way back is one click, the same as the way out.',
@@ -3080,22 +3080,22 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'On the Mac, picking a model folder under Desktop, Documents or Downloads says up front that macOS will ask once for access to it, instead of letting that dialog arrive out of nowhere on the first scan.',
           'The ComfyUI installer checks that the environment it just built can import ComfyUI, installs what is missing, and names a missing Visual C++ runtime instead of ending in a silent crash.',
           'Repair environment runs the same check with a time limit and a Cancel button that stops it, and the trainer setup stopped blaming the network for failures that had nothing to do with the network.',
-          'Character Studio sets itself up on a machine whose Python is too new. The trainer needs Python 3.10 to 3.12, and LU built its environment from whatever Python was newest, so a machine with 3.14 failed at the last step on every update since August. The setup now picks a Python from that range by itself, installs 3.12 on Windows if there is none, and rebuilds an environment that came from the wrong one. The failure text under the button also stopped being cut after one line. Reported in Discord ticket 0004.',
-          'The local trainer no longer hands out instructions. On the way from Set up trainer to a finished character every dead end fixes itself or names its cause: the trainer source comes as an archive and needs no git on the machine, the drive is checked for room before the first byte, a download that breaks off is retried twice, a missing Windows runtime library for PyTorch is installed by LU through winget instead of a link to microsoft.com, the setup proves that PyTorch loads before it calls the environment ready, a card with less than 12 GB hears that before ten minutes of caching, the local chat model is paused for the run and comes back afterwards instead of squatting the memory the recipe needs, and a run that still runs out of memory on the card says what to close. The step counter moves with every training step instead of once per epoch, the base-file download keeps showing its progress when you leave the tab and come back, winget output stays out of the note under the button, and a Stop pressed in the first seconds of a run, while the card is still being freed or the environment checked, now stops the run instead of hiding it: the chat model only comes back once the trainer is really gone.',
-          'A ComfyUI that will not start names the cause. A missing Visual C++ runtime, or a graphics driver older than the PyTorch that was installed, used to arrive as "the Python environment looks broken" next to a Repair button, and neither of those lives in the folder Repair rebuilds. The message now says which of the two it is, and LU no longer starts a repair that cannot fix it.',
-          'AMD on Windows is read from the HIP SDK itself. The only ROCm probe ran rocm-smi, which the Windows SDK does not ship, so an installed ROCm went unseen. LU reads HIP_PATH and hipinfo now and names the card architecture, and an image run that fails names that architecture and get_arch_list instead of a HIP traceback. This is marked as researched rather than proven, because there is no RDNA4 card here.',
+          'Character Studio sets itself up on a machine whose Python is too new. The trainer needs Python 3.10 to 3.12, and PNY built its environment from whatever Python was newest, so a machine with 3.14 failed at the last step on every update since August. The setup now picks a Python from that range by itself, installs 3.12 on Windows if there is none, and rebuilds an environment that came from the wrong one. The failure text under the button also stopped being cut after one line. Reported in Discord ticket 0004.',
+          'The local trainer no longer hands out instructions. On the way from Set up trainer to a finished character every dead end fixes itself or names its cause: the trainer source comes as an archive and needs no git on the machine, the drive is checked for room before the first byte, a download that breaks off is retried twice, a missing Windows runtime library for PyTorch is installed by PNY through winget instead of a link to microsoft.com, the setup proves that PyTorch loads before it calls the environment ready, a card with less than 12 GB hears that before ten minutes of caching, the local chat model is paused for the run and comes back afterwards instead of squatting the memory the recipe needs, and a run that still runs out of memory on the card says what to close. The step counter moves with every training step instead of once per epoch, the base-file download keeps showing its progress when you leave the tab and come back, winget output stays out of the note under the button, and a Stop pressed in the first seconds of a run, while the card is still being freed or the environment checked, now stops the run instead of hiding it: the chat model only comes back once the trainer is really gone.',
+          'A ComfyUI that will not start names the cause. A missing Visual C++ runtime, or a graphics driver older than the PyTorch that was installed, used to arrive as "the Python environment looks broken" next to a Repair button, and neither of those lives in the folder Repair rebuilds. The message now says which of the two it is, and PNY no longer starts a repair that cannot fix it.',
+          'AMD on Windows is read from the HIP SDK itself. The only ROCm probe ran rocm-smi, which the Windows SDK does not ship, so an installed ROCm went unseen. PNY reads HIP_PATH and hipinfo now and names the card architecture, and an image run that fails names that architecture and get_arch_list instead of a HIP traceback. This is marked as researched rather than proven, because there is no RDNA4 card here.',
           'The Model Manager stopped putting system RAM in the GPU field. ComfyUI reports system memory on a CPU device in a field called vram_total, so a machine with 64 GB of RAM read as if it had 62 GB of video memory.',
-          'AMD cards on Linux report their memory size without ROCm installed. LU read AMD memory only through rocm-smi, which comes with the ROCm developer packages rather than with the driver, so the card was found and its size was not. The size comes from the kernel now. An integrated AMD chip is deliberately left out, because the number it reports there is the fixed carve-out rather than what it can actually use. This reading has now been measured on a rented AMD Instinct card, where the kernel number and the number ComfyUI reports for itself are the same number.',
-          'An AMD compute card shows up at all now, and it shows up with its name. A card built without a display output reports itself to the system as a processing accelerator rather than as graphics, and LU accepted only the three graphics classes, so an AMD Instinct was missing from the hardware list entirely. rocm-smi also names its columns differently from one version to the next, so the card that was found came out as "AMD GPU" and its gfx target was thrown away, although rocm-smi prints it in a column of its own. Measured on a rented AMD Instinct MI325X: the card is listed with its name, its gfx target and 255.7 GiB, PyTorch installs from the ROCm channel LU picks, and Create rendered an image, a video, a song, a 4x upscale and a cutout on it.',
+          'AMD cards on Linux report their memory size without ROCm installed. PNY read AMD memory only through rocm-smi, which comes with the ROCm developer packages rather than with the driver, so the card was found and its size was not. The size comes from the kernel now. An integrated AMD chip is deliberately left out, because the number it reports there is the fixed carve-out rather than what it can actually use. This reading has now been measured on a rented AMD Instinct card, where the kernel number and the number ComfyUI reports for itself are the same number.',
+          'An AMD compute card shows up at all now, and it shows up with its name. A card built without a display output reports itself to the system as a processing accelerator rather than as graphics, and PNY accepted only the three graphics classes, so an AMD Instinct was missing from the hardware list entirely. rocm-smi also names its columns differently from one version to the next, so the card that was found came out as "AMD GPU" and its gfx target was thrown away, although rocm-smi prints it in a column of its own. Measured on a rented AMD Instinct MI325X: the card is listed with its name, its gfx target and 255.7 GiB, PyTorch installs from the ROCm channel PNY picks, and Create rendered an image, a video, a song, a 4x upscale and a cutout on it.',
           'When ComfyUI does fall back to the processor, the reason it names is the real one. The only line in the output panel read "No NVIDIA driver detected", which is the wrong hardware to name in front of someone holding an AMD card: what actually decided it was the PyTorch inside that ComfyUI environment reporting no usable card. The line says that now, it says something different when the check did not answer at all, and it names the switch when you chose Force CPU yourself.',
           'The Linux packages ask for the libraries the LU Engine links against. The deb and the rpm named the desktop libraries but not libvulkan1 and libgomp1, so on a machine without them the install went through, the engine died in the loader, and the message blamed your graphics card. The missing library is named now, together with the command that installs it. The AppImage needs the Vulkan loader (libvulkan1) from your system as well, because an AppImage cannot carry that one itself.',
-          'On the Mac, LU stopped searching your whole home folder for a ComfyUI it never runs there. That search touched the Desktop and Music folders, so macOS asked for access to Apple Music and to the Desktop at first launch, and the window sat on LOADING while the search ran. On Windows and Linux the same search moved off the main thread, so a slow disk no longer freezes the window.',
+          'On the Mac, PNY stopped searching your whole home folder for a ComfyUI it never runs there. That search touched the Desktop and Music folders, so macOS asked for access to Apple Music and to the Desktop at first launch, and the window sat on LOADING while the search ran. On Windows and Linux the same search moved off the main thread, so a slow disk no longer freezes the window.',
           'Settings shows the port the LU Engine actually runs on, and the Model Storage folder says when it could not be read or was too big to scan. A ComfyUI install or repair can be cancelled from Settings, and it keeps showing its progress while you look at other settings.',
           'Error messages from Windows arrive in English, and a ComfyUI requirements.txt that cannot be used is named instead of silently skipped.',
-          'Every Python step LU starts now runs with UTF-8 output. One step out of eight did before, so on a Windows account whose name falls outside the English alphabet, a single character in a path could end an install or a probe partway through.',
+          'Every Python step PNY starts now runs with UTF-8 output. One step out of eight did before, so on a Windows account whose name falls outside the English alphabet, a single character in a path could end an install or a probe partway through.',
           'The Coding Agent\'s working directory can be removed again. There is a Remove button beside the folder picker and one in the header, both are locked while a run is going, and picking a different folder moves the current chat over to it.',
           'The prompt history in Create can be cleared. Every entry has its own remove button, and Clear all at the top of the list wipes the lot after a second click.',
-          'Character training no longer stops at the first step on a Windows machine with more than one GPU. torch asked for libuv, which the Windows wheels do not carry, and the run died with "use_libuv was requested but PyTorch was build without libuv support". LU now sets USE_LIBUV=0 for every trainer process on Windows. Reported in GitHub #121; nobody here has two GPUs, so this is the documented torch workaround rather than a measured fix.',
+          'Character training no longer stops at the first step on a Windows machine with more than one GPU. torch asked for libuv, which the Windows wheels do not carry, and the run died with "use_libuv was requested but PyTorch was build without libuv support". PNY now sets USE_LIBUV=0 for every trainer process on Windows. Reported in GitHub #121; nobody here has two GPUs, so this is the documented torch workaround rather than a measured fix.',
           'Clicking into the message field no longer draws a thick violet ring around the text line; the soft border around the whole box in Cloud mode stays. The Agent, context, memory and export row lines up with the box, the transcript may reach past it on both sides, the Code landing sits in the middle of the screen, and the Quality and Aspect row in Create is centred over the box.',
         ],
       },
@@ -3155,7 +3155,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Windows with an RDNA3, RDNA3.5 or RDNA4 card is pointed at AMD\'s own ROCm wheel channel instead of processor wheels and the frozen DirectML build. The channel is AMD\'s published one and is marked as researched rather than proven, because we have no such card here. On Linux, AMD cards the wheels do not cover stay on the processor build honestly: they used to pass detection, report a working device and then crash on the first kernel, so the trainer refuses on them with a reason instead of starting a run that cannot finish.',
           'An AMD card on Linux gets ROCm wheels of PyTorch, newest channel first with fallbacks, shared by the trainer and ComfyUI. On Windows the message says what works there instead of offering a channel that does not exist.',
           'Cards from Turing up use the cu130 channel with cu126 as fallback, and the channel is checked live before it is chosen.',
-          'The Linux .deb ships its engine as lu-llama-server, so it stops conflicting with Debian\'s llama.cpp-tools over a file name. The Windows installer cleans up the old name from earlier versions.',
+          'The Linux .deb ships its engine as pny-llama-server, so it stops conflicting with Debian\'s llama.cpp-tools over a file name. The Windows installer cleans up the old name from earlier versions.',
           'Closing the window gives the video memory back. The cross hides the app by design, but the engine sat there holding its model, and after a short grace period it now unloads the same way it does on a cloud switch and comes back on its own when you use it again. On Windows the engine also dies with the app: a crash used to leave it behind holding several gigabytes of video memory and leaked a handle on every restart, and a crash now leaves a witness file too.',
           'Error messages are English on a non English system. Windows writes its error text in the system language and we were passing it through, so a German or French machine showed a half translated failure in an English app. The number stays, the text is ours.',
           'The model size check stopped following file names it was handed. A name shaped like an absolute path made the check look at that file and answer whether it exists and how large it is, so a hostile or intercepted ComfyUI had an existence and size oracle for arbitrary paths on your machine. Names run through the same filter the delete path uses now, a rejected name gets the ordinary not found answer, and nested names like sdxl/pony.safetensors keep working.',

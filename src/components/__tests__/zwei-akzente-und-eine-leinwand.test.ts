@@ -3,7 +3,7 @@
  *
  * ── D-T05: der Audit hatte recht in der Beobachtung und unrecht im Schluss ──
  *
- * Beobachtung, am 01.09.2026 nachgezaehlt: `--color-lu-accent` ist #a094f8,
+ * Beobachtung, am 01.09.2026 nachgezaehlt: `--color-pny-accent` ist #a094f8,
  * #7c3aed stand an 20 Stellen in drei Dateien als Literal, und das
  * Brand-Kit-Violett #8b5cf6 kommt in `src/` 0x vor. Der naheliegende
  * Schluss — auf EINEN Hex zusammenfallen — ist nachgerechnet falsch.
@@ -24,11 +24,11 @@
  *
  *     #141414  9 Fundstellen  kein Token   ← die meistbenutzte Flaeche
  *     #1e1e1e  5 Fundstellen  kein Token
- *     --color-lu-base   #202020  2 Fundstellen (zwei Modale)
- *     --color-lu-raised #2d2d2d  0 Fundstellen — im Fenster als LEERE
+ *     --color-pny-base   #202020  2 Fundstellen (zwei Modale)
+ *     --color-pny-raised #2d2d2d  0 Fundstellen — im Fenster als LEERE
  *                                Variable gemessen
  *
- * Ein Token dazu (`--color-lu-canvas`), und die Migration betrifft
+ * Ein Token dazu (`--color-pny-canvas`), und die Migration betrifft
  * ausschliesslich die DUNKLE Seite: das helle Gegenstueck jeder Call-Site
  * bleibt Zeichen fuer Zeichen stehen, der Tausch ist damit in beiden Modi
  * folgenlos.
@@ -69,10 +69,10 @@ function token(name: string): string {
 // ── D-T05 ──────────────────────────────────────────────────────────────
 
 describe('der Cloud-Akzent ist eine Rolle, keine zweite Marke', () => {
-  const CLOUD = token('lu-cloud')
-  const LIFT = token('lu-cloud-lift')
-  const HAUS = token('lu-accent')
-  const KANTE = token('lu-accent-edge')
+  const CLOUD = token('pny-cloud')
+  const LIFT = token('pny-cloud-lift')
+  const HAUS = token('pny-accent')
+  const KANTE = token('pny-accent-edge')
   const BRANDKIT = '#8b5cf6'
 
   /** Die sechs Textstellen der Cloud, mit ihren echten Deckungen. */
@@ -120,9 +120,9 @@ describe('der Cloud-Akzent ist eine Rolle, keine zweite Marke', () => {
   })
 
   it('und die Tokens werden wirklich aufgerufen', () => {
-    expect((ALL.match(/(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring)-lu-cloud(?![\w-])/g) ?? []).length)
+    expect((ALL.match(/(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring)-pny-cloud(?![\w-])/g) ?? []).length)
       .toBeGreaterThanOrEqual(10)
-    expect(ALL).toContain('dark:text-lu-cloud-lift')
+    expect(ALL).toContain('dark:text-pny-cloud-lift')
   })
 
   it('auch der HAUS-Akzent steht nirgends mehr als Zahl', () => {
@@ -139,7 +139,7 @@ describe('der Cloud-Akzent ist eine Rolle, keine zweite Marke', () => {
     }
     expect(orte).toEqual([])
     // Und die Tokens gibt es wirklich, sie sind nicht mitgeloescht worden.
-    for (const t of ['lu-accent', 'lu-accent-hover', 'lu-accent-edge']) {
+    for (const t of ['pny-accent', 'pny-accent-hover', 'pny-accent-edge']) {
       expect(CSS_CODE, `--color-${t} fehlt`).toMatch(new RegExp(`--color-${t}:`))
     }
   })
@@ -155,8 +155,8 @@ describe('der Cloud-Akzent ist eine Rolle, keine zweite Marke', () => {
 // ── D-T06 ──────────────────────────────────────────────────────────────
 
 describe('die Leinwand hat einen Namen bekommen', () => {
-  it('--color-lu-canvas ist genau der Wert, der vorher als Literal dastand', () => {
-    expect(token('lu-canvas')).toBe('#141414')
+  it('--color-pny-canvas ist genau der Wert, der vorher als Literal dastand', () => {
+    expect(token('pny-canvas')).toBe('#141414')
   })
 
   it('die sechs erreichbaren Call-Sites nehmen das Token', () => {
@@ -168,23 +168,23 @@ describe('die Leinwand hat einen Namen bekommen', () => {
     ]
     for (const f of erwartet) {
       const src = quelltext(DATEIEN, f)
-      expect(src, `${f} nimmt das Token nicht`).toContain('dark:bg-lu-canvas')
+      expect(src, `${f} nimmt das Token nicht`).toContain('dark:bg-pny-canvas')
       expect(src, `${f} hat noch ein Literal`).not.toContain('dark:bg-[#141414]')
     }
     // Titlebar zeichnet zwei Varianten desselben Balkens.
     const tb = quelltext(DATEIEN, 'components/layout/Titlebar.tsx')
-    expect((tb.match(/dark:bg-lu-canvas/g) ?? []).length).toBe(2)
+    expect((tb.match(/dark:bg-pny-canvas/g) ?? []).length).toBe(2)
   })
 
   it('das Kontextmenue ist aus dieser Liste RAUS — und zwar nach oben', () => {
-    // Es stand hier als sechste Call-Site von `--color-lu-canvas`. Das war
+    // Es stand hier als sechste Call-Site von `--color-pny-canvas`. Das war
     // die richtige Antwort auf „welches Literal?" und die falsche auf
     // „welche Rolle?": ein Menue, das ueber der Leinwand schwebt, in der
     // FARBE der Leinwand liest sich nicht als schwebend. Seit D-T09 traegt
     // es dasselbe Rezept wie die uebrigen neun Schwebeblaetter der App.
     const cm = quelltext(DATEIEN, 'components/ui/ContextMenu.tsx')
-    expect(cm).toContain('lu-elevated')
-    expect(cm).not.toContain('dark:bg-lu-canvas')
+    expect(cm).toContain('pny-elevated')
+    expect(cm).not.toContain('dark:bg-pny-canvas')
     expect(cm).not.toContain('dark:bg-[#141414]')
   })
 
@@ -192,7 +192,7 @@ describe('die Leinwand hat einen Namen bekommen', () => {
     // DAS ist der Grund, warum der Tausch keine Farbe bewegt: die dunkle
     // Seite wechselt die Schreibweise, die helle bleibt unangetastet.
     for (const [, src] of DATEIEN) {
-      for (const m of src.matchAll(/[\w-/[\].]*\bdark:bg-lu-canvas\b/g)) {
+      for (const m of src.matchAll(/[\w-/[\].]*\bdark:bg-pny-canvas\b/g)) {
         const zeile = src.split('\n').find((z) => z.includes(m[0])) ?? ''
         expect(zeile, `ohne Hell-Gegenstueck: ${zeile.trim().slice(0, 90)}`)
           .toMatch(/(?<![\w-:])bg-(white|gray-200)(?![\w-])/)
@@ -225,7 +225,7 @@ describe('die Leinwand hat einen Namen bekommen', () => {
     //                 #17171c #1a1a1a #1b1b1b #1e1e1e #1f1f1f #202020
     //                 #232323 #262626 #363636
     //   nachher  11   die vier Schwebeblatt-Flaechen #161719 #17171c
-    //                 #1f1f1f #262626 sind weg (siehe .lu-elevated)
+    //                 #1f1f1f #262626 sind weg (siehe .pny-elevated)
     const grau = new Map<string, string[]>()
     for (const [name, src] of DATEIEN) {
       for (const m of nurCode(src).matchAll(/#[0-9a-fA-F]{6}\b/g)) {
@@ -252,56 +252,56 @@ describe('die Leinwand hat einen Namen bekommen', () => {
   })
 
   it('es gibt bewusst KEINE gespiegelte Hell-Leiter', () => {
-    // Der Vorschlag lautete, `--color-lu-*` im `.light`-Block zu spiegeln.
+    // Der Vorschlag lautete, `--color-pny-*` im `.light`-Block zu spiegeln.
     // Nachgezaehlt zerfaellt #141414 im Hellmodus in zwei Rollen — die
     // Fundstellen tragen `bg-gray-200` ODER `bg-white` als Gegenstueck —,
     // eine Spiegelung muesste also eine der beiden falsch faerben.
     const gegenstuecke = new Set<string>()
     for (const [, src] of DATEIEN) {
       for (const zeile of src.split('\n')) {
-        if (!zeile.includes('dark:bg-lu-canvas')) continue
+        if (!zeile.includes('dark:bg-pny-canvas')) continue
         const m = zeile.match(/(?<![\w-:])bg-(white|gray-200)(?![\w-])/)
         if (m) gegenstuecke.add(m[1])
       }
     }
     expect([...gegenstuecke].sort()).toEqual(['gray-200', 'white'])
-    expect(CSS_CODE).not.toMatch(/\.light\s*\{[^}]*--color-lu-(canvas|base|panel|raised|overlay)/)
+    expect(CSS_CODE).not.toMatch(/\.light\s*\{[^}]*--color-pny-(canvas|base|panel|raised|overlay)/)
   })
 
   it('das tote Token ist WEG, nicht als tot beschriftet', () => {
     // Vorfassung: „es steht jetzt dran, dass es tot ist" — geprueft wurde,
-    // dass die Zeile `--color-lu-raised: #2d2d2d;` den Vermerk `0 Call-Sites`
+    // dass die Zeile `--color-pny-raised: #2d2d2d;` den Vermerk `0 Call-Sites`
     // traegt. Das war die halbe Antwort. Ein Farbtoken ohne Aufrufer gibt
     // Tailwind gar nicht erst aus (im Fenster als LEERE Variable gemessen):
-    // wer `bg-lu-raised` schreibt, bekommt keine Farbe UND keinen Fehler.
+    // wer `bg-pny-raised` schreibt, bekommt keine Farbe UND keinen Fehler.
     // Eine Stufe, die beim ersten Gebrauch still danebengreift, gehoert
     // nicht beschriftet, sondern geloescht.
-    expect(CSS_CODE).not.toContain('--color-lu-raised')
+    expect(CSS_CODE).not.toContain('--color-pny-raised')
     expect(CSS_CODE).not.toContain('#2d2d2d')
-    expect(ALL).not.toMatch(/(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring)-lu-raised(?![\w-])/)
+    expect(ALL).not.toMatch(/(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring)-pny-raised(?![\w-])/)
   })
 
   it('die Leiter geht in BEIDE Richtungen auf: jede Stufe hat einen Aufrufer', () => {
     // Das ist die Sperrklinke hinter der Loeschung. Sie faellt, wenn jemand
     // eine sechste Stufe erfindet, ohne sie zu benutzen — und ebenso, wenn
-    // jemand `bg-lu-irgendwas` schreibt, das es nicht gibt.
-    const stufen = [...CSS_CODE.matchAll(/--color-lu-(canvas|base|panel|raised|overlay|pane|sheet):/g)]
+    // jemand `bg-pny-irgendwas` schreibt, das es nicht gibt.
+    const stufen = [...CSS_CODE.matchAll(/--color-pny-(canvas|base|panel|raised|overlay|pane|sheet):/g)]
       .map((m) => m[1])
       .sort()
     expect(stufen, 'die Flaechenleiter hat sich veraendert').toEqual(['base', 'canvas', 'overlay', 'panel', 'sheet'])
 
     for (const stufe of stufen) {
-      const direkt = new RegExp(`(?<![\\w-])(?:[a-z-]+:)*(?:bg|text|border|ring)-lu-${stufe}(?![\\w-])`)
-      const ueberRezept = new RegExp(`var\\(--color-lu-${stufe}\\)`)
+      const direkt = new RegExp(`(?<![\\w-])(?:[a-z-]+:)*(?:bg|text|border|ring)-pny-${stufe}(?![\\w-])`)
+      const ueberRezept = new RegExp(`var\\(--color-pny-${stufe}\\)`)
       const genutzt = direkt.test(ALL) || ueberRezept.test(CSS_CODE)
-      expect(genutzt, `--color-lu-${stufe} hat keinen einzigen Aufrufer`).toBe(true)
+      expect(genutzt, `--color-pny-${stufe} hat keinen einzigen Aufrufer`).toBe(true)
     }
 
     // Und umgekehrt: keine Call-Site auf einer Stufe, die es nicht gibt.
     const erfunden = new Set<string>()
     for (const [, src] of DATEIEN) {
-      for (const m of src.matchAll(/(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring)-lu-([a-z]+)(?![\w-])/g)) {
-        // `lu-cloud`/`lu-accent`/`lu-on` sind Akzente, keine Flaechenstufen.
+      for (const m of src.matchAll(/(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring)-pny-([a-z]+)(?![\w-])/g)) {
+        // `pny-cloud`/`pny-accent`/`pny-on` sind Akzente, keine Flaechenstufen.
         if (['cloud', 'accent', 'on', 'control', 'primary', 'elevated'].includes(m[1])) continue
         if (!stufen.includes(m[1])) erfunden.add(m[1])
       }

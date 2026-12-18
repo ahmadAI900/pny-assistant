@@ -140,7 +140,7 @@ describe('8. Chat composer', () => {
     useChatStore.setState({ activeConversationId: 'a' })
     render(<ChatInput onSend={() => {}} onStop={() => {}} isGenerating={false} modelReady={() => true} />)
     const box = screen.getByRole('textbox', { name: 'Message' }) as HTMLTextAreaElement
-    expect(box.hasAttribute('data-lu-composer')).toBe(true)
+    expect(box.hasAttribute('data-pny-composer')).toBe(true)
     expect(box.placeholder).toBeTruthy()
   })
 })

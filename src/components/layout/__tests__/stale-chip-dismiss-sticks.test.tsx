@@ -2,16 +2,16 @@
  * @vitest-environment jsdom
  *
  * Posten 3, bau/review-lanes.md "Runde 3 der Pruefung": DIE-301-LISTE.md
- * nennt lu-300-desktop's `1f19b7b8` ("fix(chat): dismissing the stale-model
+ * nennt pny-300-desktop's `1f19b7b8` ("fix(chat): dismissing the stale-model
  * chip actually dismisses it") als nirgends sonst vorhanden. Geprueft:
  *
- *   git -C ~/Desktop/LU/lu-300-desktop branch -a --contains 1f19b7b8
+ *   git -C ~/Desktop/PNY/pny-300-desktop branch -a --contains 1f19b7b8
  *     -> nur qa/sweep und remotes/origin/qa/sweep, NICHT main/master.
- *   git -C ~/Desktop/LU/lu-300-desktop cat-file -t 1f19b7b8 -> commit
+ *   git -C ~/Desktop/PNY/pny-300-desktop cat-file -t 1f19b7b8 -> commit
  *     (das Objekt existiert und ist erreichbar, aber nur von einem
  *     Nebenzweig eines ANDEREN Repos als diesem hier).
  *
- * lu-300-desktop und dieses Repo (the web app) sind zwei getrennte Repos ohne
+ * pny-300-desktop und dieses Repo (the web app) sind zwei getrennte Repos ohne
  * gemeinsame Historie, ein `git cherry-pick` laeuft hier ins Leere. Der
  * Quelltext von Header.tsx ist seither auch strukturell auseinandergelaufen
  * (`syncStaleToStore`, `checkModelCapability`-Refresh-Pfad gibt es dort

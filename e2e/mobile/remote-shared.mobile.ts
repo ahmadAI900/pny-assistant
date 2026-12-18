@@ -11,7 +11,7 @@
  * connection and reconnecting by itself, the outbox across a lost
  * connection and a restart of the app, the sheet "Running on your computer".
  *
- *   LU_E2E_PORT=5293 LU_E2E_ONLY=remote-shared npx playwright test --project=mobile
+ *   PNY_E2E_PORT=5293 PNY_E2E_ONLY=remote-shared npx playwright test --project=mobile
  */
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 import { startFakeDesktop, type FakeDesktop } from '../../src/mobile/remote/__tests__/fakeDesktop'
@@ -200,7 +200,7 @@ test.describe('Remote desktop with shared chats', () => {
     fakeDesktopTypes(desk.chats!, trip, 'typed on the desk')
     await expect(page.locator('[data-testid="m-remote-shared-question"][data-m-from="desktop"]', { hasText: 'typed on the desk' })).toBeVisible()
 
-    // Loaded again (LU closed and opened): the tool line is still there, from the history of the computer.
+    // Loaded again (PNY closed and opened): the tool line is still there, from the history of the computer.
     await page.reload()
     await page.getByTestId('m-app').waitFor()
     await toRemoteHome(page)
@@ -259,7 +259,7 @@ test.describe('Remote desktop with shared chats', () => {
     await page.getByTestId('m-remote-shared-input').fill('refactor the parser')
     await page.getByTestId('m-remote-shared-send').tap()
     await expect(page.getByTestId('m-remote-shared-live')).toBeVisible()
-    expect(desk.chats!.posts[0]).toMatchObject({ content: 'refactor the parser', model: 'lu-engine::Qwen3.5-9B-Q4_K_M' })
+    expect(desk.chats!.posts[0]).toMatchObject({ content: 'refactor the parser', model: 'pny-engine::Qwen3.5-9B-Q4_K_M' })
     await page.getByTestId('m-remote-shared-tasks').tap()
     const task = page.getByTestId('m-remote-task')
     await expect(task).toHaveCount(1)
@@ -289,7 +289,7 @@ test.describe('Remote desktop with shared chats', () => {
 
   test('Benachrichtigungen: once after pairing "Get notified when your computer is done?", Allow asks the system; not again', async ({ page, context }) => {
     await page.addInitScript(() => {
-      // An Android phone: only there (and on an iPhone) LU talks to its native layer.
+      // An Android phone: only there (and on an iPhone) PNY talks to its native layer.
       Object.defineProperty(navigator, 'userAgent', { get: () => 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36', configurable: true })
       ;(window as unknown as { __e2eNotify: unknown }).__e2eNotify = { granted: false, needed: true, asked: false, systemSays: true, asks: 0, settings: 0 }
     })
@@ -324,7 +324,7 @@ test.describe('Remote desktop with shared chats', () => {
     await page.addInitScript(() => {
       // Not now at the sheet before: the switch is the way to ask later.
       Object.defineProperty(navigator, 'userAgent', { get: () => 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36', configurable: true })
-      localStorage.setItem('lu-remote-notices-offered', '1')
+      localStorage.setItem('pny-remote-notices-offered', '1')
       ;(window as unknown as { __e2eNotify: unknown }).__e2eNotify = { granted: false, needed: true, asked: false, systemSays: false, asks: 0, settings: 0 }
     })
     await phone(context, desk)
@@ -337,7 +337,7 @@ test.describe('Remote desktop with shared chats', () => {
       })
     await toSettings()
     const sw = page.getByTestId('m-settings-remote-notices')
-    // On in LU, but the phone does not show them yet: the switch says so.
+    // On in PNY, but the phone does not show them yet: the switch says so.
     await expect(sw).toHaveAttribute('aria-checked', 'false')
     await expect(page.getByTestId('m-settings-remote-notices-denied')).toHaveCount(0)
     await sw.tap()
@@ -349,7 +349,7 @@ test.describe('Remote desktop with shared chats', () => {
     await expect.poll(() => page.evaluate(() => (window as unknown as { __e2eNotify: { settings: number } }).__e2eNotify.settings)).toBe(1)
     expect(await measureLayout(page)).toEqual({ overflow: [], small: [], pageScrolls: false })
     await page.screenshot({ path: test.info().outputPath('a17-notify-denied.png') })
-    // Allowed in the settings of the phone, back in LU: the switch is on.
+    // Allowed in the settings of the phone, back in PNY: the switch is on.
     await page.evaluate(() => {
       const n = (window as unknown as { __e2eNotify: { granted: boolean } }).__e2eNotify
       n.granted = true
@@ -366,16 +366,16 @@ test.describe('Remote desktop with shared chats', () => {
     await pair(page, desk)
     const line = page.getByTestId('m-remote-screen').getByTestId('m-remote-line')
     await expect(line.getByTestId('m-remote-line-text')).toHaveText('Connected over the internet')
-    await expect(line.getByTestId('m-remote-line-lan-blocked')).toHaveText('Wi-Fi is blocked on your computer, see LU there')
+    await expect(line.getByTestId('m-remote-line-lan-blocked')).toHaveText('Wi-Fi is blocked on your computer, see PNY there')
     expect(await measureLayout(page)).toEqual({ overflow: [], small: [], pageScrolls: false })
     await page.screenshot({ path: test.info().outputPath('a17-lan-blocked.png') })
   })
 
   test('Feinschliff: a very long model label is cut in the chip with an ellipsis, the list shows it whole', async ({ page, context }) => {
     const long = 'Qwen3.5 35B A3B Instruct Abliterated Heretic Uncensored Q4_K_M with a very long name (LU Engine)'
-    desk.chats!.chatModels = { models: [{ name: 'lu-engine::long', label: long }], default: 'lu-engine::long' }
+    desk.chats!.chatModels = { models: [{ name: 'pny-engine::long', label: long }], default: 'pny-engine::long' }
     const chat = addFakeChat(desk.chats!, { title: 'Long model' })
-    chat.model = 'lu-engine::long'
+    chat.model = 'pny-engine::long'
     await page.setViewportSize({ width: 320, height: 568 })
     await phone(context, desk)
     await pair(page, desk)
@@ -404,12 +404,12 @@ test.describe('Remote desktop with shared chats', () => {
     await page.getByTestId('m-remote-shared-model-1').tap()
     await expect(page.getByTestId('m-remote-shared-model')).toContainText('Qwen3.5 9B (LU Engine)')
 
-    desk.chats!.errorNext = 'The window of LU did not take the message in time.'
+    desk.chats!.errorNext = 'The window of PNY did not take the message in time.'
     await page.getByTestId('m-remote-shared-input').fill('are you there?')
     await page.getByTestId('m-remote-shared-send').tap()
     const card = page.getByTestId('m-remote-shared-turn-error')
-    await expect(card).toContainText('The window of LU did not take the message in time.')
-    expect(desk.chats!.posts[0]).toMatchObject({ content: 'are you there?', model: 'lu-engine::Qwen3.5-9B-Q4_K_M' })
+    await expect(card).toContainText('The window of PNY did not take the message in time.')
+    expect(desk.chats!.posts[0]).toMatchObject({ content: 'are you there?', model: 'pny-engine::Qwen3.5-9B-Q4_K_M' })
     await page.screenshot({ path: test.info().outputPath('a17-turn-error.png') })
 
     desk.chats!.waitNext = 1_500
@@ -427,8 +427,8 @@ test.describe('Remote desktop with shared chats', () => {
     const chat = addFakeChat(desk.chats!, { title: 'Read this' })
     await phone(context, desk)
     await pair(page, desk)
-    // The link behind "Answer ready" (lu://remote/notice?chat=...), as the native layer hands it in.
-    await page.evaluate((url) => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url } })), `lu://remote/notice?chat=${chat.id}`)
+    // The link behind "Answer ready" (pny://remote/notice?chat=...), as the native layer hands it in.
+    await page.evaluate((url) => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url } })), `pny://remote/notice?chat=${chat.id}`)
     await expect(page.getByTestId('m-remote-shared-composer')).toBeVisible()
     const chooser = page.waitForEvent('filechooser')
     await page.getByTestId('m-remote-shared-attach').tap()
@@ -453,7 +453,7 @@ test.describe('Remote desktop with shared chats', () => {
     await expect(page.getByTestId('m-remote-shared-screen').getByTestId('m-remote-line')).toHaveAttribute('data-state', /reconnecting|unreachable/, { timeout: 30_000 })
     await page.screenshot({ path: test.info().outputPath('a17-waiting.png') })
 
-    // LU is closed and opened again, still without the computer.
+    // PNY is closed and opened again, still without the computer.
     await page.reload()
     await page.getByTestId('m-app').waitFor()
     await toRemoteHome(page)

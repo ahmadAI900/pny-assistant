@@ -42,7 +42,7 @@ const chat = (by: string): Conversation => ({
   ],
   model: by,
   systemPrompt: '',
-  mode: 'lu',
+  mode: 'pny',
   createdAt: NOW - 3000,
   updatedAt: NOW - 1000,
 } as Conversation)

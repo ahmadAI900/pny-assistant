@@ -1,5 +1,5 @@
 /**
- * C80 (3.1.0, GitHub #230): install a second, separate ComfyUI next to one LU
+ * C80 (3.1.0, GitHub #230): install a second, separate ComfyUI next to one PNY
  * already found, for example to keep a hand-tuned install untouched.
  *
  * `install_comfyui` takes an install path, but the buttons only offered it
@@ -9,7 +9,7 @@
  * - A folder whose name already says ComfyUI is taken as it is.
  * - Any other folder gets a `ComfyUI` subfolder, so picking `D:\AI` does not
  *   spill a git checkout into a folder full of other things.
- * - The folder LU already uses is refused: that would update it, not add one.
+ * - The folder PNY already uses is refused: that would update it, not add one.
  */
 export type SeparateComfyTarget = { ok: true; target: string } | { ok: false; reason: string }
 
@@ -37,7 +37,7 @@ export function separateComfyTarget(picked: string, currentPath: string | null |
   if (currentPath && sameFolder(target, currentPath, onWindows)) {
     return {
       ok: false,
-      reason: 'That is the ComfyUI LU already uses. Pick another folder for the separate install.',
+      reason: 'That is the ComfyUI PNY already uses. Pick another folder for the separate install.',
     }
   }
   return { ok: true, target }

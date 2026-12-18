@@ -255,7 +255,7 @@ export async function startFakeDesktop(options: FakeDesktopOptions = {}): Promis
       body: call.method === 'GET' || call.method === 'DELETE' || call.body.length === 0 ? undefined : Buffer.from(call.body),
     })
     const headers: Record<string, string> = {}
-    for (const name of ['content-type', 'retry-after', 'x-lu-pending', 'x-lu-remote-memory-revoked', 'x-lu-offset', 'x-lu-total-bytes', 'x-lu-sha256']) {
+    for (const name of ['content-type', 'retry-after', 'x-pny-pending', 'x-pny-remote-memory-revoked', 'x-pny-offset', 'x-pny-total-bytes', 'x-pny-sha256']) {
       const v = res.headers.get(name)
       if (v) headers[name] = v
     }
@@ -268,8 +268,8 @@ export async function startFakeDesktop(options: FakeDesktopOptions = {}): Promis
     const cookie = (req.headers.cookie ?? '')
       .split(';')
       .map((c) => c.trim())
-      .find((c) => c.startsWith('lu-remote-token='))
-    if (cookie) return cookie.slice('lu-remote-token='.length)
+      .find((c) => c.startsWith('pny-remote-token='))
+    if (cookie) return cookie.slice('pny-remote-token='.length)
     return url.searchParams.get('token') ?? ''
   }
 
@@ -289,9 +289,9 @@ export async function startFakeDesktop(options: FakeDesktopOptions = {}): Promis
     // ── auth_middleware ──
     let caller = ''
     const extra: Record<string, string> = {}
-    // Eine innere Anfrage des Kanals: die Kennung setzt der Desktop selbst. Ein x-lu-device aus dem Netz zaehlt nie.
+    // Eine innere Anfrage des Kanals: die Kennung setzt der Desktop selbst. Ein x-pny-device aus dem Netz zaehlt nie.
     const sealedCaller =
-      state.sealed && req.headers['x-fake-sealed'] === internal && typeof req.headers['x-lu-device'] === 'string' ? req.headers['x-lu-device'] : ''
+      state.sealed && req.headers['x-fake-sealed'] === internal && typeof req.headers['x-pny-device'] === 'string' ? req.headers['x-pny-device'] : ''
     if (sealedCaller) {
       caller = sealedCaller
     } else if (requiresAuth) {
@@ -309,14 +309,14 @@ export async function startFakeDesktop(options: FakeDesktopOptions = {}): Promis
       const pastHalf = claims.exp > nowSecs && claims.exp - nowSecs < JWT_TTL_SECS / 2
       if (nowSecs - claims.iat < MAX_SESSION_SECS && pastHalf) {
         const fresh = mint(claims.sub, claims.iat)
-        extra['x-lu-refreshed-token'] = fresh
-        extra['set-cookie'] = `lu-remote-token=${fresh}; Path=/; Max-Age=${JWT_TTL_SECS}; SameSite=Strict`
+        extra['x-pny-refreshed-token'] = fresh
+        extra['set-cookie'] = `pny-remote-token=${fresh}; Path=/; Max-Age=${JWT_TTL_SECS}; SameSite=Strict`
       }
     }
 
     // ── memory_revocation_middleware (liegt hinter der Anmeldung) ──
     if (requiresAuth && memoryRevoked) {
-      return send(res, 409, MEMORY_REVOKED_TEXT, { ...extra, 'x-lu-remote-memory-revoked': '1' })
+      return send(res, 409, MEMORY_REVOKED_TEXT, { ...extra, 'x-pny-remote-memory-revoked': '1' })
     }
 
     // ── Oeffentliche Routen ──
@@ -342,7 +342,7 @@ export async function startFakeDesktop(options: FakeDesktopOptions = {}): Promis
       return void res.end(Buffer.from(out.body))
     }
     if (path === '/mobile' && method === 'GET') {
-      return send(res, 200, '<!doctype html><title>LU Remote</title>', { 'content-type': 'text/html' })
+      return send(res, 200, '<!doctype html><title>PNY Remote</title>', { 'content-type': 'text/html' })
     }
 
     if (path === '/remote-api/auth' && method === 'POST') {
@@ -373,7 +373,7 @@ export async function startFakeDesktop(options: FakeDesktopOptions = {}): Promis
       if (existing) Object.assign(existing, { id, user_agent: ua, last_seen: nowSecs })
       else state.devices.push({ id, ip, user_agent: ua, last_seen: nowSecs })
       return sendJson(res, 200, { token }, {
-        'set-cookie': `lu-remote-token=${token}; Path=/; Max-Age=${JWT_TTL_SECS}; SameSite=Strict`,
+        'set-cookie': `pny-remote-token=${token}; Path=/; Max-Age=${JWT_TTL_SECS}; SameSite=Strict`,
       })
     }
 
@@ -385,7 +385,7 @@ export async function startFakeDesktop(options: FakeDesktopOptions = {}): Promis
       if (state.create?.enabled && (!sealedCaller || device?.rights.has('create'))) features.push('create-image', 'create-video', ...fakeV2Features(state.create))
       if (sealedCaller && state.chats?.enabled && device?.rights.has('chat')) features.push(...state.chats.features)
       return sendJson(res, 200, {
-        app: 'LU',
+        app: 'PNY',
         version: '3.0.5',
         connected_devices: state.devices.length,
         auth_required: true,
@@ -403,7 +403,7 @@ export async function startFakeDesktop(options: FakeDesktopOptions = {}): Promis
       // Anmeldung nur fuer gekoppelte Geraete im Kanal.
       if (path === '/remote-api/signin/request' && !sealedCaller) return send(res, 404, '', extra)
       const raw = method === 'GET' ? Buffer.alloc(0) : Buffer.from(await readBytes(req))
-      const a = fakeCreateRoute(state.create, method, path, url.searchParams, caller, raw, String(req.headers['content-type'] ?? ''), String(req.headers['x-lu-filename'] ?? ''))
+      const a = fakeCreateRoute(state.create, method, path, url.searchParams, caller, raw, String(req.headers['content-type'] ?? ''), String(req.headers['x-pny-filename'] ?? ''))
       if (a) {
         if (a.body) {
           res.writeHead(a.status, { ...(a.headers ?? {}), ...extra })

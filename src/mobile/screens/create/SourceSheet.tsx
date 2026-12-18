@@ -4,7 +4,7 @@
  * K5.1 Take photo, K5.2 Photo library (several photos start a batch where
  * the tool can run one), K5.3 File, K5.4 From gallery (opens K6 as a
  * picker), K5.5 Saved characters (sub page), K5.6 Close is the close button
- * of the sheet. 3D (3.1.0) adds Video: LU reads still frames of it, the
+ * of the sheet. 3D (3.1.0) adds Video: PNY reads still frames of it, the
  * video itself stays on the phone.
  * States: the photo is being prepared, the file is too large, the format
  * cannot be read.

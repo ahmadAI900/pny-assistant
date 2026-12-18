@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # build-llama.sh — build the bundled llama.cpp `llama-server` sidecar for
-# Locally Uncensored's built-in inference engine (P0 of the built-in-engine plan).
+# PNY Assistant's built-in inference engine (P0 of the built-in-engine plan).
 #
 # mac: the produced binary is statically linked with Metal embedded, so a
 # single self-contained file drops into `src-tauri/bin/llama-server-<triple>`
@@ -243,8 +243,8 @@ resource_llama_dir_for() {
 # builds is still called llama-server and is found under that name above.
 out_name_for() {
   case "$1" in
-    *-windows-*) echo "lu-llama-server-$1.exe" ;;
-    *)           echo "lu-llama-server-$1" ;;
+    *-windows-*) echo "pny-llama-server-$1.exe" ;;
+    *)           echo "pny-llama-server-$1" ;;
   esac
 }
 
@@ -257,7 +257,7 @@ quantize_ships_for() {
 }
 
 quantize_out_name_for() {
-  echo "lu-llama-quantize-$1"
+  echo "pny-llama-quantize-$1"
 }
 
 # llama-cvector-generator (3.0.9, P11 Neuron tweaker) ships on all three
@@ -270,10 +270,10 @@ quantize_out_name_for() {
 # the same libraries: on the Mac the static Metal build, on Windows and Linux
 # the GGML_BACKEND_DL build with the CPU variants and Vulkan as loadable
 # modules (K1). Upstream defines the target only without GGML_BACKEND_DL,
-# because the generator calls ggml-cpu directly; LU's patch
+# because the generator calls ggml-cpu directly; PNY's patch
 # 0002-cvector-generator-backend-dl.patch reaches those through the backend
 # registry instead and lifts that condition. So the tool computes on the
-# GPU (LU passes -ngl 99) and otherwise on the best CPU variant, like the
+# GPU (PNY passes -ngl 99) and otherwise on the best CPU variant, like the
 # server. Until E1 (3.0.9) Windows and Linux had a static CPU-only baseline
 # build of their own (FEHLER-P11 #8), without SSE4.2/AVX/AVX2: LFM3 1.7B
 # took ~25 min on the box against 30 s on the Mac, a 9B model hours. That
@@ -293,8 +293,8 @@ cvector_build_dir_for() {
 
 cvector_out_name_for() {
   case "$1" in
-    *-windows-*) echo "lu-llama-cvector-generator-$1.exe" ;;
-    *)           echo "lu-llama-cvector-generator-$1" ;;
+    *-windows-*) echo "pny-llama-cvector-generator-$1.exe" ;;
+    *)           echo "pny-llama-cvector-generator-$1" ;;
   esac
 }
 
@@ -334,15 +334,15 @@ ensure_src() {
   have="$(git -C "$SRC_DIR" rev-parse HEAD)"
   [ "$have" = "$LLAMA_COMMIT" ] \
     || die "llama.cpp checkout is at $have, expected $LLAMA_COMMIT ($LLAMA_TAG) — upstream tag moved, or the build cache is stale"
-  # A clean tree gets LU's patches; a tree that carries them already (a
+  # A clean tree gets PNY's patches; a tree that carries them already (a
   # cache from an earlier run) is checked to carry exactly them.
   if [ -z "$(git -C "$SRC_DIR" status --porcelain --untracked-files=all 2>/dev/null)" ]; then
-    apply_lu_patches
+    apply_pny_patches
   fi
   assert_patched_tree
 }
 
-# LU's own changes to the pinned source, reviewed in this repo
+# PNY's own changes to the pinned source, reviewed in this repo
 # (scripts/llama-patches/*.patch). 0001-0004 only touch
 # tools/cvector-generator. The Metal fix for macOS 14 and 15 (A40, upstream PR
 # 31360, c9daee1) is part of the pinned commit since b12608, so its backport
@@ -351,44 +351,44 @@ ensure_src() {
 # P11 FEHLER 10 (David's test build, 31.10.2026): the vector tool aborted
 # on Qwen3.5 (GGML_ASSERT diff_filtered.size() == n_layers - 1): b9949 keeps
 # the last block's full rows there, so one layer too many came through.
-LU_PATCH_DIR="${LLAMA_LU_PATCH_DIR:-$REPO_ROOT/scripts/llama-patches}"
+PNY_PATCH_DIR="${LLAMA_PNY_PATCH_DIR:-$REPO_ROOT/scripts/llama-patches}"
 
-lu_patches() {
-  [ -d "$LU_PATCH_DIR" ] || return 0
-  find "$LU_PATCH_DIR" -maxdepth 1 -name '*.patch' | LC_ALL=C sort
+pny_patches() {
+  [ -d "$PNY_PATCH_DIR" ] || return 0
+  find "$PNY_PATCH_DIR" -maxdepth 1 -name '*.patch' | LC_ALL=C sort
 }
 
-apply_lu_patches() {
+apply_pny_patches() {
   local p
-  for p in $(lu_patches); do
+  for p in $(pny_patches); do
     log "applying $(basename "$p")"
-    git -C "$SRC_DIR" apply "$p" || die "LU patch $(basename "$p") does not apply to $LLAMA_COMMIT ($LLAMA_TAG)"
+    git -C "$SRC_DIR" apply "$p" || die "PNY patch $(basename "$p") does not apply to $LLAMA_COMMIT ($LLAMA_TAG)"
   done
 }
 
-# The files LU's patches touch, one per line.
-lu_patched_files() {
+# The files PNY's patches touch, one per line.
+pny_patched_files() {
   local p
-  for p in $(lu_patches); do
+  for p in $(pny_patches); do
     sed -n 's|^+++ b/||p' "$p"
   done | LC_ALL=C sort -u
 }
 
-# What is compiled is the pinned commit plus LU's patches and nothing else:
+# What is compiled is the pinned commit plus PNY's patches and nothing else:
 # every change in the tree is a file a patch touches, and each such file is
 # byte for byte the pinned file with the patches applied.
 assert_patched_tree() {
   git -C "$SRC_DIR" update-index -q --really-refresh >/dev/null 2>&1 || true
   local dirty allowed line path
   dirty="$(git -C "$SRC_DIR" status --porcelain --untracked-files=all 2>/dev/null || true)"
-  allowed="$(lu_patched_files)"
+  allowed="$(pny_patched_files)"
   while IFS= read -r line; do
     [ -n "$line" ] || continue
     path="${line:3}"
     case "$line" in
       " M "*) printf '%s\n' "$allowed" | grep -qxF "$path" && continue ;;
     esac
-    die "llama.cpp source tree does not match $LLAMA_COMMIT ($LLAMA_TAG) plus LU's patches — the checkout carries local changes, so the build would not be the pinned source:
+    die "llama.cpp source tree does not match $LLAMA_COMMIT ($LLAMA_TAG) plus PNY's patches — the checkout carries local changes, so the build would not be the pinned source:
 $dirty"
   done <<EOF_DIRTY
 $dirty
@@ -402,11 +402,11 @@ EOF_DIRTY
   done <<EOF_FILES
 $allowed
 EOF_FILES
-  for p in $(lu_patches); do
-    (cd "$tmp" && git apply "$p") || { rm -rf "$tmp"; die "LU patch $(basename "$p") does not apply to $LLAMA_COMMIT ($LLAMA_TAG)"; }
+  for p in $(pny_patches); do
+    (cd "$tmp" && git apply "$p") || { rm -rf "$tmp"; die "PNY patch $(basename "$p") does not apply to $LLAMA_COMMIT ($LLAMA_TAG)"; }
   done
   while IFS= read -r f; do
-    cmp -s "$tmp/$f" "$SRC_DIR/$f" || { rm -rf "$tmp"; die "llama.cpp source tree does not match $LLAMA_COMMIT ($LLAMA_TAG) plus LU's patches: $f differs"; }
+    cmp -s "$tmp/$f" "$SRC_DIR/$f" || { rm -rf "$tmp"; die "llama.cpp source tree does not match $LLAMA_COMMIT ($LLAMA_TAG) plus PNY's patches: $f differs"; }
   done <<EOF_FILES
 $allowed
 EOF_FILES
@@ -577,12 +577,12 @@ require_arm_variant_compiler() {
 # a contributor's fork kept an old embedded Metal shader library across the
 # move to v1.1.1 and the engine crashed (SIGSEGV) on Qwen 3 until a full
 # rebuild (GitHub PR #291). So every build directory carries a stamp of what it
-# was configured for: the pinned commit, LU's patches and the cmake flags. A
+# was configured for: the pinned commit, PNY's patches and the cmake flags. A
 # directory with another stamp, or with none (made before this check), is
 # thrown away and configured from scratch.
 build_stamp() {
   local p patches=""
-  for p in $(lu_patches); do patches="$patches $(basename "$p"):$(sha256_of "$p")"; done
+  for p in $(pny_patches); do patches="$patches $(basename "$p"):$(sha256_of "$p")"; done
   printf 'llama.cpp %s\npatches%s\nflags %s' "$LLAMA_COMMIT" "$patches" "$1"
 }
 
@@ -592,13 +592,13 @@ fresh_build_dir() {
     "$CACHE_DIR"/build-* | "$CACHE_DIR"/metal-check-*) ;;
     *) die "refusing to manage $dir: build directories live under $CACHE_DIR/build-* and $CACHE_DIR/metal-check-*" ;;
   esac
-  local stamp="$dir/lu-build-stamp.txt" have=""
+  local stamp="$dir/pny-build-stamp.txt" have=""
   [ -f "$stamp" ] && have="$(cat "$stamp")"
   if [ -d "$dir" ] && [ "$have" != "$want" ]; then
     if [ -z "$have" ]; then
       log "discarding $dir: it has no build stamp, so its pin is unknown"
     else
-      log "discarding $dir: it was configured for ${have%%$'\n'*}, this build is llama.cpp $LLAMA_COMMIT (or LU's patches or the cmake flags changed)"
+      log "discarding $dir: it was configured for ${have%%$'\n'*}, this build is llama.cpp $LLAMA_COMMIT (or PNY's patches or the cmake flags changed)"
     fi
     rm -rf "${dir:?}"
   fi
@@ -621,7 +621,7 @@ build_triple() {
   # CI runners mid llama.cpp.o (SIGTERM 143). Cap to a finite, memory-safe count;
   # CI lowers it further via BUILD_JOBS=2.
   cmake --build "$build_dir" --config Release --target llama-server -j "${BUILD_JOBS:-4}"
-  # macOS also ships llama-quantize (lu-llama-quantize, tauri.macos.conf.json):
+  # macOS also ships llama-quantize (pny-llama-quantize, tauri.macos.conf.json):
   # the refusal-removal tool (A14) writes its copy in the original's quant
   # type with it. Same static Metal build, same source tree. Windows and
   # Linux do not ship it yet; the tool writes Q8_0 there instead.

@@ -1,11 +1,11 @@
-/** Screenshot of the C59 switch in Settings → Agent Permissions. Runs only with LU_BENCH_SHOT=<png path>. */
+/** Screenshot of the C59 switch in Settings → Agent Permissions. Runs only with PNY_BENCH_SHOT=<png path>. */
 import { test, expect } from '@playwright/test'
 import { seedOnboardingDone } from '../support/cloud-mock'
 
-const OUT = process.env.LU_BENCH_SHOT
+const OUT = process.env.PNY_BENCH_SHOT
 
 test('C59 switch in the settings', async ({ page }) => {
-  test.skip(!OUT, 'set LU_BENCH_SHOT')
+  test.skip(!OUT, 'set PNY_BENCH_SHOT')
   // Tall enough that the whole block of agent switches is painted at once.
   await page.setViewportSize({ width: 1280, height: 4000 })
   await seedOnboardingDone(page)

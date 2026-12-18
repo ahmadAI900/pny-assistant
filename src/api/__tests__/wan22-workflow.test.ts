@@ -193,10 +193,10 @@ describe('buildDynamicWorkflow — Wan 2.2 graph', () => {
   })
 
   it('I2V (inputImage set): LoadImage → ImageScale(crop center) → Wan22 start_image', async () => {
-    const wf = await buildDynamicWorkflow({ ...wan22Params, inputImage: 'lu_apple_input.png' } as never)
+    const wf = await buildDynamicWorkflow({ ...wan22Params, inputImage: 'pny_apple_input.png' } as never)
 
     const load = nodeOf(wf, 'LoadImage')!
-    expect(load[1].inputs.image).toBe('lu_apple_input.png')
+    expect(load[1].inputs.image).toBe('pny_apple_input.png')
     const [scaleId, scale] = nodeOf(wf, 'ImageScale')!
     expect(scale.inputs.crop).toBe('center')               // aspect-fill, no squish
     expect(scale.inputs.image).toEqual([load[0], 0])

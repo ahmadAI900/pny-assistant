@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * The owner, roadmap: "LU loading mark above the prompt window when one scrolls
+ * The owner, roadmap: "PNY loading mark above the prompt window when one scrolls
  * up while the model works."
  *
  * The run status line sits at the end of the transcript. Scrolled up, nothing

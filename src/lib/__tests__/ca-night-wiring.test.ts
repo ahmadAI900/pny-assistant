@@ -39,10 +39,10 @@ describe('creditRatesOf / billingOf', () => {
 
   it('reads the declared price, null without one', () => {
     useModelStore.setState({ models: [
-      { name: 'lu-cloud::x', creditRates: { inputPerMillion: 20_000, outputPerMillion: 60_000 } },
+      { name: 'pny-cloud::x', creditRates: { inputPerMillion: 20_000, outputPerMillion: 60_000 } },
       { name: 'openai::local' },
     ] } as never)
-    expect(creditRatesOf('lu-cloud::x')).toEqual({ inputPerMillion: 20_000, outputPerMillion: 60_000 })
+    expect(creditRatesOf('pny-cloud::x')).toEqual({ inputPerMillion: 20_000, outputPerMillion: 60_000 })
     expect(creditRatesOf('openai::local')).toBeNull()
     expect(creditRatesOf(null)).toBeNull()
   })

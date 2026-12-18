@@ -1,5 +1,5 @@
 import { backendCall } from '../../api/backend'
-import type { RulesReader } from '../../lib/lurules'
+import type { RulesReader } from '../../lib/pnyrules'
 
 /**
  * Der EINE Dateizugriff des Coding-Agenten, der den echten Projektordner sieht.
@@ -23,7 +23,7 @@ import type { RulesReader } from '../../lib/lurules'
  * (`agent-workspace/<id>`) und WEIST damit den absoluten Projektpfad ZURUECK.
  * Diese stille Ablehnung hat zweimal etwas gekostet:
  *
- *   • `.lurules` wurde in einem echten Ordner-Workspace nie geladen, weil der
+ *   • `.pnyrules` wurde in einem echten Ordner-Workspace nie geladen, weil der
  *     absolute Regelpfad an der Sperre haengenblieb;
  *   • jede Vorlese-Runde lieferte '' zurueck, und jeder Unterschied, den der
  *     Nutzer VOR dem Freigeben sehen sollte, wurde als 100 % Einfuegung
@@ -33,7 +33,7 @@ import type { RulesReader } from '../../lib/lurules'
  * Projektordner, und deshalb loest sich der absolute Pfad dort auf.
  *
  * DER UNTERSCHIED ZWISCHEN DEN BEIDEN FORMEN IST ABSICHT, nicht Nachlaessigkeit:
- * `makeLurulesReader` reicht `workingDirectory` IMMER durch, auch als '.',
+ * `makePnyrulesReader` reicht `workingDirectory` IMMER durch, auch als '.',
  * waehrend `codexReadCtx` das Feld im Sandbox-Fall weglaesst. Beide Formen sind
  * hier unveraendert uebernommen; eine Vereinheitlichung waere eine
  * Verhaltensaenderung und gehoert nicht in eine Umstrukturierung.
@@ -67,11 +67,11 @@ export function readWorkspaceFile(path: string, ctx: CodexFsCtx): Promise<CodexF
 }
 
 /**
- * Der Leser, den `loadLurules` erwartet. Fehler fallen weiterhin auf `null`
- * zurueck, damit `loadLurules()` "Datei fehlt" und "Lesefehler" gleich
+ * Der Leser, den `loadPnyrules` erwartet. Fehler fallen weiterhin auf `null`
+ * zurueck, damit `loadPnyrules()` "Datei fehlt" und "Lesefehler" gleich
  * behandelt und die Codex-Schleife trotzdem startet.
  */
-export function makeLurulesReader(chatId: string, workDir: string): RulesReader {
+export function makePnyrulesReader(chatId: string, workDir: string): RulesReader {
   return {
     async read(path: string): Promise<string | null> {
       try {

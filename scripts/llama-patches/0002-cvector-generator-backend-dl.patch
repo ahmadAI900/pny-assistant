@@ -7,8 +7,8 @@ index 6a6592c..1e0f8ac 100644
          add_subdirectory(connect)
      endif()
 +    if (GGML_CPU)
-+        # LU: cvector-generator reaches its backends through the registry, so
-+        # it also builds with GGML_BACKEND_DL (LU's Windows/Linux sidecar)
++        # PNY: cvector-generator reaches its backends through the registry, so
++        # it also builds with GGML_BACKEND_DL (PNY's Windows/Linux sidecar)
 +        add_subdirectory(cvector-generator)
 +    endif()
      if (NOT GGML_BACKEND_DL AND GGML_CPU)
@@ -26,7 +26,7 @@ index 829fb35..60af47e 100644
              int n_cols = t->ne[0]; // hint: should be equal to n_embd
              for (int col = 0; col < n_cols; ++col) {
 -                if (ggml_get_f32_nd(t, col, row, 0, 0) > eps) {
-+                if (lu_get_f32_nd(t, col, row, 0, 0) > eps) {
++                if (pny_get_f32_nd(t, col, row, 0, 0) > eps) {
                      return false;
                  }
              }
@@ -36,8 +36,8 @@ index 829fb35..60af47e 100644
              for (int i = 0; i < n_embd; i++) {
 -                float src_elem = ggml_get_f32_nd(a, i, src_row, 0, 0);
 -                ggml_set_f32_nd(diff_filtered, i, dest_row, 0, 0, src_elem);
-+                float src_elem = lu_get_f32_nd(a, i, src_row, 0, 0);
-+                lu_set_f32_nd(diff_filtered, i, dest_row, 0, 0, src_elem);
++                float src_elem = pny_get_f32_nd(a, i, src_row, 0, 0);
++                pny_set_f32_nd(diff_filtered, i, dest_row, 0, 0, src_elem);
              }
          }
  
@@ -46,7 +46,7 @@ index 829fb35..60af47e 100644
                      for (int ic = 0; ic < n_embd; ++ic) {
                          float f = arr[ir*n_embd + ic];
 -                        ggml_set_f32_nd(diff, ir, ic, 0, 0, f);
-+                        lu_set_f32_nd(diff, ir, ic, 0, 0, f);
++                        pny_set_f32_nd(diff, ir, ic, 0, 0, f);
                      }
                  }
              } else {
@@ -59,26 +59,26 @@ index 4eeac1e..bdbc556 100644
              float f = 0.0;
              for (int ir = 0; ir < t_layer->ne[1]; ir++) {
 -                f += ggml_get_f32_nd(t_layer, ic, ir, 0, 0);
-+                f += lu_get_f32_nd(t_layer, ic, ir, 0, 0);
++                f += pny_get_f32_nd(t_layer, ic, ir, 0, 0);
              }
              f /= t_layer->ne[1];
 -            ggml_set_f32_1d(ctrl_out, ic, f);
-+            lu_set_f32_1d(ctrl_out, ic, f);
++            pny_set_f32_1d(ctrl_out, ic, f);
          }
  
          // normalize output vector
          float norm = 0.0;
          for (int i = 0; i < ggml_nelements(ctrl_out); i++) {
 -            float f = ggml_get_f32_1d(ctrl_out, i);
-+            float f = lu_get_f32_1d(ctrl_out, i);
++            float f = pny_get_f32_1d(ctrl_out, i);
              norm += f*f;
          }
          norm = sqrt(norm);
          for (int i = 0; i < ggml_nelements(ctrl_out); i++) {
 -            float f = ggml_get_f32_1d(ctrl_out, i);
 -            ggml_set_f32_1d(ctrl_out, i, f / norm);
-+            float f = lu_get_f32_1d(ctrl_out, i);
-+            lu_set_f32_1d(ctrl_out, i, f / norm);
++            float f = pny_get_f32_1d(ctrl_out, i);
++            pny_set_f32_1d(ctrl_out, i, f / norm);
          }
  
          printf("%s: Done layer %d / %d\n", __func__, (int) il+1, (int) v_input.size());
@@ -90,26 +90,26 @@ index afd3bf6..b629b04 100644
  #include <string>
  #include <vector>
  
-+// LU: the generator reads and writes its own host F32 tensors with these
++// PNY: the generator reads and writes its own host F32 tensors with these
 +// instead of ggml-cpu's ggml_{get,set}_f32_{1d,nd}, and reaches the CPU
 +// backend through the registry, so it builds with GGML_BACKEND_DL as well
 +// and runs on the server's dynamically loaded backends (CPU variants, GPU).
-+static float lu_get_f32_nd(const struct ggml_tensor * t, int i0, int i1, int i2, int i3) {
++static float pny_get_f32_nd(const struct ggml_tensor * t, int i0, int i1, int i2, int i3) {
 +    GGML_ASSERT(t->type == GGML_TYPE_F32);
 +    return *(const float *) ((const char *) t->data + i0*t->nb[0] + i1*t->nb[1] + i2*t->nb[2] + i3*t->nb[3]);
 +}
 +
-+static void lu_set_f32_nd(const struct ggml_tensor * t, int i0, int i1, int i2, int i3, float value) {
++static void pny_set_f32_nd(const struct ggml_tensor * t, int i0, int i1, int i2, int i3, float value) {
 +    GGML_ASSERT(t->type == GGML_TYPE_F32);
 +    *(float *) ((char *) t->data + i0*t->nb[0] + i1*t->nb[1] + i2*t->nb[2] + i3*t->nb[3]) = value;
 +}
 +
-+static float lu_get_f32_1d(const struct ggml_tensor * t, int i) {
++static float pny_get_f32_1d(const struct ggml_tensor * t, int i) {
 +    GGML_ASSERT(t->type == GGML_TYPE_F32 && ggml_is_contiguous(t));
 +    return ((const float *) t->data)[i];
 +}
 +
-+static void lu_set_f32_1d(const struct ggml_tensor * t, int i, float value) {
++static void pny_set_f32_1d(const struct ggml_tensor * t, int i, float value) {
 +    GGML_ASSERT(t->type == GGML_TYPE_F32 && ggml_is_contiguous(t));
 +    ((float *) t->data)[i] = value;
 +}
@@ -122,7 +122,7 @@ index afd3bf6..b629b04 100644
      printf("%s: %s[0] = [", __func__, t->name);
      for (size_t i = 0; i <= DEBUG_POS; i++) {
 -        printf(" %f,", ggml_get_f32_nd(t, i, 0, 0, 0));
-+        printf(" %f,", lu_get_f32_nd(t, i, 0, 0, 0));
++        printf(" %f,", pny_get_f32_nd(t, i, 0, 0, 0));
      }
      printf(" ... ]\n");
  }

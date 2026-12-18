@@ -1076,7 +1076,7 @@ export function useCloudCreate(opts: { onQuotaChange?: () => void } = {}) {
         })
         // Review A kleiner Punkt 1 (Runde 3, 20.09.2026): the cap is the
         // SERVER's confirmed number, not the number the customer actually
-        // saw before pressing Create. That protects LU (never books more
+        // saw before pressing Create. That protects PNY (never books more
         // than the provider confirms) but not the customer (a quote that
         // came back higher than the shown price would still book, silently,
         // just like the bug this whole mechanism exists to close). Compare

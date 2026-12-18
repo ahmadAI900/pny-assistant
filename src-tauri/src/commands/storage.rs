@@ -1,24 +1,24 @@
-//! Settings → Storage: one folder for everything LU downloads and makes.
+//! Settings → Storage: one folder for everything PNY downloads and makes.
 //!
 //! Discord "Storage Management" (12. and 17.10.2026) and
 //! a report in #bug-reports: choose where the models go, all of them in one
 //! folder (LU Engine, ComfyUI models, voice), choose where the gallery lives,
 //! and stop filling drive C:. 3.0.7 had the pieces, each in its own row: the
 //! model folder (read, and the LU Engine downloads into it), the voice engine
-//! and LU's Python on another drive (`runtime_root`), and ComfyUI downloads
+//! and PNY's Python on another drive (`runtime_root`), and ComfyUI downloads
 //! into ComfyUI's own folders. ComfyUI downloads and the gallery could not
 //! leave the ComfyUI install, and nothing that was already there moved.
 //!
 //! One folder now, with three parts below it:
 //!
-//! * `Models`: the model folder of Settings (`custom_model_dir`). The LU
+//! * `Models`: the model folder of Settings (`custom_model_dir`). The PNY
 //!   Engine reads and downloads GGUFs there; ComfyUI is handed its
 //!   ComfyUI-shaped subfolders (custom_models.rs) and, new, ComfyUI downloads
 //!   go there too ([`COMFY_DOWNLOADS_KEY`], read in `comfy_user_paths`).
 //! * `Gallery`: ComfyUI's output folder ([`GALLERY_KEY`]), passed as
-//!   `--output-directory` to a ComfyUI that LU starts. Not on the Mac, whose
+//!   `--output-directory` to a ComfyUI that PNY starts. Not on the Mac, whose
 //!   pictures are not made by ComfyUI.
-//! * `Runtime`: the voice engine, the read-aloud voices and LU's Python
+//! * `Runtime`: the voice engine, the read-aloud voices and PNY's Python
 //!   (`runtime_root`), which must not sit inside the model folder (its scan).
 //!
 //! Choosing the folder changes where NEW files go. Moving what is there is a
@@ -46,7 +46,7 @@ pub const COMFY_DOWNLOADS_KEY: &str = "comfy_downloads_in_model_folder";
 /// The gallery: ComfyUI's output folder. Empty or missing is ComfyUI's own.
 pub const GALLERY_KEY: &str = "comfy_output_dir";
 /// W69: true when other computers use the folder too. Then only the models
-/// live there; LU's Python, the voice engine and the gallery stay on this
+/// live there; PNY's Python, the voice engine and the gallery stay on this
 /// computer (`shared_folder.rs` says why).
 pub const SHARED_KEY: &str = "storage_shared";
 
@@ -80,25 +80,25 @@ fn path_key(json: &serde_json::Value, key: &str) -> Option<PathBuf> {
         .filter(|p| p.is_absolute())
 }
 
-/// LU's own choice for ComfyUI, as `comfy_user_paths` folds it in.
+/// PNY's own choice for ComfyUI, as `comfy_user_paths` folds it in.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct LuChoice {
+pub struct PnyChoice {
     /// ComfyUI downloads go below this folder, in ComfyUI's layout.
     pub downloads_root: Option<PathBuf>,
     pub gallery: Option<PathBuf>,
 }
 
-pub fn lu_choice_in(config: &Path) -> LuChoice {
+pub fn pny_choice_in(config: &Path) -> PnyChoice {
     let json = read_json(config);
     let downloads = json.get(COMFY_DOWNLOADS_KEY).and_then(|v| v.as_bool()).unwrap_or(false);
-    LuChoice {
+    PnyChoice {
         downloads_root: if downloads { path_key(&json, custom_models::REMEMBERED_ROOT_KEY) } else { None },
         gallery: path_key(&json, GALLERY_KEY),
     }
 }
 
-pub fn lu_choice() -> LuChoice {
-    lu_choice_in(&crate::os_paths::app_config_json())
+pub fn pny_choice() -> PnyChoice {
+    pny_choice_in(&crate::os_paths::app_config_json())
 }
 
 /// The folder a ComfyUI model of `key` goes into below `root`: the layout
@@ -189,7 +189,7 @@ pub struct StorageStatus {
     /// This machine runs ComfyUI (not the Mac), so there are ComfyUI models
     /// and a ComfyUI gallery to place.
     pub comfy_here: bool,
-    /// The ComfyUI install LU uses, if it knows one on this machine.
+    /// The ComfyUI install PNY uses, if it knows one on this machine.
     pub comfy_path: Option<String>,
     pub comfy_downloads_in_model_folder: bool,
     pub places: Vec<Place>,
@@ -203,11 +203,11 @@ pub struct StorageStatus {
 
 fn example_root() -> &'static str {
     if cfg!(windows) {
-        "D:\\LU"
+        "D:\\PNY"
     } else if cfg!(target_os = "macos") {
-        "/Volumes/Data/LU"
+        "/Volumes/Data/PNY"
     } else {
-        "/mnt/data/LU"
+        "/mnt/data/PNY"
     }
 }
 
@@ -293,7 +293,7 @@ pub async fn storage_status(app: AppHandle) -> Result<StorageStatus, String> {
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ItemPlan {
-    /// `luEngine`, `modelFolder`, `comfy:<key>`, `gallery`, `runtime:<kind>`.
+    /// `pnyEngine`, `modelFolder`, `comfy:<key>`, `gallery`, `runtime:<kind>`.
     pub id: String,
     /// `models`, `comfyModels`, `gallery`, `runtime`: the row it belongs to.
     pub group: String,
@@ -317,7 +317,7 @@ pub struct StoragePlan {
     /// Why the move cannot start right now, in a sentence. Choosing the folder
     /// for new files works anyway.
     pub blocker: Option<String>,
-    /// Running engines LU stops for the move and starts again on demand.
+    /// Running engines PNY stops for the move and starts again on demand.
     pub stops: Vec<String>,
     /// W69: planned as a shared folder (asked for, or other computers found).
     pub shared: bool,
@@ -341,14 +341,14 @@ pub fn check_root(raw: &str) -> Result<PathBuf, String> {
     }
     std::fs::create_dir_all(&path).map_err(|e| {
         format!(
-            "LU cannot create {}: {}. Check that the drive is connected and that your account may write there.",
+            "PNY cannot create {}: {}. Check that the drive is connected and that your account may write there.",
             path.display(),
             os_error::io_english(&e)
         )
     })?;
-    let probe = path.join(format!(".lu-storage-probe-{}", std::process::id()));
+    let probe = path.join(format!(".pny-storage-probe-{}", std::process::id()));
     std::fs::write(&probe, b"probe")
-        .map_err(|e| format!("LU cannot write to {}: {}. Choose a folder your account may write to.", path.display(), os_error::io_english(&e)))?;
+        .map_err(|e| format!("PNY cannot write to {}: {}. Choose a folder your account may write to.", path.display(), os_error::io_english(&e)))?;
     let _ = std::fs::remove_file(&probe);
     Ok(path)
 }
@@ -357,7 +357,7 @@ pub fn check_root(raw: &str) -> Result<PathBuf, String> {
 /// tests: every input is handed in.
 pub fn items_for(
     root: &Path,
-    lu_engine_default: &Path,
+    pny_engine_default: &Path,
     model_folder: Option<&Path>,
     comfy: Option<&Path>,
     gallery_now: Option<&Path>,
@@ -383,8 +383,8 @@ pub fn items_for(
             plan,
         });
     };
-    push("luEngine".to_string(), "models", lu_engine_default, &models, &mut out);
-    if let Some(folder) = model_folder.filter(|f| !storage_move::is_within(f, lu_engine_default) && *f != lu_engine_default) {
+    push("pnyEngine".to_string(), "models", pny_engine_default, &models, &mut out);
+    if let Some(folder) = model_folder.filter(|f| !storage_move::is_within(f, pny_engine_default) && *f != pny_engine_default) {
         push("modelFolder".to_string(), "models", folder, &models, &mut out);
     }
     if let Some(comfy) = comfy {
@@ -421,7 +421,7 @@ pub fn items_for(
     Ok(out)
 }
 
-/// The engines that hold files open, and whether LU can stop them itself.
+/// The engines that hold files open, and whether PNY can stop them itself.
 fn running(state: &AppState) -> (Vec<String>, Option<String>) {
     let mut stops = Vec::new();
     let mut blocker = None;
@@ -430,7 +430,7 @@ fn running(state: &AppState) -> (Vec<String>, Option<String>) {
     if comfy_child {
         stops.push("ComfyUI".to_string());
     } else if crate::commands::process::comfy_supported_here() && crate::commands::process::is_comfyui_running_on_port(port) {
-        blocker = Some("A ComfyUI that LU did not start is running. Close it, then move the files.".to_string());
+        blocker = Some("A ComfyUI that PNY did not start is running. Close it, then move the files.".to_string());
     }
     if state.bundled_engine.lock().map(|e| e.is_some()).unwrap_or(false) || state.bundled_embed.lock().map(|e| e.is_some()).unwrap_or(false) {
         stops.push("the LU Engine".to_string());
@@ -458,7 +458,7 @@ pub fn shared_gallery(root: &Path, machine_folder: &str) -> PathBuf {
     root.join(GALLERY_SUB).join(machine_folder)
 }
 
-/// W69: a plan for a shared folder. LU's Python and the voice engine are
+/// W69: a plan for a shared folder. PNY's Python and the voice engine are
 /// built for this computer and stay on it, and the gallery moves into this
 /// computer's own folder below `Gallery`. Pure, for the tests.
 pub fn shared_items(items: Vec<ItemPlan>, gallery_to: &Path) -> Vec<ItemPlan> {
@@ -563,7 +563,7 @@ pub struct StorageApplied {
     pub runtime_dir: String,
     pub moved: Vec<ItemReport>,
     pub runtime: Vec<runtime_root::MoveOutcome>,
-    /// What LU stopped for the move; each starts again when it is next used.
+    /// What PNY stopped for the move; each starts again when it is next used.
     pub stopped: Vec<String>,
     pub cancelled: bool,
 }
@@ -609,7 +609,7 @@ pub fn choose_in(
     me: &Computer,
 ) -> Result<(PathBuf, Option<PathBuf>, PathBuf), String> {
     let models = root.join(MODELS_SUB);
-    std::fs::create_dir_all(&models).map_err(|e| format!("LU cannot create {}: {}.", models.display(), os_error::io_english(&e)))?;
+    std::fs::create_dir_all(&models).map_err(|e| format!("PNY cannot create {}: {}.", models.display(), os_error::io_english(&e)))?;
     // The other computers see this one from now on.
     let _ = crate::commands::shared_folder::announce_in(&models, &me.id, &me.name);
     let gallery = if comfy_here {
@@ -618,8 +618,8 @@ pub fn choose_in(
         } else {
             root.join(GALLERY_SUB)
         };
-        std::fs::create_dir_all(&g).map_err(|e| format!("LU cannot create {}: {}.", g.display(), os_error::io_english(&e)))?;
-        create_comfy_folders(&models).map_err(|e| format!("LU cannot create the model folders in {}: {}.", models.display(), os_error::io_english(&e)))?;
+        std::fs::create_dir_all(&g).map_err(|e| format!("PNY cannot create {}: {}.", g.display(), os_error::io_english(&e)))?;
+        create_comfy_folders(&models).map_err(|e| format!("PNY cannot create the model folders in {}: {}.", models.display(), os_error::io_english(&e)))?;
         Some(g)
     } else {
         None
@@ -628,7 +628,7 @@ pub fn choose_in(
     // Shared: the Python and the voice engine stay on this computer. They
     // are built for it, and another computer that found them in the shared
     // folder would run on them (W69). A computer set up that way under 3.1.3
-    // points into the shared folder already; that pointer goes, and LU sets
+    // points into the shared folder already; that pointer goes, and PNY sets
     // up its own Python here the next time one is needed. Nothing is deleted.
     if shared {
         roots_now = runtime_root::forget_below(config, root)?;
@@ -657,7 +657,7 @@ pub fn choose_in(
     Ok((models, gallery, runtime))
 }
 
-/// Choose `root` for everything LU downloads and makes from now on, and with
+/// Choose `root` for everything PNY downloads and makes from now on, and with
 /// `move_files` move what is there already. `skip` names plan items (ids from
 /// [`storage_plan`]) the user unticked.
 #[tauri::command]
@@ -687,7 +687,7 @@ pub async fn storage_apply(
         if let Some(drive) = &plan.drive {
             if drive.free < wanted.saturating_add(SPARE_BYTES) {
                 return Err(format!(
-                    "The move needs {} on {} and {} is free there (LU keeps {} spare). Nothing was moved or changed.",
+                    "The move needs {} on {} and {} is free there (PNY keeps {} spare). Nothing was moved or changed.",
                     gib(wanted),
                     drive.mount,
                     gib(drive.free),
@@ -839,8 +839,8 @@ mod tests {
     fn the_choice_is_read_from_config_and_the_downloads_need_the_switch() {
         let tmp = tempfile::tempdir().unwrap();
         let config = tmp.path().join("config.json");
-        let models = tmp.path().join("D").join("LU").join("Models");
-        let gallery = tmp.path().join("D").join("LU").join("Gallery");
+        let models = tmp.path().join("D").join("PNY").join("Models");
+        let gallery = tmp.path().join("D").join("PNY").join("Gallery");
         std::fs::write(
             &config,
             serde_json::json!({
@@ -853,10 +853,10 @@ mod tests {
         .unwrap();
         // A model folder alone (3.0.7 users) does not take the ComfyUI
         // downloads: that changed nothing for them.
-        assert_eq!(lu_choice_in(&config), LuChoice { downloads_root: None, gallery: Some(gallery.clone()) });
+        assert_eq!(pny_choice_in(&config), PnyChoice { downloads_root: None, gallery: Some(gallery.clone()) });
 
         write_keys(&config, &[(COMFY_DOWNLOADS_KEY, serde_json::json!(true))]).unwrap();
-        assert_eq!(lu_choice_in(&config), LuChoice { downloads_root: Some(models), gallery: Some(gallery) });
+        assert_eq!(pny_choice_in(&config), PnyChoice { downloads_root: Some(models), gallery: Some(gallery) });
         // Every other key stays.
         assert_eq!(read_json(&config)["comfyui_port"], 8188);
     }
@@ -866,9 +866,9 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         let config = tmp.path().join("config.json");
         std::fs::write(&config, r#"{"comfy_downloads_in_model_folder": true, "custom_model_dir": "models", "comfy_output_dir": " "}"#).unwrap();
-        assert_eq!(lu_choice_in(&config), LuChoice::default());
+        assert_eq!(pny_choice_in(&config), PnyChoice::default());
         std::fs::write(&config, "not json").unwrap();
-        assert_eq!(lu_choice_in(&config), LuChoice::default());
+        assert_eq!(pny_choice_in(&config), PnyChoice::default());
     }
 
     #[test]
@@ -894,14 +894,14 @@ mod tests {
         put(&comfy.join("main.py"), b"");
         put(&comfy.join("models").join("loras").join("a.safetensors"), b"lora");
         std::fs::create_dir_all(comfy.join("models").join("vae")).unwrap();
-        put(&comfy.join("output").join("LU_0001.png"), b"png");
+        put(&comfy.join("output").join("PNY_0001.png"), b"png");
         let voice = c.join("AppData").join("app").join("voice");
         put(&voice.join("install.json"), b"{}");
-        let root = tmp.path().join("D").join("LU");
+        let root = tmp.path().join("D").join("PNY");
 
         let items = items_for(&root, &engine, None, Some(&comfy), Some(&comfy.join("output")), &[(Kind::Voice, voice.clone())]).unwrap();
         let ids: Vec<&str> = items.iter().map(|i| i.id.as_str()).collect();
-        assert_eq!(ids, vec!["luEngine", "comfy:loras", "gallery", "runtime:voice"]);
+        assert_eq!(ids, vec!["pnyEngine", "comfy:loras", "gallery", "runtime:voice"]);
         let lora = items.iter().find(|i| i.id == "comfy:loras").unwrap();
         assert_eq!(PathBuf::from(&lora.to), root.join("Models").join("loras"));
         assert_eq!(lora.plan.bytes, 4);
@@ -916,14 +916,14 @@ mod tests {
         let comfy = tmp.path().join("ComfyUI");
         put(&comfy.join("models").join("loras").join("a.safetensors"), b"lora");
         let engine = tmp.path().join("engine");
-        let err = items_for(&comfy.join("models").join("loras").join("LU"), &engine, None, Some(&comfy), None, &[]).unwrap_err();
+        let err = items_for(&comfy.join("models").join("loras").join("PNY"), &engine, None, Some(&comfy), None, &[]).unwrap_err();
         assert!(err.contains("inside"), "{err}");
     }
 
     #[test]
     fn the_model_folder_already_in_place_is_not_moved_onto_itself() {
         let tmp = tempfile::tempdir().unwrap();
-        let root = tmp.path().join("LU");
+        let root = tmp.path().join("PNY");
         put(&root.join("Models").join("x.gguf"), b"x");
         let engine = tmp.path().join("engine");
         let items = items_for(&root, &engine, Some(&root.join("Models")), None, None, &[]).unwrap();
@@ -931,16 +931,16 @@ mod tests {
     }
 
     /// The real thing on a machine with two drives (C: and D: on Windows), run by
-    /// hand: `LU_STORAGE_REAL_FROM=C:\\lu-work\\x\\src LU_STORAGE_REAL_TO=D:\\x\\LU
+    /// hand: `PNY_STORAGE_REAL_FROM=C:\\pny-work\\x\\src PNY_STORAGE_REAL_TO=D:\\x\\PNY
     /// cargo test real_move_across_drives -- --ignored --nocapture`. Only the
     /// two folders named there are written; the test makes its own files.
     #[test]
     #[ignore]
     fn real_move_across_drives() {
-        let (Ok(from), Ok(to)) = (std::env::var("LU_STORAGE_REAL_FROM"), std::env::var("LU_STORAGE_REAL_TO")) else {
-            panic!("set LU_STORAGE_REAL_FROM and LU_STORAGE_REAL_TO");
+        let (Ok(from), Ok(to)) = (std::env::var("PNY_STORAGE_REAL_FROM"), std::env::var("PNY_STORAGE_REAL_TO")) else {
+            panic!("set PNY_STORAGE_REAL_FROM and PNY_STORAGE_REAL_TO");
         };
-        let mb: usize = std::env::var("LU_STORAGE_REAL_MB").ok().and_then(|v| v.parse().ok()).unwrap_or(200);
+        let mb: usize = std::env::var("PNY_STORAGE_REAL_MB").ok().and_then(|v| v.parse().ok()).unwrap_or(200);
         let (from, to) = (PathBuf::from(from), PathBuf::from(to));
         assert!(!to.exists(), "the target must be new: {}", to.display());
         let body = |seed: u8, len: usize| -> Vec<u8> { (0..len).map(|i| (i as u8).wrapping_mul(31).wrapping_add(seed)).collect() };
@@ -962,7 +962,7 @@ mod tests {
         println!("plan {plan:?}");
         assert_eq!(plan.files, 2);
         assert_eq!(plan.conflicts, 1);
-        if std::env::var("LU_STORAGE_EXPECT_CROSS").as_deref() == Ok("1") {
+        if std::env::var("PNY_STORAGE_EXPECT_CROSS").as_deref() == Ok("1") {
             assert!(!plan.same_volume, "two drives");
             assert_eq!(plan.cross_bytes, plan.bytes);
         }
@@ -986,13 +986,13 @@ mod tests {
     /// another drive. Plan, move, choose, then what ComfyUI and the downloads
     /// read from it; at the end everything moves back, so the other drive
     /// keeps only empty folders.
-    /// `LU_STORAGE_REAL_COMFY=C:\\lu-work\\w1\\comfy LU_STORAGE_REAL_ROOT=D:\\w1\\LU
+    /// `PNY_STORAGE_REAL_COMFY=C:\\pny-work\\w1\\comfy PNY_STORAGE_REAL_ROOT=D:\\w1\\PNY
     /// cargo test real_storage_flow_on_two_drives -- --ignored --nocapture`
     #[test]
     #[ignore]
     fn real_storage_flow_on_two_drives() {
-        let (Ok(comfy), Ok(root)) = (std::env::var("LU_STORAGE_REAL_COMFY"), std::env::var("LU_STORAGE_REAL_ROOT")) else {
-            panic!("set LU_STORAGE_REAL_COMFY and LU_STORAGE_REAL_ROOT");
+        let (Ok(comfy), Ok(root)) = (std::env::var("PNY_STORAGE_REAL_COMFY"), std::env::var("PNY_STORAGE_REAL_ROOT")) else {
+            panic!("set PNY_STORAGE_REAL_COMFY and PNY_STORAGE_REAL_ROOT");
         };
         let (comfy, root) = (PathBuf::from(comfy), PathBuf::from(root));
         assert!(!comfy.exists() && !root.exists(), "both folders must be new");
@@ -1002,17 +1002,17 @@ mod tests {
         put(&comfy.join("models").join("checkpoints").join("model.safetensors"), &mb(64, 1));
         put(&comfy.join("models").join("loras").join("style.safetensors"), &mb(8, 2));
         put(&comfy.join("models").join("custom_thing").join("keep.bin"), b"not a ComfyUI key, stays");
-        put(&comfy.join("output").join("LU_00001_.png"), &mb(2, 3));
-        put(&comfy.join("output").join("video").join("LU_00002_.mp4"), &mb(3, 4));
+        put(&comfy.join("output").join("PNY_00001_.png"), &mb(2, 3));
+        put(&comfy.join("output").join("video").join("PNY_00002_.mp4"), &mb(3, 4));
         put(&engine.join("qwen.gguf"), &mb(16, 5));
 
         let items = items_for(&root, &engine, None, Some(&comfy), Some(&comfy.join("output")), &[]).unwrap();
         let ids: Vec<&str> = items.iter().map(|i| i.id.as_str()).collect();
         println!("plan {ids:?}");
-        assert_eq!(ids, vec!["luEngine", "comfy:checkpoints", "comfy:loras", "gallery"]);
+        assert_eq!(ids, vec!["pnyEngine", "comfy:checkpoints", "comfy:loras", "gallery"]);
         let cross: u64 = items.iter().map(|i| i.plan.cross_bytes).sum();
         println!("cross {cross} bytes, root drive {:?}, comfy drive {:?}", drive_of(&root), drive_of(&comfy));
-        if std::env::var("LU_STORAGE_EXPECT_CROSS").as_deref() == Ok("1") {
+        if std::env::var("PNY_STORAGE_EXPECT_CROSS").as_deref() == Ok("1") {
             assert!(items.iter().all(|i| !i.plan.same_volume), "two drives");
             assert_eq!(cross, (64 + 8 + 2 + 3 + 16) * 1024 * 1024);
         }
@@ -1026,7 +1026,7 @@ mod tests {
         println!("moved in {:.1} s", started.elapsed().as_secs_f64());
         assert_eq!(std::fs::read(root.join("Models").join("checkpoints").join("model.safetensors")).unwrap(), mb(64, 1));
         assert_eq!(std::fs::read(root.join("Models").join("qwen.gguf")).unwrap(), mb(16, 5));
-        assert_eq!(std::fs::read(root.join("Gallery").join("video").join("LU_00002_.mp4")).unwrap(), mb(3, 4));
+        assert_eq!(std::fs::read(root.join("Gallery").join("video").join("PNY_00002_.mp4")).unwrap(), mb(3, 4));
         assert!(!comfy.join("models").join("loras").join("style.safetensors").exists());
         assert!(comfy.join("models").join("custom_thing").join("keep.bin").is_file(), "only ComfyUI's model keys move");
 
@@ -1040,7 +1040,7 @@ mod tests {
             (GALLERY_KEY, serde_json::json!(root.join("Gallery").to_string_lossy())),
         ]).unwrap();
         let mut user = crate::commands::comfy_user_paths::UserComfyPaths::default();
-        user.take_lu_storage(&lu_choice_in(&config), &config);
+        user.take_pny_storage(&pny_choice_in(&config), &config);
         assert!(storage_move::is_within(&user.write_dir("loras").unwrap(), &models));
         assert!(storage_move::is_within(&user.write_dir("diffusion_models").unwrap(), &models));
         assert_eq!(user.output_dir_or(&comfy), root.join("Gallery"));
@@ -1068,10 +1068,10 @@ mod tests {
     #[test]
     fn check_root_wants_a_full_path_and_a_folder_it_can_write() {
         assert!(check_root("").is_err());
-        assert!(check_root("~/LU").unwrap_err().contains("~"));
-        assert!(check_root("LU").unwrap_err().contains("full path"));
+        assert!(check_root("~/PNY").unwrap_err().contains("~"));
+        assert!(check_root("PNY").unwrap_err().contains("full path"));
         let tmp = tempfile::tempdir().unwrap();
-        let ok = check_root(&tmp.path().join("new").join("LU").to_string_lossy()).unwrap();
+        let ok = check_root(&tmp.path().join("new").join("PNY").to_string_lossy()).unwrap();
         assert!(ok.is_dir());
         assert_eq!(std::fs::read_dir(&ok).unwrap().count(), 0, "the probe is gone again");
     }
@@ -1104,7 +1104,7 @@ mod tests {
         // The layout of 3.1.3 and before: no "shared" at all, so both
         // computers chose the folder the same way.
         let tmp = tempfile::tempdir().unwrap();
-        let share = tmp.path().join("share").join("LU");
+        let share = tmp.path().join("share").join("PNY");
         let studio = pc(tmp.path(), "STUDIO", "id-studio-1");
         let laptop = pc(tmp.path(), "LAPTOP", "id-laptop-2");
 
@@ -1125,7 +1125,7 @@ mod tests {
     #[test]
     fn w69_shared_the_second_computer_keeps_its_own_python_and_gallery() {
         let tmp = tempfile::tempdir().unwrap();
-        let share = tmp.path().join("share").join("LU");
+        let share = tmp.path().join("share").join("PNY");
         let studio = pc(tmp.path(), "STUDIO", "id-studio-1");
         let laptop = pc(tmp.path(), "LAPTOP", "id-laptop-2");
 
@@ -1158,13 +1158,13 @@ mod tests {
         put(&from_gallery.join("a.png"), b"png");
         let tree = storage_move::plan_tree(&from_gallery, &tmp.path().join("x"));
         let items = vec![
-            ItemPlan { id: "luEngine".into(), group: "models".into(), from: "a".into(), to: "b".into(), plan: tree.clone() },
+            ItemPlan { id: "pnyEngine".into(), group: "models".into(), from: "a".into(), to: "b".into(), plan: tree.clone() },
             ItemPlan { id: "gallery".into(), group: "gallery".into(), from: from_gallery.to_string_lossy().to_string(), to: "old".into(), plan: tree.clone() },
             ItemPlan { id: "runtime:python".into(), group: "runtime".into(), from: "c".into(), to: "d".into(), plan: tree },
         ];
         let mine = tmp.path().join("share").join(GALLERY_SUB).join("LAPTOP-abc123");
         let out = shared_items(items, &mine);
-        assert_eq!(out.iter().map(|i| i.id.as_str()).collect::<Vec<_>>(), vec!["luEngine", "gallery"]);
+        assert_eq!(out.iter().map(|i| i.id.as_str()).collect::<Vec<_>>(), vec!["pnyEngine", "gallery"]);
         assert_eq!(out[1].to, mine.to_string_lossy());
         assert_eq!(out[1].plan.files, 1);
     }
@@ -1172,7 +1172,7 @@ mod tests {
     #[test]
     fn w69_a_computer_set_up_the_old_way_lets_go_of_the_shared_python() {
         let tmp = tempfile::tempdir().unwrap();
-        let share = tmp.path().join("share").join("LU");
+        let share = tmp.path().join("share").join("PNY");
         let studio = pc(tmp.path(), "STUDIO", "id-studio-1");
         let laptop = pc(tmp.path(), "LAPTOP", "id-laptop-2");
         choose_in(&share, true, false, &studio.config, &studio.defaults, &studio.me).unwrap();

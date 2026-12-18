@@ -1,9 +1,9 @@
 /**
- * Deep links (lu://...) as a seam.
+ * Deep links (pny://...) as a seam.
  *
  * Every link the system hands to the app goes through ONE door of the logic
  * layer, reportIncomingUrl (src/lib/incoming-url.ts):
- *  - `lu://oauth/callback?...` is the return from signing in. The logic layer
+ *  - `pny://oauth/callback?...` is the return from signing in. The logic layer
  *    finishes it there (handleOAuthCallbackUrl): the user started that sign
  *    in himself a moment ago, so nothing is asked again.
  *  - every other link reaches receiveDeepLink below, registered through
@@ -12,9 +12,9 @@
  *    expires after 5 minutes (DESIGN.md section 3).
  *
  * Ways a link comes in, because none of them is reliable alone:
- *  1. the plugin lu-native through its bridge: onDeepLink delivers the link
+ *  1. the plugin pny-native through its bridge: onDeepLink delivers the link
  *     the app was started with and every later one, each exactly once,
- *  2. without the bridge: the DOM event `lu:deep-link` while the app runs,
+ *  2. without the bridge: the DOM event `pny:deep-link` while the app runs,
  *     and the command `pending_deep_link` at start and on every return to
  *     the foreground. Measured in the iOS simulator: when a link starts the
  *     app cold, Tauri's getCurrent() answers null and the address is lost.
@@ -39,7 +39,7 @@ export const LINK_OFFER_TTL_MS = 5 * 60 * 1000
 
 /**
  * What a link can offer. Today that is one thing: a desktop to pair with.
- * A sign in link is never an offer: the real one (lu://oauth/callback) is
+ * A sign in link is never an offer: the real one (pny://oauth/callback) is
  * finished by the logic layer before it gets here, and nothing else can be
  * finished at all, so offering it only led to "could not be finished"
  * (review N3).
@@ -60,7 +60,7 @@ export interface StoredOffer {
  * page can read, and the other way round.
  */
 export function parseDeepLink(url: string): LinkOffer | null {
-  if (typeof url !== 'string' || !/^lu:/i.test(url.trim())) return null
+  if (typeof url !== 'string' || !/^pny:/i.test(url.trim())) return null
   const target = parsePairingInput(url.trim())
   if (!target) return null
   // As a person would type it: Wi-Fi addresses without "http://".

@@ -13,10 +13,10 @@ import { openCharacterAction } from './support/character-hub'
  * Nothing is booked: frame and video run against the mock, the video job
  * never finishes.
  *
- * Media come from LU_SWAP_MEDIA_DIR (clip.mp4, face1.png, face2.png and
+ * Media come from PNY_SWAP_MEDIA_DIR (clip.mp4, face1.png, face2.png and
  * frame-new.jpg, the built frame the mock hands back) when it is set; without
  * it the spec uses a 1x1 picture and a short clip the browser records from a
- * canvas, which tests the same panel and only looks plainer. LU_SWAP_SHOTS_DIR, when set, receives
+ * canvas, which tests the same panel and only looks plainer. PNY_SWAP_SHOTS_DIR, when set, receives
  * screenshots of the tab in the dark and the light theme.
  */
 
@@ -41,7 +41,7 @@ const SWAP_CATALOG = [
   } as never])
 
 async function media(name: string, mimeType: string, page?: Page) {
-  const dir = process.env.LU_SWAP_MEDIA_DIR
+  const dir = process.env.PNY_SWAP_MEDIA_DIR
   if (dir) {
     const { readFileSync } = await import('node:fs')
     return { name, mimeType, buffer: readFileSync(`${dir}/${name}`) }
@@ -154,7 +154,7 @@ async function openSwap(page: Page): Promise<Seen> {
 }
 
 async function shoot(page: Page, name: string, focus?: string, prefix = 'desktop-app') {
-  const dir = process.env.LU_SWAP_SHOTS_DIR
+  const dir = process.env.PNY_SWAP_SHOTS_DIR
   if (!dir) return
   // The part the shot is about, scrolled into the panel's view.
   if (focus) await page.locator(focus).first().evaluate((el) => el.scrollIntoView({ block: 'end' }))

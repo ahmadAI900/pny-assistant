@@ -232,14 +232,14 @@ function korpus(): string[] {
     '/root', '/var/root', '/usr', '/usr/local/src', '/bin', '/sbin',
     '/System', '/System/Library', '/Library', '/Library/Caches',
     `${HOME}/.ssh`, `${HOME}/.aws/cli`, `${HOME}/.gnupg`, `${HOME}/.kube`,
-    `${HOME}/.docker`, `${HOME}/.config`, `${HOME}/.config/lu`, `${HOME}/.lu`,
+    `${HOME}/.docker`, `${HOME}/.config`, `${HOME}/.config/pny`, `${HOME}/.pny`,
     `${HOME}/Library/Keychains`, `${HOME}/AppData/Roaming`,
     'C:/Windows', 'C:/Windows/System32/config', 'C:/Program Files',
     'C:/Program Files (x86)/App', 'C:/ProgramData', 'c:\\windows\\system32',
     // Der Kletterweg dorthin.
     '/Users/dev/projects/..', '/Users/dev/projects/../..', `${HOME}/projects/../.ssh`,
     // Ordentliche Arbeitsordner.
-    '/Users/dev/projects/lu', '/projects/app', '/opt/work', '/srv/code',
+    '/Users/dev/projects/pny', '/projects/app', '/opt/work', '/srv/code',
     `${HOME}/code/repo`, `${HOME}/Documents/projekt`, 'D:/projects/app',
     '/Volumes/Extern/projekt', '/mnt/data/repo', '/home/tester/repo',
     '//server/share/projekt',
@@ -334,7 +334,7 @@ describe('die Sicherheitseigenschaft selbst', () => {
   it('lässt einen gewöhnlichen Projektordner weiterhin durch', () => {
     // Die Gegenprobe: ein Tor, das alles ablehnt, wäre auch „sicher".
     for (const root of [
-      '/Users/dev/projects/lu', '/projects/app', `${HOME}/code/repo`,
+      '/Users/dev/projects/pny', '/projects/app', `${HOME}/code/repo`,
       '/Volumes/Extern/projekt', '/mnt/data/repo', 'D:/projects/app',
       '//server/share/projekt', `${HOME}/${AGENT_WORKSPACE_DIR}/chat-1`,
     ]) {
@@ -393,9 +393,9 @@ describe('das Tor an der echten Tür', () => {
       devResolveWithinJail({
         path: 'src/app.ts',
         homeDir: HOME,
-        workingDirectory: '/Users/dev/projects/lu',
+        workingDirectory: '/Users/dev/projects/pny',
       }),
-    ).toBe('/Users/dev/projects/lu/src/app.ts')
+    ).toBe('/Users/dev/projects/pny/src/app.ts')
   })
 
   it('prüft den abgeleiteten Sandkasten NICHT — wie resolve_path', () => {

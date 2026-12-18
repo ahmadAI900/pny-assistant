@@ -21,7 +21,7 @@ import { resolve } from 'node:path'
 import { hostPlatform, platformPromptLine, hostEnvironmentBlock, type HostPlatform } from '../host-platform'
 
 describe('hostPlatform', () => {
-  it('recognises the three platforms LU ships on', () => {
+  it('recognises the three platforms PNY ships on', () => {
     expect(hostPlatform({ platform: 'MacIntel', userAgent: 'Mozilla/5.0 (Macintosh)' })).toBe('macos')
     expect(hostPlatform({ platform: 'Win32', userAgent: 'Mozilla/5.0 (Windows NT 10.0)' })).toBe('windows')
     expect(hostPlatform({ platform: 'Linux x86_64', userAgent: 'Mozilla/5.0 (X11; Linux)' })).toBe('linux')

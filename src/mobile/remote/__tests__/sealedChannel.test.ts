@@ -187,7 +187,7 @@ describe('WAECHTER: ueber eine Internet-Adresse nie Klartext', () => {
 describe('QR-Code v2', () => {
   it('liest den Vektor-Link aus PROTOKOLL 18', () => {
     const link =
-      'lu://remote?v=2&id=or24zD2Qk4Z7byxTVSh6WQ&k=BfxuiDY3CQ1PxDDevIm115xptCqC1tiwC6DVMShSvy4&t=MzMzMzMzMzMzMzMzMzMzMw&n=Studio+PC&lan=http%3A%2F%2F192.0.2.10%3A11435&net=https%3A%2F%2Fquiet-river-lamp.trycloudflare.com'
+      'pny://remote?v=2&id=or24zD2Qk4Z7byxTVSh6WQ&k=BfxuiDY3CQ1PxDDevIm115xptCqC1tiwC6DVMShSvy4&t=MzMzMzMzMzMzMzMzMzMzMw&n=Studio+PC&lan=http%3A%2F%2F192.0.2.10%3A11435&net=https%3A%2F%2Fquiet-river-lamp.trycloudflare.com'
     const t = parsePairingInput(link)
     expect(t?.sealed).toEqual({
       uri: link,
@@ -203,16 +203,16 @@ describe('QR-Code v2', () => {
 
   it('weist kaputte Links ab', () => {
     const ok = 'v=2&id=or24zD2Qk4Z7byxTVSh6WQ&k=BfxuiDY3CQ1PxDDevIm115xptCqC1tiwC6DVMShSvy4&t=MzMzMzMzMzMzMzMzMzMzMw&n=PC'
-    expect(parsePairingInput(`lu://remote?${ok}&net=${encodeURIComponent(NET)}`)?.sealed?.tunnel).toBe(NET)
+    expect(parsePairingInput(`pny://remote?${ok}&net=${encodeURIComponent(NET)}`)?.sealed?.tunnel).toBe(NET)
     for (const bad of [
-      `lu://remote?${ok}`,
-      `lu://remote?${ok.replace('v=2', 'v=3')}&lan=${encodeURIComponent(LAN)}`,
-      `lu://remote?${ok}&lan=${encodeURIComponent(LAN)}&lan=${encodeURIComponent(LAN)}`,
-      `lu://remote?${ok}&net=${encodeURIComponent('http://x.trycloudflare.com')}`,
-      `lu://remote?${ok}&net=${encodeURIComponent('https://evil.example')}`,
-      `lu://remote?${ok}&lan=${encodeURIComponent(`${LAN}/mobile`)}`,
-      `lu://remote?${ok.replace('id=or24zD2Qk4Z7byxTVSh6WQ', 'id=short')}&lan=${encodeURIComponent(LAN)}`,
-      `lu://remote?${ok.replace('n=PC', 'n=%0A')}&lan=${encodeURIComponent(LAN)}`,
+      `pny://remote?${ok}`,
+      `pny://remote?${ok.replace('v=2', 'v=3')}&lan=${encodeURIComponent(LAN)}`,
+      `pny://remote?${ok}&lan=${encodeURIComponent(LAN)}&lan=${encodeURIComponent(LAN)}`,
+      `pny://remote?${ok}&net=${encodeURIComponent('http://x.trycloudflare.com')}`,
+      `pny://remote?${ok}&net=${encodeURIComponent('https://evil.example')}`,
+      `pny://remote?${ok}&lan=${encodeURIComponent(`${LAN}/mobile`)}`,
+      `pny://remote?${ok.replace('id=or24zD2Qk4Z7byxTVSh6WQ', 'id=short')}&lan=${encodeURIComponent(LAN)}`,
+      `pny://remote?${ok.replace('n=PC', 'n=%0A')}&lan=${encodeURIComponent(LAN)}`,
     ]) {
       expect(parsePairingInput(bad), bad).toBeNull()
     }

@@ -44,7 +44,7 @@ describe('the feature stays out of every shipped build', () => {
     expect(files.length).toBeGreaterThan(5)
     for (const f of files) {
       expect(read(f), f).not.toMatch(/features?[\s=,"']+[^\n]*test-login/)
-      expect(read(f), f).not.toMatch(/VITE_LU_TEST_LOGIN\s*[:=]/)
+      expect(read(f), f).not.toMatch(/VITE_PNY_TEST_LOGIN\s*[:=]/)
     }
   })
 
@@ -62,7 +62,7 @@ describe('the feature stays out of every shipped build', () => {
     const app = code(read('src/App.tsx'))
     const at = app.indexOf("import('./lib/test-login')")
     expect(at).toBeGreaterThan(-1)
-    expect(app.slice(Math.max(0, at - 160), at)).toMatch(/if \(import\.meta\.env\.VITE_LU_TEST_LOGIN === '1'\) \{\s*void $/)
+    expect(app.slice(Math.max(0, at - 160), at)).toMatch(/if \(import\.meta\.env\.VITE_PNY_TEST_LOGIN === '1'\) \{\s*void $/)
     // No other file of the app reaches it.
     const others = execFileSync('git', ['grep', '-l', 'test-login', '--', 'src'], { cwd: root, encoding: 'utf8' })
       .split('\n').filter(Boolean)
@@ -87,18 +87,18 @@ describe('the guard script', () => {
     }
   }
   it('passes a clean build and fails one with any of the three traces', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'lu-tl-'))
+    const dir = mkdtempSync(join(tmpdir(), 'pny-tl-'))
     writeFileSync(join(dir, 'index.js'), 'console.log("plain app")')
     writeFileSync(join(dir, 'prog'), Buffer.from([0, 1, 2, 3, 0x41, 0x42, 0]))
     expect(run(dir)).toBe(0)
     for (const trace of [TEST_LOGIN_MARKER, 'test_login_take', '--test-login-stdin']) {
-      const bad = mkdtempSync(join(tmpdir(), 'lu-tl-'))
+      const bad = mkdtempSync(join(tmpdir(), 'pny-tl-'))
       writeFileSync(join(bad, 'prog'), Buffer.concat([Buffer.from([0, 7, 0]), Buffer.from(trace), Buffer.from([0])]))
       expect(run(dir, bad), trace).toBe(1)
     }
   })
   it('a missing path is an error, not a pass', () => {
-    expect(run(join(tmpdir(), 'lu-tl-does-not-exist'))).toBe(2)
+    expect(run(join(tmpdir(), 'pny-tl-does-not-exist'))).toBe(2)
   })
 })
 

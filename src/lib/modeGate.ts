@@ -3,7 +3,7 @@ import { getProviderIdFromModel } from '../api/providers'
 /**
  * The Cloud switch is a MONEY gate: a model from the wrong mode must never
  * reach a provider. Discord bug-reports 2026-08-09: with no
- * local model installed, flipping the switch to Local left the lu-cloud model
+ * local model installed, flipping the switch to Local left the pny-cloud model
  * silently active and every chat kept billing credits. The AppShell reselect
  * keeps the header honest; this predicate is what the send path enforces.
  *
@@ -15,6 +15,6 @@ export function modelOutOfMode(
   appMode: string | undefined,
 ): boolean {
   if (!modelName) return false
-  const cloudSelected = getProviderIdFromModel(modelName) === 'lu-cloud'
+  const cloudSelected = getProviderIdFromModel(modelName) === 'pny-cloud'
   return cloudSelected !== (appMode === 'cloud')
 }

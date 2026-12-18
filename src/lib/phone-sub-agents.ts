@@ -45,7 +45,7 @@ export function setChatModelSource(source: ModelSource): void {
 export function isEngineModelName(name: string | null | undefined): boolean {
   if (!name) return false
   const provider = getProviderIdFromModel(name)
-  return provider !== 'lu-cloud' && provider !== 'anthropic' && !isCompatProviderId(provider)
+  return provider !== 'pny-cloud' && provider !== 'anthropic' && !isCompatProviderId(provider)
 }
 
 /** May a run with this chat model start sub agents on this device? */

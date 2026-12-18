@@ -1,6 +1,6 @@
 /**
  * Discord (3.0.7): a Mistral or Devstral template raises on two consecutive
- * turns of the same role. LU merged them only where strict alternation was
+ * turns of the same role. PNY merged them only where strict alternation was
  * on, which is a request without tools, and since Chat Tools are always on
  * most requests carry tools. Now two plain turns of one role become one on
  * every request, both texts kept in order with their speaker tags; tool

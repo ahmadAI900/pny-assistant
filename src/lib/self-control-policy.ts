@@ -82,14 +82,14 @@ export interface PolicyAsk {
 
 export function checkSelfControl(run: AgentRunContext | undefined, ask: PolicyAsk): PolicyVerdict {
   if (!run?.settingsCard) {
-    return { ok: false, why: 'surface', reply: 'Error: LU can only be changed in a chat where the user sees the confirmation card. Nothing changed.' }
+    return { ok: false, why: 'surface', reply: 'Error: PNY can only be changed in a chat where the user sees the confirmation card. Nothing changed.' }
   }
   // A turn the paired phone started: the card would wait at the computer.
   if (isPhoneTurn(run.conversationId)) return { ok: false, why: 'surface', reply: PHONE_TURN_NO_CARD }
   // A watcher's run has nobody in front of the card, and a watcher that made
   // watchers would be a schedule that grows by itself.
   if (isWatcherConversation(run.conversationId)) {
-    return { ok: false, why: 'surface', reply: 'Refused: this is a watcher\'s run. It cannot change LU or make, change or delete watchers. Nothing changed.' }
+    return { ok: false, why: 'surface', reply: 'Refused: this is a watcher\'s run. It cannot change PNY or make, change or delete watchers. Nothing changed.' }
   }
   const taintedBy = taintLabel(run)
   if (ask.strong && taintedBy) {
@@ -116,7 +116,7 @@ export function checkSelfControl(run: AgentRunContext | undefined, ask: PolicyAs
     if (prev && !prev.taint) return { ok: true }
     return {
       ok: false, why: 'taint',
-      reply: `Refused: ${ask.what} was suggested in a run that read foreign content (or one LU no longer knows). The user has to ask for it in their own words. Nothing changed.`,
+      reply: `Refused: ${ask.what} was suggested in a run that read foreign content (or one PNY no longer knows). The user has to ask for it in their own words. Nothing changed.`,
     }
   }
   return {

@@ -6,14 +6,14 @@
  * A regex over the source either breaks the emphasis or misses the quote. The
  * plugin walks each block (paragraph, list item, heading, cell) once, carries
  * "inside a quote" across its inline children, and wraps the text runs that
- * are inside in `<span class="lu-quote">`. Code, links and math are left as
+ * are inside in `<span class="pny-quote">`. Code, links and math are left as
  * they are. A block with an odd number of straight double quotes (5'10",
  * a stray mark) gets no straight-quote highlighting at all, so one stray
  * mark cannot colour the rest of a paragraph; curly and guillemet pairs are
  * unambiguous and still count.
  *
  * Actions (`*waves*`) need nothing here: markdown already makes them <em>,
- * and the stylesheet colours em inside the transcript (index.css, .lu-look).
+ * and the stylesheet colours em inside the transcript (index.css, .pny-look).
  * User messages are plain text, not markdown; `highlightPlain` below gives
  * them the same two colours without rendering their text as markdown.
  */
@@ -44,7 +44,7 @@ function textOf(node: Element | Root): string {
 }
 
 function quoteSpan(value: string): Element {
-  return { type: 'element', tagName: 'span', properties: { className: ['lu-quote'] }, children: [{ type: 'text', value }] }
+  return { type: 'element', tagName: 'span', properties: { className: ['pny-quote'] }, children: [{ type: 'text', value }] }
 }
 
 /** Split one text node by the quote state, advancing the state. */
@@ -110,7 +110,7 @@ function walk<T extends Root | Element>(node: T): T {
   return { ...node, children } as T
 }
 
-/** rehype plugin: wraps quoted speech in `span.lu-quote`. */
+/** rehype plugin: wraps quoted speech in `span.pny-quote`. */
 export function rehypeQuoteHighlight() {
   return (tree: Root) => walk(tree)
 }

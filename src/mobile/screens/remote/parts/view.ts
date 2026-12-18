@@ -46,7 +46,7 @@ export function errorField(error: RemoteErrorInfo | null): 'address' | 'passcode
     case 'invalid-address':
     case 'unreachable':
     case 'timeout':
-    case 'not-lu':
+    case 'not-pny':
     case 'protocol':
       return 'address'
     case 'invalid-code':
@@ -74,7 +74,7 @@ export interface ConnectStart {
 /**
  * Pure: what R2 shows when it opens.
  *
- * A pairing link that was just handed over (lu://remote..., G14 "Continue")
+ * A pairing link that was just handed over (pny://remote..., G14 "Continue")
  * wins over everything: it is what the user asked for a moment ago. Then
  * what was typed before, then the desktop that is set up, then a link offer
  * that was not answered yet (address only, the offer keeps its code).
@@ -325,7 +325,7 @@ export function stepPermissionName(step: Pick<RemoteAgentStep, 'tool' | 'needsPe
 
 /**
  * Pure: the name of a desktop model for the screen. A Windows desktop with
- * the LU engine names a model by its whole file path
+ * the PNY engine names a model by its whole file path
  * ("C:\\Users\\...\\Qwen3.5-9B-Q4_K_M.gguf"); the chip and the list show the
  * file name without the folder and without ".gguf". What is sent to the
  * desktop stays the real id.

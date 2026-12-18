@@ -17,5 +17,5 @@ export async function applyFitAction(action: FitAction, modelPath: string | null
   updateSettings({ builtinEngine: next })
   if (!modelPath) return
   await swapBundledModel(modelPath, next)
-  if (typeof window !== 'undefined') window.dispatchEvent(new Event('lu-context-reloaded'))
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('pny-context-reloaded'))
 }

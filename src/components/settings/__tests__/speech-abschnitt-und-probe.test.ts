@@ -176,7 +176,7 @@ describe('AS-09: der Abschnitt ist ausgezogen, nicht nur verschoben', () => {
   })
 
   it('D-S30 gilt auch hier: der gewaehlte Motor ist kein Aktionsknopf', () => {
-    expect(SPEECH).toContain('bg-lu-accent-soft text-gray-900 dark:text-white border-lu-accent-edge dark:border-lu-accent')
+    expect(SPEECH).toContain('bg-pny-accent-soft text-gray-900 dark:text-white border-pny-accent-edge dark:border-pny-accent')
     expect(SPEECH).not.toContain('bg-gray-200 dark:bg-white/15 text-gray-900 dark:text-white border-gray-300')
   })
 })

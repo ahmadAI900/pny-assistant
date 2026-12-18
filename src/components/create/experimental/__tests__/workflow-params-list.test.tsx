@@ -2,7 +2,7 @@
 /**
  * GitHub wish #8 on screen: the "Workflow parameters" list under the advanced
  * settings of Create, for an imported workflow. Controls by type, a change is
- * stored per workflow, Reset goes back to the file, what LU sets is not a
+ * stored per workflow, Reset goes back to the file, what PNY sets is not a
  * second control, and the search finds a setting by name.
  */
 import { createElement } from 'react'
@@ -17,7 +17,7 @@ import type { WorkflowTemplate } from '../../../../types/workflows'
 // newer COMBO shape and a long text.
 const defs = {
   ...objectInfo,
-  LU_TestToggle: {
+  PNY_TestToggle: {
     input: {
       required: { enabled: ['BOOLEAN', { default: true }], mode: ['COMBO', { options: ['fast', 'slow'] }] },
       optional: { note: ['STRING', { multiline: true }] },
@@ -52,7 +52,7 @@ async function renderList() {
   await waitFor(() => expect(screen.getByRole('button', { name: 'Lora name' }).getAttribute('aria-haspopup')).toBe('listbox'))
 }
 
-/** C79: a list is LU's own picker now. Open it and click the row. */
+/** C79: a list is PNY's own picker now. Open it and click the row. */
 function pick(name: string, row: string) {
   fireEvent.click(screen.getByRole('button', { name }))
   fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: row }))
@@ -73,7 +73,7 @@ describe('Workflow parameters in Create', () => {
     expect(strength.type).toBe('number')
     expect(strength.min).toBe('-100')
     expect(strength.step).toBe('0.01')
-    fireEvent.click(screen.getByRole('button', { name: /LU_TestToggle/ }))
+    fireEvent.click(screen.getByRole('button', { name: /PNY_TestToggle/ }))
     expect((screen.getByLabelText('Enabled') as HTMLInputElement).type).toBe('checkbox')
     expect(screen.getByLabelText('Note').tagName).toBe('TEXTAREA')
     expect(screen.getByRole('button', { name: 'Mode' }).getAttribute('aria-haspopup')).toBe('listbox')
@@ -97,11 +97,11 @@ describe('Workflow parameters in Create', () => {
     expect((screen.getByLabelText('Strength clip') as HTMLInputElement).value).toBe('1')
   })
 
-  it('does not offer what LU sets itself, and says so', async () => {
+  it('does not offer what PNY sets itself, and says so', async () => {
     await renderList()
     fireEvent.click(screen.getByRole('button', { name: /Sampler/ }))
     const sampler = node(/Sampler/)
-    expect(within(sampler).getByText('Set by LU: Seed, Steps, CFG, Sampler, Scheduler')).toBeTruthy()
+    expect(within(sampler).getByText('Set by PNY: Seed, Steps, CFG, Sampler, Scheduler')).toBeTruthy()
     expect(within(sampler).queryByLabelText('Steps')).toBeNull()
     expect(within(sampler).queryByLabelText('Cfg')).toBeNull()
     expect(within(sampler).getByLabelText('Denoise')).toBeTruthy()
@@ -110,12 +110,12 @@ describe('Workflow parameters in Create', () => {
   it('offers the VAE with Auto first, and a pick is stored', async () => {
     await renderList()
     fireEvent.click(screen.getByRole('button', { name: /VAELoader/ }))
-    expect(screen.getByRole('button', { name: 'Vae name' }).textContent).toBe('Auto (LU picks a match)')
+    expect(screen.getByRole('button', { name: 'Vae name' }).textContent).toBe('Auto (PNY picks a match)')
     fireEvent.click(screen.getByRole('button', { name: 'Vae name' }))
-    expect(within(screen.getByRole('listbox')).getAllByRole('option')[0].textContent).toBe('Auto (LU picks a match)')
+    expect(within(screen.getByRole('listbox')).getAllByRole('option')[0].textContent).toBe('Auto (PNY picks a match)')
     fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'ae.safetensors' }))
     expect(useWorkflowStore.getState().paramOverrides['wf-1']).toEqual({ '12': { vae_name: 'ae.safetensors' } })
-    pick('Vae name', 'Auto (LU picks a match)')
+    pick('Vae name', 'Auto (PNY picks a match)')
     expect(useWorkflowStore.getState().paramOverrides['wf-1']).toBeUndefined()
   })
 
@@ -174,7 +174,7 @@ describe('Workflow parameters in Create', () => {
     render(createElement(ActiveWorkflowParams, { modelName: 'flux1-dev.safetensors', modelType: 'flux' }))
     const note = await screen.findByTestId('own-workflow-misfit')
     expect(note.textContent).toContain('Your workflow "My SDXL" is not used: this model is a diffusion model and needs a UNETLoader')
-    expect(note.textContent).toContain('LU builds its own workflow for this model instead.')
+    expect(note.textContent).toContain('PNY builds its own workflow for this model instead.')
   })
 
   it('C72: a fitting workflow shows no such line', async () => {

@@ -28,7 +28,7 @@ import { exportAll as exportMemoryVectors, memoryVectorsRevision } from './memor
  *  Never a real documentId. Same value the desktop shell uses. */
 export const MEMORY_VECTORS_BACKUP_KEY = '__memory_vectors__'
 
-export const RAG_BACKUP_FINGERPRINT_KEY = 'lu-rag-backup-fingerprint'
+export const RAG_BACKUP_FINGERPRINT_KEY = 'pny-rag-backup-fingerprint'
 
 export type RagBackupOutcome = 'written' | 'unchanged' | 'failed'
 

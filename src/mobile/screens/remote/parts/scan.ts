@@ -9,7 +9,7 @@
 import { displayAddress, parsePairingInput, type PairingTarget } from '../../../remote/pairingLink'
 
 export type ScanReading =
-  /** The text is an address of LU Remote Access. */
+  /** The text is an address of PNY Remote Access. */
   | { kind: 'desktop'; target: PairingTarget; address: string; text: string }
   /** A code, but not one of ours (a web address of something else is caught by the probe later, a plain text here). */
   | { kind: 'foreign' }

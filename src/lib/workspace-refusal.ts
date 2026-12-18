@@ -3,7 +3,7 @@
 // Discord 2026-09-28 (a user: "I've tried configuring this every possible
 // way, but I still can't get my models to access my files"). Every agent
 // permission stood on Auto, and it did not help: the file tools only ever work
-// inside the chat's working folder, the Sandbox or a folder picked in LU's
+// inside the chat's working folder, the Sandbox or a folder picked in PNY's
 // dialog, and the refusal for anything else reached the user as a grey line
 // inside a collapsed tool block. The model got the raw sentence without a
 // hint, and a small one answered "I can't access your files".

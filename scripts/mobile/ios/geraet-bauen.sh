@@ -1,13 +1,13 @@
 #!/bin/zsh
-# Baut LU fuer ein echtes iPhone (Ziel aarch64-apple-ios), UNSIGNIERT.
+# Baut PNY fuer ein echtes iPhone (Ziel aarch64-apple-ios), UNSIGNIERT.
 #
 # Aufruf:   scripts/mobile/ios/geraet-bauen.sh [cargo-features]
-# Beispiel: VITE_LU_STORE_PRESET=appstore VITE_LU_REPORT_URL=https://... scripts/mobile/ios/geraet-bauen.sh
+# Beispiel: VITE_PNY_STORE_PRESET=appstore VITE_PNY_REPORT_URL=https://... scripts/mobile/ios/geraet-bauen.sh
 #                                                          (gewoehnlicher Release-Bau)
-#           VITE_LU_STORE_PRESET=open scripts/mobile/ios/geraet-bauen.sh abnahme
+#           VITE_PNY_STORE_PRESET=open scripts/mobile/ios/geraet-bauen.sh abnahme
 #                                                          (inspizierbar, NIE fuer den Store)
-# Ohne VITE_LU_STORE_PRESET bricht das Skript ab (scripts/mobile/store-bau-pruefen.sh).
-# Ergebnis: src-tauri/gen/apple/build/geraet-unsigniert/LU.app
+# Ohne VITE_PNY_STORE_PRESET bricht das Skript ab (scripts/mobile/store-bau-pruefen.sh).
+# Ergebnis: src-tauri/gen/apple/build/geraet-unsigniert/PNY.app
 #
 # Wozu: der Simulator-Bau (bauen.sh) beweist nicht, dass das Geraeteziel
 # baut und linkt (andere Bibliotheken, Metal an, eigenes Entitlement). Dieser
@@ -38,11 +38,11 @@ export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:$PATH"
 unset APPLE_DEVELOPMENT_TEAM || true
 
 # Wie in bauen.sh: der Testhaken nur, wenn das Feature genannt ist.
-unset VITE_LU_ABNAHME || true
+unset VITE_PNY_ABNAHME || true
 if [ -n "$FEATURES" ]; then
   for FEATURE in $(printf '%s' "$FEATURES" | tr ',' ' '); do
     NAME="$(printf '%s' "$FEATURE" | tr '[:lower:]-' '[:upper:]_' | tr -cd 'A-Z0-9_')"
-    [ -n "$NAME" ] && export "VITE_LU_${NAME}=1"
+    [ -n "$NAME" ] && export "VITE_PNY_${NAME}=1"
   done
 fi
 
@@ -69,7 +69,7 @@ cd "$WURZEL"
 "$WURZEL/scripts/mobile/store-bau-pruefen.sh" release
 # Nur =mobile packt die Handy-Oberflaeche ein (src/main.tsx). Ohne die Variable
 # ist das Paket ein Desktop-Paket.
-export VITE_LU_BUILD_TARGET=mobile
+export VITE_PNY_BUILD_TARGET=mobile
 touch src-tauri/tauri.conf.json
 APPLE="src-tauri/gen/apple"
 ZIEL="$APPLE/build/geraet-unsigniert"
@@ -84,7 +84,7 @@ ARGS=(ios build --target aarch64 --ci)
 # Berechtigungstexte je Store-Preset: nur ein Bau mit Fernzugriff nennt das
 # lokale Netz und den QR-Code (scripts/mobile/ios/preset-plist.mjs). Der Aufruf
 # nimmt zuerst heraus, was ein frueherer Bau in die Info.plist gemischt hat.
-PRESET_CONFIG="$(node "$WURZEL/scripts/mobile/ios/preset-plist.mjs" vorbereiten "${VITE_LU_STORE_PRESET:-open}")"
+PRESET_CONFIG="$(node "$WURZEL/scripts/mobile/ios/preset-plist.mjs" vorbereiten "${VITE_PNY_STORE_PRESET:-open}")"
 [ -n "$PRESET_CONFIG" ] && ARGS+=(--config "$PRESET_CONFIG")
 echo "[geraet] npx tauri ${ARGS[*]}  (unsigniert, IPHONEOS_DEPLOYMENT_TARGET=$IPHONEOS_DEPLOYMENT_TARGET)"
 START=$(date +%s)
@@ -113,7 +113,7 @@ mkdir -p "$ZIEL"
 cp -R "$APP" "$ZIEL/"
 APP="$ZIEL/$(basename "$APP")"
 BIN="$APP/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Info.plist")"
-# Schema lu://, Berechtigungstexte, Privacy Manifest: bricht den Bau ab, wenn etwas fehlt.
+# Schema pny://, Berechtigungstexte, Privacy Manifest: bricht den Bau ab, wenn etwas fehlt.
 sh "$WURZEL/scripts/mobile/ios/pruefe-paket.sh" "$APP"
 # Womit das Paket gebaut wurde, fuer die Abnahme (Punkt 8 liest das Preset hier).
 "$WURZEL/scripts/mobile/bau-beleg.sh" release "$FEATURES" "$APP"

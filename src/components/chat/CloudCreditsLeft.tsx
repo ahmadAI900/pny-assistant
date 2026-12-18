@@ -37,7 +37,7 @@ export function CloudCreditsLeft() {
         else useUIStore.getState().openSettingsAt({ tab: 'general' })
       }}
       // Tabular figures for the number; the empty sentence is words, in the row's own type.
-      className={`shrink-0 whitespace-nowrap ${TOOLBAR_LABEL_TEXT} ${credits.tone === 'empty' ? '' : 'lu-hud-num '}${red ? HINWEIS_TEXT.fehler : HINWEIS_TEXT.ruhig} hover:opacity-80 transition-opacity`}
+      className={`shrink-0 whitespace-nowrap ${TOOLBAR_LABEL_TEXT} ${credits.tone === 'empty' ? '' : 'pny-hud-num '}${red ? HINWEIS_TEXT.fehler : HINWEIS_TEXT.ruhig} hover:opacity-80 transition-opacity`}
     >
       {credits.short}
     </button>

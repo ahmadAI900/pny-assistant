@@ -4,9 +4,9 @@
  * ## Warum es diese Datei zusaetzlich zu `das-zeichen-ist-vektor.test.ts` gibt
  *
  * Die Wache von `b3f0f786` sucht in `src/components/**` nach der Zeichenkette
- * `LU-monogram-bw.png`. Sie hat damit zehn Einbindungen dichtgemacht und eine
+ * `PNY-monogram-bw.png`. Sie hat damit zehn Einbindungen dichtgemacht und eine
  * uebersehen: `create/experimental/Stage.tsx` zeigte auf 56px
- * `/LU-monogram-white.png` — eine BYTEIDENTISCHE Kopie derselben 512x512-
+ * `/PNY-monogram-white.png` — eine BYTEIDENTISCHE Kopie derselben 512x512-
  * Bitmap (beide MD5 `bfc4322611...`, beide 3.219 Byte). Ein zweiter Dateiname
  * fuer dasselbe Bild, und die Wache war blind dafuer.
  *
@@ -33,7 +33,7 @@
  * eine Bildroute — deshalb liegt der Vektor dort als `<symbol>` im Dokument,
  * und die vier Stellen holen ihn per `<use>`. Seitdem laeuft diese Wache
  * auch ueber `mobile-client/`; die Drift zwischen Sprite und
- * `public/LU-monogram.svg` haelt `mobile-hauszeichen-ist-vektor.test.ts`.
+ * `public/PNY-monogram.svg` haelt `mobile-hauszeichen-ist-vektor.test.ts`.
  *
  * Run: npx vitest run src/components/layout/__tests__/kein-raster-als-hauszeichen.test.ts
  */
@@ -45,8 +45,8 @@ const ROOT = resolve(__dirname, '..', '..', '..', '..')
 const SRC = resolve(ROOT, 'src')
 
 /**
- * Ein Marken-Dateiname mit Rasterendung. Bewusst breit: `LU-monogram-bw.png`,
- * `LU-monogram-white.png`, `logo-bw-2k.png`, `brand@2x.webp` — alle drin.
+ * Ein Marken-Dateiname mit Rasterendung. Bewusst breit: `PNY-monogram-bw.png`,
+ * `PNY-monogram-white.png`, `logo-bw-2k.png`, `brand@2x.webp` — alle drin.
  * `favicon.png` bewusst NICHT: das ist ein Plattformsymbol (siehe unten).
  */
 const RASTER_MARKE = /[\w@-]*(?:monogram|logo|brand|wordmark)[\w@-]*\.(?:png|jpe?g|webp|gif|bmp|ico|avif)/i
@@ -98,18 +98,18 @@ describe('das Hauszeichen ist nirgends mehr ein Rasterbild', () => {
     const code = nurCode(INDEX_HTML)
     expect(code).not.toMatch(RASTER_MARKE)
     // Und positiv: der Splash zeigt wirklich die Vektorfassung.
-    expect(code).toMatch(/<img src="\/LU-monogram\.svg"/)
+    expect(code).toMatch(/<img src="\/PNY-monogram\.svg"/)
   })
 
   it('der Pfad steht GENAU einmal im ganzen Projekt-Quelltext: in brand.ts', () => {
     const literale = DATEIEN
       .filter(([rel]) => rel !== 'src/components/layout/brand.ts')
-      .filter(([, code]) => code.includes("'/LU-monogram"))
+      .filter(([, code]) => code.includes("'/PNY-monogram"))
       .map(([rel]) => rel)
     expect(literale, `zweite Kopie des Pfads: ${literale.join(', ')}`).toEqual([])
 
     const brand = readFileSync(resolve(SRC, 'components', 'layout', 'brand.ts'), 'utf-8')
-    expect(brand).toMatch(/export const MONOGRAM = '\/LU-monogram\.svg'/)
+    expect(brand).toMatch(/export const MONOGRAM = '\/PNY-monogram\.svg'/)
   })
 
   it('jedes <img>, das die Marke zeigt, zieht die Konstante statt eines Pfads', () => {
@@ -127,7 +127,7 @@ describe('das Hauszeichen ist nirgends mehr ein Rasterbild', () => {
 
 describe('und das Zeichen funktioniert in beiden Themes', () => {
   const brand = readFileSync(resolve(SRC, 'components', 'layout', 'brand.ts'), 'utf-8')
-  const svg = readFileSync(resolve(ROOT, 'public', 'LU-monogram.svg'), 'utf-8')
+  const svg = readFileSync(resolve(ROOT, 'public', 'PNY-monogram.svg'), 'utf-8')
 
   it('das SVG ist weiss gezeichnet — eine Farbe, an einer Stelle', () => {
     const fuellungen = [...svg.matchAll(/fill="([^"]+)"/g)].map((m) => m[1])

@@ -758,9 +758,9 @@ fn signatures_are_domain_separated() {
     let m1 = announce_message(&a.desktop_id, &pk_b64, ADDR, T0).unwrap();
     let m2 = signin_message(code, T0).unwrap();
     let m3 = bind_message(&s.x25519_public());
-    assert!(m1.starts_with(b"lu-remote-v1/announce\n"));
-    assert!(m2.starts_with(b"lu-remote-v1/signin\n"));
-    assert!(m3.starts_with(b"lu-remote-v1/bind\n"));
+    assert!(m1.starts_with(b"pny-remote-v1/announce\n"));
+    assert!(m2.starts_with(b"pny-remote-v1/signin\n"));
+    assert!(m3.starts_with(b"pny-remote-v1/bind\n"));
     assert!(verify_ed25519(&pk, &m1, &a_sig).is_ok());
 }
 
@@ -781,7 +781,7 @@ fn link() -> PairingLink {
 #[test]
 fn pairing_link_round_trip() {
     let uri = link().to_uri().unwrap();
-    assert!(uri.starts_with("lu://remote?v=2&id="));
+    assert!(uri.starts_with("pny://remote?v=2&id="));
     let back = PairingLink::parse(&uri).unwrap();
     assert_eq!(back.desktop_id, link().desktop_id);
     assert_eq!(back.desktop_x25519, link().desktop_x25519);
@@ -798,7 +798,7 @@ fn pairing_link_rejects() {
     let uri = link().to_uri().unwrap();
     for bad in [
         uri.replace("v=2", "v=1"),
-        uri.replace("lu://remote?", "lu://other?"),
+        uri.replace("pny://remote?", "pny://other?"),
         format!("{uri}&v=2"),
         uri.replace("net=https%3A%2F%2F", "net=http%3A%2F%2F"),
         uri.replace("lan=http%3A%2F%2F192.0.2.10%3A11435", "lan=http%3A%2F%2F192.0.2.10"),
@@ -835,7 +835,7 @@ const V_BIND_SIG: &str = "eCfR3elhT_yNRtSRxsR7-Y3yD1PLu753X9NMlpeLxnCkO0oR5D9Uog
 const V_HS1_SHA256_HEX: &str = "9f71e162f5a041515db0b970b32ced1172297822e907a2788c9eafc9e21ea379";
 const V_HS2_SHA256_HEX: &str = "29743ecf7c948e309cf8afa6dc6ab4709f0f80e2726036f9568a63d9d9215823";
 const V_SID: &str = "o14e4jOrR2JmBdWPRdLLRA";
-/// QR path comparison code (label "lu-remote-v1/sas-qr\n").
+/// QR path comparison code (label "pny-remote-v1/sas-qr\n").
 const V_SAS: &str = "568868";
 const V_HANDSHAKE_H_HEX: &str = "2733cd4c8e7fc7129eb3f9da19ca6b62d2dfc60abcfa231c5903ca7bef55d7c2";
 

@@ -37,7 +37,7 @@ export function DownloadLimitSetting() {
       <div className="t-micro text-gray-500 leading-relaxed">
         {limit > 0
           ? `Model downloads share ${limit} MB/s between them. 0 removes the limit.`
-          : '0 = no limit. Applies to the model files LU downloads itself, all of them together. Ollama pulls and installs are not limited.'}
+          : '0 = no limit. Applies to the model files PNY downloads itself, all of them together. Ollama pulls and installs are not limited.'}
       </div>
     </div>
   )

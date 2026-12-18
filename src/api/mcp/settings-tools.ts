@@ -1,11 +1,11 @@
-// The tools that read and change LU's own settings on request (A11, 3.0.8,
+// The tools that read and change PNY's own settings on request (A11, 3.0.8,
 // grown in C60 / 3.1.0): "stell Auto Compact auf 80". get_settings only
 // reads. set_setting and set_settings change nothing until the user accepts
 // the card in the tool call, also in Bypass.
 //
 // Like the Create tools they stand apart from BUILTIN_TOOLS: that list is
 // mirrored to the phone and offered in every Code turn. These ride along only
-// when a message is about LU itself (lib/settings-tool-names.ts), and only on
+// when a message is about PNY itself (lib/settings-tool-names.ts), and only on
 // surfaces that draw the card: the chat, Agent and Code. A sub-agent, a voice
 // session, a workflow or the local API never get them (run.settingsCard).
 //
@@ -47,9 +47,9 @@ const AREA_NAMES = Object.keys(SETTINGS_AREAS).join(', ')
 export const SETTINGS_TOOLS: MCPToolDefinition[] = [
   {
     name: GET_SETTINGS,
-    description: 'Read LU app settings, one line each. No argument: the areas. '
+    description: 'Read PNY app settings, one line each. No argument: the areas. '
       + 'area or query (a key or a word like compact): the keys. Read only. Call before set_setting.',
-    brief: 'Read LU app settings by area or search word.',
+    brief: 'Read PNY app settings by area or search word.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -63,9 +63,9 @@ export const SETTINGS_TOOLS: MCPToolDefinition[] = [
   },
   {
     name: SET_SETTING,
-    description: 'Change one LU app setting. Nothing changes until the user accepts the card. '
+    description: 'Change one PNY app setting. Nothing changes until the user accepts the card. '
       + 'Locked keys are refused. Use a key and a value get_settings lists.',
-    brief: 'Change one LU app setting; the user confirms on a card.',
+    brief: 'Change one PNY app setting; the user confirms on a card.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -102,14 +102,14 @@ export async function executeGetSettings(args: ToolArgs): Promise<string> {
   const area: SettingsArea | null = isArea(areaArg) ? areaArg : isArea(qArea) ? qArea : null
   if (area) {
     const inArea = CATALOG.filter((c) => areaOf(c) === area)
-    return listed(st, inArea, `LU settings, ${SETTINGS_AREAS[area].label} (key = value | allowed | what):`)
+    return listed(st, inArea, `PNY settings, ${SETTINGS_AREAS[area].label} (key = value | allowed | what):`)
   }
   if (!query) {
     // The map, not the territory: seventy lines would fill a small model's
     // whole window. One line per area, then the model asks for one.
     const counts = (Object.keys(SETTINGS_AREAS) as (keyof typeof SETTINGS_AREAS)[])
       .map((a) => `${a} (${CATALOG.filter((c) => areaOf(c) === a).length}): ${SETTINGS_AREAS[a].label}`)
-    return ['LU settings by area. Call get_settings with area or query for the keys:', ...counts, LOCKED_LINE].join('\n')
+    return ['PNY settings by area. Call get_settings with area or query for the keys:', ...counts, LOCKED_LINE].join('\n')
   }
   const exact = findEntry(query)
   if (exact) return st.describeEntryNow(exact)
@@ -119,7 +119,7 @@ export async function executeGetSettings(args: ToolArgs): Promise<string> {
     const hay = `${c.key} ${c.label} ${c.help} ${(c.synonyms ?? []).join(' ')}`.toLowerCase()
     return (q.length >= 3 && normKey(hay).includes(q)) || words.some((w) => hay.includes(w))
   })
-  if (hits.length) return listed(st, hits, `LU settings matching "${query}":`)
+  if (hits.length) return listed(st, hits, `PNY settings matching "${query}":`)
   const locked = lockedReply(query)
   if (locked) return locked
   return `No setting matches "${query}". Call get_settings with an area: ${AREA_NAMES}.`
@@ -127,7 +127,7 @@ export async function executeGetSettings(args: ToolArgs): Promise<string> {
 
 /** The line set_setting puts under its answer, one per change, so the card can
  *  undo the change later, also after a restart. */
-const MARK = /<!-- lu-setting (\{.*?\}) -->/g
+const MARK = /<!-- pny-setting (\{.*?\}) -->/g
 
 export interface SettingChange { key: string; from: unknown; to: unknown }
 
@@ -147,7 +147,7 @@ export function parseSettingChange(result: string | null | undefined): SettingCh
   return parseSettingChanges(result)[0] ?? null
 }
 
-const markOf = (c: SettingChange) => `<!-- lu-setting ${JSON.stringify(c)} -->`
+const markOf = (c: SettingChange) => `<!-- pny-setting ${JSON.stringify(c)} -->`
 
 const APPLIES_NOTE: Record<string, string> = {
   'engine-restart': 'Applies on the next start of the engine.',

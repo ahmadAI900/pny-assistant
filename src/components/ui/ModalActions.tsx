@@ -12,7 +12,7 @@ export function ModalActions({ children, stack = false, className = '' }: { chil
   return (
     <div
       data-modal-actions
-      className={`lu-dialog-actions -mx-6 -mb-6 mt-5 px-6 py-3 flex ${stack ? 'flex-col items-stretch gap-2' : 'flex-wrap items-center justify-end gap-2'} ${className}`}
+      className={`pny-dialog-actions -mx-6 -mb-6 mt-5 px-6 py-3 flex ${stack ? 'flex-col items-stretch gap-2' : 'flex-wrap items-center justify-end gap-2'} ${className}`}
     >
       {children}
     </div>
@@ -29,15 +29,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT: Record<Variant, string> = {
-  primary: 'lu-primary',
-  secondary: 'lu-dialog-btn-secondary',
-  quiet: 'lu-dialog-btn-quiet',
-  danger: 'lu-dialog-btn-danger',
+  primary: 'pny-primary',
+  secondary: 'pny-dialog-btn-secondary',
+  quiet: 'pny-dialog-btn-quiet',
+  danger: 'pny-dialog-btn-danger',
 }
 
 export function ModalButton({ children, variant = 'secondary', className = '', type = 'button', ...props }: ButtonProps) {
   return (
-    <button type={type} className={`lu-dialog-btn ${VARIANT[variant]} ${className}`} {...props}>
+    <button type={type} className={`pny-dialog-btn ${VARIANT[variant]} ${className}`} {...props}>
       {children}
     </button>
   )

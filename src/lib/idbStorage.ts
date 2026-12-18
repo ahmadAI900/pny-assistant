@@ -6,7 +6,7 @@
  * inline images, imported transcripts). localStorage is also the wrong tool —
  * it's a tiny synchronous key/value store. The standard fix web apps use is
  * IndexedDB, which is disk-backed and scales to tens of GB (Chromium grants an
- * origin up to ~60% of free disk, more with persistent-storage). LU already
+ * origin up to ~60% of free disk, more with persistent-storage). PNY already
  * uses IndexedDB for RAG chunks + memory embeddings; this brings the chat +
  * memory STORES onto the same durable, large backend.
  *
@@ -39,7 +39,7 @@ import {
   storageErrorMeansNoSpace,
 } from './storage-health'
 
-const DB_NAME = 'locally-uncensored-store'
+const DB_NAME = 'pny-assistant-store'
 const STORE = 'kv'
 const DB_VERSION = 1
 
@@ -477,7 +477,7 @@ export function __setPhoneSettleForTests(ms: number | null): void {
 }
 
 /** The key of the small write that forces the engine to flush what came before it. */
-const FLUSH_KEY = 'lu-flush-marker'
+const FLUSH_KEY = 'pny-flush-marker'
 
 /**
  * The value is on the disk as far as this process can tell: a small strict

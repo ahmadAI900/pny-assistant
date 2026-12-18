@@ -50,7 +50,7 @@ const listWith = (openai: HandoverSlot) => ({
   ollama: { enabled: false },
   openai,
   anthropic: { enabled: false },
-  'lu-cloud': { enabled: true },
+  'pny-cloud': { enabled: true },
 })
 
 /** What the Disable button used to write on any row. */

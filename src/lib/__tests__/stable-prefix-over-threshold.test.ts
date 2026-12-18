@@ -71,7 +71,7 @@ describe('a paid chat over the threshold keeps its prefix', () => {
     for (let step = 0; step <= STEPS; step++) {
       history.push({ role: 'user', content: text(1000 + step * 2, turnTokens) })
       const sent = applyChatSendBudget(history, {
-        providerId: 'lu-cloud',
+        providerId: 'pny-cloud',
         modelWindow: WINDOW,
         sendWindowTokens: WINDOW,
         notice: 'chat',
@@ -98,7 +98,7 @@ describe('a paid chat over the threshold keeps its prefix', () => {
     for (let step = 0; step <= STEPS; step++) {
       history.push({ role: 'user', content: text(1000 + step * 2, 40) })
       sends.push(applyChatSendBudget(capMessageCount([...history]), {
-        providerId: 'lu-cloud', modelWindow: 400000, sendWindowTokens: 200000, notice: 'chat',
+        providerId: 'pny-cloud', modelWindow: 400000, sendWindowTokens: 200000, notice: 'chat',
       }).messages)
       history.push({ role: 'assistant', content: text(1001 + step * 2, 40) })
     }
@@ -112,7 +112,7 @@ describe('a paid chat over the threshold keeps its prefix', () => {
     const sends: Msg[][] = []
     for (let step = 0; step <= STEPS; step++) {
       history.push({ role: 'user', content: text(1000 + step * 2, 300) })
-      const sent = applyChatSendBudget(history, { providerId: 'lu-cloud', modelWindow: WINDOW, sendWindowTokens: WINDOW, notice: 'chat' })
+      const sent = applyChatSendBudget(history, { providerId: 'pny-cloud', modelWindow: WINDOW, sendWindowTokens: WINDOW, notice: 'chat' })
       const limit = OLD ? sent.budget! : Math.floor(sent.budget! * COMPACT_TRIGGER_RATIO)
       sends.push(shortenLongTurns(sent.messages, limit, undefined, OLD ? {} : { steady: true }).messages)
       history.push({ role: 'assistant', content: text(1001 + step * 2, 300) })
@@ -126,7 +126,7 @@ describe('a paid agent run over the threshold keeps its prefix', () => {
 
   /** One request, built the way hooks/useAgentChat.ts builds it. */
   function request(run: { messages: Msg[] }, WINDOW = 64000, pick = WINDOW): Msg[] {
-    const sendWindow = effectiveSendWindow({ providerId: 'lu-cloud', modelWindow: WINDOW, sendWindowTokens: pick })
+    const sendWindow = effectiveSendWindow({ providerId: 'pny-cloud', modelWindow: WINDOW, sendWindowTokens: pick })
     const besideCatalog = budgetBesideTheCatalog(sendWindow, catalogTokens)
     if (OLD) {
       run.messages = trimWorkingHistory(run.messages as DecayMessage[], besideCatalog, { enabled: true, hysteresis: true }).messages as Msg[]

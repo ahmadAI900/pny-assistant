@@ -17,10 +17,10 @@ import { PENDING_SIGNATURE } from '../lib/comfy-cors-notice'
  * umlegte, den das naechste Vorschaubild sofort wieder setzte. Die Begruendung
  * der Regel steht in lib/comfy-cors-notice.ts.
  *
- * `lu_comfy_notice` steht in fatal-error.ts (zuruecksetzbar, es sind
+ * `pny_comfy_notice` steht in fatal-error.ts (zuruecksetzbar, es sind
  * Einstellungen und keine Inhalte) und in store-backup.ts (ueberlebt ein
  * Update, sonst waere der Wegklick nach jeder Version wieder weg, genau der
- * Fehler, den `lu_cloud_notice` einmal hatte).
+ * Fehler, den `pny_cloud_notice` einmal hatte).
  */
 interface ComfyNoticeState {
   /** Ursachensignatur, fuer die die Cross-Origin-Leiste weggeklickt wurde. */
@@ -52,7 +52,7 @@ export const useComfyNoticeStore = create<ComfyNoticeState>()(
         ),
     }),
     {
-      name: 'lu_comfy_notice',
+      name: 'pny_comfy_notice',
       storage: safeJSONStorage(),
     },
   ),

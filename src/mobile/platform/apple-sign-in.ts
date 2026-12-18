@@ -1,7 +1,7 @@
 /**
  * "Sign in with Apple": the sheet of the system on an iPhone or iPad.
  *
- * The native side (plugin lu-native, AppleSignIn.swift) shows the sheet and
+ * The native side (plugin pny-native, AppleSignIn.swift) shows the sheet and
  * answers with the identity token of Apple. This file makes the nonce that
  * binds the token to one sign in, and nothing else: the token goes to the
  * account server in screens/settings/parts/auth.ts and is kept nowhere.

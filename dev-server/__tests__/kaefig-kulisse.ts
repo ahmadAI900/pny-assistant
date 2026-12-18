@@ -16,7 +16,7 @@
  * die WURZEL also ab, bevor überhaupt ein Pfad geprüft wurde:
  *
  *     WorkspaceRootError: Not an allowed workspace folder (system or credential
- *     directory): C:/Users/<u>/AppData/Local/Temp/lu-sonde-hRkTNC/arbeitsordner
+ *     directory): C:/Users/<u>/AppData/Local/Temp/pny-sonde-hRkTNC/arbeitsordner
  *
  * `withJsonBody` beantwortet jeden `JailEscapeError` mit 403 — daher neun 403
  * statt 200/400. Auf macOS liegt `tmpdir()` unter `/private/var/…` und fällt
@@ -72,7 +72,7 @@ const angelegt: string[] = []
  * der Handler anders schreibt als wir.
  */
 export function frischesHeim(): string {
-  const heim = realpathSync(mkdtempSync(join(tmpdir(), 'lu-heim-')))
+  const heim = realpathSync(mkdtempSync(join(tmpdir(), 'pny-heim-')))
   angelegt.push(heim)
   return heim
 }

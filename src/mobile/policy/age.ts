@@ -21,7 +21,7 @@ import { ageVaultAvailable, loadAgeFromDevice, saveAgeToDevice } from './age-vau
 import { onSavedChange, readSaved, writeSaved } from './saved'
 import { storePolicy } from './storePolicy'
 
-export const AGE_KEY = 'lu-mobile-age'
+export const AGE_KEY = 'pny-mobile-age'
 
 export type AgeAnswer = 'adult' | 'minor'
 /**

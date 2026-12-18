@@ -70,7 +70,7 @@ describe('inline styles stay allowed', () => {
   })
 
   it('what the first frame needs comes from files of the app, which the policy allows', () => {
-    for (const file of ['/first-paint.css', '/first-paint.js', '/webview-check.js', '/fonts/lu-fonts.css']) {
+    for (const file of ['/first-paint.css', '/first-paint.js', '/webview-check.js', '/fonts/pny-fonts.css']) {
       expect(PAGE).toContain(`"${file}"`)
       expect(() => read(`public${file}`)).not.toThrow()
     }

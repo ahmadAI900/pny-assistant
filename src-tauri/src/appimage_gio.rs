@@ -1,7 +1,7 @@
 //! C9 (3.1.0): the gvfs warning of the AppImage.
 //!
 //! Started from the AppImage on a newer distribution (Debian 13, Ubuntu 24.04,
-//! Fedora), LU printed
+//! Fedora), PNY printed
 //!
 //! ```text
 //! Failed to load module: /usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so
@@ -120,7 +120,7 @@ mod tests {
 
     fn newer_host() -> GioSituation {
         GioSituation {
-            appdir: Some("/tmp/.mount_LU".into()),
+            appdir: Some("/tmp/.mount_PNY".into()),
             user_set: false,
             bundled_dir_exists: true,
             bundled_minor: Some(72),
@@ -132,7 +132,7 @@ mod tests {
     fn a_newer_host_glib_gets_the_bundled_folder() {
         assert_eq!(
             gio_module_dir(&newer_host()),
-            Some(PathBuf::from("/tmp/.mount_LU/usr/lib/x86_64-linux-gnu/gio/modules"))
+            Some(PathBuf::from("/tmp/.mount_PNY/usr/lib/x86_64-linux-gnu/gio/modules"))
         );
     }
 

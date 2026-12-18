@@ -91,8 +91,8 @@ describe('parsePairingInput', () => {
     expect(parsePairingInput('192.168.1.20')).toMatchObject({ baseUrl: 'http://192.168.1.20:11435', route: 'lan' })
   })
 
-  it('liest lu://remote mit Adresse und Code', () => {
-    const link = `lu://remote?url=${encodeURIComponent('http://192.168.1.20:11435/mobile')}&code=123456`
+  it('liest pny://remote mit Adresse und Code', () => {
+    const link = `pny://remote?url=${encodeURIComponent('http://192.168.1.20:11435/mobile')}&code=123456`
     expect(parsePairingInput(link)).toEqual({
       baseUrl: 'http://192.168.1.20:11435',
       code: '123456',
@@ -103,16 +103,16 @@ describe('parsePairingInput', () => {
     })
   })
 
-  it('liest die anderen Schreibweisen von lu://remote', () => {
-    expect(parsePairingInput('lu:///remote?u=192.168.1.20')).toMatchObject({ baseUrl: 'http://192.168.1.20:11435', code: null })
-    expect(parsePairingInput('lu:remote?url=192.168.1.20%3A11435&code=000042')).toMatchObject({ baseUrl: 'http://192.168.1.20:11435', code: '000042' })
-    expect(parsePairingInput('LU://remote?host=192.168.1.20&port=11435&code=123456')).toMatchObject({ baseUrl: 'http://192.168.1.20:11435', code: '123456' })
-    expect(parsePairingInput('lu://remote?host=abc.trycloudflare.com&tls=1')).toMatchObject({ baseUrl: 'https://abc.trycloudflare.com', route: 'tunnel', secure: true })
+  it('liest die anderen Schreibweisen von pny://remote', () => {
+    expect(parsePairingInput('pny:///remote?u=192.168.1.20')).toMatchObject({ baseUrl: 'http://192.168.1.20:11435', code: null })
+    expect(parsePairingInput('pny:remote?url=192.168.1.20%3A11435&code=000042')).toMatchObject({ baseUrl: 'http://192.168.1.20:11435', code: '000042' })
+    expect(parsePairingInput('PNY://remote?host=192.168.1.20&port=11435&code=123456')).toMatchObject({ baseUrl: 'http://192.168.1.20:11435', code: '123456' })
+    expect(parsePairingInput('pny://remote?host=abc.trycloudflare.com&tls=1')).toMatchObject({ baseUrl: 'https://abc.trycloudflare.com', route: 'tunnel', secure: true })
   })
 
   it('uebernimmt aus einem Link nur einen Code aus genau sechs Ziffern', () => {
-    expect(parsePairingInput('lu://remote?url=192.168.1.20&code=12345')?.code).toBeNull()
-    expect(parsePairingInput('lu://remote?url=192.168.1.20&code=abcdef')?.code).toBeNull()
+    expect(parsePairingInput('pny://remote?url=192.168.1.20&code=12345')?.code).toBeNull()
+    expect(parsePairingInput('pny://remote?url=192.168.1.20&code=abcdef')?.code).toBeNull()
     expect(parsePairingInput('http://192.168.1.20:11435/mobile?code=654321')?.code).toBe('654321')
     expect(parsePairingInput('http://192.168.1.20:11435/mobile#code=654321')?.code).toBe('654321')
   })
@@ -127,11 +127,11 @@ describe('parsePairingInput', () => {
     for (const bad of [
       '',
       '123456',
-      'lu://chat?url=192.168.1.20',
-      'lu://remote',
-      'lu://remote?url=ftp%3A%2F%2Fx',
-      'lu://remote?host=192.168.1.20&port=abc',
-      'lu://remote?url=http%3A%2F%2Fuser%3Apw%40192.168.1.20',
+      'pny://chat?url=192.168.1.20',
+      'pny://remote',
+      'pny://remote?url=ftp%3A%2F%2Fx',
+      'pny://remote?host=192.168.1.20&port=abc',
+      'pny://remote?url=http%3A%2F%2Fuser%3Apw%40192.168.1.20',
       'javascript:alert(1)',
       'hello there friend',
       'https://',

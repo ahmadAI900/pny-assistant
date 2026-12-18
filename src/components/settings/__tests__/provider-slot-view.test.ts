@@ -1,7 +1,7 @@
 /**
  * The LU Cloud slot showed three fields that do nothing.
  *
- * Found while working E3 and logged as E15. `LuCloudProvider` deliberately
+ * Found while working E3 and logged as E15. `PnyCloudProvider` deliberately
  * pins the address to CLOUD_BASE and takes the account's session token as the
  * bearer, precisely so a tampered provider store cannot redirect the traffic
  * (security review 2.5.7). The settings pane did not know that:
@@ -23,8 +23,8 @@ import { describe, it, expect } from 'vitest'
 import { providerSlotView } from '../ProviderConfig'
 import type { ProviderConfig } from '../../../api/providers/types'
 
-const luCloud: ProviderConfig = {
-  id: 'lu-cloud',
+const pnyCloud: ProviderConfig = {
+  id: 'pny-cloud',
   name: 'LU Cloud',
   enabled: true,
   baseUrl: 'https://lu-labs.ai/api/inference/v1',
@@ -34,17 +34,17 @@ const luCloud: ProviderConfig = {
 
 describe('the LU Cloud slot in settings', () => {
   it('keeps its own name instead of reading as a hand-rolled provider', () => {
-    expect(providerSlotView('lu-cloud', luCloud).label).toBe('LU Cloud')
+    expect(providerSlotView('pny-cloud', pnyCloud).label).toBe('LU Cloud')
   })
 
   it('shows the address instead of an edit box that is ignored', () => {
-    const v = providerSlotView('lu-cloud', luCloud)
+    const v = providerSlotView('pny-cloud', pnyCloud)
     expect(v.endpointEditable).toBe(false)
     expect(v.note).toBeTruthy()
   })
 
   it('asks for no API key, because the account session is the credential', () => {
-    expect(providerSlotView('lu-cloud', luCloud).needsKey).toBe(false)
+    expect(providerSlotView('pny-cloud', pnyCloud).needsKey).toBe(false)
   })
 })
 

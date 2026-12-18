@@ -9,7 +9,7 @@ from pipecat.tests.utils import SleepFrame, run_test
 
 import pytest
 
-from lu_voice_loop.speech import AGGREGATOR_FIELD, SPEAK_HOOK, ClauseFirstAggregator, SharedPocketTTSService, speakable
+from pny_voice_loop.speech import AGGREGATOR_FIELD, SPEAK_HOOK, ClauseFirstAggregator, SharedPocketTTSService, speakable
 from conftest import fake_engines
 
 
@@ -140,7 +140,7 @@ def test_words_and_numbers_are_spoken():
 
 async def test_a_sentence_without_words_between_two_spoken_ones_is_no_error_in_the_session(monkeypatch):
     # Pipecat reports a sentence that brought no sound once its patience is over. Here: one second.
-    monkeypatch.setattr("lu_voice_loop.speech.SOUND_PATIENCE_SECS", 1.0)
+    monkeypatch.setattr("pny_voice_loop.speech.SOUND_PATIENCE_SECS", 1.0)
     model = WordsOnlyTTS()
     tts = SharedPocketTTSService(tts_model=model, voice_state=object(), voice="alba")
     down, up = await run_test(

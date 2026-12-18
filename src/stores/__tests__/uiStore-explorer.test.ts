@@ -114,7 +114,7 @@ describe('what the ui store writes to disk', () => {
     useUIStore.getState().setAgentPanelWidth(260, 1600)
     useUIStore.getState().setAgentPanelCollapsed(false)
     useUIStore.getState().setSidebarWidth(310, 1600)
-    const raw = memory.getItem('locally-uncensored-ui')
+    const raw = memory.getItem('pny-assistant-ui')
     expect(raw).toBeTruthy()
     const parsed = JSON.parse(raw!)
     expect(parsed.state).toEqual({

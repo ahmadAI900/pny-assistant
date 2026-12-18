@@ -60,7 +60,7 @@ function chatBackend(activeModel: string | null, appMode: string | undefined): B
   if (!activeModel) return 'none'
   const provider = getProviderIdFromModel(activeModel)
   if (provider === 'ollama') return 'ollama'
-  if (provider === 'openai' && isManagedBuiltinSlot()) return 'lu-engine'
+  if (provider === 'openai' && isManagedBuiltinSlot()) return 'pny-engine'
   if (String(provider).includes('lmstudio')) return 'lmstudio'
   return 'other'
 }
@@ -387,7 +387,7 @@ export function NeuronPanel({ chrome = {} }: { chrome?: WindowChrome }) {
                   <p className={`t-micro ${HINWEIS_TEXT.ruhig} mt-1`} data-testid="neuron-model-facts">
                     {info ? `${info.facts.arch} · ${info.facts.nLayer} layers · sliders act on layers ${info.band[0]}–${info.band[1]}` : 'Reading the model…'}
                   </p>
-                  {backend !== 'lu-engine' && <Hinweis className="mt-2">{backendNote(backend)}</Hinweis>}
+                  {backend !== 'pny-engine' && <Hinweis className="mt-2">{backendNote(backend)}</Hinweis>}
                   {steering.group && (
                     <Hinweis className="mt-2"><span data-testid="neuron-group-note">This chat is a group chat: the model&apos;s sliders apply to every speaker. Sliders saved for one persona apply in its own chats.</span></Hinweis>
                   )}
@@ -400,10 +400,10 @@ export function NeuronPanel({ chrome = {} }: { chrome?: WindowChrome }) {
                   {job && job.status !== 'idle' && <JobPanel job={job} onStop={() => { setQueue([]); void neuronCancel().then(poll) }} onDismiss={() => void neuronDismiss().then(poll)} onGetOriginal={getOriginal} original={original} />}
                   {queue.length > 0 && <p className={`t-micro ${HINWEIS_TEXT.ruhig} mb-3`} data-testid="neuron-queue">{queue.length} more to prepare from the recipe, one after the other.</p>}
                   {info && !info.generator && (
-                    <Hinweis className="mb-3">This install is missing its vector tool, so ready-made and own sliders cannot be computed. Reinstall LU to bring it back. Feature sliders still work where the model has one.</Hinweis>
+                    <Hinweis className="mb-3">This install is missing its vector tool, so ready-made and own sliders cannot be computed. Reinstall PNY to bring it back. Feature sliders still work where the model has one.</Hinweis>
                   )}
 
-                  <SectionHead title="Ready-made" hint="Five common traits. The first time, LU prepares each one for your model." />
+                  <SectionHead title="Ready-made" hint="Five common traits. The first time, PNY prepares each one for your model." />
                   <div className="grid grid-cols-1 gap-2" data-testid="neuron-presets">
                     {presetRows.map(({ p, v }) => (
                       <SliderRow
@@ -449,16 +449,16 @@ export function NeuronPanel({ chrome = {} }: { chrome?: WindowChrome }) {
               />
 
               <div className="flex items-center gap-1.5 px-3 py-2 border-t border-gray-200 dark:border-white/[0.06]" data-testid="neuron-actions">
-                <button type="button" className="lu-control lu-primary" onClick={() => setPopup('add')} data-testid="neuron-add" disabled={!info}>
+                <button type="button" className="pny-control pny-primary" onClick={() => setPopup('add')} data-testid="neuron-add" disabled={!info}>
                   <Plus size={ICON_SM} /> Add slider
                 </button>
-                <button type="button" className="lu-control lu-control--outline" onClick={() => setPopup('compare')} data-testid="neuron-open-compare" disabled={!info}>
+                <button type="button" className="pny-control pny-control--outline" onClick={() => setPopup('compare')} data-testid="neuron-open-compare" disabled={!info}>
                   <ArrowLeftRight size={ICON_SM} /> Before / after
                 </button>
-                <button type="button" className="lu-control lu-control--outline" onClick={() => setPopup('share')} data-testid="neuron-open-share" disabled={!info}>
+                <button type="button" className="pny-control pny-control--outline" onClick={() => setPopup('share')} data-testid="neuron-open-share" disabled={!info}>
                   <Share2 size={ICON_SM} /> Share
                 </button>
-                <button type="button" className="ml-auto lu-control lu-control--icon" onClick={() => setPopup('limits')} aria-label="What this can and cannot do" title="What this can and cannot do" data-testid="neuron-open-limits">
+                <button type="button" className="ml-auto pny-control pny-control--icon" onClick={() => setPopup('limits')} aria-label="What this can and cannot do" title="What this can and cannot do" data-testid="neuron-open-limits">
                   <CircleHelp size={ICON_SM} />
                 </button>
               </div>
@@ -482,7 +482,7 @@ export function NeuronPanel({ chrome = {} }: { chrome?: WindowChrome }) {
                 {addWay === 'own' && (
                   <>
                     <WayIntro icon={<Sparkles size={16} />} title="Your own slider, from examples">
-                      Write a few lines in the style you want more of, and a few you want less of. LU turns the difference into a slider (a control vector).
+                      Write a few lines in the style you want more of, and a few you want less of. PNY turns the difference into a slider (a control vector).
                     </WayIntro>
                     <OwnSliderForm startOpen disabled={running || !info?.generator || !modelPath} onCompute={(name, more, less) => { void startJob(() => neuronBuildOwn(modelPath, name, more, less)); setPopup(null) }} />
                   </>
@@ -541,7 +541,7 @@ export function NeuronPanel({ chrome = {} }: { chrome?: WindowChrome }) {
 
           {popup === 'share' && (
             <Popup title="Keep and share" onClose={() => setPopup(null)} testId="neuron-popup-share">
-              <p className={`t-body ${HINWEIS_TEXT.ruhig} mb-3`}>Your sliders stay for this model, also after a restart of LU. Every chat on this model uses them.</p>
+              <p className={`t-body ${HINWEIS_TEXT.ruhig} mb-3`}>Your sliders stay for this model, also after a restart of PNY. Every chat on this model uses them.</p>
               {persona && modelKey && (
                 <div className="flex flex-wrap items-center gap-2 mb-4 t-body" role="radiogroup" aria-label="Save sliders for">
                   <span className="text-gray-200 font-medium mr-1">Save for</span>
@@ -560,13 +560,13 @@ export function NeuronPanel({ chrome = {} }: { chrome?: WindowChrome }) {
               <ul className={`t-body ${HINWEIS_TEXT.ruhig} list-disc pl-4 space-y-1.5`}>
                 <li>Works with models in the LU Engine (llama.cpp control vectors), in {WHERE_IT_ACTS}. Tools keep working: the sliders act inside the model, not on the tools.</li>
                 <li>Ollama, LM Studio and cloud models take no control vectors, so the sliders cannot reach them.</li>
-                <li>Each slider is computed for this model the first time: LU reads short example pairs through the model and measures how far it can push before answers break. Seconds for small models, a few minutes for large ones. The chat pauses meanwhile.</li>
+                <li>Each slider is computed for this model the first time: PNY reads short example pairs through the model and measures how far it can push before answers break. Seconds for small models, a few minutes for large ones. The chat pauses meanwhile.</li>
                 <li>±1 is just under where the measured answer started to break. Strong settings or many sliders at once can still make text repeat or wander.</li>
                 <li>A change restarts the engine with the new sliders (a few seconds). Turning Neurons off under Plugins restarts it without them.</li>
                 <li>Features exist only for models with an official sparse autoencoder: {FEATURE_MODELS} (Gemma Scope 2, CC-BY-4.0).</li>
                 <li>Small models (under 1B) show traits weakly; special ones like a pirate voice need a bigger model.</li>
               </ul>
-              <button type="button" className="lu-control lu-control--outline mt-3" onClick={() => { setPopup(null); showIntro() }} data-testid="neuron-intro-open">
+              <button type="button" className="pny-control pny-control--outline mt-3" onClick={() => { setPopup(null); showIntro() }} data-testid="neuron-intro-open">
                 <CircleHelp size={ICON_SM} /> Show the introduction
               </button>
             </Popup>
@@ -605,13 +605,13 @@ function TitleBar({ chrome, status, onIntro }: { chrome: WindowChrome; status: S
         {status.text}
       </span>
       <div className="ml-auto flex items-center gap-0.5" onPointerDown={(e) => e.stopPropagation()}>
-        <button type="button" className="lu-control lu-control--icon" onClick={onIntro} aria-label="How Neurons works" title="How Neurons works" data-testid="neuron-help">
+        <button type="button" className="pny-control pny-control--icon" onClick={onIntro} aria-label="How Neurons works" title="How Neurons works" data-testid="neuron-help">
           <CircleHelp size={ICON_SM} />
         </button>
         {chrome.onCollapse && (
           <button
             type="button"
-            className="lu-control lu-control--icon"
+            className="pny-control pny-control--icon"
             onClick={() => chrome.onCollapse?.(!chrome.collapsed)}
             aria-label={chrome.collapsed ? 'Unfold the window' : 'Fold the window'}
             title={chrome.collapsed ? 'Unfold' : 'Fold to the title bar'}
@@ -621,7 +621,7 @@ function TitleBar({ chrome, status, onIntro }: { chrome: WindowChrome; status: S
           </button>
         )}
         {chrome.onClose && (
-          <button type="button" className="lu-control lu-control--icon" onClick={chrome.onClose} aria-label="Close Neurons" title="Close. The sliders stay on." data-testid="neuron-window-close">
+          <button type="button" className="pny-control pny-control--icon" onClick={chrome.onClose} aria-label="Close Neurons" title="Close. The sliders stay on." data-testid="neuron-window-close">
             <X size={ICON_SM} />
           </button>
         )}
@@ -651,7 +651,7 @@ function MixBar({ entries, labelOf, warning, applyState, onReset }: {
     <div className="px-4 py-2.5 border-t border-gray-200 dark:border-white/[0.06] bg-gray-50/70 dark:bg-white/[0.02]" data-testid="neuron-mix">
       <div className="flex items-center justify-between gap-2">
         <p className="t-micro font-medium text-gray-200">On right now</p>
-        <button type="button" data-testid="neuron-reset" onClick={onReset} disabled={entries.length === 0} className="lu-control lu-control--outline">
+        <button type="button" data-testid="neuron-reset" onClick={onReset} disabled={entries.length === 0} className="pny-control pny-control--outline">
           <RotateCcw size={ICON_SM} /> Reset all
         </button>
       </div>
@@ -690,11 +690,11 @@ function Popup({ title, onClose, testId, children }: { title: string; onClose: (
         aria-modal="true"
         aria-label={title}
         data-testid={testId}
-        className="@container lu-elevated rounded-t-xl max-h-[92%] flex flex-col outline-none neuron-popup"
+        className="@container pny-elevated rounded-t-xl max-h-[92%] flex flex-col outline-none neuron-popup"
       >
         <div className="flex items-center justify-between gap-2 px-4 pt-3 pb-2 shrink-0">
           <h3 className="t-title text-gray-900 dark:text-white">{title}</h3>
-          <button type="button" className="lu-control lu-control--icon" onClick={onClose} aria-label={`Close ${title}`} data-testid="neuron-popup-close">
+          <button type="button" className="pny-control pny-control--icon" onClick={onClose} aria-label={`Close ${title}`} data-testid="neuron-popup-close">
             <X size={ICON_SM} />
           </button>
         </div>
@@ -725,10 +725,10 @@ function NoModel({ onDownload, onAddFile, onIntro, error, onDismissError }: {
         <p className="t-body text-gray-300" data-testid="neuron-no-chat-model">{NO_CHAT_MODEL}</p>
         <p className={`t-body ${HINWEIS_TEXT.ruhig}`} data-testid="neuron-other-apps">{OTHER_APPS}</p>
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-          <button className="lu-tonal" onClick={onDownload} data-testid="neuron-get-model">
+          <button className="pny-tonal" onClick={onDownload} data-testid="neuron-get-model">
             <Download size={ICON_SM} /> Get a model for the LU Engine
           </button>
-          <button className="lu-control" onClick={onIntro} data-testid="neuron-intro-open">
+          <button className="pny-control" onClick={onIntro} data-testid="neuron-intro-open">
             <CircleHelp size={ICON_SM} /> How Neurons works
           </button>
         </div>
@@ -739,7 +739,7 @@ function NoModel({ onDownload, onAddFile, onIntro, error, onDismissError }: {
           <ol className="t-body text-gray-300 space-y-1 list-decimal pl-5">
             {GGUF_STEPS.map((s) => <li key={s.from}>{s.text}</li>)}
           </ol>
-          <button className="lu-control mt-2.5" onClick={onAddFile} data-testid="neuron-add-gguf" title="Use a GGUF file from your drive as a chat model on the LU Engine">
+          <button className="pny-control mt-2.5" onClick={onAddFile} data-testid="neuron-add-gguf" title="Use a GGUF file from your drive as a chat model on the LU Engine">
             <FilePlus size={ICON_SM} /> GGUF file
           </button>
         </div>

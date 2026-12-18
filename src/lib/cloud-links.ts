@@ -42,7 +42,7 @@ export const UTM_SOURCE = 'desktop'
 /** The scheme the desktop app answers (src-tauri/src/hf_link.rs). Sent with a
  *  checkout so the page after the payment can offer the way back into the
  *  app. A page that does not know the parameter ignores it. */
-export const APP_RETURN_SCHEME = 'locallyuncensored'
+export const APP_RETURN_SCHEME = 'pnyassistant'
 
 /** `path` on lu-labs.ai with the source of the click. A hash stays at the end. */
 export function cloudLink(path: string, medium: CloudLinkMedium, opener?: CloudGateOpener, base: string = CLOUD_BASE): string {

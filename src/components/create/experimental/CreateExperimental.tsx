@@ -104,7 +104,7 @@ function CreateExperimentalInner() {
   const hubOpen = isHubIntent(intent) || (intent === 'edit' && hubPhotoImage)
   // The Character tab stands on the middle axis of the prompt window: the
   // room the rails take at the right is kept free at the left as well
-  // (index.css, .lu-hub-row reads --hub-rails).
+  // (index.css, .pny-hub-row reads --hub-rails).
   const rails = useRef<HTMLDivElement>(null)
   const [railsWidth, setRailsWidth] = useState(0)
   useEffect(() => {
@@ -154,8 +154,8 @@ function CreateExperimentalInner() {
   const [presetStarted, setPresetStarted] = useState(false)
 
   // One-click CORS fix (2026-07-17): restart the user-managed ComfyUI
-  // under LU's management so it carries --enable-cors-header. On success the
-  // banner clears; if LU can't do it (unknown path / remote host) the backend
+  // under PNY's management so it carries --enable-cors-header. On success the
+  // banner clears; if PNY can't do it (unknown path / remote host) the backend
   // error explains the manual route and stays visible in the banner.
   const [corsFixing, setCorsFixing] = useState(false)
   const [corsFixError, setCorsFixError] = useState<string | null>(null)
@@ -195,11 +195,11 @@ function CreateExperimentalInner() {
   // holding an engine warm for work nobody asked for costs RAM and VRAM, and
   // the render path already fixes it on demand. Wording in lib/comfy-idle-watch.
   //
-  // Silent while LU restarts ComfyUI itself: the setup card or the update line
+  // Silent while PNY restarts ComfyUI itself: the setup card or the update line
   // is already saying what happens, and the look comes back when it is done.
   const setupRunning = useSyncExternalStore(subscribeInstallRuns, anyInstallRunning)
   const comfyUpdating = useComfyInstallStore((s) => s.phase !== 'idle' && s.phase !== 'error')
-  const luIsRestartingComfy = setupRunning || comfyUpdating || corsFixing
+  const pnyIsRestartingComfy = setupRunning || comfyUpdating || corsFixing
   // While this view is open a finished render keeps the graphics card for the
   // next one; leaving it brings the chat model back (api/vram-handoff).
   useEffect(() => {
@@ -216,7 +216,7 @@ function CreateExperimentalInner() {
     void (async () => {
       const { isMacOS } = await import('../../../api/backend')
       if (cancelled) return
-      if (!shouldWatchComfyIdle(backend === 'local', isMacOS(), isGenerating, luIsRestartingComfy)) { clear(); return }
+      if (!shouldWatchComfyIdle(backend === 'local', isMacOS(), isGenerating, pnyIsRestartingComfy)) { clear(); return }
       const { backendCall } = await import('../../../api/backend')
       const look = async () => {
         const st = await backendCall<ComfyGuardStatus>('comfyui_status').catch(() => null)
@@ -227,7 +227,7 @@ function CreateExperimentalInner() {
       idleTimerRef.current = () => clearInterval(timer)
     })()
     return () => { cancelled = true; idleTimerRef.current?.(); idleTimerRef.current = null }
-  }, [backend, isGenerating, luIsRestartingComfy])
+  }, [backend, isGenerating, pnyIsRestartingComfy])
 
   const fixCorsForMe = useCallback(async () => {
     setCorsFixing(true)
@@ -416,7 +416,7 @@ function CreateExperimentalInner() {
         )}
       </AnimatePresence>
 
-      {/* CPU-mode warning, persistent while LU's ComfyUI runs with --cpu.
+      {/* CPU-mode warning, persistent while PNY's ComfyUI runs with --cpu.
           Without it a user sees "Ready to generate" and then a bare 20-minute
           timeout (RX 7900 XTX). Local renders only, cloud jobs
           never touch the local ComfyUI.
@@ -470,9 +470,9 @@ function CreateExperimentalInner() {
 
       {/* Cross-origin block (#75): a user-managed ComfyUI 0.19+
           answers the WebView's media/WS requests with a Sec-Fetch 403, so results
-          couldn't be viewed. LU proxies the bytes so they still display, but the
+          couldn't be viewed. PNY proxies the bytes so they still display, but the
           live progress bar + native video seeking degrade. 2026-07-17: keep
-          the message short and offer a one-click fix — LU restarts ComfyUI under
+          the message short and offer a one-click fix — PNY restarts ComfyUI under
           its own management, which always passes the CORS flag. Local only,
           dismissible; the long manual-flag hint only appears if the fix fails.
 
@@ -495,7 +495,7 @@ function CreateExperimentalInner() {
             <button
               onClick={() => { void fixCorsForMe() }}
               disabled={isGenerating}
-              title={isGenerating ? 'Waiting for the current generation to finish' : 'LU restarts ComfyUI with the CORS flag for you'}
+              title={isGenerating ? 'Waiting for the current generation to finish' : 'PNY restarts ComfyUI with the CORS flag for you'}
               className="ml-1.5 underline underline-offset-2 whitespace-nowrap opacity-80 hover:opacity-100 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Let me do it for you!
@@ -510,7 +510,7 @@ function CreateExperimentalInner() {
           servers, not on this machine, so the gallery is not permanent storage.
           Cloud mode only. One time ever: no close X and no auto-hide, the only
           way out is the explicit "Do not show again", and it stays dismissed
-          across updates (persisted in lu_cloud_notice). */}
+          across updates (persisted in pny_cloud_notice). */}
       {shouldShowRetentionNotice(backend, retentionNoticeSeen) && (
         <Hinweis icon={<Cloud size={12} className="shrink-0 mt-px" />} className="px-4 py-2 shrink-0">
           Cloud results are stored for {CLOUD_RETENTION_DAYS} days and then deleted.
@@ -529,9 +529,9 @@ function CreateExperimentalInner() {
           beneath them. (Previously the Gallery ran full-height alongside both the
           viewer AND the composer, so it was taller than the viewer.) */}
       {/* The Character tab: its column stands exactly over the prompt window
-          (index.css, .lu-hub-row), the rails stay at the right. */}
+          (index.css, .pny-hub-row), the rails stay at the right. */}
       <div
-        className={hubOpen ? 'lu-hub-row flex-1 min-h-0 overflow-hidden' : 'flex-1 min-h-0 flex overflow-hidden'}
+        className={hubOpen ? 'pny-hub-row flex-1 min-h-0 overflow-hidden' : 'flex-1 min-h-0 flex overflow-hidden'}
         style={hubOpen ? { ['--hub-rails' as string]: `${Math.max(16, railsWidth)}px` } : undefined}
       >
         {hubOpen ? (
@@ -562,7 +562,7 @@ function CreateExperimentalInner() {
         )}
         {/* On a phone-wide window the Character area takes the whole width
             (its rails would leave the column 200 px). */}
-        <div ref={rails} className={hubOpen ? 'lu-hub-rails max-[520px]:hidden' : 'contents'}>
+        <div ref={rails} className={hubOpen ? 'pny-hub-rails max-[520px]:hidden' : 'contents'}>
           <CreatePanel open={panelOpen} onOpenChange={setPanelOpen} activeId={shownId} onSelect={openGalleryItem} onEdit={editAvailable ? (it, prompt) => { void editFromGallery(it, prompt) } : undefined} />
           <PresetShelf
             open={presetsOpen}
@@ -592,10 +592,10 @@ function CreateExperimentalInner() {
           geschlossen wird nur von Hand (Portplan Abschnitt 5/7).
 
           Optik (21.09.2026): das Fenster lag auf der blanken
-          `.lu-elevated`-Flaeche (#363636). Fuer ein Menue ist das richtig,
+          `.pny-elevated`-Flaeche (#363636). Fuer ein Menue ist das richtig,
           fuer ein 4xl breites Arbeitsfenster war es ein mittelgrauer Block
           vor der fast schwarzen App. Es traegt jetzt dieselbe schwarze
-          Modalflaeche wie das Was-ist-neu-Blatt (`bg-lu-base`), und der
+          Modalflaeche wie das Was-ist-neu-Blatt (`bg-pny-base`), und der
           Kopf des Hauses entfaellt: die Werkstatt schreibt den Titel des
           Presets ohnehin in ihre eigene Kopfzeile, also stand er zweimal
           da, und mit `panelPad="p-0"` klebte er obendrein ohne jeden
@@ -618,7 +618,7 @@ function CreateExperimentalInner() {
           // also ist dies die letzte fehlende Haelfte.
           keepMounted
         >
-          <div className="flex h-[min(600px,calc(90vh/var(--ui-scale)))] flex-col overflow-hidden rounded-2xl bg-lu-base dark:bg-transparent">
+          <div className="flex h-[min(600px,calc(90vh/var(--ui-scale)))] flex-col overflow-hidden rounded-2xl bg-pny-base dark:bg-transparent">
             <Suspense fallback={<div className="flex flex-1 items-center justify-center t-control text-gray-400">Loading…</div>}>
               <PresetWorkshop
                 key={selectedPreset.id}

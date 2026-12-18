@@ -4,10 +4,10 @@
  * holds as a value, not only the fixed fields of ParameterMap).
  *
  * Three parts, all pure:
- *  - `luSetInputs` names the inputs LU writes itself on every run (prompt,
+ *  - `pnySetInputs` names the inputs PNY writes itself on every run (prompt,
  *    seed, size, model and the rest found by autoDetectParameterMap). Those
  *    are not offered a second time. The VAE and text encoder loaders are a
- *    special case: LU keeps the file the workflow names when ComfyUI has it
+ *    special case: PNY keeps the file the workflow names when ComfyUI has it
  *    and picks a matching one when not, but a value the user chose wins.
  *  - `listWorkflowParams` walks the graph and returns, per node, its value
  *    inputs (never a connected input) with the control that fits: from the
@@ -42,7 +42,7 @@ export interface WorkflowParamField {
   /** The value in the workflow file. */
   fileValue: ParamValue
   control: ParamControl
-  /** LU picks this value on its own (VAE, text encoder) unless the user sets one. */
+  /** PNY picks this value on its own (VAE, text encoder) unless the user sets one. */
   autoByLu: boolean
 }
 
@@ -52,13 +52,13 @@ export interface WorkflowParamNode {
   title: string
   classType: string
   fields: WorkflowParamField[]
-  /** What LU sets on this node itself, as names for the "Set by LU" line. */
+  /** What PNY sets on this node itself, as names for the "Set by PNY" line. */
   setByLu: string[]
 }
 
-interface LuSetInput {
+interface PnySetInput {
   label: string
-  /** True: LU picks a value, but an override from the user wins. */
+  /** True: PNY picks a value, but an override from the user wins. */
   auto: boolean
 }
 
@@ -100,19 +100,19 @@ export function paramKey(nodeId: string, inputKey: string): string {
 }
 
 /**
- * The inputs LU writes itself on a run, keyed by `paramKey`. On the
+ * The inputs PNY writes itself on a run, keyed by `paramKey`. On the
  * 'workflow' path that is injectParameters, with its fallbacks (a resize node
  * for the size, the first image loader for the source image, the VAE and
- * text encoder it picks), so nothing LU overwrites shows up as editable. On
+ * text encoder it picks), so nothing PNY overwrites shows up as editable. On
  * the 'lane' path it is only what injectLaneParameters writes (and the
  * video saver both turn on).
  */
-export function luSetInputs(
+export function pnySetInputs(
   workflow: ComfyApiGraph,
   paramMap: ParameterMap,
   path: WorkflowRunPath = 'workflow',
-): Map<string, LuSetInput> {
-  const out = new Map<string, LuSetInput>()
+): Map<string, PnySetInput> {
+  const out = new Map<string, PnySetInput>()
   const mark = (m: ParameterMapping | undefined, label: string, auto = false) => {
     if (m) out.set(paramKey(m.nodeId, m.inputKey), { label, auto })
   }
@@ -142,7 +142,7 @@ export function luSetInputs(
       if (!paramMap.height) mark({ nodeId: resize[0], inputKey: 'height' }, 'Height')
     }
   }
-  // Without a size to write, LU's size picks the aspect ratio.
+  // Without a size to write, PNY's size picks the aspect ratio.
   if (!sized) {
     for (const id of resolutionSelectorIds(workflow)) mark({ nodeId: id, inputKey: 'aspect_ratio' }, 'Aspect ratio')
   }
@@ -257,7 +257,7 @@ export function listWorkflowParams(
   defs: ComfyNodeDefs | null,
   path: WorkflowRunPath = 'workflow',
 ): WorkflowParamNode[] {
-  const luSet = luSetInputs(workflow, paramMap, path)
+  const pnySet = pnySetInputs(workflow, paramMap, path)
   const out: WorkflowParamNode[] = []
   const nodes = [...apiNodes(workflow)].sort((a, b) => byNodeId(a[0], b[0]))
   for (const [nodeId, node] of nodes) {
@@ -268,13 +268,13 @@ export function listWorkflowParams(
     for (const inputKey of inputOrder(def, Object.keys(inputs))) {
       const value: unknown = inputs[inputKey]
       if (isComfyLinkRef(value) || !isParamValue(value)) continue
-      const lu = luSet.get(paramKey(nodeId, inputKey))
-      if (lu && !lu.auto) {
-        setByLu.push(lu.label)
+      const pny = pnySet.get(paramKey(nodeId, inputKey))
+      if (pny && !pny.auto) {
+        setByLu.push(pny.label)
         continue
       }
       const control = controlFromSpec(inputSpec(def, inputKey), value) ?? controlFromValue(value)
-      fields.push({ nodeId, inputKey, fileValue: value, control, autoByLu: Boolean(lu?.auto) })
+      fields.push({ nodeId, inputKey, fileValue: value, control, autoByLu: Boolean(pny?.auto) })
     }
     if (fields.length === 0 && setByLu.length === 0) continue
     const metaTitle = node._meta?.title?.trim()
@@ -297,8 +297,8 @@ export function workflowNodeTypes(workflow: ComfyApiGraph): string[] {
 /**
  * The user's values written into a graph (which the caller owns, it is
  * changed in place). Skipped: a node or input the graph no longer has, a
- * connected input, an input LU sets itself, and anything that is not a plain
- * value. A VAE or text encoder the user chose replaces LU's own pick.
+ * connected input, an input PNY sets itself, and anything that is not a plain
+ * value. A VAE or text encoder the user chose replaces PNY's own pick.
  * `path` must be the way the run fills the graph, see WorkflowRunPath.
  */
 export function applyParamOverrides(
@@ -308,7 +308,7 @@ export function applyParamOverrides(
   path: WorkflowRunPath = 'workflow',
 ): ComfyApiGraph {
   if (!overrides) return wf
-  const luSet = luSetInputs(wf, paramMap, path)
+  const pnySet = pnySetInputs(wf, paramMap, path)
   for (const [nodeId, values] of Object.entries(overrides)) {
     const node = wf[nodeId]
     if (!node || !isRecord(node.inputs) || !isRecord(values)) continue
@@ -316,8 +316,8 @@ export function applyParamOverrides(
       if (!(inputKey in node.inputs) || !isParamValue(value)) continue
       const current: ComfyInputValue | undefined = node.inputs[inputKey]
       if (isComfyLinkRef(current)) continue
-      const lu = luSet.get(paramKey(nodeId, inputKey))
-      if (lu && !lu.auto) continue
+      const pny = pnySet.get(paramKey(nodeId, inputKey))
+      if (pny && !pny.auto) continue
       node.inputs[inputKey] = value
     }
   }

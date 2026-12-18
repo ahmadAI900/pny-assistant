@@ -45,7 +45,7 @@ export type VoiceTimelineItem =
   | { kind: 'line'; key: string; line: VoiceLine }
   | { kind: 'tools'; key: string; calls: AgentToolCall[] }
 
-/** A call of computer control: what LU saw hangs on its block. */
+/** A call of computer control: what PNY saw hangs on its block. */
 function onTheScreen(tool: VoiceToolLine): boolean {
   return tool.name === COMPUTER_TASK_TOOL_NAME || tool.name === COMPUTER_USE_TOOL_NAME
 }
@@ -57,7 +57,7 @@ function onTheScreen(tool: VoiceToolLine): boolean {
  *
  * Calls in a row are one band, as in the chat, and a finished band folds to
  * "N steps". A call of computer control is always a band of its own, so the
- * pictures of what LU saw never fold away with it.
+ * pictures of what PNY saw never fold away with it.
  */
 export function voiceTimeline(lines: readonly VoiceLine[], tools: readonly VoiceToolLine[]): VoiceTimelineItem[] {
   const known = new Set(lines.map((line) => line.id))

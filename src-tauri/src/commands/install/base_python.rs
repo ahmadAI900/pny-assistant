@@ -1,5 +1,5 @@
 //! Which Python a new venv is built from: one this machine already has, or,
-//! when none of them fits, LU's own.
+//! when none of them fits, PNY's own.
 //!
 //! ComfyUI (Install, Repair environment) and the character trainer each
 //! decide for themselves which interpreters on the machine they can use: the
@@ -11,11 +11,11 @@
 //! only Python was 3.15 could neither install nor repair ComfyUI after the
 //! update).
 //!
-//! The answer is now the same for both and lives here: LU's own Python
+//! The answer is now the same for both and lives here: PNY's own Python
 //! ([`crate::private_python`], python-build-standalone 3.12, pinned by
-//! sha256, unpacked into LU's data folder without administrator rights).
+//! sha256, unpacked into PNY's data folder without administrator rights).
 //! The Pythons already on the machine are never touched, and one that fits
-//! always keeps its place before LU's own.
+//! always keeps its place before PNY's own.
 
 use crate::private_python::{self, Progress, Why};
 
@@ -24,17 +24,17 @@ use crate::private_python::{self, Progress, Why};
 pub(crate) enum Base {
     /// An interpreter this machine already has.
     Machine(String),
-    /// LU's own Python, this version.
+    /// PNY's own Python, this version.
     Own((u32, u32)),
-    /// Nothing on the machine fits, and LU's own Python does not either (or
-    /// LU has none for this system).
+    /// Nothing on the machine fits, and PNY's own Python does not either (or
+    /// PNY has none for this system).
     Missing,
 }
 
 /// The pure decision. `machine` is what the caller's own picker found on the
-/// machine (None when nothing fit), `own` the version of LU's own Python for
+/// machine (None when nothing fit), `own` the version of PNY's own Python for
 /// this system (None when the pin has no build for it), `accepts` the
-/// caller's own version rule, applied to LU's Python the same way it was to
+/// caller's own version rule, applied to PNY's Python the same way it was to
 /// every other one.
 pub(crate) fn decide(machine: Option<String>, own: Option<(u32, u32)>, accepts: impl Fn((u32, u32)) -> bool) -> Base {
     match (machine, own) {
@@ -60,11 +60,11 @@ pub(crate) const FOR_TRAINER: Why<'static> = Why {
 };
 
 /// The one function ComfyUI and the trainer both go through: the machine's
-/// pick when there is one, otherwise LU's own Python, downloaded on the spot
+/// pick when there is one, otherwise PNY's own Python, downloaded on the spot
 /// when it is not there yet (a finished one is reused without a download).
 ///
 /// `Ok(None)`: neither is available, the caller says why in its own words.
-/// `Err`: LU's own Python was needed and could not be set up; the sentence
+/// `Err`: PNY's own Python was needed and could not be set up; the sentence
 /// is ready to show. `Err("cancelled")` is a Stop during the download.
 pub(crate) fn machine_or_own(
     machine: Option<String>,
@@ -94,14 +94,14 @@ mod tests {
     }
 
     #[test]
-    fn nothing_on_the_machine_fits_so_lu_takes_its_own() {
+    fn nothing_on_the_machine_fits_so_pny_takes_its_own() {
         // The Discord case: only 3.15 here, the caller's picker found nothing.
         assert_eq!(decide(None, Some((3, 12)), torch_serves), Base::Own((3, 12)));
     }
 
     #[test]
     fn lus_own_python_has_to_pass_the_same_rule() {
-        // An index that one day stops serving 3.12 must not get LU's Python
+        // An index that one day stops serving 3.12 must not get PNY's Python
         // handed to it anyway.
         assert_eq!(decide(None, Some((3, 12)), |v| v == (3, 13)), Base::Missing);
     }
@@ -126,8 +126,8 @@ mod tests {
     }
 
     /// The Discord case from end to end, on a real machine: Python 3.15 is
-    /// LU's default, the live PyTorch index for this machine's card has no
-    /// wheel for it, LU sets up its own Python, builds ComfyUI's venv from
+    /// PNY's default, the live PyTorch index for this machine's card has no
+    /// wheel for it, PNY sets up its own Python, builds ComfyUI's venv from
     /// it, installs PyTorch (the CPU build, to keep the download small) and
     /// ComfyUI's requirements, and ComfyUI starts out of that venv. Then a
     /// second checkout WITHOUT a venv is bound to the interpreter that holds
@@ -135,11 +135,11 @@ mod tests {
     ///
     /// The machine scan is replaced by a list that holds only the 3.15: a
     /// test machine has other Pythons, and they must neither be hidden nor
-    /// used here. Downloads LU's Python (about 22 MB), PyTorch for the CPU
+    /// used here. Downloads PNY's Python (about 22 MB), PyTorch for the CPU
     /// and ComfyUI, so it only runs when asked:
-    /// `LU_BOX_PY315=<python 3.15> LU_BOX_DIR=<empty folder> cargo test only_python_3_15 -- --ignored --nocapture`
+    /// `PNY_BOX_PY315=<python 3.15> PNY_BOX_DIR=<empty folder> cargo test only_python_3_15 -- --ignored --nocapture`
     #[test]
-    #[ignore = "downloads Python, PyTorch and ComfyUI, see LU_BOX_PY315"]
+    #[ignore = "downloads Python, PyTorch and ComfyUI, see PNY_BOX_PY315"]
     fn a_machine_with_only_python_3_15_gets_a_comfyui_that_starts() {
         use crate::commands::install::pip::pip_install_streaming_with_retry_cancellable;
         use crate::commands::install::{create_comfyui_venv, plan_pytorch_install, pytorch_pip_args};
@@ -148,8 +148,8 @@ mod tests {
         use std::sync::atomic::AtomicBool;
         use std::sync::{Arc, Mutex};
 
-        let py315 = std::env::var("LU_BOX_PY315").expect("LU_BOX_PY315 names a Python 3.15");
-        let work = PathBuf::from(std::env::var("LU_BOX_DIR").expect("LU_BOX_DIR names a working folder"));
+        let py315 = std::env::var("PNY_BOX_PY315").expect("PNY_BOX_PY315 names a Python 3.15");
+        let work = PathBuf::from(std::env::var("PNY_BOX_DIR").expect("PNY_BOX_DIR names a working folder"));
         std::fs::create_dir_all(&work).unwrap();
         let v315 = python_version_tuple(&py315).expect("the 3.15 answers");
         assert_eq!(v315, (3, 15));
@@ -167,7 +167,7 @@ mod tests {
         for line in &status.lock().unwrap().logs {
             println!("[box] log: {line}");
         }
-        assert!(Path::new(&base).starts_with(crate::os_paths::data_dir().join("python")), "LU's own Python, not one of the machine's: {base}");
+        assert!(Path::new(&base).starts_with(crate::os_paths::data_dir().join("python")), "PNY's own Python, not one of the machine's: {base}");
         assert_eq!(python_version_tuple(&base), Some((3, 12)));
 
         // 2. ComfyUI, its venv from that Python, PyTorch and the requirements.
@@ -181,7 +181,7 @@ mod tests {
                 .success();
             assert!(ok, "git clone");
         }
-        let venv_py = create_comfyui_venv(&comfy, &base, None).expect("venv from LU's own Python");
+        let venv_py = create_comfyui_venv(&comfy, &base, None).expect("venv from PNY's own Python");
         let venv_py = venv_py.to_string_lossy().to_string();
         println!("[box] venv: {venv_py}");
         let torch_args = pytorch_pip_args(Some("https://download.pytorch.org/whl/cpu"), crate::commands::torch_wheels::TORCH_TRIO);
@@ -205,7 +205,7 @@ mod tests {
             println!("[box] start {} in {}: {:?} {tail}", python, dir.display(), out.status.code());
             out.status.success()
         };
-        assert!(starts(&chosen, &comfy), "ComfyUI starts out of the venv built from LU's own Python");
+        assert!(starts(&chosen, &comfy), "ComfyUI starts out of the venv built from PNY's own Python");
 
         // 4. A checkout without a venv: bound to the Python that holds torch.
         let bare = work.join("ComfyUI-novenv");

@@ -353,9 +353,9 @@ describe('the notice after a return', () => {
 describe('the report of the error screen', () => {
   it('names the error and the figures of the device, and never throws', () => {
     const report = buildFatalReport(new TypeError('boom'))
-    expect(report.startsWith('LU error report\nError: TypeError: boom')).toBe(true)
+    expect(report.startsWith('PNY error report\nError: TypeError: boom')).toBe(true)
     expect(report).toContain('Stack:')
-    expect(report).toContain('LU diagnostics')
+    expect(report).toContain('PNY diagnostics')
     expect(buildFatalReport('plain text')).toContain('Error: plain text')
     expect(buildFatalReport(undefined)).toContain('Error: unknown')
     expect(buildFatalReport({ toString: () => { throw new Error('no') } })).toContain('Error: unknown')

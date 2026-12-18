@@ -91,7 +91,7 @@ export async function routeIapServer(page: Page, down = false): Promise<IapServe
 }
 
 /**
- * Inside the loaded app: the store of the system as the plugin lu-native
+ * Inside the loaded app: the store of the system as the plugin pny-native
  * answers for it (a purchase stays open until it is finished), and the
  * address and the packs a build would name. What the store was asked is kept
  * in window.__iap.log.
@@ -153,7 +153,7 @@ export async function signInMocked(page: Page): Promise<void> {
     const { probeAccount } = await import(/* @vite-ignore */ `${origin}/src/hooks/useCloudAuth.ts`)
     await supabaseCloud().auth.signInWithPassword({ email: 'qa@lu-labs.ai', password: 'e2e-password' })
     await probeAccount()
-    window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+    window.dispatchEvent(new CustomEvent('pny-models-refresh'))
   })
 }
 

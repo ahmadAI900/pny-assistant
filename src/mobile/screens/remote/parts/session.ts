@@ -33,7 +33,7 @@ let session: RemoteClientStore | null = null
 /**
  * A17: a change of the network. "online" and "offline" of the WebView do not
  * fire when the phone goes from Wi-Fi to mobile data, so the kind of network
- * is asked as well, every 10 s while LU is on the screen.
+ * is asked as well, every 10 s while PNY is on the screen.
  */
 function onAnyNetworkChange(fn: (online: boolean) => void): () => void {
   const off = onNetworkChange(fn)
@@ -91,7 +91,7 @@ function start(): RemoteClientStore {
     onForeground: () => void store.useStore.getState().handleForeground(),
   })
 
-  // A17: the shared chats of the computer, reconnecting by itself, and the notices while LU is away.
+  // A17: the shared chats of the computer, reconnecting by itself, and the notices while PNY is away.
   installSharedChats({
     channel: () => store.useStore.getState().desktopChannel(),
     foreground: () => lifecycleState() === 'foreground',

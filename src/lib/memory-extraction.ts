@@ -174,7 +174,7 @@ const SELF_STATEMENTS: readonly RegExp[] = [
  * The phone keeps it when the model did not (hooks/useMemory.ts, behind
  * isMobile): a model small enough for a phone answers the extraction with
  * the topic of the chat or with what the assistant said, and the one thing
- * the switch promises, that LU learns who it talks to, did not happen
+ * the switch promises, that PNY learns who it talks to, did not happen
  * (check 4 on Android, F1: three times "I am a nurse", no entry about the
  * user). The words are the user's own, nothing is inferred.
  */

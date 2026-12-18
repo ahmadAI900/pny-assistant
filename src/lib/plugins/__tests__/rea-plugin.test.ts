@@ -22,7 +22,7 @@ const ready: ReaStatus = {
   nodeRange: '22.19 or newer within 22, 24.11 or newer within 24, or 26 and later',
 }
 
-describe('the server LU starts for REA', () => {
+describe('the server PNY starts for REA', () => {
   it('is npx with the checked tarball, its MCP command, in its own folder', () => {
     const c = reaServerConfig(ready)
     expect(c.id).toBe(REA_PLUGIN.serverId)
@@ -36,7 +36,7 @@ describe('the server LU starts for REA', () => {
     expect(c.args.some((a) => /^rea-agents(@|$)/.test(a))).toBe(false)
     expect(c.args).not.toContain('setup')
     expect(c.env?.npm_config_ignore_scripts).toBe('true')
-    // Its log goes to stderr, and only what LU keeps (the static review of 6.5.0).
+    // Its log goes to stderr, and only what PNY keeps (the static review of 6.5.0).
     expect(c.env?.REA_LOG_LEVEL).toBe('warn')
   })
 
@@ -151,13 +151,13 @@ describe('the REA switch', () => {
     expect(out).not.toContain('f'.repeat(64))
   })
 
-  it('LU itself is refused before REA runs anything (David, 27.10.2026)', async () => {
+  it('PNY itself is refused before REA runs anything (David, 27.10.2026)', async () => {
     await startRea()
-    fake.guard = 'REA does not analyze Locally Uncensored itself'
-    const out = await toolRegistry.execute('rea_inspect', { path: '/Applications/LU.app', nested: { also: ['https://lu-labs.ai'] } })
-    expect(out).toContain('does not analyze Locally Uncensored')
+    fake.guard = 'REA does not analyze PNY Assistant itself'
+    const out = await toolRegistry.execute('rea_inspect', { path: '/Applications/PNY.app', nested: { also: ['https://lu-labs.ai'] } })
+    expect(out).toContain('does not analyze PNY Assistant')
     expect(fake.calls).toEqual([])
-    expect(fake.guardAsked.at(-1)).toEqual(['/Applications/LU.app', 'https://lu-labs.ai'])
+    expect(fake.guardAsked.at(-1)).toEqual(['/Applications/PNY.app', 'https://lu-labs.ai'])
   })
 
   it('any other target goes through to REA', async () => {
@@ -225,7 +225,7 @@ describe('the REA switch', () => {
     try {
       await startRea()
       expect(useReaRuntime.getState().phase).toBe('error')
-      expect(useReaRuntime.getState().error).toMatch(/start LU from that terminal/)
+      expect(useReaRuntime.getState().error).toMatch(/start PNY from that terminal/)
       expect(fake.connects).toBe(0)
     } finally {
       Object.assign(REA_NODE_RETRY, saved)

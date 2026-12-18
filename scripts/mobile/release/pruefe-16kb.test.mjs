@@ -11,7 +11,7 @@ import { after, test } from 'node:test'
 import { deflateRawSync } from 'node:zlib'
 import { bericht16kb, leseElfLoad, leseZip, pruefe16kb, SEITE_16KB } from './pruefe-16kb.mjs'
 
-const arbeit = mkdtempSync(join(tmpdir(), 'lu-16kb-test-'))
+const arbeit = mkdtempSync(join(tmpdir(), 'pny-16kb-test-'))
 after(() => rmSync(arbeit, { recursive: true, force: true }))
 
 /** Ein ELF64 fuer aarch64 mit zwei LOAD-Segmenten und einem GNU_RELRO dazwischen. */

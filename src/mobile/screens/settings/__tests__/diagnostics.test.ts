@@ -27,7 +27,7 @@ const value = (d: DiagnosticsData, id: string) => diagnosticsRows(d).find((r) =>
 
 describe('diagnosticsRows', () => {
   it('has the rows of the checklist, in its order', () => {
-    expect(diagnosticsRows(full).map((r) => r.label)).toEqual(['Device', 'System', 'App version', 'Build', 'Memory', 'Memory available to LU', 'Storage free', 'Storage used by LU', 'Accelerator', 'Model loaded', 'Last speed'])
+    expect(diagnosticsRows(full).map((r) => r.label)).toEqual(['Device', 'System', 'App version', 'Build', 'Memory', 'Memory available to PNY', 'Storage free', 'Storage used by PNY', 'Accelerator', 'Model loaded', 'Last speed'])
   })
 
   it('shows what the device and the engine said', () => {
@@ -54,7 +54,7 @@ describe('diagnosticsRows', () => {
     for (const row of diagnosticsRows(full)) expect(row.value, row.id).not.toBe('Not available')
   })
 
-  it('N16: "Storage used by LU" is one sum with the models, and the second line splits it', () => {
+  it('N16: "Storage used by PNY" is one sum with the models, and the second line splits it', () => {
     const MIB = 1024 * 1024
     const phone: DiagnosticsData = { ...full, storage: { usageBytes: 3 * MIB, quotaBytes: 60 * GIB, freeBytes: 59 * GIB, percentUsed: 0.1 }, modelsBytes: 1.5 * GIB }
     const row = value(phone, 'storage-used')
@@ -178,7 +178,7 @@ describe('the reading of the scaffold', () => {
     expect(text).toContain('Chip: Tensor G3')
     expect(text).toContain('Text size: 130 percent')
     expect(text).toContain('Last speed: 12 tokens per second')
-    expect(text.match(/LU diagnostics/g)).toHaveLength(1)
+    expect(text.match(/PNY diagnostics/g)).toHaveLength(1)
     expect(text).not.toContain('/data/models')
   })
 })
@@ -225,7 +225,7 @@ describe('shownModelName (N1)', () => {
 describe('buildReport', () => {
   it('starts with the title and carries every row', () => {
     const lines = buildReport(full, Date.UTC(2026, 9, 8)).split('\n')
-    expect(lines[0]).toBe('LU diagnostics report')
+    expect(lines[0]).toBe('PNY diagnostics report')
     expect(lines[1]).toBe('2026-10-08T00:00:00.000Z')
     expect(lines).toContain('Device: Pixel 8 (Android)')
     expect(lines).toContain('Model loaded: Gemma 3 4B (context 8K)')
@@ -300,7 +300,7 @@ describe('session log', () => {
 
   it('goes into the log text under the report', () => {
     const text = buildLogText(bare, [{ at: 0, kind: 'error', message: 'boom' }], [{ key: 'chat-conversations', at: 0 }], 0)
-    expect(text.split('\n')[0]).toBe('LU diagnostics report')
+    expect(text.split('\n')[0]).toBe('PNY diagnostics report')
     expect(text).toContain('1970-01-01T00:00:00.000Z error boom')
     expect(text).toContain(T.storageHeading)
     expect(buildLogText(bare, [], [], 0)).toContain(T.logNoErrors)
@@ -308,7 +308,7 @@ describe('session log', () => {
 })
 
 describe('the app log (readLogTail of the bridge)', () => {
-  const tail = { file: 'lu.log', text: 'line one\nline two', lineCount: 2, truncated: false, lastCrash: null }
+  const tail = { file: 'pny.log', text: 'line one\nline two', lineCount: 2, truncated: false, lastCrash: null }
 
   it('parses what the bridge answers and refuses anything else', () => {
     expect(parseLogTail(tail)).toEqual(tail)
@@ -320,8 +320,8 @@ describe('the app log (readLogTail of the bridge)', () => {
   })
 
   it('words a tail the way the bridge does: the crash record first, then the lines', () => {
-    expect(logTailText(tail)).toBe('Log (lu.log, last 2 lines):\nline one\nline two\n')
-    expect(logTailText({ ...tail, lastCrash: 'panic at 09:00' })).toBe('Last crash:\npanic at 09:00\n\nLog (lu.log, last 2 lines):\nline one\nline two\n')
+    expect(logTailText(tail)).toBe('Log (pny.log, last 2 lines):\nline one\nline two\n')
+    expect(logTailText({ ...tail, lastCrash: 'panic at 09:00' })).toBe('Last crash:\npanic at 09:00\n\nLog (pny.log, last 2 lines):\nline one\nline two\n')
     expect(logTailText({ ...tail, text: '', lineCount: 0 })).toBe('The log is empty.\n')
   })
 
@@ -331,7 +331,7 @@ describe('the app log (readLogTail of the bridge)', () => {
       logTailAsText: () => 'WORDED BY THE BRIDGE',
     } as never)
     const log = await readAppLog()
-    expect(log?.tail).toMatchObject({ file: 'lu.log', lineCount: 2, lastCrash: 'panic' })
+    expect(log?.tail).toMatchObject({ file: 'pny.log', lineCount: 2, lastCrash: 'panic' })
     expect(log?.text).toBe('WORDED BY THE BRIDGE')
     __setBridgeForTests(undefined)
   })
@@ -352,7 +352,7 @@ describe('the app log (readLogTail of the bridge)', () => {
     const appLog = { tail: { ...tail, lastCrash: 'panic at 09:00' }, text: logTailText({ ...tail, lastCrash: 'panic at 09:00' }) }
     const text = buildLogText(bare, [{ at: 0, kind: 'error', message: 'boom' }], [], 0, appLog)
     const at = (needle: string) => text.indexOf(needle)
-    expect(at('LU diagnostics report')).toBe(0)
+    expect(at('PNY diagnostics report')).toBe(0)
     expect(at(T.appLogHeading)).toBeGreaterThan(0)
     expect(at('Last crash:\npanic at 09:00')).toBeGreaterThan(at(T.appLogHeading))
     expect(at('line one\nline two')).toBeGreaterThan(at('Last crash:'))

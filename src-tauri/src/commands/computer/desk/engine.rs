@@ -17,20 +17,20 @@
 //!     for it;
 //!   * no password field holds the focus when text is typed;
 //!   * the session is not paused. A pause begins when the user moves the
-//!     mouse or presses a key while LU works on its own, or presses the pause
+//!     mouse or presses a key while PNY works on its own, or presses the pause
 //!     shortcut. Only the user's answer ends it: nothing a model sends can.
 //!
 //! The window in front is read again right before the first event and between
 //! the parts of a longer action, because a dialog can appear while the checks
 //! run.
 //!
-//! LU's own window is never the place of an action. When it is in front (it
+//! PNY's own window is never the place of an action. When it is in front (it
 //! kept the focus it had before the task, or the user answered a question or
-//! a pause in it), the window LU was working in is brought back first. Where
+//! a pause in it), the window PNY was working in is brought back first. Where
 //! that does not work the action is refused and says so: nothing is typed or
 //! clicked blind.
 //!
-//! The same holds for a spot under one of LU's own windows, the panel above
+//! The same holds for a spot under one of PNY's own windows, the panel above
 //! all. It is black in the screenshot, so the model cannot have seen what is
 //! there. A pointer action that aims at it is refused, and the refusal says
 //! where it aimed: whoever shows the panel moves it out of the way, and the
@@ -55,12 +55,12 @@ use std::time::{Duration, Instant};
 pub const DEFAULT_MAX_FRAME_AGE: Duration = Duration::from_secs(180);
 const MIN_MAX_FRAME_AGE: Duration = Duration::from_secs(5);
 const MAX_MAX_FRAME_AGE: Duration = Duration::from_secs(600);
-/// A pointer this far from where LU left it means the user took the mouse.
+/// A pointer this far from where PNY left it means the user took the mouse.
 pub const TAKEOVER_DISTANCE: f64 = 40.0;
 pub const MAX_WAIT_MS: u64 = 10_000;
 pub const MAX_TEXT_CHARS: usize = 4000;
 /// Why typing asks first when the focus query failed.
-const FOCUS_UNKNOWN: &str = "LU could not check which field has the focus, so it cannot rule out a password field.";
+const FOCUS_UNKNOWN: &str = "PNY could not check which field has the focus, so it cannot rule out a password field.";
 const TYPE_CHUNK_CHARS: usize = 24;
 /// How long the focus gets to arrive after a tab or a line break in typed text.
 const FOCUS_MOVE_SETTLE_MS: u64 = 60;
@@ -69,15 +69,15 @@ const MAX_SCROLL_NOTCHES: i32 = 30;
 const MAX_KEY_REPEAT: u32 = 20;
 const WAIT_SLICE: Duration = Duration::from_millis(50);
 const RAW_TREE_BUDGET: usize = 4000;
-/// The title of LU's own window that only shows something and lets every
+/// The title of PNY's own window that only shows something and lets every
 /// click through: the glow at the edge of the screen. A click at its place
 /// lands in the window below, so it is left out of the window list, of the
 /// hit test and of the blacked out areas.
-pub const PASSTHROUGH_TITLE: &str = "LU status";
-/// How long a window gets to arrive in front after LU asked for it.
+pub const PASSTHROUGH_TITLE: &str = "PNY status";
+/// How long a window gets to arrive in front after PNY asked for it.
 const FOCUS_SETTLE: Duration = Duration::from_millis(250);
 const PAUSED_SENTENCE: &str =
-    "The user moved the mouse or pressed a key, so computer control is paused. Nothing runs until the user decides whether to take over or to let LU continue.";
+    "The user moved the mouse or pressed a key, so computer control is paused. Nothing runs until the user decides whether to take over or to let PNY continue.";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -86,7 +86,7 @@ pub enum StopReason {
     User,
     /// The global stop shortcut.
     Hotkey,
-    /// The user moved the pointer or pressed a key while LU was working,
+    /// The user moved the pointer or pressed a key while PNY was working,
     /// was asked, and chose to take over.
     Takeover,
 }
@@ -180,8 +180,8 @@ pub struct ActionRequest {
     /// The user confirmed exactly this action in the interface.
     #[serde(default)]
     pub confirmed: bool,
-    /// The window that was in front before LU's own dialog took the focus.
-    /// Honoured only while LU itself is in front and only for an approved app.
+    /// The window that was in front before PNY's own dialog took the focus.
+    /// Honoured only while PNY itself is in front and only for an approved app.
     #[serde(default)]
     pub refocus_window: Option<u64>,
 }
@@ -265,7 +265,7 @@ pub struct ScreenReport {
     pub foreground: Option<WindowView>,
     /// How many areas of blocked windows were blacked out.
     pub hidden_areas: usize,
-    /// The blacked out areas that are LU's own windows, as
+    /// The blacked out areas that are PNY's own windows, as
     /// `[left, top, right, bottom]` on the 0..1000 grid. A pointer action
     /// that aims into one is refused with the place it aimed at.
     pub covered: Vec<[i32; 4]>,
@@ -294,7 +294,7 @@ struct Frame {
     monitor: MonitorInfo,
     captured: Instant,
     foreground: Option<u64>,
-    /// Where LU's own windows were, and so what the model saw as black.
+    /// Where PNY's own windows were, and so what the model saw as black.
     own: Vec<Rect>,
 }
 
@@ -304,13 +304,13 @@ struct Session {
     autonomous: bool,
     grants: HashMap<String, GrantScope>,
     frame: Option<Frame>,
-    /// Where LU left the pointer.
+    /// Where PNY left the pointer.
     last_cursor: Option<(i32, i32)>,
-    /// How many keys the user had pressed when LU last acted.
+    /// How many keys the user had pressed when PNY last acted.
     last_keys: Option<u64>,
-    /// The window LU works in: the last one of another app that was in front
-    /// when LU looked at the screen or acted. Where the focus goes back to
-    /// when LU's own window is in front.
+    /// The window PNY works in: the last one of another app that was in front
+    /// when PNY looked at the screen or acted. Where the focus goes back to
+    /// when PNY's own window is in front.
     work_window: Option<u64>,
     max_frame_age: Duration,
 }
@@ -348,7 +348,7 @@ pub struct Engine {
     paused: AtomicBool,
     on_pause: Mutex<Option<PauseObserver>>,
     /// The window that was in front when the pause began. The focus goes
-    /// back there when the user lets LU continue.
+    /// back there when the user lets PNY continue.
     paused_over: Mutex<Option<u64>>,
     has_session: AtomicBool,
     /// Per chat: has the user allowed computer control there. No setting, no
@@ -481,13 +481,13 @@ impl Engine {
         }
         Err(Refusal::new(
             code::UNAVAILABLE,
-            "Autonomous computer control is available on Windows only for now. On this system LU cannot yet read what a click would press, so every action is confirmed.",
+            "Autonomous computer control is available on Windows only for now. On this system PNY cannot yet read what a click would press, so every action is confirmed.",
         ))
     }
 
     /// Switch the running session between supervised and autonomous. The
     /// session stays the same one: its approvals, its latest look, a stop and
-    /// a pause all hold, and so does everything LU shows of itself. The
+    /// a pause all hold, and so does everything PNY shows of itself. The
     /// user's hand is forgotten, because the switch was just clicked with it.
     pub fn set_autonomous(&self, session_id: &str, autonomous: bool) -> Outcome<SessionView> {
         if autonomous {
@@ -517,7 +517,7 @@ impl Engine {
         if !(scope == GrantScope::Once && session.grants.get(&key) == Some(&GrantScope::Session)) {
             session.grants.insert(key, scope);
         }
-        // The user just used the mouse to answer in LU's own window. That is
+        // The user just used the mouse to answer in PNY's own window. That is
         // not a takeover: an autonomous session would pause right after "Allow".
         session.last_cursor = None;
         session.last_keys = None;
@@ -595,7 +595,7 @@ impl Engine {
         self.paused.load(Ordering::SeqCst)
     }
 
-    /// The user lets LU continue. This is the only way out of a pause other
+    /// The user lets PNY continue. This is the only way out of a pause other
     /// than a stop, and it is called for the user's click alone. The frame is
     /// dropped, so coordinates from before the pause are refused and the
     /// model has to look again: the user may have changed the screen. What
@@ -611,9 +611,9 @@ impl Engine {
             session.frame = None;
             session.last_cursor = None;
             session.last_keys = None;
-            // The question was answered in LU's window. Hand the focus back:
+            // The question was answered in PNY's window. Hand the focus back:
             // to the window that was in front when the pause began, else to
-            // the one LU was working in. The next action checks again.
+            // the one PNY was working in. The next action checks again.
             if self.desktop.foreground().ok().flatten().is_some_and(|front| front.is_self) {
                 if let Some(target) = self.work_target(session, [over, session.work_window]).ok().and_then(|found| found.allowed) {
                     if self.desktop.focus_window(&target).is_ok() {
@@ -626,7 +626,7 @@ impl Engine {
     }
 
     /// Look for the user's hand while no action runs, so the question comes
-    /// up when the mouse moves and not only when LU would act next. Returns
+    /// up when the mouse moves and not only when PNY would act next. Returns
     /// whether the session is paused. Never waits for a running action: that
     /// one checks by itself.
     pub fn watch(&self) -> bool {
@@ -655,7 +655,7 @@ impl Engine {
         self.refuse_if_paused()
     }
 
-    // ── LU's own display windows ─────────────────────────────────────────
+    // ── PNY's own display windows ─────────────────────────────────────────
 
     fn passthrough(window: &WindowInfo) -> bool {
         window.is_self && window.title == PASSTHROUGH_TITLE
@@ -666,7 +666,7 @@ impl Engine {
         Ok(self.desktop.windows()?.into_iter().filter(|w| !Self::passthrough(w)).collect())
     }
 
-    /// The window a click at this point lands in. A display window of LU
+    /// The window a click at this point lands in. A display window of PNY
     /// lets the click through, so the answer is the window below it.
     fn target_at(&self, x: i32, y: i32) -> Outcome<Option<WindowInfo>> {
         match self.desktop.window_at(x, y)? {
@@ -721,7 +721,7 @@ impl Engine {
             (Verdict::Blocked, reason) => Err(Refusal::new(code::BLOCKED, reason.unwrap_or(BlockReason::SystemDialog).sentence()).with_app(&window.app)),
             (Verdict::NeedsApproval, _) => Err(Refusal::new(
                 code::NEEDS_APPROVAL,
-                format!("The user has not allowed LU to control {} in this session.", display_name(&window.app)),
+                format!("The user has not allowed PNY to control {} in this session.", display_name(&window.app)),
             )
             .with_app(&window.app)),
         }
@@ -745,7 +745,7 @@ impl Engine {
                 let message = match (view.verdict, view.block_reason) {
                     (Verdict::Blocked, Some(reason)) => reason.sentence().to_string(),
                     (Verdict::Allowed, _) => format!("{} is allowed in this session.", display_name(&view.window.app)),
-                    _ => format!("{} needs the user's approval before LU controls it.", display_name(&view.window.app)),
+                    _ => format!("{} needs the user's approval before PNY controls it.", display_name(&view.window.app)),
                 };
                 GuardReport { verdict: view.verdict, block_reason: view.block_reason, message, foreground: Some(view) }
             }
@@ -792,9 +792,9 @@ impl Engine {
 
         // Without the window list nothing can be hidden, so nothing is shown.
         let windows = self.solid_windows()?;
-        // A window of LU that the system keeps out of the capture is not in
-        // the picture at all: the model sees what lies behind it, as if LU
-        // were not there. Only where the system cannot do that is LU's own
+        // A window of PNY that the system keeps out of the capture is not in
+        // the picture at all: the model sees what lies behind it, as if PNY
+        // were not there. Only where the system cannot do that is PNY's own
         // window painted black, like every other window that is off limits.
         let hidden = self.visible_areas(&windows, &monitor.rect, |w| !Self::unseen(w) && blocklist::blocked(self.platform(), w).is_some());
         let own = self.visible_areas(&windows, &monitor.rect, |w| w.is_self && !Self::unseen(w));
@@ -831,7 +831,7 @@ impl Engine {
         Ok(ScreenReport { frame_id, monitor, width, height, scale, cursor, foreground, hidden_areas: hidden.len(), covered, look, mime, image })
     }
 
-    /// A window of LU itself that no screen capture shows.
+    /// A window of PNY itself that no screen capture shows.
     fn unseen(window: &WindowInfo) -> bool {
         window.is_self && window.capture_excluded
     }
@@ -848,7 +848,7 @@ impl Engine {
                 }
             }
             // A window that is not in the picture covers nothing in it: what
-            // lies under LU's panel is shown, so it is hidden when it has to be.
+            // lies under PNY's panel is shown, so it is hidden when it has to be.
             if !Self::unseen(window) {
                 above.push(window.rect);
             }
@@ -934,10 +934,10 @@ impl Engine {
         result
     }
 
-    /// The answer is a question for the user: may LU use this app, may it run
-    /// this action. The user answers it in LU's own window with the mouse,
+    /// The answer is a question for the user: may PNY use this app, may it run
+    /// this action. The user answers it in PNY's own window with the mouse,
     /// whatever the answer is. That hand is not a takeover, so it is forgotten
-    /// here, and counts again from LU's next action.
+    /// here, and counts again from PNY's next action.
     fn forget_hand_for_a_question<T>(session: &mut Session, result: &Outcome<T>) {
         if let Err(refusal) = result {
             if refusal.code == code::NEEDS_APPROVAL || refusal.code == code::NEEDS_CONFIRMATION {
@@ -979,10 +979,10 @@ impl Engine {
             return self.move_window(session, window_id, (x, y), by, width.zip(height), request.confirmed);
         }
 
-        // LU's own window is in front: it kept the focus it had before the
+        // PNY's own window is in front: it kept the focus it had before the
         // task, or the user answered a question or a pause in it. Nothing is
-        // typed or clicked there. The window LU works in comes back first, or
-        // the action is refused. Never away from another app: only LU's own
+        // typed or clicked there. The window PNY works in comes back first, or
+        // the action is refused. Never away from another app: only PNY's own
         // window is left behind.
         if foreground.as_ref().is_some_and(|front| front.is_self) {
             foreground = Some(self.back_to_work(session, request.refocus_window)?);
@@ -1053,7 +1053,7 @@ impl Engine {
         Ok(ActionReport { performed, app: Some(front.app.clone()), window_title: Some(front.title.clone()) })
     }
 
-    /// The window to go back to from LU's own: the first of `wanted` that is
+    /// The window to go back to from PNY's own: the first of `wanted` that is
     /// still open, belongs to another app and is approved. The first one that
     /// only lacks the approval is named too, so the user can be asked.
     fn work_target(&self, session: &Session, wanted: [Option<u64>; 2]) -> Outcome<WorkTarget> {
@@ -1073,26 +1073,26 @@ impl Engine {
         Ok(found)
     }
 
-    /// LU's own window is in front and an action is about to run. Bring the
-    /// window LU works in to the front and return it, or say why nothing ran.
+    /// PNY's own window is in front and an action is about to run. Bring the
+    /// window PNY works in to the front and return it, or say why nothing ran.
     /// `asked_over` is the window the interface saw in front before it asked
     /// the user; it counts before the one the engine remembers.
     fn back_to_work(&self, session: &Session, asked_over: Option<u64>) -> Outcome<WindowInfo> {
         let found = self.work_target(session, [asked_over, session.work_window])?;
         let Some(target) = found.allowed else {
-            // The app LU worked in lost its approval (it was given once): ask again.
+            // The app PNY worked in lost its approval (it was given once): ask again.
             if let Some(window) = found.unapproved {
                 self.require_allowed(session, Some(&window))?;
             }
             return Err(Refusal::new(
                 code::BLOCKED,
-                "LU's own window is in front, so nothing was typed or clicked. Bring the window to work in to the front with focus_window and an id from the list of open windows, then take a new screenshot.",
+                "PNY's own window is in front, so nothing was typed or clicked. Bring the window to work in to the front with focus_window and an id from the list of open windows, then take a new screenshot.",
             ));
         };
         self.refuse_if_stopped()?;
         if let Err(error) = self.desktop.focus_window(&target) {
             let mut refusal = Refusal::from(error).with_app(&target.app);
-            refusal.message = format!("{} LU's own window is in front, so nothing was typed or clicked.", refusal.message);
+            refusal.message = format!("{} PNY's own window is in front, so nothing was typed or clicked.", refusal.message);
             return Err(refusal);
         }
         self.desktop.pause(FOCUS_SETTLE);
@@ -1101,7 +1101,7 @@ impl Engine {
             _ => Err(Refusal::new(
                 code::FAILED,
                 format!(
-                    "LU's own window is in front and {} did not come back to the front, so nothing was typed or clicked. Bring it to the front with focus_window, then take a new screenshot.",
+                    "PNY's own window is in front and {} did not come back to the front, so nothing was typed or clicked. Bring it to the front with focus_window, then take a new screenshot.",
                     display_name(&target.app)
                 ),
             )
@@ -1207,7 +1207,7 @@ impl Engine {
     /// real coordinates, the events, the sentence, and whether it is
     /// sensitive. Refuses what must never run.
     fn plan(&self, session: &Session, request: &ActionRequest, front: &WindowInfo) -> Outcome<Plan> {
-        // Before anything else about the place: is a window of LU itself
+        // Before anything else about the place: is a window of PNY itself
         // over it, or was it when the model looked?
         self.require_room(session, request, front)?;
         // Judged for every action the user has not confirmed yet, supervised
@@ -1321,7 +1321,7 @@ impl Engine {
                 if focused.as_ref().is_some_and(|e| e.password) {
                     return Err(Refusal::new(
                         code::PASSWORD_FIELD,
-                        "A password field has the focus. LU does not type into password fields. Ask the user to type the password themselves and to say when they are done.",
+                        "A password field has the focus. PNY does not type into password fields. Ask the user to type the password themselves and to say when they are done.",
                     )
                     .with_app(&front.app));
                 }
@@ -1373,7 +1373,7 @@ impl Engine {
                 if focused.as_ref().is_some_and(|e| e.password) && keys::enters_text(&chord) {
                     return Err(Refusal::new(
                         code::PASSWORD_FIELD,
-                        "A password field has the focus. LU does not type or paste into password fields. Ask the user to type the password themselves and to say when they are done.",
+                        "A password field has the focus. PNY does not type or paste into password fields. Ask the user to type the password themselves and to say when they are done.",
                     )
                     .with_app(&front.app));
                 }
@@ -1417,7 +1417,7 @@ impl Engine {
         grid.into_iter().map(|(gx, gy)| geometry::grid_to_input(&frame.monitor.rect, gx, gy)).collect::<Option<Vec<_>>>().unwrap_or_default()
     }
 
-    /// A click must never land in a window of LU itself. The refusal carries
+    /// A click must never land in a window of PNY itself. The refusal carries
     /// every point of the action, so the panel can be moved to where none of
     /// them is, and says whether the model saw the spot (the panel is kept
     /// out of the capture) or only a black area.
@@ -1449,10 +1449,10 @@ impl Engine {
         match self.target_at(x, y)? {
             Some(target) if target.id == front.id => Ok(()),
             Some(target) => self.require_allowed(session, Some(&target)),
-            // Nothing LU knows is there (a dock, a system tray, the desktop).
+            // Nothing PNY knows is there (a dock, a system tray, the desktop).
             None if confirmed => Ok(()),
             None => {
-                let mut refusal = Refusal::new(code::NEEDS_CONFIRMATION, "LU cannot tell which window this point belongs to. It needs your confirmation.").with_app(&front.app);
+                let mut refusal = Refusal::new(code::NEEDS_CONFIRMATION, "PNY cannot tell which window this point belongs to. It needs your confirmation.").with_app(&front.app);
                 refusal.sensitive = true;
                 Err(refusal)
             }
@@ -1464,7 +1464,7 @@ impl Engine {
     /// a key?
     ///
     /// An action that already pressed, typed or scrolled something has run.
-    /// A window that comes to the front after that is something LU saw, not
+    /// A window that comes to the front after that is something PNY saw, not
     /// a reason to say nothing ran: a click on a window in the background
     /// brings it to the front between the press and the release, and a
     /// refusal there made the model click a second time (box, 09.10.2026:
@@ -1486,7 +1486,7 @@ impl Engine {
                             Ok(focused) if focused.as_ref().is_some_and(|e| e.password) => {
                                 return Err(Refusal::new(
                                     code::PASSWORD_FIELD,
-                                    "The text moved the focus into a password field, so LU stopped typing there. LU does not type into password fields. Ask the user to type the password themselves and to say when they are done.",
+                                    "The text moved the focus into a password field, so PNY stopped typing there. PNY does not type into password fields. Ask the user to type the password themselves and to say when they are done.",
                                 )
                                 .with_app(&front.app));
                             }
@@ -1495,7 +1495,7 @@ impl Engine {
                             Err(_) => {
                                 return Err(Refusal::new(
                                     code::FAILED,
-                                    "The text moved the focus and LU could not check which field has it now, so the rest was not typed. Take a new screenshot and go on from there.",
+                                    "The text moved the focus and PNY could not check which field has it now, so the rest was not typed. Take a new screenshot and go on from there.",
                                 )
                                 .with_app(&front.app));
                             }
@@ -1515,7 +1515,7 @@ impl Engine {
                             if refusal.code == code::STALE_FRAME {
                                 return Ok(Fired::CutShort { complete: false });
                             }
-                            // The new window is one LU may not use. That
+                            // The new window is one PNY may not use. That
                             // stays the answer, with what already happened.
                             let mut refusal = refusal;
                             refusal.message = format!("The first part of the action was already sent, the rest was not. {}", refusal.message);

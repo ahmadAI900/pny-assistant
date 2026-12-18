@@ -59,7 +59,7 @@ pub fn install_ollama(state: State<'_, AppState>) -> Result<serde_json::Value, S
     info!("ollama install start");
 
     let ollama_state = state.ollama_install.clone();
-    // OI-4: the serve we are about to spawn belongs to LU, so its handle goes
+    // OI-4: the serve we are about to spawn belongs to PNY, so its handle goes
     // into the same slot `start_ollama` uses and gets reaped on quit.
     let serve_slot = state.ollama_process.clone();
 
@@ -113,7 +113,7 @@ pub fn install_ollama(state: State<'_, AppState>) -> Result<serde_json::Value, S
 /// reaps it instead of orphaning a daemon we started) and registering the pid
 /// with the kill-on-close job on Windows.
 fn spawn_ollama_serve(slot: &Arc<Mutex<Option<std::process::Child>>>) -> std::io::Result<()> {
-    // K14: a foreign program, never something LU bundles.
+    // K14: a foreign program, never something PNY bundles.
     let mut cmd = crate::process_util::foreign_system_command(crate::commands::process::ollama_program());
     cmd.arg("serve")
         .stdin(Stdio::null())

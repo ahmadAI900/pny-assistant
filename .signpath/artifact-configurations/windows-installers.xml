@@ -18,10 +18,10 @@
     <parameter name="version" required="true" />
   </parameters>
   <zip-file>
-    <pe-file path="Locally Uncensored_${version}_x64-setup.exe" product-name="Locally Uncensored" product-version="${version}">
+    <pe-file path="PNY Assistant_${version}_x64-setup.exe" product-name="PNY Assistant" product-version="${version}">
       <authenticode-sign />
     </pe-file>
-    <msi-file path="Locally Uncensored_${version}_x64_en-US.msi">
+    <msi-file path="PNY Assistant_${version}_x64_en-US.msi">
       <authenticode-sign />
     </msi-file>
   </zip-file>

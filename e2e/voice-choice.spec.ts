@@ -9,11 +9,11 @@ import { seedOnboardingDone } from './support/cloud-mock'
  * the chosen one. Rust is the mock, the voice engine is this spec answering
  * on the mock's port.
  *
- * Run: CI=1 LU_E2E_PORT=5273 npx playwright test e2e/voice-choice.spec.ts
- * Pictures: LU_A15_SHOTS=<folder>
+ * Run: CI=1 PNY_E2E_PORT=5273 npx playwright test e2e/voice-choice.spec.ts
+ * Pictures: PNY_A15_SHOTS=<folder>
  */
 
-const SHOTS = process.env.LU_A15_SHOTS
+const SHOTS = process.env.PNY_A15_SHOTS
 const ENGINE = 'http://127.0.0.1:47720'
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'GET, POST' }
 

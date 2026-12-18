@@ -77,8 +77,8 @@ describe('files', () => {
 
   it('names a saved result and picks where it goes', () => {
     const at = new Date(2026, 9, 8, 9, 5).getTime()
-    expect(saveName('image', 'image/webp', at, 'job-abc123')).toEqual({ name: 'lu-20261008-0905-abc123.webp', mime: 'image/webp' })
-    expect(saveName('video', '', at, 'x')).toEqual({ name: 'lu-20261008-0905-x.mp4', mime: 'video/mp4' })
+    expect(saveName('image', 'image/webp', at, 'job-abc123')).toEqual({ name: 'pny-20261008-0905-abc123.webp', mime: 'image/webp' })
+    expect(saveName('video', '', at, 'x')).toEqual({ name: 'pny-20261008-0905-x.mp4', mime: 'video/mp4' })
     expect(saveTarget('image')).toBe('photos')
     expect(saveTarget('video')).toBe('photos')
     expect(saveTarget('audio')).toBe('files')

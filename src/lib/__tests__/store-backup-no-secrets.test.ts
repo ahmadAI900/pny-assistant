@@ -44,7 +44,7 @@ const SLOT_KEY = 'gsk_made_up_fedcba9876543210'
 const DISPLACED_KEY = 'sk-made-up-displaced-000111222'
 const BRAVE_KEY = 'BSA-made-up-brave-key-123'
 const TAVILY_KEY = 'tvly-made-up-tavily-key-456'
-const API_TOKEN = 'lu-made-up-local-api-token-789'
+const API_TOKEN = 'pny-made-up-local-api-token-789'
 const MCP_SECRET = 'ghp_made_up_mcp_secret_abc'
 
 const SECRETS = [
@@ -55,7 +55,7 @@ const SECRETS = [
 ]
 
 function fillStores(): void {
-  localStorage.setItem('lu-providers', JSON.stringify({
+  localStorage.setItem('pny-providers', JSON.stringify({
     state: {
       providers: {
         ollama: { id: 'ollama', name: 'Ollama', enabled: false, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true },
@@ -74,20 +74,20 @@ function fillStores(): void {
     state: { settings: { temperature: 0.7, maxTokens: 2048, theme: 'dark', searchProvider: 'brave', braveApiKey: BRAVE_KEY, tavilyApiKey: TAVILY_KEY, onboardingDone: true } },
     version: 12,
   }))
-  localStorage.setItem('lu-local-api', JSON.stringify({ state: { port: 8765, lan: false, token: API_TOKEN, corsOrigins: [] }, version: 0 }))
-  localStorage.setItem('locally-uncensored-mcp-servers', JSON.stringify({
+  localStorage.setItem('pny-local-api', JSON.stringify({ state: { port: 8765, lan: false, token: API_TOKEN, corsOrigins: [] }, version: 0 }))
+  localStorage.setItem('pny-assistant-mcp-servers', JSON.stringify({
     state: { servers: [{ id: 'gh', name: 'GitHub', command: 'npx', args: ['-y', 'server-github'], env: { GITHUB_PERSONAL_ACCESS_TOKEN: MCP_SECRET, MODE: 'ro' }, enabled: true }] },
     version: 0,
   }))
-  localStorage.setItem('locally-uncensored-voice', JSON.stringify({ state: { ttsEnabled: true, cloudTtsVoice: 'Calm_Woman' }, version: 0 }))
-  localStorage.setItem('lu-mobile-theme', 'dark')
-  localStorage.setItem('lu-mobile-settings-prefs', JSON.stringify({ state: { switchCounter: false, systemVoiceFallback: true, lastBackupAt: 0, teaserHintShown: true, lastSelfTest: null }, version: 0 }))
-  localStorage.setItem('lu-mobile-remote-desktops', JSON.stringify([{ baseUrl: 'http://192.168.1.20:8787', address: '192.168.1.20:8787', route: 'lan', lastConnectedAt: 1 }]))
-  localStorage.setItem('lu-mobile-resume-seen', JSON.stringify(['m1', 'm2']))
-  localStorage.setItem('lu-mobile-download-wifi-only', '1')
-  localStorage.setItem('lu-mobile-unload-in-background', '1')
+  localStorage.setItem('pny-assistant-voice', JSON.stringify({ state: { ttsEnabled: true, cloudTtsVoice: 'Calm_Woman' }, version: 0 }))
+  localStorage.setItem('pny-mobile-theme', 'dark')
+  localStorage.setItem('pny-mobile-settings-prefs', JSON.stringify({ state: { switchCounter: false, systemVoiceFallback: true, lastBackupAt: 0, teaserHintShown: true, lastSelfTest: null }, version: 0 }))
+  localStorage.setItem('pny-mobile-remote-desktops', JSON.stringify([{ baseUrl: 'http://192.168.1.20:8787', address: '192.168.1.20:8787', route: 'lan', lastConnectedAt: 1 }]))
+  localStorage.setItem('pny-mobile-resume-seen', JSON.stringify(['m1', 'm2']))
+  localStorage.setItem('pny-mobile-download-wifi-only', '1')
+  localStorage.setItem('pny-mobile-unload-in-background', '1')
   // Not in the list on purpose: the Remote token has its own home in the secure storage.
-  localStorage.setItem('lu-mobile-remote-token', 'made-up-remote-token-must-never-be-listed')
+  localStorage.setItem('pny-mobile-remote-token', 'made-up-remote-token-must-never-be-listed')
 }
 
 function writtenPayloads(): string[] {
@@ -124,7 +124,7 @@ describe.each(['android', 'iphone', 'ipad'] as const)('on %s', (device) => {
     const { backupStoresIfChanged, backupStoresNow, flushSyncStoreBackup } = await import('../store-backup')
     expect(await backupStoresIfChanged()).toBe('written')
     await vi.waitFor(() => expect(writtenPayloads()).toHaveLength(1))
-    localStorage.setItem('lu-mobile-theme', 'light')
+    localStorage.setItem('pny-mobile-theme', 'light')
     expect(flushSyncStoreBackup()).toBe('written')
     await vi.waitFor(() => expect(writtenPayloads()).toHaveLength(2))
     expect(await backupStoresNow()).toBe(true)
@@ -136,14 +136,14 @@ describe.each(['android', 'iphone', 'ipad'] as const)('on %s', (device) => {
   it('keeps everything else of those stores: the provider stays set up, only its key is gone', async () => {
     const { collectStoreSnapshot } = await import('../store-backup')
     const snapshot = await collectStoreSnapshot()
-    const providers = JSON.parse(snapshot['lu-providers']).state.providers
+    const providers = JSON.parse(snapshot['pny-providers']).state.providers
     expect(providers.anthropic).toMatchObject({ enabled: true, baseUrl: 'https://api.anthropic.com', apiKey: '' })
     expect(providers['openai-groq']).toMatchObject({ enabled: true, baseUrl: 'https://api.groq.com/openai/v1', apiKey: '' })
     expect(providers.openai.displaced).toMatchObject({ name: 'OpenAI', baseUrl: 'https://api.openai.com/v1', apiKey: '' })
     const settings = JSON.parse(snapshot['chat-settings']).state.settings
     expect(settings).toMatchObject({ temperature: 0.7, maxTokens: 2048, theme: 'dark', searchProvider: 'brave', braveApiKey: '', tavilyApiKey: '', onboardingDone: true })
-    expect(JSON.parse(snapshot['lu-local-api']).state).toMatchObject({ port: 8765, lan: false, token: '' })
-    const server = JSON.parse(snapshot['locally-uncensored-mcp-servers']).state.servers[0]
+    expect(JSON.parse(snapshot['pny-local-api']).state).toMatchObject({ port: 8765, lan: false, token: '' })
+    const server = JSON.parse(snapshot['pny-assistant-mcp-servers']).state.servers[0]
     expect(server).toMatchObject({ id: 'gh', command: 'npx', args: ['-y', 'server-github'], enabled: true, env: { GITHUB_PERSONAL_ACCESS_TOKEN: '', MODE: '' } })
   })
 
@@ -151,15 +151,15 @@ describe.each(['android', 'iphone', 'ipad'] as const)('on %s', (device) => {
     const { collectStoreSnapshot, MOBILE_STORE_KEYS } = await import('../store-backup')
     const snapshot = await collectStoreSnapshot()
     for (const key of MOBILE_STORE_KEYS) expect(snapshot[key], key).toBe(localStorage.getItem(key))
-    expect(snapshot['locally-uncensored-voice']).toBe(localStorage.getItem('locally-uncensored-voice'))
-    expect(snapshot).not.toHaveProperty('lu-mobile-remote-token')
+    expect(snapshot['pny-assistant-voice']).toBe(localStorage.getItem('pny-assistant-voice'))
+    expect(snapshot).not.toHaveProperty('pny-mobile-remote-token')
   })
 
   it('a store that cannot be read as JSON is left out, not passed on unchecked', async () => {
-    localStorage.setItem('lu-providers', `{"state":{"providers":{"anthropic":{"apiKey":"${obfuscated(PROVIDER_KEY)}"`)
+    localStorage.setItem('pny-providers', `{"state":{"providers":{"anthropic":{"apiKey":"${obfuscated(PROVIDER_KEY)}"`)
     const { collectStoreSnapshot } = await import('../store-backup')
     const snapshot = await collectStoreSnapshot()
-    expect(snapshot).not.toHaveProperty('lu-providers')
+    expect(snapshot).not.toHaveProperty('pny-providers')
     expectNoSecret(JSON.stringify(snapshot))
   })
 
@@ -201,7 +201,7 @@ describe('withoutSecrets', () => {
   it('returns the same string when there was nothing to blank', async () => {
     const { withoutSecrets } = await import('../store-backup')
     const text = JSON.stringify({ state: { providers: { ollama: { apiKey: '', baseUrl: 'http://localhost:11434' } } } })
-    expect(withoutSecrets('lu-providers', text)).toBe(text)
+    expect(withoutSecrets('pny-providers', text)).toBe(text)
   })
 
   it('does not touch numbers and fields that only contain the word', async () => {
@@ -213,7 +213,7 @@ describe('withoutSecrets', () => {
 
   it('names the stores it cleans, and every one of them is a backed up store', async () => {
     const { SECRET_BEARING_STORE_KEYS, STORE_KEYS } = await import('../store-backup')
-    expect([...SECRET_BEARING_STORE_KEYS].sort()).toEqual(['chat-settings', 'locally-uncensored-mcp-servers', 'lu-local-api', 'lu-providers'])
+    expect([...SECRET_BEARING_STORE_KEYS].sort()).toEqual(['chat-settings', 'pny-assistant-mcp-servers', 'pny-local-api', 'pny-providers'])
     for (const key of SECRET_BEARING_STORE_KEYS) expect(STORE_KEYS).toContain(key)
   })
 })
@@ -221,13 +221,13 @@ describe('withoutSecrets', () => {
 describe('the phone keys', () => {
   it('are all in STORE_KEYS, and the Remote token is not', async () => {
     const { MOBILE_STORE_KEYS, STORE_KEYS, IDB_STORE_KEYS } = await import('../store-backup')
-    for (const key of ['lu-mobile-theme', 'lu-mobile-settings-prefs', 'lu-mobile-remote-desktops', 'lu-mobile-resume-seen', 'lu-mobile-download-wifi-only', 'lu-mobile-unload-in-background']) {
+    for (const key of ['pny-mobile-theme', 'pny-mobile-settings-prefs', 'pny-mobile-remote-desktops', 'pny-mobile-resume-seen', 'pny-mobile-download-wifi-only', 'pny-mobile-unload-in-background']) {
       expect(STORE_KEYS).toContain(key)
       expect(MOBILE_STORE_KEYS).toContain(key)
       expect(IDB_STORE_KEYS.has(key)).toBe(false)
     }
-    expect(STORE_KEYS).not.toContain('lu-mobile-remote-token')
-    expect(STORE_KEYS).not.toContain('lu-cloud-session')
+    expect(STORE_KEYS).not.toContain('pny-mobile-remote-token')
+    expect(STORE_KEYS).not.toContain('pny-cloud-session')
     expect(new Set(STORE_KEYS).size).toBe(STORE_KEYS.length)
   })
 })
@@ -245,7 +245,7 @@ describe('lastStoreBackupAt', () => {
     expect(lastStoreBackupAt()).toBeGreaterThanOrEqual(before)
     expect(heard).toHaveBeenCalledTimes(1)
     off()
-    localStorage.setItem('lu-mobile-theme', 'light')
+    localStorage.setItem('pny-mobile-theme', 'light')
     expect(await backupStoresNow()).toBe(true)
     expect(heard).toHaveBeenCalledTimes(1)
   })

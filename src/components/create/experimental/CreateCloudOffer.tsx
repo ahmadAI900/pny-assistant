@@ -50,7 +50,7 @@ export function CreateCloudOffer() {
   const price = offerCreditsLine(credits)
   return (
     <Hinweis
-      icon={<Cloud size={12} className="shrink-0 mt-px text-lu-cloud dark:text-lu-cloud-lift" />}
+      icon={<Cloud size={12} className="shrink-0 mt-px text-pny-cloud dark:text-pny-cloud-lift" />}
       onDismiss={() => setDismissed(true)}
       className="px-4 py-2 shrink-0"
     >

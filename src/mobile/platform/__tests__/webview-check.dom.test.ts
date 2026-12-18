@@ -25,12 +25,12 @@ const androidWith = (chrome: number) => DEVICES.android.userAgent.replace(/Chrom
 function start(): HTMLElement | null {
   document.body.innerHTML = '<div id="root"><div id="splash">Loading</div></div>'
   new Function(SCRIPT)()
-  return document.getElementById('lu-webview-too-old')
+  return document.getElementById('pny-webview-too-old')
 }
 
 beforeEach(() => {
-  delete win.__LU_HOST__
-  delete win.__LU_WEBVIEW_TOO_OLD__
+  delete win.__PNY_HOST__
+  delete win.__PNY_WEBVIEW_TOO_OLD__
   delete win.__TAURI_INTERNALS__
 })
 afterEach(() => {
@@ -48,24 +48,24 @@ describe('an Android web view below the floor', () => {
     expect(page?.querySelector('h1')?.textContent).toBe('Update Android System WebView')
     const text = page?.textContent ?? ''
     expect(text).toContain('This phone has version 98.')
-    expect(text).toContain(`LU needs version ${WEBVIEW_FLOOR.chrome} or newer.`)
-    expect([...(page?.querySelectorAll('li') ?? [])].map((li) => li.textContent)).toEqual(['Open the Play Store.', 'Search for Android System WebView.', 'Tap Update.', 'Open LU again.'])
+    expect(text).toContain(`PNY needs version ${WEBVIEW_FLOOR.chrome} or newer.`)
+    expect([...(page?.querySelectorAll('li') ?? [])].map((li) => li.textContent)).toEqual(['Open the Play Store.', 'Search for Android System WebView.', 'Tap Update.', 'Open PNY again.'])
     expect(text).toContain('update Chrome the same way')
     // No dash of any length in a sentence, as everywhere in the app.
     expect(text).not.toMatch(/[–—]| - /)
     // The loading screen is not left standing under it, and the app is told not to start.
     expect(document.getElementById('root')?.style.display).toBe('none')
-    expect(win.__LU_WEBVIEW_TOO_OLD__).toBe(true)
+    expect(win.__PNY_WEBVIEW_TOO_OLD__).toBe(true)
   })
 
   it('one below the floor is too old, the floor itself is not', () => {
     standOn('android', { userAgent: androidWith(WEBVIEW_FLOOR.chrome - 1) })
     expect(start()).not.toBeNull()
     document.body.innerHTML = ''
-    delete win.__LU_WEBVIEW_TOO_OLD__
+    delete win.__PNY_WEBVIEW_TOO_OLD__
     standOn('android', { userAgent: androidWith(WEBVIEW_FLOOR.chrome) })
     expect(start()).toBeNull()
-    expect(win.__LU_WEBVIEW_TOO_OLD__).toBeUndefined()
+    expect(win.__PNY_WEBVIEW_TOO_OLD__).toBeUndefined()
   })
 
   it('the web view of the acceptance (113) carries the app: no notice, the PDF is the polyfill\'s job', () => {
@@ -76,14 +76,14 @@ describe('an Android web view below the floor', () => {
 
   it('inside the app the button opens the Play Store page of the web view, and says so when that fails', async () => {
     standOn('android', { userAgent: androidWith(90) })
-    win.__LU_HOST__ = 'android'
+    win.__PNY_HOST__ = 'android'
     const invoke = vi.fn((_command: string, _args: unknown) => Promise.reject(new Error('no browser')))
     win.__TAURI_INTERNALS__ = { invoke }
     const page = start()
     const button = page?.querySelector<HTMLButtonElement>('[data-testid="m-webview-too-old-store"]')
     expect(button?.textContent).toBe('Open Play Store')
     button?.click()
-    expect(invoke).toHaveBeenCalledWith('plugin:lu-native|open_external', { url: 'https://play.google.com/store/apps/details?id=com.google.android.webview' })
+    expect(invoke).toHaveBeenCalledWith('plugin:pny-native|open_external', { url: 'https://play.google.com/store/apps/details?id=com.google.android.webview' })
     await Promise.resolve()
     await Promise.resolve()
     expect(page?.textContent).toContain('The Play Store did not open. Open it from the home screen.')
@@ -105,9 +105,9 @@ describe('an Android web view below the floor', () => {
 
   it('light and dark follow the first frame', () => {
     standOn('android', { userAgent: androidWith(90) })
-    document.documentElement.className = 'light lu-first-light'
+    document.documentElement.className = 'light pny-first-light'
     expect(start()?.style.background).toBe('rgb(243, 244, 246)')
-    document.documentElement.className = 'dark lu-first-dark'
+    document.documentElement.className = 'dark pny-first-dark'
     document.body.innerHTML = ''
     expect(start()?.style.background).toBe('rgb(20, 20, 20)')
   })
@@ -121,9 +121,9 @@ describe('everybody else', () => {
     }
     // A desktop app whose web view names an old Chromium: the native side says what it is.
     standOn('windows', { userAgent: DEVICES.windows.userAgent.replace(/Chrome\/\d+/, 'Chrome/90') })
-    win.__LU_HOST__ = 'windows'
+    win.__PNY_HOST__ = 'windows'
     expect(start()).toBeNull()
-    expect(win.__LU_WEBVIEW_TOO_OLD__).toBeUndefined()
+    expect(win.__PNY_WEBVIEW_TOO_OLD__).toBeUndefined()
   })
 })
 
@@ -139,6 +139,6 @@ describe('the wiring', () => {
   })
 
   it('the app does not start under the notice', () => {
-    expect(MAIN).toMatch(/if \(!\(window as unknown as \{ __LU_WEBVIEW_TOO_OLD__\?: boolean \}\)\.__LU_WEBVIEW_TOO_OLD__\) \{\n\s+void boot\(\)/)
+    expect(MAIN).toMatch(/if \(!\(window as unknown as \{ __PNY_WEBVIEW_TOO_OLD__\?: boolean \}\)\.__PNY_WEBVIEW_TOO_OLD__\) \{\n\s+void boot\(\)/)
   })
 })

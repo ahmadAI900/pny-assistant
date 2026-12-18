@@ -12,7 +12,7 @@ export interface FirewallStatus {
   profile: 'private' | 'public' | 'domain' | null
 }
 
-export const FIREWALL_TEXT = 'Windows Firewall blocks LU on this network, so your phone cannot reach this computer on Wi-Fi.'
+export const FIREWALL_TEXT = 'Windows Firewall blocks PNY on this network, so your phone cannot reach this computer on Wi-Fi.'
 export const PUBLIC_NETWORK_TEXT = 'Windows treats this Wi-Fi as a public network. If it is your home network, set it to Private in Windows Settings, Network & internet.'
 
 /** A status from Rust, checked field by field. Pure + exported for tests. */
@@ -24,8 +24,8 @@ export function normalizeFirewallStatus(raw: unknown): FirewallStatus {
 }
 
 /**
- * The line in the Remote panel when Windows drops the Wi-Fi way for LU:
- * "Allow LU" puts in one allow rule for this exe (one Windows question,
+ * The line in the Remote panel when Windows drops the Wi-Fi way for PNY:
+ * "Allow PNY" puts in one allow rule for this exe (one Windows question,
  * nothing without the click); the internet link is the way around it.
  */
 export function RemoteFirewallNotice() {
@@ -54,7 +54,7 @@ export function RemoteFirewallNotice() {
     try {
       const s = normalizeFirewallStatus(await backendCall<unknown>('remote_firewall_allow'))
       setStatus(s)
-      if (s.blocked) setError('Windows still blocks LU on this network.')
+      if (s.blocked) setError('Windows still blocks PNY on this network.')
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     } finally {
@@ -82,9 +82,9 @@ export function RemoteFirewallNotice() {
           onClick={() => void allow()}
           disabled={busy}
           className="t-micro px-2 py-0.5 rounded border border-gray-300 dark:border-white/15 text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5 disabled:opacity-50"
-          title="Windows asks once for permission. LU adds one rule that allows only this program."
+          title="Windows asks once for permission. PNY adds one rule that allows only this program."
         >
-          {busy ? 'Waiting for Windows…' : 'Allow LU'}
+          {busy ? 'Waiting for Windows…' : 'Allow PNY'}
         </button>
         <button
           onClick={() => void switchToInternet()}

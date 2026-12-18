@@ -28,7 +28,7 @@ describe('die automatische Erinnerungs-Extraktion', () => {
     expect(settings.autoExtractInAllModes, 'ausserhalb des Agentenmodus').toBe(true)
     expect(DEFAULT_SETTINGS.memoryCloudOptIn, 'das Kostentor auf LU Cloud').toBe(true)
     // Das Tor ist die Stelle, an der es im Desktop still endete.
-    expect(silentCallAllowed('lu-cloud', DEFAULT_SETTINGS.memoryCloudOptIn)).toBe(true)
+    expect(silentCallAllowed('pny-cloud', DEFAULT_SETTINGS.memoryCloudOptIn)).toBe(true)
     // Und die eigene Maschine war nie betroffen: dort gab es nie eine Rechnung.
     expect(silentCallAllowed('ollama', false)).toBe(true)
   })

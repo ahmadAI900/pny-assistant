@@ -12,10 +12,10 @@ import { openCharacterHub } from './support/character-hub'
  * (Animate with the pose) and Talk (S2V). The graphs are checked, not only
  * the text on the page. Nothing runs in the cloud.
  *
- * LU_SHOTS=<folder> writes the screens (dark and light) and the graphs there.
+ * PNY_SHOTS=<folder> writes the screens (dark and light) and the graphs there.
  */
 
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 
 const posted = (page: Page) => page.evaluate(() => (window as unknown as { __PROMPTS__: string[] }).__PROMPTS__.map((p) => (JSON.parse(p) as { prompt: unknown }).prompt)) as Promise<Graph[]>
 const types = (g: Graph) => Object.values(g).map((n) => n.class_type)

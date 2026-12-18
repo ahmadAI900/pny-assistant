@@ -118,8 +118,8 @@ describe('writing the journal', () => {
   it('carries only the chats in the note: any other key says no and leaves no note', async () => {
     const { journal, mem } = await load()
     backendCall.mockResolvedValue(undefined)
-    expect(await journal.journalWaitingValue('locally-uncensored-memory', '{}')).toBe(false)
-    expect(await journal.journalWaitingValue('lu-unknown-key', '{}')).toBe(false)
+    expect(await journal.journalWaitingValue('pny-assistant-memory', '{}')).toBe(false)
+    expect(await journal.journalWaitingValue('pny-unknown-key', '{}')).toBe(false)
     expect(mem.has(journal.STORE_JOURNAL_ID)).toBe(false)
   })
 
@@ -129,7 +129,7 @@ describe('writing the journal', () => {
   it('puts a waiting memory into the native backup at once, once per value, a key outside IndexedDB not at all', async () => {
     const { idb, journal } = await load()
     backendCall.mockResolvedValue(undefined)
-    const MEMORY = 'locally-uncensored-memory'
+    const MEMORY = 'pny-assistant-memory'
     const value = JSON.stringify({ state: { memories: [{ id: 'm1', content: 'The user prefers short answers.' }] }, version: 0 })
     await idb.idbStorage.setItem(MEMORY, value)
     expect(await journal.journalWaitingValue(MEMORY, value)).toBe(false)
@@ -137,7 +137,7 @@ describe('writing the journal', () => {
     // The next call of the second try for the same value does not write the backup again.
     expect(await journal.journalWaitingValue(MEMORY, value)).toBe(false)
     expect(backups()).toHaveLength(1)
-    expect(await journal.journalWaitingValue('lu-unknown-key', '{}')).toBe(false)
+    expect(await journal.journalWaitingValue('pny-unknown-key', '{}')).toBe(false)
     expect(backups()).toHaveLength(1)
   })
 })

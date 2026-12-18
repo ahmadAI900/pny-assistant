@@ -28,7 +28,7 @@ import { idleUnloadLabel, idleUnloadMinutes, idleUnloadedNote, startEngineIdleUn
 import { BuiltinEngineSettings } from '../../components/settings/BuiltinEngineSettings'
 import { IdleUnloadSetting } from '../../components/settings/IdleUnloadSetting'
 import { useSettingsStore } from '../../stores/settingsStore'
-import { useLuEngineSwitchStore } from '../../stores/luEngineSwitchStore'
+import { usePnyEngineSwitchStore } from '../../stores/pnyEngineSwitchStore'
 import { DEFAULT_SETTINGS } from '../constants'
 
 const idleCalls = () => backendCall.mock.calls.filter((c) => (c as unknown[])[0] === 'set_engine_idle_unload').map((c) => (c as unknown[])[1])
@@ -70,12 +70,12 @@ describe('unloading an unused model', () => {
     await startEngineIdleUnloadSync()
     await vi.waitFor(() => expect(listeners.has(ENGINE_IDLE_UNLOADED_EVENT)).toBe(true))
     listeners.get(ENGINE_IDLE_UNLOADED_EVENT)!({ payload: { minutes: 60, model: '/m/gemma.gguf' } })
-    expect(useLuEngineSwitchStore.getState().note).toBe(idleUnloadedNote(60))
+    expect(usePnyEngineSwitchStore.getState().note).toBe(idleUnloadedNote(60))
     expect(idleUnloadedNote(60)).toBe('The LU Engine unloaded the model after 1 hour without use, so its memory is free. The next message loads it again.')
   })
 
   it('tells a Windows user that mmap is already off with layers on the card', () => {
     render(<BuiltinEngineSettings />)
-    expect(screen.getByText(/On Windows LU already loads without mmap whenever layers go to the graphics card/)).toBeTruthy()
+    expect(screen.getByText(/On Windows PNY already loads without mmap whenever layers go to the graphics card/)).toBeTruthy()
   })
 })

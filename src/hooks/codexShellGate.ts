@@ -105,7 +105,7 @@ export function renderApprovalPreview(
  *
  * 2026-08-22, replacing G15a (2026-08-07) and the 2.5.9 default:
  * bypass means bypass, on a cloud model too. The 2.5.7 review hard-wired
- * `providerId === 'lu-cloud'` into the gate, 2.5.9 turned that into a visible
+ * `providerId === 'pny-cloud'` into the gate, 2.5.9 turned that into a visible
  * setting that still defaulted ON, and G15a carried it to the Agent surface.
  * All three kept asking a user who had just said do not ask, which reads as a
  * broken switch rather than a policy. Picking Bypass IS the decision, and the
@@ -121,11 +121,11 @@ export function codexConfirmEnabled(opts: {
   confirmShell: boolean
   /** settings.codexCloudConfirmOptIn: also confirm on LU Cloud. Default false. */
   cloudOptIn: boolean
-  /** Provider driving this run ('lu-cloud' | 'ollama' | 'openai' | ...). */
+  /** Provider driving this run ('pny-cloud' | 'ollama' | 'openai' | ...). */
   providerId: string
 }): boolean {
   if (opts.confirmShell) return true
   // `=== true` on purpose: a profile the persist merge never touched carries
   // the key as undefined, and the new policy is what undefined must mean.
-  return opts.providerId === 'lu-cloud' && opts.cloudOptIn === true
+  return opts.providerId === 'pny-cloud' && opts.cloudOptIn === true
 }

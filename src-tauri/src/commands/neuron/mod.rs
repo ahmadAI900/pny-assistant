@@ -7,8 +7,8 @@
 //! to the model's residual stream while it writes; llama-server does that
 //! itself (`--control-vector`). Three kinds of direction:
 //!
-//!   * ready-made sliders (`presets.rs`): example pairs LU ships, turned into
-//!     a direction on the user's own model by `lu-llama-cvector-generator`
+//!   * ready-made sliders (`presets.rs`): example pairs PNY ships, turned into
+//!     a direction on the user's own model by `pny-llama-cvector-generator`
 //!     (mean of the activation differences, the pinned llama.cpp's own tool);
 //!   * the user's own slider: their "more like this" / "less like this"
 //!     lines, same tool;
@@ -53,7 +53,7 @@ use std::sync::{LazyLock, Mutex};
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use tauri::Manager;
 
-const GENERATOR: &str = "lu-llama-cvector-generator";
+const GENERATOR: &str = "pny-llama-cvector-generator";
 const PROBE_QUESTION: &str = "Write one sentence about rain.";
 const LOG_LINES: usize = 40;
 /// How the vector tool runs. `-ngl auto`: with a GPU backend (E1, 3.0.9:
@@ -61,7 +61,7 @@ const LOG_LINES: usize = 40;
 /// as many layers on the card as fit, as the engine does when the card was
 /// not measured (GH #156); a fixed 99 would fail on a model the card cannot
 /// hold. The chat engine is stopped first, so the tool has the card alone.
-/// LU only uses `mean`; PCA never runs. 1024 tokens hold the longest pair.
+/// PNY only uses `mean`; PCA never runs. 1024 tokens hold the longest pair.
 const TOOL_ARGS: [&str; 6] = ["--method", "mean", "-ngl", "auto", "-c", "1024"];
 /// The speed the vector tool showed on this PC (`estimate`).
 const SPEED_FILE: &str = "tool-speed.json";
@@ -121,7 +121,7 @@ fn save_active(map: &BTreeMap<String, String>) {
     }
 }
 
-/// Only a mix file LU wrote itself is passed to the engine.
+/// Only a mix file PNY wrote itself is passed to the engine.
 pub(crate) fn mix_path_is_ours(root: &Path, path: &str) -> bool {
     let p = Path::new(path);
     p.parent() == Some(root.join("mix").as_path())
@@ -182,7 +182,7 @@ pub(crate) fn control_vector_for(model_path: &str) -> Option<String> {
     if mix_path_is_ours(&root(), &path) {
         Some(path)
     } else {
-        tracing::warn!(target: "neuron", path = %path, "ignoring a control vector outside LU's neuron folder or missing");
+        tracing::warn!(target: "neuron", path = %path, "ignoring a control vector outside PNY's neuron folder or missing");
         None
     }
 }
@@ -459,9 +459,9 @@ pub fn parse_progress(line: &str) -> Option<(u64, u64)> {
 const ORIGINAL_ADVICE: &str = "The Neuron tweaker works best with original, untweaked models: try the original of this model.";
 
 pub fn tool_failure(stderr: &str) -> String {
-    // LU's patch to the generator says so instead of aborting when a model's
+    // PNY's patch to the generator says so instead of aborting when a model's
     // layers do not come out the way it reads them (P11 FEHLER 10).
-    if stderr.contains("LU: unsupported model") {
+    if stderr.contains("PNY: unsupported model") {
         return format!("The vector tool cannot read this model's layers, so ready-made and own sliders do not work on it. {ORIGINAL_ADVICE}");
     }
     let missing = stderr.lines().map(str::trim).find(|l| {
@@ -478,7 +478,7 @@ pub fn tool_failure(stderr: &str) -> String {
     }
 }
 
-/// What one run of the vector tool printed that LU reads: the layer
+/// What one run of the vector tool printed that PNY reads: the layer
 /// lengths of a measuring run (patch 0004), parsed, never the raw lines.
 struct ToolRun {
     norms: BTreeMap<usize, f32>,
@@ -487,7 +487,7 @@ struct ToolRun {
 /// Runs the vector tool with `args` (and `env`), shows its progress lines
 /// on the job, stops it on cancel, and turns a failure into one sentence.
 fn run_tool(app: &tauri::AppHandle, args: &[std::ffi::OsString], env: &[(&str, &str)]) -> Result<ToolRun, String> {
-    let binary = generator_binary(app).ok_or("This install of LU is missing its vector tool (lu-llama-cvector-generator). Reinstall LU to bring it back.")?;
+    let binary = generator_binary(app).ok_or("This install of PNY is missing its vector tool (pny-llama-cvector-generator). Reinstall PNY to bring it back.")?;
     let mut cmd = crate::process_util::hidden_command(&binary);
     cmd.args(args).args(TOOL_ARGS).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     for (k, v) in env {
@@ -594,9 +594,9 @@ pub fn neuron_id(layer: usize, neuron: u64) -> String {
     format!("n-L{layer}-N{neuron}")
 }
 
-/// `LU norm <block> <median>` (patch 0004) → (block, median length).
+/// `PNY norm <block> <median>` (patch 0004) → (block, median length).
 pub fn parse_norm(line: &str) -> Option<(usize, f32)> {
-    let mut it = line.strip_prefix("LU norm ")?.split_whitespace();
+    let mut it = line.strip_prefix("PNY norm ")?.split_whitespace();
     let layer = it.next()?.parse().ok()?;
     let v: f32 = it.next()?.parse().ok()?;
     (v.is_finite() && v > 0.0).then_some((layer, v))
@@ -629,10 +629,10 @@ fn layer_norms(app: &tauri::AppHandle, model_path: &str, work: &Path) -> Result<
     let text = work.join("norm-text.txt");
     std::fs::write(&text, NORM_TEXT.join("\n") + "\n").map_err(|e| crate::os_error::english(&e))?;
     let args: Vec<std::ffi::OsString> = vec!["-m".into(), model_path.into(), "--positive-file".into(), text.clone().into(), "--negative-file".into(), text.clone().into(), "-o".into(), work.join("unused.gguf").into()];
-    let run = run_tool(app, &args, &[("LU_LAYER_NORMS", "1")])?;
+    let run = run_tool(app, &args, &[("PNY_LAYER_NORMS", "1")])?;
     let norms = run.norms;
     if norms.is_empty() {
-        return Err("This install's vector tool cannot measure layers yet, which single neurons need. Update LU.".into());
+        return Err("This install's vector tool cannot measure layers yet, which single neurons need. Update PNY.".into());
     }
     let _ = std::fs::remove_file(&text);
     if let Some(dir) = file.parent() {
@@ -742,7 +742,7 @@ fn calibrate(app: &tauri::AppHandle, model_path: &str, facts: &model::ModelFacts
 fn free_the_model(app: &tauri::AppHandle) {
     let state = app.state::<crate::state::AppState>();
     if crate::commands::engine::stop_engine_on_request(&state) {
-        log("Paused the chat engine while LU computes.");
+        log("Paused the chat engine while PNY computes.");
     }
 }
 
@@ -834,7 +834,7 @@ pub async fn neuron_info(app: tauri::AppHandle, model_path: String) -> Result<Va
 pub fn neuron_build(app: tauri::AppHandle, args: BuildArgs) -> Result<Value, String> {
     let facts = model::facts(&args.model_path)?;
     if generator_binary(&app).is_none() {
-        return Err("This install of LU is missing its vector tool (lu-llama-cvector-generator). Reinstall LU to bring it back. Feature sliders still work where the model has an SAE.".into());
+        return Err("This install of PNY is missing its vector tool (pny-llama-cvector-generator). Reinstall PNY to bring it back. Feature sliders still work where the model has an SAE.".into());
     }
     let (id, kind, name, left, right, plus, minus) = match &args.preset {
         Some(pid) => {
@@ -916,7 +916,7 @@ pub fn neuron_mlp_add(app: tauri::AppHandle, model_path: String, layer: usize, n
         return Err(format!("Single neurons work in layers 1 to {} of this model.", facts.n_layer.saturating_sub(2)));
     }
     if generator_binary(&app).is_none() {
-        return Err("This install of LU is missing its vector tool (lu-llama-cvector-generator). Reinstall LU to bring it back.".into());
+        return Err("This install of PNY is missing its vector tool (pny-llama-cvector-generator). Reinstall PNY to bring it back.".into());
     }
     let id = neuron_id(layer, neuron);
     start_job("neuron", &format!("Neuron L{layer} N{neuron}"), &model_path.clone(), move || {
@@ -963,7 +963,7 @@ fn fetch_slice(client: &reqwest::blocking::Client, url: &str, slice: &sae::Slice
         .send()
         .map_err(|e| format!("Download failed: {}", crate::os_error::english(&e)))?;
     if resp.status().as_u16() != 206 {
-        return Err(format!("The server did not send the part LU asked for (HTTP {}).", resp.status()));
+        return Err(format!("The server did not send the part PNY asked for (HTTP {}).", resp.status()));
     }
     let mut resp = resp;
     let mut f = std::fs::File::create(&part).map_err(|e| crate::os_error::english(&e))?;
@@ -978,7 +978,7 @@ fn fetch_slice(client: &reqwest::blocking::Client, url: &str, slice: &sae::Slice
         }
         got += n as u64;
         if got > slice.len() {
-            return Err("The server sent more than LU asked for.".into());
+            return Err("The server sent more than PNY asked for.".into());
         }
         hasher.update(&buf[..n]);
         f.write_all(&buf[..n]).map_err(|e| crate::os_error::english(&e))?;
@@ -1226,7 +1226,7 @@ mod tests {
 
     #[test]
     fn the_plugin_switch_is_off_by_default_and_kept_as_a_file() {
-        let dir = std::env::temp_dir().join(format!("lu-neuron-plugin-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-neuron-plugin-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         assert!(!super::plugin_on_at(&dir));
         assert!(super::set_plugin_on_at(&dir, true).unwrap());
@@ -1241,14 +1241,14 @@ mod tests {
     /// T1 (3.0.9): an abort put the raw backtrace on the page.
     #[test]
     fn a_tool_failure_reads_as_one_sentence() {
-        let abort = "ggml/src/ggml.c:1234: GGML_ASSERT(x) failed\nSee: https://github.com/ggml-org/llama.cpp/pull/17869\n0 lu-llama-cvector-generator 0x0000000100b14358 ggml_print_backtrace + 276\n1 libggml-base.dylib 0x0000000100c01234 ggml_abort + 160";
+        let abort = "ggml/src/ggml.c:1234: GGML_ASSERT(x) failed\nSee: https://github.com/ggml-org/llama.cpp/pull/17869\n0 pny-llama-cvector-generator 0x0000000100b14358 ggml_print_backtrace + 276\n1 libggml-base.dylib 0x0000000100c01234 ggml_abort + 160";
         let msg = super::tool_failure(abort);
         assert!(!msg.contains("0x") && !msg.contains("github") && msg.contains("app log"), "{msg}");
         let dll = super::tool_failure("error while loading: llama-common.dll was not found");
         assert!(dll.contains("llama-common.dll"), "{dll}");
         let dylib = super::tool_failure("dyld: Library not loaded: @rpath/libllama.dylib");
         assert!(dylib.contains("libllama.dylib"), "{dylib}");
-        let so = super::tool_failure("lu-llama-cvector-generator: error while loading shared libraries: libllama-common.so: cannot open shared object file: No such file or directory");
+        let so = super::tool_failure("pny-llama-cvector-generator: error while loading shared libraries: libllama-common.so: cannot open shared object file: No such file or directory");
         assert!(so.contains("libllama-common.so"), "{so}");
         let frame = super::tool_failure("2 libggml-base.so 0x00007f0000001234 ggml_abort + 160 (no such frame info)");
         assert!(frame.contains("app log"), "{frame}");
@@ -1413,9 +1413,9 @@ mod tests {
 
     #[test]
     fn the_tool_s_layer_lengths_are_read() {
-        assert_eq!(parse_norm("LU norm 22 24.8"), Some((22, 24.8)));
-        assert_eq!(parse_norm("LU norm 0 6.9"), Some((0, 6.9)));
-        for bad in ["LU norm x 1", "LU norm 3 nan", "LU norm 4 -1", "LU other", "Evaluating prompt[1/8]"] {
+        assert_eq!(parse_norm("PNY norm 22 24.8"), Some((22, 24.8)));
+        assert_eq!(parse_norm("PNY norm 0 6.9"), Some((0, 6.9)));
+        for bad in ["PNY norm x 1", "PNY norm 3 nan", "PNY norm 4 -1", "PNY other", "Evaluating prompt[1/8]"] {
             assert_eq!(parse_norm(bad), None, "{bad}");
         }
     }

@@ -7,7 +7,7 @@
  *
  * Between 36b63a2d and today three things changed in what is stored:
  *
- *   1. The database of the half written answers (lu-answer-checkpoints) went
+ *   1. The database of the half written answers (pny-answer-checkpoints) went
  *      from version 1 to 2: a second store, `runs`, next to `answers`.
  *   2. The start sweep reads `runs` to decide which answers a kill cut short.
  *      A package from before knows no such store and leaves no mark.
@@ -169,7 +169,7 @@ const OLD_CHAT = {
 }
 
 function oldDisk(disk: ReturnType<typeof diskWithDatabases>, records: Record<string, unknown>) {
-  disk.bases.set('lu-answer-checkpoints', { version: 1, stores: new Map([['answers', new Map(Object.entries(records))]]) })
+  disk.bases.set('pny-answer-checkpoints', { version: 1, stores: new Map([['answers', new Map(Object.entries(records))]]) })
 }
 
 let disk: ReturnType<typeof diskWithDatabases>
@@ -193,8 +193,8 @@ describe('the database of the half written answers, left at version 1', () => {
     const records = await cp.readCheckpoints()
 
     expect(records).toEqual({ 'conv-old': OLD_RECORD })
-    expect(disk.upgrades).toEqual([{ name: 'lu-answer-checkpoints', from: 1, to: 2 }])
-    const base = disk.bases.get('lu-answer-checkpoints')!
+    expect(disk.upgrades).toEqual([{ name: 'pny-answer-checkpoints', from: 1, to: 2 }])
+    const base = disk.bases.get('pny-answer-checkpoints')!
     expect([...base.stores.keys()].sort()).toEqual(['answers', 'runs'])
     // The new store starts empty: an old package wrote no run mark.
     expect(await cp.diskRunMarks.read()).toEqual({})
@@ -253,7 +253,7 @@ describe('the first start after the update, the old package killed in the middle
       expect(last().finishReason).toBe(runs.INTERRUPTED_FINISH_REASON)
       // The record has done its work: the next start touches nothing.
       await new Promise((r) => setTimeout(r, 0))
-      expect(disk.bases.get('lu-answer-checkpoints')!.stores.get('answers')!.size).toBe(0)
+      expect(disk.bases.get('pny-answer-checkpoints')!.stores.get('answers')!.size).toBe(0)
       expect(await runs.recoverInterruptedRuns()).toEqual([])
     })
   }
@@ -283,8 +283,8 @@ describe('the first start after the update, the old package killed in the middle
 
   it('a run of this version with its end on the disk is not picked up through its record', async () => {
     oldDisk(disk, { 'conv-old': OLD_RECORD })
-    disk.bases.get('lu-answer-checkpoints')!.version = 2
-    disk.bases.get('lu-answer-checkpoints')!.stores.set('runs', new Map([['conv-old', { openedAt: 10, closedAt: 20 }]]))
+    disk.bases.get('pny-answer-checkpoints')!.version = 2
+    disk.bases.get('pny-answer-checkpoints')!.stores.set('runs', new Map([['conv-old', { openedAt: 10, closedAt: 20 }]]))
     const { runs, useChatStore } = await start('iphone')
 
     expect(await runs.recoverInterruptedRuns()).toEqual([])

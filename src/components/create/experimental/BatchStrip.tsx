@@ -93,10 +93,10 @@ export function BatchStrip() {
           {batch.map((img, i) => (
             <div key={img.url} className="relative shrink-0 w-12 h-12">
               <img src={img.url} alt={img.name} title={img.name} className="w-12 h-12 rounded-md object-cover border border-white/[0.06]" />
-              <span className="lu-on-dark absolute bottom-0.5 left-0.5 t-micro text-gray-200 bg-black/60 px-1 rounded">{i + 1}</span>
+              <span className="pny-on-dark absolute bottom-0.5 left-0.5 t-micro text-gray-200 bg-black/60 px-1 rounded">{i + 1}</span>
               <button
                 onClick={() => { void removeBatchEntry(i) }}
-                className="lu-on-dark absolute top-0.5 right-0.5 w-4 h-4 flex items-center justify-center rounded bg-black/60 text-gray-300 hover:text-white"
+                className="pny-on-dark absolute top-0.5 right-0.5 w-4 h-4 flex items-center justify-center rounded bg-black/60 text-gray-300 hover:text-white"
                 title={`Remove ${img.name}`}
                 aria-label={`Remove ${img.name}`}
               >
@@ -169,12 +169,12 @@ export function BatchQueue() {
             title={`${run.names[i]}: ${status}`}
             className={cn(
               'relative shrink-0 w-8 h-8 rounded-md overflow-hidden border',
-              status === 'running' ? 'border-lu-accent' : status === 'failed' ? 'border-red-400/70' : 'border-white/[0.06]',
+              status === 'running' ? 'border-pny-accent' : status === 'failed' ? 'border-red-400/70' : 'border-white/[0.06]',
               status === 'waiting' && 'opacity-40',
             )}
           >
             <img src={run.thumbs[i]} alt="" className="w-full h-full object-cover" />
-            {status === 'done' && <span className="lu-on-dark absolute inset-0 flex items-center justify-center bg-black/45 text-gray-100"><Check size={12} /></span>}
+            {status === 'done' && <span className="pny-on-dark absolute inset-0 flex items-center justify-center bg-black/45 text-gray-100"><Check size={12} /></span>}
             {status === 'failed' && <span className="absolute inset-0 flex items-center justify-center bg-black/55 text-red-300"><AlertTriangle size={12} /></span>}
           </div>
         ))}

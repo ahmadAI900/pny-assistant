@@ -92,7 +92,7 @@ export function buildWorkflowApprovalGate(run: AgentRunContext | undefined): App
       perm.getEffectivePermissions(convId ?? undefined),
       {},
     )
-    // 314: LU's approval guard in Rust is folded in (lib/agent-core/agent-approval).
+    // 314: PNY's approval guard in Rust is folded in (lib/agent-core/agent-approval).
     const guardConv = getActiveConversationId(run)
     const level = guardLevel(resolveApprovalLevel(req.toolName, {
       categoryLevel,
@@ -214,7 +214,7 @@ function evaluateCondition(
 // ── Completion Message ──────────────────────────────────────────
 
 /**
- * B1 (lu-301/bau/klaerung-n7.md): what a SUCCESSFULLY finished run tells the
+ * B1 (pny-301/bau/klaerung-n7.md): what a SUCCESSFULLY finished run tells the
  * user (a run that stopped on a step failure never reaches this function;
  * see `describeWorkflowStepFailure` below, which is what `onStepError` now
  * shows instead).
@@ -271,7 +271,7 @@ export function describeWorkflowCompletion(workflow: AgentWorkflow, results: Ste
 }
 
 /**
- * B1 followup (Auflage 2.1, lu-301/bau/review-offload2.md): what a run that
+ * B1 followup (Auflage 2.1, pny-301/bau/review-offload2.md): what a run that
  * STOPPED ON A FAILURE tells the user, said honestly with its position
  * ("Workflow stopped at step 2 of 6: ...") instead of the bare
  * "Workflow error: ..." both callers used to show, which read identically
@@ -901,7 +901,7 @@ export class WorkflowEngine {
     // and rides into every later step's prompt.
     output = settleThinking(output, '', false).content
 
-    // Auflage 2.1 (lu-301/bau/review-offload2.md): a stream that ends with
+    // Auflage 2.1 (pny-301/bau/review-offload2.md): a stream that ends with
     // no content (thinking stripped away, or the model answered nothing)
     // used to be `status: 'completed'` with `output: ''`. `runSteps` only
     // carries `last_output` forward on a non-empty output, so the NEXT step

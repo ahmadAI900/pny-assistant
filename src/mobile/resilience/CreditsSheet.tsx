@@ -3,7 +3,7 @@
  * strand 5 (Account, cloud, settings).
  *
  * The frame opens it when a paid call was refused (window event
- * `lu:credits-exhausted`), with the event detail as props. It never opens on
+ * `pny:credits-exhausted`), with the event detail as props. It never opens on
  * a plain start of the app. Title and text follow the cap that said no.
  * Plans and packs are on the website; nothing is bought inside the app, and
  * whether the sheet may point there at all is the store's call (parts/store-rules.ts).

@@ -35,7 +35,7 @@ function plainWire(messages: Message[], model: string, persona?: { id: string; n
 /** A group of two with a persona each, one round, then group chat off. */
 function groupThenOff(): string {
   const s = useChatStore.getState()
-  const id = s.createConversation(X, '', 'lu')
+  const id = s.createConversation(X, '', 'pny')
   s.setGroupModels(id, [X, Y])
   s.setGroupPersona(id, X, WALT.id)
   s.setGroupPersona(id, Y, BARON.id)

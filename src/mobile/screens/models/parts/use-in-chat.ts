@@ -13,7 +13,7 @@
  * on it did nothing (acceptance Android, re-run, N2).
  */
 import { useCallback } from 'react'
-import { SWAP_WATCH_MS, luEngineSwapInFlight } from '../../../../api/lu-engine-swap-lock'
+import { SWAP_WATCH_MS, pnyEngineSwapInFlight } from '../../../../api/pny-engine-swap-lock'
 import { useModels } from '../../../../hooks/useModels'
 import { useModelStore } from '../../../../stores/modelStore'
 import { nav } from '../../../nav'
@@ -54,7 +54,7 @@ export async function makeChatModel(file: ChatModelFile, doors: UseInChatDoors):
   // load that hangs on a model that is too large for the phone). The logic layer then takes no second order
   // and says so in a place the phone does not show: the tap ended as "could not be loaded" or as nothing
   // (small iPhone, K15). The wish is kept like any other and runs when the swap is over.
-  if (luEngineSwapInFlight()) {
+  if (pnyEngineSwapInFlight()) {
     ui.setQueued({ name: file.name, path: file.path })
     watchSwap()
     return 'queued'
@@ -125,7 +125,7 @@ let swapWatch: ReturnType<typeof setInterval> | null = null
 function watchSwap(): void {
   if (swapWatch) return
   swapWatch = setInterval(() => {
-    if (luEngineSwapInFlight()) return
+    if (pnyEngineSwapInFlight()) return
     if (swapWatch) clearInterval(swapWatch)
     swapWatch = null
     drain()

@@ -15,7 +15,7 @@
  * the layout (nothing sticks out, no target under 44 px) where it stops.
  *
  * Screenshots for mobile-docs/design/strang-shots/models are written with
- *   LU_MODELS_SHOTS=1 npx playwright test --project=mobile models
+ *   PNY_MODELS_SHOTS=1 npx playwright test --project=mobile models
  */
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -60,7 +60,7 @@ function installMock(opts: MockOptions): void {
   const w = window as any
   const DISK = 'e2e-models-disk'
   const GB = 1_073_741_824
-  const dir = '/data/lu/models'
+  const dir = '/data/pny/models'
   const saved = (() => {
     try {
       return JSON.parse(localStorage.getItem(DISK) || 'null')
@@ -271,7 +271,7 @@ function installMock(opts: MockOptions): void {
         save()
         return Promise.resolve(null)
       // The native bridge opens a link through its plugin on a phone, the contract command is the older way.
-      case 'plugin:lu-native|open_external':
+      case 'plugin:pny-native|open_external':
       case 'open_external_url':
         M.opened.push(args?.url)
         return Promise.resolve(null)
@@ -329,7 +329,7 @@ async function start(page: Page, options: StartOptions = {}): Promise<void> {
   if (options.device) {
     await page.addInitScript((device) => {
       // A test may switch the phone between two starts ("e2e-device").
-      localStorage.setItem('lu-mobile-device', localStorage.getItem('e2e-device') ?? device)
+      localStorage.setItem('pny-mobile-device', localStorage.getItem('e2e-device') ?? device)
     }, options.device)
   }
   // The engine of the mocked phone has no HTTP face. What the logic layer asks it directly gets an empty answer.
@@ -462,7 +462,7 @@ test.describe('a fresh install, no developer switch', () => {
     await at(page, 'm-nav-settings').tap()
     await at(page, 'm-settings-memory').tap()
     await expect(at(page, 'm-memory-learn')).toHaveAttribute('aria-checked', 'false')
-    await expect(at(page, 'm-memory-learn')).toContainText('After an answer LU asks the model once more what is worth keeping')
+    await expect(at(page, 'm-memory-learn')).toContainText('After an answer PNY asks the model once more what is worth keeping')
     await expect(at(page, 'm-memory-outside')).toBeDisabled()
     // Check 4 on Android, F1: with the switch off there is no word about a model, with it on the page says which one learns.
     await expect(at(page, 'm-memory-learn-with')).toHaveCount(0)
@@ -713,7 +713,7 @@ for (const size of SIZES) {
       await locked.first().getByTestId('m-models-item-open').tap()
       await expect(at(page, 'm-models-detail-screen')).toBeVisible()
       await expect(at(page, 'm-models-detail-fit')).toHaveText('Too large for this phone')
-      await expect(at(page, 'm-models-detail-fit-text')).toContainText('LU will not download it')
+      await expect(at(page, 'm-models-detail-fit-text')).toContainText('PNY will not download it')
       await expect(at(page, 'm-models-detail-download')).toHaveCount(0)
       expect(await layoutOf(page)).toEqual(CLEAN)
       await at(page, 'm-models-detail-cloud').tap()
@@ -991,7 +991,7 @@ for (const size of SIZES) {
       // Damaged file: removed, "Download again".
       await mock(page).set({ fail: { at: 0.9, error: '{file} does not match the checksum of its source. The file was discarded.' } })
       await second.getByTestId('m-models-resume').tap()
-      await expect(second.getByTestId('m-models-error')).toContainText('The file was damaged on the way. LU removed it.', { timeout: 20_000 })
+      await expect(second.getByTestId('m-models-error')).toContainText('The file was damaged on the way. PNY removed it.', { timeout: 20_000 })
       await expect(second.getByTestId('m-models-retry')).toHaveText('Download again')
       expect(Object.keys((await mock(page).disk()).partials)).toEqual([])
 
@@ -1144,7 +1144,7 @@ for (const size of SIZES) {
       await expect(at(page, 'm-settings-engine-model')).toContainText(SMALL.name)
       await expect(at(page, 'm-settings-engine-accelerator')).toContainText('Processor')
       await expect(at(page, 'm-settings-engine-context-loaded')).toContainText('4K tokens')
-      await expect(at(page, 'm-settings-engine-notice-cpu')).toContainText('Graphics acceleration is not available. LU is running on the processor, which is slower.')
+      await expect(at(page, 'm-settings-engine-notice-cpu')).toContainText('Graphics acceleration is not available. PNY is running on the processor, which is slower.')
       await expect(notice).toHaveCount(0)
       expect(await layoutOf(page)).toEqual(CLEAN)
 
@@ -1153,7 +1153,7 @@ for (const size of SIZES) {
       await expect(at(page, 'm-settings-engine-selftest-result')).toContainText('The engine answers.')
 
       // Memory warning of the system: the model is unloaded, "Load again" brings it back.
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:memory-warning', { detail: { level: 'critical' } })))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:memory-warning', { detail: { level: 'critical' } })))
       await expect(at(page, 'm-settings-engine-status')).toHaveAttribute('data-state', 'none')
       const unloaded = at(page, 'm-settings-engine-notice-unloaded')
       await expect(unloaded).toContainText('The model was unloaded to free memory.')
@@ -1211,7 +1211,7 @@ for (const size of SIZES) {
         const spec = '/src/mobile/screens/models/parts/engine.ts'
         const mod = await import(/* @vite-ignore */ spec)
         await mod.loadModel({ name: path.split('/').pop()!.replace(/\.gguf$/, ''), path })
-      }, `/data/lu/models/${file}`)
+      }, `/data/pny/models/${file}`)
       await expect(at(page, 'm-settings-engine-status')).toHaveAttribute('data-state', 'running')
       await expect(at(page, 'm-settings-engine-selftest-result')).toHaveCount(0)
 
@@ -1380,7 +1380,7 @@ for (const size of SIZES) {
       expect(await layoutOf(page)).toEqual(CLEAN)
       await at(page, 'm-settings-storage-downloads').tap()
       await expect(at(page, 'm-models-downloads-empty')).toContainText('No downloads')
-      await expect(at(page, 'm-models-downloads-footer')).toContainText('Downloads keep running when you leave LU')
+      await expect(at(page, 'm-models-downloads-footer')).toContainText('Downloads keep running when you leave PNY')
       expect(await layoutOf(page)).toEqual(CLEAN)
       expect(errors()).toEqual([])
     })
@@ -1390,7 +1390,7 @@ for (const size of SIZES) {
       await start(page, { device: 'android:8', route: '/models/benchmark', mock: { installed: [{ filename: SMALL.filename, bytes: SMALL.sizeBytes }] } })
       await expect(at(page, 'm-models-benchmark-screen')).toBeVisible()
       await expect(at(page, 'm-models-benchmark-model-pick')).toHaveAttribute('aria-checked', 'true')
-      await expect(at(page, 'm-models-benchmark-willload')).toContainText('is not loaded. LU loads it first')
+      await expect(at(page, 'm-models-benchmark-willload')).toContainText('is not loaded. PNY loads it first')
       await expect(at(page, 'm-models-benchmark-noresults')).toBeVisible()
       expect(await layoutOf(page)).toEqual(CLEAN)
 
@@ -1496,7 +1496,7 @@ for (const size of SIZES) {
 
       // No hit.
       await at(page, 'm-models-search').fill('nothing-like-this')
-      await expect(at(page, 'm-models-search-empty')).toContainText('No model LU can run matches nothing-like-this.', { timeout: 10_000 })
+      await expect(at(page, 'm-models-search-empty')).toContainText('No model PNY can run matches nothing-like-this.', { timeout: 10_000 })
       expect(await layoutOf(page)).toEqual(CLEAN)
       await at(page, 'm-models-search-clear').tap()
       await expect(at(page, 'm-models-catalog')).toBeVisible()
@@ -1556,10 +1556,10 @@ for (const size of SIZES) {
 
       // By its address there is nothing to get either: not an unfiltered catalogue model, not a foreign repository.
       await restart(page, { store: 'appstore', route: `/models/${hidden[1].id}` })
-      await expect(at(page, 'm-models-detail-notfound')).toContainText('This model is not available in this version of LU.')
+      await expect(at(page, 'm-models-detail-notfound')).toContainText('This model is not available in this version of PNY.')
       await expect(at(page, 'm-models-detail-download')).toHaveCount(0)
       await restart(page, { store: 'appstore', route: `/models/${encodeURIComponent(`hf:${repo}`)}` })
-      await expect(at(page, 'm-models-detail-notfound')).toContainText('This model is not available in this version of LU.')
+      await expect(at(page, 'm-models-detail-notfound')).toContainText('This model is not available in this version of PNY.')
       expect((await mock(page).calls('download_model_to_path')).length).toBe(0)
 
       // "Foreign files allowed, unfiltered ones not" is no preset of the scaffold; the rule is held by
@@ -1581,7 +1581,7 @@ for (const size of SIZES) {
       const errors = watchErrors(page)
       await page.addInitScript(() => {
         Object.defineProperty(navigator, 'connection', { configurable: true, value: { type: 'cellular' } })
-        localStorage.setItem('lu-mobile-download-wifi-only', '1')
+        localStorage.setItem('pny-mobile-download-wifi-only', '1')
       })
       await start(page, { device: 'android:8', mock: { hold: true, installed: [{ filename: SMALL.filename, bytes: SMALL.sizeBytes }], loadError: 'The model file is damaged.' } })
       await openModels(page)
@@ -1604,7 +1604,7 @@ for (const size of SIZES) {
         const mod = await import(/* @vite-ignore */ spec)
         mod.setPref('wifiOnly', false)
       })
-      expect(await page.evaluate(() => localStorage.getItem('lu-mobile-download-wifi-only'))).toBeNull()
+      expect(await page.evaluate(() => localStorage.getItem('pny-mobile-download-wifi-only'))).toBeNull()
 
       // A tight fit is said before the download starts.
       const tight = at(page, 'm-models-item').filter({ has: page.locator('[data-fit="tight"]') }).first()
@@ -1644,9 +1644,9 @@ for (const size of SIZES) {
       await mock(page).set({ loadError: null, accelerator: 'cpu', cpuOnly: true })
       await at(page, 'm-models-load').tap()
       await expect(at(page, 'm-toast-loaded')).toBeVisible()
-      await expect(lines.getByTestId('m-engine-notice-cpu')).toContainText('LU is running on the processor, which is slower.')
+      await expect(lines.getByTestId('m-engine-notice-cpu')).toContainText('PNY is running on the processor, which is slower.')
       await expect(lines.getByRole('button', { name: 'Details', includeHidden: true })).toHaveCount(1)
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:memory-warning')))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:memory-warning')))
       await expect(lines.getByTestId('m-engine-notice-unloaded')).toContainText('The model was unloaded to free memory.')
       await expect(lines.getByRole('button', { name: 'Load again', includeHidden: true })).toHaveCount(1)
       expect(errors()).toEqual([])
@@ -1886,9 +1886,9 @@ for (const size of SIZES) {
 
       // A failure the chat itself announced (logic layer) shows up on the engine page and can be put away.
       await page.evaluate(async () => {
-        const spec = '/src/stores/luEngineSwitchStore.ts'
+        const spec = '/src/stores/pnyEngineSwitchStore.ts'
         const mod = await import(/* @vite-ignore */ spec)
-        mod.useLuEngineSwitchStore.getState().announce('The model could not be loaded for this chat.', 'error')
+        mod.usePnyEngineSwitchStore.getState().announce('The model could not be loaded for this chat.', 'error')
       })
       await restartKeepingMemory(page, '/settings/engine')
       await expect(at(page, 'm-settings-engine-notice-failed')).toContainText('The model could not be loaded for this chat.')
@@ -1901,7 +1901,7 @@ for (const size of SIZES) {
         const disk = (window as any).__M.disk
         disk.onboarding = false
         localStorage.setItem('e2e-models-disk', JSON.stringify(disk))
-        localStorage.removeItem('lu-settings')
+        localStorage.removeItem('pny-settings')
       })
       await page.evaluate(async () => {
         const spec = '/src/mobile/nav/index.ts'
@@ -2058,7 +2058,7 @@ test.describe('models and onboarding 320x568 at 200 percent', () => {
     await start(page, { fontScale: 200, device: 'android:8', route: '/chat/new', mock: { installed: [{ filename: SMALL.filename, bytes: SMALL.sizeBytes }], loaded: SMALL.filename, accelerator: 'cpu', cpuOnly: true } })
     const notice = at(page, 'm-chat-screen').getByTestId('m-engine-notice-cpu')
     await expect(notice).toBeVisible({ timeout: 15_000 })
-    await expect(notice).toContainText('Graphics acceleration is not available. LU is running on the processor, which is slower.')
+    await expect(notice).toContainText('Graphics acceleration is not available. PNY is running on the processor, which is slower.')
     const geo = await notice.evaluate((el) => {
       const banners = el.closest('.m-banners') as HTMLElement
       const text = el.querySelector('.m-grow') as HTMLElement
@@ -2148,7 +2148,7 @@ test.describe('models and onboarding 320x568 at 200 percent', () => {
     await openModels(page)
     const field = at(page, 'm-models-search')
     await expect(field).toHaveAttribute('placeholder', 'Search')
-    await expect(at(page, 'm-models-screen')).toContainText('Finds models on Hugging Face in the file format LU runs.')
+    await expect(at(page, 'm-models-screen')).toContainText('Finds models on Hugging Face in the file format PNY runs.')
     // The placeholder is not wider than the room the field gives it.
     const fits = await field.evaluate((el) => {
       const input = el as HTMLInputElement
@@ -2217,7 +2217,7 @@ const VARIANTS = [
 ] as const
 
 test.describe('models screenshots', () => {
-  test.skip(!process.env.LU_MODELS_SHOTS, 'set LU_MODELS_SHOTS=1 to write the screenshots')
+  test.skip(!process.env.PNY_MODELS_SHOTS, 'set PNY_MODELS_SHOTS=1 to write the screenshots')
   test.use({ deviceScaleFactor: 1 })
 
   for (const v of VARIANTS) {
@@ -2381,7 +2381,7 @@ test.describe('models screenshots', () => {
       await restart(page, { ...look, route: '/settings/engine' })
       await page.evaluate(() => {
         const M = (window as any).__M
-        M.loaded = '/data/lu/models/Qwen3-0.6B-Q4_K_M.gguf'
+        M.loaded = '/data/pny/models/Qwen3-0.6B-Q4_K_M.gguf'
         M.accelerator = 'cpu'
         M.cpuOnly = true
       })
@@ -2392,7 +2392,7 @@ test.describe('models screenshots', () => {
       await shot('e13-engine')
       await at(page, 'm-settings-engine-reset').scrollIntoViewIfNeeded()
       await shot('e13-engine-end')
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:memory-warning')))
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:memory-warning')))
       await expect(at(page, 'm-settings-engine-notice-unloaded')).toBeVisible()
       await at(page, 'm-settings-engine-notice-unloaded').scrollIntoViewIfNeeded()
       await shot('e13-engine-unloaded')

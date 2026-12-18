@@ -1,7 +1,7 @@
 import type { StateStorage } from 'zustand/middleware'
 import { compareAndSetIdbItem, idbStorage } from './idbStorage'
 
-const KEY = 'locally-uncensored-memory'
+const KEY = 'pny-assistant-memory'
 let tail: Promise<unknown> = Promise.resolve()
 let pending = 0
 let latestValue: string | null | undefined

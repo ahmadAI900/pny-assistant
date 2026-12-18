@@ -80,7 +80,7 @@ async function chatVerlauf(page: Page): Promise<void> {
   await appModules(page, ['/src/stores/chatStore.ts'])
   await page.evaluate(async (marke) => {
     const chat = (window as unknown as AppWindow).__APP__['/src/stores/chatStore.ts'] as typeof import('../src/stores/chatStore')
-    const id = chat.useChatStore.getState().createConversation('m', '', 'lu')
+    const id = chat.useChatStore.getState().createConversation('m', '', 'pny')
     chat.useChatStore.getState().addMessage(id, { id: 'cu1', role: 'user', content: 'hello', timestamp: Date.now() })
     chat.useChatStore.getState().addMessage(id, { id: 'ca1', role: 'assistant', content: marke, timestamp: Date.now() + 1 })
     await chat.flushChatPersist()

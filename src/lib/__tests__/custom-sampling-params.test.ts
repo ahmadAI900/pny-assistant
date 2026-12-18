@@ -1,7 +1,7 @@
 /**
  * GH #198: custom sampling parameters as rows of key, type and value, on a
  * persona and on a chat. The chat's row wins over the persona's by key, a
- * key LU sets with its own field is never taken from a row, and in a group
+ * key PNY sets with its own field is never taken from a row, and in a group
  * every member brings its own persona's rows.
  *
  * Run: npx vitest run src/lib/__tests__/custom-sampling-params.test.ts
@@ -109,10 +109,10 @@ describe('per speaker (chat > persona > nothing)', () => {
   })
 
   it('the popup lines list the rows each member runs on, and mark them not sent on LU Cloud', () => {
-    const conv = { groupModels: ['ollama::a', 'lu-cloud::c'], groupPersonas: { 'ollama::a': 'baron', 'lu-cloud::c': 'walt' } }
+    const conv = { groupModels: ['ollama::a', 'pny-cloud::c'], groupPersonas: { 'ollama::a': 'baron', 'pny-cloud::c': 'walt' } }
     const lines = speakerSamplingLines({ settings: SETTINGS, conv, activeModel: null, personas: [baron, walt], activePersonaId: undefined, providers: {} })
     const a = lines.find((l) => l.model === 'ollama::a')!
-    const c = lines.find((l) => l.model === 'lu-cloud::c')!
+    const c = lines.find((l) => l.model === 'pny-cloud::c')!
     expect(a.values).toContainEqual({ label: 'dry_base', text: '1.75', sent: true })
     expect(c.values).toContainEqual({ label: 'logit_bias', text: '{"128": -100}', sent: false })
   })

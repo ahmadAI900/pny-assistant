@@ -53,7 +53,7 @@ export const COMPARE_LANE_ID = 'lib:ab-compare'
 export function compareFailureOf(err: unknown, signal: AbortSignal, model: string, answerSoFar: string): MessageError | null {
   if (signal.aborted || (err instanceof Error && err.name === 'AbortError')) return null
   syncOllamaHealthFromError(err)
-  return messageErrorFor(err, { cloud: getProviderIdFromModel(model) === 'lu-cloud' }, answerSoFar)
+  return messageErrorFor(err, { cloud: getProviderIdFromModel(model) === 'pny-cloud' }, answerSoFar)
 }
 
 export function useABCompare() {
@@ -86,7 +86,7 @@ export function useABCompare() {
     //
     // Der Hausteil bleibt. Ohne Systemtext antwortet ein Modell aus der
     // Haltung seines Anbieters, und ein Vergleich, dessen beide Seiten so
-    // antworten, vergleicht nicht LU. `buildChatSystemPrompt({})` ist genau
+    // antworten, vergleicht nicht PNY. `buildChatSystemPrompt({})` ist genau
     // der Grundtext ohne Person, denselben schickt der Chat ohne Person.
     const chatMessages: ChatMessage[] = []
     chatMessages.push({ role: 'system', content: buildChatSystemPrompt({}) })

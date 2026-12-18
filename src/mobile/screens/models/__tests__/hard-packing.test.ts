@@ -39,7 +39,7 @@ describe('the rule', () => {
     for (const quant of ['IQ3_XXS', 'IQ3_M', 'Q3_K_S', 'Q3_K_M', 'IQ4_XS', 'Q4_K_M', 'Q5_K_M', 'Q8_0', 'F16', 'BF16', 'Q20', '']) {
       for (const paramsB of [0.36, 2, 4]) expect(packedTooHard(paramsB, quant), `${paramsB}B ${quant}`).toBe(false)
     }
-    // Without both facts LU does not guess.
+    // Without both facts PNY does not guess.
     expect(packedTooHard(undefined, 'IQ2_M')).toBe(false)
     expect(packedTooHard(0.6, undefined)).toBe(false)
     expect(packedTooHard(Number.NaN, 'IQ2_M')).toBe(false)
@@ -121,7 +121,7 @@ describe('the three files of the device run', () => {
     expect(view.long).toMatch(/IQ2_M is also a very small packing/)
   })
 
-  it('a file LU knows only by its name is judged the same way', () => {
+  it('a file PNY knows only by its name is judged the same way', () => {
     const fit = fitOfNamedFile('some-tiny-model-0.5B-Q2_K.gguf', 300 * MIB, PHONE)
     expect(fit.coarse).toBe(true)
     // No size in the name and no catalogue entry: nothing is claimed.

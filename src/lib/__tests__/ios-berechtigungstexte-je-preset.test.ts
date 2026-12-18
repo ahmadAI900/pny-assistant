@@ -41,7 +41,7 @@ const read = (p: string) => readFileSync(join(root, p), 'utf8')
 const HELPER = 'scripts/mobile/ios/preset-plist.mjs'
 const helper = (args: string[], env: Record<string, string> = {}) => {
   const clean: NodeJS.ProcessEnv = { ...process.env }
-  delete clean.VITE_LU_STORE_PRESET
+  delete clean.VITE_PNY_STORE_PRESET
   const r = spawnSync(process.execPath, [join(root, HELPER), ...args], { encoding: 'utf8', env: { ...clean, ...env } })
   return { status: r.status, out: r.stdout.trim(), err: r.stderr }
 }
@@ -69,10 +69,10 @@ describe('1: die Quelle fuer jeden Bau nennt keinen Fernzugriff', () => {
     expect(projekt.NSCameraUsageDescription).toBe(basis.NSCameraUsageDescription)
   })
 
-  it('auch das Plugin lu-native schreibt beim Bau keinen Text fuer das lokale Netz in die Info.plist', () => {
+  it('auch das Plugin pny-native schreibt beim Bau keinen Text fuer das lokale Netz in die Info.plist', () => {
     // Sein Bauskript ergaenzt fehlende Berechtigungstexte. Mit einem Vorgabetext fuer das
     // lokale Netz truege ihn jeder Bau, dem der Schluessel mit Absicht fehlt.
-    const build = read('src-tauri/plugins/lu-native/build.rs').replace(/^\s*\/\/.*$/gm, '')
+    const build = read('src-tauri/plugins/pny-native/build.rs').replace(/^\s*\/\/.*$/gm, '')
     expect(build).toContain('update_info_plist')
     expect(build).not.toContain('NSLocalNetworkUsageDescription')
     // Was es in die Info.plist schreibt, steht hinter diesem Aufruf (davor die Kommandoliste).
@@ -132,7 +132,7 @@ describe('3: ein frueherer Bau mit Fernzugriff hinterlaesst nichts', () => {
   afterAll(() => temps.forEach((dir) => rmSync(dir, { recursive: true, force: true })))
   /** Eine Kopie der Dateien, die der Helfer liest, mit einer Info.plist wie nach einem offenen Bau. */
   function treeAfterAnOpenBuild(): string {
-    const dir = mkdtempSync(join(tmpdir(), 'lu-plist-'))
+    const dir = mkdtempSync(join(tmpdir(), 'pny-plist-'))
     temps.push(dir)
     for (const rel of [BASIS_PLIST, FERNZUGRIFF_PLIST, PROJEKT_PLIST, POLICY]) {
       mkdirSync(dirname(join(dir, rel)), { recursive: true })
@@ -171,7 +171,7 @@ describe('3: ein frueherer Bau mit Fernzugriff hinterlaesst nichts', () => {
   it('jedes Bauskript fuer iOS ruft vorbereiten, bevor die CLI startet', () => {
     for (const script of ['scripts/mobile/ios/bauen.sh', 'scripts/mobile/ios/geraet-bauen.sh', 'scripts/mobile/ios/bauen-geraet-unsigniert.sh']) {
       const sh = read(script)
-      const at = sh.indexOf('preset-plist.mjs" vorbereiten "${VITE_LU_STORE_PRESET:-open}")')
+      const at = sh.indexOf('preset-plist.mjs" vorbereiten "${VITE_PNY_STORE_PRESET:-open}")')
       expect(at, script).toBeGreaterThan(-1)
       expect(at, script).toBeLessThan(sh.lastIndexOf('npx tauri'))
       expect(sh, script).toMatch(/\[ -n "\$PRESET_CONFIG" \] && (ARGS\+|PRESET_ARGS)=\(--config "\$PRESET_CONFIG"\)/)
@@ -191,9 +191,9 @@ describe('3: ein frueherer Bau mit Fernzugriff hinterlaesst nichts', () => {
 describe.skipIf(process.platform !== 'darwin')('4: die Paketpruefung prueft die Texte je Preset (nur macOS)', () => {
   const temps: string[] = []
   afterAll(() => temps.forEach((dir) => rmSync(dir, { recursive: true, force: true })))
-  /** Ein Ordner LU.app, der nur die Info.plist traegt: die Pruefung liest fuer die Texte nichts sonst. */
+  /** Ein Ordner PNY.app, der nur die Info.plist traegt: die Pruefung liest fuer die Texte nichts sonst. */
   function app(texts: Record<string, string>): string {
-    const dir = join(mkdtempSync(join(tmpdir(), 'lu-app-')), 'LU.app')
+    const dir = join(mkdtempSync(join(tmpdir(), 'pny-app-')), 'PNY.app')
     temps.push(dirname(dir))
     mkdirSync(dir)
     const body = Object.entries(texts).map(([k, v]) => `\t<key>${k}</key>\n\t<string>${v}</string>`).join('\n')
@@ -202,8 +202,8 @@ describe.skipIf(process.platform !== 'darwin')('4: die Paketpruefung prueft die 
   }
   const check = (dir: string, preset: string | null) => {
     const env: NodeJS.ProcessEnv = { ...process.env }
-    delete env.VITE_LU_STORE_PRESET
-    if (preset) env.VITE_LU_STORE_PRESET = preset
+    delete env.VITE_PNY_STORE_PRESET
+    if (preset) env.VITE_PNY_STORE_PRESET = preset
     const r = spawnSync('/bin/sh', [join(root, 'scripts/mobile/ios/pruefe-paket.sh'), dir], { encoding: 'utf8', env })
     return `${r.stdout}${r.stderr}`
   }
@@ -239,7 +239,7 @@ describe.skipIf(process.platform !== 'darwin')('4: die Paketpruefung prueft die 
     writeFileSync(`${dir}.bau.json`, JSON.stringify({ art: 'release', preset: 'appstore' }))
     expect(check(dir, null)).toContain('Preset appstore: ohne Fernzugriff')
     expect(helper(['preset-von', dir]).out).toBe('appstore')
-    expect(helper(['preset-von', dir], { VITE_LU_STORE_PRESET: 'play' }).out).toBe('play')
+    expect(helper(['preset-von', dir], { VITE_PNY_STORE_PRESET: 'play' }).out).toBe('play')
   })
 
   it('ein unbekanntes Preset ist ein Fund', () => {
@@ -248,7 +248,7 @@ describe.skipIf(process.platform !== 'darwin')('4: die Paketpruefung prueft die 
 
   it('die Pruefung des App-Store-Pakets nennt ihr Preset ausdruecklich', () => {
     const sh = read('scripts/mobile/release/pruefe-ios-ipa.sh')
-    expect(sh).toContain('VITE_LU_STORE_PRESET=appstore sh "$WURZEL/scripts/mobile/ios/pruefe-paket.sh" "$APP"')
-    expect(sh).toContain('VITE_LU_STORE_PRESET=appstore sh "$WURZEL/scripts/mobile/ios/pruefe-geraete-paket.sh" "$APP" --signiert')
+    expect(sh).toContain('VITE_PNY_STORE_PRESET=appstore sh "$WURZEL/scripts/mobile/ios/pruefe-paket.sh" "$APP"')
+    expect(sh).toContain('VITE_PNY_STORE_PRESET=appstore sh "$WURZEL/scripts/mobile/ios/pruefe-geraete-paket.sh" "$APP" --signiert')
   })
 })

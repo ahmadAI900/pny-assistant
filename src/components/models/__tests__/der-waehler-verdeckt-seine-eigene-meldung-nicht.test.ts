@@ -24,9 +24,9 @@ import { resolve } from 'node:path'
 
 const SRC = readFileSync(resolve(__dirname, '..', 'ModelSelector.tsx'), 'utf8')
 
-/** Der Fangzweig des LU-Engine-Wegs, aus der Quelle geholt. */
+/** Der Fangzweig des PNY-Engine-Wegs, aus der Quelle geholt. */
 function fangzweig(): string {
-  const at = SRC.indexOf('announceLuEngineStartFailure(model.name, e, switched)')
+  const at = SRC.indexOf('announcePnyEngineStartFailure(model.name, e, switched)')
   expect(at).toBeGreaterThan(0)
   const end = SRC.indexOf('} finally {', at)
   expect(end).toBeGreaterThan(at)
@@ -36,21 +36,21 @@ function fangzweig(): string {
 describe('ein gescheiterter Start', () => {
   it('schreibt die Zeile ueber dem Eingabefeld UND schliesst das Menue', () => {
     const zweig = fangzweig()
-    expect(zweig).toContain('announceLuEngineStartFailure(model.name, e, switched)')
+    expect(zweig).toContain('announcePnyEngineStartFailure(model.name, e, switched)')
     expect(zweig).toContain('setOpen(false)')
     // Und NICHT zusaetzlich in den Kasten im Menue, das waere ein rotes
     // Aufblitzen fuer die Dauer der Ausblendung.
-    expect(SRC).not.toContain('setSelectError(announceLuEngineStartFailure(')
+    expect(SRC).not.toContain('setSelectError(announcePnyEngineStartFailure(')
   })
 
   it('erst schreiben, dann schliessen, sonst steht die Zeile nirgends', () => {
     const zweig = fangzweig()
-    expect(zweig.indexOf('announceLuEngineStartFailure'))
+    expect(zweig.indexOf('announcePnyEngineStartFailure'))
       .toBeLessThan(zweig.indexOf('setOpen(false)'))
   })
 
   it('und stellt vorher das alte Modell zurueck', () => {
-    const at = SRC.indexOf('announceLuEngineStartFailure(model.name, e, switched)')
+    const at = SRC.indexOf('announcePnyEngineStartFailure(model.name, e, switched)')
     const catchAt = SRC.lastIndexOf('} catch (e) {', at)
     expect(catchAt).toBeGreaterThan(0)
     expect(SRC.slice(catchAt, at)).toContain('setActiveModel(vorherAktiv)')
@@ -59,9 +59,9 @@ describe('ein gescheiterter Start', () => {
 
 describe('die Zeile, die stehen bleibt', () => {
   const BAR = readFileSync(
-    resolve(__dirname, '..', '..', 'chat', 'LuEngineSwitchBar.tsx'), 'utf8')
+    resolve(__dirname, '..', '..', 'chat', 'PnyEngineSwitchBar.tsx'), 'utf8')
   const STORE = readFileSync(
-    resolve(__dirname, '..', '..', '..', 'stores', 'luEngineSwitchStore.ts'), 'utf8')
+    resolve(__dirname, '..', '..', '..', 'stores', 'pnyEngineSwitchStore.ts'), 'utf8')
 
   it('hat keine Uhr, wenn sie ein Fehler ist', () => {
     expect(STORE).toContain("if (tone === 'error') return")
@@ -86,7 +86,7 @@ describe('die Zeile, die stehen bleibt', () => {
  * laesst sich rollen, die Zeile war nicht zu retten.
  */
 describe('die stehende Zeile liegt ueber dem offenen Menue', () => {
-  const BAR = readFileSync(resolve(__dirname, '..', '..', 'chat', 'LuEngineSwitchBar.tsx'), 'utf8')
+  const BAR = readFileSync(resolve(__dirname, '..', '..', 'chat', 'PnyEngineSwitchBar.tsx'), 'utf8')
 
   it('traegt eine hoehere Ebene als der Waehler', () => {
     // Der Waehler klappt mit z-50 auf.
@@ -99,7 +99,7 @@ describe('die stehende Zeile liegt ueber dem offenen Menue', () => {
   })
 
   it('ist dicht, sonst scheint die Modelliste durch den Text', () => {
-    expect(BAR).toContain('lu-elevated')
+    expect(BAR).toContain('pny-elevated')
     // Die alte, halbdurchsichtige Flaeche steht nicht mehr da.
     expect(BAR).not.toContain('bg-red-500/10')
     expect(BAR).not.toContain('bg-white/5')

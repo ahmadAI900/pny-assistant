@@ -279,7 +279,7 @@ describe('parsers survive prose around the JSON', () => {
 
   it('extracts the object when prose follows it', () => {
     const res = parseExtractionResponse(
-      '{"shouldSave": true, "memories": [{"type": "project", "title": "LU", "content": "Ships 2.6.0 on Friday."}]}\n' +
+      '{"shouldSave": true, "memories": [{"type": "project", "title": "PNY", "content": "Ships 2.6.0 on Friday."}]}\n' +
         'Let me know if you want {more detail}.',
     )
     expect(res.memories).toHaveLength(1)

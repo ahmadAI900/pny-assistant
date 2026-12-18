@@ -1,14 +1,14 @@
 #!/bin/sh
 # Prueft an einem fertigen iOS-Paket, was jeder Bau tragen muss, gleich ob
-# Simulator, Abnahme, Release oder unsigniertes Geraetepaket: das Schema lu://,
+# Simulator, Abnahme, Release oder unsigniertes Geraetepaket: das Schema pny://,
 # die Berechtigungstexte, die enge Netzausnahme und das Privacy Manifest.
 #
 # Warum: am 09.10.2026 fehlte CFBundleURLTypes im Abnahmepaket, simctl openurl
 # scheiterte mit Fehler 115 und kein Deep Link kam an. Die Bauskripte rufen
 # diese Pruefung nach jedem Bau und brechen ab, wenn sie etwas findet.
 #
-# Aufruf:  sh scripts/mobile/ios/pruefe-paket.sh PFAD/LU.app
-#          VITE_LU_STORE_PRESET=appstore sh scripts/mobile/ios/pruefe-paket.sh PFAD/LU.app
+# Aufruf:  sh scripts/mobile/ios/pruefe-paket.sh PFAD/PNY.app
+#          VITE_PNY_STORE_PRESET=appstore sh scripts/mobile/ios/pruefe-paket.sh PFAD/PNY.app
 #          (das Preset entscheidet, welche Berechtigungstexte das Paket tragen darf)
 # Ende 0:  alles da. Ende 1: mindestens ein Punkt fehlt.
 set -eu
@@ -23,7 +23,7 @@ ok()     { echo "[paket] OK      $1"; }
 fehler() { echo "[paket] FEHLER  $1"; FEHLER=$((FEHLER + 1)); }
 plist()  { $PB -c "Print :$1" "$APP/Info.plist" 2>/dev/null || echo "(fehlt)"; }
 
-# Schema lu:// in CFBundleURLTypes, und zwar genau einmal. Bis Runde 6 stand es
+# Schema pny:// in CFBundleURLTypes, und zwar genau einmal. Bis Runde 6 stand es
 # zweimal da (ein Eintrag je Host aus tauri.ios.conf.json); iOS kennt bei einem
 # eigenen Schema keinen Host, der zweite Eintrag sagte nichts.
 ANZAHL=0
@@ -31,14 +31,14 @@ i=0
 while $PB -c "Print :CFBundleURLTypes:$i" "$APP/Info.plist" >/dev/null 2>&1; do
   j=0
   while S="$($PB -c "Print :CFBundleURLTypes:$i:CFBundleURLSchemes:$j" "$APP/Info.plist" 2>/dev/null)"; do
-    [ "$S" = "lu" ] && ANZAHL=$((ANZAHL + 1))
+    [ "$S" = "pny" ] && ANZAHL=$((ANZAHL + 1))
     j=$((j + 1))
   done
   i=$((i + 1))
 done
-if [ "$ANZAHL" -eq 1 ]; then ok "URL-Schema lu ist genau einmal angemeldet (CFBundleURLTypes, $i Eintrag/Eintraege)"
-elif [ "$ANZAHL" -eq 0 ]; then fehler "CFBundleURLTypes ohne das Schema lu: kein Deep Link (lu://oauth, lu://remote) erreicht die App"
-else fehler "CFBundleURLTypes traegt das Schema lu $ANZAHL mal: tauri.ios.conf.json (plugins.deep-link.mobile) und src-tauri/Info.ios.plist nennen es je einmal, ohne Host"; fi
+if [ "$ANZAHL" -eq 1 ]; then ok "URL-Schema pny ist genau einmal angemeldet (CFBundleURLTypes, $i Eintrag/Eintraege)"
+elif [ "$ANZAHL" -eq 0 ]; then fehler "CFBundleURLTypes ohne das Schema pny: kein Deep Link (pny://oauth, pny://remote) erreicht die App"
+else fehler "CFBundleURLTypes traegt das Schema pny $ANZAHL mal: tauri.ios.conf.json (plugins.deep-link.mobile) und src-tauri/Info.ios.plist nennen es je einmal, ohne Host"; fi
 
 for k in NSMicrophoneUsageDescription NSCameraUsageDescription NSPhotoLibraryAddUsageDescription; do
   T="$(plist "$k")"
@@ -47,7 +47,7 @@ done
 # Was nur ein Bau mit Fernzugriff nennen darf (Schalter remoteDesktop des
 # Store-Presets): das lokale Netz und den QR-Code der Kopplung. Apple verlangt,
 # dass ein Berechtigungstext zu einer Funktion des Baus gehoert. Das Preset
-# kommt aus VITE_LU_STORE_PRESET, sonst aus dem Baubeleg neben dem Paket,
+# kommt aus VITE_PNY_STORE_PRESET, sonst aus dem Baubeleg neben dem Paket,
 # sonst ist es der offene Bau.
 PRESET="$(node "$WURZEL/scripts/mobile/ios/preset-plist.mjs" preset-von "$APP")"
 FERN=0
@@ -86,7 +86,7 @@ SOLL="$(node "$WURZEL/scripts/mobile/release/handy-version.mjs" zeige ios 2>/dev
 
 # Privacy Manifest: liegt im Paket, ist eine gueltige plist und gleicht der eingecheckten Datei.
 MANIFEST="$APP/PrivacyInfo.xcprivacy"
-QUELLE="$WURZEL/src-tauri/gen/apple/locally-uncensored_iOS/PrivacyInfo.xcprivacy"
+QUELLE="$WURZEL/src-tauri/gen/apple/pny-assistant_iOS/PrivacyInfo.xcprivacy"
 if [ ! -f "$MANIFEST" ]; then
   fehler "PrivacyInfo.xcprivacy fehlt im Paket"
 elif ! plutil -lint "$MANIFEST" >/dev/null 2>&1; then

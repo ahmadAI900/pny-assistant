@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Prueft die Adressregel der nativen Schicht gegen die gemeinsame Tabelle
-# src-tauri/plugins/lu-native/testdata/net-vectors.tsv, in allen drei Sprachen,
+# src-tauri/plugins/pny-native/testdata/net-vectors.tsv, in allen drei Sprachen,
 # dazu die WLAN-Regel, die Farbe des Starts (StartTheme), die Wache ueber die Seite
 # (ContentGuardRule, ContentProxy) und der Teil von "Sign in with Apple" ohne Bildschirm
 # (AppleSignInRule: Nonce, Fehlerabbildung) und der Teil des In-App-Kaufs ohne Store
@@ -19,7 +19,7 @@
 # Dateien.
 set -euo pipefail
 WURZEL="$(cd "$(dirname "$0")/../.." && pwd)"
-PLUGIN="$WURZEL/src-tauri/plugins/lu-native"
+PLUGIN="$WURZEL/src-tauri/plugins/pny-native"
 TABELLE="$PLUGIN/testdata/net-vectors.tsv"
 ARBEIT="$(mktemp -d)"
 trap 'rm -rf "$ARBEIT"' EXIT
@@ -114,7 +114,7 @@ if StartTheme.canvas(dark: false) != 0xF3F4F6 || StartTheme.canvas(dark: true) !
 // review of round 6, finding 5). The half file of an import gets the mark when it is
 // created, and the mark has to survive the rename into place that Rust does afterwards.
 do {
-  let dir = NSTemporaryDirectory() + "lu-backup-rule-" + UUID().uuidString
+  let dir = NSTemporaryDirectory() + "pny-backup-rule-" + UUID().uuidString
   try! FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
   let partial = dir + "/model.import"
   let dest = dir + "/model.gguf"
@@ -163,14 +163,14 @@ if CG.target(current: "about:blank", lastGood: nil, start: "tauri://localhost") 
 if CG.saysGaveUp(mayReload: true, shown: false) { wrong.append("content guard: nothing to say while reloads are allowed") }
 if !CG.saysGaveUp(mayReload: false, shown: false) { wrong.append("content guard: a page that is not loaded again must be said") }
 if CG.saysGaveUp(mayReload: false, shown: true) { wrong.append("content guard: the surface is put up once, not on every failure") }
-if CG.gaveUpText != "LU ran into a problem. Your chats are saved." || CG.gaveUpButton != "Reload" { wrong.append("content guard: the sentence and the button") }
+if CG.gaveUpText != "PNY ran into a problem. Your chats are saved." || CG.gaveUpButton != "Reload" { wrong.append("content guard: the sentence and the button") }
 if !CG.gaveUpEnds(userReloads: true, pageAnswers: false) || !CG.gaveUpEnds(userReloads: false, pageAnswers: true) || CG.gaveUpEnds(userReloads: false, pageAnswers: false) { wrong.append("content guard: when the surface goes") }
 // The user's reload is always allowed: after it the count is empty, so the page is loaded.
 if CG.mayReload(now: 100, earlier: [80, 90, 95]) || !CG.mayReload(now: 100, earlier: CG.afterUserReload([80, 90, 95])) { wrong.append("content guard: Reload of the user is not held against the count") }
 // Check on the iPhone, M1: the answer "under 18" outlives a new installation, nothing else does.
-if !FreshInstallRule.survives(account: "parked-key:lu-age-declaration", value: "minor") { wrong.append("fresh install: the answer under 18 is cleared") }
-for (account, value) in [("parked-key:lu-age-declaration", "adult"), ("parked-key:lu-age-declaration", nil), ("parked-key:lu-age-declaration", ""),
-                         ("parked-key:lu-age-declaration", "Minor"), ("lu-cloud-session", "minor"), ("parked-key:openai", "minor"), ("", "minor")] as [(String, String?)] {
+if !FreshInstallRule.survives(account: "parked-key:pny-age-declaration", value: "minor") { wrong.append("fresh install: the answer under 18 is cleared") }
+for (account, value) in [("parked-key:pny-age-declaration", "adult"), ("parked-key:pny-age-declaration", nil), ("parked-key:pny-age-declaration", ""),
+                         ("parked-key:pny-age-declaration", "Minor"), ("pny-cloud-session", "minor"), ("parked-key:openai", "minor"), ("", "minor")] as [(String, String?)] {
   if FreshInstallRule.survives(account: account, value: value) { wrong.append("fresh install: \(account) with \(value ?? "nil") is kept") }
 }
 // "Sign in with Apple" without the screen (AppleSignInRule.swift, round 15).
@@ -245,25 +245,25 @@ for bad in ["", "0", "-1", "1.5", "12a", " 12", "18446744073709551616", "0000000
 for sentence in [IR.text(.notAllowed), IR.text(.productUnavailable), IR.text(.network), IR.text(.storefront), IR.text(.unverified), IR.text(.other), IR.busy, IR.badRequest, IR.noAccount] {
   // A sentence a person reads: a capital letter, a full stop, no dash, no code, no word of the framework, no other place to buy.
   if sentence.first?.isUppercase != true || !sentence.hasSuffix(".") || sentence.contains("\u{2014}") || sentence.contains("\u{2013}") || sentence.count > 220
-    || sentence.range(of: "[0-9]{2}|StoreKit|SKError|error|website|lu-labs|http", options: [.regularExpression, .caseInsensitive]) != nil { wrong.append("iap: not a sentence for a person: \(sentence)") }
+    || sentence.range(of: "[0-9]{2}|StoreKit|SKError|error|website|pny-labs|http", options: [.regularExpression, .caseInsensitive]) != nil { wrong.append("iap: not a sentence for a person: \(sentence)") }
 }
 // Sign in with Google or GitHub in the sheet of the system (WebAuthRule.swift, round 22, N5).
 typealias WA = WebAuthRule
 if WA.ephemeral { wrong.append("web auth: the sheet must share the sign-in of Safari, not start empty") }
 if WA.page("https://auth.example.org/authorize?provider=google")?.absoluteString != "https://auth.example.org/authorize?provider=google" { wrong.append("web auth: a secure page is refused") }
 if WA.page("  https://a.b/c  ")?.host != "a.b" { wrong.append("web auth: spaces around the page") }
-for bad in ["", " ", "http://a.b/c", "lu://oauth/callback", "mailto:hi@example.com", "file:///etc/passwd", "https://", "javascript:alert(1)", "https://" + String(repeating: "a", count: 4100)] {
+for bad in ["", " ", "http://a.b/c", "pny://oauth/callback", "mailto:hi@example.com", "file:///etc/passwd", "https://", "javascript:alert(1)", "https://" + String(repeating: "a", count: 4100)] {
   if WA.page(bad) != nil { wrong.append("web auth: took the page \(bad.prefix(40).debugDescription)") }
 }
-if WA.scheme("lu") != "lu" || WA.scheme(" LU ") != "lu" || WA.scheme("com.example.app") != "com.example.app" || WA.scheme("a+b-c.d1") != "a+b-c.d1" { wrong.append("web auth: a scheme of the app is refused") }
-for bad in ["", " ", "http", "https", "HTTPS", "file", "javascript", "data", "mailto", "tel", "tauri", "about", "1lu", "lu:", "lu://", "l u", "l\u{e4}", "a/b", String(repeating: "x", count: 33)] {
+if WA.scheme("pny") != "pny" || WA.scheme(" PNY ") != "pny" || WA.scheme("com.example.app") != "com.example.app" || WA.scheme("a+b-c.d1") != "a+b-c.d1" { wrong.append("web auth: a scheme of the app is refused") }
+for bad in ["", " ", "http", "https", "HTTPS", "file", "javascript", "data", "mailto", "tel", "tauri", "about", "1lu", "pny:", "pny://", "l u", "l\u{e4}", "a/b", String(repeating: "x", count: 33)] {
   if WA.scheme(bad) != nil { wrong.append("web auth: took the scheme \(bad.debugDescription)") }
 }
-if !WA.isCallback(URL(string: "lu://oauth/callback?code=abc"), scheme: "lu") || !WA.isCallback(URL(string: "LU://oauth/callback?code=abc"), scheme: "lu") { wrong.append("web auth: the link of the app is not taken") }
+if !WA.isCallback(URL(string: "pny://oauth/callback?code=abc"), scheme: "pny") || !WA.isCallback(URL(string: "PNY://oauth/callback?code=abc"), scheme: "pny") { wrong.append("web auth: the link of the app is not taken") }
 for other in ["https://auth.example.org/authorize", "lux://oauth/callback?code=abc", "oauth/callback?code=abc"] {
-  if WA.isCallback(URL(string: other), scheme: "lu") { wrong.append("web auth: took \(other) for the link of the app") }
+  if WA.isCallback(URL(string: other), scheme: "pny") { wrong.append("web auth: took \(other) for the link of the app") }
 }
-if WA.isCallback(nil, scheme: "lu") { wrong.append("web auth: no link is not the link of the app") }
+if WA.isCallback(nil, scheme: "pny") { wrong.append("web auth: no link is not the link of the app") }
 // Closing the sheet is no error. Everything else ends in one English sentence.
 if WA.errorDomain != ASWebAuthenticationSessionErrorDomain { wrong.append("web auth: the error domain is \(ASWebAuthenticationSessionErrorDomain)") }
 if ASWebAuthenticationSessionError.canceledLogin.rawValue != 1 || ASWebAuthenticationSessionError.presentationContextNotProvided.rawValue != 2
@@ -285,8 +285,8 @@ if DP.taken(["a", "b", "c", "d"], limit: 3) != ["a", "b", "c"] || DP.taken(["a"]
 if DP.displayName("notes.txt") != "notes.txt" || DP.displayName("  Bericht 2026.pdf ") != "Bericht 2026.pdf" { wrong.append("document pick: the name of the user") }
 for empty in ["", " ", ".", ".."] { if DP.displayName(empty) != "file" { wrong.append("document pick: \(empty.debugDescription) is not a name") } }
 if DP.displayName("a/b.txt").contains("/") { wrong.append("document pick: a name is never a path") }
-if DP.target(dir: "/tmp/lu-native-tmp", folder: "abc", pathExtension: "PDF") != "/tmp/lu-native-tmp/abc/file.pdf" { wrong.append("document pick: where a file lands") }
-if DP.target(dir: "/tmp/lu-native-tmp/", folder: "abc", pathExtension: "") != "/tmp/lu-native-tmp/abc/file" { wrong.append("document pick: a file without an extension") }
+if DP.target(dir: "/tmp/pny-native-tmp", folder: "abc", pathExtension: "PDF") != "/tmp/pny-native-tmp/abc/file.pdf" { wrong.append("document pick: where a file lands") }
+if DP.target(dir: "/tmp/pny-native-tmp/", folder: "abc", pathExtension: "") != "/tmp/pny-native-tmp/abc/file" { wrong.append("document pick: a file without an extension") }
 // The extension of the user never leads out of the folder: anything but letters and digits is dropped.
 for ext in ["../x", "a/b", "t x", "\u{e4}", String(repeating: "a", count: 17)] {
   if DP.target(dir: "/tmp/t", folder: "abc", pathExtension: ext) != "/tmp/t/abc/file" { wrong.append("document pick: took the extension \(ext.debugDescription)") }
@@ -307,9 +307,9 @@ do {
   if old.path != "/var/mobile/Containers/Data/Application/0000/Documents/lu-native.log" || !NativeLogRule.userVisible(old.path) { wrong.append("native log: the old place is Documents") }
   if NativeLogRule.userVisible("/x/Library/Application Support/models") || !NativeLogRule.userVisible("/x/Documents/models/a.gguf") { wrong.append("native log: what the Files app shows") }
 }
-// Notices of the computer open only LU itself (RemoteNoteRule.swift, A17).
-if !RemoteNoteRule.linkAllowed(nil) || !RemoteNoteRule.linkAllowed("lu://remote/notice?chat=chat_1") { wrong.append("remote notice: a link of LU was refused") }
-if RemoteNoteRule.linkAllowed("https://example.com") || RemoteNoteRule.linkAllowed("lu://oauth/callback?code=x") || RemoteNoteRule.linkAllowed("lu://remote/notice?" + String(repeating: "x", count: 300)) { wrong.append("remote notice: a foreign or long link was taken") }
+// Notices of the computer open only PNY itself (RemoteNoteRule.swift, A17).
+if !RemoteNoteRule.linkAllowed(nil) || !RemoteNoteRule.linkAllowed("pny://remote/notice?chat=chat_1") { wrong.append("remote notice: a link of PNY was refused") }
+if RemoteNoteRule.linkAllowed("https://example.com") || RemoteNoteRule.linkAllowed("pny://oauth/callback?code=x") || RemoteNoteRule.linkAllowed("pny://remote/notice?" + String(repeating: "x", count: 300)) { wrong.append("remote notice: a foreign or long link was taken") }
 if wrong.isEmpty {
   print("ok, \(rows) rows")
 } else {
@@ -425,7 +425,7 @@ awk '/static func copy\(/{c=1} c&&/BackupRule.exclude\(target.path\)/&&!e{e=NR} 
 awk '/static func copy\(/{c=1} c&&/ImportCancel.begin\(\)/{bad=1} END{exit bad}' "$IMPORT" \
   || { echo "FALSCH: copy setzt den Abbruch zurueck, ein Abbruch vor Kopierbeginn ginge verloren"; exit 1; }
 WACHE="$PLUGIN/ios/Sources/ContentGuard.swift"
-pruefe "$PLUGIN/ios/Sources/LuNativePlugin.swift" 'ContentGuard.shared.watch(webview)' "LuNativePlugin.swift haengt die Wache ueber die Seite nicht ein"
+pruefe "$PLUGIN/ios/Sources/LuNativePlugin.swift" 'ContentGuard.shared.watch(webview)' "PnyNativePlugin.swift haengt die Wache ueber die Seite nicht ein"
 pruefe "$WACHE" 'proxy.adopt(webview)' "ContentGuard.swift stellt sich nicht vor wrys Delegate"
 pruefe "$WACHE" 'ContentGuardRule.whenGone' "ContentGuard.swift fragt die Regel nicht, wann neu geladen wird"
 pruefe "$WACHE" 'ContentGuardRule.afterProbe' "ContentGuard.swift fragt die Regel nicht nach der Antwort der Seite"
@@ -444,7 +444,7 @@ awk '/static func clearIfFreshInstall/{c=1} c&&/rawGet\(FreshInstallRule.ageAcco
 # "Sign in with Apple" (Runde 15): AppleSignIn.swift haengt an AuthenticationServices, UIKit und Tauri.
 # Geprueft wird, dass es die Regel fragt und nichts davon selbst entscheidet.
 APPLE="$PLUGIN/ios/Sources/AppleSignIn.swift"
-pruefe "$PLUGIN/ios/Sources/LuNativePlugin.swift" 'AppleSignIn.start(invoke, root: manager.viewController)' "LuNativePlugin.swift ruft die Anmeldung mit Apple nicht"
+pruefe "$PLUGIN/ios/Sources/LuNativePlugin.swift" 'AppleSignIn.start(invoke, root: manager.viewController)' "PnyNativePlugin.swift ruft die Anmeldung mit Apple nicht"
 pruefe "$APPLE" 'request.nonce = AppleSignInRule.hashedNonce(args.nonce)' "AppleSignIn.swift gibt Apple nicht den Hash der Nonce"
 pruefe "$APPLE" 'AppleSignInRule.acceptable(args.nonce)' "AppleSignIn.swift prueft die Nonce der Seite nicht"
 pruefe "$APPLE" 'request.requestedScopes = \[.email\]' "AppleSignIn.swift fragt nicht genau nach der E-Mail"
@@ -457,7 +457,7 @@ if grep -q 'UserDefaults\|Secrets\.\|SecItem' "$APPLE"; then echo "FALSCH: Apple
 KAUF="$PLUGIN/ios/Sources/Iap.swift"
 STECKER="$PLUGIN/ios/Sources/LuNativePlugin.swift"
 for befehl in products purchase unfinished finish; do
-  pruefe "$STECKER" "iap().$befehl(invoke)" "LuNativePlugin.swift ruft Iap.$befehl nicht"
+  pruefe "$STECKER" "iap().$befehl(invoke)" "PnyNativePlugin.swift ruft Iap.$befehl nicht"
 done
 pruefe "$KAUF" 'IapRule.productIds(args.ids)' "Iap.swift prueft die Produktkennungen der Seite nicht"
 pruefe "$KAUF" 'IapRule.accountToken(args.accountToken)' "Iap.swift prueft die Kennung des Kontos nicht"
@@ -481,12 +481,12 @@ if ! awk '/func finish\(_ invoke/{c=1} c' "$KAUF" | grep -q 'transaction.id == w
 # Kein eigener Preis: nur der fertige Text des Stores. Nichts wird aufbewahrt.
 if grep -q '\.price\b\|priceFormatStyle\|UserDefaults\|Secrets\.\|SecItem' "$KAUF"; then echo "FALSCH: Iap.swift rechnet mit einem Preis oder bewahrt etwas auf"; exit 1; fi
 # Nichts fragt den Store, bevor die Seite einen der vier Befehle ruft: der Start des Plugins fasst Iap nicht an.
-if awk '/override init\(\)/{c=1} /public override func load\(/{c=0} c' "$STECKER" | grep -q 'Iap\|iap()'; then echo "FALSCH: LuNativePlugin.swift fasst den Kauf schon beim Start an"; exit 1; fi
+if awk '/override init\(\)/{c=1} /public override func load\(/{c=0} c' "$STECKER" | grep -q 'Iap\|iap()'; then echo "FALSCH: PnyNativePlugin.swift fasst den Kauf schon beim Start an"; exit 1; fi
 if [ "$(grep -c 'listen()' "$KAUF")" != "4" ]; then echo "FALSCH: der Lauscher in Iap.swift startet nicht genau mit den drei Befehlen products, purchase und unfinished"; exit 1; fi
 # Anmeldung mit Google und GitHub im Blatt des Systems (Runde 22, N5): WebAuth.swift haengt an
 # AuthenticationServices, UIKit und Tauri. Geprueft wird, dass es die Regel fragt und nichts selbst entscheidet.
 BLATT="$PLUGIN/ios/Sources/WebAuth.swift"
-pruefe "$STECKER" 'WebAuth.start(invoke, root: manager.viewController)' "LuNativePlugin.swift ruft das Anmeldeblatt nicht"
+pruefe "$STECKER" 'WebAuth.start(invoke, root: manager.viewController)' "PnyNativePlugin.swift ruft das Anmeldeblatt nicht"
 pruefe "$BLATT" 'WebAuthRule.page(args.url)' "WebAuth.swift prueft die Seite nicht"
 pruefe "$BLATT" 'WebAuthRule.scheme(args.callbackScheme)' "WebAuth.swift prueft das Schema der Rueckkehr nicht"
 pruefe "$BLATT" 'ASWebAuthenticationSession(url: page, callbackURLScheme: scheme)' "WebAuth.swift oeffnet nicht das Anmeldeblatt des Systems"
@@ -500,7 +500,7 @@ if grep -q 'UserDefaults\|Secrets\.\|SecItem\|NSLog\|print(\|os_log\|Logger' "$B
 if grep -q 'UIApplication.shared.open' "$BLATT"; then echo "FALSCH: WebAuth.swift verlaesst die App, das Blatt bleibt in der App"; exit 1; fi
 # "File" oeffnet die Dateien-App selbst (Runde 22, N2): DocumentPick.swift haengt an UIKit und Tauri.
 WAEHLER="$PLUGIN/ios/Sources/DocumentPick.swift"
-pruefe "$STECKER" 'DocumentPick.pick(invoke, root: manager.viewController)' "LuNativePlugin.swift ruft den Dateiwaehler nicht"
+pruefe "$STECKER" 'DocumentPick.pick(invoke, root: manager.viewController)' "PnyNativePlugin.swift ruft den Dateiwaehler nicht"
 pruefe "$WAEHLER" 'UIDocumentPickerViewController(forOpeningContentTypes: \[.item\], asCopy: true)' "DocumentPick.swift oeffnet nicht den Dateiwaehler des Systems fuer alle Dateien als Kopie"
 pruefe "$WAEHLER" 'DocumentPickRule.limit(args.maxFiles)' "DocumentPick.swift fragt die Regel nicht, wie viele Dateien kommen"
 pruefe "$WAEHLER" 'DocumentPickRule.taken(urls, limit: limit)' "DocumentPick.swift nimmt mehr Dateien als erlaubt"
@@ -508,10 +508,10 @@ pruefe "$WAEHLER" 'DocumentPickRule.target(dir: dir, folder: UUID().uuidString.l
 pruefe "$WAEHLER" 'DocumentPickRule.displayName(url.lastPathComponent)' "DocumentPick.swift gibt den Namen nicht ueber die Regel weiter"
 if grep -q 'PHPicker\|UIImagePickerController\|\.image\b\|\.movie\b' "$WAEHLER"; then echo "FALSCH: DocumentPick.swift fasst die Fotomediathek an, es ist der Waehler fuer Dateien"; exit 1; fi
 # Das Log der nativen Schicht liegt nicht im Ordner, den die Dateien-App zeigt (Runde 22, N6).
-pruefe "$STECKER" 'NativeLogRule.file(caches: manager.urls(for: .cachesDirectory, in: .userDomainMask)\[0\])' "LuNativePlugin.swift schreibt sein Log nicht in den Cache-Ordner"
-pruefe "$STECKER" 'NativeLogRule.oldFile(documents: visible)' "LuNativePlugin.swift raeumt das alte Log im sichtbaren Ordner nicht weg"
-if grep -n 'documentDirectory' "$STECKER" | grep -v 'if let visible = manager.urls(for: .documentDirectory' | grep -q .; then echo "FALSCH: LuNativePlugin.swift schreibt in den Dokumente-Ordner, den die Dateien-App zeigt"; exit 1; fi
-if grep -q 'appendingPathComponent("lu-native.log")' "$STECKER"; then echo "FALSCH: der Ort des Logs gehoert in NativeLogRule.swift"; exit 1; fi
+pruefe "$STECKER" 'NativeLogRule.file(caches: manager.urls(for: .cachesDirectory, in: .userDomainMask)\[0\])' "PnyNativePlugin.swift schreibt sein Log nicht in den Cache-Ordner"
+pruefe "$STECKER" 'NativeLogRule.oldFile(documents: visible)' "PnyNativePlugin.swift raeumt das alte Log im sichtbaren Ordner nicht weg"
+if grep -n 'documentDirectory' "$STECKER" | grep -v 'if let visible = manager.urls(for: .documentDirectory' | grep -q .; then echo "FALSCH: PnyNativePlugin.swift schreibt in den Dokumente-Ordner, den die Dateien-App zeigt"; exit 1; fi
+if grep -q 'appendingPathComponent("pny-native.log")' "$STECKER"; then echo "FALSCH: der Ort des Logs gehoert in NativeLogRule.swift"; exit 1; fi
 if grep -q 'isExcludedFromBackup' "$IMPORT" "$LADEN"; then echo "FALSCH: der Ausschluss gehoert in ImportRule.swift, nicht daneben"; exit 1; fi
 echo "ok"
 
@@ -520,7 +520,7 @@ if [ "${1:-}" = "kotlin" ]; then
   export JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home}"
   export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
   ERGEBNISSE="$PLUGIN/android/build/test-results/testDebugUnitTest"
-  (cd "$WURZEL/src-tauri/gen/android" && ./gradlew --quiet :tauri-plugin-lu-native:testDebugUnitTest)
+  (cd "$WURZEL/src-tauri/gen/android" && ./gradlew --quiet :tauri-plugin-pny-native:testDebugUnitTest)
   # Zaehlen, was wirklich lief: ein gruenes Gradle ohne Tests waere kein Beleg.
   ANZAHL=$(grep -ho 'tests="[0-9]*"' "$ERGEBNISSE"/*.xml | tr -dc '0-9\n' | paste -sd+ - | bc)
   FEHLER=$(grep -ho 'failures="[0-9]*"\|errors="[0-9]*"' "$ERGEBNISSE"/*.xml | tr -dc '0-9\n' | paste -sd+ - | bc)

@@ -7,7 +7,7 @@ export interface EmptyStateProps extends Testable {
   title: string
   /** One sentence. */
   children?: ReactNode
-  /** An icon, or leave it out for the LU monogram. */
+  /** An icon, or leave it out for the PNY monogram. */
   icon?: IconType
   /** Up to two buttons. */
   actions?: ReactNode

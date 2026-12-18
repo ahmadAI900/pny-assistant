@@ -226,7 +226,7 @@ struct RemoteState {
     openai_key: String,
     comfy_port: u16,
     /// Configurable ComfyUI host — mirrors AppState.comfy_host so the mobile
-    /// proxy forwards to the right machine when the user pointed LU at a
+    /// proxy forwards to the right machine when the user pointed PNY at a
     /// remote ComfyUI instance.
     comfy_host: String,
     permissions: Arc<TokioMutex<RemotePermissions>>,
@@ -411,7 +411,7 @@ async fn memory_revocation_middleware(
             && path != "/remote-api/sealed");
     if protected && revoked.is_cancelled() {
         return (StatusCode::CONFLICT,
-            [("x-lu-remote-memory-revoked", "1")],
+            [("x-pny-remote-memory-revoked", "1")],
             "Remote memory context was revoked. Restart Remote Access and reconnect before sending another request.")
             .into_response();
     }
@@ -476,7 +476,7 @@ async fn auth_middleware(
         .unwrap_or("");
 
     let cookie_token = cookie_header.split(';')
-        .find_map(|c| c.trim().strip_prefix("lu-remote-token="))
+        .find_map(|c| c.trim().strip_prefix("pny-remote-token="))
         .unwrap_or("");
 
     let query_token = req.uri().query().unwrap_or("").split('&')
@@ -540,13 +540,13 @@ async fn auth_middleware(
             let mut response = next.run(req).await;
             if let Some(fresh) = refreshed {
                 let cookie = format!(
-                    "lu-remote-token={}; Path=/; Max-Age={}; SameSite=Strict",
+                    "pny-remote-token={}; Path=/; Max-Age={}; SameSite=Strict",
                     fresh, JWT_TTL_SECS
                 );
                 // Defensive parses — a malformed value must not panic
                 // (the process runs with panic = "abort").
                 if let Ok(hv) = fresh.parse() {
-                    response.headers_mut().insert("x-lu-refreshed-token", hv);
+                    response.headers_mut().insert("x-pny-refreshed-token", hv);
                 }
                 if let Ok(cv) = cookie.parse() {
                     response.headers_mut().append(header::SET_COOKIE, cv);
@@ -723,7 +723,7 @@ async fn handle_auth(
             // browser keeps sending a stale cookie for up to 30 days while
             // the JWT inside expired hours ago.
             let cookie = format!(
-                "lu-remote-token={}; Path=/; Max-Age={}; SameSite=Strict",
+                "pny-remote-token={}; Path=/; Max-Age={}; SameSite=Strict",
                 token, JWT_TTL_SECS
             );
             let mut response = Json(AuthResponse { token }).into_response();
@@ -850,7 +850,7 @@ fn status_features(sealed_available: bool, caller: Option<&SealedCaller>, create
 /// ([`status_features`]).
 fn status_full_body(devices: &[ConnectedDevice], hostname: &str, features: &[String]) -> serde_json::Value {
     serde_json::json!({
-        "app": "LU",
+        "app": "PNY",
         "version": crate::app_identity::APP_VERSION,
         "connected_devices": devices.len(),
         "auth_required": true,
@@ -863,7 +863,7 @@ fn status_full_body(devices: &[ConnectedDevice], hostname: &str, features: &[Str
 /// handshake answer, LAN status). Never empty.
 pub(crate) fn desktop_display_name() -> String {
     let name = presentable_host_name(&machine_name());
-    if name.is_empty() { "LU desktop".to_string() } else { name }
+    if name.is_empty() { "PNY desktop".to_string() } else { name }
 }
 
 /// The name the system gives this computer, empty when it has none.
@@ -888,7 +888,7 @@ mod status_full_tests {
     #[test]
     fn the_authenticated_status_keeps_its_old_fields_and_adds_the_machine_name() {
         let body = status_full_body(&[], "Davids-MacBook.local", &status_features(false, None, false));
-        assert_eq!(body["app"], "LU");
+        assert_eq!(body["app"], "PNY");
         assert_eq!(body["version"], crate::app_identity::APP_VERSION);
         assert_eq!(body["connected_devices"], 0);
         assert_eq!(body["auth_required"], true);
@@ -1128,7 +1128,7 @@ async fn handle_agent_tool(
         } else {
             crate::commands::remote_create::Kind::Image
         };
-        // Over the sealed channel the call may be deferred (202 x-lu-pending)
+        // Over the sealed channel the call may be deferred (202 x-pny-pending)
         // and given up by the phone: then its job ends with it. Over the
         // plain LAN route a dropped request leaves the job running as before.
         let out = crate::commands::remote_create::run_for_agent(
@@ -1373,7 +1373,7 @@ fn graceful_error(msg: &str) -> Response {
 /// and the server ignores a permissions write from a paired device.
 fn graceful_perm_error(tool: &str, permission: &str) -> Response {
     let msg = format!(
-        "Tool `{}` is gated behind the `{}` permission. Turn it on in the LU desktop app under Settings, Voice & Remote, Remote Access, Permissions. The phone can show this setting but not change it.",
+        "Tool `{}` is gated behind the `{}` permission. Turn it on in the PNY desktop app under Settings, Voice & Remote, Remote Access, Permissions. The phone can show this setting but not change it.",
         tool, permission
     );
     eprintln!("[Remote agent] tool `{}` blocked: missing permission `{}`", tool, permission);
@@ -1398,8 +1398,8 @@ struct ChatEventPayload {
     content: String,
     #[serde(default)]
     model: String,
-    /// "lu" | "codex" — mobile tells the desktop which section this message
-    /// belongs to. Missing / unknown values default to "lu" on the desktop.
+    /// "pny" | "codex" — mobile tells the desktop which section this message
+    /// belongs to. Missing / unknown values default to "pny" on the desktop.
     #[serde(default)]
     mode: String,
     /// Stable per-chat id assigned by mobile. Desktop groups mobile-side
@@ -1675,9 +1675,9 @@ static ENGINE_WAKE_SENT: std::sync::atomic::AtomicU64 = std::sync::atomic::Atomi
 const ENGINE_WAKE_EVERY_SECS: u64 = 10;
 
 /// Pure: a refused connection to the LU Engine's own port on this computer,
-/// which LU unloads for a render or after a while (offload_local_models). Not
+/// which PNY unloads for a render or after a while (offload_local_models). Not
 /// another server, not a timeout of a running engine.
-fn is_lu_engine_asleep(base: &str, connect_failed: bool) -> bool {
+fn is_pny_engine_asleep(base: &str, connect_failed: bool) -> bool {
     if !connect_failed {
         return false;
     }
@@ -1707,7 +1707,7 @@ fn engine_loading() -> Response {
 /// decides not to while a render runs or the engine is switched off. The
 /// phone gets "loading" at once: a load takes longer than its request may.
 async fn engine_asleep(state: &RemoteState, base: &str, e: &reqwest::Error) -> Option<Response> {
-    if !is_lu_engine_asleep(base, e.is_connect()) {
+    if !is_pny_engine_asleep(base, e.is_connect()) {
         return None;
     }
     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
@@ -1728,13 +1728,13 @@ mod engine_wake_tests {
     use super::*;
 
     #[test]
-    fn only_a_refused_lu_engine_port_on_this_computer_counts_as_asleep() {
-        assert!(is_lu_engine_asleep("http://127.0.0.1:8127/v1", true));
-        assert!(is_lu_engine_asleep("http://localhost:8130/v1/", true), "the engine may take a later port (GH #118)");
-        assert!(!is_lu_engine_asleep("http://127.0.0.1:8127/v1", false), "a running engine that is slow is not asleep");
-        assert!(!is_lu_engine_asleep("http://127.0.0.1:1234/v1", true), "LM Studio and others are not ours to start");
-        assert!(!is_lu_engine_asleep("http://192.168.1.50:8127/v1", true), "an engine on another machine is not ours");
-        assert!(!is_lu_engine_asleep("http://127.0.0.1:8128/v1", true), "the embeddings server is not the chat engine");
+    fn only_a_refused_pny_engine_port_on_this_computer_counts_as_asleep() {
+        assert!(is_pny_engine_asleep("http://127.0.0.1:8127/v1", true));
+        assert!(is_pny_engine_asleep("http://localhost:8130/v1/", true), "the engine may take a later port (GH #118)");
+        assert!(!is_pny_engine_asleep("http://127.0.0.1:8127/v1", false), "a running engine that is slow is not asleep");
+        assert!(!is_pny_engine_asleep("http://127.0.0.1:1234/v1", true), "LM Studio and others are not ours to start");
+        assert!(!is_pny_engine_asleep("http://192.168.1.50:8127/v1", true), "an engine on another machine is not ours");
+        assert!(!is_pny_engine_asleep("http://127.0.0.1:8128/v1", true), "the embeddings server is not the chat engine");
     }
 
     #[test]
@@ -2376,8 +2376,8 @@ mod openai_bridge_tests {
 //
 // #[ignore]d so CI (which runs no inference server) stays green. Run locally:
 //   cargo test --manifest-path src-tauri/Cargo.toml openai_bridge_live -- --ignored --nocapture
-//   LU_OPENAI_LIVE_BASE=http://127.0.0.1:1234/v1  (LM Studio)
-//   LU_OPENAI_LIVE_BASE=http://127.0.0.1:8000/api/v1  (Lemonade)
+//   PNY_OPENAI_LIVE_BASE=http://127.0.0.1:1234/v1  (LM Studio)
+//   PNY_OPENAI_LIVE_BASE=http://127.0.0.1:8000/api/v1  (Lemonade)
 //
 // Run 2026-07-26 against LM Studio 127.0.0.1:1234/v1 with 6 models loaded:
 // tags ok (6 models, ids with '@' survive), chat non-stream ok, stream ndjson ok.
@@ -2393,7 +2393,7 @@ mod openai_bridge_live_tests {
     fn openai_bridge_live_against_openai_compatible_server() {
         let rt = tokio::runtime::Runtime::new().unwrap();
         rt.block_on(async {
-            let base_owned = std::env::var("LU_OPENAI_LIVE_BASE")
+            let base_owned = std::env::var("PNY_OPENAI_LIVE_BASE")
                 .unwrap_or_else(|_| "http://127.0.0.1:11434/v1".to_string());
             let base = base_owned.as_str();
             println!("LIVE base = {}", base);
@@ -2407,7 +2407,7 @@ mod openai_bridge_live_tests {
                 .get(format!("{}/models", base))
                 .send()
                 .await
-                .expect("/v1/models reachable — is the server in LU_OPENAI_LIVE_BASE running?")
+                .expect("/v1/models reachable — is the server in PNY_OPENAI_LIVE_BASE running?")
                 .json()
                 .await
                 .unwrap();
@@ -2470,14 +2470,14 @@ mod openai_bridge_live_tests {
 
     /// Inkling 2 Mini from a phone: what the phone sends, through the real
     /// translation, against a llama-server that has the model loaded.
-    ///   LU_OPENAI_LIVE_BASE=http://127.0.0.1:18153/v1 cargo test inkling_through_remote -- --ignored
+    ///   PNY_OPENAI_LIVE_BASE=http://127.0.0.1:18153/v1 cargo test inkling_through_remote -- --ignored
     #[test]
     #[ignore]
     fn inkling_through_remote_lists_thinks_calls_tools_and_sees() {
         const RED_PNG: &str = "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAKklEQVR42mN4ICBAU8QwasGoBaMWjFowasGoBaMWjFowasGoBaMWDBULALgcAD3G45K4AAAAAElFTkSuQmCC";
         let rt = tokio::runtime::Runtime::new().unwrap();
         rt.block_on(async {
-            let base = std::env::var("LU_OPENAI_LIVE_BASE").expect("LU_OPENAI_LIVE_BASE");
+            let base = std::env::var("PNY_OPENAI_LIVE_BASE").expect("PNY_OPENAI_LIVE_BASE");
             let client = reqwest::Client::builder()
                 .timeout(std::time::Duration::from_secs(300))
                 .build()
@@ -2753,7 +2753,7 @@ mod page_title_tests {
 struct QrResponse {
     qr_png_base64: String,
     url: String,
-    /// The tunnel runs: over the internet only the LU app gets through, the
+    /// The tunnel runs: over the internet only the PNY app gets through, the
     /// browser QR still points at the home network (#232).
     #[serde(rename = "internetAppOnly")]
     internet_app_only: bool,
@@ -2762,7 +2762,7 @@ struct QrResponse {
 /// The address the browser QR names. Always the LAN page: the tunnel
 /// listener has no `/mobile` (E3), so `<tunnel>/mobile` would only ever
 /// show the notice page (#232). The second value says whether the tunnel
-/// runs, so the panel can say that the internet needs the LU app.
+/// runs, so the panel can say that the internet needs the PNY app.
 fn browser_qr_target(lan_ip: &str, port: u16, tunnel_active: bool) -> (String, bool) {
     (format!("http://{}:{}/mobile", lan_ip, port), tunnel_active)
 }
@@ -3340,14 +3340,14 @@ pub fn shutdown_tunnel(remote: &std::sync::Mutex<RemoteServer>) {
 /// user has to allow it once via an elevated prompt / manually) — but it
 /// auto-fixes per-machine / admin-run installs. Without ANY rule, Windows drops
 /// inbound on the port and the phone can't connect even though the QR points at
-/// the correct LAN IP (2026-06-15: no rule existed and LU never made one,
+/// the correct LAN IP (2026-06-15: no rule existed and PNY never made one,
 /// so LAN access silently failed while the IP/QR were correct).
 #[cfg(target_os = "windows")]
 fn ensure_lan_firewall_rule(port: u16) {
-    let name = format!("LU Remote {}", port);
+    let name = format!("PNY Remote {}", port);
     // One-release legacy sweep: <=2.5.6 created the rule under the old brand
     // name and no uninstall path removes it, so clear it here best-effort.
-    let legacy = format!("Locally Uncensored Remote {}", port);
+    let legacy = format!("PNY Assistant Remote {}", port);
     let mut delete_legacy = crate::process_util::foreign_system_command("netsh");
     delete_legacy.args(["advfirewall", "firewall", "delete", "rule", &format!("name={}", legacy)]);
     crate::process_util::suppress_window(&mut delete_legacy);
@@ -3505,7 +3505,7 @@ pub async fn start_remote_server(
     start_remote_server_inner(app, state, model, system_prompt, backend, &operation).await
 }
 
-/// The key the phone's OpenAI-compatible backend is reached with: the LU
+/// The key the phone's OpenAI-compatible backend is reached with: the PNY
 /// Engine's own key when the base is one of its ports on this machine, the
 /// key the desktop sent otherwise.
 fn remote_backend_key(base: &str, sent: String, engine_ports: &[u16]) -> String {
@@ -3583,7 +3583,7 @@ async fn start_remote_server_inner(
     create_hub.set_enabled(create_on, crate::commands::remote_create::now_secs());
 
     // A new JWT secret. The secret is 32 bytes from a CSPRNG (256-bit); the
-    // old `lu-<timestamp>-<u64>` form had a guessable prefix and only ~64
+    // old `pny-<timestamp>-<u64>` form had a guessable prefix and only ~64
     // bits of entropy. No code yet: it comes with the QR or Dispatch panel
     // (`remote_pairing_window`), so an unattended start offers none.
     let jwt_secret_str = {
@@ -3669,7 +3669,7 @@ async fn start_remote_server_inner(
     //
     // Robust bind: a zombie socket left over from a previous hard-killed Tauri
     // process must not block subsequent Dispatch clicks — without that, a
-    // single crash of `locally-uncensored.exe` left port 11435 unbindable for
+    // single crash of `pny-assistant.exe` left port 11435 unbindable for
     // ~4 minutes and every new Dispatch failed with "Server stopped". The flag
     // that buys it differs per OS and one of the two is a hijack primitive;
     // `build_reusable_listener` documents which is which.
@@ -4033,7 +4033,7 @@ pub async fn remote_qr_code(
     }
 
     // The browser QR always names the LAN page, also while the tunnel runs:
-    // over the internet only the LU app gets through (#232, E3).
+    // over the internet only the PNY app gets through (#232, E3).
     let tunnel_active = tunnel_url_arc.lock().await.is_some();
     let lan_ip = super::lan_address::lan_address();
     let (url, internet_app_only) = browser_qr_target(&lan_ip, port, tunnel_active);
@@ -4675,7 +4675,7 @@ const TUNNEL_NOTICE_HTML: &str = r#"<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>LU Remote</title>
+<title>PNY Remote</title>
 <style>
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#111;color:#e5e5e5;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 main{max-width:30rem;padding:24px}
@@ -4686,8 +4686,8 @@ p{margin:0 0 12px;color:#bdbdbd}
 </head>
 <body>
 <main>
-<h1>This address works only with the LU app</h1>
-<p>Open the LU app on your phone and scan the pairing QR code in the Remote panel on your computer.</p>
+<h1>This address works only with the PNY app</h1>
+<p>Open the PNY app on your phone and scan the pairing QR code in the Remote panel on your computer.</p>
 <p>In a browser, Remote works only on your home Wi-Fi.</p>
 </main>
 </body>
@@ -4747,7 +4747,7 @@ fn qr_png_base64(text: &str) -> Result<String, String> {
     Ok(base64::Engine::encode(&base64::engine::general_purpose::STANDARD, &png_bytes))
 }
 
-/// QR v2 for the LU app: desktop id, key, a fresh ticket (5 minutes, once),
+/// QR v2 for the PNY app: desktop id, key, a fresh ticket (5 minutes, once),
 /// the LAN address and, while the tunnel runs, the tunnel address. Only the
 /// picture leaves this command; the link with the ticket in it does not.
 #[tauri::command]
@@ -4858,7 +4858,7 @@ fn build_router(state: RemoteState) -> Router {
     // There is no image route. There used to be exactly one, serving a
     // 512x512 brand raster out of `public/`, and the mobile page pulled it in
     // four times. Both callers went away — `0b9c0f66` moved the desktop to
-    // `public/LU-monogram.svg`, `b133160b` moved the phone to an inline
+    // `public/PNY-monogram.svg`, `b133160b` moved the phone to an inline
     // <symbol>/<use> carrying the same path data — so the route, its handler
     // and the file went with them. The page needs no binary asset at all now;
     // that is why serving one page is enough.
@@ -5202,8 +5202,8 @@ mod memory_revocation_tests {
                 let result = tokio::time::timeout(std::time::Duration::from_secs(45), async {
                     let script = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../e2e/native-mobile-proof.mjs");
                     let mut child = tokio::process::Command::new("node").arg(script)
-                        .env("LU_REMOTE_PROOF_URL", &base).env("LU_REMOTE_PROOF_PASSCODE", &passcode)
-                        .env("LU_REMOTE_PROOF_BACKEND", backend)
+                        .env("PNY_REMOTE_PROOF_URL", &base).env("PNY_REMOTE_PROOF_PASSCODE", &passcode)
+                        .env("PNY_REMOTE_PROOF_BACKEND", backend)
                         .stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped())
                         .stderr(std::process::Stdio::null()).kill_on_drop(true).spawn().unwrap();
                     let mut output = BufReader::new(child.stdout.take().unwrap());
@@ -5541,7 +5541,7 @@ mod remote_path_tests {
     #[test]
     fn relative_with_override_lands_in_override_folder() {
         let state = AppState::new();
-        let target = std::env::temp_dir().join("lu-rrp-test-rel");
+        let target = std::env::temp_dir().join("pny-rrp-test-rel");
         state
             .chat_workspace_overrides
             .lock()
@@ -5565,7 +5565,7 @@ mod remote_path_tests {
     #[test]
     fn absolute_inside_ok_outside_and_traversal_rejected() {
         let state = AppState::new();
-        let target = std::env::temp_dir().join("lu-rrp-test-jail");
+        let target = std::env::temp_dir().join("pny-rrp-test-jail");
         state
             .chat_workspace_overrides
             .lock()
@@ -5714,7 +5714,7 @@ mod remote_path_tests {
         use super::*;
         use axum::http::StatusCode;
         use std::net::SocketAddr;
-        let engine_id = "C:\\Users\\someone\\LU\\models\\Engine-Fixture-7B-Q4.gguf";
+        let engine_id = "C:\\Users\\someone\\PNY\\models\\Engine-Fixture-7B-Q4.gguf";
         let asked: Arc<TokioMutex<Vec<String>>> = Arc::new(TokioMutex::new(Vec::new()));
         let seen = asked.clone();
         let upstream_router = Router::new().fallback(any(move |req: Request| {
@@ -5815,7 +5815,7 @@ mod remote_path_tests {
                 v["token"].as_str().unwrap().to_string()
             }
         };
-        let app = pair("LU-Mobile/3.0.7").await;
+        let app = pair("PNY-Mobile/3.0.7").await;
         let page = pair("Mozilla/5.0 (iPhone) Safari").await;
         for (who, token) in [("app", &app), ("page", &page)] {
             let status = c.get(format!("{base}/remote-api/status/full")).bearer_auth(token).send().await.unwrap().status();
@@ -5823,7 +5823,7 @@ mod remote_path_tests {
         }
         assert_eq!(server.connected_devices.lock().await.len(), 2);
         // The app pairing again replaces only its own row: the old app token ends.
-        let app2 = pair("LU-Mobile/3.0.7").await;
+        let app2 = pair("PNY-Mobile/3.0.7").await;
         assert_eq!(c.get(format!("{base}/remote-api/status/full")).bearer_auth(&app).send().await.unwrap().status(), StatusCode::UNAUTHORIZED);
         for token in [&app2, &page] {
             assert_eq!(c.get(format!("{base}/remote-api/status/full")).bearer_auth(token).send().await.unwrap().status(), StatusCode::OK);
@@ -6082,7 +6082,7 @@ mod remote_hardening_tests {
         let now = 1_700_000_000u64;
         let ip = "192.168.1.10";
         let mut devices = Vec::new();
-        upsert_device(&mut devices, "app".into(), ip.into(), ip.into(), "LU-Mobile/3.0.7".into(), now);
+        upsert_device(&mut devices, "app".into(), ip.into(), ip.into(), "PNY-Mobile/3.0.7".into(), now);
         upsert_device(&mut devices, "page".into(), ip.into(), ip.into(), "Mozilla/5.0 (iPhone) Safari".into(), now + 1);
         assert_eq!(devices.len(), 2);
         assert!(devices.iter().any(|d| d.id == "app"), "the app's session survives the page's pairing");
@@ -7408,7 +7408,7 @@ mod engine_key_tests {
     use super::remote_backend_key;
 
     #[test]
-    fn a_phone_on_the_lu_engine_reaches_it_with_the_engine_key_and_nothing_else_gets_it() {
+    fn a_phone_on_the_pny_engine_reaches_it_with_the_engine_key_and_nothing_else_gets_it() {
         let key = crate::commands::engine_key::engine_key();
         assert_eq!(remote_backend_key("http://127.0.0.1:8127/v1", String::new(), &[8127]), key);
         assert_eq!(remote_backend_key("http://localhost:8127/v1/", "x".into(), &[8127]), key);

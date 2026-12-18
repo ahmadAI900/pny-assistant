@@ -18,7 +18,7 @@
  *   - The line appears only AFTER the load has run long enough to be worth
  *     explaining. A warm load finishes inside the R13 range and never shows a
  *     word, so the notice cannot become background noise.
- *   - It never claims to know that THIS is the first job after a start. LU has
+ *   - It never claims to know that THIS is the first job after a start. PNY has
  *     no such counter here. It names the cold start as the usual reason for a
  *     long load, which is what the user needs, and says what happens next.
  */

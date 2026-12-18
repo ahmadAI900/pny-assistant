@@ -1,15 +1,15 @@
 //! The window on Windows is a WebView2, and the runtime behind it has to be
-//! there for the Windows user who starts LU.
+//! there for the Windows user who starts PNY.
 //!
-//! 2026-11-03, a fresh Windows install: right after setup LU showed only
+//! 2026-11-03, a fresh Windows install: right after setup PNY showed only
 //! Tauri's own dialog, "Could not find the WebView2 Runtime ... You may have it
 //! installed on another user account, but it is not available for this one",
 //! and ended. The installer is the first line (installer-hooks.nsh,
-//! LU_ENSURE_WEBVIEW2, says when the stock section skips the runtime). This is
+//! PNY_ENSURE_WEBVIEW2, says when the stock section skips the runtime). This is
 //! the second, for whatever still slips through: a runtime that exists only
 //! for another account, a setup that failed, a runtime removed later.
 //!
-//! Before any window is built LU asks WebView2 itself, the same question
+//! Before any window is built PNY asks WebView2 itself, the same question
 //! Tauri asks. Without an answer it says in plain words what is missing and
 //! offers to install it for this user with the Microsoft bootstrapper the
 //! installer left in the install folder. That runs without admin rights. Where
@@ -24,7 +24,7 @@ pub(crate) const DOWNLOAD_PAGE: &str = "https://developer.microsoft.com/microsof
 /// The file the installer keeps next to the app (installer-hooks.nsh).
 pub(crate) const BOOTSTRAPPER: &str = "MicrosoftEdgeWebview2Setup.exe";
 
-/// What LU offers when the runtime is missing.
+/// What PNY offers when the runtime is missing.
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) enum Offer {
     /// Run Microsoft's bootstrapper from the install folder.
@@ -41,18 +41,18 @@ pub(crate) fn offer(exe_dir: Option<&Path>) -> Offer {
 }
 
 pub(crate) fn missing_text(offer: &Offer) -> String {
-    let head = "LU needs the Microsoft Edge WebView2 Runtime to show its window, \
+    let head = "PNY needs the Microsoft Edge WebView2 Runtime to show its window, \
                 and it is not available for this Windows user. It may be installed \
                 only for another account on this PC.";
     match offer {
         Offer::Install(_) => format!(
             "{head}\n\nInstall it for this user now? It comes from Microsoft and \
-             needs no admin rights.\n\nYes: install it, then LU starts.\n\
+             needs no admin rights.\n\nYes: install it, then PNY starts.\n\
              No: open Microsoft's download page instead:\n{DOWNLOAD_PAGE}"
         ),
         Offer::DownloadPage => format!(
             "{head}\n\nPress OK to open Microsoft's download page, install the \
-             Evergreen runtime there and start LU again:\n{DOWNLOAD_PAGE}"
+             Evergreen runtime there and start PNY again:\n{DOWNLOAD_PAGE}"
         ),
     }
 }
@@ -61,7 +61,7 @@ pub(crate) fn still_missing_text() -> String {
     format!(
         "The WebView2 Runtime is still not available for this Windows user.\n\n\
          Press OK to open Microsoft's download page, install the Evergreen \
-         runtime there and start LU again:\n{DOWNLOAD_PAGE}"
+         runtime there and start PNY again:\n{DOWNLOAD_PAGE}"
     )
 }
 
@@ -102,7 +102,7 @@ fn wide(s: &str) -> Vec<u16> {
 #[cfg(windows)]
 fn message_box(text: &str, style: u32) -> i32 {
     use windows_sys::Win32::UI::WindowsAndMessaging::{MessageBoxW, MB_SETFOREGROUND};
-    let (text, title) = (wide(text), wide("LU"));
+    let (text, title) = (wide(text), wide("PNY Assistant"));
     // SAFETY: both pointers are NUL-terminated UTF-16 buffers that outlive
     // the call; a null owner window is allowed.
     unsafe { MessageBoxW(std::ptr::null_mut(), text.as_ptr(), title.as_ptr(), style | MB_SETFOREGROUND) }
@@ -126,7 +126,7 @@ mod tests {
 
     #[test]
     fn the_bootstrapper_next_to_the_app_is_offered() {
-        let dir = std::env::temp_dir().join(format!("lu-wv2-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-wv2-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         assert_eq!(offer(Some(&dir)), Offer::DownloadPage);
         std::fs::write(dir.join(BOOTSTRAPPER), b"x").unwrap();

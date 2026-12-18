@@ -30,7 +30,7 @@ describe('comfyViewUrlFromResult', () => {
     // Vite "/comfyui" proxy, so the result URL is RELATIVE. The old regex
     // (http://localhost only) never matched it → no image.
     it('returns the /comfyui/view proxy path (a user regression)', () => {
-      const url = '/comfyui/view?filename=locally_uncensored_00018_.png&subfolder=&type=output'
+      const url = '/comfyui/view?filename=pny_assistant_00018_.png&subfolder=&type=output'
       expect(comfyViewUrlFromResult(url)).toBe(url)
     })
 
@@ -96,10 +96,10 @@ describe('comfyViewUrlFromResult', () => {
     // Web/dev (Vite proxy) shape — exactly what a user pasted on Discord.
     it('extracts the relative proxy URL from the reported result string', () => {
       const result =
-        'Image generated: locally_uncensored_00018_.png (prompt: "...")\n' +
-        '/comfyui/view?filename=locally_uncensored_00018_.png&subfolder=&type=output'
+        'Image generated: pny_assistant_00018_.png (prompt: "...")\n' +
+        '/comfyui/view?filename=pny_assistant_00018_.png&subfolder=&type=output'
       expect(comfyViewUrlFromResult(result)).toBe(
-        '/comfyui/view?filename=locally_uncensored_00018_.png&subfolder=&type=output',
+        '/comfyui/view?filename=pny_assistant_00018_.png&subfolder=&type=output',
       )
     })
   })

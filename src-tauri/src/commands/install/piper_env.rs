@@ -1,7 +1,7 @@
 //! A34 / GitHub #254: Piper gets an environment of its own.
 //!
 //! Until 3.1.2 `pip install piper-tts` went, unpinned, into whatever
-//! `resolve_lu_python` returned: ComfyUI's venv, else the system Python. On
+//! `resolve_pny_python` returned: ComfyUI's venv, else the system Python. On
 //! Windows 11 that ended in "Cannot install piper-tts==1.1.0 ... 1.8.0 because
 //! these package versions have conflicting dependencies. ResolutionImpossible".
 //! Every piper-tts from 1.3.0 on is one abi3 wheel for Python 3.9 and newer;
@@ -12,9 +12,9 @@
 //! without the "The conflict is caused by" lines that say why.
 //!
 //! Now Piper lives in `<data_dir>/piper-venv`, built from a Python inside the
-//! range (one of the machine's, else LU's own 3.12, the same one ComfyUI and
+//! range (one of the machine's, else PNY's own 3.12, the same one ComfyUI and
 //! the trainer fall back to), with pinned versions and wheels only. ComfyUI's
-//! venv is no longer touched by it. A Piper that an older LU put into
+//! venv is no longer touched by it. A Piper that an older PNY put into
 //! ComfyUI's venv keeps working until the next install (`piper_python`).
 
 use std::path::{Path, PathBuf};
@@ -46,7 +46,7 @@ pub fn piper_accepts(v: (u32, u32)) -> bool {
 pub const PIPER_PYTHON_RANGE: &str = "Python 3.11 to 3.14";
 
 /// Written into the venv once `import piper` worked in it.
-const READY_MARKER: &str = ".lu-piper-ready";
+const READY_MARKER: &str = ".pny-piper-ready";
 
 pub fn piper_venv_dir() -> PathBuf {
     crate::os_paths::data_dir().join("piper-venv")
@@ -67,7 +67,7 @@ pub fn ready_python_in(dir: &Path) -> Option<String> {
 }
 
 /// The interpreter every Piper call starts: its own environment when there
-/// is one, else the Python an older LU installed Piper into.
+/// is one, else the Python an older PNY installed Piper into.
 pub fn piper_python(fallback: impl FnOnce() -> String) -> String {
     ready_python_in(&piper_venv_dir()).unwrap_or_else(fallback)
 }
@@ -93,7 +93,7 @@ pub fn major_minor(version: &str) -> Option<(u32, u32)> {
 }
 
 /// The first Python of the machine inside the range, in the order given
-/// (LU's default first). Each entry is (path, version).
+/// (PNY's default first). Each entry is (path, version).
 pub fn choose_machine_python(found: &[(String, String)]) -> Option<String> {
     found
         .iter()
@@ -132,7 +132,7 @@ pub fn conflict_lines(log: &[String]) -> Vec<String> {
     out
 }
 
-/// The sentence of a failed Piper install: LU's own words, pip's reason when
+/// The sentence of a failed Piper install: PNY's own words, pip's reason when
 /// it gave one, then pip's diagnosis.
 pub fn failure_message(diagnosis: &str, log: &[String], python: &str, version: &str) -> String {
     let conflict = conflict_lines(log);
@@ -219,7 +219,7 @@ mod tests {
             ("C:\\Python312\\python.exe".to_string(), "3.12.4".to_string()),
         ];
         assert_eq!(choose_machine_python(&found).as_deref(), Some("C:\\Python313\\python.exe"));
-        assert_eq!(choose_machine_python(&found[..1]), None, "then LU's own Python");
+        assert_eq!(choose_machine_python(&found[..1]), None, "then PNY's own Python");
     }
 
     #[test]
@@ -268,7 +268,7 @@ ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics
 
     #[test]
     fn a_venv_counts_only_with_its_marker() {
-        let dir = std::env::temp_dir().join(format!("lu-piper-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-piper-test-{}", std::process::id()));
         let py = venv_python_in(&dir);
         std::fs::create_dir_all(py.parent().unwrap()).unwrap();
         std::fs::write(&py, b"").unwrap();

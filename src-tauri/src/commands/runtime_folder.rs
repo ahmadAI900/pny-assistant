@@ -78,7 +78,7 @@ where
         .map_err(|_| "The folder task ended unexpectedly. Try again.".to_string())?
 }
 
-/// Where the voice engine, the read-aloud voices and LU's own Python are,
+/// Where the voice engine, the read-aloud voices and PNY's own Python are,
 /// and how big each is.
 #[tauri::command]
 pub async fn runtime_folder_status(app: AppHandle) -> Result<RuntimeFolderStatus, String> {
@@ -129,7 +129,7 @@ pub(crate) fn busy_reason(state: &AppState) -> Option<&'static str> {
     None
 }
 
-/// The venvs LU builds from its own Python, wherever they are. ComfyUI is
+/// The venvs PNY builds from its own Python, wherever they are. ComfyUI is
 /// asked of what the app already knows (its cache, `config.json`, the
 /// default folder) and never searched for on the disk: that walk takes long
 /// and on a Mac asks for folder access.
@@ -221,7 +221,7 @@ pub(crate) async fn run_runtime_move(app: &AppHandle, state: &AppState) -> Resul
     let result = blocking(move || {
         voice.sidecar.stop(crate::commands::voice_loop::sidecar::STOP_GRACE);
         let Some(_downloads) = crate::private_python::hold_if_idle() else {
-            return Err("LU is downloading its Python right now. Wait until it is done, then move.".to_string());
+            return Err("PNY is downloading its Python right now. Wait until it is done, then move.".to_string());
         };
         let roots = runtime_root::roots();
         let mut out = Vec::new();
@@ -244,7 +244,7 @@ mod tests {
     fn the_status_names_each_place_and_what_can_be_moved() {
         let tmp = tempfile::tempdir().unwrap();
         let defaults = Defaults { data_dir: tmp.path().join("data"), app_data_dir: Some(tmp.path().join("app")) };
-        let chosen = tmp.path().join("D drive").join("LU Runtime");
+        let chosen = tmp.path().join("D drive").join("PNY Runtime");
         let roots = Roots { chosen: Some(chosen.clone()), history: vec![] };
         std::fs::create_dir_all(defaults.data_dir.join("voice")).unwrap();
         std::fs::write(defaults.data_dir.join("voice").join("install.json"), "{}").unwrap();

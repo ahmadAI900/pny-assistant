@@ -6,9 +6,9 @@ import { bootWithFakeComfy } from './support/fake-comfy'
  * characters in one picture. With one character the Image tab shows the note
  * as before and one link; "Add another character" opens the cast, each
  * character with a place and a prompt of its own.
- * LU_SHOTS=<folder> writes the screens.
+ * PNY_SHOTS=<folder> writes the screens.
  */
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 const shot = async (page: Page, name: string) => { if (SHOTS) { await page.waitForTimeout(500); await page.screenshot({ path: `${SHOTS}/${name}.png` }) } }
 
 const ZIMAGE = 'z_image_bf16.safetensors'

@@ -1,6 +1,6 @@
-// Discord wish D2: "choose where the models go, LU on another drive". The
+// Discord wish D2: "choose where the models go, PNY on another drive". The
 // model, ComfyUI and trainer folders could already be chosen; the voice
-// engine, the read-aloud voices and LU's own Python sat in the app data
+// engine, the read-aloud voices and PNY's own Python sat in the app data
 // folder on the system drive. This row gives them one folder of their own.
 // Choosing it moves nothing; the Move button does, on a click, and puts the
 // old files in the trash only after the copy has been checked and started.
@@ -52,8 +52,8 @@ export function RuntimeFolderSetting() {
     }
     load()
     // The Storage folder row above chooses this folder too.
-    window.addEventListener('lu-storage-changed', load)
-    return () => { alive = false; window.removeEventListener('lu-storage-changed', load) }
+    window.addEventListener('pny-storage-changed', load)
+    return () => { alive = false; window.removeEventListener('pny-storage-changed', load) }
   }, [])
 
   const chosen = status?.chosen ?? null
@@ -111,7 +111,7 @@ export function RuntimeFolderSetting() {
     <div className="space-y-2 py-1 border-t border-white/5 mt-2 pt-2" data-testid="runtime-folder-setting">
       <p className="t-micro font-semibold text-gray-700 dark:text-gray-300">Voice and Python folder</p>
       <div className="text-[0.6rem] text-gray-500 leading-relaxed">
-        Where LU keeps the voice engine, the read-aloud voices and its own Python. Leave it empty and LU uses its app data folder. Choosing a folder moves nothing: new installs go there, and what is installed keeps working where it is until you move it.
+        Where PNY keeps the voice engine, the read-aloud voices and its own Python. Leave it empty and PNY uses its app data folder. Choosing a folder moves nothing: new installs go there, and what is installed keeps working where it is until you move it.
       </div>
       <div className="flex items-center gap-2">
         <input
@@ -120,7 +120,7 @@ export function RuntimeFolderSetting() {
           onChange={(e) => setDraft(e.target.value)}
           onBlur={() => { if (draft !== null) void commit(draft) }}
           onKeyDown={(e) => { if (e.key === 'Enter' && draft !== null) void commit(draft) }}
-          placeholder={status ? `LU's app data folder: ${status.defaultFolder}` : "LU's app data folder"}
+          placeholder={status ? `PNY's app data folder: ${status.defaultFolder}` : "PNY's app data folder"}
           aria-label="Voice and Python folder"
           disabled={moving}
           className="flex-1 px-2 py-1 rounded bg-transparent border border-white/8 text-[0.65rem] text-gray-700 dark:text-gray-300 font-mono focus:outline-none focus:border-white/20"

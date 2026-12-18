@@ -136,7 +136,7 @@ export function CodexModeDropdown({ openUpward = false }: { openUpward?: boolean
               menu hung off its right edge ran 240px to the left and the panel
               cut off the first letters ("ypass permissions", Gegenprobe
               01.10.2026). The room is to the right. */}
-          <div ref={menuRef} style={menu.style} className={`absolute left-0 z-50 w-60 rounded-lg lu-elevated py-1.5 overflow-y-auto scrollbar-thin ${menu.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
+          <div ref={menuRef} style={menu.style} className={`absolute left-0 z-50 w-60 rounded-lg pny-elevated py-1.5 overflow-y-auto scrollbar-thin ${menu.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
             {runActive && (
               // Auskunft, kein Alarm: die Wahl geht nicht verloren, sie
               // wirkt nur spaeter. Ruhiger Ton aus `lib/hinweis.ts`.

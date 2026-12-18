@@ -5,10 +5,10 @@
  * Hard rules (David, 14.12.2026):
  *  - A grant happens only by a click of the user in the desktop window. The
  *    model, a tool's output and the text of a result never make one: a block
- *    is noted only by LU's own gate code, from the call's arguments and from
+ *    is noted only by PNY's own gate code, from the call's arguments and from
  *    structured answers of Rust.
  *  - A turn from the paired phone or a watcher gets the message, no buttons.
- *  - Closed places (keys, tokens, passwords, browser data, LU's own data)
+ *  - Closed places (keys, tokens, passwords, browser data, PNY's own data)
  *    stay closed: message only.
  *  - Both grants go through a window of the system: "Allow this folder" asks
  *    in Rust (`agent_folder_grant`) unless the folder was picked before,

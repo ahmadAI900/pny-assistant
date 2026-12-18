@@ -92,7 +92,7 @@ describe('MCP servers by URL', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'URL' }))
     expect(screen.queryByPlaceholderText(/^Command/)).toBeNull()
     expect(screen.getByPlaceholderText(/^Server URL/)).toBeTruthy()
-    // Add stays off until the address is one LU can post to.
+    // Add stays off until the address is one PNY can post to.
     fireEvent.change(screen.getByPlaceholderText('Server name'), { target: { value: 'n' } })
     fireEvent.change(screen.getByPlaceholderText(/^Server URL/), { target: { value: 'localhost:8000' } })
     expect((screen.getByText('Add Server') as HTMLButtonElement).disabled).toBe(true)

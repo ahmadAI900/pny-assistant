@@ -16,20 +16,20 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
-  announceLuEngineStartFailure, luEngineStartFailureNote, LU_ENGINE_SWITCH_NOTE,
-} from '../lu-engine-switch'
-import { useLuEngineSwitchStore } from '../../stores/luEngineSwitchStore'
+  announcePnyEngineStartFailure, pnyEngineStartFailureNote, PNY_ENGINE_SWITCH_NOTE,
+} from '../pny-engine-switch'
+import { usePnyEngineSwitchStore } from '../../stores/pnyEngineSwitchStore'
 
 const lies = (p: string) => readFileSync(resolve(__dirname, '..', '..', p), 'utf8')
 
 describe('die Meldung landet in der stehenden Zeile', () => {
   beforeEach(() => {
-    useLuEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
+    usePnyEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
   })
 
   it('schreibt den Fehlstart ueber das Eingabefeld, nicht nur ins Popover', () => {
-    announceLuEngineStartFailure('openai::Kaputt-Q4_K_M', new Error('header'), false)
-    const s = useLuEngineSwitchStore.getState()
+    announcePnyEngineStartFailure('openai::Kaputt-Q4_K_M', new Error('header'), false)
+    const s = usePnyEngineSwitchStore.getState()
     expect(s.note).toContain('Kaputt-Q4_K_M')
     expect(s.note).toContain('header')
     expect(s.tone).toBe('error')
@@ -40,24 +40,24 @@ describe('die Meldung landet in der stehenden Zeile', () => {
     // auseinanderlaufen koennen. Die Zeile wurde frueher zusaetzlich
     // zurueckgegeben; keine der beiden Tueren hat sie je gelesen, und die
     // stehende Zeile ist ohnehin der Ort, an dem sie ankommen muss.
-    announceLuEngineStartFailure('openai::X', new Error('boom'), false)
-    expect(useLuEngineSwitchStore.getState().note)
-      .toBe(luEngineStartFailureNote('openai::X', new Error('boom')))
+    announcePnyEngineStartFailure('openai::X', new Error('boom'), false)
+    expect(usePnyEngineSwitchStore.getState().note)
+      .toBe(pnyEngineStartFailureNote('openai::X', new Error('boom')))
   })
 
   it('nennt den verschobenen Steckplatz mit, wenn er verschoben wurde', () => {
-    announceLuEngineStartFailure('openai::X', new Error('boom'), true)
-    const note = useLuEngineSwitchStore.getState().note ?? ''
-    expect(note.startsWith(LU_ENGINE_SWITCH_NOTE)).toBe(true)
+    announcePnyEngineStartFailure('openai::X', new Error('boom'), true)
+    const note = usePnyEngineSwitchStore.getState().note ?? ''
+    expect(note.startsWith(PNY_ENGINE_SWITCH_NOTE)).toBe(true)
     expect(note).toContain('boom')
   })
 
   it('ein Fehler hat keine Selbstloeschuhr', () => {
     // Sonst waere die Zeile weg, bevor der Nutzer vom Kaffee zurueck ist. Die
     // Info-Zeile darf sich raeumen, diese nicht.
-    announceLuEngineStartFailure('openai::X', new Error('boom'), false)
-    expect(useLuEngineSwitchStore.getState().tone).toBe('error')
-    const s = lies('stores/luEngineSwitchStore.ts')
+    announcePnyEngineStartFailure('openai::X', new Error('boom'), false)
+    expect(usePnyEngineSwitchStore.getState().tone).toBe('error')
+    const s = lies('stores/pnyEngineSwitchStore.ts')
     expect(s).toMatch(/tone === 'error'|tone !== 'error'/)
   })
 })
@@ -65,19 +65,19 @@ describe('die Meldung landet in der stehenden Zeile', () => {
 describe('beide Tueren schreiben aus derselben Hand', () => {
   it('der Waehler ruft die gemeinsame Stelle und textet nicht selbst', () => {
     const src = lies('components/models/ModelSelector.tsx')
-    expect(src).toContain('announceLuEngineStartFailure(model.name, e, switched)')
+    expect(src).toContain('announcePnyEngineStartFailure(model.name, e, switched)')
     // Und schreibt seit G1 (04.09.2026) NICHT mehr zusaetzlich in den Kasten
     // im Menue: das Menue geht in derselben Bewegung zu, der Kasten waere ein
     // rotes Aufblitzen fuer die Dauer der Ausblendung.
-    expect(src).not.toContain('setSelectError(announceLuEngineStartFailure(')
+    expect(src).not.toContain('setSelectError(announcePnyEngineStartFailure(')
     // Die alte Fassung schrieb nur in den eigenen Kasten.
-    expect(src).not.toContain('setSelectError(luEngineStartFailureNote(')
+    expect(src).not.toContain('setSelectError(pnyEngineStartFailureNote(')
   })
 
   it('die Kachel ebenso', () => {
     const src = lies('hooks/useModels.ts')
-    expect(src).toContain('announceLuEngineStartFailure(name, reason, switched)')
-    expect(src).not.toContain('`${LU_ENGINE_SWITCH_NOTE} ${line}`')
+    expect(src).toContain('announcePnyEngineStartFailure(name, reason, switched)')
+    expect(src).not.toContain('`${PNY_ENGINE_SWITCH_NOTE} ${line}`')
   })
 })
 

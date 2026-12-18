@@ -1,16 +1,16 @@
 /**
  * G8 the notice after a return. Owned by strand 6 (Remote and resilience).
  *
- * Two things can have happened while LU was away, and both are said once:
+ * Two things can have happened while PNY was away, and both are said once:
  *
- *   an answer was cut   The system closed LU in the middle of an answer.
+ *   an answer was cut   The system closed PNY in the middle of an answer.
  *                       The logic layer labels that answer at the next start
  *                       (lib/interrupted-runs.ts, finishReason
  *                       'interrupted'); this notice finds the labelled
  *                       answers and leads to the chat. It stays until it is
  *                       dismissed or the chat was opened from it, and it
  *                       goes by itself when the answer is asked again.
- *   a render went on    Cloud jobs that were booked before LU was closed are
+ *   a render went on    Cloud jobs that were booked before PNY was closed are
  *                       picked up again by the logic layer
  *                       (lib/cloud-job-resume.ts). A toast says how many.
  *                       The result itself is announced by the scaffold
@@ -48,7 +48,7 @@ import { Button, Notice, toast } from '../ui'
 
 const S = REMOTE_STRINGS.resume
 
-export const RESUME_SEEN_KEY = 'lu-mobile-resume-seen'
+export const RESUME_SEEN_KEY = 'pny-mobile-resume-seen'
 /** More ids than this are never remembered, the oldest go first. */
 export const RESUME_SEEN_MAX = 60
 /** An answer that was cut longer ago than this is history, not news. */

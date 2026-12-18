@@ -75,7 +75,7 @@ async function tastaturPruefung(d, laufDir, basis, maxFelder) {
   for (const f of felder) {
     const eintrag = { feld: f.testid ?? f.name ?? f.pfad, pfad: f.pfad }
     try {
-      await d.tap(`[data-lu-feld="${f.idx}"]`)
+      await d.tap(`[data-pny-feld="${f.idx}"]`)
       let kb = { sichtbar: false, obenPx: null }
       for (let i = 0; i < 6; i++) {
         await d.sleep(500)

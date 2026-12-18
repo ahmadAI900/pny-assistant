@@ -1,7 +1,7 @@
 // The gallery list on IndexedDB in the app (lib/gallery-persist.ts has the
 // why and the steps). Started once the restore at launch has decided
 // (components/layout/AppShell.tsx, mobile/boot/backup.ts): a restore writes
-// `lu-gallery` back from the appData backup first, and the move must read that
+// `pny-gallery` back from the appData backup first, and the move must read that
 // value, not write the short list of the create-store blob in front of it.
 
 import { idbStorage, hasFailedRead } from './idbStorage'

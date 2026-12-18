@@ -6,7 +6,7 @@
  * Rust. Two commands can carry it:
  *
  *   remote_client_request   one round trip that hands back status, body and
- *                           the renewed token (header x-lu-refreshed-token).
+ *                           the renewed token (header x-pny-refreshed-token).
  *                           Written for exactly this, part of the native
  *                           layer (mobile-docs/NATIVE-SCHICHT.md). Every
  *                           call carries a `callId`, and an abort closes

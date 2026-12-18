@@ -534,7 +534,7 @@ export function sammleInventar(L, opts) {
     }
     e.zuKlein = sicht && (ziel.w < L.MIN - 0.5 || ziel.h < L.MIN - 0.5)
     e.ohneName = !nm.name
-    if (markieren) el.setAttribute('data-lu-inv', String(i))
+    if (markieren) el.setAttribute('data-pny-inv', String(i))
     elemente.push(e)
     i++
   }
@@ -552,9 +552,9 @@ export function sammleInventar(L, opts) {
 // Fuer das Zurueckstellen im Sweep: Was ist in der Gruppe dieses Elements gerade gewaehlt?
 // Gruppe: radiogroup, tablist, ein Segmented (.m-seg) oder eine Chip-Reihe (.m-chips).
 // Gibt {art, selbst, gewaehlt} zurueck: art 'schalter' (kippt an und aus) oder 'wahl' (eine von mehreren),
-// selbst = Zustand des Elements, gewaehlt = data-lu-inv des gewaehlten Nachbarn (bei 'wahl').
+// selbst = Zustand des Elements, gewaehlt = data-pny-inv des gewaehlten Nachbarn (bei 'wahl').
 export function schaltZustand(L, idx) {
-  const el = document.querySelector('[data-lu-inv="' + idx + '"]')
+  const el = document.querySelector('[data-pny-inv="' + idx + '"]')
   if (!el) return null
   const rolle = el.getAttribute('role')
   const an = (e) => e.getAttribute('aria-checked') === 'true' || e.getAttribute('aria-selected') === 'true' || e.getAttribute('aria-pressed') === 'true' || e.checked === true
@@ -577,7 +577,7 @@ export function schaltZustand(L, idx) {
       }
     }
     // gewaehltId: Zeilen einer Liste teilen sich die Kennung (die Modelle im Modellblatt), data-m-id trennt sie.
-    return { art: 'wahl', selbst: an(el), gewaehlt: wahl ? wahl.getAttribute('data-lu-inv') : null, gewaehltKennung: wahl ? L.testid(wahl) : null, gewaehltId: wahl ? wahl.getAttribute('data-m-id') : null }
+    return { art: 'wahl', selbst: an(el), gewaehlt: wahl ? wahl.getAttribute('data-pny-inv') : null, gewaehltKennung: wahl ? L.testid(wahl) : null, gewaehltId: wahl ? wahl.getAttribute('data-m-id') : null }
   }
   // Ein Zaehler oder Regler des Kits (Minus, Feld, Plus in .m-num oder .m-slider): Der Stand ist der Wert des
   // Felds, egal ob Minus, Plus oder das Feld selbst getippt wurde. Ohne das blieb "Threads" nach dem Sweep auf
@@ -597,7 +597,7 @@ export function schaltZustand(L, idx) {
     // Schaltern: Der Tipp waehlt diesen ab und jenen an, und ein zweiter Tipp auf denselben stellt nichts zurueck.
     // reiheAn nennt den, der vorher anstand: Ihn tippt der Sweep fuer den Rueckweg (Gegenpruefung 4 Android, A 23).
     const andere = gedrueckt.filter((g) => g !== el && an(g))
-    const reiheAn = gedrueckt.length > 1 && !an(el) && andere.length === 1 ? { idx: andere[0].getAttribute('data-lu-inv'), testid: L.testid(andere[0]) } : null
+    const reiheAn = gedrueckt.length > 1 && !an(el) && andere.length === 1 ? { idx: andere[0].getAttribute('data-pny-inv'), testid: L.testid(andere[0]) } : null
     return { art: 'schalter', selbst: an(el), inReihe: gedrueckt.length > 1, einzigerAn: gedrueckt.length > 1 && gedrueckt.filter(an).length === 1 && an(el), reiheAn }
   }
   return null
@@ -634,7 +634,7 @@ export function wahlFrei(L, sel) {
 // Wert auf dem Weg, den auch eine Tastatur nimmt (der Setter des Felds, dann input und change), damit die
 // Seite ihn uebernimmt. Gibt den Wert zurueck, der danach im Feld steht, oder null, wenn es kein Feld gibt.
 export function stelleZahl(L, auftrag) {
-  const el = document.querySelector('[data-lu-inv="' + auftrag.idx + '"]')
+  const el = document.querySelector('[data-pny-inv="' + auftrag.idx + '"]')
   if (!el) return null
   const gruppe = el.closest('.m-num, .m-slider')
   const feld = gruppe ? gruppe.querySelector('input[type=number], input[type=range]') : el.tagName === 'INPUT' ? el : null
@@ -650,16 +650,16 @@ export function stelleZahl(L, auftrag) {
 
 // Zwischen zwei Messungen des Sweeps kann etwas kommen und wieder gehen (eine Meldung fuer eine halbe
 // Sekunde, ein Ladezustand, der sofort endet). Der Zeuge zaehlt, was sich im DOM tut, und merkt sich
-// die Texte von Meldungen. Marken des Rahmens (data-lu-*) zaehlen nicht, und auch kein Attribut, das
+// die Texte von Meldungen. Marken des Rahmens (data-pny-*) zaehlen nicht, und auch kein Attribut, das
 // sich am getippten Element selbst aendert (idx: ein Druckzustand ist keine Wirkung des Knopfs).
 export function beobachteSeite(L, idx) {
-  if (window.__luBeob && window.__luBeob.mo) window.__luBeob.mo.disconnect()
+  if (window.__pnyBeob && window.__pnyBeob.mo) window.__pnyBeob.mo.disconnect()
   const b = { n: 0, meldungen: [], seit: Date.now() }
-  const getippt = idx === null || idx === undefined ? null : document.querySelector('[data-lu-inv="' + idx + '"]')
+  const getippt = idx === null || idx === undefined ? null : document.querySelector('[data-pny-inv="' + idx + '"]')
   const meldung = (el) => el && el.nodeType === 1 && el.closest && el.closest('[role=alert], [role=status], [aria-live=polite], [aria-live=assertive], [data-testid^="m-toast"]')
   b.mo = new MutationObserver((liste) => {
     for (const m of liste) {
-      if (m.type === 'attributes' && /^data-lu-/.test(m.attributeName || '')) continue
+      if (m.type === 'attributes' && /^data-pny-/.test(m.attributeName || '')) continue
       if (m.type === 'attributes' && getippt && getippt.contains(m.target)) continue
       b.n++
       const ziel = m.target && m.target.nodeType === 1 ? m.target : m.target && m.target.parentElement
@@ -671,16 +671,16 @@ export function beobachteSeite(L, idx) {
     }
   })
   b.mo.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true })
-  window.__luBeob = b
+  window.__pnyBeob = b
   return true
 }
 
 // Liest den Zeugen. zurueck: Zaehler auf null (die Ruhemessung vor dem Tipp), ende: Zeuge abbauen.
 export function leseBeobachtung(L, opts) {
-  const b = window.__luBeob
+  const b = window.__pnyBeob
   if (!b) return null
   // Was der Beobachter noch nicht zugestellt hat, mitzaehlen.
-  const offen = b.mo.takeRecords().filter((m) => !(m.type === 'attributes' && /^data-lu-/.test(m.attributeName || '')))
+  const offen = b.mo.takeRecords().filter((m) => !(m.type === 'attributes' && /^data-pny-/.test(m.attributeName || '')))
   b.n += offen.length
   const aus = { n: b.n, meldungen: b.meldungen.slice(), ms: Date.now() - b.seit }
   if (opts && opts.zurueck) {
@@ -690,7 +690,7 @@ export function leseBeobachtung(L, opts) {
   }
   if (opts && opts.ende) {
     b.mo.disconnect()
-    delete window.__luBeob
+    delete window.__pnyBeob
   }
   return aus
 }
@@ -698,8 +698,8 @@ export function leseBeobachtung(L, opts) {
 export function entferneMarken(L) {
   let n = 0
   for (const el of L.alle()) {
-    if (el.hasAttribute('data-lu-inv')) {
-      el.removeAttribute('data-lu-inv')
+    if (el.hasAttribute('data-pny-inv')) {
+      el.removeAttribute('data-pny-inv')
       n++
     }
   }
@@ -709,7 +709,7 @@ export function entferneMarken(L) {
 // ---------- Zustand der Seite (Vorher/Nachher im Sweep) ----------
 
 export function seitenZustand(L) {
-  const html = (document.body ? document.body.innerHTML : '').replace(/ data-lu-(inv|feld)="\d+"/g, '')
+  const html = (document.body ? document.body.innerHTML : '').replace(/ data-pny-(inv|feld)="\d+"/g, '')
   const felder = L.alle().filter((e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName))
   const werte = felder
     .map((e) => (e.type === 'checkbox' || e.type === 'radio' ? (e.checked ? '1' : '0') : e.type === 'password' ? String(e.value.length) : e.value))
@@ -1006,7 +1006,7 @@ export function textfelder(L, max) {
   const aus = []
   for (const { el } of L.bedienbare()) {
     if (!L.istTextfeld(el) || el.tagName === 'SELECT' || !L.sichtbar(el) || el.disabled || el.readOnly) continue
-    el.setAttribute('data-lu-feld', String(aus.length))
+    el.setAttribute('data-pny-feld', String(aus.length))
     aus.push({ idx: aus.length, name: L.name(el).name, testid: L.testid(el), pfad: L.pfad(el) })
     if (aus.length >= (max || 3)) break
   }
@@ -1033,6 +1033,6 @@ export function feldLage(L) {
 
 export function raeumeFelderAuf(L) {
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur()
-  for (const el of L.alle()) el.removeAttribute && el.removeAttribute('data-lu-feld')
+  for (const el of L.alle()) el.removeAttribute && el.removeAttribute('data-pny-feld')
   return true
 }

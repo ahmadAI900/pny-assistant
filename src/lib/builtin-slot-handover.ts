@@ -11,7 +11,7 @@
  * diese Datei:
  *
  *   builtin-ensure > providerStore > builtin-slot-eviction
- *   lu-engine-switch > providers > openai-provider > builtin-ensure >
+ *   pny-engine-switch > providers > openai-provider > builtin-ensure >
  *     providerStore > builtin-slot-eviction
  *   builtin-ensure > providerStore > builtin-slot-eviction > modelStore >
  *     engine
@@ -25,7 +25,7 @@
  * EIN Ereignis, drei Stationen. Der Steckplatz wechselt den Halter, und das
  * weiss nur die Regel in builtin-slot-eviction. Die Wahl im Waehler faellt oder
  * die Engine kommt zurueck, und das kann nur der Modell-Store. Der Nutzer
- * erfaehrt es, und das darf nur api/lu-engine-switch, wo der Satz und die Frist
+ * erfaehrt es, und das darf nur api/pny-engine-switch, wo der Satz und die Frist
  * auf den Leser stehen. Keine der drei Stationen darf die naechste importieren,
  * ohne einen Kreis zu schliessen, also liegt die Leitung hier, gehoert keiner
  * von ihnen und hat selbst KEINE einzige Laufzeitkante. Ein Leitungsmodul, das
@@ -36,13 +36,13 @@
  *      stores/modelStore.ts, beim Laden des Moduls, wie
  *      `onProviderSlotsDarkened` gleich daneben.
  *   `onChatPickLostItsEngine`
- *      api/lu-engine-switch.ts, beim Laden des Moduls.
+ *      api/pny-engine-switch.ts, beim Laden des Moduls.
  *
  * DER PREIS, derselbe, den lib/run-lane-of-model.ts ungeschoent nennt: wer die
  * Anmeldung vergisst, bekommt keine Fehlermeldung, sondern lautlos nichts. Fuer
  * den Modell-Store ist das gedeckt, er ist in beiden Webviews eager geladen,
  * bevor ein Steckplatz sich bewegen kann. Fuer die Wechselzeile nicht: siehe
- * die Anmeldung in api/lu-engine-switch.ts.
+ * die Anmeldung in api/pny-engine-switch.ts.
  */
 
 /** Der Steckplatz gehoert wieder der eigenen Engine, und sie war schon frei. */
@@ -97,7 +97,7 @@ export function onBuiltinSlotLostToForeignBackend(fn: SlotLostListener): void {
   lost = fn
 }
 
-/** Anmelden. api/lu-engine-switch tut das beim Laden. */
+/** Anmelden. api/pny-engine-switch tut das beim Laden. */
 export function onChatPickLostItsEngine(fn: PickLostListener): void {
   pickLost = fn
 }

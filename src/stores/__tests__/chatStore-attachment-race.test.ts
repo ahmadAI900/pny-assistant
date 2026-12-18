@@ -9,7 +9,7 @@ it('migration completion cannot overwrite streamed text, new messages or deleted
   vi.stubGlobal('indexedDB', {})
   let finish!: () => void
   prepared.mockImplementationOnce((conversations: Conversation[]) => new Promise(resolve => {
-    finish = () => resolve(conversations.map(c => ({...c, messages:c.messages.map(m => m.images ? {...m,images:m.images.map(i => ({...i,data:'lu-attachment:v1:stored'}))} : m)})))
+    finish = () => resolve(conversations.map(c => ({...c, messages:c.messages.map(m => m.images ? {...m,images:m.images.map(i => ({...i,data:'pny-attachment:v1:stored'}))} : m)})))
   })).mockImplementation(async value => value)
   const { useChatStore, flushChatPersist } = await import('../chatStore')
   await new Promise<void>(resolve => {
@@ -31,7 +31,7 @@ it('migration completion cannot overwrite streamed text, new messages or deleted
   const current = useChatStore.getState().conversations.find(c => c.id === id)!
   expect(current.messages.find(m => m.id === 'answer')?.content).toBe('newest streamed text')
   expect(current.messages.at(-1)?.id).toBe('new')
-  expect(current.messages[0].images?.[0].data).toBe('lu-attachment:v1:stored')
+  expect(current.messages[0].images?.[0].data).toBe('pny-attachment:v1:stored')
   expect(useChatStore.getState().conversations.some(c => c.id === gone)).toBe(false)
   const last = JSON.parse(storage.setItem.mock.calls.at(-1)![1])
   expect(last.state.conversations.find((c: Conversation) => c.id === id).messages.at(-1).id).toBe('new')

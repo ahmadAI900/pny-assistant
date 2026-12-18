@@ -5,14 +5,14 @@
  *
  * Persona P5, 03./04.09.2026, am echten Windows-Build: LM Studio meldet ueber
  * die eigene Schnittstelle 7 Modelle, der Waehler zeigt unter LM STUDIO nur
- * 4. Die drei fehlenden sind genau die, deren Datei auch als LU-Engine-Zeile
+ * 4. Die drei fehlenden sind genau die, deren Datei auch als PNY-Engine-Zeile
  * dasteht. "Fuer den Nutzer sieht es trotzdem so aus, als seien drei seiner
  * LM-Studio-Modelle verschwunden, und es gibt keinen Hinweis darauf."
  *
  * Gegenprobe G1, 04.09.2026: dieselbe Sache in der anderen Richtung, und dort
  * schwerer. Sobald LM Studio den Steckplatz haelt, faellt `Qwen3-4B-Q4_K_M`,
  * eine echte installierte Datei des Kunden von 2,3 GB, aus dem Waehler UND von
- * der Models-Seite. Die Seite zeigte "Installed 11" und unter LU ENGINE vier
+ * der Models-Seite. Die Seite zeigte "Installed 11" und unter PNY ENGINE vier
  * statt fuenf Dateien. Kein Hinweis, keine Erklaerung, waehrend fuer die
  * Gegenrichtung ein Satz existierte und angezeigt wurde.
  *
@@ -24,10 +24,10 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
-  dropStandbyRowsServedByLuEngine, dropDuplicateLuEngineRows,
-  foldedRowsSentence, zeileZumEinklappen, LU_ENGINE_GROUP,
-} from '../lu-engine-rows'
-import { LU_ENGINE_NAME } from '../engine-name'
+  dropStandbyRowsServedByPnyEngine, dropDuplicatePnyEngineRows,
+  foldedRowsSentence, zeileZumEinklappen, PNY_ENGINE_GROUP,
+} from '../pny-engine-rows'
+import { PNY_ENGINE_NAME } from '../engine-name'
 import { useModelStore } from '../../stores/modelStore'
 
 const lies = (p: string) => readFileSync(resolve(__dirname, '..', '..', p), 'utf8')
@@ -38,7 +38,7 @@ const UNSERE = [
   'Phi-4-mini-instruct-Q4_K_M',
   'Qwen3-4B-Q4_K_M',
   'mlabonne_gemma-3-4b-it-abliterated-Q4_K_M',
-].map((n) => ({ provider: 'openai', providerName: LU_ENGINE_NAME, name: n, model: n }))
+].map((n) => ({ provider: 'openai', providerName: PNY_ENGINE_NAME, name: n, model: n }))
 
 const LM_STUDIO = [
   'qwen/qwen3-4b',
@@ -52,14 +52,14 @@ const LM_STUDIO = [
 
 describe('Richtung 1: unsere Engine haelt den Steckplatz, wartende Zeilen fallen', () => {
   it('die Zahl ist die gemessene: 7 gemeldet, 4 uebrig, 3 eingeklappt', () => {
-    const bleiben = dropStandbyRowsServedByLuEngine(LM_STUDIO, UNSERE)
+    const bleiben = dropStandbyRowsServedByPnyEngine(LM_STUDIO, UNSERE)
     expect(LM_STUDIO.length).toBe(7)
     expect(bleiben.length).toBe(4)
     expect(LM_STUDIO.length - bleiben.length).toBe(3)
   })
 
   it('und die drei sind genau die, die P5 vermisst hat', () => {
-    const bleiben = dropStandbyRowsServedByLuEngine(LM_STUDIO, UNSERE).map((r) => r.name)
+    const bleiben = dropStandbyRowsServedByPnyEngine(LM_STUDIO, UNSERE).map((r) => r.name)
     for (const weg of [
       'qwen/qwen3-4b',
       'qwen/qwen3-4b/qwen3-4b-q4_k_m.gguf',
@@ -72,32 +72,32 @@ describe('Richtung 1: unsere Engine haelt den Steckplatz, wartende Zeilen fallen
   it('ohne eigene Zeilen wird nichts eingeklappt und nichts gesagt', () => {
     // Negativkontrolle: der Satz darf nicht auf einer Maschine stehen, auf der
     // gar nichts doppelt ist.
-    const bleiben = dropStandbyRowsServedByLuEngine(LM_STUDIO, [])
+    const bleiben = dropStandbyRowsServedByPnyEngine(LM_STUDIO, [])
     expect(bleiben.length).toBe(LM_STUDIO.length)
-    expect(zeileZumEinklappen(LM_STUDIO.length - bleiben.length, 'LM Studio', LU_ENGINE_GROUP)).toBeNull()
+    expect(zeileZumEinklappen(LM_STUDIO.length - bleiben.length, 'LM Studio', PNY_ENGINE_GROUP)).toBeNull()
   })
 })
 
 describe('Richtung 2: LM Studio haelt den Steckplatz, unsere Zeilen fallen', () => {
   it('der Fund aus G1: Qwen3-4B-Q4_K_M faellt weg', () => {
-    const bleiben = dropDuplicateLuEngineRows(UNSERE, LM_STUDIO).map((r) => r.name)
+    const bleiben = dropDuplicatePnyEngineRows(UNSERE, LM_STUDIO).map((r) => r.name)
     expect(bleiben).not.toContain('Qwen3-4B-Q4_K_M')
     expect(UNSERE.length - bleiben.length).toBeGreaterThan(0)
   })
 
   it('und darueber wird jetzt geredet', () => {
-    const bleiben = dropDuplicateLuEngineRows(UNSERE, LM_STUDIO)
-    const satz = zeileZumEinklappen(UNSERE.length - bleiben.length, LU_ENGINE_GROUP, 'LM Studio')
+    const bleiben = dropDuplicatePnyEngineRows(UNSERE, LM_STUDIO)
+    const satz = zeileZumEinklappen(UNSERE.length - bleiben.length, PNY_ENGINE_GROUP, 'LM Studio')
     expect(satz).not.toBeNull()
-    expect(satz!.backend).toBe(LU_ENGINE_GROUP)
+    expect(satz!.backend).toBe(PNY_ENGINE_GROUP)
     expect(satz!.servedBy).toBe('LM Studio')
     expect(foldedRowsSentence(satz!)).toContain('under LM Studio, because they are the same file')
   })
 
   it('ohne LM-Studio-Zeilen faellt nichts und wird nichts gesagt', () => {
-    const bleiben = dropDuplicateLuEngineRows(UNSERE, [])
+    const bleiben = dropDuplicatePnyEngineRows(UNSERE, [])
     expect(bleiben.length).toBe(UNSERE.length)
-    expect(zeileZumEinklappen(0, LU_ENGINE_GROUP, 'LM Studio')).toBeNull()
+    expect(zeileZumEinklappen(0, PNY_ENGINE_GROUP, 'LM Studio')).toBeNull()
   })
 })
 
@@ -138,9 +138,9 @@ describe('verdrahtet', () => {
     // GitHub #173: measured against the slot's rows; a row of an additional
     // OpenAI-compatible entry is a backend of its own and folds nothing away.
     expect(src).toContain("const slotRows = allModels.filter((m) => !('providerEntry' in m && m.providerEntry))")
-    expect(src).toContain('const eigeneBleiben = dropDuplicateLuEngineRows(bundled, slotRows)')
+    expect(src).toContain('const eigeneBleiben = dropDuplicatePnyEngineRows(bundled, slotRows)')
     expect(src).toContain('bundled.length - eigeneBleiben.length')
-    expect(src).toContain('const bleiben = dropStandbyRowsServedByLuEngine(standbyRows, allModels)')
+    expect(src).toContain('const bleiben = dropStandbyRowsServedByPnyEngine(standbyRows, allModels)')
     expect(src).toContain('standbyRows.length - bleiben.length')
     expect(src).toContain('setFoldedRows(eingeklappt)')
   })

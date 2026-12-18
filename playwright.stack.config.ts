@@ -9,9 +9,9 @@ import { defineConfig, devices } from '@playwright/test'
  *
  * Not part of `npm run test:e2e`: it needs that stack up. Started by
  * scripts/create-chat-stack-probe.mjs, which reads the addresses and the
- * seeded test accounts from the web repository and hands them over as LU_STACK_*.
+ * seeded test accounts from the web repository and hands them over as PNY_STACK_*.
  */
-const port = Number(process.env.LU_STACK_DESKTOP_PORT) || 5611
+const port = Number(process.env.PNY_STACK_DESKTOP_PORT) || 5611
 const need = (name: string): string => {
   const value = process.env[name]
   if (!value) throw new Error(`${name} is not set. Run: node scripts/create-chat-stack-probe.mjs <web repo>`)
@@ -40,7 +40,7 @@ export default defineConfig({
       // through its Rust proxy (which the Tauri mock answers itself), and a
       // named host through the WebView with CORS, the way it reaches the real
       // cloud.
-      args: [`--host-resolver-rules=MAP ${need('LU_STACK_SUPABASE_HOST')} 127.0.0.1:${need('LU_STACK_SUPABASE_PORT')}, MAP ${new URL(need('LU_STACK_CLOUD')).hostname} 127.0.0.1, MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost`],
+      args: [`--host-resolver-rules=MAP ${need('PNY_STACK_SUPABASE_HOST')} 127.0.0.1:${need('PNY_STACK_SUPABASE_PORT')}, MAP ${new URL(need('PNY_STACK_CLOUD')).hostname} 127.0.0.1, MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost`],
     },
   },
   webServer: {
@@ -51,9 +51,9 @@ export default defineConfig({
     stdout: 'ignore',
     stderr: 'pipe',
     env: {
-      VITE_LU_CLOUD_URL: need('LU_STACK_CLOUD'),
-      VITE_LU_SUPABASE_URL: `https://${need('LU_STACK_SUPABASE_HOST')}`,
-      VITE_LU_SUPABASE_ANON_KEY: need('LU_STACK_ANON_KEY'),
+      VITE_PNY_CLOUD_URL: need('PNY_STACK_CLOUD'),
+      VITE_PNY_SUPABASE_URL: `https://${need('PNY_STACK_SUPABASE_HOST')}`,
+      VITE_PNY_SUPABASE_ANON_KEY: need('PNY_STACK_ANON_KEY'),
     },
   },
 })

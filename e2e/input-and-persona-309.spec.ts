@@ -4,7 +4,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
 import { openNewChat } from './support/ui'
 
 /**
- * LU 3.0.9, package P2 "input and persona":
+ * PNY 3.0.9, package P2 "input and persona":
  *
  *  - GH #198: custom sampling rows of a persona and of a chat reach the
  *    request, top level on the OpenAI protocol and inside `options` on
@@ -144,7 +144,7 @@ test('"New line": Enter adds a line, Ctrl+Enter sends', async ({ page }) => {
   await page.goto('/')
   await openNewChat(page)
   await page.evaluate(() => { Reflect.set(window, '__E2E_CHAT_BODIES__', []) })
-  const field = page.locator('textarea[data-lu-composer]')
+  const field = page.locator('textarea[data-pny-composer]')
   await expect(field).toHaveAttribute('placeholder', 'Message... (Ctrl+Enter to send)')
   await field.click()
   await page.keyboard.type('first line')

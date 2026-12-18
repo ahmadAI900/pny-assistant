@@ -1,4 +1,4 @@
-name: LU CodeQL config
+name: PNY CodeQL config
 
 # security-extended: the default queries plus the ones with more findings
 # and a little more noise. Generated, vendored and test-only trees are left

@@ -52,7 +52,7 @@ const satz = (id: string, summary: string, upToMessageId: string, replaced: numb
 describe('zwei Verdichtungen hintereinander', () => {
   // Der Fakt steht NUR im ersten Abschnitt. Wenn er die zweite Verdichtung
   // ueberlebt, dann ausschliesslich ueber die erste Zusammenfassung.
-  const FAKT = 'the deploy key lives in the vault under lu/PROD'
+  const FAKT = 'the deploy key lives in the vault under pny/PROD'
 
   const verlauf = [
     n('m1', 'user', `Remember this: ${FAKT}`),

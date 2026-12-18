@@ -1,12 +1,12 @@
 //! Add Sound on the Mac (3.1.4, Discord wish W67): a silent clip gets sound
 //! that fits what it shows. The LTX-2.3 pack of the second engine with the
-//! Foley LoRA of Lightricks, run by a runner of LU's own; the picture of the
+//! Foley LoRA of Lightricks, run by a runner of PNY's own; the picture of the
 //! clip is not touched, only the sound is made, and ffmpeg lays it under the
 //! original.
 //!
 //! A child module of `commands::video`, as `motion` is. David approved the
 //! LoRA on 27.11.2026 (LTX-2 Community License, the licence of the LTX-2.3
-//! packs LU loads already). Read from the sources, 27.11.2026:
+//! packs PNY loads already). Read from the sources, 27.11.2026:
 //!
 //!   - Lightricks trains Foley as "V2A": the video passes the transformer clean
 //!     and frozen, and only the audio is denoised
@@ -129,17 +129,17 @@ pub(super) fn job_json(model: &Path, gemma: Option<&Path>, clip: &Path, prompt: 
 }
 
 /// The flag that names the job file.
-pub(super) const JOB_FLAG: &str = "--lu-foley-job";
+pub(super) const JOB_FLAG: &str = "--pny-foley-job";
 
 /// The program of a run. It prints the engine's own progress lines and,
-/// in lines that begin with `LU-FOLEY `, what it does itself.
+/// in lines that begin with `PNY-FOLEY `, what it does itself.
 pub(super) const RUNNER: &str = r#"
 import json, os, subprocess, sys, traceback
 
 def say(**fields):
-    print("LU-FOLEY " + json.dumps(fields), flush=True)
+    print("PNY-FOLEY " + json.dumps(fields), flush=True)
 
-job = json.load(open(sys.argv[sys.argv.index("--lu-foley-job") + 1], encoding="utf-8"))
+job = json.load(open(sys.argv[sys.argv.index("--pny-foley-job") + 1], encoding="utf-8"))
 try:
     from imageio_ffmpeg import count_frames_and_secs, get_ffmpeg_exe, read_frames
     ffmpeg = get_ffmpeg_exe()
@@ -272,9 +272,9 @@ mod tests {
 
     fn pinned(file: &str) -> Option<String> {
         // The pinned engine's sources, when a test run has them beside it
-        // (LU_LTX2_MLX_SRC). Without them the name checks below read the
+        // (PNY_LTX2_MLX_SRC). Without them the name checks below read the
         // runner alone.
-        let root = std::env::var("LU_LTX2_MLX_SRC").ok()?;
+        let root = std::env::var("PNY_LTX2_MLX_SRC").ok()?;
         std::fs::read_to_string(Path::new(&root).join(file)).ok()
     }
 

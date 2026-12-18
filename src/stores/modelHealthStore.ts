@@ -62,7 +62,7 @@ export const useModelHealthStore = create<ModelHealthState>()(
         set({ staleModels: [], scanning: false, dismissed: false, lastScanTime: 0 }),
     }),
     {
-      name: 'locally-uncensored-model-health',
+      name: 'pny-assistant-model-health',
       storage: safeJSONStorage(),
       // `dismissed` persists as of 2.5.9: the banner re-ran its startup scan and
       // came back on EVERY launch while a stale model sat on disk, so closing it

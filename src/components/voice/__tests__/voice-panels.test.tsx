@@ -376,13 +376,13 @@ describe('VoiceSessionPanel', () => {
     expect(block().getAttribute('data-status')).toBe('running')
     // The look of the chat: what it does in the shimmer (CA U1: words, the
     // internal name is the tooltip), the three dots.
-    expect(block().querySelector('.lu-tool-shimmer')?.textContent).toBe('Searching the web for')
+    expect(block().querySelector('.pny-tool-shimmer')?.textContent).toBe('Searching the web for')
     expect(block().querySelector('[title="web_search"]')).not.toBeNull()
-    expect(block().querySelectorAll('.lu-band-dot')).toHaveLength(3)
+    expect(block().querySelectorAll('.pny-band-dot')).toHaveLength(3)
     send({ type: 'tool-done', id: 'call-1', status: 'failed', result: 'No connection.', durationMs: 1200 })
     expect(block().getAttribute('data-status')).toBe('failed')
     expect(block().textContent).toContain('1.2s')
-    expect(block().querySelector('.lu-tool-shimmer')).toBeNull()
+    expect(block().querySelector('.pny-tool-shimmer')).toBeNull()
     // Closed until it is opened, as in the chat.
     expect(block().textContent).not.toContain('No connection.')
     fireEvent.click(within(block()).getByRole('button'))
@@ -434,9 +434,9 @@ describe('VoiceSessionPanel', () => {
 
   it('a blocked microphone: the error, what to do about it, and a way to start again', () => {
     const view = render(createElement(VoiceSessionPanel))
-    send({ type: 'start', at: Date.now(), muted: false }, { type: 'failed', error: { kind: 'microphone-denied', message: 'LU is not allowed to use the microphone.' } })
+    send({ type: 'start', at: Date.now(), muted: false }, { type: 'failed', error: { kind: 'microphone-denied', message: 'PNY is not allowed to use the microphone.' } })
     const alert = view.getByRole('alert').textContent ?? ''
-    expect(alert).toContain('LU is not allowed to use the microphone.')
+    expect(alert).toContain('PNY is not allowed to use the microphone.')
     expect(alert).toMatch(/Then start again\.$/)
     fireEvent.click(view.getByRole('button', { name: 'Start again' }))
     expect(session.startVoiceSession).toHaveBeenCalledTimes(1)
@@ -446,7 +446,7 @@ describe('VoiceSessionPanel', () => {
     const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko)')
     try {
       const view = render(createElement(VoiceSessionPanel))
-      send({ type: 'start', at: Date.now(), muted: false }, { type: 'failed', error: { kind: 'microphone-denied', message: 'LU is not allowed to use the microphone.' } })
+      send({ type: 'start', at: Date.now(), muted: false }, { type: 'failed', error: { kind: 'microphone-denied', message: 'PNY is not allowed to use the microphone.' } })
       const alert = view.getByRole('alert').textContent ?? ''
       expect(alert).toContain('chosen as the input in the sound settings')
       expect(alert).not.toMatch(/privacy/i)

@@ -16,7 +16,7 @@
 
 export const IMAGE_READ_TOOL = 'image_read'
 
-/** What the tool reads. Pictures every web view of LU decodes. */
+/** What the tool reads. Pictures every web view of PNY decodes. */
 export const IMAGE_READ_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'] as const
 
 /**

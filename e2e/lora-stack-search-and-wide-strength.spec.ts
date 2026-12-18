@@ -13,7 +13,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
  *    20, and that number is the one in the graph ComfyUI gets.
  *
  * A stand-in ComfyUI answers over proxy_localhost, as in
- * lora-stack-follows-the-folder.spec.ts. LU_SHOTS=<folder> writes the
+ * lora-stack-follows-the-folder.spec.ts. PNY_SHOTS=<folder> writes the
  * screenshots there.
  */
 
@@ -24,7 +24,7 @@ const LORAS = [
   'detail_slider_xl.safetensors',
   'ohwx woman, red dress.safetensors',
 ]
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 
 async function boot(page: Page) {
   await page.addInitScript(tauriMockInit, { assistantReply: DEFAULT_ASSISTANT_REPLY, modelName: DEFAULT_MODEL_NAME, platform: 'windows' as const })

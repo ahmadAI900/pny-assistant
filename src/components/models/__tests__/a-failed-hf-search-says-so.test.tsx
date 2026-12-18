@@ -42,7 +42,7 @@ vi.mock('../../../api/kimi-k3-catalog', async (importOriginal) => ({
   kimiK31CatalogEntries: vi.fn(async () => []),
 }))
 vi.mock('../CivitaiSearchPanel', () => ({ CivitaiSearchPanel: () => null }))
-vi.mock('../../chat/LuEngineSwitchBar', () => ({ LuEngineSwitchBar: () => null }))
+vi.mock('../../chat/PnyEngineSwitchBar', () => ({ PnyEngineSwitchBar: () => null }))
 
 import { DiscoverModels } from '../DiscoverModels'
 import { HfSearchError } from '../../../api/discover'

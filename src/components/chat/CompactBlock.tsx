@@ -50,7 +50,7 @@ export function CompactBlock({ cut }: Props) {
         className="flex items-center gap-1.5 py-0.5 text-left enabled:hover:opacity-80 transition-opacity min-w-0"
       >
         <FoldVertical size={10} className="text-gray-500 dark:text-gray-500 shrink-0" />
-        <span className={`t-micro italic pr-0.5 ${running ? 'lu-tool-shimmer' : 'text-gray-600 dark:text-gray-400'}`}>
+        <span className={`t-micro italic pr-0.5 ${running ? 'pny-tool-shimmer' : 'text-gray-600 dark:text-gray-400'}`}>
           {label}
         </span>
         {canOpen && (

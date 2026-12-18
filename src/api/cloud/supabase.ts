@@ -17,8 +17,8 @@ import { isMobile } from '../../lib/device-kind'
 import { showPhoneOAuthPage, type PhoneOAuthPage } from '../../lib/phone-oauth-page'
 import { MOBILE_OAUTH_REDIRECT, parseOAuthCallbackUrl } from '../../lib/oauth-callback-url'
 
-const SESSION_ACCOUNT = 'lu-cloud-session'
-const LOCAL_KEY = 'lu-cloud-session'
+const SESSION_ACCOUNT = 'pny-cloud-session'
+const LOCAL_KEY = 'pny-cloud-session'
 
 // Keychain-first async storage adapter. Only a *permanent* keychain absence
 // (web build, Linux stub) latches the adapter to localStorage — a transient
@@ -45,7 +45,7 @@ function keychainAccount(key: string): string {
 
 // Written over a keychain entry whose delete failed: the entry survives
 // physically, but must never sign anyone back in. getItem reports it as absent.
-const TOMBSTONE = '__lu_signed_out__'
+const TOMBSTONE = '__pny_signed_out__'
 
 // ── localStorage fallback encoding ──────────────────────────────────────
 // Everything the keychain path does not take ends up here: Linux and the
@@ -64,7 +64,7 @@ const TOMBSTONE = '__lu_signed_out__'
 // folder, a support screenshot, another process grepping for `eyJ`. The real
 // store remains the OS vault, and a secret store for Linux is a Rust-side
 // change, not one this adapter can make.
-const FALLBACK_MARKER = 'lu.obf.1:'
+const FALLBACK_MARKER = 'pny.obf.1:'
 
 const B64_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
 
@@ -306,7 +306,7 @@ export type OAuthProvider = 'google' | 'github'
  *  allow-list entry that tolerates a query parameter — neither is reachable
  *  from here.
  *
- *  What IS reachable from here: never let that string pose as LU's own words.
+ *  What IS reachable from here: never let that string pose as PNY's own words.
  *  It is quoted and attributed, control characters are stripped so it cannot
  *  lay itself out as a second paragraph, the quote characters it could use to
  *  close the attribution are stripped, and it is cut to 200 characters. */
@@ -392,7 +392,7 @@ let pendingLogin: PendingLogin | null = null
 
 // ── Only a link somebody asked for (review N2) ──────────────────────────
 //
-// Any app or web page on the phone can open `lu://oauth/callback?code=x`.
+// Any app or web page on the phone can open `pny://oauth/callback?code=x`.
 // It cannot take over an account (PKCE: the verifier never leaves this
 // device), but the exchange it sets off ends a sign-in that is waiting, and
 // the auth client drops the verifier after a try, so the real link fails
@@ -400,7 +400,7 @@ let pendingLogin: PendingLogin | null = null
 // password reset was started from this phone a short while ago. The mark is
 // on disk, because the app may be started cold by the very link it waits for.
 
-const OAUTH_EXPECTED_KEY = 'lu-oauth-expected-until'
+const OAUTH_EXPECTED_KEY = 'pny-oauth-expected-until'
 /** A sign-in in the browser: the wait is five minutes, a cold start may take longer. */
 export const OAUTH_SIGNIN_WINDOW_MS = 15 * 60_000
 /** A reset mail is read later than a browser tab: as long as the link in it is good. */
@@ -605,7 +605,7 @@ export function __resetMobileOAuthForTests(): void {
  * failed: no network, too many requests, an address the server refuses.
  *
  * On a phone the link in the mail leads back into the app, through the same
- * `lu://oauth/callback` the sign-in with Google uses: this client speaks
+ * `pny://oauth/callback` the sign-in with Google uses: this client speaks
  * PKCE, so only the device that asked holds the verifier for the code in that
  * link, and handleOAuthCallbackUrl exchanges it. The exchange signs the user
  * in and says that the code came from a reset (see onPasswordRecovery), which

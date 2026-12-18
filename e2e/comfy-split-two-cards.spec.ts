@@ -14,16 +14,16 @@ import { gradientPng } from './support/png'
  *      gpu:1 behind the loaders, and every reader goes through them.
  *  (c) The same with a ComfyUI that still runs on one card: the graph goes
  *      out exactly as before.
- * LU_SHOTS=<folder> writes the screenshots there.
+ * PNY_SHOTS=<folder> writes the screenshots there.
  */
 
 const MODEL = 'juggernautXL.safetensors'
-const SHOTS = process.env.LU_SHOTS
+const SHOTS = process.env.PNY_SHOTS
 const PNG = gradientPng(512, 384).toString('base64')
 
 const R5080 = { index: 0, vendor: 'nvidia', name: 'NVIDIA GeForce RTX 5080', memory_mib: 16303, source: 'nvidia-smi' }
 const R4090 = { index: 1, vendor: 'nvidia', name: 'NVIDIA GeForce RTX 4090', memory_mib: 24564, source: 'nvidia-smi' }
-/** ComfyUI v0.42.4 /system_stats with LU's split: model card first. */
+/** ComfyUI v0.42.4 /system_stats with PNY's split: model card first. */
 const TWO = [
   { name: 'cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync', type: 'cuda', index: 0, vram_total: 25757220864 },
   { name: 'cuda:1 NVIDIA GeForce RTX 5080 : cudaMallocAsync', type: 'cuda', index: 1, vram_total: 17094475776 },

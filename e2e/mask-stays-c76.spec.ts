@@ -100,7 +100,7 @@ async function paintLeftHalf(page: Page) {
 
 test('C76: a painted mask stays when the editor opens again, shows on the preview and reaches the edit', async ({ page }) => {
   await boot(page)
-  const shots = process.env.LU_SHOTS
+  const shots = process.env.PNY_SHOTS
 
   await page.getByRole('button', { name: /Paint mask/ }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
@@ -136,7 +136,7 @@ test('C76: a painted mask stays when the editor opens again, shows on the previe
   await expect.poll(async () => (await mlxCalls(page)).filter((c) => c.cmd === 'mlx_generate').length, { timeout: 30_000 }).toBe(1)
   const calls = await mlxCalls(page)
   const gen = calls.find((c) => c.cmd === 'mlx_generate')!
-  expect(gen.raw.mask).toBe('/tmp/lu-e2e/videos/start-images/e2e-start.png')
+  expect(gen.raw.mask).toBe('/tmp/pny-e2e/videos/start-images/e2e-start.png')
   // Staged first the picture, then the mask.
   const staged = calls.filter((c) => c.cmd === 'video_stage_start_image')
   expect(staged).toHaveLength(2)

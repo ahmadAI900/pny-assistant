@@ -62,7 +62,7 @@ export const FIRST_TEXT_LOOK_MS = 25
 /** One more early record this long after the first: the first holds a few characters only. */
 export const SECOND_RECORD_AFTER_MS = 500
 
-const DB_NAME = 'lu-answer-checkpoints'
+const DB_NAME = 'pny-answer-checkpoints'
 const STORE = 'answers'
 /** Which runs began and which of them ended, written as durably as the answers (see RunMark). */
 const RUNS = 'runs'

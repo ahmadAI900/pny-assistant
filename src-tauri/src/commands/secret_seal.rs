@@ -1,22 +1,22 @@
-//! The seal on LU's vault entries while the agent sandbox is on (Windows,
+//! The seal on PNY's vault entries while the agent sandbox is on (Windows,
 //! 3.1.8).
 //!
 //! The Windows Credential Manager answers by user, not by integrity level: a
 //! command in the agent sandbox (Low integrity, agent_sandbox_win.rs) reads
-//! every password the user keeps there. LU's own entries (provider keys, the
+//! every password the user keeps there. PNY's own entries (provider keys, the
 //! cloud session, the remote channel key, parked keys) are therefore sealed
 //! while the sandbox is on: the vault holds `PREFIX` and a ChaCha20-Poly1305
-//! box, and the key of that box sits in a file in LU's data folder under a
-//! Medium label with "no read up". LU (Medium) reads it, a sandboxed command
-//! (Low) cannot. The Credential Manager stays where LU keeps its secrets, so
+//! box, and the key of that box sits in a file in PNY's data folder under a
+//! Medium label with "no read up". PNY (Medium) reads it, a sandboxed command
+//! (Low) cannot. The Credential Manager stays where PNY keeps its secrets, so
 //! nothing moves and the chunking of long values works as before.
 //!
-//! The seal is only on while the sandbox is on and LU runs. Switching the
+//! The seal is only on while the sandbox is on and PNY runs. Switching the
 //! sandbox off opens every sealed entry again, so a user who never turns it
-//! on keeps the vault exactly as 3.1.7 wrote it. LU also opens them when it
+//! on keeps the vault exactly as 3.1.7 wrote it. PNY also opens them when it
 //! quits, after every sandboxed process has ended, and seals them again at
-//! its next start, so an older LU reads them after a downgrade. Only a quit
-//! LU never saw (a crash, a power cut) leaves them sealed. Every change of an
+//! its next start, so an older PNY reads them after a downgrade. Only a quit
+//! PNY never saw (a crash, a power cut) leaves them sealed. Every change of an
 //! entry keeps the old value in a stage entry until the new one reads back,
 //! so a crash in the middle never loses both. This file is the pure part
 //! (box, key format, the order of those steps), built and tested on every
@@ -29,14 +29,14 @@ use ring::aead::{Aad, LessSafeKey, Nonce, UnboundKey, CHACHA20_POLY1305, NONCE_L
 use ring::rand::{SecureRandom, SystemRandom};
 
 /// Head of a sealed value. Neither a provider key, the session JSON nor the
-/// chunk marker (`__lu_chunks__:`) starts with it.
-pub const PREFIX: &str = "__lu_sealed1__:";
+/// chunk marker (`__pny_chunks__:`) starts with it.
+pub const PREFIX: &str = "__pny_sealed1__:";
 
 /// Length of the key in the key file.
 pub const KEY_LEN: usize = 32;
 
-/// The folder in LU's data folder that holds the key file. The sandbox lists
-/// it among LU's secret places on every platform (agent_sandbox.rs).
+/// The folder in PNY's data folder that holds the key file. The sandbox lists
+/// it among PNY's secret places on every platform (agent_sandbox.rs).
 pub const KEY_DIR: &str = "vault";
 
 /// The key file inside [`KEY_DIR`].
@@ -90,7 +90,7 @@ pub fn unseal(key: &[u8; KEY_LEN], sealed: &str) -> Option<String> {
 }
 
 /// The vault account behind a Credential Manager target name, as the keyring
-/// crate writes it (`{account}.{service}`), for the parked keys LU finds by
+/// crate writes it (`{account}.{service}`), for the parked keys PNY finds by
 /// enumeration. None for a chunk (`account#N`, sealed with its head) and for
 /// targets of other services.
 pub fn account_of_target(target: &str, service: &str) -> Option<String> {
@@ -102,7 +102,7 @@ pub fn account_of_target(target: &str, service: &str) -> Option<String> {
 }
 
 /// The raw values of the vault, as they are stored (the Credential Manager in
-/// LU, a map in the tests).
+/// PNY, a map in the tests).
 pub trait Raw {
     fn get(&self, account: &str) -> Result<Option<String>, String>;
     fn set(&self, account: &str, value: &str) -> Result<(), String>;
@@ -110,7 +110,7 @@ pub trait Raw {
 }
 
 /// The entry that holds the old value of `account` while it is replaced.
-pub const STAGE_SUFFIX: &str = "~lu-stage";
+pub const STAGE_SUFFIX: &str = "~pny-stage";
 
 pub fn stage_of(account: &str) -> String {
     format!("{account}{STAGE_SUFFIX}")
@@ -211,7 +211,7 @@ pub fn unseal_entries(store: &impl Raw, key: Option<&[u8; KEY_LEN]>, accounts: &
     }
 }
 
-/// LU quits: no sandboxed process may see the vault open. So the sandbox
+/// PNY quits: no sandboxed process may see the vault open. So the sandbox
 /// takes no new command (`stop_new`), every sandboxed process ends and is
 /// waited for (`end_all`), and only when all of them are gone are the
 /// entries opened (`open`). If one did not end, they stay sealed.
@@ -222,7 +222,7 @@ pub fn open_for_quit(
 ) -> Result<(), String> {
     stop_new();
     if !end_all() {
-        return Err("a command of the agent sandbox did not end, LU's saved keys stay sealed".into());
+        return Err("a command of the agent sandbox did not end, PNY's saved keys stay sealed".into());
     }
     open()
 }
@@ -290,15 +290,15 @@ mod tests {
     #[test]
     fn sealing_and_opening_come_back_to_the_same_values() {
         let k = new_key().unwrap();
-        let m = mem(&[("lu-cloud-session", "{\"token\":\"t\"}"), ("openai", "sk-1")]);
-        let all = accounts(&["lu-cloud-session", "openai", "missing"]);
+        let m = mem(&[("pny-cloud-session", "{\"token\":\"t\"}"), ("openai", "sk-1")]);
+        let all = accounts(&["pny-cloud-session", "openai", "missing"]);
         assert_eq!(seal_entries(&m, &k, &all).unwrap(), 2);
         assert!(m.map.borrow().values().all(|v| is_sealed(v)));
         assert!(!m.map.borrow().keys().any(|a| is_stage(a)), "no stage is left");
         assert_eq!(seal_entries(&m, &k, &all).unwrap(), 0, "a sealed entry is not sealed twice");
         assert_eq!(unseal_entries(&m, Some(&k), &all).unwrap(), (2, 0));
         assert_eq!(m.get("openai").unwrap().as_deref(), Some("sk-1"));
-        assert_eq!(m.get("lu-cloud-session").unwrap().as_deref(), Some("{\"token\":\"t\"}"));
+        assert_eq!(m.get("pny-cloud-session").unwrap().as_deref(), Some("{\"token\":\"t\"}"));
         assert_eq!(m.map.borrow().len(), 2);
     }
 
@@ -365,7 +365,7 @@ mod tests {
 
     #[test]
     fn stage_names_are_known() {
-        assert_eq!(stage_of("parked-key:x"), "parked-key:x~lu-stage");
+        assert_eq!(stage_of("parked-key:x"), "parked-key:x~pny-stage");
         assert!(is_stage(&stage_of("openai")));
         assert!(!is_stage("openai"));
     }
@@ -431,7 +431,7 @@ mod tests {
 
     #[test]
     fn plain_values_are_not_sealed_ones() {
-        for v in ["sk-ant-abc", "{\"access_token\":1}", "__lu_chunks__:3", "", "hf_x"] {
+        for v in ["sk-ant-abc", "{\"access_token\":1}", "__pny_chunks__:3", "", "hf_x"] {
             assert!(!is_sealed(v), "{v}");
             assert_eq!(unseal(&new_key().unwrap(), v), None);
         }
@@ -454,7 +454,7 @@ mod tests {
 
     #[test]
     fn targets_map_back_to_accounts() {
-        let svc = "com.purpledoubled.locally-uncensored";
+        let svc = "com.purpledoubled.pny-assistant";
         assert_eq!(account_of_target(&format!("parked-key:lmstudio.{svc}"), svc).as_deref(), Some("parked-key:lmstudio"));
         assert_eq!(account_of_target(&format!("parked-key:lmstudio#0.{svc}"), svc), None, "a chunk goes with its head");
         assert_eq!(account_of_target("parked-key:x.other-service", svc), None);

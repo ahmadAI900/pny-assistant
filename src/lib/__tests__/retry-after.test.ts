@@ -48,7 +48,7 @@ describe('parseRetryAfter', () => {
 
 describe('retryDelayMs', () => {
   const throttled = (ms?: number) =>
-    new ProviderError('too many requests', 'lu-cloud', 'rate_limit', 429, undefined, ms)
+    new ProviderError('too many requests', 'pny-cloud', 'rate_limit', 429, undefined, ms)
 
   it('waits what the server asked for, instead of guessing far too short', () => {
     expect(retryDelayMs(throttled(45_000), 1)).toBe(45_000)

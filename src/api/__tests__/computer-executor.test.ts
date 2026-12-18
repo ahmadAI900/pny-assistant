@@ -25,10 +25,10 @@ const text = (name: string, extra: Record<string, unknown> = {}) => ({ name, typ
 const MODELS: AIModel[] = [
   text('gemma3:12b'),
   text('qwen2.5:7b'),
-  text('lu-cloud::vendor/sees', { supportsVision: true }),
-  text('lu-cloud::vendor/blind', { supportsVision: false }),
+  text('pny-cloud::vendor/sees', { supportsVision: true }),
+  text('pny-cloud::vendor/blind', { supportsVision: false }),
   // A cloud row that only sounds like a vision model is not offered: the catalog decides.
-  text('lu-cloud::vendor/llava-like'),
+  text('pny-cloud::vendor/llava-like'),
   { name: 'flux-dev', type: 'image' } as unknown as AIModel,
 ]
 
@@ -43,7 +43,7 @@ describe('executorCandidates', () => {
   it('offers local models that can see and cloud models the catalog lists with image input', () => {
     expect(executorCandidates(MODELS).map((c) => [c.name, c.where])).toEqual([
       ['gemma3:12b', 'local'],
-      ['lu-cloud::vendor/sees', 'cloud'],
+      ['pny-cloud::vendor/sees', 'cloud'],
     ])
   })
 })
@@ -78,8 +78,8 @@ describe('resolveExecutor', () => {
   })
 
   it('uses the chosen model, whatever the chat model is', async () => {
-    useComputerStore.setState({ executorModel: 'lu-cloud::vendor/sees' })
-    expect(await resolveExecutor()).toMatchObject({ model: 'lu-cloud::vendor/sees', sees: true })
+    useComputerStore.setState({ executorModel: 'pny-cloud::vendor/sees' })
+    expect(await resolveExecutor()).toMatchObject({ model: 'pny-cloud::vendor/sees', sees: true })
   })
 
   it('falls back to the chat model when the chosen one is gone from the list', async () => {
@@ -146,7 +146,7 @@ describe('with the picture or from the list: the model decides, in one place', (
   })
 
   it('a model of another runtime or of the cloud is not asked at the engine', async () => {
-    useModelStore.setState({ models: MODELS, activeModel: 'lu-cloud::vendor/sees' })
+    useModelStore.setState({ models: MODELS, activeModel: 'pny-cloud::vendor/sees' })
     engine.models = []
     expect(await resolveExecutor()).toMatchObject({ sees: true })
     useModelStore.setState({ activeModel: 'qwen2.5:7b' })

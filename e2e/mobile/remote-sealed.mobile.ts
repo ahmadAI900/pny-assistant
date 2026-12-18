@@ -1,5 +1,5 @@
 /**
- * Remote over the sealed channel (REMOTE-PROTOKOLL v2, LU 3.0.7), in a
+ * Remote over the sealed channel (REMOTE-PROTOKOLL v2, PNY 3.0.7), in a
  * browser without Tauri.
  *
  * The page runs as on a phone: a Tauri bridge is there, and the commands
@@ -12,7 +12,7 @@
  * comparison code on the Wi-Fi code way, "Confirm on your computer", and
  * unpairing from Settings.
  *
- *   LU_E2E_PORT=5391 LU_E2E_ONLY=remote-sealed npx playwright test --project=mobile --workers=2
+ *   PNY_E2E_PORT=5391 PNY_E2E_ONLY=remote-sealed npx playwright test --project=mobile --workers=2
  */
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 import { startFakeDesktop, type FakeDesktop } from '../../src/mobile/remote/__tests__/fakeDesktop'
@@ -59,7 +59,7 @@ async function phone(context: BrowserContext, desk: FakeDesktop): Promise<Phone>
     if (args.token) headers.authorization = `Bearer ${args.token}`
     if (args.body != null) headers['content-type'] = 'application/json'
     const answer = await fetch(toDesk(desk, `${args.baseUrl}${args.path}`), { method: args.method, headers, body: args.body ?? undefined })
-    return { status: answer.status, body: answer.status === 204 ? '' : await answer.text(), refreshedToken: answer.headers.get('x-lu-refreshed-token'), memoryRevoked: false }
+    return { status: answer.status, body: answer.status === 204 ? '' : await answer.text(), refreshedToken: answer.headers.get('x-pny-refreshed-token'), memoryRevoked: false }
   })
   await context.exposeFunction('__e2eSealed', async (cmd: string, args: Record<string, unknown>) => {
     try {
@@ -176,7 +176,7 @@ test.describe('remote over the sealed channel', () => {
     expect(await measureLayout(page)).toEqual({ overflow: [], small: [], pageScrolls: false })
     await page.getByTestId('m-remote-connect-submit').tap()
     await expect(page.getByTestId('m-remote-connect-confirm')).toContainText('Confirm on your computer')
-    await expect(page.getByTestId('m-remote-connect-confirm')).toContainText('Allow this phone in LU on Studio PC')
+    await expect(page.getByTestId('m-remote-connect-confirm')).toContainText('Allow this phone in PNY on Studio PC')
     // The computer shows a comparison code and the device ID on the QR way too (Desktop f72041dab): so does the phone.
     await expect(page.getByTestId('m-remote-connect-sas')).toHaveAttribute('data-sas', /^\d{6}$/)
     await expect(page.getByTestId('m-remote-connect-fingerprint')).toHaveAttribute('data-fingerprint', deviceFingerprint(p.sealed.deviceId))

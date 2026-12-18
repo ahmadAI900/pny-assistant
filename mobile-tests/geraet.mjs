@@ -14,8 +14,8 @@
 //   node geraet.mjs ios-loeschen <name|udid>
 //
 // Gestoppt und geloescht wird nur, was dieses Werkzeug in diesem Arbeitsverzeichnis
-// selbst gestartet hat (Merkzettel in .werkzeug/geraete). LU_Phone, LU_Fresh und
-// LU_Bauer gehoeren David: Sie zaehlen mit, werden aber nie gestartet, gestoppt
+// selbst gestartet hat (Merkzettel in .werkzeug/geraete). PNY_Phone, PNY_Fresh und
+// PNY_Bauer gehoeren David: Sie zaehlen mit, werden aber nie gestartet, gestoppt
 // oder geloescht.
 //
 // Umgebung: GERAET_START_MS (Frist fuer das Hochfahren, Standard 300000)
@@ -56,7 +56,7 @@ function schreibeZettel(art, kennung, daten) {
 // als Sperre (mkdir ist unteilbar) haelt Zaehlen und Starten zusammen. Eine Sperre, die
 // aelter als zwei Minuten ist, stammt von einem abgebrochenen Lauf und wird uebernommen.
 async function mitStartSperre(fn) {
-  const sperre = join(tmpdir(), 'lu-geraetestart.sperre')
+  const sperre = join(tmpdir(), 'pny-geraetestart.sperre')
   const ende = Date.now() + 150000
   for (;;) {
     try {

@@ -1,4 +1,4 @@
-/* LU Mobile: one stylesheet for the whole shell.
+/* PNY Mobile: one stylesheet for the whole shell.
    Loaded only from src/mobile/boot, so it lands in the lazy mobile chunk and
    never in the desktop bundle. Plain CSS with classes m-* and variables --m-*,
    no Tailwind utilities (mobile-docs/design/ARCHITEKTUR.md 2.4). */

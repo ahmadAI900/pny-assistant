@@ -14,10 +14,10 @@
  * The only exception is a link inside running text. Every exception a run
  * meets is printed with its reason. Controls without a test id are counted
  * and measured too, but they do not fail the test: they are listed in the
- * file LU_TOUCH_OUT names.
+ * file PNY_TOUCH_OUT names.
  *
- * Run:  LU_E2E_PORT=<own port> LU_E2E_ONLY=touchziele npx playwright test --project=mobile
- *       LU_TOUCH_OUT=<file.json> writes the full list of what was measured.
+ * Run:  PNY_E2E_PORT=<own port> PNY_E2E_ONLY=touchziele npx playwright test --project=mobile
+ *       PNY_TOUCH_OUT=<file.json> writes the full list of what was measured.
  */
 import { writeFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
@@ -155,9 +155,9 @@ for (const size of SIZES) {
           body: JSON.stringify({ summary, small: [...small.values()] }, null, 2),
           contentType: 'application/json',
         })
-        if (process.env.LU_TOUCH_OUT)
+        if (process.env.PNY_TOUCH_OUT)
           writeFileSync(
-            process.env.LU_TOUCH_OUT.replace(/\.json$/, `-${size.name}-${system.os}.json`),
+            process.env.PNY_TOUCH_OUT.replace(/\.json$/, `-${size.name}-${system.os}.json`),
             JSON.stringify(
               {
                 summary,

@@ -6,17 +6,17 @@ import { seedOnboardingDone } from './support/cloud-mock'
 import { openNewChat, appModules, type AppWindow, expectWorkspaceAsk, answerWorkspaceAsk } from './support/ui'
 
 /**
- * Every state of LU while it works on the screen, in both themes: the panel
+ * Every state of PNY while it works on the screen, in both themes: the panel
  * at work and after a step that did not work, with each question, with the
  * switch to Autonomous and paused, and the bar of a window that does not
  * shrink. Through all of them the panel keeps its size and its place.
  *
- * With LU_COMPUTER_SHOTS set to a folder, each state is saved there as a
+ * With PNY_COMPUTER_SHOTS set to a folder, each state is saved there as a
  * picture, over a picture of a desktop as the real window would lie over
  * one. No real window, screen, mouse or keyboard: Rust is the mock.
  */
 
-const SHOTS = process.env.LU_COMPUTER_SHOTS
+const SHOTS = process.env.PNY_COMPUTER_SHOTS
 const MODEL = 'gemma-3-12b-it-q4_k_m'
 const screen = (name: string) => readFileSync(resolve(process.cwd(), 'e2e/fixtures/computer-task', name)).toString('base64')
 const SCREENS = ['01-editor.jpg', '02-save-dialog.jpg', '03-saved.jpg'].map(screen)
@@ -40,14 +40,14 @@ async function boot(page: Page, theme: Theme, opts: { computer?: NonNullable<Tau
   })
   await seedOnboardingDone(page)
   await page.addInitScript((allowed) => {
-    window.localStorage.setItem('locally-uncensored-permissions', JSON.stringify({
+    window.localStorage.setItem('pny-assistant-permissions', JSON.stringify({
       state: {
         globalPermissions: { filesystem: 'auto', terminal: 'auto', desktop: 'auto', web: 'auto', system: 'auto', image: 'auto', video: 'auto', workflow: 'auto' },
         conversationOverrides: {}, perToolOverrides: {}, modeScope: 'agent',
       },
       version: 2,
     }))
-    window.localStorage.setItem('locally-uncensored-computer', JSON.stringify({
+    window.localStorage.setItem('pny-assistant-computer', JSON.stringify({
       state: { enabled: true, alwaysAllowed: allowed ? [{ key: 'notepad.exe', name: 'Notepad' }] : [], executorModel: null },
       version: 1,
     }))
@@ -116,7 +116,7 @@ for (const theme of THEMES) {
       const surface = page.getByTestId('computer-surface')
       const panel = page.getByTestId('computer-panel')
 
-      const app = panel.getByRole('group', { name: 'Allow LU to control Notepad?' })
+      const app = panel.getByRole('group', { name: 'Allow PNY to control Notepad?' })
       await expect(app).toBeVisible({ timeout: 30_000 })
       await expect(surface).toHaveAttribute('data-surface', 'panel')
       await expect(surface).toHaveAttribute('data-waiting', '')
@@ -175,7 +175,7 @@ for (const theme of THEMES) {
       await desktopBehind(page)
       await shot(page, theme, '01b-working-autonomous')
       await moveTheMouse(page)
-      const paused = page.getByRole('alertdialog', { name: 'LU has paused' })
+      const paused = page.getByRole('alertdialog', { name: 'PNY has paused' })
       await expect(paused).toBeVisible({ timeout: 2000 })
       expect(await page.getByTestId('computer-surface').boundingBox()).toEqual(box)
       await shot(page, theme, '07-paused-view')
@@ -185,7 +185,7 @@ for (const theme of THEMES) {
       await boot(page, theme, { computer: { shrinks: false } })
       await startAgentChat(page)
       await send(page, 'Save my note.')
-      const app = page.getByRole('group', { name: 'Allow LU to control Notepad?' })
+      const app = page.getByRole('group', { name: 'Allow PNY to control Notepad?' })
       await expect(app).toBeVisible({ timeout: 30_000 })
       await expect(page.getByTestId('computer-control-bar')).toBeVisible()
       await shot(page, theme, '08-window-question-above-the-input', false)

@@ -52,12 +52,12 @@ test('mac settings: Local Media is about the engines, and its models live in the
   await expect(panel.getByRole('button', { name: /Remove/i })).toHaveCount(0)
   // Nothing is loaded in the mocked engine, so there is nothing to free.
   await expect(panel.getByRole('button', { name: 'Free memory' })).toBeDisabled()
-  await expect(panel.locator('[data-mlx-row="storage"]')).toContainText('/tmp/lu-e2e/mlx-video')
-  if (process.env.LU_SHOTS) {
+  await expect(panel.locator('[data-mlx-row="storage"]')).toContainText('/tmp/pny-e2e/mlx-video')
+  if (process.env.PNY_SHOTS) {
     await page.setViewportSize({ width: 1280, height: 1000 })
     await panel.locator('[data-mlx-row="storage"]').scrollIntoViewIfNeeded()
     await page.waitForTimeout(600)
-    await page.screenshot({ path: `${process.env.LU_SHOTS}/settings-local-media.png` })
+    await page.screenshot({ path: `${process.env.PNY_SHOTS}/settings-local-media.png` })
   }
 
   await panel.getByRole('button', { name: 'Manage models' }).click()
@@ -354,7 +354,7 @@ test('mac local: Animate Image hands the picked image to the MLX video model', a
   await expect(page.getByText('Drop an image to animate')).toHaveCount(0)
   await expect(page.getByTitle('Add a start image first.')).toHaveCount(0)
   await expect(create).toBeEnabled()
-  if (process.env.LU_SHOTS) await page.screenshot({ path: `${process.env.LU_SHOTS}/mac-animate-source.png` })
+  if (process.env.PNY_SHOTS) await page.screenshot({ path: `${process.env.PNY_SHOTS}/mac-animate-source.png` })
   await create.click()
 
   await expect
@@ -368,7 +368,7 @@ test('mac local: Animate Image hands the picked image to the MLX video model', a
   // staging answered with.
   expect(gen.id).toBe('wan22-ti2v-5b-q8')
   expect(gen.prompt).toContain('slow push in')
-  expect(gen.raw.init_image).toBe('/tmp/lu-e2e/videos/start-images/e2e-start.png')
+  expect(gen.raw.init_image).toBe('/tmp/pny-e2e/videos/start-images/e2e-start.png')
   expect(await comfyCalls(page)).toHaveLength(0)
 })
 
@@ -415,7 +415,7 @@ test('mac local: Extend Video hands the last frame of the picked clip to the MLX
   // The model that takes an image, not the text only one.
   expect(gen.id).toBe('wan22-ti2v-5b-q8')
   expect(gen.prompt).toContain('keeps dancing')
-  expect(gen.raw.init_image).toBe('/tmp/lu-e2e/videos/start-images/e2e-start.png')
+  expect(gen.raw.init_image).toBe('/tmp/pny-e2e/videos/start-images/e2e-start.png')
   expect(await comfyCalls(page)).toHaveLength(0)
 })
 
@@ -505,7 +505,7 @@ test('mac local: Edit with Qwen-Image 2.1 hands the picked image and the prompt 
   await expect(page.getByText(/leave the mask empty to edit the whole image/)).toBeVisible()
   await expect(page.getByRole('button', { name: /Paint mask/ })).toBeVisible()
   await expect(page.getByTestId('reference-strip')).toBeVisible()
-  if (process.env.LU_SHOTS) await page.screenshot({ path: `${process.env.LU_SHOTS}/mac-edit-source.png` })
+  if (process.env.PNY_SHOTS) await page.screenshot({ path: `${process.env.PNY_SHOTS}/mac-edit-source.png` })
 
   await page.locator('textarea').first().fill('make the car blue')
   await page.getByRole('button', { name: /^Create$/ }).last().click()
@@ -518,7 +518,7 @@ test('mac local: Edit with Qwen-Image 2.1 hands the picked image and the prompt 
   // path the staging answered with.
   expect(gen.model).toBe('qwen-image-2.1-8bit')
   expect(gen.prompt).toBe('make the car blue')
-  expect(gen.raw.images).toEqual(['/tmp/lu-e2e/videos/start-images/e2e-start.png'])
+  expect(gen.raw.images).toEqual(['/tmp/pny-e2e/videos/start-images/e2e-start.png'])
   // Where Windows opens this model: 25 steps and CFG 1.0. The canvas, the
   // side the image is scaled to, is 1056 and not Windows' 1024: on the Mac
   // the model does not edit on 1024 x 1024 and the engine runs 1056 (real
@@ -546,7 +546,7 @@ test('mac local: Native HiRes in Edit runs the edited picture again at the large
   await expect(hires).toBeVisible()
   await hires.click()
   await expect(drawer(page).getByText('A second pass over the edited picture at a larger size')).toBeVisible()
-  if (process.env.LU_SHOTS) await page.screenshot({ path: `${process.env.LU_SHOTS}/mac-edit-hires-drawer.png` })
+  if (process.env.PNY_SHOTS) await page.screenshot({ path: `${process.env.PNY_SHOTS}/mac-edit-hires-drawer.png` })
   await page.keyboard.press('Escape')
 
   await page.locator('textarea').first().fill('make the car blue')
@@ -554,7 +554,7 @@ test('mac local: Native HiRes in Edit runs the edited picture again at the large
   await expect.poll(() => generates(page), { timeout: 30_000 }).toBe(2)
   const gens = (await mlxCalls(page)).filter((c) => c.cmd === 'mlx_generate')
   // First the edit of the picked picture, as without HiRes.
-  expect(gens[0].raw.images).toEqual(['/tmp/lu-e2e/videos/start-images/e2e-start.png'])
+  expect(gens[0].raw.images).toEqual(['/tmp/pny-e2e/videos/start-images/e2e-start.png'])
   expect(gens[0].raw.resolution).toBe(1056)
   // Then the edited picture (768 x 512 from the engine) at 1.5 times its size.
   expect(gens[1].raw.images).toHaveLength(1)
@@ -612,7 +612,7 @@ test('mac local: steps, CFG, size, seed and negative prompt reach Qwen-Image 2.1
   // picture (lib/mac-hires). The latent upscale method is Windows only.
   await expect(drawer(page).getByText('Native HiRes')).toBeVisible()
   await expect(drawer(page).getByText('Latent upscale method')).toHaveCount(0)
-  if (process.env.LU_SHOTS) await page.screenshot({ path: `${process.env.LU_SHOTS}/mac-qwen21-settings.png` })
+  if (process.env.PNY_SHOTS) await page.screenshot({ path: `${process.env.PNY_SHOTS}/mac-qwen21-settings.png` })
   await page.keyboard.press('Escape')
 
   await page.getByRole('button', { name: 'Negative', exact: true }).click()
@@ -732,10 +732,10 @@ test('mac local: the edit enhancer reads the image of the edit, and the edit tak
   const enhance = requireCall(calls, 'mlx_enhance_prompt')
   expect(enhance.model).toBe('qwen-image-2.1-pe-i2i-4bit')
   expect(enhance.prompt).toBe('make the car blue')
-  expect(enhance.raw.images).toEqual(['/tmp/lu-e2e/videos/start-images/e2e-start.png'])
+  expect(enhance.raw.images).toEqual(['/tmp/pny-e2e/videos/start-images/e2e-start.png'])
   const gen = requireCall(calls, 'mlx_generate')
   expect(gen.prompt).toBe('A long rewritten prompt from the Qwen enhancer.')
-  expect(gen.raw.images).toEqual(['/tmp/lu-e2e/videos/start-images/e2e-start.png'])
+  expect(gen.raw.images).toEqual(['/tmp/pny-e2e/videos/start-images/e2e-start.png'])
   expect(calls.findIndex((c) => c.cmd === 'mlx_enhance_prompt')).toBeLessThan(calls.findIndex((c) => c.cmd === 'mlx_generate'))
 })
 
@@ -953,7 +953,7 @@ test('mac local: a LoRA is added, its strength set, and Generate sends the stack
   await detail.fill('1.25')
   await detail.blur()
   await expect.poll(() => savedStack(page)).toEqual([{ name: 'slider.safetensors', strength: -4 }, { name: 'qwen/detail.safetensors', strength: 1.25 }])
-  if (process.env.LU_SHOTS) await page.screenshot({ path: `${process.env.LU_SHOTS}/mac-lora-stack.png` })
+  if (process.env.PNY_SHOTS) await page.screenshot({ path: `${process.env.PNY_SHOTS}/mac-lora-stack.png` })
 
   // Open folder shows the Mac's folder in Finder.
   await drawer(page).getByRole('button', { name: /Open folder/ }).click()
@@ -1011,10 +1011,10 @@ test('mac local: LoRA names that differ only at their end are readable in full, 
   await expect(drawer(page).getByText('· 1 active')).toBeVisible()
   await expect(drawer(page).getByTestId('lora-stack-refused')).toBeVisible()
   await drawer(page).getByTestId('lora-stack-refused').scrollIntoViewIfNeeded()
-  if (process.env.LU_SHOTS) {
+  if (process.env.PNY_SHOTS) {
     // The Expert group is still unfolding: the picture waits, the checks below do not need to.
     await page.waitForTimeout(600)
-    await page.screenshot({ path: `${process.env.LU_SHOTS}/mac-lora-names-${process.env.LU_SHOT_TAG ?? 'after'}.png` })
+    await page.screenshot({ path: `${process.env.PNY_SHOTS}/mac-lora-names-${process.env.PNY_SHOT_TAG ?? 'after'}.png` })
   }
   for (const name of [...twins, kohya]) {
     const whole = await drawer(page).getByText(name, { exact: true }).evaluate((el) => {
@@ -1135,7 +1135,7 @@ test('mac settings: Local Media names the LoRA folder and opens it', async ({ pa
   await page.getByRole('button', { name: /Local Media \(Apple MLX\)/i }).click()
   const row = page.getByTestId('mlx-media-settings').locator('[data-mlx-row="loras"]')
   await expect(row).toContainText('2 LoRAs in this folder')
-  await expect(row).toContainText('/tmp/lu-e2e/loras')
+  await expect(row).toContainText('/tmp/pny-e2e/loras')
   await row.getByRole('button', { name: /Open folder/ }).click()
   await expect.poll(async () => (await mlxCalls(page)).filter((c) => c.cmd === 'mlx_loras_open_folder').length).toBe(1)
 })

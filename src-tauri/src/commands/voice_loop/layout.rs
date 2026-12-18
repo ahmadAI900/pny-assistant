@@ -1,7 +1,7 @@
 //! Where the voice loop lives on disk, and which machines it runs on.
 //!
 //! Two roots. The sidecar directory is read-only and ships with the app
-//! (`lu_voice_loop/`, `requirements.txt`, `models.json`, `python.json`). The
+//! (`pny_voice_loop/`, `requirements.txt`, `models.json`, `python.json`). The
 //! data root is `data_dir()/voice`, or `voice` in the folder chosen for it
 //! (`crate::runtime_root`), and holds everything the setup downloads: the
 //! private Python, the venv, the models and the install marker.
@@ -15,8 +15,8 @@ use std::path::{Path, PathBuf};
 /// The files that make a directory the voice loop sidecar. A directory missing
 /// one of them is a broken bundle and is reported as such.
 pub const SIDECAR_FILES: &[&str] = &[
-    "lu_voice_loop/__main__.py",
-    "lu_voice_loop/__init__.py",
+    "pny_voice_loop/__main__.py",
+    "pny_voice_loop/__init__.py",
     "requirements.txt",
     "models.json",
     "python.json",
@@ -139,7 +139,7 @@ pub fn resolve_sidecar_dir(resource_dir: Option<&Path>, dev_dir: Option<&Path>) 
             return Ok(plain_path(&candidate));
         }
     }
-    Err("The voice loop files are missing from this installation. Reinstall LU to restore them.".to_string())
+    Err("The voice loop files are missing from this installation. Reinstall PNY to restore them.".to_string())
 }
 
 /// The source tree's sidecar directory, in a debug build only.
@@ -249,7 +249,7 @@ mod tests {
         fake_sidecar(&bundled);
         std::fs::remove_file(bundled.join("models.json")).unwrap();
         let err = resolve_sidecar_dir(Some(tmp.path()), None).unwrap_err();
-        assert!(err.contains("Reinstall LU"), "{err}");
+        assert!(err.contains("Reinstall PNY"), "{err}");
     }
 
     #[test]
@@ -261,13 +261,13 @@ mod tests {
     #[test]
     fn a_verbatim_drive_path_loses_its_prefix() {
         assert_eq!(
-            plain_path_text(r"\\?\C:\Program Files\Locally Uncensored\resources").as_deref(),
-            Some(r"C:\Program Files\Locally Uncensored\resources")
+            plain_path_text(r"\\?\C:\Program Files\PNY Assistant\resources").as_deref(),
+            Some(r"C:\Program Files\PNY Assistant\resources")
         );
         // A network share has no short form, and a plain path needs nothing.
         assert_eq!(plain_path_text(r"\\?\UNC\server\share\x"), None);
         assert_eq!(plain_path_text(r"C:\Users\a b\x"), None);
-        assert_eq!(plain_path_text("/opt/lu/resources"), None);
+        assert_eq!(plain_path_text("/opt/pny/resources"), None);
     }
 
     #[test]

@@ -32,7 +32,7 @@ interface PermissionState {
    * Ask / Bypass for Agent mode, one switch (3.1.7, David 11.12.2026: the
    * nine rows were "viel zu kompliziert"). Bypass runs every tool that would
    * ask first without a card; 'blocked' stays blocked, read-only runs stay
-   * read-only, LU's approval guard in Rust still asks. Read at every tool
+   * read-only, PNY's approval guard in Rust still asks. Read at every tool
    * call, so a flip applies to the running chat at its next call.
    * The Code tab keeps its own Ask/Bypass/Plan per chat.
    */
@@ -141,7 +141,7 @@ export const usePermissionStore = create<PermissionState>()(
         }),
     }),
     {
-      name: 'locally-uncensored-permissions',
+      name: 'pny-assistant-permissions',
       storage: safeJSONStorage(),
       version: 4,
       migrate: migratePermissionState,

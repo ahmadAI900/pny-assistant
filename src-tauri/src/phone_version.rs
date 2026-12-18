@@ -5,11 +5,11 @@
 //! writes it into `tauri.ios.conf.json` and `tauri.android.conf.json`, and
 //! Tauri puts that one into the package (Info.plist, versionName). The Rust
 //! side knew nothing of it: the log of a 3.0.7 package began with
-//! `LU starting version="3.0.5"`, and the calls of the phone went out as
-//! `LU/3.0.5` (check on the iPhone, round 22, N13).
+//! `PNY starting version="3.0.5"`, and the calls of the phone went out as
+//! `PNY/3.0.5` (check on the iPhone, round 22, N13).
 //!
 //! `build.rs` includes this file, reads the version of the platform that is
-//! being built and hands it to the crate as `LU_PHONE_VERSION`. A desktop
+//! being built and hands it to the crate as `PNY_PHONE_VERSION`. A desktop
 //! build gets the version of the crate under that name, so the phone wording
 //! that is compiled into every build (`app_identity::phone_wording`) has a
 //! value everywhere and the desktop changes nothing.
@@ -165,7 +165,7 @@ mod tests {
         assert!(setter.contains("tauri.ios.conf.json") && setter.contains("tauri.android.conf.json"), "the script sets the version in the two files read here");
         // And build.rs hands it on under the name the crate reads.
         let build = std::fs::read_to_string(root.join("build.rs")).expect("build.rs");
-        assert!(build.contains("cargo:rustc-env=LU_PHONE_VERSION="), "build.rs must emit LU_PHONE_VERSION");
+        assert!(build.contains("cargo:rustc-env=PNY_PHONE_VERSION="), "build.rs must emit PNY_PHONE_VERSION");
         assert!(build.contains("cargo:rerun-if-changed=tauri.ios.conf.json") && build.contains("cargo:rerun-if-changed=tauri.android.conf.json"));
     }
 }

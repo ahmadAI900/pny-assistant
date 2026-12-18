@@ -2,13 +2,13 @@
  * C69 (3.1.0): DeepSeek R1 and its distills get no system message.
  *
  * Discord: deepseek-r1:14b on Ollama answered "hi" with pages of thinking
- * about LU's system prompt. DeepSeek's model card: no system prompt, all
+ * about PNY's system prompt. DeepSeek's model card: no system prompt, all
  * instructions in the user prompt. See lib/r1-system-prompt.ts.
  *
  * Run: npx vitest run src/lib/__tests__/r1-system-prompt.test.ts
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { isR1StyleModel, foldSystemForR1, withoutLuLines } from '../r1-system-prompt'
+import { isR1StyleModel, foldSystemForR1, withoutPnyLines } from '../r1-system-prompt'
 import { applyTemplateContract } from '../../api/providers/normalize-system'
 import { buildChatSystemPrompt, withHouseConduct, CHAT_BASE_SYSTEM_PROMPT, HOUSE_RULES } from '../system-prompt'
 import type { ChatMessage, ProviderConfig } from '../../api/providers/types'
@@ -53,7 +53,7 @@ describe('the fold', () => {
     { role: 'user', content: 'hi' },
   ]
 
-  it('the plain LU prompt is left out entirely: "hi" goes out as "hi"', () => {
+  it('the plain PNY prompt is left out entirely: "hi" goes out as "hi"', () => {
     const out = foldSystemForR1('deepseek-r1:14b', chat(buildChatSystemPrompt({})))
     expect(out).toEqual([{ role: 'user', content: 'hi' }])
   })
@@ -104,10 +104,10 @@ describe('the fold', () => {
     expect(out).toEqual([{ role: 'user', content: '<instructions>\nSummarise X.\n</instructions>' }])
   })
 
-  it('withoutLuLines strips only LU lines', () => {
-    expect(withoutLuLines(CHAT_BASE_SYSTEM_PROMPT)).toBe('')
-    expect(withoutLuLines(`Mine.\n\n${HOUSE_RULES}`)).toBe('Mine.')
-    expect(withoutLuLines('Mine only.')).toBe('Mine only.')
+  it('withoutPnyLines strips only PNY lines', () => {
+    expect(withoutPnyLines(CHAT_BASE_SYSTEM_PROMPT)).toBe('')
+    expect(withoutPnyLines(`Mine.\n\n${HOUSE_RULES}`)).toBe('Mine.')
+    expect(withoutPnyLines('Mine only.')).toBe('Mine only.')
   })
 
   it('NEGATIVE CONTROL: every other model gets the same array back, by reference', () => {

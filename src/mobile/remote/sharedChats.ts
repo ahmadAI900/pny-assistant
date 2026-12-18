@@ -1,5 +1,5 @@
 /**
- * Shared chats of the computer (A17, LU 3.0.8, mobile-docs/remote/CHATS-V1.md).
+ * Shared chats of the computer (A17, PNY 3.0.8, mobile-docs/remote/CHATS-V1.md).
  *
  * The chat lives and runs on the computer, like Remote Control: the phone
  * shows it, writes into it, sees the answer live, decides on tools and
@@ -265,9 +265,9 @@ export class SharedChatError extends Error {
 export const SHARED_TEXT = {
   busy: 'Your computer is still answering in this chat. Wait for it or stop it.',
   gone: 'This chat is no longer shared with this phone.',
-  forbidden: 'Chat is not allowed on your computer for this phone. Turn it on for this phone in the Remote settings of LU on your computer.',
+  forbidden: 'Chat is not allowed on your computer for this phone. Turn it on for this phone in the Remote settings of PNY on your computer.',
   tooLarge: 'This file is too large to send to your computer.',
-  protocol: 'Your computer sent an answer this phone cannot read. Update LU on both.',
+  protocol: 'Your computer sent an answer this phone cannot read. Update PNY on both.',
   fileType: 'Only photos, PDF and text files can go to your computer.',
 } as const
 
@@ -312,7 +312,7 @@ export async function sealedCall(
       path,
       method,
       headers: opts.raw
-        ? { 'content-type': opts.raw.mime, accept: 'application/json', ...(opts.raw.name ? { 'x-lu-filename': safeFileName(opts.raw.name) } : {}) }
+        ? { 'content-type': opts.raw.mime, accept: 'application/json', ...(opts.raw.name ? { 'x-pny-filename': safeFileName(opts.raw.name) } : {}) }
         : body !== undefined ? { 'content-type': 'application/json', accept: 'application/json' } : { accept: 'application/json' },
       body: opts.raw ? null : body !== undefined ? JSON.stringify(body) : null,
       bodyBase64: opts.raw ? bytesToBase64(opts.raw.bytes) : null,
@@ -353,7 +353,7 @@ export async function sealedCall(
   throw new SharedChatError('protocol', said || SHARED_TEXT.protocol, status)
 }
 
-/** Pure: a file name for the header x-lu-filename: one line, printable ASCII, at most 120 characters. */
+/** Pure: a file name for the header x-pny-filename: one line, printable ASCII, at most 120 characters. */
 export function safeFileName(name: string): string {
   return name.replace(/[^\x20-\x7e]/g, '_').replace(/[\\/]/g, '_').trim().slice(0, 120) || 'file'
 }

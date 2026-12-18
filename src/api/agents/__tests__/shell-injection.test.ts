@@ -73,7 +73,7 @@ describe('parsePrUrl rejects anything a shell could act on', () => {
   it('accepts a real PR url', () => {
     expect(parsePrUrl('https://github.com/PurpleDoubleD/locally-uncensored/pull/87')).toEqual({
       owner: 'PurpleDoubleD',
-      repo: 'locally-uncensored',
+      repo: 'pny-assistant',
       number: 87,
     })
   })

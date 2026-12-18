@@ -16,7 +16,7 @@ export type RefusalCode =
   | 'stopped'
   | 'paused'
   | 'blocked'
-  /** LU's own panel was over the spot. It moved away or is gone: nothing ran, look again. */
+  /** PNY's own panel was over the spot. It moved away or is gone: nothing ran, look again. */
   | 'covered'
   | 'needs_approval'
   /** The user has not said yes to computer control in this chat. */
@@ -144,7 +144,7 @@ export interface ScreenResult {
   cursor: [number, number] | null
   foreground: ComputerWindow | null
   hiddenAreas: number
-  /** The black areas that are LU's own windows, each [left, top, right, bottom] on the 0..1000 grid. */
+  /** The black areas that are PNY's own windows, each [left, top, right, bottom] on the 0..1000 grid. */
   covered?: [number, number, number, number][]
   /** What the picture looks like, to tell whether a step changed anything. Null when no image was asked for. */
   look?: string | null
@@ -223,13 +223,13 @@ export const getComputerPermissions = () => call<{ permissions: ComputerPermissi
 
 /**
  * Ask the operating system for one permission and open the place where the
- * user grants it. The first request is also what puts LU into that list.
+ * user grants it. The first request is also what puts PNY into that list.
  */
 export const requestComputerPermission = (permission: ComputerPermission) =>
   call<{ permissions: ComputerPermissions }>('computer_permission_request', { permission })
 
 /**
- * Make the operating system forget its entry for LU and ask again. For an
+ * Make the operating system forget its entry for PNY and ask again. For an
  * entry that is switched on in the list and still does not count: macOS ties
  * a permission to one exact build of an app without a fixed signature.
  */
@@ -270,7 +270,7 @@ export const endComputerSession = (sessionId: string) =>
 /** The emergency stop. Safe to call at any time, with or without a session. */
 export const stopComputer = () => call<{ session: ComputerSession | null }>('computer_stop')
 
-/** Bring LU's window forward because a question for the user waits in it. */
+/** Bring PNY's window forward because a question for the user waits in it. */
 export const requestComputerAttention = () => call<Record<string, never>>('computer_request_attention')
 
 export const getComputerGuard = () => call<GuardResult>('computer_guard')
@@ -292,7 +292,7 @@ export const runComputerAction = (
       action,
       frameId: opts.frameId ?? null,
       confirmed: opts.confirmed === true,
-      // The window that was in front before LU's own question took the focus.
+      // The window that was in front before PNY's own question took the focus.
       refocusWindow: opts.refocusWindow ?? null,
     },
   })
@@ -318,10 +318,10 @@ export const pauseComputer = () => call<{ paused: boolean }>('computer_pause')
 export const answerComputerTakeover = (go: boolean) =>
   call<{ paused: boolean; session: ComputerSession | null }>('computer_takeover_answer', { continue: go })
 
-/** Has the user reached for the mouse or the keyboard since LU last acted? */
+/** Has the user reached for the mouse or the keyboard since PNY last acted? */
 export const watchComputer = () => call<{ paused: boolean }>('computer_watch')
 
-/** What LU shows of itself while it works on the screen. */
+/** What PNY shows of itself while it works on the screen. */
 export type SurfaceMode = 'window' | 'panel' | 'pause'
 
 export interface SurfaceApplied {

@@ -314,7 +314,7 @@ fn delete_at(root: &Path, e: &Enhancer) -> Result<(), Option<String>> {
 /// that outlived its app by it (`mflux::is_orphaned_run`).
 /// Read only by the Mac sweep and the tests, so elsewhere it stands unused.
 #[cfg_attr(not(any(target_os = "macos", test)), allow(dead_code))]
-pub(super) const SCRIPT_MARK: &str = "# lu prompt enhancer";
+pub(super) const SCRIPT_MARK: &str = "# pny prompt enhancer";
 
 /// The script a run starts with `-c`. The request comes on its standard input
 /// as JSON and the answer goes into the file after `--out`, so no prompt and
@@ -330,7 +330,7 @@ pub(super) const SCRIPT_MARK: &str = "# lu prompt enhancer";
 /// The images are scaled down to `max_pixels` before they are handed over:
 /// the processor of this model takes up to 16.7 megapixels, which would make
 /// a photo from a phone thousands of tokens long.
-const SCRIPT: &str = r#"# lu prompt enhancer
+const SCRIPT: &str = r#"# pny prompt enhancer
 import json, sys
 request = json.load(sys.stdin)
 model_dir = sys.argv[sys.argv.index("--model") + 1]
@@ -817,22 +817,22 @@ mod tests {
     /// script, the request and the reading of the answer a run in Create
     /// takes. Ignored unless asked for:
     ///
-    /// `LU_ENHANCER_MODEL_DIR=<folder with the 4bit files> LU_ENHANCER_PYTHON=<python of a venv with mlx_vlm>
+    /// `PNY_ENHANCER_MODEL_DIR=<folder with the 4bit files> PNY_ENHANCER_PYTHON=<python of a venv with mlx_vlm>
     ///  cargo test the_enhancer_rewrites_a_prompt_on_this_mac -- --ignored --nocapture`
     ///
-    /// `LU_ENHANCER_MODE=i2i` with `LU_ENHANCER_IMAGE=<png>` runs an edit.
+    /// `PNY_ENHANCER_MODE=i2i` with `PNY_ENHANCER_IMAGE=<png>` runs an edit.
     /// It loads about 6 GB into memory and runs for minutes. It notes no pid
     /// and takes no place of the app's (`mflux::run_alone`).
     #[cfg(target_os = "macos")]
     #[test]
     #[ignore = "loads the 9B enhancer, run by hand"]
     fn the_enhancer_rewrites_a_prompt_on_this_mac() {
-        let model = std::env::var("LU_ENHANCER_MODEL_DIR").expect("LU_ENHANCER_MODEL_DIR names the 4bit folder");
-        let python = std::env::var("LU_ENHANCER_PYTHON").expect("LU_ENHANCER_PYTHON names the venv's python");
-        let mode = if std::env::var("LU_ENHANCER_MODE").as_deref() == Ok("i2i") { Mode::I2i } else { Mode::T2i };
-        let images: Vec<PathBuf> = std::env::var("LU_ENHANCER_IMAGE").ok().into_iter().map(PathBuf::from).collect();
+        let model = std::env::var("PNY_ENHANCER_MODEL_DIR").expect("PNY_ENHANCER_MODEL_DIR names the 4bit folder");
+        let python = std::env::var("PNY_ENHANCER_PYTHON").expect("PNY_ENHANCER_PYTHON names the venv's python");
+        let mode = if std::env::var("PNY_ENHANCER_MODE").as_deref() == Ok("i2i") { Mode::I2i } else { Mode::T2i };
+        let images: Vec<PathBuf> = std::env::var("PNY_ENHANCER_IMAGE").ok().into_iter().map(PathBuf::from).collect();
         assert!(has_vlm(&python), "no mlx_vlm that knows qwen3_5 in the venv of {python}");
-        assert_eq!(mode == Mode::I2i, !images.is_empty(), "an edit reads LU_ENHANCER_IMAGE, a new picture reads none");
+        assert_eq!(mode == Mode::I2i, !images.is_empty(), "an edit reads PNY_ENHANCER_IMAGE, a new picture reads none");
         let prompt = if mode == Mode::T2i { "a red fox in the snow at dawn" } else { "make it night, with the street lamps on" };
         let out = tempfile::tempdir().unwrap();
         let answer = out.path().join("answer.json");

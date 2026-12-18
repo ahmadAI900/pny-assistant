@@ -111,7 +111,7 @@ describe('a picture attached in the chat reaches image_generate', () => {
     expect(out).toMatch(/^Image generated:/)
     expect(io.uploads).toHaveLength(1)
     const staged = io.uploads[0]
-    expect(staged).toMatch(/^lu-chat-.+-image\.png$/)
+    expect(staged).toMatch(/^pny-chat-.+-image\.png$/)
     expect(io.folders.input.get(staged)).toEqual(PIXELS)
     expect(io.generated[0].args.inputImage).toBe(staged)
     // The real resolver finds it in the input folder and does not upload it again.
@@ -163,10 +163,10 @@ describe('a picture attached in the chat reaches image_generate', () => {
   })
 
   it('a generated image still comes from the output folder', async () => {
-    io.folders.output.set('LU_00001_.png', PIXELS)
-    const out = await registry.execute('image_generate', { prompt: 'x', inputImage: 'LU_00001_.png' }, 1, run)
+    io.folders.output.set('PNY_00001_.png', PIXELS)
+    const out = await registry.execute('image_generate', { prompt: 'x', inputImage: 'PNY_00001_.png' }, 1, run)
     expect(out).toMatch(/^Image generated:/)
     // Re-uploaded into input, as before: LoadImage reads only from there.
-    expect(io.uploads).toEqual(['LU_00001_.png'])
+    expect(io.uploads).toEqual(['PNY_00001_.png'])
   })
 })

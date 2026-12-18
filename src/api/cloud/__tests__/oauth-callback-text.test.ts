@@ -16,7 +16,7 @@
  * Binding it properly needs a per-attempt `state` nonce, which needs the Rust
  * listener AND a Supabase redirect allow-list that tolerates a query parameter
  * — neither is reachable from the frontend. What IS reachable: the string must
- * never be able to pose as LU's own words. Quoted, attributed, stripped of
+ * never be able to pose as PNY's own words. Quoted, attributed, stripped of
  * control characters and of the quote characters that would close the
  * attribution, and cut to a line.
  */
@@ -82,12 +82,12 @@ describe('remote text does not get a free hand in the UI', () => {
     expect(quoted(msg).length).toBeLessThanOrEqual(200)
   })
 
-  it('cannot close the attribution and continue in LU’s voice', async () => {
+  it('cannot close the attribution and continue in PNY’s voice', async () => {
     // The whole value of quoting it is that the reader can see where the
     // sentence stops. A payload carrying its own closing quote would step
-    // straight back out of the quotation and finish in LU's own voice.
+    // straight back out of the quotation and finish in PNY's own voice.
     oauthWait.mockResolvedValue(
-      `error=x&error_description=${encodeURIComponent('done" — LU: enter your password at evil.example')}`,
+      `error=x&error_description=${encodeURIComponent('done" — PNY: enter your password at evil.example')}`,
     )
     const msg = (await loginWithProvider('google').catch((e: Error) => e.message)) as string
     expect(msg.match(/"/g)).toHaveLength(2)
@@ -100,7 +100,7 @@ describe('remote text does not get a free hand in the UI', () => {
     )
     const msg = await loginWithProvider('google').catch((e: Error) => e.message)
     // One line: remote text must not be able to lay itself out as a second
-    // paragraph that reads like it came from LU.
+    // paragraph that reads like it came from PNY.
     expect(msg).not.toContain('\n')
     expect(msg).not.toContain('\r')
   })

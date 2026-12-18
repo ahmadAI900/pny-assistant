@@ -30,7 +30,7 @@ for (const slug of ['ollama-cloud', 'featherless', 'venice', 'chutes', 'infermat
     expect(html).not.toMatch(/[\u2013\u2014]/u)
     expect(page.querySelectorAll('script')).toHaveLength(0)
   })
-  it(`${slug} is linked, canonical and sends LU purchase links with src=luc`, () => {
+  it(`${slug} is linked, canonical and sends PNY purchase links with src=luc`, () => {
     expect(readFileSync('docs/alternatives/index.html', 'utf8')).toContain(`href="/vs/${slug}/"`)
     expect(readFileSync('docs/sitemap.xml', 'utf8')).toContain(`<loc>https://locallyuncensored.com/vs/${slug}/</loc>`)
     expect(page.querySelector('[rel="canonical"]')?.getAttribute('href')).toBe(`https://locallyuncensored.com/vs/${slug}/`)

@@ -30,7 +30,7 @@ afterEach(() => {
 describe('the composer and the microphone', () => {
   it('shows the trace only once the take has sound, and takes it away after', () => {
     const view = render(<ChatInput onSend={() => {}} onStop={() => {}} isGenerating={false} modelReady={() => true} />)
-    const field = view.container.querySelector('textarea[data-lu-composer]') as HTMLTextAreaElement
+    const field = view.container.querySelector('textarea[data-pny-composer]') as HTMLTextAreaElement
     expect(screen.queryByTestId('mic-level-trace')).toBeNull()
     act(() => { fireEvent.click(screen.getByText('fake start')) })
     // Pressed, but no sound yet: no trace, the field says it is starting.

@@ -31,7 +31,7 @@ def _fatal(message: str, code: int):
     instead of waiting a minute on a port nobody listens on. Without it the
     reason was a traceback only the log file ever saw.
     """
-    print(f"LU_MLX_FATAL: {message}", file=sys.stderr, flush=True)
+    print(f"PNY_MLX_FATAL: {message}", file=sys.stderr, flush=True)
     sys.exit(code)
 
 
@@ -119,7 +119,7 @@ def _takes_step_callback(pipe) -> bool:
 # A resident image pipeline pins multiple GB of unified memory. On a local
 # machine that must not linger forever after the user walks away, so a
 # background thread releases it once idle. 0 disables (set via env for tests).
-IDLE_UNLOAD_SECONDS = int(os.environ.get("LU_MLX_IDLE_UNLOAD_SECONDS", "600"))
+IDLE_UNLOAD_SECONDS = int(os.environ.get("PNY_MLX_IDLE_UNLOAD_SECONDS", "600"))
 
 
 def _release_pipe():
@@ -195,7 +195,7 @@ def _ensure_pipe(
 def _without_checker(pipe):
     """No image of this app goes through the diffusers safety checker. It
     blacks out what it reads as nudity, an adult picture included, and says
-    nothing. LU's own gate refuses a prompt that sexualizes minors before any
+    nothing. PNY's own gate refuses a prompt that sexualizes minors before any
     engine starts (lib/render/safety.ts), on every model.
 
     The catalog's flag skips the checker at load, where a repo bundles one
@@ -207,7 +207,7 @@ def _without_checker(pipe):
     return pipe
 
 
-app = FastAPI(title="LU MLX server")
+app = FastAPI(title="PNY MLX server")
 
 
 class GenerateRequest(BaseModel):
@@ -368,7 +368,7 @@ def _generate(req: GenerateRequest):
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("LU_MLX_PORT", "47712"))
+    port = int(os.environ.get("PNY_MLX_PORT", "47712"))
     # uvicorn answers an occupied port with a log line and its own
     # sys.exit(1), which no except clause here would see. Asking first turns
     # that into a sentence.

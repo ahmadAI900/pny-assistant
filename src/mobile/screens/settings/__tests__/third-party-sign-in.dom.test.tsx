@@ -14,7 +14,7 @@
  * the line of the App Store preset is turned off for the length of a test
  * (`flip`). Three things: what the page Account shows, that no such sign in
  * can be started in such a build whoever asks, and that the link
- * lu://oauth/callback, which still exists for "Forgot password?", breaks
+ * pny://oauth/callback, which still exists for "Forgot password?", breaks
  * nothing when it arrives unasked.
  *
  * Run: npx vitest run src/mobile/screens/settings/__tests__/third-party-sign-in.dom.test.tsx
@@ -126,7 +126,7 @@ describe('starting a sign in through a third party', () => {
     expect(h.loginWithProvider).not.toHaveBeenCalled()
     expect(h.probeAccount).not.toHaveBeenCalled()
     // Nothing waits for a link afterwards.
-    expect(localStorage.getItem('lu-oauth-expected-until')).toBeNull()
+    expect(localStorage.getItem('pny-oauth-expected-until')).toBeNull()
   })
 
   it('it is one line in the preset, on in all three since 10.10.2026', () => {
@@ -141,10 +141,10 @@ describe('starting a sign in through a third party', () => {
 describe.each([
   ['the App Store build as it is', true],
   ['a build with the switch off', false],
-] as const)('%s: the link lu://oauth/callback arrives although nobody asked', (_name, thirdParty) => {
+] as const)('%s: the link pny://oauth/callback arrives although nobody asked', (_name, thirdParty) => {
   beforeEach(() => flip(thirdParty))
 
-  const LINKS = ['lu://oauth/callback?code=abc123', 'lu://oauth/callback?error=access_denied&error_description=x', 'lu://oauth/callback', 'lu://oauth/callback#access_token=t&refresh_token=r']
+  const LINKS = ['pny://oauth/callback?code=abc123', 'pny://oauth/callback?error=access_denied&error_description=x', 'pny://oauth/callback', 'pny://oauth/callback#access_token=t&refresh_token=r']
 
   it.each(LINKS)('%s is taken, signs nobody in and opens nothing', async (link) => {
     show('appstore')
@@ -166,8 +166,8 @@ describe.each([
   it('the link of a reset mail that was asked for here is not dropped: "Forgot password?" keeps its way back', async () => {
     setStorePresetForTests('appstore')
     // What requestPasswordReset leaves behind on a phone (api/cloud/supabase.ts): a link is expected for an hour.
-    localStorage.setItem('lu-oauth-expected-until', String(Date.now() + 30 * 60_000))
-    const result = await handleOAuthCallbackUrl('lu://oauth/callback?code=from-the-reset-mail')
+    localStorage.setItem('pny-oauth-expected-until', String(Date.now() + 30 * 60_000))
+    const result = await handleOAuthCallbackUrl('pny://oauth/callback?code=from-the-reset-mail')
     // It got past the door and to the exchange. That fails here (no server, no verifier), which is not the point.
     expect(result.handled).toBe(true)
     expect(result).not.toMatchObject({ error: OAUTH_NOT_EXPECTED })

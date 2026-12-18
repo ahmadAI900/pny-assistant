@@ -7,8 +7,8 @@ export function ShortcutsModal() {
 
   useEffect(() => {
     const handler = () => setOpen(true)
-    window.addEventListener('lu-show-shortcuts', handler)
-    return () => window.removeEventListener('lu-show-shortcuts', handler)
+    window.addEventListener('pny-show-shortcuts', handler)
+    return () => window.removeEventListener('pny-show-shortcuts', handler)
   }, [])
 
   return (

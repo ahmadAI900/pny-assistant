@@ -60,7 +60,7 @@ enum Verdict {
 /// stops it being SENT. It used to be enough for such a request to carry
 /// `code=` or `error=` anywhere in its query: it was answered, the pending
 /// sign-in was resolved with the stranger's query, and their attacker-written
-/// `error_description` was displayed in LU's auth panel. Any page could
+/// `error_description` was displayed in PNY's auth panel. Any page could
 /// therefore kill a sign-in in progress and put text of its choosing in front
 /// of the user. So a request now has to look like what Supabase actually
 /// sends:
@@ -94,7 +94,7 @@ enum Verdict {
 /// verifier never leaves the app, so a stranger's `code` fails the exchange —
 /// the residual is a denial of the sign-in plus attacker-chosen text, and
 /// src/api/cloud/supabase.ts (`providerErrorText`) is what keeps that text from
-/// posing as LU's own words. `a_scripted_top_level_navigation_…` below pins the
+/// posing as PNY's own words. `a_scripted_top_level_navigation_…` below pins the
 /// limitation so it stays visible.
 ///
 /// What would actually close it is a per-attempt `state` nonce, and it cannot
@@ -176,8 +176,8 @@ async fn read_head(stream: &mut tokio::net::TcpStream) -> String {
     String::from_utf8_lossy(&head).into_owned()
 }
 
-const CALLBACK_BODY: &str ="<!doctype html><html><body style=\"font-family:-apple-system,system-ui,sans-serif;background:#161616;color:#e5e5e5;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><p>Signed in — you can close this tab and return to LU.</p></body></html>";
-const DENIED_BODY: &str = "<!doctype html><html><body style=\"font-family:-apple-system,system-ui,sans-serif;background:#161616;color:#e5e5e5;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><p>Sign-in didn't complete — you can close this tab and try again in LU.</p></body></html>";
+const CALLBACK_BODY: &str ="<!doctype html><html><body style=\"font-family:-apple-system,system-ui,sans-serif;background:#161616;color:#e5e5e5;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><p>Signed in — you can close this tab and return to PNY.</p></body></html>";
+const DENIED_BODY: &str = "<!doctype html><html><body style=\"font-family:-apple-system,system-ui,sans-serif;background:#161616;color:#e5e5e5;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><p>Sign-in didn't complete — you can close this tab and try again in PNY.</p></body></html>";
 
 /// The body of the 404 every request that is NOT the callback gets.
 ///
@@ -187,13 +187,13 @@ const DENIED_BODY: &str = "<!doctype html><html><body style=\"font-family:-apple
 /// no GitHub repository integration at all, so the only 404 it can produce is
 /// THIS one, in the tab the sign-in opened, and an empty 404 renders as the
 /// browser's own error page, which names no product, no port and no flow. The
-/// user cannot tell LU's 404 from the web app's, and neither could we.
+/// user cannot tell PNY's 404 from the web app's, and neither could we.
 ///
 /// A body does not change the decision: the request is still refused, the
 /// listener stays armed for the real redirect, and a cross-origin page that
 /// triggered it cannot read what it got back. It only makes the refusal
 /// legible to the person looking at it.
-const STRAY_BODY: &str = "<!doctype html><html><body style=\"font-family:-apple-system,system-ui,sans-serif;background:#161616;color:#e5e5e5;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><p>LU is waiting for a sign-in here, and this request was not it. Close this tab and start the sign-in again from LU.</p></body></html>";
+const STRAY_BODY: &str = "<!doctype html><html><body style=\"font-family:-apple-system,system-ui,sans-serif;background:#161616;color:#e5e5e5;display:flex;align-items:center;justify-content:center;height:100vh;margin:0\"><p>PNY is waiting for a sign-in here, and this request was not it. Close this tab and start the sign-in again from PNY.</p></body></html>";
 
 /// One HTTP response, headers and body, ready to write.
 fn http_response(status: &str, body: &str) -> String {
@@ -498,7 +498,7 @@ mod tests {
         assert!(resp.contains("Content-Type: text/html"), "{resp}");
         assert!(resp.contains(&format!("Content-Length: {}", STRAY_BODY.len())), "{resp}");
         assert!(resp.ends_with(STRAY_BODY), "the body never reaches the tab");
-        assert!(STRAY_BODY.contains("LU"), "the 404 still names no product");
+        assert!(STRAY_BODY.contains("PNY"), "the 404 still names no product");
         assert!(STRAY_BODY.contains("sign-in"), "the 404 still names no flow");
     }
 

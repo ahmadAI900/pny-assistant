@@ -66,5 +66,5 @@ export async function installBundledEmbedModel(
   // embedding request and unloaded after it (lib/model-slot.ts). Booting it
   // here would hold the slot for a file the user may add minutes later.
   if (!singleModelSlot()) await startBundledEmbed(`${destDir}/${filename}`)
-  window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+  window.dispatchEvent(new CustomEvent('pny-models-refresh'))
 }

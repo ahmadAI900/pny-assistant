@@ -13,7 +13,7 @@
 //! - the list of paired devices (a file, public keys only, rights per device,
 //!   "reach this computer from anywhere"),
 //! - the sessions in memory, pairing tickets, pairing requests waiting for
-//!   the human at the desktop, deferred answers (`x-lu-pending`),
+//!   the human at the desktop, deferred answers (`x-pny-pending`),
 //! - the handshake limits of the tunnel listener.
 //!
 //! Nothing here logs a key, a ticket, a code or a session secret.
@@ -47,16 +47,16 @@ pub(crate) const DEVICE_HEADER: &str = seal::DEVICE_HEADER;
 const PAIR_STATUS_PATH: &str = "/remote-api/pair/status";
 const PAIR_REVEAL_PATH: &str = "/remote-api/pair/reveal";
 const FORGET_SELF_PATH: &str = "/remote-api/devices/self/forget";
-/// Answer headers the desktop passes back (PROTOKOLL 8). The three `x-lu-`
+/// Answer headers the desktop passes back (PROTOKOLL 8). The three `x-pny-`
 /// headers of a Create result piece say where the piece sits in the file.
 const RESPONSE_HEADERS: &[&str] = &[
     "content-type",
     "retry-after",
-    "x-lu-pending",
-    "x-lu-remote-memory-revoked",
-    "x-lu-offset",
-    "x-lu-total-bytes",
-    "x-lu-sha256",
+    "x-pny-pending",
+    "x-pny-remote-memory-revoked",
+    "x-pny-offset",
+    "x-pny-total-bytes",
+    "x-pny-sha256",
 ];
 const FEATURE_PENDING: &str = "pending";
 /// "Sign in with my computer" (PROTOKOLL 15), named only in the
@@ -127,7 +127,7 @@ const SEALED_SLOTS: usize = 32;
 const DEVICES_FILE: &str = "remote-devices.json";
 #[cfg(any(not(any(target_os = "windows", target_os = "macos")), feature = "e2e-remote"))]
 const KEY_FILE: &str = "remote-channel.key";
-const FALLBACK_NAME: &str = "LU desktop";
+const FALLBACK_NAME: &str = "PNY desktop";
 
 // ─── Rights ───
 
@@ -263,7 +263,7 @@ pub struct PairedDevice {
 struct DeviceBook {
     #[serde(default)]
     v: u32,
-    /// "Reach this computer from anywhere": rebuild the tunnel when LU starts.
+    /// "Reach this computer from anywhere": rebuild the tunnel when PNY starts.
     #[serde(default)]
     anywhere: bool,
     /// The rights a newly paired device starts with, set in the Remote
@@ -1315,7 +1315,7 @@ impl SealedHub {
             .collect()
     }
 
-    /// The human's answer to "Allow '<name>' to use LU on this computer?".
+    /// The human's answer to "Allow '<name>' to use PNY on this computer?".
     /// Without this call a new pairing has no effect.
     pub(crate) fn decide(&self, request_id: &str, allow: bool) -> Result<(), String> {
         let now = self.now();
@@ -1914,9 +1914,9 @@ fn salvage_request_id(message: &[u8]) -> Option<String> {
 // ─── Address directory (PROTOKOLL 14) ───
 
 /// Base of the lu-labs.ai routes. The same setting as `CLOUD_BASE` in
-/// src/api/cloud/config.ts: `VITE_LU_CLOUD_URL` when the build sets it,
+/// src/api/cloud/config.ts: `VITE_PNY_CLOUD_URL` when the build sets it,
 /// otherwise the public site.
-pub(crate) const CLOUD_BASE: &str = match option_env!("VITE_LU_CLOUD_URL") {
+pub(crate) const CLOUD_BASE: &str = match option_env!("VITE_PNY_CLOUD_URL") {
     Some(url) => url,
     None => "https://lu-labs.ai",
 };
@@ -2194,13 +2194,13 @@ async fn announce_loop(hub: std::sync::Weak<SealedHub>, address: String, generat
 
 // ─── "Sign in with my computer" (PROTOKOLL 15) ───
 
-/// The human's answer to "Sign this phone in to your LU account?". The window
+/// The human's answer to "Sign this phone in to your PNY account?". The window
 /// fetches the code with its own session; only the code comes back here.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) enum SigninDecision {
     Allow { code: String, expires: u64 },
     Deny,
-    /// LU on this computer is not signed in to an account.
+    /// PNY on this computer is not signed in to an account.
     SignedOut,
     /// lu-labs.ai did not give a code.
     Unavailable,
@@ -2237,7 +2237,7 @@ fn signin_answer(decision: Option<SigninDecision>) -> InnerAnswer {
             409,
             serde_json::json!({
                 "error": "desktop_signed_out",
-                "message": "LU on your computer is not signed in. Sign in there first, then try again.",
+                "message": "PNY on your computer is not signed in. Sign in there first, then try again.",
             }),
         ),
         Some(SigninDecision::Unavailable) => InnerAnswer::json(502, serde_json::json!({ "error": "signin_unavailable" })),
@@ -2480,7 +2480,7 @@ pub async fn remote_signin_requests(app: tauri::AppHandle) -> Result<Vec<serde_j
     Ok(shared_hub(&app).await?.open_signins())
 }
 
-/// The answer to "Sign this phone in to your LU account?". `outcome` is
+/// The answer to "Sign this phone in to your PNY account?". `outcome` is
 /// `allow` (with the code the window fetched), `deny`, `signed_out` or
 /// `unavailable`. The window's session never comes here, only the code.
 #[tauri::command]

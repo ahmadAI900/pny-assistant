@@ -1,5 +1,5 @@
 /**
- * Discord 2026-09-26..28: every model LU could not place by NAME went to
+ * Discord 2026-09-26..28: every model PNY could not place by NAME went to
  * CheckpointLoaderSimple and came back "Value not in list". The header sniff
  * (commands/model_sniff.rs) now names the family, and each family gets the
  * graph of its official Comfy-Org template. The loader follows the folder

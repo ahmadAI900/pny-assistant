@@ -19,9 +19,9 @@ from pipecat.processors.aggregators.llm_response_universal import LLMContextAggr
 from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
 from pipecat.tests.utils import SleepFrame, run_test
 
-from lu_voice_loop.commands import VoiceCommandGate
-from lu_voice_loop.config import SessionConfig
-from lu_voice_loop.pipeline import PushToTalkStopStrategy, SessionControl, turn_strategies, user_turn_params
+from pny_voice_loop.commands import VoiceCommandGate
+from pny_voice_loop.config import SessionConfig
+from pny_voice_loop.pipeline import PushToTalkStopStrategy, SessionControl, turn_strategies, user_turn_params
 
 STEP = SleepFrame(0.05)
 

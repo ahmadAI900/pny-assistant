@@ -1,7 +1,7 @@
 /**
  * MLX-Stable-Diffusion image pipeline (Apple Silicon), running IN-PROCESS —
  * the app spawns its own MLX Python sidecar (server.py on 127.0.0.1:47712)
- * directly from Rust (`commands::mlx`), no separate lu-bridge daemon. Ported
+ * directly from Rust (`commands::mlx`), no separate pny-bridge daemon. Ported
  * from the web app; the transport is a direct Tauri
  * `invoke` via `invokeMedia` (api/mlx-invoke) plus a readiness wait: the FastAPI
  * sidecar binds a beat after `mlx_start` returns, so a cold first generate

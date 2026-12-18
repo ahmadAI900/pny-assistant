@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const made = vi.hoisted(() => ({ options: [] as Array<Record<string, unknown>>, holds: [] as boolean[] }))
 vi.mock('../voice-media', () => {
   class VoiceMicError extends Error {}
-  class LuVoiceMediaManager {
+  class PnyVoiceMediaManager {
     selectedMic = {}
     held = false
     updateMic = vi.fn(async () => {})
@@ -20,7 +20,7 @@ vi.mock('../voice-media', () => {
     get talkHeld() { return this.held }
     levels() { return { mic: 0, bot: 0 } }
   }
-  return { LuVoiceMediaManager, VoiceMicError }
+  return { PnyVoiceMediaManager, VoiceMicError }
 })
 vi.mock('../microphone', () => ({ listMicrophones: vi.fn(async () => []), onMicrophoneChosen: () => () => {} }))
 vi.mock('../voice-loop', () => ({

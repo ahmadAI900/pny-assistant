@@ -5,8 +5,8 @@ test('static cloud page renders locally and preserves source on the purchase lin
   // Serve the exact static HTML and shared CSS without loading external sites.
   await page.route('**/*', async (route) => {
     const url = new URL(route.request().url())
-    if (url.hostname !== 'lu-docs.test') return route.abort()
-    const path = url.pathname === '/cloud/' ? 'docs/cloud/index.html' : url.pathname === '/assets/lu.css' ? 'docs/assets/lu.css' : null
+    if (url.hostname !== 'pny-docs.test') return route.abort()
+    const path = url.pathname === '/cloud/' ? 'docs/cloud/index.html' : url.pathname === '/assets/pny.css' ? 'docs/assets/pny.css' : null
     if (!path) return route.fulfill({ status: 404, body: '' })
     await route.fulfill({ contentType: path.endsWith('.css') ? 'text/css' : 'text/html', body: await readFile(path) })
   })

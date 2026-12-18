@@ -88,14 +88,14 @@ const reiterKetten = () =>
 
 describe('D-S03: die Primaeraktion wiegt mehr als die Auswahl', () => {
   it('sie traegt das EINE Primaer-Rezept des Hauses', () => {
-    expect(neuChatKette().split(/\s+/)).toContain('lu-primary')
+    expect(neuChatKette().split(/\s+/)).toContain('pny-primary')
   })
 
-  it('und zwar das vorhandene — `.lu-primary` faerbt weiter aus dem Token', () => {
+  it('und zwar das vorhandene — `.pny-primary` faerbt weiter aus dem Token', () => {
     // Kein neues Rezept, keine neue Farbe: der Beweis liegt in index.css.
-    const block = CSS.match(/^\.lu-primary\s*\{[^}]*\}/m)?.[0] ?? ''
-    expect(block).toContain('background-color: var(--color-lu-accent)')
-    expect(block).toContain('color: var(--color-lu-on-accent)')
+    const block = CSS.match(/^\.pny-primary\s*\{[^}]*\}/m)?.[0] ?? ''
+    expect(block).toContain('background-color: var(--color-pny-accent)')
+    expect(block).toContain('color: var(--color-pny-on-accent)')
     // Und im Fuss steht dafuer kein einziges Farbliteral.
     expect(FOOT).not.toMatch(/(?<![\w-])(?:[a-z-]+:)*bg-\[#[0-9a-fA-F]{3,8}\]/)
   })
@@ -109,7 +109,7 @@ describe('D-S03: die Primaeraktion wiegt mehr als die Auswahl', () => {
       expect(kette, `die neutrale Haut ist zurueck: ${tot}`).not.toContain(tot)
     }
     // `font-medium` waere eine zweite Quelle fuer dieselbe Aussage —
-    // `.lu-primary` setzt `font-weight: 500` selbst.
+    // `.pny-primary` setzt `font-weight: 500` selbst.
     expect(kette.split(/\s+/)).not.toContain('font-medium')
   })
 
@@ -132,12 +132,12 @@ describe('D-S03: die Primaeraktion wiegt mehr als die Auswahl', () => {
 
   it('die Geometrie bleibt, wo D-S17 sie hingestellt hat', () => {
     // `--control-h-lg` heisst in index.css „primary Create button". Das
-    // Rezept `.lu-control` waere hier falsch: es setzt `--control-h-sm`
+    // Rezept `.pny-control` waere hier falsch: es setzt `--control-h-sm`
     // (26 px), das Mass der Composer-Werkzeugleiste.
     const kette = neuChatKette()
     expect(kette).toContain('h-[var(--control-h-lg)]')
     expect(kette).toContain('rounded-[8px]')
-    expect(kette.split(/\s+/)).not.toContain('lu-control')
+    expect(kette.split(/\s+/)).not.toContain('pny-control')
     expect(SIDEBAR).not.toMatch(/--control-h-sm/)
   })
 })
@@ -230,7 +230,7 @@ describe('KF-8: die Zeile ist eine Auswahl, und sie steht im Weg der Tastatur', 
     // Schreibweise zeigt statt auf die Wirkung, meldet Umbauten als Fehler und
     // uebersieht echte. Also fragt sie jetzt den Store selbst.
     const store = useChatStore.getState()
-    const frisch = store.createConversation('gemma4', '', 'lu')
+    const frisch = store.createConversation('gemma4', '', 'pny')
     expect(useChatStore.getState().conversations.find((c) => c.id === frisch)!.title)
       .toBe('New Chat')
   })

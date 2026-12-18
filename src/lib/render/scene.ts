@@ -364,7 +364,7 @@ export function sceneProblem(c: SceneCheck): string | null {
 // skeleton, it has no input for the depth of a room. VACE was trained on
 // depth from Depth Anything, so a depth video of a grey blockout is exactly
 // what it reads. The 1.3B file runs from 8 GB VRAM and is the one Motion
-// Control already installs. A Mac has no ComfyUI: there the tab runs on LU
+// Control already installs. A Mac has no ComfyUI: there the tab runs on PNY
 // Cloud (intents.ts).
 
 /** VACE renders at 16 frames a second. */

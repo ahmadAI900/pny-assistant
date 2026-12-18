@@ -13,7 +13,7 @@ from pipecat.frames.frames import (
 from pipecat.processors.aggregators.llm_context import LLMContext
 from pipecat.tests.utils import SleepFrame, run_test
 
-from lu_voice_loop.tools import OwedAnswer
+from pny_voice_loop.tools import OwedAnswer
 
 GRACE = 0.05
 # Speaking frames are system frames and overtake queued ones, so every step

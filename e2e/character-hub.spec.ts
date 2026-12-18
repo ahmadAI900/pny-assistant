@@ -15,9 +15,9 @@ import { characterPill, openCharacterHub, openCharacterTraining } from './suppor
  * Swap, the sound choice and the lip sync step need the account switch of
  * the server (features.characterHub); without it Swap says "Coming soon".
  *
- * Tauri stubbed, cloud mocked, Create is never pressed. LU_HUB_SHOTS_DIR,
+ * Tauri stubbed, cloud mocked, Create is never pressed. PNY_HUB_SHOTS_DIR,
  * when set, receives the screens in the dark and the light theme, at 1296
- * and at 375 px; LU_HUB_MEDIA_DIR brings real pictures and clips (clip.webm,
+ * and at 375 px; PNY_HUB_MEDIA_DIR brings real pictures and clips (clip.webm,
  * podcast.webm, mr-bean.png, sam-altman.png, oma.png, frame-new.jpg).
  */
 
@@ -47,7 +47,7 @@ const LORAS = [
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS' }
 
 async function media(name: string, mimeType: string) {
-  const dir = process.env.LU_HUB_MEDIA_DIR
+  const dir = process.env.PNY_HUB_MEDIA_DIR
   if (dir) {
     const { readFileSync, existsSync } = await import('node:fs')
     if (existsSync(`${dir}/${name}`)) return { name, mimeType, buffer: readFileSync(`${dir}/${name}`) }
@@ -58,7 +58,7 @@ async function media(name: string, mimeType: string) {
 /** A short clip the WebView can decode: a real one from the media folder,
  *  else one recorded from a canvas in the page. */
 async function clip(page: Page, file: string, shownAs: string) {
-  const dir = process.env.LU_HUB_MEDIA_DIR
+  const dir = process.env.PNY_HUB_MEDIA_DIR
   if (dir) {
     const { readFileSync, existsSync } = await import('node:fs')
     if (existsSync(`${dir}/${file}`)) return { name: shownAs, mimeType: 'video/webm', buffer: readFileSync(`${dir}/${file}`) }
@@ -129,7 +129,7 @@ async function boot(page: Page, { hub, width = 1296, height = 900, mock = {}, lo
 }
 
 async function shoot(page: Page, name: string, focus?: string) {
-  const dir = process.env.LU_HUB_SHOTS_DIR
+  const dir = process.env.PNY_HUB_SHOTS_DIR
   if (!dir) return
   // The area from its top, as the sketches show it.
   await page.evaluate(() => { for (const el of document.querySelectorAll('[data-character-hub] .hub-body, [data-character-hub] .hub-new, [data-character-hub] .overflow-y-auto')) el.scrollTop = 0 })
@@ -286,7 +286,7 @@ test('one pill: the characters as tabs, the stage, and the row over the window s
   await page.getByRole('checkbox').check()
   // One line says what runs and what the total is made of; the button of
   // the window names the total. (6 s and 62k with the real clip of
-  // LU_HUB_MEDIA_DIR; the clip recorded in the page is shorter.)
+  // PNY_HUB_MEDIA_DIR; the clip recorded in the page is shorter.)
   await expect(page.locator('[data-clip-price]')).toContainText(/\d+k/)
   await expect(page.locator('[data-clip-split]')).toContainText(/frame 14k \+ video \d+k/)
   await expect(page.locator('[data-prompt-window]').getByRole('button', { name: /^Create · \d+k$/ })).toBeEnabled()
@@ -451,7 +451,7 @@ test('local mode on a Mac: Swap stays on the cloud (no local way there), the loc
   await shoot(page, 'lokal-b')
   await page.getByRole('radio', { name: 'Swap Character, runs on LU Cloud' }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
-  // The sheet of the Character area carries the LU mark, no stock icons.
+  // The sheet of the Character area carries the PNY mark, no stock icons.
   await expect(page.getByTestId('cloud-teaser-logo').locator('img')).toBeVisible()
   await expect(page.getByRole('dialog').locator('.lucide-cloud, .lucide-monitor-down, .lucide-sparkles, .lucide-external-link')).toHaveCount(0)
   await shoot(page, 'cloud-blatt')
@@ -554,7 +554,7 @@ test('no character yet: the three steps, one button and the same window', async 
     return r.width > 4 && r.height > 4 && !!hit && (hit === el || el.contains(hit)) && r.right <= window.innerWidth && r.left >= 0
   })
   await page.locator('[data-hub-menu]').click()
-  await expect(page.locator('[data-hub-menu-sheet].lu-picker [data-hub-menu-list]')).toBeVisible()
+  await expect(page.locator('[data-hub-menu-sheet].pny-picker [data-hub-menu-list]')).toBeVisible()
   await page.locator('[data-hub-menu-list] [data-hub-rename]').click()
   await page.getByRole('textbox', { name: 'New name for Oma' }).fill('Greta')
   await page.locator('[data-hub-rename-save]').click()

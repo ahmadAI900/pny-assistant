@@ -29,7 +29,7 @@ export interface TrainBase {
   id: TrainBaseId
   /** What the picker and every sentence call it. */
   label: string
-  /** The image model family a trained character runs on; null where LU has
+  /** The image model family a trained character runs on; null where PNY has
    *  no image path for the base yet. */
   family: ModelType | null
   /** The installed file a character prefers when several of its family are
@@ -139,7 +139,7 @@ export const TRAIN_BASES: readonly TrainBase[] = [
     },
     vramGb: { standard: 23, lowVram: 11 },
     vramMeasured: false,
-    cudaBlock: 'Not trainable locally: the trainer LU uses has Qwen-Image 2.1 only in its development branch, not in a release.',
+    cudaBlock: 'Not trainable locally: the trainer PNY uses has Qwen-Image 2.1 only in its development branch, not in a release.',
     macBlock: 'Not trainable on a Mac: the Mac image engine has no Qwen-Image 2.1 trainer.',
     files: [
       {
@@ -222,7 +222,7 @@ export const TRAIN_BASES: readonly TrainBase[] = [
     },
     vramGb: { standard: 15, lowVram: 11 },
     vramMeasured: false,
-    cudaBlock: 'Not trainable: LU has no Ideogram 4 image model to use the character with.',
+    cudaBlock: 'Not trainable: PNY has no Ideogram 4 image model to use the character with.',
     macBlock: 'Not trainable on a Mac: the Mac image engine has no Ideogram 4 trainer.',
     files: [
       {
@@ -284,7 +284,7 @@ export function trainBaseBlockShort(base: TrainBase, mac: boolean, cardGb: numbe
   if (block.includes('trains on a Mac with')) return `Needs a Mac with ${base.macMinRamGb} GB`
   if (block.startsWith('Needs about')) return `Needs ${base.vramGb.lowVram} GB${base.vramMeasured ? '' : ' (est.)'}, card has ${Math.round(cardGb ?? 0)} GB`
   if (base.id === 'qwenimage21') return mac ? 'No Mac trainer' : 'Not in a trainer release'
-  if (base.id === 'ideogram4') return mac ? 'No Mac trainer' : 'No Ideogram 4 image path in LU'
+  if (base.id === 'ideogram4') return mac ? 'No Mac trainer' : 'No Ideogram 4 image path in PNY'
   return 'Not trainable here'
 }
 

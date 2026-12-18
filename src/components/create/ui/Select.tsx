@@ -25,7 +25,7 @@ export interface SelectOption {
   lead?: ReactNode
 }
 
-/** Eine Marke im Etiketten-Stil der Modellwaehler (index.css, .lu-picker-tag):
+/** Eine Marke im Etiketten-Stil der Modellwaehler (index.css, .pny-picker-tag):
  *  Haarlinie und Grau. 'accent' ist der eine Akzent, 'quiet' tritt zurueck. */
 export interface SelectTag {
   label: string
@@ -199,7 +199,7 @@ export function Select({
       </div>
 
       {/* Dieselbe Flaeche und dieselbe Zeilengrammatik wie die Modellauswahl im
-          Chat (index.css, .lu-picker): Haarlinie, einzeilige klebende
+          Chat (index.css, .pny-picker): Haarlinie, einzeilige klebende
           Gruppenkoepfe, 24 px Zeile, Akzentstrich an der gewaehlten. Aufbau,
           Inhalte und Verhalten sind die alten. */}
       {typeof document !== 'undefined' &&
@@ -225,10 +225,10 @@ export function Select({
                 }}
                 transition={{ duration: 0.12 }}
                 style={menu.style}
-                className="lu-elevated lu-picker fixed z-[100] flex min-w-0 flex-col overflow-hidden"
+                className="pny-elevated pny-picker fixed z-[100] flex min-w-0 flex-col overflow-hidden"
               >
                 {searchable && (
-                  <div className="lu-picker-search">
+                  <div className="pny-picker-search">
                     <Search size={13} aria-hidden="true" />
 
                     <input
@@ -246,12 +246,12 @@ export function Select({
                 <div
                   ref={listRef}
                   role="listbox"
-                  className="lu-picker-list min-h-0 overflow-y-auto scrollbar-thin pt-1"
+                  className="pny-picker-list min-h-0 overflow-y-auto scrollbar-thin pt-1"
                   style={{ maxHeight }}
                   onWheel={(event) => event.stopPropagation()}
                 >
                   {filtered.length === 0 && (
-                    <div className="lu-picker-empty">
+                    <div className="pny-picker-empty">
                       No matches
                     </div>
                   )}
@@ -268,7 +268,7 @@ export function Select({
                     return (
                       <div key={option.value}>
                       {head && (
-                        <div className="lu-picker-head" data-group={head}>
+                        <div className="pny-picker-head" data-group={head}>
                           <b>{head}</b>
                           <span className="n">{filtered.filter((x) => x.group === head).length}</span>
                         </div>
@@ -285,12 +285,12 @@ export function Select({
                           onChange(option.value)
                           closeMenu()
                         }}
-                        className={cn('lu-picker-row w-[calc(100%-8px)] text-left', option.disabled && 'cursor-not-allowed opacity-45')}
+                        className={cn('pny-picker-row w-[calc(100%-8px)] text-left', option.disabled && 'cursor-not-allowed opacity-45')}
                       >
                         {option.badge && <Badge tag={option.badge} />}
                         {option.lead}
 
-                        <span className="lu-picker-name truncate">
+                        <span className="pny-picker-name truncate">
                           {option.label}
                         </span>
 
@@ -298,10 +298,10 @@ export function Select({
                           <Badge key={t.label} tag={t} />
                         ))}
 
-                        <span className="lu-picker-fill" />
+                        <span className="pny-picker-fill" />
 
                         {option.sublabel && (
-                          <span className="lu-picker-sub t-mono">
+                          <span className="pny-picker-sub t-mono">
                             {option.sublabel}
                           </span>
                         )}
@@ -323,7 +323,7 @@ function Badge({ tag }: { tag: SelectTag }) {
   return (
     <span
       className={cn(
-        't-micro lu-picker-tag',
+        't-micro pny-picker-tag',
         tag.tone === 'accent' && 'is-accent',
         tag.tone === 'quiet' && 'is-quiet',
       )}

@@ -75,7 +75,7 @@ need() {
 # One directory for everything that must not outlive the job.
 signing_dir() {
   : "${RUNNER_TEMP:?runs inside GitHub Actions}"
-  printf '%s' "$RUNNER_TEMP/lu-signing"
+  printf '%s' "$RUNNER_TEMP/pny-signing"
 }
 make_signing_dir() {
   local dir

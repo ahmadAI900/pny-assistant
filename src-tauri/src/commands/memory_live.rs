@@ -176,7 +176,7 @@ mod win {
         total: u64,
     }
 
-    /// The hardware adapters, read once: they do not change while LU runs.
+    /// The hardware adapters, read once: they do not change while PNY runs.
     fn adapters() -> &'static [Adapter] {
         static ADAPTERS: OnceLock<Vec<Adapter>> = OnceLock::new();
         ADAPTERS.get_or_init(|| {

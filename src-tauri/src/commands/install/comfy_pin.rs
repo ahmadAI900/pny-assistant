@@ -1,14 +1,14 @@
-//! The ComfyUI release LU installs, and how an LU install stays on it.
+//! The ComfyUI release PNY installs, and how an PNY install stays on it.
 //!
 //! Until 3.0.9 the installer cloned whatever `master` was at that minute and
 //! Update ran `git pull --ff-only`, so two customers who installed a day
 //! apart ran different ComfyUIs, and a bad commit upstream reached every new
 //! install the moment it landed. Now a fresh install clones the tag below
 //! (full history, so a later move to a newer tag is a local checkout) and
-//! Update sets an LU install to that tag again, fetching it first.
+//! Update sets an PNY install to that tag again, fetching it first.
 //!
-//! Only a ComfyUI that LU itself cloned is pinned. It is recognised by a
-//! marker file inside its `.git` folder, written right after LU's clone:
+//! Only a ComfyUI that PNY itself cloned is pinned. It is recognised by a
+//! marker file inside its `.git` folder, written right after PNY's clone:
 //! inside `.git` so `git status` never lists it (Update refuses a dirty tree,
 //! see `git_dirty_lines`) and it moves with the folder when the customer
 //! moves it. A ComfyUI the customer brought along (a portable, Stability
@@ -18,14 +18,14 @@
 //! Model gates on the TypeScript side ("needs ComfyUI X or newer" in
 //! `src/api`) ask for up to ComfyUI 0.45.0 today (MiniMax H3 Image); the pin
 //! has to stay at or above the highest of them, or "Update ComfyUI" can never
-//! open the gate for an LU install. A test below reads the gates.
+//! open the gate for an PNY install. A test below reads the gates.
 
 use std::path::Path;
 
 /// Where ComfyUI comes from.
 pub(crate) const COMFYUI_REPO_URL: &str = "https://github.com/comfyanonymous/ComfyUI.git";
 
-/// One ComfyUI release: the tag and the commit LU tested under that tag.
+/// One ComfyUI release: the tag and the commit PNY tested under that tag.
 ///
 /// A tag is a movable pointer (the same reason `scripts/build-llama.sh` keeps
 /// tag AND commit for llama.cpp): upstream can delete and re-create it on
@@ -37,9 +37,9 @@ pub(crate) struct ComfyPin {
     pub(crate) commit: &'static str,
 }
 
-/// 314-PINS, 26.11.2026: the pin LU 3.1.4 ships. Raised from v0.42.4
+/// 314-PINS, 26.11.2026: the pin PNY 3.1.4 ships. Raised from v0.42.4
 /// because MiniMax H3 Image needs 0.45.0 (MiniMaxH3ImageConditioning, PR
-/// #17655) and the old pin kept every LU install below it. Commit resolved
+/// #17655) and the old pin kept every PNY install below it. Commit resolved
 /// with `git ls-remote --tags` on 27.11.2026 (lightweight tag, no `^{}`).
 ///
 /// Evidence so far: on a Mac (CPU) the app's own clone and update code
@@ -49,14 +49,14 @@ pub(crate) struct ComfyPin {
 /// the Windows block (uebergabe-310/314-WINDOWS/314-PINS.md).
 const V0_46_0: ComfyPin = ComfyPin { tag: "v0.46.0", commit: "a277b5bf213e8a44fa34817b7770b54f86ef4cea" };
 
-/// The way back: the pin of LU 3.0.9 to 3.1.3 (22.10.2026). Going back is
+/// The way back: the pin of PNY 3.0.9 to 3.1.3 (22.10.2026). Going back is
 /// the one line `COMFYUI_PIN = V0_42_4`, plus lowering the MiniMax H3 Image
 /// gate in `src/api`, which `the_pin_opens_every_model_gate` will demand.
-/// An LU install already on 0.46.0 is set back by Update like any move.
+/// An PNY install already on 0.46.0 is set back by Update like any move.
 #[allow(dead_code)]
 const V0_42_4: ComfyPin = ComfyPin { tag: "v0.42.4", commit: "3f438ca69f3d0efc5f748de055daeea9ba26ee50" };
 
-/// The ComfyUI release LU installs and updates its own install to.
+/// The ComfyUI release PNY installs and updates its own install to.
 pub(crate) const COMFYUI_PIN: ComfyPin = V0_46_0;
 
 /// What `git clone` of the pinned release fetches, for the bar of the first
@@ -81,7 +81,7 @@ pub(crate) const COMFYUI_PINNED_TAG: &str = COMFYUI_PIN.tag;
 pub(crate) const COMFYUI_PINNED_COMMIT: &str = COMFYUI_PIN.commit;
 
 /// The marker's name inside `.git`.
-const LU_INSTALL_MARKER: &str = "lu-installed";
+const PNY_INSTALL_MARKER: &str = "pny-installed";
 
 /// The arguments after `git clone` for a pinned install, without the target
 /// folder. `--branch` takes a tag as well and leaves the checkout detached on
@@ -91,24 +91,24 @@ pub(crate) fn pinned_clone_args() -> [&'static str; 3] {
     ["--branch", COMFYUI_PINNED_TAG, COMFYUI_REPO_URL]
 }
 
-/// Note in `comfy_dir/.git` that LU cloned this ComfyUI. An error only when
+/// Note in `comfy_dir/.git` that PNY cloned this ComfyUI. An error only when
 /// `.git` is not a folder or cannot be written; the caller logs it and goes
 /// on, an unmarked install simply keeps updating the old way.
-pub(crate) fn mark_lu_installed(comfy_dir: &Path) -> Result<(), String> {
+pub(crate) fn mark_pny_installed(comfy_dir: &Path) -> Result<(), String> {
     let git_dir = comfy_dir.join(".git");
     if !git_dir.is_dir() {
         return Err(format!("{} is not a git folder", git_dir.display()));
     }
     std::fs::write(
-        git_dir.join(LU_INSTALL_MARKER),
-        format!("Installed by LU on ComfyUI {COMFYUI_PINNED_TAG}. LU keeps this ComfyUI on its tested release.\n"),
+        git_dir.join(PNY_INSTALL_MARKER),
+        format!("Installed by PNY on ComfyUI {COMFYUI_PINNED_TAG}. PNY keeps this ComfyUI on its tested release.\n"),
     )
     .map_err(|e| crate::os_error::english(&e))
 }
 
-/// Did LU clone this ComfyUI? Only then may Update move it to the pin.
-pub(crate) fn is_lu_installed(comfy_dir: &Path) -> bool {
-    comfy_dir.join(".git").join(LU_INSTALL_MARKER).is_file()
+/// Did PNY clone this ComfyUI? Only then may Update move it to the pin.
+pub(crate) fn is_pny_installed(comfy_dir: &Path) -> bool {
+    comfy_dir.join(".git").join(PNY_INSTALL_MARKER).is_file()
 }
 
 /// `git` inside `dir`, output captured, never waiting for a password.
@@ -149,14 +149,14 @@ fn head_is(dir: &Path, commit: &str) -> Result<(), String> {
     }
 }
 
-/// Right after LU's own clone: is the checkout exactly on the pinned commit?
+/// Right after PNY's own clone: is the checkout exactly on the pinned commit?
 /// Err is the finished sentence for the install log.
 pub(crate) fn verify_pinned_clone(dir: &Path, pin: ComfyPin) -> Result<(), String> {
     match head_is(dir, pin.commit) {
         Ok(()) => Ok(()),
         Err(head) => Err(format!(
-            "The downloaded ComfyUI {tag} is on commit {got}, but LU tested {tag} at commit {want}. \
-             The release was changed upstream, so LU does not install it and removed the download. \
+            "The downloaded ComfyUI {tag} is on commit {got}, but PNY tested {tag} at commit {want}. \
+             The release was changed upstream, so PNY does not install it and removed the download. \
              Nothing else was changed. Try again later, or report this if it keeps happening.",
             tag = pin.tag,
             got = short(&head),
@@ -211,10 +211,10 @@ fn go_back(dir: &Path, before: &Before) -> String {
     }
 }
 
-/// Put an LU install on `pin`, detached, and nowhere else.
+/// Put an PNY install on `pin`, detached, and nowhere else.
 ///
 /// `fetch` is the Update case: `git fetch --tags origin` first, so a newer
-/// LU with a newer pin finds its tag. A fetch that fails (offline box, a
+/// PNY with a newer pin finds its tag. A fetch that fails (offline box, a
 /// firewall) is not fatal while the tag is already known locally, the
 /// install case where the clone brought it; without the tag it is the error.
 ///
@@ -239,8 +239,8 @@ pub(crate) fn checkout_pinned_tag(dir: &Path, pin: ComfyPin, fetch: bool) -> Res
     };
     if !target.eq_ignore_ascii_case(pin.commit) {
         return Err(format!(
-            "The ComfyUI release {tag} points at commit {got}, but LU tested {tag} at commit {want}. \
-             The release was changed upstream, so LU does not move to it.",
+            "The ComfyUI release {tag} points at commit {got}, but PNY tested {tag} at commit {want}. \
+             The release was changed upstream, so PNY does not move to it.",
             got = short(&target),
             want = short(pin.commit),
         ));
@@ -352,7 +352,7 @@ mod tests {
     }
 
     /// 314-PINS: the pin is at or above every "needs ComfyUI X or newer"
-    /// the model gates say. Below it, "Update ComfyUI" sets an LU install to
+    /// the model gates say. Below it, "Update ComfyUI" sets an PNY install to
     /// a release the gate still refuses, and the model never runs.
     #[test]
     fn the_pin_opens_every_model_gate() {
@@ -389,7 +389,7 @@ mod tests {
     }
 
     #[test]
-    fn update_moves_an_lu_install_to_the_pin_and_not_to_master() {
+    fn update_moves_an_pny_install_to_the_pin_and_not_to_master() {
         let (tmp, origin, [_old, pinned, untested]) = origin();
         let target = tmp.path().join("ComfyUI");
         // The state every install before the pin left behind: master.
@@ -406,7 +406,7 @@ mod tests {
         let (tmp, origin, _) = origin();
         let target = tmp.path().join("ComfyUI");
         clone_pinned(&origin, &target);
-        // A newer LU pins a release that did not exist at install time.
+        // A newer PNY pins a release that did not exist at install time.
         std::fs::write(origin.join("main.py"), "next").unwrap();
         git(&origin, &["commit", "-am", "next"]);
         git(&origin, &["tag", "v9.0.0"]);
@@ -439,20 +439,20 @@ mod tests {
     }
 
     #[test]
-    fn only_a_folder_lu_marked_counts_as_an_lu_install_and_the_marker_stays_out_of_git_status() {
+    fn only_a_folder_pny_marked_counts_as_an_pny_install_and_the_marker_stays_out_of_git_status() {
         let (tmp, origin, _) = origin();
         let target = tmp.path().join("ComfyUI");
         clone_pinned(&origin, &target);
-        assert!(!is_lu_installed(&target), "a clone without the marker counts as LU's");
-        mark_lu_installed(&target).unwrap();
-        assert!(is_lu_installed(&target));
+        assert!(!is_pny_installed(&target), "a clone without the marker counts as PNY's");
+        mark_pny_installed(&target).unwrap();
+        assert!(is_pny_installed(&target));
         assert_eq!(git(&target, &["status", "--porcelain"]), "", "the marker made the tree dirty, Update would refuse it");
 
-        // A folder without git (a portable) cannot be marked and is never LU's.
+        // A folder without git (a portable) cannot be marked and is never PNY's.
         let portable = tmp.path().join("portable");
         std::fs::create_dir(&portable).unwrap();
-        assert!(mark_lu_installed(&portable).is_err());
-        assert!(!is_lu_installed(&portable));
+        assert!(mark_pny_installed(&portable).is_err());
+        assert!(!is_pny_installed(&portable));
     }
 
     /// 314-PINS: the commit is the checksum. A tag re-created upstream on
@@ -469,7 +469,7 @@ mod tests {
     }
 
     /// A fresh clone of a re-created tag is refused and leaves no half
-    /// install: a folder LU created is gone, a folder that was there (empty)
+    /// install: a folder PNY created is gone, a folder that was there (empty)
     /// stays empty.
     #[test]
     fn a_fresh_clone_off_the_tested_commit_is_refused_and_removed() {

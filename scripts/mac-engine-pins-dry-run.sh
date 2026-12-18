@@ -3,7 +3,7 @@
 # mac-engine-pins-dry-run.sh: can pip still resolve what the four Mac media
 # engines install on a customer's Mac?
 #
-# The engines are not in the .app. LU builds a venv per engine on the
+# The engines are not in the .app. PNY builds a venv per engine on the
 # customer's Mac and runs `pip install --upgrade <pins>` there, so a release
 # that was yanked, or a wheel that does not exist for Apple Silicon, is found
 # by the customer. This script asks pip the same question first.
@@ -14,7 +14,7 @@
 #   1. Does the whole list resolve on this Mac, exactly as the app passes it
 #      (`pip install --upgrade <pins>`)?
 #   2. Do the `name==version` pins and everything they pull in exist as
-#      wheels for the OLDEST macOS LU supports (--platform macosx_<min>_arm64,
+#      wheels for the OLDEST macOS PNY supports (--platform macosx_<min>_arm64,
 #      wheels only)? The runner is newer than that, so question 1 alone would
 #      accept a wheel a Mac on the minimum system cannot install. The two
 #      engines that come as a source archive from GitHub are left out of this
@@ -25,7 +25,7 @@
 # here.
 #
 # One fresh venv in a work directory holds pip. It is never one of the app's
-# own venvs under ~/Library/Application Support/lu-labs.
+# own venvs under ~/Library/Application Support/pny-labs.
 #
 # Usage:
 #   scripts/mac-engine-pins-dry-run.sh                       # python3 from the PATH
@@ -41,7 +41,7 @@ ROOT="$(cd "$HERE/.." && pwd)"
 log() { printf '%s\n' "$*" >&2; }
 
 PYTHON="${PYTHON:-python3}"
-WORK_DIR="${WORK_DIR:-$(mktemp -d "${TMPDIR:-/tmp}/lu-engine-pins.XXXXXX")}"
+WORK_DIR="${WORK_DIR:-$(mktemp -d "${TMPDIR:-/tmp}/pny-engine-pins.XXXXXX")}"
 
 # The oldest macOS, from the one place the bundle reads it.
 MIN_MACOS="${MIN_MACOS:-$(node -e '

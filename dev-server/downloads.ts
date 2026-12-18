@@ -92,7 +92,7 @@ export function registerDownloadRoutes(routes: RouteMount): void {
         // from 0. Packaged mode (download.rs) already does this; this is the
         // dev-server parity.
         let existingSize = 0
-        const headers: Record<string, string> = { 'User-Agent': 'LocallyUncensored/1.1' }
+        const headers: Record<string, string> = { 'User-Agent': 'PnyAssistant/1.1' }
         if (existsSync(destPath)) {
           try {
             existingSize = statSync(destPath).size
@@ -263,7 +263,7 @@ export function registerDownloadRoutes(routes: RouteMount): void {
         // Ollama and the built-in engine. The dispatch (a mirror of
         // src-tauri/src/commands/download.rs detect_model_path) now lives in
         // src/dev/model-paths.ts next to its test; everything it does not
-        // know falls through to the LU fallback dir below, as there.
+        // know falls through to the PNY fallback dir below, as there.
         const candidates = modelDirCandidates(bodyString(body, 'provider') ?? '')
           .map((segments) => join(home, ...segments))
         const found = candidates.find((p) => existsSync(p))
@@ -271,7 +271,7 @@ export function registerDownloadRoutes(routes: RouteMount): void {
           res.writeHead(200, { 'Content-Type': 'application/json' })
           res.end(JSON.stringify(found))
         } else {
-          // Fallback: create LU models directory (same as Rust backend)
+          // Fallback: create PNY models directory (same as Rust backend)
           const fallback = join(home, APP_CONFIG_DIR, 'models')
           try { mkdirSync(fallback, { recursive: true }) } catch { /* der Ordner ist Kuer — der Pfad geht ohnehin zurueck */ }
           res.writeHead(200, { 'Content-Type': 'application/json' })

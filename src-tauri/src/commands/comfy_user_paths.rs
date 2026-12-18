@@ -1,9 +1,9 @@
 //! The folders the user told ComfyUI to use, read the way ComfyUI reads them.
 //!
 //! GH #183 (Windows 11): ComfyUI at `d:\ComfyUI\Comfy\ComfyUI`, a shared model
-//! folder `d:\comfyui\model` set up for it, and every download, every LoRA LU
+//! folder `d:\comfyui\model` set up for it, and every download, every LoRA PNY
 //! trained and every input and output still landed in the instance's own
-//! `models`, `input` and `output` folders. LU knew one model folder per
+//! `models`, `input` and `output` folders. PNY knew one model folder per
 //! install: `<ComfyUI>/models/<key>`, or whatever a RUNNING ComfyUI answered on
 //! `/internal/folder_paths` (comfy_folders.rs). The second answer lists the
 //! shared folder too, but behind the instance folder of the same name, and
@@ -19,19 +19,19 @@
 //!     entries against `base_path`.
 //!   * The start script of a portable install (`run_nvidia_gpu.bat` and its
 //!     siblings beside the instance), for `--extra-model-paths-config`,
-//!     `--input-directory` and `--output-directory`. LU starts ComfyUI itself
-//!     with `python main.py`, so those flags never reached a ComfyUI that LU
+//!     `--input-directory` and `--output-directory`. PNY starts ComfyUI itself
+//!     with `python main.py`, so those flags never reached a ComfyUI that PNY
 //!     started; `launch_args` hands them on now.
 //!   * ComfyUI Desktop: `%APPDATA%\ComfyUI\extra_models_config.yaml` and the
 //!     `basePath` in `%APPDATA%\ComfyUI\config.json`, when the ComfyUI folder
-//!     LU uses is that install.
+//!     PNY uses is that install.
 //!   * Comfy Desktop, the launcher with several installs side by side (GH
 //!     #196 point 5): it starts an install with `--extra-model-paths-config
 //!     %APPDATA%\Comfy Desktop\instance-model-paths\inst-*.yaml`, one file
 //!     per install, listed in `installations.json` beside it. A ComfyUI that
-//!     LU started saw none of that file's shared folders, so a model the
+//!     PNY started saw none of that file's shared folders, so a model the
 //!     launcher's ComfyUI listed was downloaded again. The file of the install
-//!     LU uses is read and handed on like a start script's.
+//!     PNY uses is read and handed on like a start script's.
 //!
 //! The rule for a write target, per key: the entry marked `is_default` (the
 //! last one loaded, because ComfyUI moves each to the front in turn), else the
@@ -41,8 +41,8 @@
 //! the instance folders stay the answer.
 //!
 //! Not handed on: `--base-directory`. It moves `custom_nodes` along with the
-//! models, and LU installs nodes into `<ComfyUI>/custom_nodes`; passing it on
-//! would hide every node LU installed from the ComfyUI LU starts.
+//! models, and PNY installs nodes into `<ComfyUI>/custom_nodes`; passing it on
+//! would hide every node PNY installed from the ComfyUI PNY starts.
 
 use std::path::{Path, PathBuf};
 
@@ -250,7 +250,7 @@ fn truthy(v: &serde_yaml::Value) -> bool {
 ///
 /// Stricter than ComfyUI in one place on purpose: a RELATIVE entry must stay
 /// inside its `base_path` (or the file's folder when there is none). ComfyUI
-/// would follow `loras: ../../../Windows` too; LU writes files into these
+/// would follow `loras: ../../../Windows` too; PNY writes files into these
 /// folders and does not follow an entry out of the tree it was written for.
 /// An absolute entry is the user's explicit choice and is taken as written,
 /// except a bare drive root.
@@ -331,7 +331,7 @@ pub(crate) fn parse_extra_model_paths(
 
 // ── start scripts ────────────────────────────────────────────────────────────
 
-/// The three flags of one start script that LU hands on.
+/// The three flags of one start script that PNY hands on.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub(crate) struct ScriptArgs {
     pub extra_configs: Vec<String>,
@@ -443,7 +443,7 @@ pub(crate) fn parse_start_script(
 /// Several scripts, one answer: a flag counts when every script that sets it
 /// sets it to the same value. A portable install ships `run_cpu.bat` and
 /// `run_nvidia_gpu.bat`, and the user edits the one they use; the other one
-/// staying silent is no disagreement. Two different values are, and LU then
+/// staying silent is no disagreement. Two different values are, and PNY then
 /// guesses neither.
 pub(crate) fn agree(scripts: &[ScriptArgs]) -> (ScriptArgs, Vec<&'static str>) {
     fn one<T: Clone + PartialEq>(vals: Vec<T>) -> Result<Option<T>, ()> {
@@ -531,17 +531,17 @@ impl UserComfyPaths {
     /// Never fails: a file that cannot be used is noted and skipped.
     pub fn discover(comfy_dir: &Path) -> Self {
         let mut me = Self::discover_with(comfy_dir, &Env::real());
-        me.take_lu_storage(&crate::commands::storage::lu_choice(), &crate::os_paths::app_config_json());
+        me.take_pny_storage(&crate::commands::storage::pny_choice(), &crate::os_paths::app_config_json());
         me
     }
 
-    /// Settings → Storage (commands/storage.rs): the folders chosen in LU come
+    /// Settings → Storage (commands/storage.rs): the folders chosen in PNY come
     /// last and win, because they are the newest explicit choice. ComfyUI
     /// downloads go below the model folder, in the layout that is there, and
     /// the gallery is ComfyUI's output folder. What the user configured for
     /// ComfyUI itself stays in the lists, so a file there is still found and
     /// still deleted from where it is.
-    pub(crate) fn take_lu_storage(&mut self, choice: &crate::commands::storage::LuChoice, source: &Path) {
+    pub(crate) fn take_pny_storage(&mut self, choice: &crate::commands::storage::PnyChoice, source: &Path) {
         if let Some(root) = &choice.downloads_root {
             for key in crate::commands::custom_models::COMFY_MODEL_FOLDERS {
                 let dir = crate::commands::storage::comfy_dir_below(root, key);
@@ -600,7 +600,7 @@ impl UserComfyPaths {
         }
         let (args, disagree) = agree(&scripts);
         for flag in disagree {
-            me.problems.push(format!("The start scripts beside ComfyUI disagree on {flag}, so LU uses neither value."));
+            me.problems.push(format!("The start scripts beside ComfyUI disagree on {flag}, so PNY uses neither value."));
         }
         for cfg in &args.extra_configs {
             let p = PathBuf::from(cfg);
@@ -751,7 +751,7 @@ impl UserComfyPaths {
         out
     }
 
-    /// The flags for a ComfyUI that LU starts, so it scans and writes where the
+    /// The flags for a ComfyUI that PNY starts, so it scans and writes where the
     /// user's own start script would have. Only what exists on disk: a stale
     /// script line must not keep ComfyUI from starting.
     pub fn launch_args(&self) -> Vec<String> {
@@ -852,9 +852,9 @@ fn comfy_desktop_instance_yaml(launcher: &Path, installs_root: Option<&Path>, co
         let (hit, _, found) = walk(&json, &holds_comfy, &names);
         return match found {
             Some(ids) if ids.len() == 1 => Ok(Some(stems[ids[0]].1.clone())),
-            Some(_) => Err(format!("{}: this ComfyUI matches several Comfy Desktop installs, so LU uses none of their model folders.", listed.display())),
+            Some(_) => Err(format!("{}: this ComfyUI matches several Comfy Desktop installs, so PNY uses none of their model folders.", listed.display())),
             None if hit && stems.len() == 1 => Ok(Some(stems[0].1.clone())),
-            None if hit => Err(format!("{}: this ComfyUI is listed, but LU cannot tell which file in {} is its own.", listed.display(), dir.display())),
+            None if hit => Err(format!("{}: this ComfyUI is listed, but PNY cannot tell which file in {} is its own.", listed.display(), dir.display())),
             None => Ok(None),
         };
     }
@@ -865,7 +865,7 @@ fn comfy_desktop_instance_yaml(launcher: &Path, installs_root: Option<&Path>, co
     Ok(if under_installs && stems.len() == 1 { Some(stems[0].1.clone()) } else { None })
 }
 
-/// The configured folders for the ComfyUI LU uses right now, or nothing.
+/// The configured folders for the ComfyUI PNY uses right now, or nothing.
 pub fn for_comfy(comfy_path: &Option<String>) -> UserComfyPaths {
     match comfy_path {
         Some(p) if !p.trim().is_empty() => UserComfyPaths::discover(Path::new(p.trim())),
@@ -876,7 +876,7 @@ pub fn for_comfy(comfy_path: &Option<String>) -> UserComfyPaths {
 /// The keys the Settings panel names, in the order it names them.
 const SHOWN_KEYS: &[&str] = &["checkpoints", "diffusion_models", "loras", "vae", "text_encoders", "upscale_models"];
 
-/// For Settings → ComfyUI: which folder LU writes into per kind of model, and
+/// For Settings → ComfyUI: which folder PNY writes into per kind of model, and
 /// why. Answers `{shown: false}` where there is nothing to show (no ComfyUI
 /// folder, a ComfyUI on another machine, the Mac).
 #[tauri::command]
@@ -1011,7 +1011,7 @@ comfyui:
         assert!(list[0].is_default);
     }
 
-    /// LU writes into these folders, so a relative entry may not walk out of
+    /// PNY writes into these folders, so a relative entry may not walk out of
     /// the tree it belongs to.
     #[test]
     fn a_relative_entry_cannot_leave_its_base() {
@@ -1087,7 +1087,7 @@ comfyui:
     }
 
     fn scratch(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join("lu-comfy-user-paths").join(format!("{name}-{}", std::process::id()));
+        let d = std::env::temp_dir().join("pny-comfy-user-paths").join(format!("{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d
@@ -1137,12 +1137,12 @@ comfyui:
         assert!(u.problems.is_empty(), "{:?}", u.problems);
     }
 
-    /// Settings → Storage: the folder chosen in LU takes the ComfyUI downloads
+    /// Settings → Storage: the folder chosen in PNY takes the ComfyUI downloads
     /// and the gallery, ahead of what the user set up for ComfyUI itself,
     /// which stays in the lists so files there are still found.
     #[test]
-    fn the_lu_storage_folder_takes_the_downloads_and_the_gallery() {
-        let root = scratch("lu-storage");
+    fn the_pny_storage_folder_takes_the_downloads_and_the_gallery() {
+        let root = scratch("pny-storage");
         let comfy = root.join("ComfyUI");
         let shared = root.join("shared");
         std::fs::create_dir_all(shared.join("loras")).unwrap();
@@ -1152,16 +1152,16 @@ comfyui:
             format!("mine:\n  base_path: '{}'\n  loras: loras\n", shared.display()),
         )
         .unwrap();
-        let models = root.join("D").join("LU").join("Models");
-        let gallery = root.join("D").join("LU").join("Gallery");
+        let models = root.join("D").join("PNY").join("Models");
+        let gallery = root.join("D").join("PNY").join("Gallery");
         std::fs::create_dir_all(models.join("loras")).unwrap();
         std::fs::create_dir_all(&gallery).unwrap();
         let config = root.join("config.json");
 
         let mut u = UserComfyPaths::discover_with(&comfy, &test_env());
         assert_eq!(u.write_dir("loras"), Some(shared.join("loras")), "before: the user's own folder");
-        let choice = crate::commands::storage::LuChoice { downloads_root: Some(models.clone()), gallery: Some(gallery.clone()) };
-        u.take_lu_storage(&choice, &config);
+        let choice = crate::commands::storage::PnyChoice { downloads_root: Some(models.clone()), gallery: Some(gallery.clone()) };
+        u.take_pny_storage(&choice, &config);
         assert_eq!(u.write_dir("loras"), Some(models.join("loras")));
         // A folder not made yet, below a model folder that is there.
         assert_eq!(u.write_dir("vae"), Some(models.join("vae")));
@@ -1178,11 +1178,11 @@ comfyui:
 
     #[test]
     fn without_a_choice_nothing_changes() {
-        let root = scratch("lu-storage-none");
+        let root = scratch("pny-storage-none");
         let comfy = root.join("ComfyUI");
         std::fs::create_dir_all(&comfy).unwrap();
         let mut u = UserComfyPaths::discover_with(&comfy, &test_env());
-        u.take_lu_storage(&crate::commands::storage::LuChoice::default(), &root.join("config.json"));
+        u.take_pny_storage(&crate::commands::storage::PnyChoice::default(), &root.join("config.json"));
         assert!(u.entries().is_empty());
         assert_eq!(u.output_dir_or(&comfy), comfy.join("output"));
         assert!(u.launch_args().is_empty());
@@ -1210,7 +1210,7 @@ comfyui:
         let u = UserComfyPaths::discover_with(&comfy, &test_env());
         assert!(u.entries().is_empty());
 
-        std::fs::write(comfy.join("extra_model_paths.yaml"), "a:\n  base_path: /nonexistent-lu-drive/x/y\n  loras: loras\n").unwrap();
+        std::fs::write(comfy.join("extra_model_paths.yaml"), "a:\n  base_path: /nonexistent-pny-drive/x/y\n  loras: loras\n").unwrap();
         let u = UserComfyPaths::discover_with(&comfy, &test_env());
         assert!(u.preferred("loras").is_some());
         assert_eq!(u.write_dir("loras"), None, "an unplugged drive is no write target");

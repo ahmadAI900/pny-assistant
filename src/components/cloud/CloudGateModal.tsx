@@ -63,9 +63,9 @@ function PlanGrid() {
             reportCloudGate('cloud_gate_plan_click')
             void openExternal(cloudLink(`/pricing#${p.anchor}`, 'gate-plans', from))
           }}
-          className="flex flex-col items-center gap-0.5 px-2 py-3 rounded-lg border border-lu-cloud/40 bg-lu-cloud/5 hover:bg-lu-cloud/15 transition-colors"
+          className="flex flex-col items-center gap-0.5 px-2 py-3 rounded-lg border border-pny-cloud/40 bg-pny-cloud/5 hover:bg-pny-cloud/15 transition-colors"
         >
-          <span className="text-[0.8rem] font-semibold text-lu-cloud dark:text-lu-cloud-lift">{p.name}</span>
+          <span className="text-[0.8rem] font-semibold text-pny-cloud dark:text-pny-cloud-lift">{p.name}</span>
           <span className="text-[0.62rem] font-medium text-gray-500 dark:text-gray-400">
             {p.price}<span className="text-gray-400 dark:text-gray-500">/mo</span>
           </span>
@@ -118,7 +118,7 @@ function PastDueNotice({ tier }: { tier: string | null }) {
 // Knopfstile nebeneinander waeren genau der Stilbruch, den der Auftrag
 // ausschliesst.
 const primaryBtn =
-  'w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[0.72rem] font-medium bg-lu-cloud text-white hover:opacity-90 transition-opacity'
+  'w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[0.72rem] font-medium bg-pny-cloud text-white hover:opacity-90 transition-opacity'
 const ghostBtn =
   'w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[0.72rem] font-medium border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors'
 const linkRow =
@@ -165,7 +165,7 @@ function CloudSalesPanel({ onSignIn }: { onSignIn: () => void }) {
         <LogIn size={12} /> Already bought? Sign in
       </button>
       <div className="flex flex-col items-center text-center gap-2">
-        <span className="text-[0.6rem] font-semibold uppercase tracking-widest text-lu-cloud dark:text-lu-cloud-lift">
+        <span className="text-[0.6rem] font-semibold uppercase tracking-widest text-pny-cloud dark:text-pny-cloud-lift">
           Cloud
         </span>
         <h2 className="text-xl font-semibold text-gray-900 dark:text-white max-w-xs">
@@ -184,7 +184,7 @@ function CloudSalesPanel({ onSignIn }: { onSignIn: () => void }) {
             key={line}
             className="flex items-start gap-2 text-[0.72rem] leading-snug text-gray-600 dark:text-gray-400"
           >
-            <Check size={12} className="mt-[2px] shrink-0 text-lu-cloud" />
+            <Check size={12} className="mt-[2px] shrink-0 text-pny-cloud" />
             <span>{line}</span>
           </li>
         ))}
@@ -215,7 +215,7 @@ function CloudSalesPanel({ onSignIn }: { onSignIn: () => void }) {
   )
 }
 
-/** The LU monogram that headlines every step (2026-07-13: the stock
+/** The PNY monogram that headlines every step (2026-07-13: the stock
  *  cloud glyph is gone from this flow — the black/white mark stands on its
  *  own, matching the one-time intro popup). */
 function CloudHero({ subtitle }: { subtitle?: string }) {
@@ -270,7 +270,7 @@ export function CloudGateModal() {
   // cascading render (React 19 `set-state-in-effect`) that landed after paint,
   // so a re-open showed one frame of the step the gate was last left on.
   // A checkout that came back through the app's link (HfLinkInbox,
-  // locallyuncensored://cloud/open?status=paid) opens the gate on the sign in:
+  // pnyassistant://cloud/open?status=paid) opens the gate on the sign in:
   // the purchase is done, what is missing is the account in the app (Nr. 11).
   const checkoutReturn = useUIStore((s) => s.cloudGateReturn)
   const setCheckoutReturn = useUIStore((s) => s.setCloudGateReturn)

@@ -109,9 +109,9 @@ describe('the gate, signed out', () => {
       expect(u.searchParams.get('utm_source')).toBe('desktop')
       expect(u.searchParams.get('utm_medium')).toBe('gate')
       expect(u.searchParams.get('utm_content')).toBe('model-picker')
-      expect(u.searchParams.get('scheme')).toBe('locallyuncensored')
+      expect(u.searchParams.get('scheme')).toBe('pnyassistant')
     }
-    // Never straight to the payment provider: both open the LU site itself.
+    // Never straight to the payment provider: both open the PNY site itself.
     expect(opened().map((u) => u.origin)).toEqual([new URL(CLOUD_BASE).origin, new URL(CLOUD_BASE).origin])
   })
 

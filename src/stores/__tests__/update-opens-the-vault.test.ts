@@ -1,8 +1,8 @@
 /**
  * 3.1.8: an update opens the sealed vault before it hands over.
  *
- * On Windows the agent sandbox seals LU's saved keys while it is on, and LU
- * opens them again when it quits, so an older LU reads them after a
+ * On Windows the agent sandbox seals PNY's saved keys while it is on, and PNY
+ * opens them again when it quits, so an older PNY reads them after a
  * downgrade. The Windows updater ends the process itself, past the quit path,
  * so the store asks Rust to do it before install(): every sandboxed command
  * ends, then the keys open. An install that fails gives the sandbox back,

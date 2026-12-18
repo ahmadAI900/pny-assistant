@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
  * A real voice loop and a spoken question for the live voice specs.
  *
  * The sidecar is the one in src-tauri/resources/voice_loop, run by the Python
- * of LU_VOICE_PYTHON against the models in LU_VOICE_MODELS_DIR, exactly as
+ * of PNY_VOICE_PYTHON against the models in PNY_VOICE_MODELS_DIR, exactly as
  * the app starts it: token in the environment, port chosen by the process,
  * stopped by closing stdin.
  */
@@ -18,10 +18,10 @@ import { fileURLToPath } from 'node:url'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
 export const LIVE = {
-  python: process.env.LU_VOICE_PYTHON ?? '',
-  modelsDir: process.env.LU_VOICE_MODELS_DIR ?? '',
+  python: process.env.PNY_VOICE_PYTHON ?? '',
+  modelsDir: process.env.PNY_VOICE_MODELS_DIR ?? '',
   /** An Ollama tag on this machine, for example hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M. */
-  llmModel: process.env.LU_VOICE_LLM_MODEL ?? '',
+  llmModel: process.env.PNY_VOICE_LLM_MODEL ?? '',
 }
 export const LIVE_READY = Boolean(LIVE.python && LIVE.modelsDir && LIVE.llmModel)
 
@@ -55,11 +55,11 @@ export interface LiveSidecar {
 
 export async function startSidecar(origin: string): Promise<LiveSidecar> {
   const token = randomBytes(32).toString('base64url')
-  const child: ChildProcess = spawn(LIVE.python, ['-m', 'lu_voice_loop', '--port', '0', '--models-dir', LIVE.modelsDir], {
+  const child: ChildProcess = spawn(LIVE.python, ['-m', 'pny_voice_loop', '--port', '0', '--models-dir', LIVE.modelsDir], {
     cwd: join(root, 'src-tauri/resources/voice_loop'),
-    env: { ...process.env, LU_VOICE_TOKEN: token, LU_VOICE_ALLOWED_ORIGINS: origin },
-    // LU_VOICE_SIDECAR_LOG=<file> keeps what the voice loop logs, for debugging a run.
-    stdio: ['pipe', 'pipe', process.env.LU_VOICE_SIDECAR_LOG ? openSync(process.env.LU_VOICE_SIDECAR_LOG, 'a') : 'ignore'],
+    env: { ...process.env, PNY_VOICE_TOKEN: token, PNY_VOICE_ALLOWED_ORIGINS: origin },
+    // PNY_VOICE_SIDECAR_LOG=<file> keeps what the voice loop logs, for debugging a run.
+    stdio: ['pipe', 'pipe', process.env.PNY_VOICE_SIDECAR_LOG ? openSync(process.env.PNY_VOICE_SIDECAR_LOG, 'a') : 'ignore'],
   })
   const port = await new Promise<number>((done, fail) => {
     let listening = 0
@@ -111,7 +111,7 @@ function wavFile(rate: number, body: Buffer): Buffer {
 }
 
 export function spokenQuestion(text: string, leadSecs = 4, tailSecs = 3, voice = 'Samantha'): string {
-  const dir = join(tmpdir(), 'lu-voice-e2e')
+  const dir = join(tmpdir(), 'pny-voice-e2e')
   mkdirSync(dir, { recursive: true })
   const name = `${text.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 48)}${voice === 'Samantha' ? '' : `-${voice.toLowerCase()}`}`
   const out = join(dir, `${name}-${leadSecs}-${tailSecs}.wav`)
@@ -132,7 +132,7 @@ export interface SpokenLine { text: string; startSecs: number; endSecs: number }
  * starts and ends, counted from the start of the file.
  */
 export function spokenScript(lines: Array<{ text: string; pauseSecs: number; voice?: string }>, leadSecs: number): { file: string; lines: SpokenLine[] } {
-  const dir = join(tmpdir(), 'lu-voice-e2e')
+  const dir = join(tmpdir(), 'pny-voice-e2e')
   mkdirSync(dir, { recursive: true })
   const parts: Buffer[] = []
   const spoken: SpokenLine[] = []

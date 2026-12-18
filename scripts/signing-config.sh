@@ -15,7 +15,7 @@
 #
 # Called with `macos` or `windows` it answers for that lane alone. release.yml
 # asks only for `windows`: the Mac build is not switched by detected secrets
-# but by the repository variable LU_MAC_RELEASE (job build-tauri-macos, which
+# but by the repository variable PNY_MAC_RELEASE (job build-tauri-macos, which
 # requires its six secrets itself and uses the API key, never an Apple ID).
 # The `macos` answer stays here, tested, for whoever wants to ask.
 #

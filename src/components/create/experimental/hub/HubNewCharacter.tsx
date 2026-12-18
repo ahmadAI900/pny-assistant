@@ -1,6 +1,6 @@
 // "New character" (3.1.0, David 16.11.2026): one page with one decision.
 // Left the photos (only the ones the user put there, nothing before that),
-// right the name and how LU remembers the face: keep the photos (a character
+// right the name and how PNY remembers the face: keep the photos (a character
 // at once, lib/saved-characters) or train a model (the photos go on to the
 // training, as "Train from photos" did). A LoRA file dropped here becomes a
 // character of this machine instead (lib/create/character-lora); the page
@@ -131,7 +131,7 @@ export function HubNewCharacter({ onBack, onSaved, onOpenGallery }: Props) {
         setProgress(0)
         const r = await importCharacterLora(lora, clean, (got, total) => setProgress(total > 0 ? got / total : 0))
         if (r.status === 'exists') throw new Error(`There is already a character called ${clean} on this computer. Pick another name.`)
-        if (r.status === 'no_comfy') throw new Error('LU found no ComfyUI on this computer, so there is no LoRA folder to put the file in.')
+        if (r.status === 'no_comfy') throw new Error('PNY found no ComfyUI on this computer, so there is no LoRA folder to put the file in.')
         await refreshLocalShelves()
         const warn = keyFormatNote(r.keyFormat)
         // The new character takes the stage, by the id the list gives it.
@@ -291,7 +291,7 @@ export function HubNewCharacter({ onBack, onSaved, onOpenGallery }: Props) {
                 <>
                   <p className="hub-muted flex items-start gap-2">
                     <FolderOpen size={14} className="hub-dim mt-0.5 shrink-0" />
-                    <span><span className="hub-text font-medium">Already have a LoRA?</span> Drop the .safetensors above. LU copies it into its LoRA folder under the character's name:</span>
+                    <span><span className="hub-text font-medium">Already have a LoRA?</span> Drop the .safetensors above. PNY copies it into its LoRA folder under the character's name:</span>
                   </p>
                   <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 pl-[22px]">
                     <code className="hub-text hub-path min-w-0 break-all" title={folder.path} data-hub-lora-path>{shortFolder(folder.path)}</code>
@@ -308,7 +308,7 @@ export function HubNewCharacter({ onBack, onSaved, onOpenGallery }: Props) {
               ) : (
                 <p className="hub-dim flex items-start gap-2">
                   <FolderOpen size={14} className="mt-0.5 shrink-0" />
-                  <span>A LoRA file needs ComfyUI, and LU found none on this computer. Photos work without it.</span>
+                  <span>A LoRA file needs ComfyUI, and PNY found none on this computer. Photos work without it.</span>
                 </p>
               )}
             </div>
@@ -332,12 +332,12 @@ export function HubNewCharacter({ onBack, onSaved, onOpenGallery }: Props) {
 
           {lora ? (
             <p className="hub-dim pt-5 hub-fs-13">
-              A LoRA is a small model that already knows a face. On this computer LU runs it with Z-Image. It shows in your characters as soon as it is in the folder.
+              A LoRA is a small model that already knows a face. On this computer PNY runs it with Z-Image. It shows in your characters as soon as it is in the folder.
             </p>
           ) : (
             <>
-              <h2 className="hub-dim mb-1 mt-6 hub-fs-10">How should LU remember this face?</h2>
-              <div role="radiogroup" aria-label="How LU remembers the face" className="hub-line border-t">
+              <h2 className="hub-dim mb-1 mt-6 hub-fs-10">How should PNY remember this face?</h2>
+              <div role="radiogroup" aria-label="How PNY remembers the face" className="hub-line border-t">
                 <WayRow
                   on={way === 'keep'} onPick={() => setWay('keep')} id="keep" title="Keep the photos"
                   line="Ready now and free. Enough for Swap, Motion and Talk. New pictures use the photos as a reference."

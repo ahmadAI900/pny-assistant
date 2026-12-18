@@ -3,7 +3,7 @@
  * 400 on every model. Measured the same day against
  * generativelanguage.googleapis.com/v1beta/openai/chat/completions: the body
  * is checked before the key, and every field Google does not know is refused,
- * "Unknown name "top_k": Cannot find field." LU sends top_k on every request.
+ * "Unknown name "top_k": Cannot find field." PNY sends top_k on every request.
  * Now the fields an endpoint names are dropped, the request goes again, and
  * the endpoint is not sent them any more.
  *

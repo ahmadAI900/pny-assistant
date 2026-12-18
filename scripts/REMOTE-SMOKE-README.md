@@ -12,10 +12,10 @@ the user's phone.
 
 ## One-time bootstrap
 
-1. Build & launch the LU desktop exe:
+1. Build & launch the PNY desktop exe:
    ```
    npm run tauri:build
-   target\release\locally-uncensored.exe
+   target\release\pny-assistant.exe
    ```
 2. Open Remote drawer (right side) → click **LAN** → click **Dispatch**
    on a chat → pick a folder.

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * W66: the list of folders the gallery restore leaves out lives in the LU
+ * W66: the list of folders the gallery restore leaves out lives in the PNY
  * settings (ComfyUI section): a folder is added once, in its plain spelling,
  * and taken off again with its X.
  *

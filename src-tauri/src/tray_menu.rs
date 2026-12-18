@@ -7,14 +7,14 @@
 //   ─────────                         ─────────
 //   Plan & Credits…                   Models…
 //   ─────────                         ─────────
-//   Open LU                           Open LU
-//   Quit LU                           Quit LU
+//   Open PNY                           Open PNY
+//   Quit PNY                           Quit PNY
 //
 // The grey lines are disabled items. The frontend knows the account, the
 // engine and the model, so it sends the lines (`tray_update`); this side
 // only checks and lays them out. The action is one of two fixed actions with
 // labels from here, so a page can change what the menu says but never what
-// a click does. Hovering or clicking the icon emits `lu-tray-opened`, and
+// a click does. Hovering or clicking the icon emits `pny-tray-opened`, and
 // the frontend answers with fresh lines; it also refreshes on its own timer.
 //
 // An open menu does NOT change on a Mac (test build, 31.10.): while it is
@@ -29,11 +29,11 @@
 use serde::Deserialize;
 
 /// The id the tray is built with, so `tray_update` finds it again.
-pub(crate) const TRAY_ID: &str = "lu-tray";
+pub(crate) const TRAY_ID: &str = "pny-tray";
 /// Emitted on a click on (or the pointer entering) the tray icon.
-pub(crate) const OPENED_EVENT: &str = "lu-tray-opened";
+pub(crate) const OPENED_EVENT: &str = "pny-tray-opened";
 /// Emitted with "plan" or "models" when the action item is clicked.
-pub(crate) const ACTION_EVENT: &str = "lu-tray-action";
+pub(crate) const ACTION_EVENT: &str = "pny-tray-action";
 
 pub(crate) const OPEN_ID: &str = "open";
 /// The one action item: "Plan & Credits…" or "Models…", whichever the
@@ -71,7 +71,7 @@ impl TrayAction {
             TrayAction::Models => "Models…",
         }
     }
-    /// The payload of `lu-tray-action`.
+    /// The payload of `pny-tray-action`.
     pub(crate) fn event_name(self) -> &'static str {
         match self {
             TrayAction::Plan => "plan",
@@ -257,7 +257,7 @@ mod desktop {
                     menu.append(&item)?;
                     action = Some(item);
                 }
-                Row::Open => menu.append(&MenuItem::with_id(app, OPEN_ID, "Open LU", true, None::<&str>)?)?,
+                Row::Open => menu.append(&MenuItem::with_id(app, OPEN_ID, "Open PNY", true, None::<&str>)?)?,
                 Row::Quit => {
                     // ⌘Q next to Quit, as in every Mac menu. On Windows and
                     // Linux a tray menu has no shortcuts.
@@ -265,7 +265,7 @@ mod desktop {
                     let accel = Some("CmdOrCtrl+Q");
                     #[cfg(not(target_os = "macos"))]
                     let accel = None::<&str>;
-                    menu.append(&MenuItem::with_id(app, QUIT_ID, "Quit LU", true, accel)?)?
+                    menu.append(&MenuItem::with_id(app, QUIT_ID, "Quit PNY", true, accel)?)?
                 }
             }
         }

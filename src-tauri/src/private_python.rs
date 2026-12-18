@@ -1,4 +1,4 @@
-//! A Python of LU's own, for a machine that has none.
+//! A Python of PNY's own, for a machine that has none.
 //!
 //! The image and video engines build their venv from a Python 3.11 or newer.
 //! A fresh Mac has none: the Command Line Tools bring 3.9, and most customers
@@ -43,7 +43,7 @@ pub const PIN: &str = include_str!("../resources/voice_loop/python.json");
 
 /// Written into the unpacked folder after the interpreter in it has answered,
 /// and before the folder gets its real name. Holds the sha256 of the archive.
-pub(crate) const COMPLETE_MARKER: &str = ".lu-python-complete";
+pub(crate) const COMPLETE_MARKER: &str = ".pny-python-complete";
 
 /// What `fail` on the slot reads as a stop on request.
 const CANCELLED: &str = "cancelled";
@@ -104,10 +104,10 @@ fn pinned() -> Result<PythonManifest, String> {
 
 fn pinned_build(manifest: &PythonManifest) -> Result<&PythonBuild, String> {
     let target = platform_support(std::env::consts::OS, std::env::consts::ARCH, None)
-        .map_err(|_| "LU has no Python of its own for this system.".to_string())?;
+        .map_err(|_| "PNY has no Python of its own for this system.".to_string())?;
     manifest
         .build_for(target)
-        .map_err(|_| format!("LU has no Python of its own for this system ({target})."))
+        .map_err(|_| format!("PNY has no Python of its own for this system ({target})."))
 }
 
 /// The private interpreter when a finished one is on disk.
@@ -127,7 +127,7 @@ pub(crate) fn starts_from(home: &Path) -> bool {
 }
 
 /// The candidates in the order they are asked: everything found on the
-/// machine first, LU's own Python last and only once.
+/// machine first, PNY's own Python last and only once.
 pub fn with_fallback(system: Vec<PathBuf>, own: Option<PathBuf>) -> Vec<PathBuf> {
     let mut out: Vec<PathBuf> = Vec::new();
     for path in system.into_iter().filter(|p| Some(p) != own.as_ref()).chain(own.clone()) {
@@ -193,7 +193,7 @@ impl Progress for StatusProgress<'_> {
 pub struct Why<'a> {
     /// Starts the log line, lower case: "<log>, downloading Python 3.12.15".
     pub log: &'a str,
-    /// Starts the failure sentence: "<sentence>, and LU could not download its own".
+    /// Starts the failure sentence: "<sentence>, and PNY could not download its own".
     pub sentence: &'a str,
 }
 
@@ -216,7 +216,7 @@ pub fn ensure_for(progress: &dyn Progress, why: Why<'_>) -> Result<PathBuf, Stri
     ensure_at(&Place::current(), &manifest.version, build, progress, why, &proven_version)
 }
 
-/// `(3, 12)` when LU has a Python of its own for this system, None when the
+/// `(3, 12)` when PNY has a Python of its own for this system, None when the
 /// pin carries no build for it (an Intel Mac, ARM Linux, ARM Windows). Asks
 /// nothing on disk and nothing on the network.
 pub fn version_here() -> Option<(u32, u32)> {
@@ -291,7 +291,7 @@ fn fetch_sentence(error: &FetchError, why: Why<'_>) -> String {
     match error {
         FetchError::Cancelled => CANCELLED.to_string(),
         FetchError::Network(detail) => format!(
-            "{}, and LU could not download its own: {detail}. Check the internet connection and start the setup again, the download continues where it stopped.",
+            "{}, and PNY could not download its own: {detail}. Check the internet connection and start the setup again, the download continues where it stopped.",
             why.sentence
         ),
         other => other.user_message("Python"),
@@ -385,7 +385,7 @@ fn ensure_at(
         return Err(CANCELLED.to_string());
     }
     slot.log(format!(
-        "{}, downloading Python {version} ({} MB) into LU's own folder",
+        "{}, downloading Python {version} ({} MB) into PNY's own folder",
         why.log,
         megabytes(build.remote.size)
     ));
@@ -676,11 +676,11 @@ mod tests {
     /// The real archive through the real code: unpacked by the `tar` crate
     /// with its symlinks and modes, started, marked and renamed. Needs the
     /// pinned archive on disk, so it only runs when asked:
-    /// `LU_PYTHON_ARCHIVE=/path/to/archive.tar.gz cargo test private_python -- --ignored`
+    /// `PNY_PYTHON_ARCHIVE=/path/to/archive.tar.gz cargo test private_python -- --ignored`
     #[test]
-    #[ignore = "needs the pinned archive, see LU_PYTHON_ARCHIVE"]
+    #[ignore = "needs the pinned archive, see PNY_PYTHON_ARCHIVE"]
     fn the_pinned_archive_unpacks_and_its_interpreter_starts() {
-        let source = PathBuf::from(std::env::var("LU_PYTHON_ARCHIVE").expect("LU_PYTHON_ARCHIVE names the archive"));
+        let source = PathBuf::from(std::env::var("PNY_PYTHON_ARCHIVE").expect("PNY_PYTHON_ARCHIVE names the archive"));
         let manifest = pinned().unwrap();
         let build = pinned_build(&manifest).unwrap();
         assert!(fetch::is_verified(&source, &build.remote), "the archive is not the pinned one");

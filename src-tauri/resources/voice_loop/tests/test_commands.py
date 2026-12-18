@@ -8,7 +8,7 @@ import pytest
 from pipecat.frames.frames import TranscriptionFrame, TTSSpeakFrame
 from pipecat.tests.utils import run_test
 
-from lu_voice_loop.commands import BLANK, NEEDS_CLICK, VoiceCommandGate, normalize, spoken_command
+from pny_voice_loop.commands import BLANK, NEEDS_CLICK, VoiceCommandGate, normalize, spoken_command
 
 VECTORS = json.loads((Path(__file__).parent / "fixtures" / "voice_commands.json").read_text())
 
@@ -132,7 +132,7 @@ async def test_a_taken_command_leaves_a_blank_transcript_so_the_turn_can_end():
 from pipecat.frames.frames import VADUserStartedSpeakingFrame, VADUserStoppedSpeakingFrame  # noqa: E402
 from pipecat.tests.utils import SleepFrame  # noqa: E402
 
-from lu_voice_loop.commands import HOLD, HOLD_GRACE_SECS, STOP, holds_only  # noqa: E402
+from pny_voice_loop.commands import HOLD, HOLD_GRACE_SECS, STOP, holds_only  # noqa: E402
 
 GRACE = 0.1
 # Speaking frames are system frames and overtake queued ones, so every step

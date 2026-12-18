@@ -44,7 +44,7 @@ export interface RestoreInput {
 }
 
 /** sessionStorage key: the next load is the app restarting itself, not a start by the user. */
-const WARM_RELOAD_KEY = 'lu-mobile-warm-reload'
+const WARM_RELOAD_KEY = 'pny-mobile-warm-reload'
 
 /**
  * Call right before the app reloads itself while it runs. The next start then brings back the page that

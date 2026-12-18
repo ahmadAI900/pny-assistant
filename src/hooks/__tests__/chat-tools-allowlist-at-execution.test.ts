@@ -99,7 +99,7 @@ describe('every recovered tool call carries an id', () => {
     // Only the native channel supplies one. A call lifted out of prose or
     // synthesized by the media fallback had none, so the next turn sent an
     // assistant tool_calls entry with no id and `tool_call_id: undefined`
-    // beside it — which a strict OpenAI-compatible provider (lu-cloud) rejects
+    // beside it — which a strict OpenAI-compatible provider (pny-cloud) rejects
     // outright, killing the whole run on exactly the weak models that need the
     // prose fallback.
     for (const src of [agent, codex]) {

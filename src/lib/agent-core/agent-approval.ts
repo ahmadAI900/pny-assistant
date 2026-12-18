@@ -290,7 +290,7 @@ export function withApprovalGuard(
 
 /** What the phone reads when it asked for "allow for this chat" while the guard is on. */
 export const PHONE_CANNOT_LOOSEN =
-  'Approved this once. LU\'s approval check is on, so allowing commands for the whole chat can only be done at the computer.'
+  'Approved this once. PNY\'s approval check is on, so allowing commands for the whole chat can only be done at the computer.'
 
 /**
  * Would "allow for this chat" from the paired phone loosen what the guard

@@ -24,7 +24,7 @@ import { CONSENT_VAULT_ID, loadDecision, saveDecision } from './decision-vault'
 import { onSavedChange, readSaved, writeSaved } from './saved'
 import { storePolicy } from './storePolicy'
 
-export const AI_CONSENT_KEY = 'lu-mobile-ai-consent'
+export const AI_CONSENT_KEY = 'pny-mobile-ai-consent'
 /** Raise when the text of the sheet changes in substance: everyone is asked again. */
 export const CONSENT_VERSION = 2
 export const AI_CONSENT_SHEET = 'ai-consent'

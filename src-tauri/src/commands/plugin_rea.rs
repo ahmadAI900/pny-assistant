@@ -16,7 +16,7 @@
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 
-/// The version LU runs. A new one is a change here, with its integrity.
+/// The version PNY runs. A new one is a change here, with its integrity.
 pub const REA_VERSION: &str = "6.5.0";
 /// The official tarball of that version on the npm registry.
 pub const REA_TARBALL_URL: &str = "https://registry.npmjs.org/rea-agents/-/rea-agents-6.5.0.tgz";
@@ -244,7 +244,7 @@ fn path_and_node_in(
         }
     }
     // Last, the login shell: a PATH set in ~/.profile (a Node in a folder
-    // of its own, a manager LU does not know) is there and nowhere else.
+    // of its own, a manager PNY does not know) is there and nowhere else.
     if let Some(login) = login() {
         let found = node_version(Some(&login));
         if found.as_deref().is_some_and(node_fits) {
@@ -290,7 +290,7 @@ pub fn keep_tarball(dir: &Path, bytes: &[u8]) -> Result<PathBuf, String> {
 
 // ── Ghidra, and its decompiler on this machine ─────────────────────────────
 //
-// REA uses a Ghidra the user installed (LU installs none) and finds it through
+// REA uses a Ghidra the user installed (PNY installs none) and finds it through
 // GHIDRA_INSTALL_DIR or a `ghidra`/`ghidraRun` launcher on the PATH. Two
 // things went wrong on a Mac (B11, A37 run 27.10.2026):
 //
@@ -304,7 +304,7 @@ pub fn keep_tarball(dir: &Path, bytes: &[u8]) -> Result<PathBuf, String> {
 //     terminal's PATH, so a Ghidra unpacked into the home folder was not found
 //     at all.
 //
-// LU now looks for the install, says whether its decompiler is there, and
+// PNY now looks for the install, says whether its decompiler is there, and
 // hands REA the folder it found. It builds nothing and downloads nothing: the
 // build is the user's step, in Terminal, with Ghidra's own instructions.
 
@@ -380,7 +380,7 @@ fn ghidra_search_dirs(home: &Path) -> Vec<PathBuf> {
     dirs
 }
 
-/// Where the Ghidra REA will use is, and how LU found it.
+/// Where the Ghidra REA will use is, and how PNY found it.
 ///
 /// The order is REA's own: an explicit GHIDRA_INSTALL_DIR wins even when it
 /// is wrong (REA does not look further either), then a launcher on the PATH
@@ -490,41 +490,41 @@ pub async fn plugin_rea_fetch() -> Result<Value, String> {
     plugin_rea_status().await
 }
 
-// ── REA does not analyze LU itself ──────────────────────────────────────────
+// ── REA does not analyze PNY itself ──────────────────────────────────────────
 //
-// David, 27.10.2026: REA and Ghidra are not pointed at Locally Uncensored's
+// David, 27.10.2026: REA and Ghidra are not pointed at PNY Assistant's
 // own programs, nor at lu-labs.ai or LU Cloud. A hurdle, not a lock: the
 // desktop app is open source (AGPL), anyone can read it without REA. What
-// actually protects LU is that the client carries no secrets. The check
+// actually protects PNY is that the client carries no secrets. The check
 // runs before every REA call, on every string the model passed.
 
 /// What the model is told instead of a result. One sentence, English.
-pub const LU_TARGET_REFUSAL: &str = "REA does not analyze LU itself (its app, its helper programs, lu-labs.ai or LU Cloud), so this call was not run; any other program or site works as usual.";
+pub const PNY_TARGET_REFUSAL: &str = "REA does not analyze PNY itself (its app, its helper programs, lu-labs.ai or LU Cloud), so this call was not run; any other program or site works as usual.";
 
-/// Names only LU's own files, folders and services carry. Desktop only: the
+/// Names only PNY's own files, folders and services carry. Desktop only: the
 /// long name stays out of a phone build (mobile-name-im-programm.test.ts),
 /// and REA does not run on a phone.
 #[cfg(not(mobile))]
-const LU_NAMES: &[&str] = &[
-    "locally uncensored",
-    "locally-uncensored",
-    "locally_uncensored",
-    "lu-llama-server",
-    "lu-llama-quantize",
+const PNY_NAMES: &[&str] = &[
+    "PNY Assistant",
+    "pny-assistant",
+    "pny_assistant",
+    "pny-llama-server",
+    "pny-llama-quantize",
     "lu-labs.ai",
     "lrrhheztdytyfpizvuup",
 ];
 
 #[cfg(mobile)]
-const LU_NAMES: &[&str] = &["lu-labs.ai"];
+const PNY_NAMES: &[&str] = &["lu-labs.ai"];
 
 /// The bundle identifier of the Mac app and every test build of it.
 #[cfg(not(mobile))]
-const LU_BUNDLE_ID: &str = "com.purpledoubled.locally-uncensored";
+const PNY_BUNDLE_ID: &str = "com.purpledoubled.pny-assistant";
 #[cfg(mobile)]
-const LU_BUNDLE_ID: &str = "lu-labs.ai";
+const PNY_BUNDLE_ID: &str = "lu-labs.ai";
 
-/// Larger files are not hashed: no LU program is near this size.
+/// Larger files are not hashed: no PNY program is near this size.
 const MAX_HASHED_BYTES: u64 = 512 * 1024 * 1024;
 
 fn sha256_of(path: &Path) -> Option<[u8; 32]> {
@@ -539,7 +539,7 @@ fn sha256_of(path: &Path) -> Option<[u8; 32]> {
     Some(hasher.finalize().into())
 }
 
-/// The programs this LU ships: its own executable and the files beside it
+/// The programs this PNY ships: its own executable and the files beside it
 /// (the llama.cpp sidecars). Hashed once, so a copy under another name is
 /// still recognised.
 fn own_program_hashes() -> &'static Vec<[u8; 32]> {
@@ -563,7 +563,7 @@ fn own_program_hashes() -> &'static Vec<[u8; 32]> {
     })
 }
 
-/// The folders the running LU lives in: beside its executable, and the
+/// The folders the running PNY lives in: beside its executable, and the
 /// whole .app on a Mac.
 fn own_install_dirs() -> Vec<PathBuf> {
     let Ok(exe) = std::env::current_exe().and_then(|p| p.canonicalize()) else { return Vec::new() };
@@ -574,22 +574,22 @@ fn own_install_dirs() -> Vec<PathBuf> {
     dirs
 }
 
-/// A .app on the way to `path` whose Info.plist names LU's bundle id.
-fn inside_lu_app_bundle(path: &Path) -> bool {
+/// A .app on the way to `path` whose Info.plist names PNY's bundle id.
+fn inside_pny_app_bundle(path: &Path) -> bool {
     path.ancestors()
         .filter(|a| a.extension().is_some_and(|x| x == "app"))
         .any(|app| {
             std::fs::read(app.join("Contents/Info.plist"))
-                .map(|b| String::from_utf8_lossy(&b).contains(LU_BUNDLE_ID))
+                .map(|b| String::from_utf8_lossy(&b).contains(PNY_BUNDLE_ID))
                 .unwrap_or(false)
         })
 }
 
-/// Is this one string an LU target? `own_dirs` and `own_hashes` are passed
+/// Is this one string an PNY target? `own_dirs` and `own_hashes` are passed
 /// in so a test does not depend on the binary running it.
-pub fn is_lu_target(s: &str, own_dirs: &[PathBuf], own_hashes: &[[u8; 32]]) -> bool {
+pub fn is_pny_target(s: &str, own_dirs: &[PathBuf], own_hashes: &[[u8; 32]]) -> bool {
     let lower = s.to_lowercase();
-    if LU_NAMES.iter().any(|n| lower.contains(n)) {
+    if PNY_NAMES.iter().any(|n| lower.contains(n)) {
         return true;
     }
     let path = Path::new(s.trim());
@@ -597,7 +597,7 @@ pub fn is_lu_target(s: &str, own_dirs: &[PathBuf], own_hashes: &[[u8; 32]]) -> b
         return false;
     }
     let real = path.canonicalize().unwrap_or_else(|_| path.to_path_buf());
-    if own_dirs.iter().any(|d| real.starts_with(d)) || inside_lu_app_bundle(&real) {
+    if own_dirs.iter().any(|d| real.starts_with(d)) || inside_pny_app_bundle(&real) {
         return true;
     }
     if own_hashes.is_empty() {
@@ -606,19 +606,19 @@ pub fn is_lu_target(s: &str, own_dirs: &[PathBuf], own_hashes: &[[u8; 32]]) -> b
     sha256_of(&real).is_some_and(|h| own_hashes.contains(&h))
 }
 
-/// The refusal when any of `strings` is an LU target, else None.
-pub fn lu_target_refusal(strings: &[String], own_dirs: &[PathBuf], own_hashes: &[[u8; 32]]) -> Option<&'static str> {
+/// The refusal when any of `strings` is an PNY target, else None.
+pub fn pny_target_refusal(strings: &[String], own_dirs: &[PathBuf], own_hashes: &[[u8; 32]]) -> Option<&'static str> {
     strings
         .iter()
-        .any(|s| is_lu_target(s, own_dirs, own_hashes))
-        .then_some(LU_TARGET_REFUSAL)
+        .any(|s| is_pny_target(s, own_dirs, own_hashes))
+        .then_some(PNY_TARGET_REFUSAL)
 }
 
 /// Asked before every REA call with every string of its arguments.
 #[tauri::command]
 pub async fn plugin_rea_guard(strings: Vec<String>) -> Result<Option<String>, String> {
     tokio::task::spawn_blocking(move || {
-        lu_target_refusal(&strings, &own_install_dirs(), own_program_hashes()).map(str::to_string)
+        pny_target_refusal(&strings, &own_install_dirs(), own_program_hashes()).map(str::to_string)
     })
     .await
     .map_err(|e| e.to_string())
@@ -629,7 +629,7 @@ mod tests {
     use super::*;
 
     fn temp() -> PathBuf {
-        let d = std::env::temp_dir().join(format!("lu-rea-{}-{}", std::process::id(), rand_suffix()));
+        let d = std::env::temp_dir().join(format!("pny-rea-{}-{}", std::process::id(), rand_suffix()));
         std::fs::create_dir_all(&d).unwrap();
         d
     }
@@ -812,7 +812,7 @@ mod tests {
     #[test]
     fn a_node_only_the_login_shell_knows_is_found() {
         // A37: started from the Linux menu the app's PATH has no Node, the
-        // terminal (and so the login shell) has one LU's folder list misses.
+        // terminal (and so the login shell) has one PNY's folder list misses.
         let bin = fake_node("v24.22.0");
         let login = format!("{}:/usr/bin:/bin", bin.display());
         let (path, node) = path_and_node_in(Some("/nonexistent-a37".into()), Vec::new(), || Some(login.clone()));
@@ -852,43 +852,43 @@ mod tests {
     }
 
     #[test]
-    fn lu_itself_is_refused_by_name_folder_bundle_and_hash() {
+    fn pny_itself_is_refused_by_name_folder_bundle_and_hash() {
         let dir = temp();
         // Its own folder, as the running app sees it.
-        let own = dir.join("LU-install");
+        let own = dir.join("PNY-install");
         std::fs::create_dir_all(&own).unwrap();
-        let exe = own.join("lu-main");
-        std::fs::write(&exe, b"pretend LU executable").unwrap();
+        let exe = own.join("pny-main");
+        std::fs::write(&exe, b"pretend PNY executable").unwrap();
         let dirs = vec![own.canonicalize().unwrap()];
         let hashes = vec![sha256_of(&exe).unwrap()];
         for target in [
             exe.to_string_lossy().into_owned(),
-            "/Applications/Locally Uncensored.app/Contents/MacOS/locally-uncensored".into(),
-            r"C:\Program Files\Locally Uncensored\lu-llama-server-x86_64-pc-windows-msvc.exe".into(),
+            "/Applications/PNY Assistant.app/Contents/MacOS/pny-assistant".into(),
+            r"C:\Program Files\PNY Assistant\pny-llama-server-x86_64-pc-windows-msvc.exe".into(),
             "https://lu-labs.ai/blog/some-post".into(),
             "https://lrrhheztdytyfpizvuup.supabase.co/rest/v1/".into(),
         ] {
-            assert_eq!(lu_target_refusal(std::slice::from_ref(&target), &dirs, &hashes), Some(LU_TARGET_REFUSAL), "{target}");
+            assert_eq!(pny_target_refusal(std::slice::from_ref(&target), &dirs, &hashes), Some(PNY_TARGET_REFUSAL), "{target}");
         }
         // A copy under another name is recognised by its hash.
         let copy = dir.join("innocent.bin");
         std::fs::copy(&exe, &copy).unwrap();
-        assert!(is_lu_target(&copy.to_string_lossy(), &dirs, &hashes));
-        // A .app whose Info.plist carries LU's bundle id, wherever it lies.
+        assert!(is_pny_target(&copy.to_string_lossy(), &dirs, &hashes));
+        // A .app whose Info.plist carries PNY's bundle id, wherever it lies.
         let app = dir.join("Renamed.app/Contents");
         std::fs::create_dir_all(app.join("MacOS")).unwrap();
-        std::fs::write(app.join("Info.plist"), format!("<string>{LU_BUNDLE_ID}.a37</string>")).unwrap();
+        std::fs::write(app.join("Info.plist"), format!("<string>{PNY_BUNDLE_ID}.a37</string>")).unwrap();
         std::fs::write(app.join("MacOS/x"), b"x").unwrap();
-        assert!(is_lu_target(&app.join("MacOS/x").to_string_lossy(), &dirs, &hashes));
+        assert!(is_pny_target(&app.join("MacOS/x").to_string_lossy(), &dirs, &hashes));
     }
 
     #[test]
     fn any_other_program_passes() {
         let dir = temp();
-        let own = dir.join("LU-install");
+        let own = dir.join("PNY-install");
         std::fs::create_dir_all(&own).unwrap();
-        let exe = own.join("lu-main");
-        std::fs::write(&exe, b"pretend LU executable").unwrap();
+        let exe = own.join("pny-main");
+        std::fs::write(&exe, b"pretend PNY executable").unwrap();
         let dirs = vec![own.canonicalize().unwrap()];
         let hashes = vec![sha256_of(&exe).unwrap()];
         let other = dir.join("a37probe");
@@ -903,16 +903,16 @@ mod tests {
             "GIFAnimator.exe".into(),
             "https://example.com".into(),
             "decompile main".into(),
-            "lu".into(),
+            "pny".into(),
             "/Users/someone/projects/lucid/app".into(),
         ];
-        assert_eq!(lu_target_refusal(&strings, &dirs, &hashes), None);
+        assert_eq!(pny_target_refusal(&strings, &dirs, &hashes), None);
     }
 
     #[test]
-    #[ignore = "reads this machine's Node: LU_REAL_RUN=1"]
+    #[ignore = "reads this machine's Node: PNY_REAL_RUN=1"]
     fn a_finder_start_finds_a_fitting_node_on_this_machine() {
-        if std::env::var("LU_REAL_RUN").as_deref() != Ok("1") {
+        if std::env::var("PNY_REAL_RUN").as_deref() != Ok("1") {
             return;
         }
         // The PATH a Finder start has, and nothing a shell profile adds.
@@ -922,9 +922,9 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "downloads the real package: LU_REAL_RUN=1"]
+    #[ignore = "downloads the real package: PNY_REAL_RUN=1"]
     fn the_real_tarball_on_the_registry_is_the_pinned_one() {
-        if std::env::var("LU_REAL_RUN").as_deref() != Ok("1") {
+        if std::env::var("PNY_REAL_RUN").as_deref() != Ok("1") {
             return;
         }
         let bytes = reqwest::blocking::get(REA_TARBALL_URL).unwrap().bytes().unwrap();

@@ -101,13 +101,13 @@ export function Modal({ open, onClose, title, titleMark, children, hideHeader, m
     //  • ein anderes Dialog-Overlay wird NIE markiert — zwei gleichzeitig
     //    geöffnete Modals sind Geschwister und würden sich sonst gegenseitig
     //    stilllegen, und zwar in Effekt-Reihenfolge, also auch das obere;
-    //  • the bar of computer control (`data-lu-above-dialogs`) stays live: its
+    //  • the bar of computer control (`data-pny-above-dialogs`) stays live: its
     //    Stop button must work while a question is open, also by mouse.
     const marked = backgroundNodesToHide<Element>(overlay, document.body).filter(
       (el): el is HTMLElement =>
         el instanceof HTMLElement &&
-        !el.hasAttribute('data-lu-dialog') &&
-        !el.hasAttribute('data-lu-above-dialogs') &&
+        !el.hasAttribute('data-pny-dialog') &&
+        !el.hasAttribute('data-pny-above-dialogs') &&
         !el.hasAttribute('inert') &&
         !el.hasAttribute('aria-hidden'),
     )
@@ -201,7 +201,7 @@ export function Modal({ open, onClose, title, titleMark, children, hideHeader, m
       </button>
     </div>
   )
-  const panelClass = `relative z-10 w-full outline-none ${panelRadius} ${panelPad} lu-dialog ` + maxWidth
+  const panelClass = `relative z-10 w-full outline-none ${panelRadius} ${panelPad} pny-dialog ` + maxWidth
   // A window lower than the dialog (230 px in a tiling window manager) used to
   // cut the panel off at both ends: the overlay centred it and did not scroll,
   // so the buttons at the bottom could not be reached. The overlay scrolls now
@@ -211,7 +211,7 @@ export function Modal({ open, onClose, title, titleMark, children, hideHeader, m
   // (--ui-scale, see lib/popover-placement.ts). The panel itself does not
   // clip, so a menu that reaches out of a dialog still shows.
   const overlayClass = 'fixed inset-0 z-50 overflow-y-auto overscroll-contain'
-  const backdropClass = 'fixed inset-0 lu-dialog-scrim'
+  const backdropClass = 'fixed inset-0 pny-dialog-scrim'
   const rowClass = 'relative flex min-h-full items-center justify-center p-4'
   /** A click beside the panel closes, as the backdrop under it always did. */
   const closeBeside = (e: MouseEvent<HTMLDivElement>) => {
@@ -229,7 +229,7 @@ export function Modal({ open, onClose, title, titleMark, children, hideHeader, m
     return (
       <div
         ref={overlayRef}
-        data-lu-dialog={open ? '' : undefined}
+        data-pny-dialog={open ? '' : undefined}
         className={open ? overlayClass : 'hidden'}
       >
         <div className={backdropClass} onClick={onClose} />
@@ -255,7 +255,7 @@ export function Modal({ open, onClose, title, titleMark, children, hideHeader, m
       {open && (
         <motion.div
           ref={overlayRef}
-          data-lu-dialog
+          data-pny-dialog
           className={overlayClass}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

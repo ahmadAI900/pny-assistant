@@ -174,8 +174,8 @@ pub fn set_gpu_roles(state: State<'_, AppState>, roles: GpuRoles) -> Result<(), 
 // Until 3.1.0 both picks lived only in memory and came down from the
 // frontend after the window loaded. The boot path starts ComfyUI and Ollama
 // before that (lib.rs, auto_start_*), and neither start applied a card at all,
-// so "Card per task" (3.0.8) never reached a ComfyUI or an Ollama that LU
-// started together with itself; LU's own ComfyUI install turns that
+// so "Card per task" (3.0.8) never reached a ComfyUI or an Ollama that PNY
+// started together with itself; PNY's own ComfyUI install turns that
 // autostart on. Now every pick is also written to config.json, read back
 // into AppState when the app starts, and both boot starts apply it the same
 // way the manual starts do. The frontend stays the source: its sync on every
@@ -292,7 +292,7 @@ pub fn parse_list_devices(raw: &str) -> Vec<LlamaDevice> {
 /// every vendor (nvidia-smi sees only NVIDIA, which is why a mixed
 /// NVIDIA + AMD box used to plan against one card). `None` for fewer than
 /// two devices: a single card keeps the old paths exactly, including the
-/// engine's own fit where LU cannot measure free memory (GH #156).
+/// engine's own fit where PNY cannot measure free memory (GH #156).
 pub fn summed_engine_reading(devices: &[LlamaDevice]) -> Option<crate::commands::gpu::VramReading> {
     if devices.len() < 2 {
         return None;
@@ -423,7 +423,7 @@ pub struct RolePlan {
 /// The env a selection produces, without spawning anything: `apply_gpu_env`
 /// on a throwaway command, read back.
 pub fn env_of(selection: &GpuSelection) -> Vec<String> {
-    let mut cmd = crate::process_util::hidden_command("lu-gpu-plan-never-run");
+    let mut cmd = crate::process_util::hidden_command("pny-gpu-plan-never-run");
     crate::commands::gpu::apply_gpu_env(&mut cmd, selection);
     let mut out: Vec<String> = cmd
         .get_envs()
@@ -765,14 +765,14 @@ Available devices:
     /// `--list-devices`, `pick_llama_device` and the env ComfyUI would get.
     /// Ignored by default; the rented two-card run (A2) uses it:
     ///
-    ///   LU_LIVE_ENGINE=/path/lu-llama-server LU_LIVE_OUT=/tmp/a2-pick.tsv \
+    ///   PNY_LIVE_ENGINE=/path/pny-llama-server PNY_LIVE_OUT=/tmp/a2-pick.tsv \
     ///   cargo test --release live_every_card_finds_its_engine_device -- --ignored --nocapture
     ///
-    /// LU_LIVE_OUT gets one line per card: index, name, uuid, device, env.
+    /// PNY_LIVE_OUT gets one line per card: index, name, uuid, device, env.
     #[test]
     #[ignore]
     fn live_every_card_finds_its_engine_device() {
-        let engine = std::env::var("LU_LIVE_ENGINE").expect("LU_LIVE_ENGINE");
+        let engine = std::env::var("PNY_LIVE_ENGINE").expect("PNY_LIVE_ENGINE");
         let cards = crate::commands::gpu::detect_nvidia_cards();
         assert!(cards.len() >= 2, "nvidia-smi sees {} card(s), the run needs two", cards.len());
         let out = std::process::Command::new(&engine).arg("--list-devices").output().expect("the engine runs");
@@ -792,8 +792,8 @@ Available devices:
         picked.sort();
         picked.dedup();
         assert_eq!(picked.len(), cards.len(), "two cards were given the same engine device");
-        if let Ok(path) = std::env::var("LU_LIVE_OUT") {
-            std::fs::write(path, lines.join("\n") + "\n").expect("LU_LIVE_OUT is writable");
+        if let Ok(path) = std::env::var("PNY_LIVE_OUT") {
+            std::fs::write(path, lines.join("\n") + "\n").expect("PNY_LIVE_OUT is writable");
         }
     }
 }

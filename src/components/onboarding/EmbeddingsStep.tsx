@@ -131,7 +131,7 @@ export function EmbeddingsStep({ skin, scan, fleet, step, setStep }: EmbeddingsS
         }
         await startBundledEmbed(`${destDir}/${filename}`)
         setEmbeddingsPulled(true)
-        window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+        window.dispatchEvent(new CustomEvent('pny-models-refresh'))
       } catch (e) {
         setEmbeddingsError(`Embedding setup failed: ${e instanceof Error ? e.message : String(e)}`)
       } finally {
@@ -161,7 +161,7 @@ export function EmbeddingsStep({ skin, scan, fleet, step, setStep }: EmbeddingsS
       await promise
       setEmbeddingsPulled(true)
       // Same refresh event chat/picker components listen on.
-      window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+      window.dispatchEvent(new CustomEvent('pny-models-refresh'))
     } catch (e) {
       setEmbeddingsError(`Pull failed: ${e instanceof Error ? e.message : String(e)}`)
     } finally {

@@ -65,7 +65,7 @@ pub async fn install_custom_node(
     // a ComfyUI found on this PC helped nobody; say what to do instead.
     if let Some(remote) = crate::commands::download::remote_comfy(&state) {
         return Err(format!(
-            "Your ComfyUI runs on {} and LU cannot install node packs on another machine. Install {} there (ComfyUI-Manager, or git clone {} into its custom_nodes folder), then restart that ComfyUI.",
+            "Your ComfyUI runs on {} and PNY cannot install node packs on another machine. Install {} there (ComfyUI-Manager, or git clone {} into its custom_nodes folder), then restart that ComfyUI.",
             remote.host, nodeName, repoUrl
         ));
     }
@@ -487,7 +487,7 @@ fn install_requirements_freeing_locked_files(
 }
 
 /// A ComfyUI without a venv runs on the Python that holds its torch, not on
-/// whatever LU resolves as its default today (Discord 14.10.2026), so its
+/// whatever PNY resolves as its default today (Discord 14.10.2026), so its
 /// node packs go there too. The default stays the answer when no Python has
 /// torch: ComfyUI cannot start then anyway, and the start says why.
 fn venvless_python(comfy_dir: &std::path::Path, fallback_python: &str) -> String {
@@ -712,7 +712,7 @@ pub(crate) fn write_package_constraints(python_bin: &str, packages: &[&str]) -> 
         return None;
     }
     let path = std::env::temp_dir().join(format!(
-        "lu-node-constraints-{}-{}.txt",
+        "pny-node-constraints-{}-{}.txt",
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)

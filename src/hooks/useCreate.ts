@@ -358,7 +358,7 @@ async function speakLocally(text: string, abortRef: { current: AbortController |
     // The voice engine's module is loaded with the first spoken text, as
     // Read aloud loads it (hooks/useVoice), not with the Create tab. The phone
     // build has no Sound tab and leaves the module out, as useVoice does.
-    if (import.meta.env.VITE_LU_BUILD_TARGET === 'mobile') throw new Error('Speech is made on the computer.')
+    if (import.meta.env.VITE_PNY_BUILD_TARGET === 'mobile') throw new Error('Speech is made on the computer.')
     const { speakToWav } = await import('../api/pocket-speech')
     const spoken = await speakToWav(words, {
       signal: own.signal,
@@ -641,7 +641,7 @@ export function useCreate() {
         : comfyImgModels
       // Mac video is MLX-only — never surface ComfyUI video checkpoints there,
       // even in the rare case ComfyUI happens to be reachable (a manual install
-      // the user started outside LU).
+      // the user started outside PNY).
       // Animate also offers the reference models (D24), and Wan VACE sits on
       // the Motion lane's list, not on the video list.
       const vidModels = mlxHost ? mlxVideoModels : withReferenceModels(comfyVidModels, motModels)
@@ -2083,11 +2083,11 @@ export function useCreate() {
     }
 
     // R16 Befund 5: this used to be a bare probe with the line "ComfyUI is not
-    // running. Wait for it to start." Nothing was waiting to start it. LU
+    // running. Wait for it to start." Nothing was waiting to start it. PNY
     // starts ComfyUI at app launch and never again, so a ComfyUI killed
     // mid-session stayed dead, and the box sat on that sentence for ten
-    // minutes with port 8188 shut. If LU started it, LU restarts it, and if it
-    // is not LU's to start, the line says so instead of promising an actor
+    // minutes with port 8188 shut. If PNY started it, PNY restarts it, and if it
+    // is not PNY's to start, the line says so instead of promising an actor
     // that does not exist.
     //
     // The waiting area is opened BEFORE the guard runs, because a restart can
@@ -2247,7 +2247,7 @@ export function useCreate() {
         // The builder reads it for that family only.
         ...(state.qwenTextEncoder !== 'auto' ? { qwenTextEncoder: state.qwenTextEncoder } : {}),
         // C55: the cast, each character with its LoRA in its own area. Only
-        // LU's own builder knows it (no own workflow, no old graph below).
+        // PNY's own builder knows it (no own workflow, no old graph below).
         ...(opts.regions?.length ? { characterRegions: opts.regions } : {}),
       }
 
@@ -2371,9 +2371,9 @@ export function useCreate() {
           firstFrame,
         }
         // A workflow of the user's own, picked for this model in Advanced
-        // settings, runs instead of LU's Motion Control graph. Discord,
+        // settings, runs instead of PNY's Motion Control graph. Discord,
         // 15.10.2026: the Wan 2.2 Animate example workflow ran in ComfyUI
-        // itself, and LU had no way to run it in this tab.
+        // itself, and PNY had no way to run it in this tab.
         const laneWf = localOp === 'motion'
           ? useWorkflowStore.getState().getWorkflowForModel(activeModel, imageModelType)
           : null
@@ -2397,9 +2397,9 @@ export function useCreate() {
       let customWf = localOp || isUpscale || opts.regions?.length ? null : useWorkflowStore.getState().getWorkflowForModel(activeModel, imageModelType)
       if (customWf) {
         // An own workflow has no slot for the painted mask (injectParameters),
-        // so a masked edit runs on LU's graph, which reads it or refuses.
+        // so a masked edit runs on PNY's graph, which reads it or refuses.
         const misfit = ownWorkflowMisfitNote(customWf.name, apiNodes(customWf.workflow).map(([, n]) => n.class_type), imageModelType, listedModel?.source)
-          ?? (intent === 'edit' && maskFilename ? `"${customWf.name}" takes no mask, so this edit ran on LU's own workflow.` : null)
+          ?? (intent === 'edit' && maskFilename ? `"${customWf.name}" takes no mask, so this edit ran on PNY's own workflow.` : null)
         if (misfit) {
           // C72: said on the progress line and kept under the result, not
           // only in the console.
@@ -2480,7 +2480,7 @@ export function useCreate() {
                   // Shared with the Create surface on purpose. The version that
                   // used to live here trusted "something answers on the port"
                   // as proof of a restart, which is exactly wrong when the
-                  // engine was started outside LU: the old process keeps the
+                  // engine was started outside PNY: the old process keeps the
                   // port and its old node list, and the error below then sent
                   // people hunting an IMPORT FAILED line nobody ever wrote.
                   await restartComfyForNewNodes()
@@ -3071,7 +3071,7 @@ export function useCreate() {
         // the end of the run. The request itself goes on in the background.
         await settleWithin(abandonPrompt(ownPromptId), CANCEL_ANSWER_LIMIT_MS)
       }
-      // A stall verdict is LU giving up, not ComfyUI: what it still delivers
+      // A stall verdict is PNY giving up, not ComfyUI: what it still delivers
       // goes to the gallery, and the stall line goes away with it.
       if (lateLook && toGallery) {
         const errorShown = `Generation failed: ${err instanceof Error ? err.message : String(err)}`

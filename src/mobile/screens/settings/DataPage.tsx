@@ -84,7 +84,7 @@ export default function DataPage() {
       const portable: Conversation[] = []
       for (const conversation of conversations) portable.push(await portableConversation(conversation))
       const name = backupFileName(portable.length)
-      const file = { name, mime: 'application/json', data: serializeAllConversations(portable, marketed('locally-uncensored', 'lu')) }
+      const file = { name, mime: 'application/json', data: serializeAllConversations(portable, marketed('pny-assistant', 'pny')) }
       let outcome: BackupOutcome
       if (how === 'save') {
         try {

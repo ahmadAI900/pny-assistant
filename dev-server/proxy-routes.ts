@@ -96,7 +96,7 @@ export function registerProxyRoutes(routes: RouteMount): void {
     // src/dev/ssrf-fetch.ts. Die Handschleife, die hier stand, prüfte zwar
     // jeden Sprung, liess aber den Namen beim Verbinden ein zweites Mal
     // auflösen — das Rebind-Fenster.
-    ssrfSafeGet(url, { headers: { 'User-Agent': 'LocallyUncensored/1.0' }, maxHops: SSRF_MAX_HOPS }, ssrfDeps)
+    ssrfSafeGet(url, { headers: { 'User-Agent': 'PnyAssistant/1.0' }, maxHops: SSRF_MAX_HOPS }, ssrfDeps)
       .then(({ response }) => {
         // BEFUND, ÄLTER ALS DIESER COMMIT: hier stand
         // `'Content-Length': response.headers['content-length'] || ''`.

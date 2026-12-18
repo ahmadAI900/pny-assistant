@@ -2,7 +2,7 @@
  * G14 Continue?. Sheet "link-offer", opened with nav.openSheet('link-offer'),
  * strand 5 (Account, cloud, settings).
  *
- * A link from outside (lu://remote...) never acts by itself. It leaves an
+ * A link from outside (pny://remote...) never acts by itself. It leaves an
  * offer (nav/deeplink.ts), and this sheet asks. "Continue" opens the Connect
  * page of the remote strand with the link handed over: it fills the fields,
  * nothing is connected before "Connect" there. An offer is valid for 5

@@ -12,7 +12,7 @@ import { openNewChat } from './support/ui'
  * page is never read. The user's next message is a new turn: the same
  * address asks again.
  *
- * Run: LU_E2E_PORT=5391 npx playwright test --project=chromium e2e/a-declined-link-asks-again.spec.ts
+ * Run: PNY_E2E_PORT=5391 npx playwright test --project=chromium e2e/a-declined-link-asks-again.spec.ts
  */
 
 const ADDRESS = 'https://probe-recipes.example/r?id=7'

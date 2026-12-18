@@ -13,7 +13,7 @@ const MAX_CONVERSATIONS = 100
 // pressure. 500 is generous — extraction is opt-in and entries are small
 // (~title + description + ≤500-char content), so a user rarely has this
 // many. The cap only ever bites on the QuotaExceeded retry path.
-const MEMORY_STORE_KEY = 'locally-uncensored-memory'
+const MEMORY_STORE_KEY = 'pny-assistant-memory'
 const MAX_MEMORIES = 500
 
 function getLS(): Storage | null {
@@ -76,7 +76,7 @@ function pruneOldConversations(): boolean {
 }
 
 /**
- * Evict the lowest-value memories from the `locally-uncensored-memory`
+ * Evict the lowest-value memories from the `pny-assistant-memory`
  * store to free space, parallel to {@link pruneOldConversations}. Ranks
  * entries worst-first (stale → superseded → oldest by updatedAt) and keeps
  * the top {@link MAX_MEMORIES}. Returns true only when it actually wrote a
@@ -127,7 +127,7 @@ function pruneOldMemories(): boolean {
 function notifyQuotaExceeded(key: string): void {
   try {
     if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
-      window.dispatchEvent(new CustomEvent('lu:storage-quota-exceeded', { detail: { key } }))
+      window.dispatchEvent(new CustomEvent('pny:storage-quota-exceeded', { detail: { key } }))
     }
   } catch {
     // Best-effort UI hint — never let it mask the original write failure.

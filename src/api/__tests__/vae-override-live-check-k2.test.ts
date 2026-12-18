@@ -3,7 +3,7 @@
  * and GH #128-adjacent reports after the 3.0 update): "Prompt outputs failed
  * validation | Node 3 (VAELoader): Value not in list" on Lipsync/Animate.
  *
- * A `params.vae` override (a stale remembered pick from an older LU/ComfyUI
+ * A `params.vae` override (a stale remembered pick from an older PNY/ComfyUI
  * install, a wrong path separator, a subfolder-qualified name, ...) used to
  * go straight into the VAELoader node unchecked. buildDynamicWorkflow now
  * validates it against `models.vaes`, the live VAELoader enum already read

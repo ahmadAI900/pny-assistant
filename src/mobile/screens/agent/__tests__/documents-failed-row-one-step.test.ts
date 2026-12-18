@@ -1,7 +1,7 @@
 /**
  * iOS check of package 17, N-2: after a restart the failed reading kept the
  * memory sentence and got "Choose the file again to try once more." on top:
- * "... add the file or send the message again, or switch this chat to LU
+ * "... add the file or send the message again, or switch this chat to PNY
  * Cloud. Choose the file again to try once more." Two instructions in a row.
  * The row now says one next step.
  *
@@ -40,13 +40,13 @@ describe('N-2: a failed reading says one next step', () => {
   it('a reason without a step of its own still gets "Choose the file again"', () => {
     expect(failedRowText(undefined, undefined, false)).toBe(`${S.failedState}. ${S.failed} ${S.failedRestart}`)
     expect(failedRowText('Failed to extract text from "a.pdf": bad xref', undefined, false)).toBe(`${S.failedState}. ${S.notReadable('a.pdf', 'bad xref')} ${S.failedRestart}`)
-    expect(failedRowText('"a.txt" was not fully saved before LU closed, so it cannot be searched.', 'not_saved', false)).toContain(S.failedRestart)
+    expect(failedRowText('"a.txt" was not fully saved before PNY closed, so it cannot be searched.', 'not_saved', false)).toContain(S.failedRestart)
   })
 
   it('a held file (Try again) and a file that was gone keep their one sentence', () => {
     expect(failedRowText(EMBEDDER_NO_ROOM_ALONE_MESSAGE, 'single_slot_conflict', true)).toBe(`${S.failedState}. ${EMBEDDER_NO_ROOM_ALONE_MESSAGE}`)
     expect(failedRowText(undefined, undefined, true)).toBe(`${S.failedState}. ${S.failed}`)
-    expect(failedRowText('Failed to extract text from "lu-test.txt": The object can not be found here.', undefined, false)).toBe(`${S.failedState}. ${S.fileGone('lu-test.txt')}`)
+    expect(failedRowText('Failed to extract text from "pny-test.txt": The object can not be found here.', undefined, false)).toBe(`${S.failedState}. ${S.fileGone('pny-test.txt')}`)
   })
 
   it('the Documents page builds the row from this one function', () => {

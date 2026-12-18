@@ -1,6 +1,6 @@
 /**
  * Computer Control on: the model gets the screen tools, and the word
- * "browser" no longer sends it to LU's own browser window.
+ * "browser" no longer sends it to PNY's own browser window.
  *
  * Run: npx vitest run src/lib/computer/__tests__/screen-or-browser.test.ts
  */
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import type { MCPToolDefinition, PermissionMap } from '../../../api/mcp/types'
 import { selectRelevantTools, applyMaxTools } from '../../tool-selection'
-import { browserStepsAside, isLuBrowserTool, namesTheLuBrowser, withScreenTools } from '../screen-or-browser'
+import { browserStepsAside, isPnyBrowserTool, namesThePnyBrowser, withScreenTools } from '../screen-or-browser'
 
 const tool = (name: string, category = 'filesystem'): MCPToolDefinition => ({
   name, description: name, inputSchema: { type: 'object', properties: {} }, category, source: 'builtin',
@@ -22,33 +22,33 @@ const catalog = [
 ]
 const open = {} as PermissionMap
 const route = (message: string, permissions = open) => {
-  const allowed = catalog.filter((t) => !(browserStepsAside(message, true) && isLuBrowserTool(t.name)))
+  const allowed = catalog.filter((t) => !(browserStepsAside(message, true) && isPnyBrowserTool(t.name)))
   return withScreenTools(selectRelevantTools(message, allowed, permissions), allowed, permissions).map((t) => t.name)
 }
 
-describe('Computer Control and the LU browser', () => {
+describe('Computer Control and the PNY browser', () => {
   it.each([
     'open my browser and go to youtube',
     'control my pc and open the browser',
     'öffne den browser und such nach katzen',
     'click the save button in notepad',
     'steuere meinen pc',
-  ])('"%s" gets the screen tool and no LU browser', (message) => {
+  ])('"%s" gets the screen tool and no PNY browser', (message) => {
     const names = route(message)
     expect(names).toContain('computer_task')
-    expect(names.filter(isLuBrowserTool)).toEqual([])
+    expect(names.filter(isPnyBrowserTool)).toEqual([])
   })
 
-  it('the LU browser stays reachable when the user names it', () => {
-    expect(namesTheLuBrowser('open this in the LU browser')).toBe(true)
-    expect(namesTheLuBrowser('nimm den LU-Browser')).toBe(true)
-    expect(namesTheLuBrowser('open my browser')).toBe(false)
-    expect(route('open example.com in the LU browser')).toContain('browser_open')
+  it('the PNY browser stays reachable when the user names it', () => {
+    expect(namesThePnyBrowser('open this in the PNY browser')).toBe(true)
+    expect(namesThePnyBrowser('nimm den PNY-Browser')).toBe(true)
+    expect(namesThePnyBrowser('open my browser')).toBe(false)
+    expect(route('open example.com in the PNY browser')).toContain('browser_open')
   })
 
   it('the acting browser tools of C53 step aside with the reading ones', () => {
     for (const name of ['browser_click', 'browser_type', 'browser_select', 'browser_submit', 'browser_back']) {
-      expect(isLuBrowserTool(name), name).toBe(true)
+      expect(isPnyBrowserTool(name), name).toBe(true)
     }
   })
 
@@ -71,7 +71,7 @@ describe('Computer Control and the LU browser', () => {
     const here = dirname(fileURLToPath(import.meta.url))
     const source = readFileSync(resolve(here, '../../../hooks/useAgentChat.ts'), 'utf8')
     const check = source.slice(source.indexOf('const toolMatchesCurated'), source.indexOf('const createLive'))
-    expect(check).toContain('browserAside && isLuBrowserTool(name)')
+    expect(check).toContain('browserAside && isPnyBrowserTool(name)')
     expect(source).toContain('toolMatchesCurated(name) ? toolRegistry.resolveExecutable(name)')
     expect(source).toContain('withScreenTools(routed')
   })

@@ -37,7 +37,7 @@ function Who() {
   const { list, loading } = useHubCharacters()
   const current = useCreateStore((s) => s.hubCharacter)
   return (
-    <div className="lu-hub">
+    <div className="pny-hub">
       <HubTabs list={list} loading={loading} current={current?.key ?? null} photoOnly={false}
         onPick={(c) => useCreateStore.getState().setHubCharacter(c)} onPhotoOnly={() => {}} onNew={() => {}} />
     </div>

@@ -63,7 +63,7 @@ echo "== Info.plist =="
 gleich "CFBundleShortVersionString (tauri.ios.conf.json, sonst tauri.conf.json)" "$(plist CFBundleShortVersionString)" "$(node "$WURZEL/scripts/mobile/release/handy-version.mjs" zeige ios | cut -d' ' -f1)"
 gleich "CFBundleVersion (tauri.ios.conf.json)" "$(plist CFBundleVersion)" "$(json "$WURZEL/src-tauri/tauri.ios.conf.json" .bundle.iOS.bundleVersion)"
 gleich "MinimumOSVersion" "$(plist MinimumOSVersion)" "17.0"
-# Die Kennung des iOS-Pakets: das Feld in tauri.ios.conf.json gewinnt gegen tauri.conf.json (seit Runde 15 com.purpledoubled.lu).
+# Die Kennung des iOS-Pakets: das Feld in tauri.ios.conf.json gewinnt gegen tauri.conf.json (seit Runde 15 com.purpledoubled.pny).
 gleich "CFBundleIdentifier (tauri.ios.conf.json, sonst tauri.conf.json)" "$(plist CFBundleIdentifier)" "$(node "$WURZEL/scripts/mobile/release/handy-version.mjs" kennung ios)"
 gleich "DTPlatformName" "$(plist DTPlatformName)" "iphoneos"
 gleich "CFBundleSupportedPlatforms" "$(plist CFBundleSupportedPlatforms:0)" "iPhoneOS"
@@ -89,7 +89,7 @@ case "$FERN" in
 esac
 SCHEMA="$(plist CFBundleURLTypes:0:CFBundleURLSchemes:0)"
 if [ "$SCHEMA" = "(fehlt)" ]; then
-  hinweis "CFBundleURLTypes fehlt: das Schema lu:// ist noch nicht im Paket (kommt mit dem Deep-Link-Plugin)"
+  hinweis "CFBundleURLTypes fehlt: das Schema pny:// ist noch nicht im Paket (kommt mit dem Deep-Link-Plugin)"
 else
   ok "URL-Schema: $SCHEMA"
 fi
@@ -130,7 +130,7 @@ for s in developerExtrasEnabled setInspectable; do
   if [ "$N" = "0" ]; then ok "'$s' kommt im Programm nicht vor: die WebView ist nicht inspizierbar"; else fehler "'$s' steht $N mal im Programm: die WebView ist inspizierbar (Feature abnahme oder Debug-Bau)"; fi
 done
 # Gegenprobe, falls ein Debug-Bau der Bibliothek herumliegt: dort MUSS der Text stehen.
-for lib in "$WURZEL/src-tauri/target/aarch64-apple-ios-sim/debug/liblocally_uncensored_lib.a" "$WURZEL/src-tauri/target/aarch64-apple-ios/debug/liblocally_uncensored_lib.a"; do
+for lib in "$WURZEL/src-tauri/target/aarch64-apple-ios-sim/debug/libpny_assistant_lib.a" "$WURZEL/src-tauri/target/aarch64-apple-ios/debug/libpny_assistant_lib.a"; do
   if [ -f "$lib" ]; then
     N="$(strings -a "$lib" | grep -c developerExtrasEnabled || true)"
     echo "        Gegenprobe $(echo "$lib" | sed "s|$WURZEL/||"): 'developerExtrasEnabled' $N mal (muss groesser 0 sein, sonst taugt die Probe nicht)"
@@ -164,15 +164,15 @@ else
   if echo "$ENT" | grep -A1 'get-task-allow' | grep -q true; then hinweis "get-task-allow ist wahr: Entwicklungs-Signatur, kein Store-Bau"; fi
 fi
 # Welche Entitlements-Datei der Geraete-Bau nimmt, sagt das Projekt selbst.
-PROJ="$WURZEL/src-tauri/gen/apple/locally-uncensored.xcodeproj"
-ENTDATEI="$(xcodebuild -project "$PROJ" -scheme locally-uncensored_iOS -sdk iphoneos -configuration release -showBuildSettings 2>/dev/null | awk '$1=="CODE_SIGN_ENTITLEMENTS"{print $3}')"
-gleich "Entitlements-Datei des Geraete-Baus (sdk iphoneos)" "$ENTDATEI" "locally-uncensored_iOS/LU-Geraet.entitlements"
-SIMDATEI="$(xcodebuild -project "$PROJ" -scheme locally-uncensored_iOS -sdk iphonesimulator -configuration release -showBuildSettings 2>/dev/null | awk '$1=="CODE_SIGN_ENTITLEMENTS"{print $3}')"
-gleich "Entitlements-Datei des Simulator-Baus" "$SIMDATEI" "locally-uncensored_iOS/locally-uncensored_iOS.entitlements"
-gleich "increased-memory-limit in LU-Geraet.entitlements" \
-  "$($PB -c 'Print :com.apple.developer.kernel.increased-memory-limit' "$WURZEL/src-tauri/gen/apple/locally-uncensored_iOS/LU-Geraet.entitlements" 2>/dev/null || echo '(fehlt)')" "true"
-gleich "applesignin in LU-Geraet.entitlements" \
-  "$($PB -c 'Print :com.apple.developer.applesignin:0' "$WURZEL/src-tauri/gen/apple/locally-uncensored_iOS/LU-Geraet.entitlements" 2>/dev/null || echo '(fehlt)')" "Default"
+PROJ="$WURZEL/src-tauri/gen/apple/pny-assistant.xcodeproj"
+ENTDATEI="$(xcodebuild -project "$PROJ" -scheme pny-assistant_iOS -sdk iphoneos -configuration release -showBuildSettings 2>/dev/null | awk '$1=="CODE_SIGN_ENTITLEMENTS"{print $3}')"
+gleich "Entitlements-Datei des Geraete-Baus (sdk iphoneos)" "$ENTDATEI" "pny-assistant_iOS/PNY-Geraet.entitlements"
+SIMDATEI="$(xcodebuild -project "$PROJ" -scheme pny-assistant_iOS -sdk iphonesimulator -configuration release -showBuildSettings 2>/dev/null | awk '$1=="CODE_SIGN_ENTITLEMENTS"{print $3}')"
+gleich "Entitlements-Datei des Simulator-Baus" "$SIMDATEI" "pny-assistant_iOS/pny-assistant_iOS.entitlements"
+gleich "increased-memory-limit in PNY-Geraet.entitlements" \
+  "$($PB -c 'Print :com.apple.developer.kernel.increased-memory-limit' "$WURZEL/src-tauri/gen/apple/pny-assistant_iOS/PNY-Geraet.entitlements" 2>/dev/null || echo '(fehlt)')" "true"
+gleich "applesignin in PNY-Geraet.entitlements" \
+  "$($PB -c 'Print :com.apple.developer.applesignin:0' "$WURZEL/src-tauri/gen/apple/pny-assistant_iOS/PNY-Geraet.entitlements" 2>/dev/null || echo '(fehlt)')" "Default"
 
 echo
 echo "== Privacy Manifest gegen das Programm =="

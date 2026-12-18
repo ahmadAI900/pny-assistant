@@ -42,13 +42,13 @@ const LIST = ohneKommentare(read('../MessageList.tsx'))
 const MARKDOWN = ohneKommentare(read('../MarkdownRenderer.tsx'))
 const SHELL = ohneKommentare(read('../../layout/AppShell.tsx'))
 
-/** Der `.lu-caret`-Block aus index.css. */
-const REGEL = CSS.match(/^\.lu-caret [^{\n]*\{[^}]*\}/m)?.[0] ?? ''
+/** Der `.pny-caret`-Block aus index.css. */
+const REGEL = CSS.match(/^\.pny-caret [^{\n]*\{[^}]*\}/m)?.[0] ?? ''
 
 describe('die Bewegung liegt in CSS, nicht in React', () => {
   it('es gibt eine Blink-Keyframe und eine Regel, die sie benutzt', () => {
-    expect(CSS).toMatch(/@keyframes lu-caret-blink/)
-    expect(REGEL).toMatch(/animation:\s*lu-caret-blink/)
+    expect(CSS).toMatch(/@keyframes pny-caret-blink/)
+    expect(REGEL).toMatch(/animation:\s*pny-caret-blink/)
   })
 
   it('der Balken haengt an einem Pseudoelement, nicht an einem eigenen Knoten', () => {
@@ -57,8 +57,8 @@ describe('die Bewegung liegt in CSS, nicht in React', () => {
     // gehoert React nicht und laeuft durch.
     expect(REGEL).toMatch(/::after\b/)
     expect(REGEL).toMatch(/content:\s*''/)
-    expect(BUBBLE).not.toContain('lu-caret"')
-    expect(BUBBLE).not.toMatch(/<span[^>]*lu-caret/)
+    expect(BUBBLE).not.toContain('pny-caret"')
+    expect(BUBBLE).not.toMatch(/<span[^>]*pny-caret/)
   })
 
   it('die Komponente hat keinen Taktgeber dazubekommen', () => {
@@ -76,15 +76,15 @@ describe('die Bewegung liegt in CSS, nicht in React', () => {
     // wird in MessageList schon berechnet und war schon da.
     // 3.0.9: an earlier compact layer never streams, hence the leading !readOnly.
     expect(LIST).toMatch(/isStreaming=\{!readOnly && showTyping && message\.id === lastVisibleId/)
-    const stellen = [...BUBBLE.matchAll(/isStreaming \? ' lu-caret' : ''|isStreaming && istSchluss \? ' lu-caret' : ''/g)]
+    const stellen = [...BUBBLE.matchAll(/isStreaming \? ' pny-caret' : ''|isStreaming && istSchluss \? ' pny-caret' : ''/g)]
     expect(stellen).toHaveLength(2)
   })
 
   it('und sie steht NUR waehrend des Streamens da', () => {
     // Ein Caret unter einer fertigen Antwort waere eine Falschaussage.
-    for (const m of BUBBLE.matchAll(/lu-caret/g)) {
+    for (const m of BUBBLE.matchAll(/pny-caret/g)) {
       const umfeld = BUBBLE.slice(Math.max(0, m.index - 60), m.index)
-      expect(umfeld, 'lu-caret ohne isStreaming-Bedingung').toContain('isStreaming')
+      expect(umfeld, 'pny-caret ohne isStreaming-Bedingung').toContain('isStreaming')
     }
   })
 })
@@ -104,8 +104,8 @@ describe('der Anker, an dem der Balken haengt, existiert wirklich', () => {
   it('beide Renderpfade der Antwort sind bedient', () => {
     // Normale Antwort (message.content) UND der letzte Antwortblock im
     // Agent-Modus, wo der Text nicht in content waechst.
-    expect(BUBBLE).toMatch(/'text-\[0\.78rem\] leading-relaxed' \+ \(isStreaming \? ' lu-caret' : ''\)/)
-    expect(BUBBLE).toMatch(/'text-\[0\.8rem\] leading-relaxed' \+ \(isStreaming && istSchluss \? ' lu-caret' : ''\)/)
+    expect(BUBBLE).toMatch(/'text-\[0\.78rem\] leading-relaxed' \+ \(isStreaming \? ' pny-caret' : ''\)/)
+    expect(BUBBLE).toMatch(/'text-\[0\.8rem\] leading-relaxed' \+ \(isStreaming && istSchluss \? ' pny-caret' : ''\)/)
     expect(BUBBLE).toMatch(/const istSchluss = gruppenIndex === gruppen\.length - 1/)
   })
 })
@@ -132,13 +132,13 @@ describe('Geometrie und Takt kommen aus den vorhandenen Tokens', () => {
     // Also faellt nur der Animationsname weg; `opacity: 1` aus der
     // Basisregel bleibt und der Balken steht sichtbar still.
     const reduce = CSS.slice(CSS.indexOf('@media (prefers-reduced-motion: reduce)'))
-    expect(reduce).toContain('.lu-caret .markdown-content > :last-child::after')
-    const block = reduce.match(/\.lu-caret[^{]*\{[^}]*\}/)?.[0] ?? ''
+    expect(reduce).toContain('.pny-caret .markdown-content > :last-child::after')
+    const block = reduce.match(/\.pny-caret[^{]*\{[^}]*\}/)?.[0] ?? ''
     expect(block).toMatch(/animation-name:\s*none/)
     expect(block).not.toMatch(/display:\s*none/)
     // Die Keyframe faengt bei sichtbar an, nicht bei unsichtbar — sonst
     // stuende der Balken nach dem einen erlaubten Durchlauf auf 0.
-    const keyframes = CSS.match(/@keyframes lu-caret-blink\s*\{[^}]*\}[^}]*\}/)?.[0] ?? ''
+    const keyframes = CSS.match(/@keyframes pny-caret-blink\s*\{[^}]*\}[^}]*\}/)?.[0] ?? ''
     expect(keyframes).toMatch(/0%,\s*49\.99%\s*\{\s*opacity:\s*1/)
   })
 })

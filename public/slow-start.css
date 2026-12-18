@@ -10,7 +10,7 @@
    policy (public/first-paint.css says why). Not in first-paint.css either:
    everything there belongs to the phone. A phone never shows the line, its
    restore of the chats may well take that long (first-paint.js marks it). */
-#lu-slow-start { animation: lu-slow-start 0.4s ease-out 20s forwards; }
-@keyframes lu-slow-start { to { opacity: 1; } }
-html.lu-first-light #lu-slow-start,
-html.lu-first-dark #lu-slow-start { display: none; }
+#pny-slow-start { animation: pny-slow-start 0.4s ease-out 20s forwards; }
+@keyframes pny-slow-start { to { opacity: 1; } }
+html.pny-first-light #pny-slow-start,
+html.pny-first-dark #pny-slow-start { display: none; }

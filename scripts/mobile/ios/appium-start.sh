@@ -3,7 +3,7 @@
 # Aufruf: appium-start.sh [ordner] [port]
 # Der Ordner haelt node_modules und den gebauten WebDriverAgent (rund 600 MB).
 set -euo pipefail
-ORDNER="${1:-$HOME/.lu-appium}"
+ORDNER="${1:-$HOME/.pny-appium}"
 PORT="${2:-4733}"
 mkdir -p "$ORDNER" && cd "$ORDNER"
 export APPIUM_HOME="$ORDNER/.appium"

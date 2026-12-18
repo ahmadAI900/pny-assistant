@@ -1160,7 +1160,7 @@ pub(crate) fn runtime_verdict(p: &RuntimeProbe) -> RuntimeVerdict {
     }
     if !p.finished {
         return RuntimeVerdict::Fail(
-            "The check that the card really works did not finish, so LU cannot say this \
+            "The check that the card really works did not finish, so PNY cannot say this \
              environment starts. Run Repair environment again, and if it stops here a second \
              time, send the log from this panel."
                 .to_string(),
@@ -1206,7 +1206,7 @@ pub(crate) fn runtime_verdict(p: &RuntimeProbe) -> RuntimeVerdict {
 /// died, and its exit status and stderr were thrown away, so the sentence
 /// named neither the cause nor the place. Worse, the place decides the
 /// answer: a crash inside `import torch` is a broken environment, a crash
-/// while torch asks the driver for a card is the driver's, and LU's own start
+/// while torch asks the driver for a card is the driver's, and PNY's own start
 /// already treats that case as "no card" and runs ComfyUI on the processor.
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) enum RuntimeDeath {
@@ -1251,7 +1251,7 @@ pub(crate) fn runtime_death(p: &RuntimeProbe, exit: Option<&str>, cause: Option<
 /// What a card check that crashed comes to, once ComfyUI's own start has been
 /// tried on the processor. `start_failure` is that start's sentence, None when
 /// it came up. `launcher_uses_cpu` is `needs_cpu_fallback()`: no NVIDIA driver,
-/// so LU's launcher asks torch the same question before every start, reads a
+/// so PNY's launcher asks torch the same question before every start, reads a
 /// crash as "no card" and adds `--cpu` by itself.
 ///
 /// Ok carries the line for the log. Pure, so every branch is testable
@@ -1272,8 +1272,8 @@ pub(crate) fn card_crash_outcome(
             return Err(format!(
                 "torch crashed while asking for a graphics card, and ComfyUI does not start on the \
                  processor either, because its own packages ask for the card too. This environment \
-                 holds the CUDA build of PyTorch ({}), and this machine has no NVIDIA driver LU \
-                 can see. Press Repair environment: LU rebuilds the environment with the \
+                 holds the CUDA build of PyTorch ({}), and this machine has no NVIDIA driver PNY \
+                 can see. Press Repair environment: PNY rebuilds the environment with the \
                  processor build of PyTorch, which never asks a driver. Models and custom nodes \
                  stay.\n\n{detail}\n\n{why}",
                 torch_build.unwrap_or_default()
@@ -1287,7 +1287,7 @@ pub(crate) fn card_crash_outcome(
     if launcher_uses_cpu {
         return Ok(format!(
             "torch crashes when it asks this machine for a graphics card. {detail} ComfyUI \
-             starts on the processor, and LU starts it that way here. That is slow but it works. \
+             starts on the processor, and PNY starts it that way here. That is slow but it works. \
              A graphics driver update can bring the card back."
         ));
     }
@@ -1323,7 +1323,7 @@ fn verify_imports(
             push_install_log(
                 install_status,
                 &format!(
-                    "requirements.txt could not be read ({}), checking the packages LU knows \
+                    "requirements.txt could not be read ({}), checking the packages PNY knows \
                      about instead.",
                     os_error::english(&e)
                 ),
@@ -1430,7 +1430,7 @@ fn verify_imports(
 // The import probe above knows 28 packages by their import name. The rest of
 // requirements.txt (comfy-kitchen, comfy-aimdo, the frontend package, the
 // workflow templates, comfy-angle, PyOpenGL) was never looked at again once
-// `pip install -r` had failed, so a run that fell back to "the packages LU
+// `pip install -r` had failed, so a run that fell back to "the packages PNY
 // knows about" could finish with core packages missing and call that a
 // warning. Asking for import names would mean guessing them; asking pip's own
 // metadata for the DISTRIBUTION names needs no guess at all.
@@ -1439,7 +1439,7 @@ fn verify_imports(
 /// this ComfyUI have no build for. Written when a heal fails because pip found
 /// no build for this Python, read by Repair and Install, which then build the
 /// environment from another Python instead of the same one again.
-pub(crate) const PYTHON_MISMATCH_MARKER: &str = ".lu-python-mismatch";
+pub(crate) const PYTHON_MISMATCH_MARKER: &str = ".pny-python-mismatch";
 
 /// The Python version recorded in the marker, if there is one.
 pub(crate) fn read_python_mismatch(comfy_dir: &Path) -> Option<(u32, u32)> {
@@ -1544,16 +1544,16 @@ pub(crate) fn missing_requirements_message(
     let joined = names.join(", ");
     let version_problem = matches!(kind, PipFailureKind::NoMatchingWheel | PipFailureKind::UnsupportedPython);
     match (version_problem, python) {
-        // Already on LU's own Python: there is no other one to offer.
+        // Already on PNY's own Python: there is no other one to offer.
         (true, Some((maj, min))) if own_python == Some((maj, min)) => format!(
             "ComfyUI needs {joined}, and pip found no build of it for Python {maj}.{min}, which is \
-             LU's own Python, so there is no other Python left to try. The package may not exist \
+             PNY's own Python, so there is no other Python left to try. The package may not exist \
              for this system at all. Send the log from this panel.\n\n{pip_detail}"
         ),
         (true, Some((maj, min))) => format!(
             "ComfyUI needs {joined}, and pip found no build of it for Python {maj}.{min}, the \
-             Python this environment runs on. Press Repair environment: LU then builds ComfyUI's \
-             environment from another Python, one already on this machine or LU's own Python \
+             Python this environment runs on. Press Repair environment: PNY then builds ComfyUI's \
+             environment from another Python, one already on this machine or PNY's own Python \
              (downloaded once, no administrator rights needed).\n\n{pip_detail}"
         ),
         _ => {
@@ -1692,7 +1692,7 @@ fn verify_requirement_dists(
         };
         let own = crate::private_python::version_here();
         if matches!(kind, PipFailureKind::NoMatchingWheel | PipFailureKind::UnsupportedPython) {
-            // Never LU's own Python: the marker would then send the next
+            // Never PNY's own Python: the marker would then send the next
             // Repair back to the system Python, and the two would take turns.
             if let Some(v) = after.python.filter(|v| Some(*v) != own) {
                 write_python_mismatch(comfy_dir, v);
@@ -1825,7 +1825,7 @@ fn run_start_probe(
     }
     if run.timed_out {
         return Ok(Some(format!(
-            "ComfyUI's own start ran for {} seconds without finishing, so LU cannot say this \
+            "ComfyUI's own start ran for {} seconds without finishing, so PNY cannot say this \
              environment starts. Start ComfyUI from Settings and read the output panel.",
             START_PROBE_DEADLINE.as_secs()
         )));
@@ -1839,7 +1839,7 @@ fn run_start_probe(
     if run.stderr.contains("unrecognized arguments") {
         push_install_log(
             install_status,
-            "This ComfyUI does not know --quick-test-for-ci, so LU could not run its start \
+            "This ComfyUI does not know --quick-test-for-ci, so PNY could not run its start \
              check. Start ComfyUI from Settings to see whether it comes up.",
         );
         return Ok(None);
@@ -1904,7 +1904,7 @@ fn verify_environment_really_starts(
             push_install_log(
                 install_status,
                 &format!(
-                    "{detail} The packages are in place, so LU checks whether ComfyUI starts on \
+                    "{detail} The packages are in place, so PNY checks whether ComfyUI starts on \
                      the processor instead."
                 ),
             );
@@ -1972,7 +1972,7 @@ pub(super) fn verify_and_heal_environment(
 /// each only kept its own module in line. A test of the one cleared the
 /// variable between the moment a test of the other had set it and the moment
 /// its interpreter started, and the probe then reported "No module named
-/// lu_probe_hang". Linux, 08.10.2026: seen in 1 of 100 full runs, and
+/// pny_probe_hang". Linux, 08.10.2026: seen in 1 of 100 full runs, and
 /// 09.10.2026 in 1 of 300 runs of `commands::install::` with a fake torch
 /// that was gone the same way.
 #[cfg(test)]
@@ -1981,13 +1981,13 @@ static PYTHONPATH_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 /// Ein Ordner oder eine Datei unter `temp_dir()`, die kein zweiter Testlauf
 /// wegraeumen kann.
 ///
-/// Die Proben legten ihre Attrappen unter FESTEN Namen ab (`lu-probe-hang`,
-/// `lu-fake-torch-import` und so weiter) und loeschen sie am Ende wieder.
+/// Die Proben legten ihre Attrappen unter FESTEN Namen ab (`pny-probe-hang`,
+/// `pny-fake-torch-import` und so weiter) und loeschen sie am Ende wieder.
 /// Laufen zwei `cargo test` gleichzeitig, und heute liefen mehrere Worktrees
 /// nebeneinander, raeumt der eine Lauf die Attrappe des anderen weg. Im
 /// Tor-Lauf auf 2ad64db1 fiel `a_probe_that_hangs_is_killed_at_the_deadline_
 /// and_never_passes` mit "ModuleNotFoundError: No module named
-/// 'lu_probe_hang'"; in der Wiederholung war derselbe Test gruen. Prozess-Id
+/// 'pny_probe_hang'"; in der Wiederholung war derselbe Test gruen. Prozess-Id
 /// und eine laufende Nummer trennen die Laeufe voneinander, das Aufraeumen
 /// bleibt wie es war, und am Verhalten der App aendert sich nichts.
 #[cfg(test)]
@@ -2205,13 +2205,13 @@ mod tests {
     /// wegraeumen. Siehe den Kopf von `fixture_path`.
     #[test]
     fn fixture_names_are_unique_per_process_and_per_call() {
-        let a = fixture_path("lu-probe-hang");
-        let b = fixture_path("lu-probe-hang");
+        let a = fixture_path("pny-probe-hang");
+        let b = fixture_path("pny-probe-hang");
         assert_ne!(a, b, "zwei Aufrufe teilen sich einen Ordner");
         let pid = std::process::id().to_string();
         for p in [&a, &b] {
             let name = p.file_name().unwrap().to_string_lossy().into_owned();
-            assert!(name.starts_with("lu-probe-hang-"), "{name}");
+            assert!(name.starts_with("pny-probe-hang-"), "{name}");
             assert!(name.contains(&pid), "ein zweiter Prozess traefe denselben Namen: {name}");
             assert_eq!(p.parent().unwrap(), std::env::temp_dir());
         }
@@ -2224,18 +2224,18 @@ mod tests {
         // No interpreter needed: the probe is handed a binary that cannot
         // start, and what is asserted is the two log lines written before it.
         let state = Arc::new(Mutex::new(InstallState::default()));
-        let gone = fixture_path("lu-no-such-requirements-abc123.txt");
+        let gone = fixture_path("pny-no-such-requirements-abc123.txt");
         let _ = std::fs::remove_file(&gone);
-        let _ = verify_imports("lu-not-a-python-binary", &gone, &state, None);
+        let _ = verify_imports("pny-not-a-python-binary", &gone, &state, None);
         let logs = state.lock().unwrap().logs.join("\n");
         assert!(logs.contains("requirements.txt could not be read"), "{logs}");
         let count = format!("importing {} packages", probe_targets("").len());
         assert!(logs.contains(&count), "the check did not fall back on the floor: {logs}");
         // Negative control: a file that IS readable says nothing of the kind.
-        let there = fixture_path("lu-a-real-requirements-abc123.txt");
+        let there = fixture_path("pny-a-real-requirements-abc123.txt");
         std::fs::write(&there, "torch\n").expect("fixture");
         let second = Arc::new(Mutex::new(InstallState::default()));
-        let _ = verify_imports("lu-not-a-python-binary", &there, &second, None);
+        let _ = verify_imports("pny-not-a-python-binary", &there, &second, None);
         let quiet = second.lock().unwrap().logs.join("\n");
         let _ = std::fs::remove_file(&there);
         assert!(!quiet.contains("could not be read"), "{quiet}");
@@ -2594,10 +2594,10 @@ mod tests {
             eprintln!("no usable Python on this box, skipping the live probe check");
             return;
         };
-        let dir = fixture_path("lu-probe-crash-noisy");
+        let dir = fixture_path("pny-probe-crash-noisy");
         let name = stage_probe_module(
             &dir,
-            "lu_probe_boom_noisy",
+            "pny_probe_boom_noisy",
             "import sys, os\n\
              sys.stderr.write('UserWarning: a library being noisy\\n')\n\
              sys.stderr.flush()\n\
@@ -2619,10 +2619,10 @@ mod tests {
             eprintln!("no usable Python on this box, skipping the live probe check");
             return;
         };
-        let dir = fixture_path("lu-probe-crash-named");
+        let dir = fixture_path("pny-probe-crash-named");
         let name = stage_probe_module(
             &dir,
-            "lu_probe_boom_named",
+            "pny_probe_boom_named",
             "import sys, os\n\
              sys.stderr.write('UserWarning: a library being noisy\\n')\n\
              sys.stderr.write('ImportError: VCOMP140.DLL was not found\\n')\n\
@@ -2647,8 +2647,8 @@ mod tests {
             eprintln!("no usable Python on this box, skipping the live probe check");
             return;
         };
-        let dir = fixture_path("lu-probe-hang");
-        let name = stage_probe_module(&dir, "lu_probe_hang", "import time\ntime.sleep(120)\n");
+        let dir = fixture_path("pny-probe-hang");
+        let name = stage_probe_module(&dir, "pny_probe_hang", "import time\ntime.sleep(120)\n");
         let started = std::time::Instant::now();
         let report = run_import_probe_bounded(&python, &[&name], None, None, TEST_PROBE_DEADLINE)
             .expect("not cancelled");
@@ -2668,8 +2668,8 @@ mod tests {
             eprintln!("no usable Python on this box, skipping the live probe check");
             return;
         };
-        let dir = fixture_path("lu-probe-cancel");
-        let name = stage_probe_module(&dir, "lu_probe_cancel", "import time\ntime.sleep(120)\n");
+        let dir = fixture_path("pny-probe-cancel");
+        let name = stage_probe_module(&dir, "pny_probe_cancel", "import time\ntime.sleep(120)\n");
         let flag = Arc::new(AtomicBool::new(false));
         let trip = flag.clone();
         std::thread::spawn(move || {
@@ -2700,7 +2700,7 @@ mod start_tests {
     /// real one would be. `cuda_call` is the body of the call that fails, or
     /// None for a torch that works.
     fn stage_fake_torch(tag: &str, available: bool, arch: &str, version: &str, cuda_call: Option<&str>) -> (std::path::PathBuf, String) {
-        let dir = fixture_path(&format!("lu-fake-torch-{tag}"));
+        let dir = fixture_path(&format!("pny-fake-torch-{tag}"));
         std::fs::create_dir_all(&dir).expect("fake torch dir");
         let body = match cuda_call {
             Some(boom) => format!("    def cuda(self):\n        raise RuntimeError({boom})\n"),
@@ -2761,7 +2761,7 @@ mod start_tests {
             eprintln!("no usable Python on this box, skipping the live runtime probe");
             return;
         };
-        let dir = fixture_path("lu-fake-torch-import");
+        let dir = fixture_path("pny-fake-torch-import");
         std::fs::create_dir_all(&dir).expect("dir");
         std::fs::write(
             dir.join("torch.py"),
@@ -2843,7 +2843,7 @@ mod start_tests {
             eprintln!("no usable Python on this box, skipping the live runtime probe");
             return;
         };
-        let dir = fixture_path("lu-fake-torch-segv");
+        let dir = fixture_path("pny-fake-torch-segv");
         std::fs::create_dir_all(&dir).expect("dir");
         std::fs::write(
             dir.join("torch.py"),
@@ -3062,14 +3062,14 @@ mod start_tests {
             eprintln!("no usable Python on this box, skipping the live dist probe");
             return;
         };
-        // pip is in every Python LU accepts; the other name never exists.
-        let script = dist_probe_script(&["pip", "lu-no-such-dist-266"]);
+        // pip is in every Python PNY accepts; the other name never exists.
+        let script = dist_probe_script(&["pip", "pny-no-such-dist-266"]);
         let run = run_python_bounded(&python, &["-c", &script], None, None, |_| None, None, std::time::Duration::from_secs(60))
             .expect("not cancelled");
         let r = parse_dist_probe(&run.stdout);
         assert!(r.finished, "{}\n{}", run.stdout, run.stderr);
         assert!(r.python.is_some());
-        assert_eq!(r.missing, vec!["lu-no-such-dist-266".to_string()]);
+        assert_eq!(r.missing, vec!["pny-no-such-dist-266".to_string()]);
     }
 
     #[test]
@@ -3089,26 +3089,26 @@ mod start_tests {
         assert!(!net.contains("Python 3.14"), "a failure that is not about the version must not blame it: {net}");
     }
 
-    /// Measured on the Linux test machine: Repair moved to LU's own Python 3.12 and the
+    /// Measured on the Linux test machine: Repair moved to PNY's own Python 3.12 and the
     /// package still had no build. Offering "another Python" again would send
     /// the user round in a circle.
     #[test]
     fn on_lus_own_python_the_message_offers_no_other_python() {
         let msg = missing_requirements_message(
-            &["lu-no-build-266".to_string()],
+            &["pny-no-build-266".to_string()],
             Some((3, 12)),
             Some((3, 12)),
             PipFailureKind::NoMatchingWheel,
-            "ERROR: No matching distribution found for lu-no-build-266==1.0",
+            "ERROR: No matching distribution found for pny-no-build-266==1.0",
         );
-        assert!(msg.contains("LU's own Python"), "{msg}");
+        assert!(msg.contains("PNY's own Python"), "{msg}");
         assert!(!msg.contains("Press Repair environment"), "{msg}");
         assert!(msg.contains("Send the log"), "{msg}");
     }
 
     #[test]
     fn the_mismatch_marker_round_trips() {
-        let dir = fixture_path("lu-mismatch-marker");
+        let dir = fixture_path("pny-mismatch-marker");
         std::fs::create_dir_all(&dir).expect("dir");
         assert_eq!(read_python_mismatch(&dir), None);
         write_python_mismatch(&dir, (3, 14));
@@ -3121,7 +3121,7 @@ mod start_tests {
     // ── ComfyUI's own start ───────────────────────────────────────────────
 
     fn stage_fake_comfy(tag: &str, main_py: &str) -> std::path::PathBuf {
-        let dir = fixture_path(&format!("lu-fake-comfy-{tag}"));
+        let dir = fixture_path(&format!("pny-fake-comfy-{tag}"));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).expect("fake comfy dir");
         std::fs::write(dir.join("main.py"), main_py).expect("fake main.py");
@@ -3194,11 +3194,11 @@ mod start_tests {
 
     #[test]
     fn a_folder_without_a_main_py_says_that_and_starts_nothing() {
-        let dir = fixture_path("lu-fake-comfy-empty");
+        let dir = fixture_path("pny-fake-comfy-empty");
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).expect("dir");
         let state = Arc::new(Mutex::new(InstallState::default()));
-        let verdict = run_start_probe("lu-not-a-python-binary", &dir, false, &state, None)
+        let verdict = run_start_probe("pny-not-a-python-binary", &dir, false, &state, None)
             .expect("not cancelled");
         let _ = std::fs::remove_dir_all(&dir);
         assert!(verdict.expect("no main.py").contains("main.py is gone"));

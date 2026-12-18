@@ -8,7 +8,7 @@
  * credits every paid agent step used, for one rolling hour, and survives a
  * restart (localStorage, wrapped: a failing store only means a fresh hour).
  */
-const KEY = 'lu-agent-credit-hour'
+const KEY = 'pny-agent-credit-hour'
 const HOUR_MS = 60 * 60 * 1000
 
 interface Entry { at: number; credits: number }

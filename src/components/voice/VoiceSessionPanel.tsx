@@ -44,10 +44,10 @@ const sideCls = `shrink-0 flex items-center justify-center w-10 h-10 rounded-ful
 function errorHelp(error: VoiceError): string | null {
   switch (error.kind) {
     case 'microphone-denied':
-      if (isMacOS()) return 'Open System Settings, Privacy & Security, Microphone, and switch it on for LU. Then start again.'
+      if (isMacOS()) return 'Open System Settings, Privacy & Security, Microphone, and switch it on for PNY. Then start again.'
       if (isWindows()) return 'Open Settings, Privacy & security, Microphone, and let desktop apps use the microphone. Then start again.'
       // GitHub #162: Linux has no microphone switch per app, and pointing at
-      // one sent the reporter looking for a setting that does not exist. LU
+      // one sent the reporter looking for a setting that does not exist. PNY
       // answers the web view's question itself (src-tauri/src/linux_media.rs).
       if (isLinux()) return 'Check that a microphone is connected and chosen as the input in the sound settings of your system. Then start again.'
       return 'Allow this app to use the microphone in the privacy or sound settings of your system. Then start again.'
@@ -240,7 +240,7 @@ export function VoiceSessionPanel() {
   return (
     <div className="flex-1 min-h-0 flex flex-col" data-testid="voice-session" data-phase={phase} data-activity={live ? activity : undefined}>
       {/* Always mounted, so the scroll position is watched from the first line on. */}
-      <div ref={scroller} data-testid="voice-transcript" className={`lu-voice-transcript flex-1 overflow-y-auto scrollbar-thin ${empty ? 'hidden' : ''}`}>
+      <div ref={scroller} data-testid="voice-transcript" className={`pny-voice-transcript flex-1 overflow-y-auto scrollbar-thin ${empty ? 'hidden' : ''}`}>
         <div ref={transcript}>
           <ol className="max-w-2xl mx-auto px-4 py-4 space-y-2" aria-label="Transcript" aria-live="polite">
             {timeline.map((item) => item.kind === 'line' && item.line.role === 'thought' ? (
@@ -282,7 +282,7 @@ export function VoiceSessionPanel() {
         </div>
       </div>
 
-      <div className={`w-full max-w-2xl mx-auto px-4 pb-4 flex flex-col min-h-0 ${empty ? 'lu-voice-lower--alone flex-1' : 'pt-2'}`}>
+      <div className={`w-full max-w-2xl mx-auto px-4 pb-4 flex flex-col min-h-0 ${empty ? 'pny-voice-lower--alone flex-1' : 'pt-2'}`}>
         {/* The approval strip of the chat. Here it says who asks, in a whole
             sentence: nobody typed anything, and "Yes" and "No" answer it too. */}
         {approval && waiting && (
@@ -390,7 +390,7 @@ export function VoiceSessionPanel() {
                   {starting && elapsed >= 5 && <span className="text-gray-500 dark:text-gray-400"> · {elapsed} s</span>}
                 </span>
                 {workWord && workSecs >= WORK_CLOCK_FROM_SECS && (
-                  <span aria-hidden="true" className="lu-hud-num text-gray-500 dark:text-gray-400"> · {workSecs} s</span>
+                  <span aria-hidden="true" className="pny-hud-num text-gray-500 dark:text-gray-400"> · {workSecs} s</span>
                 )}
               </div>
             </div>

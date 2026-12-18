@@ -8,7 +8,7 @@
 //! "no model loaded"). The cause: 3.0.9 moved the engine to llama.cpp b11960,
 //! and b11960 took `/models` and `/v1/models` off its list of addresses that
 //! answer without a key (b9949 `server-http.cpp` had them public, b11960 keeps
-//! only `/health` and `/v1/health`). LU starts every engine with a key
+//! only `/health` and `/v1/health`). PNY starts every engine with a key
 //! (engine_key.rs, since 3.0.7). The chat forwarding put that key on its
 //! requests, the model listing did not, got a 401, and read it as "no models".
 //!
@@ -18,7 +18,7 @@
 //! installed and loads on the first request. That is the yardstick here:
 //!
 //!   * `/v1/models` lists every installed chat GGUF of the LU Engine (the same
-//!     scan the Models page shows) plus the loaded one, under `lu/<name>`.
+//!     scan the Models page shows) plus the loaded one, under `pny/<name>`.
 //!   * A chat or completion for a model that is not loaded loads it first.
 //!     The request waits for the load, like Ollama's first request. A load
 //!     that fails ends in one clear error (`model_load_failed`), never in a
@@ -34,7 +34,7 @@ use std::time::Duration;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EngineModell {
     /// The file name without `.gguf` (first part of a split set: the base).
-    /// The same name the Models page shows; the API offers it as `lu/<name>`.
+    /// The same name the Models page shows; the API offers it as `pny/<name>`.
     pub name: String,
     pub path: String,
 }
@@ -82,16 +82,16 @@ pub fn engine_katalog(installiert: &[EngineModell], geladen: Option<&str>) -> Ve
 }
 
 /// 3.0.8 offered the loaded model under the id llama-server gives it: the full
-/// path (`lu//Users/x/.../Qwen.gguf`). A client that saved that id keeps
-/// working: a path after `lu/` is read as the model it names.
+/// path (`pny//Users/x/.../Qwen.gguf`). A client that saved that id keeps
+/// working: a path after `pny/` is read as the model it names.
 pub fn alte_engine_id_lesen(requested: &str) -> Option<String> {
-    let rest = requested.trim().strip_prefix("lu/")?;
+    let rest = requested.trim().strip_prefix("pny/")?;
     let sieht_aus_wie_pfad = rest.contains('/') || rest.contains('\\') || rest.to_ascii_lowercase().ends_with(".gguf");
     if !sieht_aus_wie_pfad {
         return None;
     }
     let name = name_aus_pfad(rest);
-    (!name.is_empty()).then(|| format!("lu/{}", name))
+    (!name.is_empty()).then(|| format!("pny/{}", name))
 }
 
 /// Why a model could not be made ready.
@@ -107,15 +107,15 @@ impl LadeFehler {
     pub fn message(&self) -> String {
         match self {
             LadeFehler::Belegt { name, sekunden } => format!(
-                "The LU Engine is still answering with another model, so 'lu/{}' could not be loaded within {} s. Send the request again when that answer is done.",
+                "The LU Engine is still answering with another model, so 'pny/{}' could not be loaded within {} s. Send the request again when that answer is done.",
                 name, sekunden
             ),
             LadeFehler::Start { name, grund } => {
                 let grund = grund.trim().trim_end_matches('.');
                 // Many engine errors already say where to go (measured: "not a
                 // GGUF at all. Open Models, Get new …"); the hint once is enough.
-                let hinweis = if grund.contains("Models") { "" } else { " Open LU → Models to load it by hand and see the details." };
-                format!("The LU Engine could not load 'lu/{}': {}.{}", name, grund, hinweis)
+                let hinweis = if grund.contains("Models") { "" } else { " Open PNY → Models to load it by hand and see the details." };
+                format!("The LU Engine could not load 'pny/{}': {}.{}", name, grund, hinweis)
             }
         }
     }
@@ -146,7 +146,7 @@ enum Zustand {
 }
 
 async fn zustand(http: &reqwest::Client, port: u16) -> Zustand {
-    // `/health` answers without a key in every llama.cpp LU ships.
+    // `/health` answers without a key in every llama.cpp PNY ships.
     match http
         .get(format!("http://127.0.0.1:{}/health", port))
         .timeout(Duration::from_secs(3))
@@ -311,9 +311,9 @@ mod tests {
 
     #[test]
     fn eine_alte_id_mit_pfad_findet_ihr_modell() {
-        assert_eq!(alte_engine_id_lesen("lu//Users/x/models/Qwen2.5-0.5B-Instruct-Q8_0.gguf").as_deref(), Some("lu/Qwen2.5-0.5B-Instruct-Q8_0"));
-        assert_eq!(alte_engine_id_lesen("lu/C:\\AI\\m\\a.gguf").as_deref(), Some("lu/a"));
-        assert_eq!(alte_engine_id_lesen("lu/qwen3-8b"), None);
+        assert_eq!(alte_engine_id_lesen("pny//Users/x/models/Qwen2.5-0.5B-Instruct-Q8_0.gguf").as_deref(), Some("pny/Qwen2.5-0.5B-Instruct-Q8_0"));
+        assert_eq!(alte_engine_id_lesen("pny/C:\\AI\\m\\a.gguf").as_deref(), Some("pny/a"));
+        assert_eq!(alte_engine_id_lesen("pny/qwen3-8b"), None);
         assert_eq!(alte_engine_id_lesen("ollama/huihui_ai/qwen3:4b"), None);
     }
 
@@ -321,7 +321,7 @@ mod tests {
     fn die_fehler_sagen_was_zu_tun_ist() {
         let e = LadeFehler::Start { name: "q".into(), grund: "Model file not found: /x.".into() };
         assert_eq!(e.code(), "model_load_failed");
-        assert!(e.message().contains("'lu/q'") && e.message().contains("Model file not found: /x") && e.message().contains("Models"));
+        assert!(e.message().contains("'pny/q'") && e.message().contains("Model file not found: /x") && e.message().contains("Models"));
         // The engine's own words already name Models: no second hint.
         let e = LadeFehler::Start { name: "k".into(), grund: "not a GGUF at all. Open Models, Get new and download it again.".into() };
         assert_eq!(e.message().matches("Models").count(), 1, "{}", e.message());

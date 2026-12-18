@@ -6,7 +6,7 @@
 //
 // Inside the app the navigator is only the second source. The Rust side
 // knows what it was compiled for and says so before the page runs
-// (src-tauri/src/host_kind.rs sets `window.__LU_HOST__`). Where that answer
+// (src-tauri/src/host_kind.rs sets `window.__PNY_HOST__`). Where that answer
 // exists it decides alone: a Mac is a Mac whatever its webview reports about
 // touch points, and can never be taken for an iPad. The navigator is read
 // only where nobody said anything, which is a browser.
@@ -16,7 +16,7 @@ export type NativeHost = "macos" | "windows" | "linux" | "android" | "ios";
 
 /** The property host_kind.rs sets on `window`. A Rust test holds the two
  *  names together. */
-export const NATIVE_HOST_KEY = "__LU_HOST__";
+export const NATIVE_HOST_KEY = "__PNY_HOST__";
 
 const NATIVE_HOSTS: readonly NativeHost[] = ["macos", "windows", "linux", "android", "ios"];
 

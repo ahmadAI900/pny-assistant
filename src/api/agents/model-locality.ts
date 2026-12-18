@@ -1,7 +1,7 @@
 /**
  * Local vs. cloud classification for the Architect picker.
  *
- * LU's promise is "local + uncensored + private". Letting users wire a
+ * PNY's promise is "local + uncensored + private". Letting users wire a
  * third-party cloud (Anthropic / OpenAI / OpenRouter / …) as the
  * Architect quietly breaks that — every planning step leaves the
  * machine. The UI now defaults to LOCAL-only and shows a deliberate

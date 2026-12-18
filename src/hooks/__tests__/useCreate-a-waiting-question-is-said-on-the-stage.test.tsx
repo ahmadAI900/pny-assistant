@@ -27,7 +27,7 @@ vi.mock('../../api/comfyui', async (orig) => ({
   submitWorkflow: vi.fn(async () => { throw new Error('stop here') }),
 }))
 vi.mock('../../api/comfyui-ws', () => ({
-  CLIENT_ID: 'lu-test',
+  CLIENT_ID: 'pny-test',
   comfyWS: { connect: vi.fn(async () => { throw new Error('no socket') }), mark: () => 0, onPreview: () => () => {} },
 }))
 vi.mock('../../api/vram-handoff', async (orig) => ({

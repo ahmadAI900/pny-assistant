@@ -39,26 +39,26 @@ describe('the shipped default: a cloud model is not special', () => {
   })
 
   it('THE DECISION: permission level auto runs shell on a cloud model unattended', () => {
-    expect(needsApproval('auto', 'shell_execute', 'lu-cloud', OPT_IN_DEFAULT)).toBe(false)
-    expect(needsApproval('auto', 'code_execute', 'lu-cloud', OPT_IN_DEFAULT)).toBe(false)
-    expect(needsApproval('auto', 'shell_execute_background', 'lu-cloud', OPT_IN_DEFAULT)).toBe(false)
+    expect(needsApproval('auto', 'shell_execute', 'pny-cloud', OPT_IN_DEFAULT)).toBe(false)
+    expect(needsApproval('auto', 'code_execute', 'pny-cloud', OPT_IN_DEFAULT)).toBe(false)
+    expect(needsApproval('auto', 'shell_execute_background', 'pny-cloud', OPT_IN_DEFAULT)).toBe(false)
   })
 
   it('a cloud model and a local model are gated identically', () => {
-    for (const providerId of ['lu-cloud', 'ollama', 'openai']) {
+    for (const providerId of ['pny-cloud', 'ollama', 'openai']) {
       expect(needsApproval('auto', 'shell_execute', providerId, OPT_IN_DEFAULT)).toBe(false)
     }
   })
 
   it('NEGATIVE CONTROL: the permission level itself still gates, it was never loosened', () => {
-    expect(needsApproval('ask', 'shell_execute', 'lu-cloud', OPT_IN_DEFAULT)).toBe(true)
+    expect(needsApproval('ask', 'shell_execute', 'pny-cloud', OPT_IN_DEFAULT)).toBe(true)
     expect(needsApproval('ask', 'shell_execute', 'ollama', OPT_IN_DEFAULT)).toBe(true)
   })
 })
 
 describe('the opt-in, for the user who wants the cloud confirm back', () => {
   it('an opted-in user is asked again on a cloud model, even at level auto', () => {
-    expect(needsApproval('auto', 'shell_execute', 'lu-cloud', true)).toBe(true)
+    expect(needsApproval('auto', 'shell_execute', 'pny-cloud', true)).toBe(true)
   })
 
   it('opting in does not touch local providers', () => {
@@ -67,11 +67,11 @@ describe('the opt-in, for the user who wants the cloud confirm back', () => {
   })
 
   it('only the arbitrary-exec tools are gated, never the jailed file tools', () => {
-    expect(cloudArm('shell_execute', 'lu-cloud', true)).toBe(true)
-    expect(cloudArm('code_execute', 'lu-cloud', true)).toBe(true)
-    expect(cloudArm('shell_execute_background', 'lu-cloud', true)).toBe(true)
-    expect(cloudArm('file_write', 'lu-cloud', true)).toBe(false)
-    expect(cloudArm('web_fetch', 'lu-cloud', true)).toBe(false)
+    expect(cloudArm('shell_execute', 'pny-cloud', true)).toBe(true)
+    expect(cloudArm('code_execute', 'pny-cloud', true)).toBe(true)
+    expect(cloudArm('shell_execute_background', 'pny-cloud', true)).toBe(true)
+    expect(cloudArm('file_write', 'pny-cloud', true)).toBe(false)
+    expect(cloudArm('web_fetch', 'pny-cloud', true)).toBe(false)
   })
 })
 

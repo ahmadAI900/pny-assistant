@@ -7,7 +7,7 @@ import { activeConversationAtStart, latestConversationOfMode } from '../conversa
 // even with a run in flight.
 
 const convs = [
-  { id: 'chat-old', mode: 'lu' as const, updatedAt: 1 },
+  { id: 'chat-old', mode: 'pny' as const, updatedAt: 1 },
   { id: 'legacy', updatedAt: 2 },
   { id: 'code-old', mode: 'codex' as const, updatedAt: 3 },
   { id: 'code-new', mode: 'codex' as const, updatedAt: 5 },
@@ -40,9 +40,9 @@ describe('latestConversationOfMode', () => {
     expect(latestConversationOfMode(convs, 'codex')).toBe('code-new')
   })
   it('counts a conversation without a mode as a chat', () => {
-    expect(latestConversationOfMode(convs, 'lu')).toBe('legacy')
+    expect(latestConversationOfMode(convs, 'pny')).toBe('legacy')
   })
   it('is null when there is none', () => {
-    expect(latestConversationOfMode([{ id: 'a', mode: 'lu', updatedAt: 1 }], 'codex')).toBeNull()
+    expect(latestConversationOfMode([{ id: 'a', mode: 'pny', updatedAt: 1 }], 'codex')).toBeNull()
   })
 })

@@ -60,12 +60,12 @@ export interface WorkflowTemplate {
 }
 
 export interface WorkflowProvenance {
-  source: 'lu' | 'comfy-template' | 'civitai' | 'github' | 'user-link' | 'user-file'
+  source: 'pny' | 'comfy-template' | 'civitai' | 'github' | 'user-link' | 'user-file'
   url?: string
   /** SHA-256 of the workflow JSON as it was read. */
   sha256: string
   checkedAt: number
   light: 'green' | 'yellow' | 'red'
-  /** The check's findings, LU's own sentences. */
+  /** The check's findings, PNY's own sentences. */
   findings: string[]
 }

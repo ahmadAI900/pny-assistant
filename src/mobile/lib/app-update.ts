@@ -58,7 +58,7 @@ export function readRelease(raw: unknown): AppUpdate | null {
   const parsed = parseVersion(r.tag)
   if (!parsed) return null
   const version = parsed.join('.')
-  const name = `LU-${version}-Android.apk`
+  const name = `PNY-${version}-Android.apk`
   const tail = `/releases/download/v${version}/${name}`
   const asset = r.assets.find((a: { name?: unknown; url?: unknown }) => a?.name === name && isOfficialUrl(a?.url, tail)) as { digest?: unknown; url: string } | undefined
   if (!asset) return null
@@ -89,7 +89,7 @@ export const useAppUpdate = create<UpdateState>()(
   persist(
     (set) => ({ checkedAt: 0, latest: null, announced: null, set: (next) => set(next) }),
     {
-      name: 'lu-mobile-app-update',
+      name: 'pny-mobile-app-update',
       storage: safeJSONStorage(),
       partialize: (s) => ({ checkedAt: s.checkedAt, latest: s.latest, announced: s.announced }),
     },

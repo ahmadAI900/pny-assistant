@@ -76,7 +76,7 @@ export const useWorkspaceAskStore = create<AskState>()(
           return { asks: next }
         }),
     }),
-    { name: 'locally-uncensored-workspace-ask', storage: safeJSONStorage() },
+    { name: 'pny-assistant-workspace-ask', storage: safeJSONStorage() },
   ),
 )
 

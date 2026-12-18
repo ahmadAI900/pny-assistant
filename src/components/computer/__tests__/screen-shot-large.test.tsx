@@ -30,6 +30,6 @@ describe('a screenshot opened large', () => {
     expect(dialog.querySelector('img')?.getAttribute('src')).toBe('blob:shot')
     // Not inside the message, and so not inside the chat column.
     expect(container.contains(dialog)).toBe(false)
-    expect(dialog.closest('[data-lu-dialog]')?.parentElement).toBe(document.body)
+    expect(dialog.closest('[data-pny-dialog]')?.parentElement).toBe(document.body)
   })
 })

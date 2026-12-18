@@ -272,8 +272,8 @@ const eigenes = (role: 'image' | 'animate', model: string, kind: 'image' | 'vide
 const aufklappen = (name: string) => { const k = screen.getByLabelText(name); fireEvent.click(k); return k }
 // Nur der Name zaehlt: Marken (Best, Open weights) und Preis stehen daneben.
 const nameVon = (b: HTMLElement) => (b.querySelector('.truncate')?.textContent ?? b.textContent ?? '').trim()
-const eintraege = (name: string) => { aufklappen(name); const liste = screen.getAllByRole('option').filter((b) => b.closest('.lu-elevated')); const namen = liste.map((b) => nameVon(b)); fireEvent.click(screen.getByLabelText(name)); return namen }
-const waehlen = (name: string, text: string) => { aufklappen(name); const treffer = screen.getAllByRole('option').find((b) => b.closest('.lu-elevated') && nameVon(b) === text); if (!treffer) throw new Error(`Eintrag nicht gefunden: ${text}`); fireEvent.click(treffer) }
+const eintraege = (name: string) => { aufklappen(name); const liste = screen.getAllByRole('option').filter((b) => b.closest('.pny-elevated')); const namen = liste.map((b) => nameVon(b)); fireEvent.click(screen.getByLabelText(name)); return namen }
+const waehlen = (name: string, text: string) => { aufklappen(name); const treffer = screen.getAllByRole('option').find((b) => b.closest('.pny-elevated') && nameVon(b) === text); if (!treffer) throw new Error(`Eintrag nicht gefunden: ${text}`); fireEvent.click(treffer) }
 
 it('ein Preset mit Freigabe bietet nur die offenen Modelle an', async () => {
   // Ein gefilterter Endpunkt verweigert einen Horror- oder Spicy-Lauf und

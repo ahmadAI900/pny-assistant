@@ -2,7 +2,7 @@
  * Smoke tests for chatStore — the central conversation state manager.
  *
  * Tests all critical store operations that underpin Chat, Codex, Agent, and Remote:
- * - createConversation (all modes: lu, codex, remote)
+ * - createConversation (all modes: pny, codex, remote)
  * - addMessage / updateMessageContent / updateMessageThinking
  * - insertMessageBefore (Codex continue capability)
  * - deleteConversation / renameConversation
@@ -32,11 +32,11 @@ beforeEach(() => {
 
 describe('chatStore — conversation CRUD', () => {
   it('creates a conversation and sets it active', () => {
-    const id = useChatStore.getState().createConversation('gemma4:12b', '', 'lu')
+    const id = useChatStore.getState().createConversation('gemma4:12b', '', 'pny')
     const state = useChatStore.getState()
     expect(state.activeConversationId).toBe(id)
     expect(state.conversations).toHaveLength(1)
-    expect(state.conversations[0].mode).toBe('lu')
+    expect(state.conversations[0].mode).toBe('pny')
     expect(state.conversations[0].title).toBe('New Chat')
   })
 
@@ -59,7 +59,7 @@ describe('chatStore — conversation CRUD', () => {
   })
 
   it('deletes a conversation', () => {
-    const id = useChatStore.getState().createConversation('gemma4', '', 'lu')
+    const id = useChatStore.getState().createConversation('gemma4', '', 'pny')
     expect(useChatStore.getState().conversations).toHaveLength(1)
     useChatStore.getState().deleteConversation(id)
     expect(useChatStore.getState().conversations).toHaveLength(0)
@@ -80,20 +80,20 @@ describe('chatStore — conversation CRUD', () => {
   it('does NOT stop Remote when a different (non-dispatched) chat is deleted', () => {
     const undispatch = vi.fn()
     const dispatched = useChatStore.getState().createConversation('gemma4', '', 'remote')
-    const other = useChatStore.getState().createConversation('gemma4', '', 'lu')
+    const other = useChatStore.getState().createConversation('gemma4', '', 'pny')
     useRemoteStore.setState({ dispatchedConversationId: dispatched, undispatch })
     useChatStore.getState().deleteConversation(other)
     expect(undispatch).not.toHaveBeenCalled()
   })
 
   it('renames a conversation', () => {
-    const id = useChatStore.getState().createConversation('gemma4', '', 'lu')
+    const id = useChatStore.getState().createConversation('gemma4', '', 'pny')
     useChatStore.getState().renameConversation(id, 'My Great Chat')
     expect(useChatStore.getState().conversations[0].title).toBe('My Great Chat')
   })
 
   it('auto-renames "New Chat" on first user message', () => {
-    const id = useChatStore.getState().createConversation('gemma4', '', 'lu')
+    const id = useChatStore.getState().createConversation('gemma4', '', 'pny')
     useChatStore.getState().addMessage(id, msg({ content: 'Tell me about quantum physics and how it works' }))
     expect(useChatStore.getState().conversations[0].title).toBe('Tell me about quantum physics and how it works')
   })
@@ -123,7 +123,7 @@ describe('chatStore — conversation CRUD', () => {
 
 describe('chatStore — message operations', () => {
   it('adds a message to a conversation', () => {
-    const id = useChatStore.getState().createConversation('gemma4', '', 'lu')
+    const id = useChatStore.getState().createConversation('gemma4', '', 'pny')
     const m = msg()
     useChatStore.getState().addMessage(id, m)
     const conv = useChatStore.getState().conversations[0]
@@ -132,7 +132,7 @@ describe('chatStore — message operations', () => {
   })
 
   it('updates message content', () => {
-    const id = useChatStore.getState().createConversation('gemma4', '', 'lu')
+    const id = useChatStore.getState().createConversation('gemma4', '', 'pny')
     const m = msg({ role: 'assistant', content: '' })
     useChatStore.getState().addMessage(id, m)
     useChatStore.getState().updateMessageContent(id, m.id, 'Updated content')
@@ -140,7 +140,7 @@ describe('chatStore — message operations', () => {
   })
 
   it('updates message thinking', () => {
-    const id = useChatStore.getState().createConversation('gemma4', '', 'lu')
+    const id = useChatStore.getState().createConversation('gemma4', '', 'pny')
     const m = msg({ role: 'assistant', content: 'answer' })
     useChatStore.getState().addMessage(id, m)
     useChatStore.getState().updateMessageThinking(id, m.id, 'Let me think...')
@@ -148,7 +148,7 @@ describe('chatStore — message operations', () => {
   })
 
   it('deletes messages after a given message (edit/regenerate)', () => {
-    const id = useChatStore.getState().createConversation('gemma4', '', 'lu')
+    const id = useChatStore.getState().createConversation('gemma4', '', 'pny')
     const m1 = msg({ content: 'first' })
     const m2 = msg({ role: 'assistant', content: 'reply1' })
     const m3 = msg({ content: 'second' })
@@ -251,8 +251,8 @@ describe('chatStore — hidden message filtering (UI must skip these)', () => {
 
 describe('chatStore — search', () => {
   it('searches conversations by message content', () => {
-    const id1 = useChatStore.getState().createConversation('gemma4', '', 'lu')
-    const id2 = useChatStore.getState().createConversation('gemma4', '', 'lu')
+    const id1 = useChatStore.getState().createConversation('gemma4', '', 'pny')
+    const id2 = useChatStore.getState().createConversation('gemma4', '', 'pny')
     useChatStore.getState().addMessage(id1, msg({ content: 'quantum physics explanation' }))
     useChatStore.getState().addMessage(id2, msg({ content: 'cooking recipe for pasta' }))
 

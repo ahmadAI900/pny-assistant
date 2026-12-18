@@ -47,12 +47,12 @@ export { settledOrTimedOut } from './durability'
 
 type DownloadStatus = 'idle' | 'downloading' | 'downloaded' | 'installing' | 'error'
 
-// ── How this copy of LU was installed ─────────────────────────
+// ── How this copy of PNY was installed ─────────────────────────
 //
 // The updater plugin decides between AppImage, deb and rpm by reading a string
 // the bundler patched into the binary, not by looking at the machine
 // (tauri-utils platform.rs:349). A repackaged install therefore lies to it. The AUR package
-// locally-uncensored-bin unpacks our .deb into /usr, so on Arch the updater
+// pny-assistant-bin unpacks our .deb into /usr, so on Arch the updater
 // downloads a Debian package and runs `pkexec dpkg -i` on a box with no dpkg:
 // polkit asks for the password, the command fails afterwards, and the user is
 // left thinking their password was wrong. That is the customer report this
@@ -60,7 +60,7 @@ type DownloadStatus = 'idle' | 'downloading' | 'downloaded' | 'installing' | 'er
 //
 // The Rust command asks the package managers that are installed who owns the
 // running file. Where the answer means the plugin cannot deliver, the same
-// Download and Restart buttons run LU's own install instead: it fetches the
+// Download and Restart buttons run PNY's own install instead: it fetches the
 // AppImage, checks its signature, puts it in the user's own data folder with a
 // start menu entry and starts it. Nothing to read, nothing to do by hand, and
 // from the next update on the plugin's ordinary in place swap works.
@@ -92,7 +92,7 @@ export function parseInstallMethod(raw: unknown): InstallMethod | null {
   }
 }
 
-/** Whether the update runs through LU's own install instead of the plugin.
+/** Whether the update runs through PNY's own install instead of the plugin.
  *
  *  The mirror of self_migrate::migrates_itself, plus the one question the Rust
  *  side leaves to its caller: off Linux there is nothing to migrate to. A
@@ -116,7 +116,7 @@ export function installsItself(method: InstallMethod | null): boolean {
   }
 }
 
-/** What the backend says while it is installing LU itself. The download half
+/** What the backend says while it is installing PNY itself. The download half
  *  fills the same progress bar the plugin does; the short steps after it get a
  *  word instead of a percentage, because they have no length to show. */
 const MIGRATION_NOTE: Record<string, string> = {
@@ -156,7 +156,7 @@ interface UpdateState {
   downloadedBytes: number
   totalBytes: number
   errorMessage: string | null
-  /** The step LU is on while it installs itself, for the line that otherwise
+  /** The step PNY is on while it installs itself, for the line that otherwise
    *  shows a percentage. Null on the plugin's own lane, which has nothing but
    *  a download to report. */
   progressNote: string | null
@@ -182,7 +182,7 @@ interface UpdateState {
 
 // ── Config ────────────────────────────────────────────────────
 
-const GITHUB_REPO = 'purpledoubled/locally-uncensored'
+const GITHUB_REPO = 'purpledoubled/pny-assistant'
 const CHECK_INTERVAL = 6 * 60 * 60 * 1000 // 6 hours
 const INITIAL_DELAY = 5_000
 /** Eigener, kurzer Deckel fuer die Pruefung beim Programmstart. Der
@@ -202,7 +202,7 @@ const STARTUP_STALE = 15 * 60 * 1000 // 15 minutes
 
 let _pendingUpdate: Update | null = null
 
-/** The version LU downloaded for its own install, and the sign that the
+/** The version PNY downloaded for its own install, and the sign that the
  *  staged AppImage from `self_migrate_stage` is still lying next to the app.
  *  Module level for the same reason `_pendingUpdate` is: it does not survive
  *  the process, and a rehydrated 'downloaded' would offer a Restart with
@@ -215,7 +215,7 @@ let _stagedSelfInstall: string | null = null
 let _methodProbe: Promise<InstallMethod | null> | null = null
 
 /** Test seam: forget everything that only lives in this process, which is the
- *  cached probe and the AppImage staged for LU's own install. */
+ *  cached probe and the AppImage staged for PNY's own install. */
 export function resetUpdateSession() {
   _methodProbe = null
   _stagedSelfInstall = null
@@ -409,7 +409,7 @@ export const useUpdateStore = create<UpdateState>()(
       },
 
       downloadUpdate: async () => {
-        // Where the plugin cannot deliver, LU fetches its own AppImage
+        // Where the plugin cannot deliver, PNY fetches its own AppImage
         // instead. Same button, same progress bar, and nothing on screen says
         // which of the two lanes ran.
         if (installsItself(await get().refreshInstallMethod())) {
@@ -559,8 +559,8 @@ export const useUpdateStore = create<UpdateState>()(
             // exit. The button says "Restart Now", so the app closed and the
             // user was left to find the icon again (GitHub discussion 150).
             // Windows: the plugin ends this process itself, past the quit
-            // path, so the agent sandbox ends its commands and opens LU's
-            // saved keys here, for an older LU after a downgrade too. The new
+            // path, so the agent sandbox ends its commands and opens PNY's
+            // saved keys here, for an older PNY after a downgrade too. The new
             // version seals them again when it starts with the sandbox on.
             await backendCall('agent_sandbox_before_update').catch(() => {})
             try {
@@ -613,7 +613,7 @@ export const useUpdateStore = create<UpdateState>()(
       },
     }),
     {
-      name: 'lu-update-checker-v2',
+      name: 'pny-update-checker-v2',
       storage: safeJSONStorage(),
       // downloadStatus is deliberately NOT persisted: the Update handle lives
       // in module-level `_pendingUpdate`, which dies with the process — a
@@ -662,7 +662,7 @@ export const useUpdateStore = create<UpdateState>()(
 /** One patch of update state, the shape zustand's `set` takes. */
 type Patch = (partial: Partial<UpdateState>) => void
 
-/** Follow the backend while it installs LU itself.
+/** Follow the backend while it installs PNY itself.
  *
  *  The plugin reports its download through a callback; this one reports the
  *  same thing through an event, because the work happens in Rust. Everything
@@ -695,7 +695,7 @@ async function followMigration(set: Patch): Promise<() => void> {
   }
 }
 
-/** Fetch and check the AppImage LU will install into the home folder.
+/** Fetch and check the AppImage PNY will install into the home folder.
  *
  *  Stops at the checked file: installing it restarts the app, and nothing
  *  restarts the app without a click, auto-download or not. */

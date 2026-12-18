@@ -1,7 +1,7 @@
 /**
- * GH #235 follow-up (LU-Admin, 15.11.2026): "Unload all models" in the model
+ * GH #235 follow-up (PNY-Admin, 15.11.2026): "Unload all models" in the model
  * picker unloaded Ollama only, said "Ollama did not answer" for any failure,
- * and was missing when only the LU Engine ran. It now frees Ollama, the LU
+ * and was missing when only the LU Engine ran. It now frees Ollama, the PNY
  * Engine, LM Studio and ComfyUI's memory, and names each engine that did not go.
  *
  * Run: npx vitest run src/lib/__tests__/unload-all-frees-every-engine-235.test.ts
@@ -100,7 +100,7 @@ describe('Unload all models frees every engine', () => {
 describe('the button', () => {
   const src = readFileSync(resolve(__dirname, '../../components/models/ModelSelector.tsx'), 'utf8')
   it('is there for every local engine, also the LU Engine alone', () => {
-    expect(src).toMatch(/const showUnloadAll = hasOllamaModels \|\| hasLmStudioRows \|\| luEngineHoldsChat \|\| !!luLoadedPath\n/)
+    expect(src).toMatch(/const showUnloadAll = hasOllamaModels \|\| hasLmStudioRows \|\| pnyEngineHoldsChat \|\| !!pnyLoadedPath\n/)
     expect(src).toMatch(/\{showUnloadAll && \(/)
     expect(src).not.toContain("'Could not unload the models. Ollama did not answer.'")
   })

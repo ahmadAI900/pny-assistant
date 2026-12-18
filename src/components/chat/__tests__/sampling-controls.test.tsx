@@ -92,7 +92,7 @@ describe('SamplingControls', () => {
 
   /**
    * R5-13. Top K moved nothing on the paid default path: the OpenAI-compatible
-   * body has no field for it and `openai-provider.ts` never reads it, so on LU
+   * body has no field for it and `openai-provider.ts` never reads it, so on PNY
    * Cloud and on this app's own engine the slider was a dead control. It also
    * carried a second scale, 0..200 here against 1..100 on the settings page.
    * It belongs on the settings page, where Ollama and Anthropic read it.

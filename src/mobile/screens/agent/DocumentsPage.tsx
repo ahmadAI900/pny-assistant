@@ -7,8 +7,8 @@
  * happen on this phone (hooks/useRAG).
  *
  * A reading the phone interrupted stands in the store ("Index paused"), so
- * its row is still there after the page was left or LU was restarted. While
- * LU lives it continues with one tap. After a restart the file has to be
+ * its row is still there after the page was left or PNY was restarted. While
+ * PNY lives it continues with one tap. After a restart the file has to be
  * picked again, and the row says so.
  *
  * A reading that failed stands in the store too ("Failed", with the reason and
@@ -40,7 +40,7 @@ import { useActiveModelIsLocal } from './parts/model-state'
 import { documentKind, failedOnly, failedRowText, holdAtPick, isAbort, passagesOf, pausedOnly, runningName, sameDocument, type FailedFile } from './parts/documents-logic'
 import { slotTurnText, useDocumentJob, useSlotTurn } from './parts/slot-turn'
 
-/** The document model is 80 MB: every phone that runs LU carries it, so no verdict stands in its way. */
+/** The document model is 80 MB: every phone that runs PNY carries it, so no verdict stands in its way. */
 const DOCUMENT_MODEL_FITS: FitView = { level: 'fits', needBytes: 0, usableBytes: 0, contextLength: 0, maxContext: 0, short: '', long: '' }
 
 const S = T.documents

@@ -23,8 +23,8 @@ describe('shouldWatchComfyIdle', () => {
 
   // The box, 04.10.2026: during the Cutout setup the line "ComfyUI stopped.
   // It will restart with your next render." stood right above "Waiting for
-  // ComfyUI to come back". LU was restarting it itself.
-  it('does not watch while LU itself restarts ComfyUI', () => {
+  // ComfyUI to come back". PNY was restarting it itself.
+  it('does not watch while PNY itself restarts ComfyUI', () => {
     expect(shouldWatchComfyIdle(true, false, false, true)).toBe(false)
   })
 
@@ -68,7 +68,7 @@ describe('comfyIdleNotice', () => {
     expect(comfyIdleNotice({ ...MANAGED_DOWN, starting: true })).toBe(IDLE_STARTING)
   })
 
-  it('never promises a restart LU cannot deliver', () => {
+  it('never promises a restart PNY cannot deliver', () => {
     expect(comfyIdleNotice(REMOTE_DOWN)).toBe(IDLE_STOPPED_REMOTE)
     expect(comfyIdleNotice(REMOTE_DOWN)).not.toMatch(/next render/)
     expect(comfyIdleNotice(CARCASS_DOWN)).toBe(IDLE_STOPPED_UNUSABLE)
@@ -90,16 +90,16 @@ describe('the Create tab actually watches and shows it', () => {
   )
 
   it('polls comfyui_status only while idle, and renders the line', () => {
-    expect(src).toMatch(/shouldWatchComfyIdle\(backend === 'local', isMacOS\(\), isGenerating, luIsRestartingComfy\)/)
+    expect(src).toMatch(/shouldWatchComfyIdle\(backend === 'local', isMacOS\(\), isGenerating, pnyIsRestartingComfy\)/)
     expect(src).toMatch(/backendCall<ComfyGuardStatus>\('comfyui_status'\)/)
     expect(src).toMatch(/setIdleNotice\(comfyIdleNotice\(st\)\)/)
     expect(src).toMatch(/\{idleNotice && \(/)
   })
 
-  it('counts a Create setup, a ComfyUI update and the CORS fix as LU restarting it, and looks again when they end', () => {
+  it('counts a Create setup, a ComfyUI update and the CORS fix as PNY restarting it, and looks again when they end', () => {
     expect(src).toMatch(/useSyncExternalStore\(subscribeInstallRuns, anyInstallRunning\)/)
-    expect(src).toMatch(/const luIsRestartingComfy = setupRunning \|\| comfyUpdating \|\| corsFixing/)
-    expect(src).toMatch(/\}, \[backend, isGenerating, luIsRestartingComfy\]\)/)
+    expect(src).toMatch(/const pnyIsRestartingComfy = setupRunning \|\| comfyUpdating \|\| corsFixing/)
+    expect(src).toMatch(/\}, \[backend, isGenerating, pnyIsRestartingComfy\]\)/)
   })
 
   it('starts nothing on its own from the idle watch', () => {

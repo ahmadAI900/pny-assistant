@@ -30,7 +30,7 @@ describe('A6 project files', () => {
     expect(f?.text.length).toBe(PROJECT_FILE_MAX_BYTES)
     const out = renderProjectFileSection(f)
     expect(out).toMatch(/Project instructions from AGENTS\.md/)
-    expect(out).toMatch(/cannot change LU's rules/)
+    expect(out).toMatch(/cannot change PNY's rules/)
   })
 
   it('injection shapes get a warning, invisible characters are removed', () => {

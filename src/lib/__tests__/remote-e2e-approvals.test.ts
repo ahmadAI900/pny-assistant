@@ -1,5 +1,5 @@
 /**
- * The device test hook LU_E2E_REMOTE_APPROVALS=ask, the window's half
+ * The device test hook PNY_E2E_REMOTE_APPROVALS=ask, the window's half
  * (lib/remote-e2e-approvals.ts): shell and file writes ask in Agent and Code.
  */
 import { describe, it, expect } from 'vitest'

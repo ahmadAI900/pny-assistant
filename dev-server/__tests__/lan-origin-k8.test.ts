@@ -21,7 +21,7 @@ import { createLocalApiGuard } from '../guard'
 import { lanOrigins } from '../index'
 import { anfrage } from './echte-anfrage'
 
-const csrf = { 'x-locally-uncensored': 'true' }
+const csrf = { 'x-pny-assistant': 'true' }
 const json = { 'Content-Type': 'application/json', ...csrf }
 const DURCHGEREICHT = 599
 

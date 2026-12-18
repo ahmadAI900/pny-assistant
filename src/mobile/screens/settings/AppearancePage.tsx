@@ -2,7 +2,7 @@
  * E4 Appearance. Route /settings/appearance, page, strand 5 (Account, cloud, settings).
  *
  * Theme, profile picture and whether Cloud features stay visible while the
- * app is on device. The text size is not a setting of LU: it follows the
+ * app is on device. The text size is not a setting of PNY: it follows the
  * phone, and the page says so.
  */
 import { useState } from 'react'

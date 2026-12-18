@@ -37,7 +37,7 @@ vi.mock('../../../lib/hardware', async (importOriginal) => ({
   getTotalRamGb: vi.fn(async () => 64),
 }))
 vi.mock('../CivitaiSearchPanel', () => ({ CivitaiSearchPanel: () => null }))
-vi.mock('../../chat/LuEngineSwitchBar', () => ({ LuEngineSwitchBar: () => null }))
+vi.mock('../../chat/PnyEngineSwitchBar', () => ({ PnyEngineSwitchBar: () => null }))
 
 // The disk of the test: which bundle files exist, and how big.
 const onDisk = vi.hoisted(() => new Map<string, number>())

@@ -268,7 +268,7 @@ fn recommended_ram_gb(c: &CatalogEntry) -> u32 {
 // (owner's decision, 08.10.2026). An official Wan has no content filter, and
 // is still an official model.
 //
-// "Experimental: not yet tested in LU." marks an entry that is backed by the
+// "Experimental: not yet tested in PNY." marks an entry that is backed by the
 // engine's source, the hub API and the safetensors headers, and has never
 // been run here.
 const CATALOG: &[CatalogEntry] = &[
@@ -321,7 +321,7 @@ const CATALOG: &[CatalogEntry] = &[
         size_gb: 19.6,
         min_ram_gb: 32,
         accepts_image: true,
-        description: "The 5B model in 8-bit, ready to run with no convert step and at half the download. 720p from text or from an image. Experimental: not yet tested in LU.",
+        description: "The 5B model in 8-bit, ready to run with no convert step and at half the download. 720p from text or from an image. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -336,7 +336,7 @@ const CATALOG: &[CatalogEntry] = &[
         default_frames: 49,
         default_width: 768,
         default_height: 512,
-        description: "The newest LTX generation in 4-bit, with its text encoder in the download. Its repository asks for a free Hugging Face token. Experimental: not yet tested in LU.",
+        description: "The newest LTX generation in 4-bit, with its text encoder in the download. Its repository asks for a free Hugging Face token. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -352,7 +352,7 @@ const CATALOG: &[CatalogEntry] = &[
         default_width: 768,
         default_height: 512,
         text_encoder_repo: LTX23_TEXT_ENCODER,
-        description: "LTX-2.3 in 8-bit, ready to run with no convert step. Closer to full quality than 4-bit, for Macs from 24 GB. Experimental: not yet tested in LU.",
+        description: "LTX-2.3 in 8-bit, ready to run with no convert step. Closer to full quality than 4-bit, for Macs from 24 GB. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -379,7 +379,7 @@ const CATALOG: &[CatalogEntry] = &[
         default_frames: 49,
         default_width: 768,
         default_height: 512,
-        description: "The newest LTX generation in 8-bit, with its text encoder in the download. Its repository asks for a free Hugging Face token. Experimental: not yet tested in LU.",
+        description: "The newest LTX generation in 8-bit, with its text encoder in the download. Its repository asks for a free Hugging Face token. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -395,7 +395,7 @@ const CATALOG: &[CatalogEntry] = &[
         default_width: 768,
         default_height: 512,
         text_encoder_repo: LTX23_TEXT_ENCODER,
-        description: "LTX-2.3 with nothing rounded away, ready to run with no convert step. Below 64 GB it is read from disk block by block, which is slower. Experimental: not yet tested in LU.",
+        description: "LTX-2.3 with nothing rounded away, ready to run with no convert step. Below 64 GB it is read from disk block by block, which is slower. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -412,7 +412,7 @@ const CATALOG: &[CatalogEntry] = &[
         default_height: 512,
         needs_convert: true,
         text_encoder_repo: LTX23_TEXT_ENCODER,
-        description: "The newest fast LTX-2.3 weights from the official release, converted once after the download. Half the download of LTX-2.3 Distilled. Experimental: not yet tested in LU.",
+        description: "The newest fast LTX-2.3 weights from the official release, converted once after the download. Half the download of LTX-2.3 Distilled. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -439,7 +439,7 @@ const CATALOG: &[CatalogEntry] = &[
         min_ram_gb: 48,
         needs_convert: true,
         quant_bits: 4,
-        description: "The 14B Wan, reduced to 4-bit during the one-time convert. Lighter to run and half the size on disk, with some loss in detail. Experimental: not yet tested in LU.",
+        description: "The 14B Wan, reduced to 4-bit during the one-time convert. Lighter to run and half the size on disk, with some loss in detail. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -480,7 +480,7 @@ const CATALOG: &[CatalogEntry] = &[
         default_width: 768,
         default_height: 512,
         accepts_image: true,
-        description: "The 19B LTX-2 at full quality, slower than its distilled form. Video with sound, from text or from an image. Experimental: not yet tested in LU.",
+        description: "The 19B LTX-2 at full quality, slower than its distilled form. Video with sound, from text or from an image. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -518,7 +518,7 @@ const CATALOG: &[CatalogEntry] = &[
         min_ram_gb: 96,
         needs_convert: true,
         requires_image: true,
-        description: "The Wan 2.2 flagship for image to video, with two expert models. It needs a start image and 96 GB or more. Experimental: not yet tested in LU.",
+        description: "The Wan 2.2 flagship for image to video, with two expert models. It needs a start image and 96 GB or more. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     // ── Unfiltered ────────────────────────────────────────────────────
@@ -535,7 +535,7 @@ const CATALOG: &[CatalogEntry] = &[
         default_height: 480,
         needs_convert: true,
         unfiltered: true,
-        description: "Wan 2.1 1.3B fine-tuned for adult content. 480p text to video, the smallest model on this side. Experimental: not yet tested in LU.",
+        description: "Wan 2.1 1.3B fine-tuned for adult content. 480p text to video, the smallest model on this side. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -552,7 +552,7 @@ const CATALOG: &[CatalogEntry] = &[
         default_height: 512,
         text_encoder_repo: LTX23_TEXT_ENCODER,
         unfiltered: true,
-        description: "Sulphur 2, an adult fine-tune of LTX-2.3, in 4-bit. Its makers name 32 GB as the least it was run on. Experimental: not yet tested in LU.",
+        description: "Sulphur 2, an adult fine-tune of LTX-2.3, in 4-bit. Its makers name 32 GB as the least it was run on. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -570,7 +570,7 @@ const CATALOG: &[CatalogEntry] = &[
         text_encoder_repo: LTX23_ABLITERATED_TEXT_ENCODER,
         shares_weights_with: "ltx-2.3-q4",
         unfiltered: true,
-        description: "LTX-2.3 in 4-bit read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Distilled 4-bit, so with that one installed only the encoder is fetched. Experimental: not yet tested in LU.",
+        description: "LTX-2.3 in 4-bit read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Distilled 4-bit, so with that one installed only the encoder is fetched. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -587,7 +587,7 @@ const CATALOG: &[CatalogEntry] = &[
         default_height: 512,
         text_encoder_repo: LTX23_TEXT_ENCODER,
         unfiltered: true,
-        description: "The 10Eros adult fine-tune of LTX-2.3 in 4-bit, ready to run with no convert step. Video with sound from text or from an image, for Macs from 16 GB. Experimental: not yet tested in LU.",
+        description: "The 10Eros adult fine-tune of LTX-2.3 in 4-bit, ready to run with no convert step. Video with sound from text or from an image, for Macs from 16 GB. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -604,7 +604,7 @@ const CATALOG: &[CatalogEntry] = &[
         default_height: 512,
         text_encoder_repo: LTX23_TEXT_ENCODER,
         unfiltered: true,
-        description: "10Eros v1.3 in 8-bit, ready to run with no convert step. Closer to full quality than 4-bit, for Macs from 24 GB. Experimental: not yet tested in LU.",
+        description: "10Eros v1.3 in 8-bit, ready to run with no convert step. Closer to full quality than 4-bit, for Macs from 24 GB. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -621,7 +621,7 @@ const CATALOG: &[CatalogEntry] = &[
         default_height: 512,
         text_encoder_repo: LTX23_TEXT_ENCODER,
         unfiltered: true,
-        description: "The newest 10Eros in 8-bit, ready to run with no convert step. Video with sound from text or from an image, for Macs from 24 GB. Experimental: not yet tested in LU.",
+        description: "The newest 10Eros in 8-bit, ready to run with no convert step. Video with sound from text or from an image, for Macs from 24 GB. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -639,7 +639,7 @@ const CATALOG: &[CatalogEntry] = &[
         text_encoder_repo: LTX23_ABLITERATED_TEXT_ENCODER,
         shares_weights_with: "ltx-2.3-q8",
         unfiltered: true,
-        description: "LTX-2.3 in 8-bit read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Distilled 8-bit, so with that one installed only the encoder is fetched. Experimental: not yet tested in LU.",
+        description: "LTX-2.3 in 8-bit read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Distilled 8-bit, so with that one installed only the encoder is fetched. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -654,7 +654,7 @@ const CATALOG: &[CatalogEntry] = &[
         needs_convert: true,
         quant_bits: 4,
         unfiltered: true,
-        description: "The adult fine-tune of Wan 2.1 14B, reduced to 4-bit during the one-time convert. Lighter to run, with some loss in detail. Experimental: not yet tested in LU.",
+        description: "The adult fine-tune of Wan 2.1 14B, reduced to 4-bit during the one-time convert. Lighter to run, with some loss in detail. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -668,7 +668,7 @@ const CATALOG: &[CatalogEntry] = &[
         min_ram_gb: 48,
         needs_convert: true,
         unfiltered: true,
-        description: "Wan 2.1 14B fine-tuned for adult content. 720p text to video, with a one-time convert step after the download. Experimental: not yet tested in LU.",
+        description: "Wan 2.1 14B fine-tuned for adult content. 720p text to video, with a one-time convert step after the download. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -686,7 +686,7 @@ const CATALOG: &[CatalogEntry] = &[
         needs_convert: true,
         text_encoder_repo: LTX23_TEXT_ENCODER,
         unfiltered: true,
-        description: "The most downloaded adult fine-tune of LTX-2.3. Text to video with sound, converted once after the download. Experimental: not yet tested in LU.",
+        description: "The most downloaded adult fine-tune of LTX-2.3. Text to video with sound, converted once after the download. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -705,7 +705,7 @@ const CATALOG: &[CatalogEntry] = &[
         text_encoder_repo: LTX23_ABLITERATED_TEXT_ENCODER,
         shares_weights_with: "ltx23-10eros",
         unfiltered: true,
-        description: "10Eros read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 10Eros v1.5, so with that one installed only the encoder is fetched. Experimental: not yet tested in LU.",
+        description: "10Eros read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 10Eros v1.5, so with that one installed only the encoder is fetched. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -723,7 +723,7 @@ const CATALOG: &[CatalogEntry] = &[
         needs_convert: true,
         text_encoder_repo: LTX23_TEXT_ENCODER,
         unfiltered: true,
-        description: "An adult fine-tune of LTX-2.3 Dev. Text to video with sound, converted once after the download. Experimental: not yet tested in LU.",
+        description: "An adult fine-tune of LTX-2.3 Dev. Text to video with sound, converted once after the download. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -740,7 +740,7 @@ const CATALOG: &[CatalogEntry] = &[
         text_encoder_repo: LTX23_ABLITERATED_TEXT_ENCODER,
         shares_weights_with: "ltx-2.3-dev",
         unfiltered: true,
-        description: "LTX-2.3 Dev read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Dev, so with that one installed only the encoder is fetched. Experimental: not yet tested in LU.",
+        description: "LTX-2.3 Dev read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Dev, so with that one installed only the encoder is fetched. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
     CatalogEntry {
@@ -757,7 +757,7 @@ const CATALOG: &[CatalogEntry] = &[
         text_encoder_repo: LTX23_ABLITERATED_TEXT_ENCODER,
         shares_weights_with: "ltx-2.3-distilled",
         unfiltered: true,
-        description: "The fast LTX-2.3 read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Distilled, so with that one installed only the encoder is fetched. Experimental: not yet tested in LU.",
+        description: "The fast LTX-2.3 read through an abliterated Gemma text encoder. It runs on the weights of LTX-2.3 Distilled, so with that one installed only the encoder is fetched. Experimental: not yet tested in PNY.",
         ..ENTRY
     },
 ];
@@ -966,9 +966,9 @@ fn text_encoder_present(dir: &std::path::Path) -> bool {
 /// they are complete. A download or a convert that was stopped leaves it
 /// behind, and that is how a half model is told from a whole one: a folder
 /// that merely has something in it proved nothing.
-const INSTALLING_MARKER: &str = ".lu-installing";
+const INSTALLING_MARKER: &str = ".pny-installing";
 /// Written when a convert ran to its end, before the source is removed.
-const CONVERTED_MARKER: &str = ".lu-converted";
+const CONVERTED_MARKER: &str = ".pny-converted";
 
 fn installing_marker(owner: &CatalogEntry) -> PathBuf {
     model_dir(owner.id).join(INSTALLING_MARKER)
@@ -1065,7 +1065,7 @@ fn talking_needs_more_memory(entry: &CatalogEntry, total_bytes: u64) -> Option<S
 /// Each then kept the encoder for the other, and neither could be removed.
 /// It lies in the encoder's folder, so it cannot outlive the encoder.
 fn encoder_claim(entry: &CatalogEntry) -> PathBuf {
-    text_encoder_dir(entry.text_encoder_repo).join(format!(".lu-used-by-{}", entry.id))
+    text_encoder_dir(entry.text_encoder_repo).join(format!(".pny-used-by-{}", entry.id))
 }
 
 /// Whether `entry` is a reason to keep its text encoder.
@@ -1215,7 +1215,7 @@ fn pick_base_python(
 fn locate_base_python(preferred: Option<String>, range: PythonRange) -> BasePick {
     let on_path = crate::os_paths::find_python().map(|p| p.to_string_lossy().to_string());
     let candidates = preferred.into_iter().chain(on_path).chain(crate::python::python_interpreters()).collect();
-    // What is found on the machine comes first. The Python LU downloaded for
+    // What is found on the machine comes first. The Python PNY downloaded for
     // itself, when the machine had none, is asked last.
     let all = order_base_candidates(candidates)
         .into_iter()
@@ -1224,7 +1224,7 @@ fn locate_base_python(preferred: Option<String>, range: PythonRange) -> BasePick
 }
 
 /// The interpreter a venv is built from: one found on this Mac, otherwise the
-/// one LU fetches into its own data folder. The download is a step of the
+/// one PNY fetches into its own data folder. The download is a step of the
 /// setup that asked, with its log lines, its progress and its cancel.
 pub(super) fn base_python_or_own(
     slot: &crate::install_state::InstallSlot,
@@ -2071,7 +2071,7 @@ fn hub_download_at(
     crate::commands::mlx::apply_hf_token(&mut cmd);
     // A gated repository (LTX-2.5) answers 401 or 403. That becomes the
     // sentence about the Hugging Face token, as for the image models.
-    // The weights first, through LU's own resumable fetcher (hub_prefetch).
+    // The weights first, through PNY's own resumable fetcher (hub_prefetch).
     let wanted: Vec<String> = files.iter().map(|f| f.to_string()).collect();
     crate::commands::hub_prefetch::prefetch_patterns(
         slot,
@@ -3529,7 +3529,7 @@ mod tests {
         assert_eq!(picked.as_deref(), Some("/opt/homebrew/bin/python3.14"));
         assert_eq!(passed_over, vec![("/opt/homebrew/bin/python3".to_string(), (3, 15))]);
 
-        // Only the 3.15 and the stub: nothing here, LU fetches its own.
+        // Only the 3.15 and the stub: nothing here, PNY fetches its own.
         let (picked, passed_over) = pick_base_python(names(&["/opt/homebrew/bin/python3", "/usr/bin/python3"]), version_of, TORCH_ENGINES_PYTHON);
         assert_eq!(picked, None);
         assert_eq!(passed_over.len(), 2);
@@ -3540,7 +3540,7 @@ mod tests {
         assert!(pick_base_python(pyenv.clone(), version_of, TORCH_ENGINES_PYTHON).0.is_some());
         assert!(pick_base_python(pyenv, version_of, VIDEO_ENGINES_PYTHON).0.is_none());
 
-        // The Python LU fetches for itself fits every engine.
+        // The Python PNY fetches for itself fits every engine.
         if let Some(own) = crate::private_python::version_here() {
             assert!(TORCH_ENGINES_PYTHON.fits(own) && VIDEO_ENGINES_PYTHON.fits(own), "{own:?}");
         }
@@ -4219,7 +4219,7 @@ mod tests {
         ];
         let ran_since = ["ltx-2.3-q4"];
         for c in CATALOG {
-            let marked = c.description.ends_with("Experimental: not yet tested in LU.");
+            let marked = c.description.ends_with("Experimental: not yet tested in PNY.");
             assert_eq!(marked, !first.contains(&c.id) && !ran_since.contains(&c.id), "{}", c.id);
             assert!(!c.description.contains('\u{2014}') && !c.description.contains('\u{2013}'), "{}", c.id);
         }
@@ -4495,7 +4495,7 @@ mod tests {
 
     #[test]
     fn a_text_encoder_folder_without_weights_is_not_an_encoder() {
-        let dir = std::env::temp_dir().join(format!("lu-encoder-{}", uuid::Uuid::new_v4().simple()));
+        let dir = std::env::temp_dir().join(format!("pny-encoder-{}", uuid::Uuid::new_v4().simple()));
         std::fs::create_dir_all(&dir).unwrap();
         assert!(!text_encoder_present(&dir), "an empty folder");
         std::fs::write(dir.join("config.json"), "{}").unwrap();

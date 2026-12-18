@@ -4,7 +4,7 @@
  * Discord #bug-reports, 2026-08-21. diagnosed it: "the system
  * instructions or tools are being injected in the wrong order, causing the
  * Jinja template engine to crash with System message must be at the
- * beginning". A user, who was hitting it: "the problem is only in LU",
+ * beginning". A user, who was hitting it: "the problem is only in PNY",
  * with the same model and the same prompts working in other frontends.
  *
  * The local engines (bundled llama-server, LM Studio, llama.cpp, Ollama)

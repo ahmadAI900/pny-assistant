@@ -16,9 +16,9 @@ const here = dirname(fileURLToPath(import.meta.url))
 const workflow = readFileSync(resolve(here, '../../../.github/workflows/windows-signpath.yml'), 'utf8')
 
 const ASSETS_306 = [
-  'LU_aarch64.app.tar.gz', 'LU_aarch64.app.tar.gz.sig', 'LU_3.0.6_aarch64.dmg',
-  'Locally.Uncensored_3.0.6_amd64.AppImage', 'Locally.Uncensored_3.0.6_amd64.AppImage.sig',
-  'Locally.Uncensored_3.0.6_x64-setup.exe', 'Locally.Uncensored_3.0.6_x64-setup.exe.sig', 'latest.json',
+  'PNY_aarch64.app.tar.gz', 'PNY_aarch64.app.tar.gz.sig', 'PNY_3.0.6_aarch64.dmg',
+  'PNY.Assistant_3.0.6_amd64.AppImage', 'PNY.Assistant_3.0.6_amd64.AppImage.sig',
+  'PNY.Assistant_3.0.6_x64-setup.exe', 'PNY.Assistant_3.0.6_x64-setup.exe.sig', 'latest.json',
 ]
 const entry = { signature: 's', url: 'u' }
 

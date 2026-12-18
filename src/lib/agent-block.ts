@@ -9,7 +9,7 @@
  * described by one `AgentBlock`, and the card and the model read the same
  * words: what the agent wanted, where, and why it was stopped.
  *
- * The block is made by LU's own gate code from the call's arguments and from
+ * The block is made by PNY's own gate code from the call's arguments and from
  * structured answers of Rust (the `sandboxBlocked` flag of a command), never
  * from the words in a tool's output. A file or a command that prints such a
  * sentence makes no block and no button (lib/agent-block-live.ts).
@@ -17,13 +17,13 @@
 
 /** Where the stop came from. */
 export type BlockSource =
-  /** LU's gate in front of a command or code (lib/shell-scope.ts). */
+  /** PNY's gate in front of a command or code (lib/shell-scope.ts). */
   | 'gate'
   /** The Rust file jail: "Path escapes the allowed workspace". */
   | 'jail'
   /** The system sandbox stopped a running command. No path is known. */
   | 'os'
-  /** Keys, tokens, passwords, browser data, LU's own data: closed in every mode. */
+  /** Keys, tokens, passwords, browser data, PNY's own data: closed in every mode. */
   | 'closed'
 
 export type BlockAction = 'read' | 'change' | 'list' | 'search' | 'run' | 'code'
@@ -81,7 +81,7 @@ function placeOf(b: AgentBlock): string {
 /** The line on the step card: what, where, why. The model reads it too. */
 export function blockLine(b: AgentBlock): string {
   if (b.source === 'closed') {
-    return `The agent wanted to ${VERB[b.action]} ${placeOf(b)}. That place holds ${b.holds ?? 'keys, tokens or passwords'}, and LU keeps it closed in every mode.`
+    return `The agent wanted to ${VERB[b.action]} ${placeOf(b)}. That place holds ${b.holds ?? 'keys, tokens or passwords'}, and PNY keeps it closed in every mode.`
   }
   if (b.source === 'os') {
     const what = b.action === 'code' ? 'this code' : 'this command'

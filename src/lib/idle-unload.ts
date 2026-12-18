@@ -1,7 +1,7 @@
 // GH #235: one setting unloads a chat model nobody uses, on every local
 // backend. The LU Engine's watch lives in Rust (engine-idle-unload.ts); Ollama
-// and LM Studio each have a timer of their own, and LU hands them the minutes:
-// Ollama as `keep_alive` on every request, LM Studio as `--ttl` when LU loads a
+// and LM Studio each have a timer of their own, and PNY hands them the minutes:
+// Ollama as `keep_alive` on every request, LM Studio as `--ttl` when PNY loads a
 // model and as `ttl` on every request (a model LM Studio loaded by itself).
 import { useSettingsStore } from '../stores/settingsStore'
 
@@ -12,7 +12,7 @@ export function idleMinutesSetting(): number {
 }
 
 /** Ollama's `keep_alive` for a request. With no time set, the value the call
- *  always sent (LU keeps a model warm 30 minutes for a long agent step). */
+ *  always sent (PNY keeps a model warm 30 minutes for a long agent step). */
 export function ollamaKeepAlive(usual: string): string {
   const minutes = idleMinutesSetting()
   return minutes > 0 ? `${minutes}m` : usual

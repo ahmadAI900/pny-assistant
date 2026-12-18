@@ -15,8 +15,8 @@
  */
 export function computerOffLimitsLine(mac: boolean): string {
   return mac
-    ? 'Always off limits, and not a setting: LU itself, terminals and shells, password managers, sign-in and permission dialogs, Spotlight and other launchers, and System Settings.'
-    : 'Always off limits, and not a setting: LU itself, terminals and shells, password managers, sign-in and permission dialogs, the Run dialog and system launchers, security settings and windows with administrator rights.'
+    ? 'Always off limits, and not a setting: PNY itself, terminals and shells, password managers, sign-in and permission dialogs, Spotlight and other launchers, and System Settings.'
+    : 'Always off limits, and not a setting: PNY itself, terminals and shells, password managers, sign-in and permission dialogs, the Run dialog and system launchers, security settings and windows with administrator rights.'
 }
 
 /** The row label of the layer offload in the expert settings of the LU Engine. */

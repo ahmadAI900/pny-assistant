@@ -119,8 +119,8 @@ export const HOWTO: Record<string, HowtoTopic> = {
         id: 'character-cloud-local', label: 'Use locally',
         steps: [
           { from: 0.3, text: "On the cloud character shelf, Use locally saves a Z-Image character into this computer's LoRA folder." },
-          { from: 3.48, text: 'A character of another model family stays in LU Cloud, and LU says why.' },
-          { from: 6.46, text: 'Once the file is there, LU stops and says so instead of replacing it.' },
+          { from: 3.48, text: 'A character of another model family stays in LU Cloud, and PNY says why.' },
+          { from: 6.46, text: 'Once the file is there, PNY stops and says so instead of replacing it.' },
           { from: 9.74, text: 'In Local mode, the Use character shelf lists it.' },
           { from: 13.5, text: 'Its delete button asks first, and the file goes to the Recycle Bin.' },
         ],
@@ -129,7 +129,7 @@ export const HOWTO: Record<string, HowtoTopic> = {
         id: 'character-frames', label: 'Video frames',
         steps: [
           { from: 0.3, text: 'The large view of a video has Use frames for a character.' },
-          { from: 3.66, text: 'LU takes 8 frames spread evenly over the clip. The slider takes 4 to 20.' },
+          { from: 3.66, text: 'PNY takes 8 frames spread evenly over the clip. The slider takes 4 to 20.' },
           { from: 6.56, text: 'Untick the frames that do not show the figure.' },
           { from: 10.02, text: 'Then train with the rest in Character Studio, or save them as a character.' },
         ],
@@ -210,7 +210,7 @@ export const HOWTO: Record<string, HowtoTopic> = {
         steps: [
           { from: 0, text: 'In a local chat, Agent off, ask for a picture and name a character you trained.' },
           { from: 4.21, text: 'The image tool takes the character by name. You approve the call first.' },
-          { from: 7.39, text: "LU runs the character's model and LoRA, and its trigger word leads the prompt." },
+          { from: 7.39, text: "PNY runs the character's model and LoRA, and its trigger word leads the prompt." },
         ],
       },
     ],
@@ -229,8 +229,8 @@ export const HOWTO: Record<string, HowtoTopic> = {
       {
         id: 'storage', label: 'Models',
         steps: [
-          { from: 0, text: "The LU Engine folder is where chat models download. Empty means LU's own folder." },
-          { from: 2.2, text: "Browse… picks a folder on another drive. Reset goes back to LU's own folder." },
+          { from: 0, text: "The LU Engine folder is where chat models download. Empty means PNY's own folder." },
+          { from: 2.2, text: "Browse… picks a folder on another drive. Reset goes back to PNY's own folder." },
           { from: 5.06, text: 'Scan for local models finds models you already have in Ollama or LM Studio.' },
           { from: 6.74, text: 'Import links the file in, without a download or a copy. Both must be on one drive.' },
           { from: 9.9, text: 'For ComfyUI, type a Path on another drive before Install ComfyUI.' },
@@ -239,7 +239,7 @@ export const HOWTO: Record<string, HowtoTopic> = {
       {
         id: 'python-folder', label: 'Voice and Python',
         steps: [
-          { from: 0, text: 'Voice and Python folder holds the voice engine, the read-aloud voices and LU\'s own Python.' },
+          { from: 0, text: 'Voice and Python folder holds the voice engine, the read-aloud voices and PNY\'s own Python.' },
           { from: 2.3, text: 'Browse… picks a folder. Choosing it moves nothing, what is installed keeps working.' },
           { from: 5.68, text: 'Move to this folder copies the files, checks the copy and starts it once there.' },
           { from: 8.46, text: 'Only then do the old files go to the Recycle Bin. Nothing is deleted for good.' },
@@ -248,13 +248,13 @@ export const HOWTO: Record<string, HowtoTopic> = {
       },
     ],
   },
-  // P11 (David, 30.10.2026): a GGUF the user already has becomes an LU
+  // P11 (David, 30.10.2026): a GGUF the user already has becomes an PNY
   // Engine model, which is what the Neuron tweaker needs. The same three
   // lines stand in the tweaker's empty state, next to the button they name.
   // No film is online yet; until it is, the card shows these lines as a list.
   'gguf-file': one('How to add a GGUF file', 'gguf-file', [
     { from: 0, text: 'Press GGUF file and pick a .gguf chat model on your drive.' },
-    { from: 3, text: 'LU links it into the LU Engine folder, without a copy. File and folder must be on one drive.' },
+    { from: 3, text: 'PNY links it into the LU Engine folder, without a copy. File and folder must be on one drive.' },
     { from: 6, text: NEURONS_ENABLED
       ? 'It shows up in Neurons and under Models, Installed, where Use starts a chat with it.'
       : 'It shows up under Models, Installed, where Use starts a chat with it.' },
@@ -365,7 +365,7 @@ export const HOWTO: Record<string, HowtoTopic> = {
   ], '/guide/create/'),
   'mac-motion': one('How Motion Control works on a Mac', 'mac-motion', [
     { from: 0.3, text: 'On a Mac, Motion runs on LTX-2.3. The tab gets its Motion Control LoRA, about 650 MB.' },
-    { from: 3.18, text: 'A start image and a motion clip. LU turns the clip into edges, and the video follows them.' },
+    { from: 3.18, text: 'A start image and a motion clip. PNY turns the clip into edges, and the video follows them.' },
     { from: 6.04, text: 'No prompt here. Length is the one setting, 49 frames make 2 seconds.' },
     { from: 7.94, text: 'Create makes the video on this Mac and puts it in the gallery.' },
   ], '/guide/create/'),
@@ -391,7 +391,7 @@ export const HOWTO: Record<string, HowtoTopic> = {
           { from: 2.28, text: 'Import your Wan 2.2 Animate workflow as ComfyUI saved it.' },
           { from: 5.06, text: 'Give it the tag of your Wan Animate model.' },
           { from: 6.84, text: 'In Advanced settings, pick it under Workflow for the Motion Control model.' },
-          { from: 9.98, text: 'LU fills in model, seed, picture and clip, the rest runs as saved. A value you change here goes in too.' },
+          { from: 9.98, text: 'PNY fills in model, seed, picture and clip, the rest runs as saved. A value you change here goes in too.' },
         ],
       },
     ],

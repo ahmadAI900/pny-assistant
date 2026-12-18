@@ -3,7 +3,7 @@
  * unexpected end".
  *
  * The native layer writes a rolling log file and keeps a record of the last
- * crash. Its bridge (src/lib/lu-native.ts) reads the end of both back:
+ * crash. Its bridge (src/lib/pny-native.ts) reads the end of both back:
  * `readLogTail()` and `logTailAsText()`. This file reaches them through the
  * platform seam, which knows whether the bridge is in this build, and turns
  * "no bridge", "no such command" and "the read failed" into one answer:

@@ -435,7 +435,7 @@ pub(crate) fn park_binary() -> PathBuf {
 /// that — `argv=[]` for a `sleep 40` that was perfectly alive a moment later.
 ///
 /// Putting it here rather than in each caller is deliberate: the other caller,
-/// `the_scan_finds_a_real_process_by_the_argv_lu_would_have_used`, has the same
+/// `the_scan_finds_a_real_process_by_the_argv_pny_would_have_used`, has the same
 /// window and had simply not been unlucky yet. A table whose subject has no argv
 /// is not a table this function should hand out.
 ///
@@ -444,7 +444,7 @@ pub(crate) fn park_binary() -> PathBuf {
 /// Linux shows the same fork-to-exec window differently: `/proc/<pid>/cmdline`
 /// of a child that has forked but not yet exec'd is not empty, it is the
 /// PARENT'S argv, verbatim. On a fresh 4-vCPU Ubuntu 22.04 box,
-/// `the_scan_finds_a_real_process_by_the_argv_lu_would_have_used` failed 2 of
+/// `the_scan_finds_a_real_process_by_the_argv_pny_would_have_used` failed 2 of
 /// 10 full-suite runs with exactly that: the stand-in "carried" nothing but
 /// the path of this test binary. So a subject whose argv equals ours is not
 /// the subject yet, and the table is not handed out.
@@ -756,7 +756,7 @@ mod tests {
     /// really is on disk would be handed to CreateProcess.
     #[test]
     fn a_windowsapps_path_is_refused_even_when_the_file_exists() {
-        let dir = std::env::temp_dir().join(format!("lu-wsl-stub-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("pny-wsl-stub-{}", std::process::id()));
         let apps = dir.join("WindowsApps");
         std::fs::create_dir_all(&apps).unwrap();
         let stub = apps.join(BASH_EXE);

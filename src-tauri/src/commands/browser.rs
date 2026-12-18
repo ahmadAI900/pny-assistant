@@ -1,4 +1,4 @@
-//! The LU browser: a window next to LU that a model reads and works in
+//! The PNY browser: a window next to PNY that a model reads and works in
 //! (P-L 3.1.0 reading, C53 3.1.4 acting).
 //!
 //! Step one, as David decided on 09.11.2026: open a page, read it, scroll,
@@ -12,7 +12,7 @@
 //! What keeps a page in its place:
 //!
 //! - The window has NO Tauri capability. Every file in `capabilities/` names
-//!   its windows, none names `lu-browser`, and none has a `remote` scope. The
+//!   its windows, none names `pny-browser`, and none has a `remote` scope. The
 //!   app's own commands are under that ACL as well (src/app_acl.rs), so a
 //!   page in here cannot call a single command of the app or of a plugin.
 //! - Its own data store, gone when it closes (`incognito`): no cookie, no
@@ -47,7 +47,7 @@ use std::time::Duration;
 
 use act::{Act, ElInfo};
 
-pub(crate) const LABEL: &str = "lu-browser";
+pub(crate) const LABEL: &str = "pny-browser";
 /// How long a page may take to load before the tool answers with what is there.
 const LOAD_DEADLINE: Duration = Duration::from_secs(30);
 /// How long a script in the page may take.
@@ -84,9 +84,9 @@ struct Planned {
     describe: String,
 }
 
-/// Where the elements of the last snapshot live in the script world of LU.
-/// A fresh name per run of LU.
-static ELEMENTS_KEY: LazyLock<String> = LazyLock::new(|| format!("__lu_els_{}", uuid::Uuid::new_v4().simple()));
+/// Where the elements of the last snapshot live in the script world of PNY.
+/// A fresh name per run of PNY.
+static ELEMENTS_KEY: LazyLock<String> = LazyLock::new(|| format!("__pny_els_{}", uuid::Uuid::new_v4().simple()));
 
 fn page_of(url: &str) -> String {
     url.split('#').next().unwrap_or("").to_string()
@@ -98,7 +98,7 @@ fn state() -> std::sync::MutexGuard<'static, BrowserState> {
     STATE.lock().unwrap_or_else(|p| p.into_inner())
 }
 
-/// Hosts a page in the LU browser may never go to, judged on the address
+/// Hosts a page in the PNY browser may never go to, judged on the address
 /// alone (no DNS: this runs for every navigation, on the UI thread).
 pub(crate) fn nav_allowed(url: &url::Url) -> bool {
     if !matches!(url.scheme(), "http" | "https") {
@@ -190,7 +190,7 @@ fn scroll_script(down: bool) -> String {
 
 #[cfg_attr(any(target_os = "macos", target_os = "windows"), allow(dead_code))]
 fn unavailable() -> String {
-    "The LU browser is available on macOS and Windows; this system does not have it yet. Use web_research or web_fetch.".to_string()
+    "The PNY browser is available on macOS and Windows; this system does not have it yet. Use web_research or web_fetch.".to_string()
 }
 
 #[cfg(any(target_os = "macos", target_os = "windows"))]
@@ -212,7 +212,7 @@ mod platform {
                 let _ = tx.send(r);
             }
         };
-        // The page load the answer belongs to (Windows keeps LU's world per load).
+        // The page load the answer belongs to (Windows keeps PNY's world per load).
         let starts = state().starts;
         win.with_webview(move |pw| eval_native(pw, starts, expr, Box::new(send))).map_err(|e| e.to_string())?;
         match tokio::time::timeout(EVAL_DEADLINE, rx).await {
@@ -276,7 +276,7 @@ mod platform {
             }
         };
         if cdp::WINDOWS_ISOLATED_WORLD {
-            // LU's own world: the page cannot see or bend these scripts.
+            // PNY's own world: the page cannot see or bend these scripts.
             cdp_win::eval_isolated(core, starts, expr, done);
             return;
         }
@@ -388,14 +388,14 @@ mod platform {
         }
     }
 
-    /// The window, made when it is not there. Placed to the right of LU.
+    /// The window, made when it is not there. Placed to the right of PNY.
     pub(super) fn ensure_window(app: &AppHandle, first: &url::Url) -> Result<(WebviewWindow, bool), String> {
         if let Some(w) = window(app) {
             return Ok((w, false));
         }
         let nav_app = app.clone();
         let mut b = WebviewWindowBuilder::new(app, LABEL, WebviewUrl::External(first.clone()))
-            .title("LU Browser · agent")
+            .title("PNY Assistant Browser · agent")
             .inner_size(1060.0, 820.0)
             .min_inner_size(480.0, 360.0)
             .incognito(true)
@@ -433,7 +433,7 @@ mod platform {
                 cdp::forget_world();
             }
         });
-        // A new window starts without a world of LU's (browser/cdp.rs).
+        // A new window starts without a world of PNY's (browser/cdp.rs).
         cdp::forget_world();
         Ok((w, true))
     }
@@ -455,7 +455,7 @@ async fn model_url_ok(raw: &str) -> Result<url::Url, String> {
 
 fn taken_over() -> Option<String> {
     state().user_has_control.then(|| {
-        "The user has taken over the LU browser. Wait until they hand it back, or ask them what they found.".to_string()
+        "The user has taken over the PNY browser. Wait until they hand it back, or ask them what they found.".to_string()
     })
 }
 
@@ -540,7 +540,7 @@ pub async fn browser_snapshot(app: tauri::AppHandle) -> Result<Value, String> {
         if let Some(why) = taken_over() {
             return Err(why);
         }
-        let win = platform::window(&app).ok_or("The LU browser is not open. Call browser_open with an address first.")?;
+        let win = platform::window(&app).ok_or("The PNY browser is not open. Call browser_open with an address first.")?;
         snapshot_of(&win).await
     }
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
@@ -557,7 +557,7 @@ pub async fn browser_scroll(app: tauri::AppHandle, direction: Option<String>) ->
         if let Some(why) = taken_over() {
             return Err(why);
         }
-        let win = platform::window(&app).ok_or("The LU browser is not open. Call browser_open with an address first.")?;
+        let win = platform::window(&app).ok_or("The PNY browser is not open. Call browser_open with an address first.")?;
         let down = !matches!(direction.as_deref().map(str::trim), Some("up"));
         platform::eval_json(&win, scroll_script(down)).await?;
         tokio::time::sleep(Duration::from_millis(250)).await;
@@ -578,7 +578,7 @@ pub async fn browser_click_link(app: tauri::AppHandle, link: String) -> Result<V
         if let Some(why) = taken_over() {
             return Err(why);
         }
-        let win = platform::window(&app).ok_or("The LU browser is not open. Call browser_open with an address first.")?;
+        let win = platform::window(&app).ok_or("The PNY browser is not open. Call browser_open with an address first.")?;
         let n: usize = link
             .trim()
             .trim_start_matches(['L', 'l'])
@@ -616,11 +616,11 @@ async fn settle_after_action(win: &tauri::WebviewWindow, starts_before: u64, loa
     false
 }
 
-/// Why the agent may not act in the LU browser on this system, if it may not.
-/// Windows: WebView2 runs the scripts of LU in the world of the page, so the
+/// Why the agent may not act in the PNY browser on this system, if it may not.
+/// Windows: WebView2 runs the scripts of PNY in the world of the page, so the
 /// page could see or bend them. Until that is solved and shown on the box,
 /// the agent reads there but does not click, type, choose or submit (C53).
-pub(crate) const NO_ACTING_ON_WINDOWS: &str = "Refused: On Windows the agent reads in the LU browser but does not click, type, choose or send there. The user can take over the browser and do it themselves.";
+pub(crate) const NO_ACTING_ON_WINDOWS: &str = "Refused: On Windows the agent reads in the PNY browser but does not click, type, choose or send there. The user can take over the browser and do it themselves.";
 
 pub(crate) fn acting_refused_on(os: &str) -> Option<&'static str> {
     (os == "windows").then_some(NO_ACTING_ON_WINDOWS)
@@ -639,7 +639,7 @@ pub async fn browser_plan(app: tauri::AppHandle, action: String, element: String
         if let Some(why) = taken_over() {
             return Err(why);
         }
-        let win = platform::window(&app).ok_or("The LU browser is not open. Call browser_open with an address first.")?;
+        let win = platform::window(&app).ok_or("The PNY browser is not open. Call browser_open with an address first.")?;
         let act = Act::parse(&action).ok_or_else(|| format!("unknown browser action: {action}"))?;
         let n = act::element_number(&element).ok_or_else(|| {
             if element.trim().starts_with(['L', 'l']) {
@@ -703,7 +703,7 @@ pub async fn browser_act(app: tauri::AppHandle, token: String, approved: Option<
         if let Some(why) = taken_over() {
             return Err(why);
         }
-        let win = platform::window(&app).ok_or("The LU browser is not open. Call browser_open with an address first.")?;
+        let win = platform::window(&app).ok_or("The PNY browser is not open. Call browser_open with an address first.")?;
         let plan = {
             let mut s = state();
             match s.planned.take() {
@@ -752,7 +752,7 @@ pub async fn browser_act(app: tauri::AppHandle, token: String, approved: Option<
     }
 }
 
-/// One page back in the LU browser's history.
+/// One page back in the PNY browser's history.
 #[tauri::command]
 pub async fn browser_back(app: tauri::AppHandle) -> Result<Value, String> {
     #[cfg(any(target_os = "macos", target_os = "windows"))]
@@ -760,7 +760,7 @@ pub async fn browser_back(app: tauri::AppHandle) -> Result<Value, String> {
         if let Some(why) = taken_over() {
             return Err(why);
         }
-        let win = platform::window(&app).ok_or("The LU browser is not open. Call browser_open with an address first.")?;
+        let win = platform::window(&app).ok_or("The PNY browser is not open. Call browser_open with an address first.")?;
         let (starts, loads) = {
             let s = state();
             (s.starts, s.loads)
@@ -785,7 +785,7 @@ pub async fn browser_screenshot(app: tauri::AppHandle) -> Result<Value, String> 
     #[cfg(any(target_os = "macos", target_os = "windows"))]
     {
         use base64::Engine;
-        let win = platform::window(&app).ok_or("The LU browser is not open. Call browser_open with an address first.")?;
+        let win = platform::window(&app).ok_or("The PNY browser is not open. Call browser_open with an address first.")?;
         let png = platform::screenshot(&win).await?;
         let url = win.url().map(|u| u.to_string()).unwrap_or_default();
         Ok(json!({ "url": url, "title": win.title().unwrap_or_default(), "png": base64::engine::general_purpose::STANDARD.encode(png) }))
@@ -811,7 +811,7 @@ pub async fn browser_control(app: tauri::AppHandle, action: String) -> Result<Va
                     s.planned = None;
                 }
                 if let Some(w) = &win {
-                    let _ = w.set_title("LU Browser · you have control");
+                    let _ = w.set_title("PNY Assistant Browser · you have control");
                     let _ = w.show();
                     let _ = w.set_focus();
                 }
@@ -819,7 +819,7 @@ pub async fn browser_control(app: tauri::AppHandle, action: String) -> Result<Va
             "hand_back" => {
                 state().user_has_control = false;
                 if let Some(w) = &win {
-                    let _ = w.set_title("LU Browser · agent");
+                    let _ = w.set_title("PNY Assistant Browser · agent");
                 }
             }
             "close" => {

@@ -7,7 +7,7 @@
 //
 // The colours are the Mac's since 10.10.2026: the page was too grey here.
 // One accent for the selection, the action and the progress, the tile
-// surface of the house (`.lu-tile`), the tinted Get (`.lu-tonal`). Where a
+// surface of the house (`.pny-tile`), the tinted Get (`.pny-tonal`). Where a
 // house recipe would have brought a measure of its own (a height, a
 // padding), its colours are spelled here on the classic measure instead.
 //
@@ -49,12 +49,12 @@ function CountingDots({ label }: { label: string }) {
 
 // One accent for every lane, no colour per category (ruled out on
 // 2026-07-17 and still so). The boxed selection carries it: the soft accent
-// ground and the accent edge, the pair `.lu-tile--active` uses.
+// ground and the accent edge, the pair `.pny-tile--active` uses.
 /** The open view of the segmented switch: the accent pair of the selection,
  *  its edge drawn inside the segment so the switch keeps its width. */
-const VIEW_OPEN = 'bg-lu-accent-soft ring-1 ring-inset ring-lu-accent-edge dark:ring-lu-accent-ring text-gray-900 dark:text-white'
+const VIEW_OPEN = 'bg-pny-accent-soft ring-1 ring-inset ring-pny-accent-edge dark:ring-pny-accent-ring text-gray-900 dark:text-white'
 const VIEW_CLOSED = 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
-const VIEW_GLYPH = 'text-lu-accent-ink dark:text-lu-accent'
+const VIEW_GLYPH = 'text-pny-accent-ink dark:text-pny-accent'
 
 function ClassicManagerFrame({ rail, entries, onBack, tab, onTab, installedBadge, searchRef, search, onRefresh, onPull, onAddFile, children }: ManagerFrameProps) {
   return (
@@ -69,11 +69,11 @@ function ClassicManagerFrame({ rail, entries, onBack, tab, onTab, installedBadge
             aria-pressed={active}
             className={`flex items-center justify-center lg:justify-start gap-2 px-2 py-2 rounded-lg border transition-colors ${
               active
-                ? 'bg-lu-accent-soft border-lu-accent-edge dark:border-lu-accent-ring text-gray-900 dark:text-white'
+                ? 'bg-pny-accent-soft border-pny-accent-edge dark:border-pny-accent-ring text-gray-900 dark:text-white'
                 : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/[0.04]'
             }`}
           >
-            <Icon size={15} className={active ? 'text-lu-accent-ink dark:text-lu-accent' : undefined} />
+            <Icon size={15} className={active ? 'text-pny-accent-ink dark:text-pny-accent' : undefined} />
             <span className="hidden lg:block t-micro font-medium">
               {label}
             </span>
@@ -210,7 +210,7 @@ function ClassicQuietLine({ children }: { children: ReactNode }) {
 /** The three empty states of the Installed view. Each kept its own measure:
  *  the lane that is merely empty is a line and a small button, the other two
  *  are the round glyph, two lines and the button. The button is the one
- *  action of its surface, so it is the filled accent (`.lu-primary`). */
+ *  action of its surface, so it is the filled accent (`.pny-primary`). */
 function ClassicEmptyState({ kind, Icon, title, children, action }: EmptyStateProps) {
   if (kind === 'lane-empty') {
     return (
@@ -220,7 +220,7 @@ function ClassicEmptyState({ kind, Icon, title, children, action }: EmptyStatePr
         </p>
         <button
           onClick={action.onClick}
-          className="lu-primary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md t-micro transition-colors"
+          className="pny-primary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md t-micro transition-colors"
         >
           <action.Icon size={11} /> {action.label}
         </button>
@@ -241,7 +241,7 @@ function ClassicEmptyState({ kind, Icon, title, children, action }: EmptyStatePr
       </div>
       <button
         onClick={action.onClick}
-        className="lu-primary flex items-center gap-1.5 mt-1 px-3 py-1.5 rounded-md t-micro transition-colors"
+        className="pny-primary flex items-center gap-1.5 mt-1 px-3 py-1.5 rounded-md t-micro transition-colors"
       >
         <action.Icon size={11} /> {action.label}
       </button>
@@ -341,23 +341,23 @@ export const classicSkin: ModelSkin = {
   BundleTile: ClassicBundleTile,
   LoraManager: ClassicLoraManager,
   card: {
-    // The surface of the house on the classic measure: `.lu-tile` would round
+    // The surface of the house on the classic measure: `.pny-tile` would round
     // the row to 10 px, and the row keeps its 8.
-    row: (isActive) => `lu-tile rounded-lg! flex items-center gap-2.5 px-3 py-1.5 cursor-pointer group ${isActive ? 'lu-tile--active' : ''}`,
-    typeIcon: (_type, isActive) => `shrink-0 ${isActive ? 'text-lu-accent-ink dark:text-lu-accent' : 'text-gray-400 dark:text-gray-500'}`,
+    row: (isActive) => `pny-tile rounded-lg! flex items-center gap-2.5 px-3 py-1.5 cursor-pointer group ${isActive ? 'pny-tile--active' : ''}`,
+    typeIcon: (_type, isActive) => `shrink-0 ${isActive ? 'text-pny-accent-ink dark:text-pny-accent' : 'text-gray-400 dark:text-gray-500'}`,
     typeIconSize: 13,
     name: 'flex-1 min-w-0 flex text-[0.7rem] text-gray-900 dark:text-gray-100 font-medium',
     stopped: `${QUIET_BADGE} uppercase`,
-    active: 'shrink-0 text-[0.5rem] text-lu-accent-ink dark:text-lu-accent font-medium uppercase',
+    active: 'shrink-0 text-[0.5rem] text-pny-accent-ink dark:text-pny-accent font-medium uppercase',
     mark: QUIET_BADGE,
-    meta: 'hidden md:flex items-center gap-1.5 shrink-0 t-micro text-gray-500 dark:text-gray-400 lu-hud-num',
-    // The colours of `.lu-tonal` on the small measure of this row. The recipe
+    meta: 'hidden md:flex items-center gap-1.5 shrink-0 t-micro text-gray-500 dark:text-gray-400 pny-hud-num',
+    // The colours of `.pny-tonal` on the small measure of this row. The recipe
     // itself is 26 px high and would make every row taller.
-    use: 'px-2 py-0.5 mr-1 rounded t-micro font-medium border border-lu-accent-ink/30 dark:border-lu-accent/30 bg-lu-accent/[0.12] text-lu-accent-ink dark:text-lu-accent hover:bg-lu-accent/20 hover:border-lu-accent-ink dark:hover:border-lu-accent-ring dark:hover:text-lu-accent-hover transition-colors disabled:grayscale disabled:opacity-45 disabled:cursor-default inline-flex items-center gap-1',
+    use: 'px-2 py-0.5 mr-1 rounded t-micro font-medium border border-pny-accent-ink/30 dark:border-pny-accent/30 bg-pny-accent/[0.12] text-pny-accent-ink dark:text-pny-accent hover:bg-pny-accent/20 hover:border-pny-accent-ink dark:hover:border-pny-accent-ring dark:hover:text-pny-accent-hover transition-colors disabled:grayscale disabled:opacity-45 disabled:cursor-default inline-flex items-center gap-1',
     useSpinnerSize: 9,
     info: 'p-1 rounded hover:bg-gray-100 dark:hover:bg-white/10 text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors',
     remove: 'p-1 rounded hover:bg-gray-100 dark:hover:bg-white/10 text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors',
-    // The outline of `.lu-control--outline`, drawn inside the box so the
+    // The outline of `.pny-control--outline`, drawn inside the box so the
     // button keeps its size.
     bench: 'flex items-center gap-1 px-1.5 py-0.5 rounded ring-1 ring-inset ring-black/[0.14] dark:ring-white/[0.14] text-gray-600 dark:text-gray-400 text-[0.55rem] hover:bg-black/[0.05] dark:hover:bg-white/[0.07] hover:text-gray-900 dark:hover:text-gray-100 transition-colors disabled:opacity-30',
   },

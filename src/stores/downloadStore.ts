@@ -74,7 +74,7 @@ async function announceUntilVisible(filename: string, subfolder: string | undefi
  * What to tell the user about a file that is on disk while the running ComfyUI
  * does not list it.
  *
- * The old text named one cause, a model folder LU and ComfyUI do not share
+ * The old text named one cause, a model folder PNY and ComfyUI do not share
  *. For a .gguf that is almost never the cause. UNETLoader does not
  * enumerate .gguf at all: the file is read by ComfyUI-GGUF's own loader, so a
  * pack that is missing, or that failed to import because its gguf dependency
@@ -86,9 +86,9 @@ async function announceUntilVisible(filename: string, subfolder: string | undefi
  */
 export function invisibleFileMessage(filename: string): string {
   if (filename.toLowerCase().endsWith('.gguf')) {
-    return `${filename} is on disk, but the running ComfyUI does not list it. GGUF models are read by the ComfyUI-GGUF node pack, so this usually means that pack is missing or failed to load. Install this model again from the Model Manager: that installs the pack and restarts ComfyUI. If it is still missing afterwards, LU and ComfyUI are pointed at different model folders, so set the right ComfyUI install under Settings, AI Backends.`
+    return `${filename} is on disk, but the running ComfyUI does not list it. GGUF models are read by the ComfyUI-GGUF node pack, so this usually means that pack is missing or failed to load. Install this model again from the Model Manager: that installs the pack and restarts ComfyUI. If it is still missing afterwards, PNY and ComfyUI are pointed at different model folders, so set the right ComfyUI install under Settings, AI Backends.`
   }
-  return `${filename} is on disk, but the running ComfyUI does not list it, so LU and ComfyUI are pointed at different model folders. Set the right ComfyUI install under Settings, AI Backends, or restart ComfyUI from LU, then try again.`
+  return `${filename} is on disk, but the running ComfyUI does not list it, so PNY and ComfyUI are pointed at different model folders. Set the right ComfyUI install under Settings, AI Backends, or restart ComfyUI from PNY, then try again.`
 }
 
 // Maps filename → bundle name for grouped display
@@ -246,7 +246,7 @@ if (typeof window !== 'undefined') {
   window.addEventListener('comfyui-download-exists', ((e: CustomEvent<{ filename: string }>) => {
     useDownloadStore.getState().markComplete(e.detail.filename)
   }) as EventListener)
-  // File exists on disk but the RUNNING ComfyUI does not list it — LU and
+  // File exists on disk but the RUNNING ComfyUI does not list it — PNY and
   // ComfyUI are looking at different model folders. Shown as an error row so
   // the user gets an explanation instead of a silent "already installed".
   window.addEventListener('comfyui-model-invisible', ((e: CustomEvent<{ filename: string }>) => {
@@ -708,7 +708,7 @@ export const useDownloadStore = create<DownloadStoreState>()(persist((set, get) 
     })
   },
 }), {
-  name: 'locally-uncensored-downloads',
+  name: 'pny-assistant-downloads',
   storage: downloadStorage,
   version: 1,
   // Only what a RESTART cannot rebuild. `downloads` is Rust's to report and

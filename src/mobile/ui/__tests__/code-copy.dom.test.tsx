@@ -2,7 +2,7 @@
 /**
  * A17: Copy of a code block in the chat with the computer (the Markdown of an
  * answer, idPrefix "m-remote"). The text goes to the clipboard of the system
- * through the native layer (lu-native clipboard_write_text), the button says
+ * through the native layer (pny-native clipboard_write_text), the button says
  * "Copied" and a toast says it once. When nobody takes the text, the button
  * stays "Copy" and the toast says that it failed.
  *

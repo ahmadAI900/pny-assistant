@@ -20,7 +20,7 @@ import { clampMaxTokens, MAX_TOKENS_MAX } from './number-limits'
  * 2. Only a value that differs from the app default goes on the wire. A field
  *    still sitting on the shipped default is left out of the request
  *    entirely, so the model answers at whatever the upstream considers
- *    normal for it instead of at a number LU picked for every model at once.
+ *    normal for it instead of at a number PNY picked for every model at once.
  *
  * 3. Top K stays a Settings page value for every chat (F3 / R5-13). A
  *    persona may carry its own (GH #175), which then goes on the wire in its
@@ -62,7 +62,7 @@ export const SAMPLING_DEFAULTS: CoreSampling = {
 }
 
 /**
- * A33 (3.0.8, Discord "help lol"): the highest temperature LU sends to any
+ * A33 (3.0.8, Discord "help lol"): the highest temperature PNY sends to any
  * backend. The sliders used to run to 2.0, and a customer whose chat sat at
  * 1.9 got nothing but mixed-language noise from every model, local and cloud,
  * while one cloud backend refused the request outright (it takes 0 to 1).

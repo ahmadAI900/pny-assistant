@@ -3,7 +3,7 @@
  *
  * policy.test.ts checks the presets inside the test runner, where nothing is
  * built. This file runs the bundler: it builds policy/storePolicy.ts the way
- * `vite build` does, once per value of VITE_LU_STORE_PRESET, loads what came
+ * `vite build` does, once per value of VITE_PNY_STORE_PRESET, loads what came
  * out and asks it. So it is the built code that says "play", and the built
  * code that ignores ?store= in an address.
  */
@@ -41,13 +41,13 @@ let dir = ''
 let seq = 0
 
 async function buildWith(value: string | undefined, askFor: string, kind: 'production' | 'development' = 'production', abnahme = false): Promise<Built> {
-  const before = process.env.VITE_LU_STORE_PRESET
-  const abnahmeBefore = process.env.VITE_LU_ABNAHME
-  if (abnahme) process.env.VITE_LU_ABNAHME = '1'
-  else delete process.env.VITE_LU_ABNAHME
+  const before = process.env.VITE_PNY_STORE_PRESET
+  const abnahmeBefore = process.env.VITE_PNY_ABNAHME
+  if (abnahme) process.env.VITE_PNY_ABNAHME = '1'
+  else delete process.env.VITE_PNY_ABNAHME
   const nodeEnv = process.env.NODE_ENV
-  if (value === undefined) delete process.env.VITE_LU_STORE_PRESET
-  else process.env.VITE_LU_STORE_PRESET = value
+  if (value === undefined) delete process.env.VITE_PNY_STORE_PRESET
+  else process.env.VITE_PNY_STORE_PRESET = value
   // `vite build` runs with NODE_ENV=production; the test runner sets "test", which a build would take for a developer build.
   process.env.NODE_ENV = kind
   try {
@@ -89,23 +89,23 @@ async function buildWith(value: string | undefined, askFor: string, kind: 'produ
     const loaded = (await import(/* @vite-ignore */ pathToFileURL(file).href)) as Omit<Built, 'code'>
     return { ...loaded, code: chunk.code }
   } finally {
-    if (before === undefined) delete process.env.VITE_LU_STORE_PRESET
-    else process.env.VITE_LU_STORE_PRESET = before
+    if (before === undefined) delete process.env.VITE_PNY_STORE_PRESET
+    else process.env.VITE_PNY_STORE_PRESET = before
     process.env.NODE_ENV = nodeEnv
-    if (abnahmeBefore === undefined) delete process.env.VITE_LU_ABNAHME
-    else process.env.VITE_LU_ABNAHME = abnahmeBefore
+    if (abnahmeBefore === undefined) delete process.env.VITE_PNY_ABNAHME
+    else process.env.VITE_PNY_ABNAHME = abnahmeBefore
   }
 }
 
 beforeAll(() => {
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lu-store-preset-'))
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pny-store-preset-'))
 })
 
 afterAll(() => {
   fs.rmSync(dir, { recursive: true, force: true })
 })
 
-describe('VITE_LU_STORE_PRESET decides the preset of a build', () => {
+describe('VITE_PNY_STORE_PRESET decides the preset of a build', () => {
   it('a build with play is play', async () => {
     const built = await buildWith('play', 'open')
     expect(built.dev).toBe(false)
@@ -125,7 +125,7 @@ describe('VITE_LU_STORE_PRESET decides the preset of a build', () => {
 
   it('the value is written into the code, nothing reads it at run time', async () => {
     const built = await buildWith('play', 'open')
-    expect(built.code).not.toContain('VITE_LU_STORE_PRESET')
+    expect(built.code).not.toContain('VITE_PNY_STORE_PRESET')
     expect(built.code).not.toContain('import.meta.env')
   }, 60_000)
 })
@@ -166,14 +166,14 @@ describe('nothing switches the preset of a shipped build at run time', () => {
   it('the built code asks no storage, no address and no global for a preset', async () => {
     const built = await buildWith('appstore', 'open')
     expect(built.code).not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie/)
-    expect(built.code).not.toMatch(/__LU_TEST__|__LU_STORE|globalThis|window\./)
+    expect(built.code).not.toMatch(/__PNY_TEST__|__PNY_STORE|globalThis|window\./)
     // The line that reads the address on the developer server is not in a shipped build.
     expect(built.code).not.toMatch(/location\.search/)
   }, 60_000)
 
   it('the source of the switches reads no storage either', () => {
     const source = fs.readFileSync(STORE_POLICY, 'utf8')
-    expect(source).not.toMatch(/localStorage|sessionStorage|indexedDB|cookie|__LU_TEST__/)
+    expect(source).not.toMatch(/localStorage|sessionStorage|indexedDB|cookie|__PNY_TEST__/)
     expect(source.match(/location\./g) ?? []).toHaveLength(1)
   })
 

@@ -25,7 +25,7 @@ use crate::state::{AppState, InstallState};
 pub(crate) const NO_PAUSE: &str = "This step can be stopped, not paused.";
 /// The CUDA pack keeps its part files, so a stop is a pause in all but name.
 pub(crate) const CUDA_PACK_NOTE: &str = "Stopping keeps what has arrived. Download in Settings, Hardware continues from there.";
-/// For a step LU cannot interrupt without leaving something broken.
+/// For a step PNY cannot interrupt without leaving something broken.
 pub(crate) const NO_STOP: &str = "This step finishes on its own.";
 
 #[derive(Debug, Clone, PartialEq, Serialize)]

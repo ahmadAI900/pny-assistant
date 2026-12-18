@@ -2,7 +2,7 @@
  * Bring a model file of the user's own into the app.
  *
  * The system's document picker opens, and the native layer copies the chosen
- * file into the model folder (plugin lu-native, `import_model_document`).
+ * file into the model folder (plugin pny-native, `import_model_document`).
  * The bytes never pass through the WebView: a model has gigabytes, and a
  * file picked through `<input type="file">` would sit in the WebView's
  * memory as a whole.

@@ -107,7 +107,7 @@ describe('a store build that starts with such a persona in use', () => {
   it('play: the active persona and a pick of a group chat are taken back at the start', () => {
     setStorePresetForTests('play')
     useSettingsStore.getState().setActivePersona('narrator')
-    expect(unlistedGroupPersonaPicks({ 'lu-cloud::a': 'gordon', 'lu-cloud::b': 'pirate' })).toEqual(['lu-cloud::a'])
+    expect(unlistedGroupPersonaPicks({ 'pny-cloud::a': 'gordon', 'pny-cloud::b': 'pirate' })).toEqual(['pny-cloud::a'])
     enforcePersonaPolicy()
     expect(useSettingsStore.getState().activePersonaId).toBe(PLAIN_PERSONA_ID)
     // And when it is chosen again later, by a backup or an older page.
@@ -122,6 +122,6 @@ describe('a store build that starts with such a persona in use', () => {
     useSettingsStore.getState().setActivePersona('narrator')
     enforcePersonaPolicy()
     expect(useSettingsStore.getState().activePersonaId).toBe('narrator')
-    expect(unlistedGroupPersonaPicks({ 'lu-cloud::a': 'gordon' })).toEqual([])
+    expect(unlistedGroupPersonaPicks({ 'pny-cloud::a': 'gordon' })).toEqual([])
   })
 })

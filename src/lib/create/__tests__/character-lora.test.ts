@@ -27,7 +27,7 @@ describe('the file and its folder', () => {
   })
 
   it('shortens the home folder, and leaves a Windows path alone', () => {
-    expect(shortFolder('/Users/me/Library/Application Support/lu-labs/loras')).toBe('~/Library/Application Support/lu-labs/loras')
+    expect(shortFolder('/Users/me/Library/Application Support/pny-labs/loras')).toBe('~/Library/Application Support/pny-labs/loras')
     expect(shortFolder('D:\\ComfyUI\\models\\loras')).toBe('D:\\ComfyUI\\models\\loras')
   })
 
@@ -60,13 +60,13 @@ describe('the import', () => {
     expect(await importCharacterLora(new Blob(['abc']), 'Mira')).toEqual({ status: 'no_comfy' })
   })
 
-  it('a layout LU does not know comes back as unknown', async () => {
+  it('a layout PNY does not know comes back as unknown', async () => {
     io.answer = () => ({ status: 'saved', file: 'f', path: 'p', keyFormat: 'something' })
     expect(await importCharacterLora(new Blob(['abc']), 'Mira')).toMatchObject({ keyFormat: 'unknown' })
   })
 
   it('a failure on the way takes the pieces away again', async () => {
-    io.answer = (cmd) => { if (cmd === 'character_lora_import') throw new Error('This file is not a LoRA LU can read. Nothing was added.'); return {} }
+    io.answer = (cmd) => { if (cmd === 'character_lora_import') throw new Error('This file is not a LoRA PNY can read. Nothing was added.'); return {} }
     await expect(importCharacterLora(new Blob(['abc']), 'Mira')).rejects.toThrow('not a LoRA')
     expect(io.calls.at(-1)).toEqual({ cmd: 'character_lora_import_cancel', args: { name: 'Mira' } })
     await expect(importCharacterLora(new Blob([]), 'Mira')).rejects.toThrow('empty')

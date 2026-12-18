@@ -75,7 +75,7 @@ function providerIdOf(activeChatModel?: string | null): string | null {
  *
  * Rule 1: an active chat model on a LOCAL backend decides, because the file
  * has to land where the picker the user is already looking at can see it (Bug
- * Y/a, a user, v2.5.0). Never a backend that is switched off in LU.
+ * Y/a, a user, v2.5.0). Never a backend that is switched off in PNY.
  *
  * Rule 2, the #118 fix: with no active local chat model, the app's OWN engine
  * wins whenever its slot is enabled and managed. A GGUF only runs locally, and
@@ -90,7 +90,7 @@ export function resolveTextDownloadTarget(input: TextDownloadTargetInput): TextD
   // A server elsewhere in the slot counts like a cloud model: no file goes there.
   const slotTakesFiles = !!openai?.managed || slotIsOnThisMachine(openai?.baseUrl)
 
-  // Ollama switched off in LU is no target, whatever the picker still holds
+  // Ollama switched off in PNY is no target, whatever the picker still holds
   // (3.1.4: a test app with Ollama off and an Ollama model left in the picker
   // pulled a Hugging Face link into Ollama).
   if (active === 'ollama' && ollamaEnabled) return 'ollama'
@@ -99,7 +99,7 @@ export function resolveTextDownloadTarget(input: TextDownloadTargetInput): TextD
     return isLmStudioName(openai?.name) ? 'lmstudio' : 'openai-compat'
   }
 
-  // No active model, or an active CLOUD model (anthropic / lu-cloud, or a
+  // No active model, or an active CLOUD model (anthropic / pny-cloud, or a
   // server elsewhere in the openai slot): a GGUF
   // cannot run there, so the local destination is decided on its own.
   if (managedBuiltin) return 'builtin'
@@ -156,12 +156,12 @@ export function ollamaOnlyDownloadBlock(modelName: string, ollamaEnabled: boolea
 }
 
 /**
- * What a pull says when Ollama is switched off in LU (3.1.4). The pull itself
+ * What a pull says when Ollama is switched off in PNY (3.1.4). The pull itself
  * refuses then, whichever button asked: the last line behind the target rule.
  */
-export const OLLAMA_OFF_PULL = 'Ollama is switched off in LU, so nothing is downloaded into it. Switch it on in Settings, AI Backends, to download Ollama models.'
+export const OLLAMA_OFF_PULL = 'Ollama is switched off in PNY, so nothing is downloaded into it. Switch it on in Settings, AI Backends, to download Ollama models.'
 
-/** May LU pull into Ollama right now? Only while the user has it on. */
+/** May PNY pull into Ollama right now? Only while the user has it on. */
 export function ollamaMayPull(ollama: { enabled?: boolean } | undefined): boolean {
   return ollama?.enabled === true
 }

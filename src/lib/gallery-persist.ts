@@ -5,23 +5,23 @@
 // create-store blob in localStorage, about 5 MB for the whole origin, so it was
 // cut at 200 unsorted entries.
 //
-// Now the full list lives under its own IndexedDB key, `lu-gallery`, written
+// Now the full list lives under its own IndexedDB key, `pny-gallery`, written
 // through lib/idbStorage like the chats: the same read-failure latch (a list
 // that could not be read is never written over), the same appData backup
 // (lib/store-backup STORE_KEYS) and the same restore after a wiped profile.
 //
 // The way over, safe at every step (tests: gallery-persist*.test.ts):
-//   1. Read `lu-gallery`. A read that failed stops here: the old way stays,
+//   1. Read `pny-gallery`. A read that failed stops here: the old way stays,
 //      cap and all, and nothing is written. Next start tries again.
 //   2. Nothing there yet and an old list in memory: that list is written once
-//      to `lu-gallery-before-310` as it was, before anything else happens.
+//      to `pny-gallery-before-310` as it was, before anything else happens.
 //   3. The stored list and the one in memory are joined by id. Nothing is
 //      dropped: an entry in either side is in the result, unless it was
 //      deleted in the app since (`deleted`, kept for this purpose).
 //   4. Written, then read back and checked entry by entry. Only then is the
 //      move called done.
 //   5. The create-store blob keeps a small copy, the newest entries
-//      (downgradeMirror). It is what an older LU reads after a downgrade, and
+//      (downgradeMirror). It is what an older PNY reads after a downgrade, and
 //      what step 3 joins back in after an upgrade. It replaces the old list in
 //      place, so there is no separate delete that could come too early.
 // A kill anywhere in between leaves either the old list (steps 1 to 3) or both
@@ -32,14 +32,14 @@ import { coalescedJSONStorage, type CoalescedStorage } from './coalescedStorage'
 import { log } from './logger'
 import { sanitizeTags } from './gallery-tags'
 
-export const GALLERY_KEY = 'lu-gallery'
+export const GALLERY_KEY = 'pny-gallery'
 /** The old list, exactly as it was before the first move. Written once, never
  *  overwritten, never read by the app: the way back by hand. */
-export const GALLERY_BEFORE_MOVE_KEY = 'lu-gallery-before-310'
+export const GALLERY_BEFORE_MOVE_KEY = 'pny-gallery-before-310'
 /** Version of the stored value. */
 export const GALLERY_DOC_VERSION = 1
 
-/** Entries an older LU keeps in the create-store copy: unsorted ones. */
+/** Entries an older PNY keeps in the create-store copy: unsorted ones. */
 export const MIRROR_UNSORTED = 200
 /** And entries in folders. The old cap kept every one of those; the copy
  *  keeps the newest 300, so the blob stays within localStorage. */
@@ -183,7 +183,7 @@ export function rememberDeleted(deleted: readonly string[], ids: readonly string
 export type GalleryPersistState =
   /** Not started, or waiting for the restore decision. The old way holds. */
   | 'waiting'
-  /** `lu-gallery` could not be read. The old way holds, nothing is written. */
+  /** `pny-gallery` could not be read. The old way holds, nothing is written. */
   | 'unreadable'
   /** No IndexedDB here. The old way holds. */
   | 'unavailable'

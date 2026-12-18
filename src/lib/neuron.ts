@@ -138,20 +138,20 @@ export function jobProgressText(job: NeuronJob): string {
 }
 
 /** Where the tweaker works, in one line for the panel. */
-export type BackendKind = 'lu-engine' | 'ollama' | 'lmstudio' | 'cloud' | 'other' | 'none'
+export type BackendKind = 'pny-engine' | 'ollama' | 'lmstudio' | 'cloud' | 'other' | 'none'
 
 export function backendNote(kind: BackendKind): string | null {
   switch (kind) {
-    case 'lu-engine':
+    case 'pny-engine':
       return null
     case 'ollama':
       return 'Your chat model runs in Ollama. Ollama takes no control vectors, so the sliders cannot reach it. Load the same model in LU Engine to tweak it.'
     case 'lmstudio':
       return 'Your chat model runs in LM Studio, which takes no control vectors. Load it in LU Engine to tweak it.'
     case 'cloud':
-      return 'Cloud models run on servers that take no control vectors from LU. The tweaker works with local LU Engine models.'
+      return 'Cloud models run on servers that take no control vectors from PNY. The tweaker works with local LU Engine models.'
     case 'other':
-      return 'Your chat model is answered by another program, which takes no control vectors from LU. The tweaker works with LU Engine models.'
+      return 'Your chat model is answered by another program, which takes no control vectors from PNY. The tweaker works with LU Engine models.'
     case 'none':
       return 'Pick or download a model for LU Engine to start.'
   }
@@ -192,9 +192,9 @@ export function buildTimeNote(est: NeuronEstimate): { title: string; text: strin
     : `${shortDuration(est.lowSecs)} to ${shortDuration(est.highSecs)}`
   const basis = est.measured
     ? 'That is what the last run on this PC took.'
-    : 'LU reads every example pair through the whole model, and its vector tool is slow on this PC.'
+    : 'PNY reads every example pair through the whole model, and its vector tool is slow on this PC.'
   return {
     title: 'This takes a while on this PC',
-    text: `Expect about ${range} for one slider. ${basis} The chat pauses while LU computes; you can stop it any time.`,
+    text: `Expect about ${range} for one slider. ${basis} The chat pauses while PNY computes; you can stop it any time.`,
   }
 }

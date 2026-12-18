@@ -1,7 +1,7 @@
 /**
  * GH #129, "[Bug]: token" (2026-09-11).
  *
- * Ein eigener OpenAI-kompatibler Server, ein Modell mit 256k Kontext. LU zeigte
+ * Ein eigener OpenAI-kompatibler Server, ein Modell mit 256k Kontext. PNY zeigte
  * "6.4K", bot keinen Fensterwaehler an, und nach dem Umbenennen des Modells auf
  * etwas mit "qwen" im Namen "25.6K" plus die Antwort "token limit exceeded" vom
  * eigenen Server.
@@ -199,7 +199,7 @@ describe('GH #129: wer das Fenster verstellen darf', () => {
   // wieder hineinreicht, bekommt TS2353.
   it('ein eigenes Backend ist verstellbar, egal woher die Zahl kommt', () => {
     // Auch ein gemessenes lokales Fenster bleibt verstellbar: es ist eine
-    // Obergrenze auf eigener Hardware, und Ollama, LM Studio und der LU-Motor
+    // Obergrenze auf eigener Hardware, und Ollama, LM Studio und der PNY-Motor
     // halten es seit jeher genauso.
     expect(windowIsAdjustable({ localBackend: true })).toBe(true)
   })
@@ -306,7 +306,7 @@ describe('GH #129: max_tokens wird nicht mehr geraten', () => {
 /**
  * T4 auf der Box, 11.09.2026, Punkt 4 und N3.
  *
- * Gemessen wurde ein `lu-llama-server.exe ... --ctx-size 16384` hinter einem
+ * Gemessen wurde ein `pny-llama-server.exe ... --ctx-size 16384` hinter einem
  * Mitschnitt-Proxy. `/props` nannte `n_ctx` 16384, `/models` in derselben
  * Karte `meta.n_ctx` 16384 und `meta.n_ctx_train` 40960. Die App zeigte 40K
  * mit dem Etikett `from server`, bot `40K · max` an und legte
@@ -319,7 +319,7 @@ describe('GH #129: max_tokens wird nicht mehr geraten', () => {
  * Bericht.
  */
 const BOX_MODEL =
-  'C:\\Users\\alice\\AppData\\Roaming\\Locally Uncensored\\models\\Qwen3-4B-Q4_K_M.gguf'
+  'C:\\Users\\alice\\AppData\\Roaming\\PNY Assistant\\models\\Qwen3-4B-Q4_K_M.gguf'
 const BOX_PROPS = {
   default_generation_settings: { id: 0, n_ctx: 16384, params: { n_predict: -1 } },
   total_slots: 1,
@@ -370,7 +370,7 @@ describe('T4 Punkt 4: das laufende Fenster schlaegt die trainierte Decke', () =>
     expect(resolved.source).toBe('probe')
     expect(SOURCE_LABEL[resolved.source]).toBe('from server')
     expect(formatContextWindow(win.contextWindow)).toBe('16K')
-    // Die Auswahlliste endet am laufenden Fenster: LU kann das `-c` dieses
+    // Die Auswahlliste endet am laufenden Fenster: PNY kann das `-c` dieses
     // Servers nicht setzen, also waere jede groessere Zahl im Waehler eine
     // Behauptung ueber ihn. Die trainierten 40960 kommen hier nicht mehr vor.
     expect(win.modelMax).toBe(16384)

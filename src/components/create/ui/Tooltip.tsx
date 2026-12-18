@@ -126,13 +126,13 @@ const handleFocus = (
               transition={{ duration: 0.12 }}
               role="tooltip"
               style={{ top: place?.top ?? 0, left: place?.left ?? 0 }}
-              className="lu-elevated pointer-events-none fixed z-[60] w-max max-w-[220px] px-2.5 py-1.5 rounded-lg t-body text-gray-200"
+              className="pny-elevated pointer-events-none fixed z-[60] w-max max-w-[220px] px-2.5 py-1.5 rounded-lg t-body text-gray-200"
             >
               {content}
               <span
                 style={{ left: place?.arrowLeft ?? 0 }}
                 className={cn(
-                  'absolute -translate-x-1/2 w-2 h-2 rotate-45 bg-white dark:bg-lu-sheet border-white/[0.1]',
+                  'absolute -translate-x-1/2 w-2 h-2 rotate-45 bg-white dark:bg-pny-sheet border-white/[0.1]',
                   (place?.side ?? side) === 'top' ? 'top-full -mt-1 border-b border-r' : 'bottom-full -mb-1 border-t border-l',
                 )}
               />

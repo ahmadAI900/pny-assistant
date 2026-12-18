@@ -407,6 +407,6 @@ export function reachPromptLine(mode: ReachMode, stage: 'ask' | 'bypass' | 'plan
 
 /** Was das Modell liest, wenn ein Aufruf einen geschlossenen Ort nennt. */
 export function closedRefusal(hit: { path: string; why: string }): string {
-  return `Refused: "${hit.path}" is ${hit.why}. LU never lets the agent read or change it, in any approval mode. `
+  return `Refused: "${hit.path}" is ${hit.why}. PNY never lets the agent read or change it, in any approval mode. `
     + 'Do not try another way to reach it. Carry on without it, or say in your answer what you could not reach.'
 }

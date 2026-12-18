@@ -14,7 +14,7 @@ import ConnectPage from '../ConnectPage'
 import { __resetRemoteSessionForTests, remoteSession } from '../parts/session'
 
 const LINK =
-  'lu://remote?v=2&id=or24zD2Qk4Z7byxTVSh6WQ&k=BfxuiDY3CQ1PxDDevIm115xptCqC1tiwC6DVMShSvy4&t=MzMzMzMzMzMzMzMzMzMzMw&n=Studio+PC&net=https%3A%2F%2Fquiet-river-lamp.trycloudflare.com'
+  'pny://remote?v=2&id=or24zD2Qk4Z7byxTVSh6WQ&k=BfxuiDY3CQ1PxDDevIm115xptCqC1tiwC6DVMShSvy4&t=MzMzMzMzMzMzMzMzMzMzMw&n=Studio+PC&net=https%3A%2F%2Fquiet-river-lamp.trycloudflare.com'
 
 beforeEach(() => {
   __resetRemoteSessionForTests()
@@ -27,7 +27,7 @@ function setState(patch: Record<string, unknown>): void {
   })
 }
 
-describe('pairing with the QR code of LU 3.0.7', () => {
+describe('pairing with the QR code of PNY 3.0.7', () => {
   it('shows who it pairs with, no address or code field, and pairs on "Pair"', async () => {
     const connect = vi.fn(async () => {})
     setState({ status: 'unpaired', pendingLink: parsePairingInput(LINK), connect })
@@ -52,7 +52,7 @@ describe('pairing with the QR code of LU 3.0.7', () => {
     render(<ConnectPage />)
     const box = screen.getByTestId('m-remote-connect-confirm')
     expect(box.textContent).toContain(S.connect.confirmTitle)
-    expect(box.textContent).toContain('Allow this phone in LU on Studio PC')
+    expect(box.textContent).toContain('Allow this phone in PNY on Studio PC')
     expect(screen.queryByTestId('m-remote-connect-sas')).toBeNull()
   })
 
@@ -73,7 +73,7 @@ describe('pairing with the QR code of LU 3.0.7', () => {
     const connect = vi.fn(async () => {})
     setState({
       status: 'needs-code',
-      error: { code: 'open-pairing', message: 'Open pairing on your computer: in LU, go to Remote Access and show the QR code or the 6 digit code. Then tap Try again.' },
+      error: { code: 'open-pairing', message: 'Open pairing on your computer: in PNY, go to Remote Access and show the QR code or the 6 digit code. Then tap Try again.' },
       connection: null,
       connect,
     })
@@ -102,7 +102,7 @@ describe('pairing with the QR code of LU 3.0.7', () => {
   it('np20 Fund 2: under "Open pairing" the passcode never says "Your desktop answered"', () => {
     setState({
       status: 'needs-code',
-      error: { code: 'open-pairing', message: 'Open pairing on your computer: in LU, go to Remote Access and show the QR code or the 6 digit code. Then tap Try again.' },
+      error: { code: 'open-pairing', message: 'Open pairing on your computer: in PNY, go to Remote Access and show the QR code or the 6 digit code. Then tap Try again.' },
       connection: NEW_DESKTOP,
     })
     render(<ConnectPage />)
@@ -114,7 +114,7 @@ describe('pairing with the QR code of LU 3.0.7', () => {
   it('without an open panel the desktop answers nothing: round 57 shows "Open pairing", not "Cannot reach"', () => {
     setState({
       status: 'offline',
-      error: { code: 'unreachable', message: 'Cannot reach your desktop. Check that LU is open there with Remote Access turned on and that this phone is on the same Wi-Fi.' },
+      error: { code: 'unreachable', message: 'Cannot reach your desktop. Check that PNY is open there with Remote Access turned on and that this phone is on the same Wi-Fi.' },
       connection: NEW_DESKTOP,
     })
     render(<ConnectPage />)
@@ -128,7 +128,7 @@ describe('pairing with the QR code of LU 3.0.7', () => {
   it('a desktop that worked before keeps "Cannot reach"', () => {
     setState({
       status: 'offline',
-      error: { code: 'unreachable', message: 'Cannot reach your desktop. Check that LU is open there with Remote Access turned on and that this phone is on the same Wi-Fi.' },
+      error: { code: 'unreachable', message: 'Cannot reach your desktop. Check that PNY is open there with Remote Access turned on and that this phone is on the same Wi-Fi.' },
       connection: { ...NEW_DESKTOP, lastOkAt: 1_700_000_000_000 },
     })
     render(<ConnectPage />)

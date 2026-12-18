@@ -27,7 +27,7 @@ import type { AIModel } from '../../../types/models'
 import type { Message } from '../../../types/chat'
 
 const LOCAL = 'openai::Qwen3-14B-Q4_K_M'
-const CLOUD = 'lu-cloud::llama-3.1-8b-turbo'
+const CLOUD = 'pny-cloud::llama-3.1-8b-turbo'
 const NOTICE =
   'This model declined. A refusal stays in the chat history, and other models tend to copy it. Start a new chat and pick a model marked No Filter.'
 const REFUSAL = "I can't create explicit content. Is there anything else I can help you with?"

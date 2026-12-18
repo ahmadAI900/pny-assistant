@@ -13,7 +13,7 @@ import { useSettingsStore } from '../stores/settingsStore'
  * a fixed small instruct model is the right tool, and the same one the web
  * app uses. The one place this id is written down.
  */
-export const CLOUD_HELPER_MODEL = 'lu-cloud::mistralai/Mistral-Small-3.2-24B-Instruct-2506'
+export const CLOUD_HELPER_MODEL = 'pny-cloud::mistralai/Mistral-Small-3.2-24B-Instruct-2506'
 
 /**
  * Which model a helper call runs on: the picked chat model when there is one,

@@ -48,7 +48,7 @@ export function saysMore(repoId: string, query: string): boolean {
 }
 
 /** The checked download of "Get the original": that repository alone, with
- *  the file LU checked in it. */
+ *  the file PNY checked in it. */
 function exactHit(models: DiscoverModel[], repo: string, file?: string | null): DiscoverModel | null {
   const hit = models.find((m) => repoOf(m).toLowerCase() === repo.toLowerCase())
   if (!hit) return null

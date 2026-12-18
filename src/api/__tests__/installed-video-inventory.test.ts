@@ -154,7 +154,7 @@ describe('the shared visibility reader covers the custom_nodes path', () => {
   it('a finished AnimateDiff download is confirmed instead of accused', async () => {
     // Before the sixth loader, this file could never be confirmed: the install
     // click and the download poller spent their whole budget and then told the
-    // user LU and ComfyUI use different model folders.
+    // user PNY and ComfyUI use different model folders.
     routeObjectInfo({ motion: [MOTION_V3] })
     expect(await modelsNotVisibleInComfy([MOTION_V3])).toEqual([])
   })

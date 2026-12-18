@@ -1,8 +1,8 @@
 /**
- * A dead LU session must not keep the GPU burning (G19-3, R32/G18 witness
+ * A dead PNY session must not keep the GPU burning (G19-3, R32/G18 witness
  * 2026-08-07: a killed app left its ComfyUI render running and queued four
- * deep; nothing anywhere owned or showed it). Every LU submission now carries
- * an `lu-` client id, and each handoff sweeps jobs wearing that prefix under a
+ * deep; nothing anywhere owned or showed it). Every PNY submission now carries
+ * an `pny-` client id, and each handoff sweeps jobs wearing that prefix under a
  * DIFFERENT id than the live session's before submitting its own.
  *
  * Run: npx vitest run src/api/__tests__/orphan-sweep.test.ts
@@ -41,8 +41,8 @@ vi.mock('../backend', () => ({
   comfyuiWsUrl: () => 'ws://x',
 }))
 
-import { sweepOrphanedLuJobs } from '../comfyui'
-import { CLIENT_ID, LU_CLIENT_PREFIX } from '../comfyui-ws'
+import { sweepOrphanedPnyJobs } from '../comfyui'
+import { CLIENT_ID, PNY_CLIENT_PREFIX } from '../comfyui-ws'
 
 const entry = (id: string, owner?: string) => [0, id, {}, owner ? { client_id: owner } : {}, []]
 
@@ -51,13 +51,13 @@ beforeEach(() => {
   queueFixture = { queue_running: [], queue_pending: [] }
 })
 
-describe('sweepOrphanedLuJobs', () => {
+describe('sweepOrphanedPnyJobs', () => {
   it('deletes a dead session\'s pending jobs and interrupts its running one', async () => {
     queueFixture = {
-      queue_running: [entry('run1', 'lu-dead-session')],
-      queue_pending: [entry('pen1', 'lu-dead-session'), entry('pen2', 'lu-dead-session')],
+      queue_running: [entry('run1', 'pny-dead-session')],
+      queue_pending: [entry('pen1', 'pny-dead-session'), entry('pen2', 'pny-dead-session')],
     }
-    const cleaned = await sweepOrphanedLuJobs(CLIENT_ID)
+    const cleaned = await sweepOrphanedPnyJobs(CLIENT_ID)
     expect(cleaned).toBe(3)
     const del = calls.find((c) => c.url === '/queue' && c.init?.method === 'POST')
     // Erst nachweisen, dass der POST ueberhaupt einen Koerper trug: ohne das
@@ -70,16 +70,16 @@ describe('sweepOrphanedLuJobs', () => {
 
   it('NEGATIVE CONTROL: the live session\'s own job is never touched', async () => {
     queueFixture = { queue_running: [entry('mine', CLIENT_ID)], queue_pending: [] }
-    expect(await sweepOrphanedLuJobs(CLIENT_ID)).toBe(0)
+    expect(await sweepOrphanedPnyJobs(CLIENT_ID)).toBe(0)
     expect(calls.some((c) => c.init?.method === 'POST')).toBe(false)
   })
 
-  it('NEGATIVE CONTROL: foreign clients without the lu- prefix are never touched', async () => {
+  it('NEGATIVE CONTROL: foreign clients without the pny- prefix are never touched', async () => {
     queueFixture = {
       queue_running: [entry('user1', 'aabbccdd-plain-uuid')],
       queue_pending: [entry('user2'), entry('user3', 'someone-else')],
     }
-    expect(await sweepOrphanedLuJobs(CLIENT_ID)).toBe(0)
+    expect(await sweepOrphanedPnyJobs(CLIENT_ID)).toBe(0)
     expect(calls.some((c) => c.init?.method === 'POST')).toBe(false)
     expect(calls.some((c) => c.url === '/interrupt')).toBe(false)
   })
@@ -87,7 +87,7 @@ describe('sweepOrphanedLuJobs', () => {
   it('returns 0 on an unreachable queue instead of throwing', async () => {
     const { localFetch } = await import('../backend')
     vi.mocked(localFetch).mockRejectedValueOnce(new Error('down'))
-    expect(await sweepOrphanedLuJobs(CLIENT_ID)).toBe(0)
+    expect(await sweepOrphanedPnyJobs(CLIENT_ID)).toBe(0)
   })
 })
 
@@ -96,7 +96,7 @@ describe('ownership marker and wiring', () => {
   const read = (rel: string) => readFileSync(resolve(here, rel), 'utf8')
 
   it('the live session id itself wears the prefix', () => {
-    expect(CLIENT_ID.startsWith(LU_CLIENT_PREFIX)).toBe(true)
+    expect(CLIENT_ID.startsWith(PNY_CLIENT_PREFIX)).toBe(true)
   })
 
   it('every agent-path submission carries the id, so its jobs are sweepable later', () => {
@@ -113,7 +113,7 @@ describe('ownership marker and wiring', () => {
 
   it('the sweep runs each handoff, after ComfyUI is up and before our submit', () => {
     const handoff = read('../vram-handoff.ts')
-    const sweepAt = handoff.indexOf('await sweepOrphanedLuJobs(CLIENT_ID)')
+    const sweepAt = handoff.indexOf('await sweepOrphanedPnyJobs(CLIENT_ID)')
     expect(sweepAt).toBeGreaterThan(handoff.indexOf('const up = await ensureComfyRunning()'))
     expect(sweepAt).toBeLessThan(handoff.indexOf("emitHandoff('generating'"))
   })

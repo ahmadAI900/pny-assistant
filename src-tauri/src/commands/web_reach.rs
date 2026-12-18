@@ -455,7 +455,7 @@ mod tests {
         assert_eq!(got.body, b"hello");
         let request = page.seen.lock().unwrap().join("\n").to_ascii_lowercase();
         assert!(request.starts_with("get /a?b=c http/1.1"), "{request}");
-        assert!(request.contains("user-agent: mozilla/5.0 (compatible; locallyuncensored-agent/1.0)"), "{request}");
+        assert!(request.contains("user-agent: mozilla/5.0 (compatible; pnyassistant-agent/1.0)"), "{request}");
         assert!(request.contains("accept: text/html,text/plain,application/xhtml+xml;q=0.9,*/*;q=0.5"), "{request}");
         assert!(request.contains("accept-language: en,de;q=0.8"), "{request}");
         assert!(!request.contains("accept-encoding"), "the client asks for no packing: {request}");
@@ -482,7 +482,7 @@ mod tests {
         for stub in [&start, &end] {
             let request = stub.seen.lock().unwrap().join("\n").to_ascii_lowercase();
             assert!(request.contains("user-agent: myresearchbot/2.0 (+contact me)"), "{request}");
-            assert!(!request.contains("locallyuncensored-agent"), "{request}");
+            assert!(!request.contains("pnyassistant-agent"), "{request}");
             assert!(request.contains("accept-language: en,de;q=0.8"), "{request}");
         }
     }

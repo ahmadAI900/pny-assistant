@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * The bar "LU is controlling this computer": up while computer control is
+ * The bar "PNY is controlling this computer": up while computer control is
  * busy and a few seconds longer, not for the minutes its session lives on,
  * and placed inside the main panel so it never covers the navigation.
  *
@@ -52,7 +52,7 @@ describe('how long the bar stays', () => {
     busy.now = true
     act(() => { useComputerStore.getState().setSession(SESSION, 'Ctrl+Alt+Esc') })
     act(() => { vi.advanceTimersByTime(10) })
-    expect(view.getByTestId('computer-control-bar').textContent).toContain('LU is controlling this computer')
+    expect(view.getByTestId('computer-control-bar').textContent).toContain('PNY is controlling this computer')
 
     busy.now = false
     act(() => { vi.advanceTimersByTime(BAR_LINGER_MS - 600) })

@@ -20,7 +20,7 @@ import { seitenAufruf, findeZiel } from '../lib/seite.mjs'
 import { tippVerbot, findeMitRollen } from '../lib/tipp.mjs'
 import { pruefeNichtGeschuetzt, genanntesGeraet } from '../lib/geraete.mjs'
 
-const STANDARD_PKG = 'com.purpledoubled.locallyuncensored'
+const STANDARD_PKG = 'com.purpledoubled.pnyassistant'
 
 function adbPfad() {
   if (process.env.ADB) return process.env.ADB
@@ -99,7 +99,7 @@ export class AndroidDriver {
     throw new Error(`kein laufender Emulator mit AVD "${avd}" (angeschlossen: ${alle.join(', ') || 'nichts'}). Starten: node mobile-tests/geraet.mjs android-start ${avd}`)
   }
 
-  // Legt das Geraet fest. Die Emulatoren von David (LU_Phone, LU_Fresh, LU_Bauer) sind
+  // Legt das Geraet fest. Die Emulatoren von David (PNY_Phone, PNY_Fresh, PNY_Bauer) sind
   // kein Testgeraet: Der Treiber verstellt Schrift, Drehung und Netz und loescht App-Daten.
   // Nur David selbst hebt das mit GERAET_VON_DAVID_ERLAUBT=1 auf.
   async #nimm(serial, avd = null) {

@@ -42,7 +42,7 @@ vi.mock('../../../api/mlx-image', () => ({
 vi.mock('../../../api/mlx-video', () => ({
   getVideoStatus: vi.fn(async () => ({
     available: state.videoInstalled, appleSilicon: true, mlxInstalled: state.videoInstalled, mlxVersion: state.videoInstalled ? '0.4.0' : null,
-    pythonBin: null, modelsRoot: '/Users/t/Library/Caches/lu/mlx-video', outputsRoot: '/Users/t/lu/videos', installedModels: [], running: false,
+    pythonBin: null, modelsRoot: '/Users/t/Library/Caches/pny/mlx-video', outputsRoot: '/Users/t/pny/videos', installedModels: [], running: false,
   })),
   listVideoModels: vi.fn().mockResolvedValue([
     { id: 'wan21-t2v-1.3b', name: 'Wan 2.1 T2V 1.3B', repo: 'Wan-AI/Wan2.1-T2V-1.3B', sizeBytes: 18 * GB, minRamGB: 16, unfiltered: false, description: 'd', installed: true },
@@ -122,8 +122,8 @@ describe('Local Media in Settings is about the engines, not a second model list'
 
   it('names where the files are and whether a token is set', async () => {
     render(createElement(MlxMediaSettings))
-    expect(await screen.findByText('/Users/t/Library/Caches/lu/mlx-video')).toBeTruthy()
-    expect(screen.getByText('/Users/t/lu/videos')).toBeTruthy()
+    expect(await screen.findByText('/Users/t/Library/Caches/pny/mlx-video')).toBeTruthy()
+    expect(screen.getByText('/Users/t/pny/videos')).toBeTruthy()
     expect(await screen.findByText(/A Hugging Face token is set\./)).toBeTruthy()
   })
 

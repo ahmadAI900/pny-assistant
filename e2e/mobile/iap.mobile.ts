@@ -7,11 +7,11 @@
  * the address that credits a purchase and two packs handed in for the test.
  *
  * The store of the system is played by a bridge inside the page (what the
- * plugin lu-native answers), the account server by a route of this spec.
+ * plugin pny-native answers), the account server by a route of this spec.
  * LU Cloud is mocked at the network. Nothing is bought, nothing is signed in
  * for real, nothing leaves the machine.
  *
- *   LU_E2E_PORT=5397 LU_E2E_ONLY=iap npx playwright test --project=mobile
+ *   PNY_E2E_PORT=5397 PNY_E2E_ONLY=iap npx playwright test --project=mobile
  */
 import { expect, test, type Page } from '@playwright/test'
 import { routeCloud } from '../support/cloud-mock'
@@ -86,9 +86,9 @@ async function go(page: Page, step: { route?: string; sheet?: string; props?: un
   await screensLoaded(page)
 }
 
-/** LU_IAP_SHOTS=<folder> saves what a state looked like, to judge it by eye. */
+/** PNY_IAP_SHOTS=<folder> saves what a state looked like, to judge it by eye. */
 async function shot(page: Page, name: string): Promise<void> {
-  const dir = process.env.LU_IAP_SHOTS
+  const dir = process.env.PNY_IAP_SHOTS
   if (dir) await page.screenshot({ path: `${dir}/${name}.png` })
 }
 
@@ -116,7 +116,7 @@ test.describe('the App Store preset as it is built today', () => {
     await expect(visible(page, 'm-account-credits-empty').last()).toBeVisible()
     await expect(page.getByTestId('m-credits-add')).toHaveCount(0)
     await go(page, { sheet: 'settings-add-credits' })
-    await expect(visible(page, 'm-unavailable')).toHaveText('This version of LU does not include this feature.')
+    await expect(visible(page, 'm-unavailable')).toHaveText('This version of PNY does not include this feature.')
     await expect(page.getByTestId('m-iap-sheet')).toHaveCount(0)
     expect(await page.getByTestId('m-app').innerText()).not.toMatch(/add credits|purchase|restore|app store/i)
     // The store was never asked and the server never called.
@@ -151,7 +151,7 @@ for (const size of SIZES) {
         expect(await layout(page), 'sheet with packs').toEqual(CLEAN_LAYOUT)
         await shot(page, `packs-${size.name}-${theme}`)
         expect(await sheet.locator('a[href]').count()).toBe(0)
-        expect(await sheet.innerText()).not.toMatch(/lu-labs|website|https?:|www\./i)
+        expect(await sheet.innerText()).not.toMatch(/pny-labs|website|https?:|www\./i)
 
         await sheet.getByTestId('m-iap-pack').nth(0).tap()
         await expect(sheet.getByTestId('m-iap-credited')).toContainText('Credits added')

@@ -77,7 +77,7 @@ test('an image picked in cloud mode gets its local file from the data: URL', asy
     }
     return mod.ensureLocalFilename({ filename: '', url: dataUrl, width: 64, height: 48 }, 'picked.png').then((r) => r.filename, (e: unknown) => `failed: ${String(e)}`)
   }, ['/src/components/create/experimental/loadImage.ts', url] as const)
-  expect(ref).toBe('/tmp/lu-e2e/videos/start-images/e2e-start.png')
+  expect(ref).toBe('/tmp/pny-e2e/videos/start-images/e2e-start.png')
 })
 
 test('Download saves a gallery item that only has a data: URL', async ({ page }) => {
@@ -96,7 +96,7 @@ test('Download saves a gallery item that only has a data: URL', async ({ page })
     await mod.downloadGalleryItem({ id: 'g1', type: 'image', filename: '', subfolder: '', dataUrl })
     return saves
   }, ['/src/components/create/experimental/galleryDownload.ts', `data:image/png;base64,${picture.toString('base64')}`] as const)
-  expect(saved).toEqual([{ name: 'lu-g1.png', size: picture.length }])
+  expect(saved).toEqual([{ name: 'pny-g1.png', size: picture.length }])
 })
 
 test('the chat model is shown a picture that arrives as a data: URL', async ({ page }) => {

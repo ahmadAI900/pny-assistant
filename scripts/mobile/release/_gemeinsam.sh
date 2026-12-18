@@ -6,7 +6,7 @@
 # src/lib/__tests__/mobile-release-skripte.test.ts prueft:
 #   1. Ein Release-Skript nimmt keine Cargo-Features an. Das Feature abnahme
 #      (inspizierbare WebView, Testhaken) kann so nicht in ein Paket geraten.
-#      VITE_LU_ABNAHME wird zusaetzlich aus der Umgebung geloescht.
+#      VITE_PNY_ABNAHME wird zusaetzlich aus der Umgebung geloescht.
 #   2. Jedes Paket wird nach dem Bau auf den Testhaken geprueft
 #      (pruefe-testhaken.sh), sonst endet das Skript mit Fehler.
 #   3. Hochgeladen wird nie von selbst: nur mit --upload UND dem
@@ -87,17 +87,17 @@ umgebung_setzen() {
   export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:$PATH"
   # Der Testhaken gehoert nie in ein Paket, das veroeffentlicht wird. Die
   # Variable verschwindet hier, gleich was die Shell des Aufrufers traegt.
-  if [ -n "${VITE_LU_ABNAHME:-}" ]; then
-    note "VITE_LU_ABNAHME was set in this shell. It is removed: a release never carries the test hook."
+  if [ -n "${VITE_PNY_ABNAHME:-}" ]; then
+    note "VITE_PNY_ABNAHME was set in this shell. It is removed: a release never carries the test hook."
   fi
-  unset VITE_LU_ABNAHME
+  unset VITE_PNY_ABNAHME
   # Nur =mobile packt die Handy-Oberflaeche ein (Lieferzweig, src/main.tsx).
-  export VITE_LU_BUILD_TARGET=mobile
+  export VITE_PNY_BUILD_TARGET=mobile
   # Der Probelauf sagt es jedem Skript, das er startet (bau-beleg.sh schreibt
   # es in den Baubeleg, die Paketpruefung liest es dort). Ohne --probe ist die
   # Variable weg, gleich was die Shell des Aufrufers traegt.
-  unset LU_RELEASE_PROBE
-  if [ "$PROBE" = "1" ]; then export LU_RELEASE_PROBE=1; fi
+  unset PNY_RELEASE_PROBE
+  if [ "$PROBE" = "1" ]; then export PNY_RELEASE_PROBE=1; fi
 }
 
 # Baupfade aus dem Programm (Sicherheitspruefung r49, Fund N2): ohne
@@ -105,7 +105,7 @@ umgebung_setzen() {
 # also Heimordner und Benutzername (Rust: Panikorte und file!(), C und C++
 # von llama.cpp: __FILE__ in den Assertions). Hier werden sie fuer genau ein
 # Rust-Ziel auf neutrale Namen umgeschrieben:
-#   Heimordner -> /home, Cargo -> /cargo, rustup -> /rustup, Arbeitsbaum -> /lu
+#   Heimordner -> /home, Cargo -> /cargo, rustup -> /rustup, Arbeitsbaum -> /pny
 #
 # pfade_umschreiben <rust-ziel> [<flag> ...]
 #   Rust: CARGO_ENCODED_RUSTFLAGS. Sie schlaegt RUSTFLAGS und die
@@ -136,7 +136,7 @@ pfade_umschreiben() {
     "$HOME=/home"
     "${CARGO_HOME:-$HOME/.cargo}=/cargo"
     "${RUSTUP_HOME:-$HOME/.rustup}=/rustup"
-    "$WURZEL=/lu"
+    "$WURZEL=/pny"
   )
   for teil in "${paare[@]}"; do flags+=("--remap-path-prefix=$teil"); done
   CARGO_ENCODED_RUSTFLAGS="$(IFS="$us"; printf '%s' "${flags[*]}")"
@@ -210,7 +210,7 @@ pfade_konfig_entfernen() {
 # --probe mit --upload schon abgelehnt, hier steht es noch einmal an der
 # Stelle, an der es zaehlt.
 kein_upload_im_probelauf() {
-  if [ "$PROBE" != "0" ] || [ -n "${LU_RELEASE_PROBE:-}" ]; then
+  if [ "$PROBE" != "0" ] || [ -n "${PNY_RELEASE_PROBE:-}" ]; then
     abbruch "this is a probe run. A probe package is never uploaded."
   fi
 }
@@ -235,10 +235,10 @@ pruefe_allgemein() {
     case "$preset" in
       open) ;;
       *)
-        if [ -n "${VITE_LU_REPORT_URL:-}" ] && [ "$VITE_LU_REPORT_URL" != "$PROBE_MELDEADRESSE" ]; then
-          note "PROBE RUN: VITE_LU_REPORT_URL from this shell is not used."
+        if [ -n "${VITE_PNY_REPORT_URL:-}" ] && [ "$VITE_PNY_REPORT_URL" != "$PROBE_MELDEADRESSE" ]; then
+          note "PROBE RUN: VITE_PNY_REPORT_URL from this shell is not used."
         fi
-        export VITE_LU_REPORT_URL="$PROBE_MELDEADRESSE" ;;
+        export VITE_PNY_REPORT_URL="$PROBE_MELDEADRESSE" ;;
     esac
   fi
 
@@ -274,30 +274,30 @@ EOF_VERSION
   # Die Seite About zeigt die Version des Handy-Pakets, nicht die des Desktops:
   # der Handy-Bau bekommt sie als Bau-Konstante (src/dev/phone-version.ts).
   # Fehlt eine der zwei Stellen, zeigte die App wieder die Version aus package.json.
-  if grep -q "typeof __LU_PHONE_VERSION__ === 'string'" "$WURZEL/src/mobile/screens/settings/parts/app-info.ts" 2>/dev/null \
+  if grep -q "typeof __PNY_PHONE_VERSION__ === 'string'" "$WURZEL/src/mobile/screens/settings/parts/app-info.ts" 2>/dev/null \
     && grep -q 'define: PHONE_DEFINE' "$WURZEL/vite.config.ts" 2>/dev/null; then
     ok "the About page shows the version of the phone package (build constant), the desktop version in package.json may differ"
   else
-    missing "the About page does not read the version of the phone package: src/mobile/screens/settings/parts/app-info.ts has to read __LU_PHONE_VERSION__ and vite.config.ts has to define it (src/dev/phone-version.ts). Without that the app shows the desktop version of package.json."
+    missing "the About page does not read the version of the phone package: src/mobile/screens/settings/parts/app-info.ts has to read __PNY_PHONE_VERSION__ and vite.config.ts has to define it (src/dev/phone-version.ts). Without that the app shows the desktop version of package.json."
   fi
 
   # Preset und Meldeadresse: dieselbe Pruefung wie in den Bauskripten.
-  if VITE_LU_STORE_PRESET="$preset" "$WURZEL/scripts/mobile/store-bau-pruefen.sh" release >/dev/null 2>&1; then
+  if VITE_PNY_STORE_PRESET="$preset" "$WURZEL/scripts/mobile/store-bau-pruefen.sh" release >/dev/null 2>&1; then
     case "$preset" in
       open) ok "preset open (no report service needed)" ;;
       *)
-        case "${VITE_LU_REPORT_URL:-}" in
+        case "${VITE_PNY_REPORT_URL:-}" in
           *example.*|*.invalid|*.invalid/*|*.invalid:*|*localhost*|*127.0.0.1*|*'...'*|*'<'*)
-            if [ "$PROBE" = "1" ] && [ "$VITE_LU_REPORT_URL" = "$PROBE_MELDEADRESSE" ]; then
+            if [ "$PROBE" = "1" ] && [ "$VITE_PNY_REPORT_URL" = "$PROBE_MELDEADRESSE" ]; then
               note "PROBE RUN: preset $preset is built with the placeholder $PROBE_MELDEADRESSE instead of the report service address. No report of this package reaches anybody."
             else
-              missing "VITE_LU_REPORT_URL is a placeholder, not the real address of the report service"
+              missing "VITE_PNY_REPORT_URL is a placeholder, not the real address of the report service"
             fi ;;
           *) ok "preset $preset, report service address is set (https)" ;;
         esac ;;
     esac
   else
-    missing "VITE_LU_REPORT_URL is not set to an https address. Preset $preset needs the address of the report service, both stores demand that a report reaches the maker."
+    missing "VITE_PNY_REPORT_URL is not set to an https address. Preset $preset needs the address of the report service, both stores demand that a report reaches the maker."
   fi
 
   # Eine Vorab-Version (X.Y.Z-preN, version-setzen.sh) ist nur fuer den offenen
@@ -310,21 +310,21 @@ EOF_VERSION
     fi
   fi
 
-  # Die Handy-Oberflaeche: auf dem Lieferzweig entscheidet VITE_LU_BUILD_TARGET.
-  if grep -q 'VITE_LU_BUILD_TARGET' "$WURZEL/src/dev/store-build-check.ts" 2>/dev/null; then
-    if grep -q 'VITE_LU_BUILD_TARGET=mobile' "$WURZEL/src-tauri/tauri.$plattform.conf.json"; then
-      ok "tauri.$plattform.conf.json builds the phone interface (VITE_LU_BUILD_TARGET=mobile)"
+  # Die Handy-Oberflaeche: auf dem Lieferzweig entscheidet VITE_PNY_BUILD_TARGET.
+  if grep -q 'VITE_PNY_BUILD_TARGET' "$WURZEL/src/dev/store-build-check.ts" 2>/dev/null; then
+    if grep -q 'VITE_PNY_BUILD_TARGET=mobile' "$WURZEL/src-tauri/tauri.$plattform.conf.json"; then
+      ok "tauri.$plattform.conf.json builds the phone interface (VITE_PNY_BUILD_TARGET=mobile)"
     else
-      missing "tauri.$plattform.conf.json does not set VITE_LU_BUILD_TARGET=mobile in beforeBuildCommand. The package would carry the desktop interface."
+      missing "tauri.$plattform.conf.json does not set VITE_PNY_BUILD_TARGET=mobile in beforeBuildCommand. The package would carry the desktop interface."
     fi
   else
-    note "this branch picks the phone interface at run time. VITE_LU_BUILD_TARGET=mobile is exported for the delivery branch."
+    note "this branch picks the phone interface at run time. VITE_PNY_BUILD_TARGET=mobile is exported for the delivery branch."
   fi
 
   # Platz: ein Rust-Bau-Cache hat 7 bis 48 GB (AGENTEN-REGELN.md).
-  mindest="${LU_MIN_FREE_GB:-40}"
+  mindest="${PNY_MIN_FREE_GB:-40}"
   frei="$(df -g "$WURZEL" | awk 'NR==2{print $4}')"
-  if [ "${frei:-0}" -ge "$mindest" ]; then ok "$frei GB free on the disk"; else missing "only ${frei:-?} GB free on the disk, a build needs $mindest GB (LU_MIN_FREE_GB overrides)"; fi
+  if [ "${frei:-0}" -ge "$mindest" ]; then ok "$frei GB free on the disk"; else missing "only ${frei:-?} GB free on the disk, a build needs $mindest GB (PNY_MIN_FREE_GB overrides)"; fi
 
   # Kein Abbruchgrund, aber man soll wissen, woraus das Paket entsteht.
   note "branch $(git -C "$WURZEL" branch --show-current 2>/dev/null || echo '?'), commit $(git -C "$WURZEL" rev-parse --short HEAD 2>/dev/null || echo '?'), $(git -C "$WURZEL" status --porcelain 2>/dev/null | wc -l | tr -d ' ') uncommitted file(s)"
@@ -361,7 +361,7 @@ vorpruefung_abschliessen() {
 # des Pakets sein, sonst zeigt die Seite About eine andere Version als der Store.
 seite_traegt_version() {
   local version="$1" ist
-  ist="$(sed -n 's/.*<meta name="lu-phone-version" content="\([^"]*\)">.*/\1/p' "$WURZEL/dist/index.html" 2>/dev/null | head -1 || true)"
+  ist="$(sed -n 's/.*<meta name="pny-phone-version" content="\([^"]*\)">.*/\1/p' "$WURZEL/dist/index.html" 2>/dev/null | head -1 || true)"
   if [ "$ist" = "$version" ]; then
     echo "[page] ok    the built page carries version $version (About shows what the package says)"
   else
@@ -373,13 +373,13 @@ seite_traegt_version() {
 # und Baunummer, AUSSERHALB des Bauordners. Play und der offene Bau schreiben
 # ihr APK im Bauordner an dieselbe Stelle, der zweite Bau loescht das erste.
 # Standard ist der Ordner release-pakete neben dem Arbeitsbaum, die Variable
-# LU_RELEASE_PAKETE nennt einen anderen.
-ABLAGE_WURZEL="${LU_RELEASE_PAKETE:-$(dirname "$WURZEL")/release-pakete}"
+# PNY_RELEASE_PAKETE nennt einen anderen.
+ABLAGE_WURZEL="${PNY_RELEASE_PAKETE:-$(dirname "$WURZEL")/release-pakete}"
 ABLAGE=""
 
 # paket_ablegen <ziel> <android|ios> <paket> [<paket> ...]
 # Kopiert jedes Paket mit seinem Baubeleg nach
-#   $ABLAGE_WURZEL/<ziel>-<version>-<baunummer>/LU-<ziel>-<version>-<baunummer>.<endung>
+#   $ABLAGE_WURZEL/<ziel>-<version>-<baunummer>/PNY-<ziel>-<version>-<baunummer>.<endung>
 # und schreibt SHA256SUMS dazu. Liegt dort schon etwas (derselbe Bau noch
 # einmal), wird der alte Ordner zur Seite gestellt, nie ueberschrieben.
 # Danach steht der Ordner in ABLAGE.
@@ -395,7 +395,7 @@ paket_ablegen() {
   if [ "$PROBE" = "1" ]; then name="PROBE-$name"; fi
   mkdir -p "$ABLAGE_WURZEL"
   if im_git_baum "$ABLAGE_WURZEL/x"; then
-    abbruch "the folder for finished packages ($ABLAGE_WURZEL) lies inside a git working tree. Name a folder outside every repository in LU_RELEASE_PAKETE."
+    abbruch "the folder for finished packages ($ABLAGE_WURZEL) lies inside a git working tree. Name a folder outside every repository in PNY_RELEASE_PAKETE."
   fi
   ABLAGE="$ABLAGE_WURZEL/$name"
   if [ -e "$ABLAGE" ]; then
@@ -404,7 +404,7 @@ paket_ablegen() {
   mkdir -p "$ABLAGE"
   for paket in "$@"; do
     [ -f "$paket" ] || abbruch "cannot put away $paket: the file does not exist"
-    kopie="LU-$name.${paket##*.}"
+    kopie="PNY-$name.${paket##*.}"
     if [ "$PROBE" = "1" ]; then kopie="$name.${paket##*.}"; fi
     cp "$paket" "$ABLAGE/$kopie"
     # Der Baubeleg ist ueber den Fingerabdruck an das Paket gebunden, nicht ueber den Namen.

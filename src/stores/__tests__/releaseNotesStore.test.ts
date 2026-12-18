@@ -133,7 +133,7 @@ describe('the notes table', () => {
     const shipping = '2.6.8'
     const prose = proseOf(shipping)
     for (const anchor of [
-      'effort', 'glm 5.3', 'installed', 'lu engine', '8127',
+      'effort', 'glm 5.3', 'installed', 'pny engine', '8127',
       'repair environment', 'model storage', 'civitai', 'hip sdk',
       'vram_total', 'libvulkan1', 'working directory', 'document chat',
       'prompt history', 'side panel', 'researched rather than proven', 'apple music', 'too big to scan',
@@ -238,7 +238,7 @@ describe('the notes table', () => {
       // Ueberarbeitung still heraus.
       'small window above the prompt row', 'an x closes the window',
       'forgets the remembered default', '~/agent-workspace',
-      'switching cloud off starts the lu engine again',
+      'switching cloud off starts the pny engine again',
       'stop in one chat no longer stops',
       'another chat is still answering',
       'replaces what is in it', '0512',
@@ -299,7 +299,7 @@ describe('the notes table', () => {
       'asks the running engine directly',
       // ENG-14, matrix point 83 (review-venvhint.md): the fix itself was
       // stdout being discarded; this is the sentence the sheet promises for it.
-      'python3-venv', 'lu only read stderr',
+      'python3-venv', 'pny only read stderr',
     ]) {
       expect(prose, `${shipping}: nothing about "${anchor}"`).toContain(anchor)
     }

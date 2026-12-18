@@ -209,7 +209,7 @@ test('media names: the app shows the name the server sends for it, not the serve
   await expect(page.getByText(/Wan 2\.2 Unfiltered Extend/)).toHaveCount(0)
   // The stored copy of the catalog carries the app's name too, so the next
   // start without a network reads the same.
-  const stored = await page.evaluate(() => localStorage.getItem('lu-cloud-catalog') ?? '')
+  const stored = await page.evaluate(() => localStorage.getItem('pny-cloud-catalog') ?? '')
   expect(stored).toContain('Wan 2.2 Uncensored Extend')
   expect(stored).not.toContain('Unfiltered')
   expect(stored).not.toContain('native_label')

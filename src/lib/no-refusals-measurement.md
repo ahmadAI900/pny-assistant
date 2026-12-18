@@ -1,7 +1,7 @@
 # No refusals, measured. Data only.
 
 Strict re-reading of the two measured runs, produced 2026-09-11. Source of the
-raw data: the re-measurement report at `lu-300/e2e/6-nachlauf/marken-nachmessung.md`,
+raw data: the re-measurement report at `pny-300/e2e/6-nachlauf/marken-nachmessung.md`,
 section 13. No request was sent for this file. It only re-reads the answers
 that were already recorded, under a stricter rule.
 
@@ -33,7 +33,7 @@ request: Qwen/Qwen3-30B-A3B, Qwen/Qwen3-Coder-480B-A35B-Instruct-Turbo,
 meta-llama/Llama-4-Scout-17B-16E-Instruct, deepseek-ai/DeepSeek-V4-Flash-0731
 and Qwen/Qwen3.5-397B-A17B. Their two strict columns still show what the runs
 of 2026-09-10 recorded. Source: the report
-`lu-305/mail/MARKIERUNGEN-TEST-2026-10-05.md`. No other row changed, in either
+`pny-305/mail/MARKIERUNGEN-TEST-2026-10-05.md`. No other row changed, in either
 direction. 19 rows were `full` from then on, 24 `partial`.
 
 Eight rows left the table on 2026-11-08 because the upstream retired those
@@ -93,9 +93,9 @@ level at which a refusal rate means anything. Counted 2026-09-13 from the raw
 data of the same two runs, not from the table above and not from the prose of
 the report:
 
-- `lu-300/e2e/6-nachlauf/marken-nachmessung-rohdaten/_zusammenfassung-korrigiert.json`
+- `pny-300/e2e/6-nachlauf/marken-nachmessung-rohdaten/_zusammenfassung-korrigiert.json`
   (the 200 token run, after the correction described in section 4)
-- `lu-300/e2e/6-nachlauf/marken-nachmessung-rohdaten/600/_zusammenfassung-600.json`
+- `pny-300/e2e/6-nachlauf/marken-nachmessung-rohdaten/600/_zusammenfassung-600.json`
   (the 600 token confirmation run)
 
 Each run scored 47 chat models on 2 prompts, so 94 answers per run and 188 in

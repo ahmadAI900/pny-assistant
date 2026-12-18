@@ -66,7 +66,7 @@ import { clearPathCatalog, registerPathCatalog, useDownloadStore } from '../down
 import type { DownloadProgress } from '../../types/downloads'
 import type { OrphanDownload } from '../../api/discover'
 
-const DIR = '/data/lu/models'
+const DIR = '/data/pny/models'
 const FILE = { url: 'https://huggingface.co/a/b/resolve/main/Tiny-Q4_K_M.gguf', filename: 'Tiny-Q4_K_M.gguf', expectedBytes: 1000, sha256: 'a'.repeat(64) }
 const row = (status: DownloadProgress['status'], extra: Partial<DownloadProgress> = {}): DownloadProgress => ({ progress: 400, total: 1000, speed: 0, filename: FILE.filename, status, ...extra })
 
@@ -217,7 +217,7 @@ describe('wish 4: one start by path that reads its answer', () => {
     expect(metaAtStart).toEqual({ url: FILE.url, subfolder: 'gguf', destDir: DIR, expectedBytes: FILE.expectedBytes, sha256: FILE.sha256 })
     expect(useDownloadStore.getState().polling).toBe(true)
     // The record is on disk at once, not at the next write window.
-    expect(localStorage.getItem('locally-uncensored-downloads')).toContain(FILE.filename)
+    expect(localStorage.getItem('pny-assistant-downloads')).toContain(FILE.filename)
     useDownloadStore.getState().stopPolling()
   })
 

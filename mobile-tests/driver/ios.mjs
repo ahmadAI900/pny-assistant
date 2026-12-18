@@ -32,7 +32,7 @@ import { vorGeraetestart, pruefeNichtGeschuetzt, genanntesGeraet } from '../lib/
 const HIER = dirname(fileURLToPath(import.meta.url))
 // Die Bundle-ID auf iOS ist eine andere als der Paketname auf Android. APP_PKG gilt schon vor connect(),
 // weil clearData und installApp (FRISCH=1) vorher laufen.
-const STANDARD_PKG = process.env.APP_PKG || 'com.purpledoubled.lu'
+const STANDARD_PKG = process.env.APP_PKG || 'com.purpledoubled.pny'
 const APPIUM_SKRIPT = resolve(HIER, '../ios/appium.sh')
 const WERKZEUG = resolve(HIER, '../.werkzeug')
 const SPRINGBOARD = 'com.apple.springboard'
@@ -324,7 +324,7 @@ export class IosDriver {
     return await this.wda('POST', '/alert/dismiss', {})
   }
 
-  // Systemdialog ueber der App (Berechtigung, "In LU oeffnen?", Einfuegen erlauben) abraeumen.
+  // Systemdialog ueber der App (Berechtigung, "In PNY oeffnen?", Einfuegen erlauben) abraeumen.
   // Gibt null zurueck, wenn keiner offen ist, sonst {text, knoepfe, knopf, art}. Jeder Dialog
   // steht danach in systemDialoge(), damit der Bericht ihn nennen kann.
   // Vorgabe ueber IOS_SYSTEMDIALOG bzw. opts.art:
@@ -657,7 +657,7 @@ export class IosDriver {
   // Promises werden abgewartet. WebKit kennt awaitPromise bei Runtime.evaluate
   // nicht, deshalb in zwei Schritten: auswerten, dann Runtime.awaitPromise.
   async evalJs(src, { timeoutMs = 30000 } = {}) {
-    const r = await this.cdp('Runtime.evaluate', { expression: src, objectGroup: 'lu', returnByValue: false, emulateUserGesture: true }, timeoutMs + 5000)
+    const r = await this.cdp('Runtime.evaluate', { expression: src, objectGroup: 'pny', returnByValue: false, emulateUserGesture: true }, timeoutMs + 5000)
     const fehler = (x) => new Error(`evalJs: ${x.result?.description ?? x.result?.value ?? JSON.stringify(x.result)}`)
     if (r.wasThrown) throw fehler(r)
     let erg = r.result ?? {}
@@ -672,7 +672,7 @@ export class IosDriver {
         erg = w.result ?? {}
       }
     } finally {
-      this.#cdpRoh('Runtime.releaseObjectGroup', { objectGroup: 'lu' }).catch(() => {})
+      this.#cdpRoh('Runtime.releaseObjectGroup', { objectGroup: 'pny' }).catch(() => {})
     }
     return erg.value
   }
@@ -686,9 +686,9 @@ export class IosDriver {
   // Seite frisch, damit jeder Aufruf denselben Ausgangszustand herstellt.
   // Der WebKit-Inspector kennt kein Page.navigate, deshalb ueber location.
   async navigate(url) {
-    const frisch = 'document.readyState === "complete" && location.href !== "about:blank" && window.__luAlt !== 1'
+    const frisch = 'document.readyState === "complete" && location.href !== "about:blank" && window.__pnyAlt !== 1'
     // Laeuft die Navigation an, reisst der JS-Kontext ab. Das ist kein Fehler.
-    await this.evalJs(`(() => { window.__luAlt = 1; setTimeout(() => location.assign(${JSON.stringify(url)}), 0); return 1 })()`)
+    await this.evalJs(`(() => { window.__pnyAlt = 1; setTimeout(() => location.assign(${JSON.stringify(url)}), 0); return 1 })()`)
     try {
       await this.waitFor(frisch, 2500)
     } catch {
@@ -715,8 +715,8 @@ export class IosDriver {
   // ausser waehrend der Lagemessung: Dann schluckt er genau einen Tipp.
   async #zeuge() {
     return await this.evalJs(`(() => {
-      if (window.__luZeuge) return false
-      const z = (window.__luZeuge = { tipp: null, kalib: null, schlucken: false })
+      if (window.__pnyZeuge) return false
+      const z = (window.__pnyZeuge = { tipp: null, kalib: null, schlucken: false })
       const vv = () => window.visualViewport
       const stopp = (e) => { if (z.schlucken) { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault() } }
       window.addEventListener('pointerdown', (e) => {
@@ -758,12 +758,12 @@ export class IosDriver {
     await this.raeumeSystemDialog().catch(() => null)
     let k = null
     for (let versuch = 0; versuch < 3 && !k; versuch++) {
-      await this.evalJs('(() => { const z = window.__luZeuge; z.kalib = null; z.schlucken = true; return 1 })()')
+      await this.evalJs('(() => { const z = window.__pnyZeuge; z.kalib = null; z.schlucken = true; return 1 })()')
       await this.tapPunkt(sx, sy)
-      k = await this.waitFor('window.__luZeuge.kalib', 1200).catch(() => null)
+      k = await this.waitFor('window.__pnyZeuge.kalib', 1200).catch(() => null)
       await warte(250)
     }
-    await this.evalJs('window.__luZeuge && (window.__luZeuge.schlucken = false)').catch(() => {})
+    await this.evalJs('window.__pnyZeuge && (window.__pnyZeuge.schlucken = false)').catch(() => {})
     if (!k) throw new Error('Touch kam in der Seite nicht an (Messung der Lage). Liegt ein natives Fenster ueber der WebView oder ist die App nicht vorn?')
     const v = { dx: sx - k.x, dy: sy - k.y }
     this.#versatz.set(lage, v)
@@ -821,12 +821,12 @@ export class IosDriver {
     if (danach) throw new Error(danach)
     for (let versuch = 0; ; versuch++) {
       await this.#zeuge()
-      await this.evalJs('window.__luZeuge.tipp = null')
+      await this.evalJs('window.__pnyZeuge.tipp = null')
       await this.tapPunkt(p.x + v.dx, p.y + v.dy, opts.dauerMs)
       let angekommen
       for (let i = 0; i < 8; i++) {
         // "weg": Die Seite hat gewechselt (der Tipp hat navigiert), also kam er an.
-        angekommen = await this.evalJs('window.__luZeuge ? window.__luZeuge.tipp : "weg"', { timeoutMs: 3000 }).catch(() => 'weg')
+        angekommen = await this.evalJs('window.__pnyZeuge ? window.__pnyZeuge.tipp : "weg"', { timeoutMs: 3000 }).catch(() => 'weg')
         if (angekommen) break
         await warte(120)
       }
@@ -996,7 +996,7 @@ export class IosDriver {
   //   - Wirkt nur auf Anfragen aus der WebView (fetch, XHR, EventSource, Bilder).
   //     Anfragen der Rust-Seite, WebSockets und Hintergrund-Downloads
   //     (URLSession) laufen weiter. Dafuer ruft der Treiber zusaetzlich den
-  //     Testhaken window.__LU_TEST__.netz(bool) auf, falls die App ihn anbietet.
+  //     Testhaken window.__PNY_TEST__.netz(bool) auf, falls die App ihn anbietet.
   //   - navigator.onLine ist ueberschrieben, nicht echt.
   //   - Adressen auf dem Geraet selbst (127.0.0.1, localhost) bleiben wie auf
   //     einem echten Geraet ohne Netz erreichbar. Mit lokalFrei: false werden
@@ -1005,7 +1005,7 @@ export class IosDriver {
     const ein = an === true || an === 'on' || an === 1
     this.#netzAus = ein ? null : { lokalFrei }
     await this.#netzAnwenden()
-    const haken = await this.evalJs(`(() => { const t = window.__LU_TEST__; if (t && typeof t.netz === 'function') { t.netz(${ein}); return true } return false })()`).catch(() => false)
+    const haken = await this.evalJs(`(() => { const t = window.__PNY_TEST__; if (t && typeof t.netz === 'function') { t.netz(${ein}); return true } return false })()`).catch(() => false)
     await warte(300)
     return { an: ein, art: 'webview-interception', nativerHaken: haken }
   }
@@ -1015,7 +1015,7 @@ export class IosDriver {
     const lokal = '(localhost|127\\.0\\.0\\.1|\\[::1\\])(:|/|$)'
     const muster = aus && aus.lokalFrei ? `^(https?|wss?)://(?!${lokal})` : '^(https?|wss?)://'
     const shim = (offline) =>
-      `(() => { try { Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => ${!offline} }) } catch (e) {} ; if (window.__luNetzAus !== ${offline}) { window.__luNetzAus = ${offline}; window.dispatchEvent(new Event('${offline ? 'offline' : 'online'}')) } return 1 })()`
+      `(() => { try { Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => ${!offline} }) } catch (e) {} ; if (window.__pnyNetzAus !== ${offline}) { window.__pnyNetzAus = ${offline}; window.dispatchEvent(new Event('${offline ? 'offline' : 'online'}')) } return 1 })()`
     // Alte Regeln entfernen, dann neu setzen.
     for (const m of ['^(https?|wss?)://', `^(https?|wss?)://(?!${lokal})`]) await this.#cdpRoh('Network.removeInterception', { url: m, stage: 'request', isRegex: true }).catch(() => {})
     if (aus) {
@@ -1029,7 +1029,7 @@ export class IosDriver {
     } else {
       await this.#cdpRoh('Network.setInterceptionEnabled', { enabled: false }).catch(() => {})
       await this.#cdpRoh('Page.setBootstrapScript', {}).catch(() => {})
-      await this.evalJs(`(() => { if (window.__luNetzAus === undefined) return 0; ${shim(false)}; try { delete navigator.onLine } catch (e) {} ; return 1 })()`).catch(() => {})
+      await this.evalJs(`(() => { if (window.__pnyNetzAus === undefined) return 0; ${shim(false)}; try { delete navigator.onLine } catch (e) {} ; return 1 })()`).catch(() => {})
     }
   }
 
@@ -1138,7 +1138,7 @@ export class IosDriver {
   async clearData() {
     this.#schliesseWs()
     const app = await this.#appPfad()
-    const tmp = await mkdtemp(join(tmpdir(), 'lu-ios-app-'))
+    const tmp = await mkdtemp(join(tmpdir(), 'pny-ios-app-'))
     const kopie = join(tmp, basename(app))
     try {
       await cp(app, kopie, { recursive: true, verbatimSymlinks: true })
@@ -1161,7 +1161,7 @@ export class IosDriver {
     let tmp = null
     try {
       if (/\.(ipa|zip)$/i.test(pfad)) {
-        tmp = await mkdtemp(join(tmpdir(), 'lu-ios-ipa-'))
+        tmp = await mkdtemp(join(tmpdir(), 'pny-ios-ipa-'))
         await lauf('/usr/bin/ditto', ['-x', '-k', pfad, tmp])
         const suche = async (dir, tiefe) => {
           for (const n of await readdir(dir)) {
@@ -1227,14 +1227,14 @@ export class IosDriver {
   // Menuepunkt in Simulator.app braucht ein Fenster. Deshalb eine Naht: Die App
   // loest die Warnung selbst aus. Reihenfolge:
   //   1. opts.js bzw. IOS_LOWMEM_JS: JS-Ausdruck, der das App-Kommando ruft
-  //   2. window.__LU_TEST__.speicherWarnung()  (Testhaken, nur im Pruefbau)
+  //   2. window.__PNY_TEST__.speicherWarnung()  (Testhaken, nur im Pruefbau)
   // Die Stufe (Android: RUNNING_CRITICAL usw.) kennt iOS nicht, es gibt genau eine Warnung.
   async lowMemory(stufe, opts = {}) {
     const js = opts.js ?? process.env.IOS_LOWMEM_JS
     if (js) return { ausgeloest: true, weg: 'js', antwort: await this.evalJs(js) }
-    const da = await this.evalJs('typeof (window.__LU_TEST__ && window.__LU_TEST__.speicherWarnung) === "function"').catch(() => false)
-    if (da) return { ausgeloest: true, weg: 'testhaken', antwort: await this.evalJs('window.__LU_TEST__.speicherWarnung()') }
-    throw new NichtUnterstuetzt('lowMemory', 'Der Simulator nimmt von aussen keine Speicherwarnung an. Die App braucht den Testhaken window.__LU_TEST__.speicherWarnung() (Plugin-Kommando, das im Simulator UIApplication die Warnung ausloesen laesst), oder IOS_LOWMEM_JS nennt den Aufruf.')
+    const da = await this.evalJs('typeof (window.__PNY_TEST__ && window.__PNY_TEST__.speicherWarnung) === "function"').catch(() => false)
+    if (da) return { ausgeloest: true, weg: 'testhaken', antwort: await this.evalJs('window.__PNY_TEST__.speicherWarnung()') }
+    throw new NichtUnterstuetzt('lowMemory', 'Der Simulator nimmt von aussen keine Speicherwarnung an. Die App braucht den Testhaken window.__PNY_TEST__.speicherWarnung() (Plugin-Kommando, das im Simulator UIApplication die Warnung ausloesen laesst), oder IOS_LOWMEM_JS nennt den Aufruf.')
   }
 
   // Deeplink oeffnen. iOS fragt bei laufender App gelegentlich "In ... oeffnen?",

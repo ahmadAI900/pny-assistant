@@ -86,7 +86,7 @@ export function WorkflowFinder({ modelName, modelType }: Props) {
             return tag ? (
               <span
                 key={tagId}
-                className="rounded bg-lu-accent-soft px-1.5 py-0.5 t-label text-lu-accent"
+                className="rounded bg-pny-accent-soft px-1.5 py-0.5 t-label text-pny-accent"
               >
                 {tag.name}
               </span>

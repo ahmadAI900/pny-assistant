@@ -5,7 +5,7 @@
  * von einem Store entfernt:
  *
  *   A  Ein Paket fuer einen Store wird mit dem Cargo-Feature abnahme gebaut
- *      (inspizierbare WebView, Testhaken window.__LU_TEST__).
+ *      (inspizierbare WebView, Testhaken window.__PNY_TEST__).
  *   B  Ein Paket verlaesst das Skript, ohne auf den Testhaken geprueft zu sein.
  *   C  Ein Skript laedt von selbst hoch.
  *
@@ -78,7 +78,7 @@ describe('A: kein Release-Skript baut mit dem Feature abnahme', () => {
       const sh = code(`${REL}/${name}`)
       expect(sh).not.toContain('--features')
       expect(sh).not.toMatch(/abnahme/i)
-      expect(sh).not.toContain('VITE_LU_ABNAHME')
+      expect(sh).not.toContain('VITE_PNY_ABNAHME')
     })
 
     it(`${name} liest seine Argumente ueber die gemeinsame Stelle, die alles Unbekannte ablehnt`, () => {
@@ -98,9 +98,9 @@ describe('A: kein Release-Skript baut mit dem Feature abnahme', () => {
     expect(known.sort()).toEqual(['--confirm', '--dry-run', '--probe', '--upload', '--version', '-h|--help'])
   })
 
-  it('die gemeinsame Stelle loescht VITE_LU_ABNAHME, gleich was die Shell traegt', () => {
-    expect(common).toMatch(/^\s*unset VITE_LU_ABNAHME$/m)
-    expect(common).not.toMatch(/export VITE_LU_ABNAHME/)
+  it('die gemeinsame Stelle loescht VITE_PNY_ABNAHME, gleich was die Shell traegt', () => {
+    expect(common).toMatch(/^\s*unset VITE_PNY_ABNAHME$/m)
+    expect(common).not.toMatch(/export VITE_PNY_ABNAHME/)
   })
 
   it('Android: das Bauskript bekommt ein leeres Feature-Argument, und nur so wird es gerufen', () => {
@@ -108,7 +108,7 @@ describe('A: kein Release-Skript baut mit dem Feature abnahme', () => {
     expect(calls.length).toBeGreaterThan(0)
     for (const call of calls) expect(call).toBe('release "" aarch64')
     // Das Bauskript selbst loescht die Variable vor allem anderen.
-    expect(read('scripts/mobile/android-bauen.sh')).toMatch(/^unset VITE_LU_ABNAHME \|\| true$/m)
+    expect(read('scripts/mobile/android-bauen.sh')).toMatch(/^unset VITE_PNY_ABNAHME \|\| true$/m)
   })
 
   it('iOS: die Argumente der Tauri-CLI stehen fest und werden nicht erweitert', () => {
@@ -163,7 +163,7 @@ describe('B: jedes Paket wird auf den Testhaken geprueft, bevor das Skript es ne
 
   it('die iOS-Pruefung ruft pruefe-testhaken.sh mit der Seite und dem Programm aus dem Paket', () => {
     const sh = code(`${REL}/pruefe-ios-ipa.sh`)
-    expect(sh).toContain('if "$HIER/pruefe-testhaken.sh" "${LU_RELEASE_DIST:-$WURZEL/dist}" "$BIN"; then :; else FEHLER=$((FEHLER + 1)); fi')
+    expect(sh).toContain('if "$HIER/pruefe-testhaken.sh" "${PNY_RELEASE_DIST:-$WURZEL/dist}" "$BIN"; then :; else FEHLER=$((FEHLER + 1)); fi')
     expect(sh).toMatch(/must not be published\."\n\s*exit 1/)
   })
 
@@ -274,7 +274,7 @@ describe('D: der Probelauf (--probe) lockert nur die Meldeadresse und kann nie h
   })
 
   it('die zweite Sperre steht direkt vor jedem Upload-Befehl', () => {
-    expect(common).toMatch(/kein_upload_im_probelauf\(\) \{\n\s*if \[ "\$PROBE" != "0" \] \|\| \[ -n "\$\{LU_RELEASE_PROBE:-\}" \]; then\n\s*abbruch/)
+    expect(common).toMatch(/kein_upload_im_probelauf\(\) \{\n\s*if \[ "\$PROBE" != "0" \] \|\| \[ -n "\$\{PNY_RELEASE_PROBE:-\}" \]; then\n\s*abbruch/)
     for (const name of ENTRY) {
       const command = UPLOAD_COMMAND[name]
       const sh = code(`${REL}/${name}`)
@@ -294,7 +294,7 @@ describe('D: der Probelauf (--probe) lockert nur die Meldeadresse und kann nie h
 
   it('der Probelauf setzt die Platzhalter-Adresse selbst, und nur fuer ein Store-Preset', () => {
     expect(common).toContain('PROBE_MELDEADRESSE="https://lu-release-probe.invalid/report"')
-    const sets = [...common.matchAll(/export VITE_LU_REPORT_URL=/g)]
+    const sets = [...common.matchAll(/export VITE_PNY_REPORT_URL=/g)]
     expect(sets.length).toBe(1)
     const at = sets[0].index!
     // Im Zweig des Probelaufs, hinter dem Fall `open) ;;`.
@@ -307,7 +307,7 @@ describe('D: der Probelauf (--probe) lockert nur die Meldeadresse und kann nie h
 
   it('ohne --probe ist dieselbe Adresse ein Platzhalter und damit ein Abbruch', () => {
     expect(common).toContain("*example.*|*.invalid|*.invalid/*|*.invalid:*|*localhost*|*127.0.0.1*|*'...'*|*'<'*)")
-    expect(common).toMatch(/if \[ "\$PROBE" = "1" \] && \[ "\$VITE_LU_REPORT_URL" = "\$PROBE_MELDEADRESSE" \]; then\n\s*note "PROBE RUN[^\n]*\n\s*else\n\s*missing "VITE_LU_REPORT_URL is a placeholder/)
+    expect(common).toMatch(/if \[ "\$PROBE" = "1" \] && \[ "\$VITE_PNY_REPORT_URL" = "\$PROBE_MELDEADRESSE" \]; then\n\s*note "PROBE RUN[^\n]*\n\s*else\n\s*missing "VITE_PNY_REPORT_URL is a placeholder/)
   })
 
   it('der Probelauf aendert sonst keine Pruefung: PROBE wird nur an den genannten Stellen gelesen', () => {
@@ -323,17 +323,17 @@ describe('D: der Probelauf (--probe) lockert nur die Meldeadresse und kann nie h
   })
 
   it('ein Probe-Paket sagt es im Baubeleg, und die Paketpruefungen lassen es nie als echtes durch', () => {
-    expect(read('scripts/mobile/bau-beleg.sh')).toContain('...(e.LU_RELEASE_PROBE === "1" ? { probe: true } : {}),')
+    expect(read('scripts/mobile/bau-beleg.sh')).toContain('...(e.PNY_RELEASE_PROBE === "1" ? { probe: true } : {}),')
     expect(read('mobile-tests/checks/release.mjs')).toContain('probe: beleg.probe === true')
     const apk = read(`${REL}/pruefe-android-paket.mjs`)
-    expect(apk).toContain("const PROBE = process.env.LU_RELEASE_PROBE === '1'")
+    expect(apk).toContain("const PROBE = process.env.PNY_RELEASE_PROBE === '1'")
     expect(apk).toContain("else pruefe(e.bau?.probe !== true, 'not a probe package', 'this package comes from a probe run (--probe)")
     expect(apk).toContain("if (PROBE) pruefe(e.bau?.probe === true, 'the build receipt says probe'")
     expect(apk).toContain('all checks passed, FOR A PROBE. This package must not be published')
     const ipa = code(`${REL}/pruefe-ios-ipa.sh`)
     expect(ipa).toContain('if [ "$BELEG_PROBE" = "1" ]; then fail "this package comes from a probe run (--probe)')
     // Die Variable kommt nur aus --probe: ohne das Argument loescht die gemeinsame Stelle sie.
-    expect(common).toMatch(/^\s*unset LU_RELEASE_PROBE\n\s*if \[ "\$PROBE" = "1" \]; then export LU_RELEASE_PROBE=1; fi$/m)
+    expect(common).toMatch(/^\s*unset PNY_RELEASE_PROBE\n\s*if \[ "\$PROBE" = "1" \]; then export PNY_RELEASE_PROBE=1; fi$/m)
   })
 })
 
@@ -358,7 +358,7 @@ describe('Ablage: jedes Ziel legt sein Paket in einen eigenen Ordner ausserhalb 
     const names = Object.values(CALL).map((call) => call.split(' ')[1])
     expect(new Set(names).size).toBe(3)
     expect(common).toContain('name="$ziel-$ERWARTETE_VERSION-$code"')
-    expect(common).toContain('ABLAGE_WURZEL="${LU_RELEASE_PAKETE:-$(dirname "$WURZEL")/release-pakete}"')
+    expect(common).toContain('ABLAGE_WURZEL="${PNY_RELEASE_PAKETE:-$(dirname "$WURZEL")/release-pakete}"')
   })
 })
 
@@ -367,7 +367,7 @@ describe('Version: version-setzen.sh findet jede Stelle der Handy-Version', () =
     'src-tauri/tauri.android.conf.json',
     'src-tauri/tauri.ios.conf.json',
     'src-tauri/gen/apple/project.yml',
-    'src-tauri/gen/apple/locally-uncensored_iOS/Info.plist',
+    'src-tauri/gen/apple/pny-assistant_iOS/Info.plist',
   ]
   const DESKTOP = ['src-tauri/tauri.conf.json', 'package.json', 'src-tauri/Cargo.toml']
   const node = (args: string[]) => spawnSync(process.execPath, [join(root, REL, 'handy-version.mjs'), ...args], { encoding: 'utf8' })
@@ -391,7 +391,7 @@ describe('Version: version-setzen.sh findet jede Stelle der Handy-Version', () =
   const NEXT_CODE = codeOf(NEXT, 1)
 
   function copyOfTheTree(): string {
-    const dir = mkdtempSync(join(tmpdir(), 'lu-version-'))
+    const dir = mkdtempSync(join(tmpdir(), 'pny-version-'))
     temps.push(dir)
     for (const rel of [...FILES, ...DESKTOP]) {
       mkdirSync(dirname(join(dir, rel)), { recursive: true })
@@ -506,7 +506,7 @@ describe('Version: version-setzen.sh findet jede Stelle der Handy-Version', () =
     // Vorher: Abbruch, solange package.json eine andere Version trug als das Handy-Paket.
     expect(read(`${REL}/handy-version.mjs`)).not.toMatch(/package\.json carries version/)
     // Jetzt, vor dem Bau: die Seite About liest die Version des Pakets, und der Handy-Bau bekommt sie.
-    expect(common).toContain(`grep -q "typeof __LU_PHONE_VERSION__ === 'string'" "$WURZEL/src/mobile/screens/settings/parts/app-info.ts"`)
+    expect(common).toContain(`grep -q "typeof __PNY_PHONE_VERSION__ === 'string'" "$WURZEL/src/mobile/screens/settings/parts/app-info.ts"`)
     expect(common).toContain(`grep -q 'define: PHONE_DEFINE' "$WURZEL/vite.config.ts"`)
     expect(common).toMatch(/missing "the About page does not read the version of the phone package/)
     // Und nach dem Bau: die gebaute Seite nennt genau die Version des Pakets, sonst Abbruch.
@@ -516,7 +516,7 @@ describe('Version: version-setzen.sh findet jede Stelle der Handy-Version', () =
     expect(ios).toMatch(/^seite_traegt_version "\$VERSION"$/m)
     expect(ios.indexOf('seite_traegt_version "$VERSION"')).toBeLessThan(ios.indexOf(PACKAGE_CHECK['ios-appstore.sh']))
     // Die zwei Stellen, nach denen die Vorpruefung sucht, gibt es wirklich.
-    expect(read('src/mobile/screens/settings/parts/app-info.ts')).toContain("typeof __LU_PHONE_VERSION__ === 'string'")
+    expect(read('src/mobile/screens/settings/parts/app-info.ts')).toContain("typeof __PNY_PHONE_VERSION__ === 'string'")
     expect(read('vite.config.ts')).toContain('define: PHONE_DEFINE')
   })
 
@@ -535,7 +535,7 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
   const cleanEnv = (extra: Record<string, string> = {}): NodeJS.ProcessEnv => {
     const env: NodeJS.ProcessEnv = { ...process.env }
     for (const key of Object.keys(env)) {
-      if (/^(LU_|VITE_LU_|APPLE_|IOS_CERTIFICATE|IOS_MOBILE_PROVISION|API_PRIVATE_KEYS_DIR)/.test(key)) delete env[key]
+      if (/^(PNY_|VITE_PNY_|APPLE_|IOS_CERTIFICATE|IOS_MOBILE_PROVISION|API_PRIVATE_KEYS_DIR)/.test(key)) delete env[key]
     }
     return { ...env, ...extra }
   }
@@ -546,7 +546,7 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
   const temps: string[] = []
   afterAll(() => temps.forEach((dir) => rmSync(dir, { recursive: true, force: true })))
   const temp = () => {
-    const dir = mkdtempSync(join(tmpdir(), 'lu-release-'))
+    const dir = mkdtempSync(join(tmpdir(), 'pny-release-'))
     temps.push(dir)
     return dir
   }
@@ -573,10 +573,10 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
 
     it(`${name} --dry-run baut nichts, sagt was fehlt, und der Upload ist aus`, () => {
       const before = stamp()
-      const r = run(name, ['--version', '3.0.7', '--dry-run'], { VITE_LU_ABNAHME: '1' })
+      const r = run(name, ['--version', '3.0.7', '--dry-run'], { VITE_PNY_ABNAHME: '1' })
       expect([0, 1], r.out).toContain(r.status)
       expect(r.out).toContain('DRY RUN: nothing was built, nothing was uploaded.')
-      expect(r.out).toContain('VITE_LU_ABNAHME was set in this shell. It is removed')
+      expect(r.out).toContain('VITE_PNY_ABNAHME was set in this shell. It is removed')
       expect(r.out).toMatch(UPLOAD_WORD[name] ? /upload: off \(default\)/ : /upload: none/)
       // Die Handy-Version haengt nicht mehr an package.json.
       expect(r.out).toContain('ok       the About page shows the version of the phone package')
@@ -584,8 +584,8 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
       expect(r.out).not.toMatch(/npx tauri|fastlane supply|altool --upload/)
       // Ohne Schluessel und ohne Team in der Umgebung fehlt immer etwas.
       expect(r.status).toBe(1)
-      expect(r.out).toMatch(name === 'ios-appstore.sh' ? /MISSING {2}Apple team: APPLE_DEVELOPMENT_TEAM is not set/ : /MISSING {2}signing key: LU_ANDROID_KEY_PROPERTIES is not set/)
-      if (name !== 'android-offen.sh') expect(r.out).toMatch(/MISSING {2}VITE_LU_REPORT_URL is not set to an https address/)
+      expect(r.out).toMatch(name === 'ios-appstore.sh' ? /MISSING {2}Apple team: APPLE_DEVELOPMENT_TEAM is not set/ : /MISSING {2}signing key: PNY_ANDROID_KEY_PROPERTIES is not set/)
+      if (name !== 'android-offen.sh') expect(r.out).toMatch(/MISSING {2}VITE_PNY_REPORT_URL is not set to an https address/)
       expect(stamp()).toEqual(before)
     })
 
@@ -618,17 +618,17 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
     // Ein frisch signiertes Archiv, damit die Pruefung an einer echten Ausgabe von keytool haengt.
     const dir = temp()
     const secret = `t${Math.random().toString(36).slice(2)}${Date.now()}`
-    const env = { ...cleanEnv(), LU_TEST_STOREPASS: secret }
+    const env = { ...cleanEnv(), PNY_TEST_STOREPASS: secret }
     const store = join(dir, 'test.p12')
     const jar = join(dir, 'test.jar')
     writeFileSync(join(dir, 'a.txt'), 'a')
     expect(spawnSync('zip', ['-q', '-j', jar, join(dir, 'a.txt')]).status).toBe(0)
-    const gen = spawnSync(join(JDK!, 'keytool'), ['-genkeypair', '-keystore', store, '-storetype', 'PKCS12', '-alias', 't', '-keyalg', 'RSA', '-keysize', '2048', '-validity', '1', '-dname', 'CN=LU Test', '-storepass:env', 'LU_TEST_STOREPASS', '-keypass:env', 'LU_TEST_STOREPASS'], { encoding: 'utf8', env })
+    const gen = spawnSync(join(JDK!, 'keytool'), ['-genkeypair', '-keystore', store, '-storetype', 'PKCS12', '-alias', 't', '-keyalg', 'RSA', '-keysize', '2048', '-validity', '1', '-dname', 'CN=PNY Test', '-storepass:env', 'PNY_TEST_STOREPASS', '-keypass:env', 'PNY_TEST_STOREPASS'], { encoding: 'utf8', env })
     expect(gen.status, gen.stderr).toBe(0)
-    const sign = spawnSync(join(JDK!, 'jarsigner'), ['-keystore', store, '-storepass:env', 'LU_TEST_STOREPASS', jar, 't'], { encoding: 'utf8', env })
+    const sign = spawnSync(join(JDK!, 'jarsigner'), ['-keystore', store, '-storepass:env', 'PNY_TEST_STOREPASS', jar, 't'], { encoding: 'utf8', env })
     expect(sign.status, sign.stderr).toBe(0)
     const print = (flags: string[]) => spawnSync(join(JDK!, 'keytool'), [...flags, '-printcert', '-jarfile', jar], { encoding: 'utf8', env: cleanEnv() }).stdout
-    expect(print(['-J-Duser.language=en', '-J-Duser.country=US'])).toMatch(/^Owner: CN=LU Test$/m)
+    expect(print(['-J-Duser.language=en', '-J-Duser.country=US'])).toMatch(/^Owner: CN=PNY Test$/m)
     expect(print(['-J-Duser.language=de', '-J-Duser.country=DE'])).not.toMatch(/^Owner: /m)
     const verify = spawnSync(join(JDK!, 'jarsigner'), ['-J-Duser.language=en', '-J-Duser.country=US', '-verify', jar], { encoding: 'utf8', env: cleanEnv() })
     expect(verify.stdout).toMatch(/^jar verified\./m)
@@ -659,7 +659,7 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
     it('die Sperre vor dem Upload greift auch, wenn nur die Variable gesetzt ist', () => {
       const lock = (setup: string) => spawnSync('/bin/bash', ['-c', `set -euo pipefail\nsource "${join(root, REL, '_gemeinsam.sh')}"\n${setup}\nkein_upload_im_probelauf\necho PASSED\n`], { encoding: 'utf8', env: cleanEnv() })
       expect(lock('').stdout).toContain('PASSED')
-      for (const setup of ['PROBE=1', 'export LU_RELEASE_PROBE=1', 'PROBE=1; UPLOAD=1']) {
+      for (const setup of ['PROBE=1', 'export PNY_RELEASE_PROBE=1', 'PROBE=1; UPLOAD=1']) {
         const r = lock(setup)
         expect(r.status, setup).toBe(2)
         expect(r.stderr).toContain('A probe package is never uploaded')
@@ -669,43 +669,43 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
 
     for (const name of ['android-play.sh', 'ios-appstore.sh']) {
       it(`${name} --probe --dry-run: die Meldeadresse fehlt nicht mehr, alles andere fehlt wie zuvor`, () => {
-        const r = run(name, ['--version', '3.0.7', '--probe', '--dry-run'], { VITE_LU_REPORT_URL: 'https://reports.lu-labs.example.org/real' })
+        const r = run(name, ['--version', '3.0.7', '--probe', '--dry-run'], { VITE_PNY_REPORT_URL: 'https://reports.lu-labs.example.org/real' })
         expect(r.status, r.out).toBe(1)
         expect(r.out).toContain('PROBE RUN: the package is named PROBE')
-        expect(r.out).toContain('PROBE RUN: VITE_LU_REPORT_URL from this shell is not used.')
-        expect(r.out).toMatch(/note {5}PROBE RUN: preset (play|appstore) is built with the placeholder https:\/\/lu-release-probe\.invalid\/report/)
-        expect(r.out).not.toMatch(/MISSING {2}VITE_LU_REPORT_URL/)
+        expect(r.out).toContain('PROBE RUN: VITE_PNY_REPORT_URL from this shell is not used.')
+        expect(r.out).toMatch(/note {5}PROBE RUN: preset (play|appstore) is built with the placeholder https:\/\/pny-release-probe\.invalid\/report/)
+        expect(r.out).not.toMatch(/MISSING {2}VITE_PNY_REPORT_URL/)
         // Schluessel und Team verlangt der Probelauf wie jeder andere.
-        expect(r.out).toMatch(name === 'ios-appstore.sh' ? /MISSING {2}Apple team: APPLE_DEVELOPMENT_TEAM is not set/ : /MISSING {2}signing key: LU_ANDROID_KEY_PROPERTIES is not set/)
+        expect(r.out).toMatch(name === 'ios-appstore.sh' ? /MISSING {2}Apple team: APPLE_DEVELOPMENT_TEAM is not set/ : /MISSING {2}signing key: PNY_ANDROID_KEY_PROPERTIES is not set/)
         expect(r.out).not.toMatch(/npx tauri|\[bauen\]|\[appstore\]/)
       })
 
       it(`${name} ohne --probe: die Adresse des Probelaufs ist ein Platzhalter und fehlt`, () => {
         for (const url of ['https://lu-release-probe.invalid/report', 'https://anything.invalid', 'https://reports.example.com/x']) {
-          const r = run(name, ['--version', '3.0.7', '--dry-run'], { VITE_LU_REPORT_URL: url })
-          expect(r.out, url).toMatch(/MISSING {2}VITE_LU_REPORT_URL is a placeholder/)
+          const r = run(name, ['--version', '3.0.7', '--dry-run'], { VITE_PNY_REPORT_URL: url })
+          expect(r.out, url).toMatch(/MISSING {2}VITE_PNY_REPORT_URL is a placeholder/)
         }
       })
     }
 
     it('eine echte Adresse besteht ohne --probe wie zuvor', () => {
-      const r = run('android-play.sh', ['--version', '3.0.7', '--dry-run'], { VITE_LU_REPORT_URL: 'https://lu-labs.ai/api/report' })
+      const r = run('android-play.sh', ['--version', '3.0.7', '--dry-run'], { VITE_PNY_REPORT_URL: 'https://lu-labs.ai/api/report' })
       expect(r.out).toContain('ok       preset play, report service address is set (https)')
     })
 
     it('android-offen.sh --probe --dry-run setzt keine Meldeadresse: der offene Bau braucht keine', () => {
       const r = run('android-offen.sh', ['--version', '3.0.7', '--probe', '--dry-run'])
       expect(r.out).toContain('PROBE RUN: the package is named PROBE')
-      expect(r.out).toContain('VITE_LU_REPORT_URL is not set: content reports stay in a queue on the phone')
-      expect(r.out).not.toContain('lu-release-probe.invalid')
+      expect(r.out).toContain('VITE_PNY_REPORT_URL is not set: content reports stay in a queue on the phone')
+      expect(r.out).not.toContain('pny-release-probe.invalid')
     })
 
     it('ein Wegwerf-Schluessel bleibt auch im Probelauf abgelehnt', () => {
       const dir = join(temp(), 'wegwerf')
       mkdirSync(dir)
-      writeFileSync(join(dir, 'lu-wegwerf.jks'), '')
-      writeFileSync(join(dir, 'key.properties'), keyProperties(join(dir, 'lu-wegwerf.jks'), 'lu-wegwerf', { store: 'placeholder', key: 'placeholder' }))
-      const r = run('android-play.sh', ['--version', '3.0.7', '--probe', '--dry-run'], { LU_ANDROID_KEY_PROPERTIES: join(dir, 'key.properties') })
+      writeFileSync(join(dir, 'pny-wegwerf.jks'), '')
+      writeFileSync(join(dir, 'key.properties'), keyProperties(join(dir, 'pny-wegwerf.jks'), 'pny-wegwerf', { store: 'placeholder', key: 'placeholder' }))
+      const r = run('android-play.sh', ['--version', '3.0.7', '--probe', '--dry-run'], { PNY_ANDROID_KEY_PROPERTIES: join(dir, 'key.properties') })
       expect(r.out).toMatch(/MISSING {2}throwaway signature/)
     })
 
@@ -716,7 +716,7 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
       writeFileSync(apk, 'probe-apk')
       writeFileSync(`${apk}.bau.json`, JSON.stringify({ art: 'release', preset: 'play', probe: true }))
       const script = `set -euo pipefail\nsource "${join(root, REL, '_gemeinsam.sh')}"\nERWARTETE_VERSION="3.0.7"\nPROBE=1\npaket_ablegen play android "${apk}"\necho "ABLAGE=$ABLAGE"\n`
-      const r = spawnSync('/bin/bash', ['-c', script], { encoding: 'utf8', env: cleanEnv({ LU_RELEASE_PAKETE: ablage }) })
+      const r = spawnSync('/bin/bash', ['-c', script], { encoding: 'utf8', env: cleanEnv({ PNY_RELEASE_PAKETE: ablage }) })
       expect(r.status, r.stderr).toBe(0)
       const dir = /^ABLAGE=(.*)$/m.exec(r.stdout)![1]
       const [, buildCode] = spawnSync(process.execPath, [join(root, REL, 'handy-version.mjs'), 'zeige', 'android'], { encoding: 'utf8' }).stdout.trim().split(' ')
@@ -735,7 +735,7 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
   it('--upload mit dem Wort, aber ohne Zugangsdaten: der Trockenlauf nennt sie als fehlend', () => {
     const play = run('android-play.sh', ['--version', '3.0.7', '--dry-run', '--upload', '--confirm', 'UPLOAD-TO-PLAY'])
     expect(play.status).toBe(1)
-    expect(play.out).toMatch(/MISSING {2}upload: LU_PLAY_SERVICE_ACCOUNT_JSON is not set/)
+    expect(play.out).toMatch(/MISSING {2}upload: PNY_PLAY_SERVICE_ACCOUNT_JSON is not set/)
     const ios = run('ios-appstore.sh', ['--version', '3.0.7', '--dry-run', '--upload', '--confirm', 'UPLOAD-TO-APP-STORE'])
     expect(ios.status).toBe(1)
     for (const key of ['APPLE_API_KEY', 'APPLE_API_ISSUER', 'APPLE_API_KEY_PATH']) expect(ios.out).toMatch(new RegExp(`MISSING {2}upload: ${key} is not set`))
@@ -744,9 +744,9 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
   it('der Wegwerf-Schluessel wird schon vor dem Bau erkannt', () => {
     const dir = join(temp(), 'wegwerf')
     mkdirSync(dir)
-    writeFileSync(join(dir, 'lu-wegwerf.jks'), '')
-    writeFileSync(join(dir, 'key.properties'), keyProperties(join(dir, 'lu-wegwerf.jks'), 'lu-wegwerf', { store: 'placeholder', key: 'placeholder' }))
-    const r = run('android-play.sh', ['--version', '3.0.7', '--dry-run'], { LU_ANDROID_KEY_PROPERTIES: join(dir, 'key.properties') })
+    writeFileSync(join(dir, 'pny-wegwerf.jks'), '')
+    writeFileSync(join(dir, 'key.properties'), keyProperties(join(dir, 'pny-wegwerf.jks'), 'pny-wegwerf', { store: 'placeholder', key: 'placeholder' }))
+    const r = run('android-play.sh', ['--version', '3.0.7', '--dry-run'], { PNY_ANDROID_KEY_PROPERTIES: join(dir, 'key.properties') })
     expect(r.out).toMatch(/MISSING {2}throwaway signature/)
     expect(r.out).not.toContain('placeholder')
   })
@@ -754,7 +754,7 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
   it('eine key.properties mit Luecken nennt die Felder, nie einen Wert', () => {
     const dir = temp()
     writeFileSync(join(dir, 'key.properties'), keyProperties('/nowhere/real.jks', 'release', { store: 'do-not-print-me' }))
-    const r = run('android-offen.sh', ['--version', '3.0.7', '--dry-run'], { LU_ANDROID_KEY_PROPERTIES: join(dir, 'key.properties') })
+    const r = run('android-offen.sh', ['--version', '3.0.7', '--dry-run'], { PNY_ANDROID_KEY_PROPERTIES: join(dir, 'key.properties') })
     expect(r.out).toMatch(/MISSING {2}signing key: key\.properties has no value for keyPassword/)
     expect(r.out).not.toContain('do-not-print-me')
   })
@@ -763,7 +763,7 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
     /** Ruft paket_ablegen so, wie ein Release-Skript es nach dem Bau tut. */
     const ablegen = (ablage: string, ziel: string, files: string[], version = '3.0.7') => {
       const script = `set -euo pipefail\nsource "${join(root, REL, '_gemeinsam.sh')}"\nERWARTETE_VERSION="${version}"\npaket_ablegen ${ziel} android ${files.map((f) => `"${f}"`).join(' ')}\necho "ABLAGE=$ABLAGE"\n`
-      const r = spawnSync('/bin/bash', ['-c', script], { encoding: 'utf8', env: cleanEnv({ LU_RELEASE_PAKETE: ablage }) })
+      const r = spawnSync('/bin/bash', ['-c', script], { encoding: 'utf8', env: cleanEnv({ PNY_RELEASE_PAKETE: ablage }) })
       return { status: r.status, out: `${r.stdout}${r.stderr}`, dir: /^ABLAGE=(.*)$/m.exec(r.stdout)?.[1] ?? '' }
     }
     const fakeBuild = (content: string) => {
@@ -789,12 +789,12 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
 
       expect(play.dir).toBe(join(ablage, `play-3.0.7-${buildCode}`))
       expect(offen.dir).toBe(join(ablage, `offen-3.0.7-${buildCode}`))
-      expect(readFileSync(join(play.dir, `LU-play-3.0.7-${buildCode}.apk`), 'utf8')).toBe('play')
-      expect(readFileSync(join(offen.dir, `LU-offen-3.0.7-${buildCode}.apk`), 'utf8')).toBe('open')
+      expect(readFileSync(join(play.dir, `PNY-play-3.0.7-${buildCode}.apk`), 'utf8')).toBe('play')
+      expect(readFileSync(join(offen.dir, `PNY-offen-3.0.7-${buildCode}.apk`), 'utf8')).toBe('open')
       // Der Baubeleg reist mit, und die Summe stimmt mit der Datei ueberein.
-      expect(JSON.parse(readFileSync(join(play.dir, `LU-play-3.0.7-${buildCode}.apk.bau.json`), 'utf8')).preset).toBe('play')
+      expect(JSON.parse(readFileSync(join(play.dir, `PNY-play-3.0.7-${buildCode}.apk.bau.json`), 'utf8')).preset).toBe('play')
       const sums = readFileSync(join(offen.dir, 'SHA256SUMS'), 'utf8').trim().split('\n')
-      expect(sums).toEqual([`${sha(join(offen.dir, `LU-offen-3.0.7-${buildCode}.apk`))}  LU-offen-3.0.7-${buildCode}.apk`])
+      expect(sums).toEqual([`${sha(join(offen.dir, `PNY-offen-3.0.7-${buildCode}.apk`))}  PNY-offen-3.0.7-${buildCode}.apk`])
       // Das Skript nennt den Ordner und die Summe.
       expect(offen.out).toContain(offen.dir)
       expect(offen.out).toContain(sums[0])
@@ -806,10 +806,10 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
       const second = ablegen(ablage, 'play', [fakeBuild('second')])
       expect(second.status, second.out).toBe(0)
       expect(second.dir).toBe(first.dir)
-      expect(readFileSync(join(second.dir, `LU-play-3.0.7-${buildCode}.apk`), 'utf8')).toBe('second')
+      expect(readFileSync(join(second.dir, `PNY-play-3.0.7-${buildCode}.apk`), 'utf8')).toBe('second')
       const aside = readdirSync(ablage).filter((n) => n.startsWith(`play-3.0.7-${buildCode}.frueher-`))
       expect(aside.length).toBe(1)
-      expect(readFileSync(join(ablage, aside[0], `LU-play-3.0.7-${buildCode}.apk`), 'utf8')).toBe('first')
+      expect(readFileSync(join(ablage, aside[0], `PNY-play-3.0.7-${buildCode}.apk`), 'utf8')).toBe('first')
     })
 
     it('eine Ablage in einem Git-Arbeitsbaum wird abgelehnt, ein fehlendes Paket auch', () => {
@@ -834,7 +834,7 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
       const r = spawnSync('/bin/bash', ['-c', script], { encoding: 'utf8', env: cleanEnv() })
       return { status: r.status, out: `${r.stdout}${r.stderr}` }
     }
-    const page = (version: string) => `<!doctype html><html><head><meta name="lu-phone-version" content="${version}"><title>LU</title></head></html>`
+    const page = (version: string) => `<!doctype html><html><head><meta name="pny-phone-version" content="${version}"><title>PNY</title></head></html>`
 
     it('dieselbe Version besteht', () => {
       const r = check(page('3.0.7'), '3.0.7')
@@ -846,7 +846,7 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
       const other = check(page('3.0.5'), '3.0.7')
       expect(other.status).toBe(2)
       expect(other.out).toContain("dist/index.html says '3.0.5', the package is 3.0.7")
-      const none = check('<!doctype html><html><head><title>LU</title></head></html>', '3.0.7')
+      const none = check('<!doctype html><html><head><title>PNY</title></head></html>', '3.0.7')
       expect(none.status).toBe(2)
       expect(none.out).toContain("says 'nothing'")
       expect(check(null, '3.0.7').status).toBe(2)
@@ -863,11 +863,11 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
       const dir = temp()
       mkdirSync(join(dir, 'assets'))
       writeFileSync(join(dir, 'index.html'), '<!doctype html><div id="root"></div>')
-      writeFileSync(join(dir, 'assets/app.js'), withHook ? 'window.__LU_TEST__={preset(){}}' : 'console.log("LU")')
+      writeFileSync(join(dir, 'assets/app.js'), withHook ? 'window.__PNY_TEST__={preset(){}}' : 'console.log("PNY")')
       return dir
     }
     const binary = (marker: string | null) => {
-      const file = join(temp(), 'liblocally_uncensored_lib.so')
+      const file = join(temp(), 'libpny_assistant_lib.so')
       writeFileSync(file, Buffer.concat([Buffer.from([0, 1, 2, 3]), Buffer.from(`some text ${marker ?? 'nothing special'} more text`), Buffer.from([0, 0])]))
       return file
     }
@@ -880,14 +880,14 @@ describe.skipIf(!onMac)('die Skripte im Lauf (nur macOS, Trockenlauf und Attrapp
     it('der Testhaken in der Seite ist ein Fund', () => {
       const r = run('pruefe-testhaken.sh', [page(true), binary(null)])
       expect(r.status).toBe(1)
-      expect(r.out).toContain('the test hook __LU_TEST__ is in the built page')
+      expect(r.out).toContain('the test hook __PNY_TEST__ is in the built page')
     })
 
-    for (const marker of ['setWebContentsDebuggingEnabled', 'developerExtrasEnabled', 'setInspectable', '__LU_TEST__']) {
+    for (const marker of ['setWebContentsDebuggingEnabled', 'developerExtrasEnabled', 'setInspectable', '__PNY_TEST__']) {
       it(`${marker} im Programm ist ein Fund`, () => {
         const r = run('pruefe-testhaken.sh', [page(false), binary(marker)])
         expect(r.status).toBe(1)
-        expect(r.out).toContain(`'${marker}' is in liblocally_uncensored_lib.so`)
+        expect(r.out).toContain(`'${marker}' is in libpny_assistant_lib.so`)
       })
     }
 
@@ -919,7 +919,7 @@ describe('N2: die Release-Wege schreiben die Baupfade um, die Paketpruefung sieh
 
   it('die gemeinsame Stelle schreibt Heimordner, Cargo, rustup und Arbeitsbaum um, fuer Rust und fuer C/C++', () => {
     expect(common).toMatch(/^pfade_umschreiben\(\) \{$/m)
-    for (const pair of ['"$HOME=/home"', '"${CARGO_HOME:-$HOME/.cargo}=/cargo"', '"${RUSTUP_HOME:-$HOME/.rustup}=/rustup"', '"$WURZEL=/lu"']) expect(common).toContain(pair)
+    for (const pair of ['"$HOME=/home"', '"${CARGO_HOME:-$HOME/.cargo}=/cargo"', '"${RUSTUP_HOME:-$HOME/.rustup}=/rustup"', '"$WURZEL=/pny"']) expect(common).toContain(pair)
     expect(common).toContain('flags+=("--remap-path-prefix=$teil")')
     expect(common).toContain('export CARGO_ENCODED_RUSTFLAGS')
     expect(common).toContain('-ffile-prefix-map=$alt=$neu')
@@ -993,14 +993,14 @@ describe('N2: die Release-Wege schreiben die Baupfade um, die Paketpruefung sieh
         '--remap-path-prefix=/Users/someone=/home',
         '--remap-path-prefix=/Users/someone/.cargo=/cargo',
         '--remap-path-prefix=/Users/someone/.rustup=/rustup',
-        `--remap-path-prefix=${root}=/lu`,
+        `--remap-path-prefix=${root}=/pny`,
       ])
       expect(out).toMatch(/^C=-O2 -ffile-prefix-map=\/Users\/someone=\/home -ffile-prefix-map=\/Users\/someone\/\.cargo=\/cargo /m)
       expect(out).toMatch(/^CXX=-ffile-prefix-map=\/Users\/someone=\/home /m)
     })
 
     it('iOS: die Cargo-Konfiguration traegt sysroot und Umschreibungen und verschwindet wieder', () => {
-      const dir = mkdtempSync(join(tmpdir(), 'lu-pfade-'))
+      const dir = mkdtempSync(join(tmpdir(), 'pny-pfade-'))
       try {
         const script = `set -euo pipefail\nHOME=/Users/someone\nunset CARGO_HOME RUSTUP_HOME CFLAGS CXXFLAGS\nsource "${join(root, REL, '_gemeinsam.sh')}"\nWURZEL="${dir}"\npfade_umschreiben aarch64-apple-ios >/dev/null\npfade_als_cargo_konfig aarch64-apple-ios /SDK/iPhoneOS.sdk >/dev/null\ncat "$WURZEL/.cargo/config.toml"\npfade_konfig_entfernen\n[ ! -e "$WURZEL/.cargo" ] && echo GONE\n`
         const r = spawnSync('/bin/bash', ['-c', script], { encoding: 'utf8' })
@@ -1008,7 +1008,7 @@ describe('N2: die Release-Wege schreiben die Baupfade um, die Paketpruefung sieh
         expect(r.stdout).toMatch(/^CFLAGS_aarch64_apple_ios = \{ value = "-isysroot \/SDK\/iPhoneOS\.sdk -ffile-prefix-map=\/Users\/someone=\/home .*", force = true \}$/m)
         expect(r.stdout).toMatch(/^CXXFLAGS_aarch64_apple_ios = \{ value = "-ffile-prefix-map=\/Users\/someone=\/home .*", force = true \}$/m)
         expect(r.stdout).toMatch(/^OBJCFLAGS = \{ value = "-ffile-prefix-map=\/Users\/someone=\/home .*", force = true \}$/m)
-        expect(r.stdout).toContain(`-ffile-prefix-map=${dir}=/lu`)
+        expect(r.stdout).toContain(`-ffile-prefix-map=${dir}=/pny`)
         expect(r.stdout.trim().endsWith('GONE')).toBe(true)
       } finally {
         rmSync(dir, { recursive: true, force: true })
@@ -1029,7 +1029,7 @@ describe('Vorab-Version: X.Y.Z-preN mit Bau 0, unter der echten Version, nur fue
     'src-tauri/tauri.android.conf.json',
     'src-tauri/tauri.ios.conf.json',
     'src-tauri/gen/apple/project.yml',
-    'src-tauri/gen/apple/locally-uncensored_iOS/Info.plist',
+    'src-tauri/gen/apple/pny-assistant_iOS/Info.plist',
     'src-tauri/tauri.conf.json',
     'package.json',
     'src-tauri/Cargo.toml',
@@ -1037,7 +1037,7 @@ describe('Vorab-Version: X.Y.Z-preN mit Bau 0, unter der echten Version, nur fue
   const temps: string[] = []
   afterAll(() => temps.forEach((dir) => rmSync(dir, { recursive: true, force: true })))
   const copyOfTheTree = () => {
-    const dir = mkdtempSync(join(tmpdir(), 'lu-vorab-'))
+    const dir = mkdtempSync(join(tmpdir(), 'pny-vorab-'))
     temps.push(dir)
     for (const rel of FILES) {
       mkdirSync(dirname(join(dir, rel)), { recursive: true })
@@ -1086,7 +1086,7 @@ describe('Vorab-Version: X.Y.Z-preN mit Bau 0, unter der echten Version, nur fue
     expect(common).toMatch(/missing "\$ERWARTETE_VERSION is a pre-release\. It is built only with android-offen\.sh \(preset open\), never for a store"/)
     if (!onMac) return
     const env = { ...process.env }
-    for (const key of Object.keys(env)) if (/^(LU_|VITE_LU_|APPLE_)/.test(key)) delete env[key]
+    for (const key of Object.keys(env)) if (/^(PNY_|VITE_PNY_|APPLE_)/.test(key)) delete env[key]
     for (const name of ['android-play.sh', 'ios-appstore.sh']) {
       const r = spawnSync('/bin/bash', [join(root, REL, name), '--version', '3.0.7-pre1', '--dry-run'], { encoding: 'utf8', env, timeout: 60_000 })
       expect(r.status, name).toBe(1)

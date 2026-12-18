@@ -17,7 +17,7 @@ import { getProviderIdFromModel } from '../../api/providers/model-name'
 export type ModelPlace = 'device' | 'own' | 'cloud'
 
 export function placeOfProvider(provider: string | null | undefined): ModelPlace {
-  if (provider === 'lu-cloud') return 'cloud'
+  if (provider === 'pny-cloud') return 'cloud'
   if (provider === 'anthropic' || (!!provider && isCompatProviderId(provider))) return 'own'
   return 'device'
 }

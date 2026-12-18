@@ -6,7 +6,7 @@
  * A user diagnosed it as "the system instructions or tools are being
  * injected in the wrong order, causing the Jinja template engine to crash with
  * System message must be at the beginning", and a user, who was hitting it,
- * added "the problem is only in LU" with the same model and the same prompts
+ * added "the problem is only in PNY" with the same model and the same prompts
  * working in other frontends.
  *
  * That is exactly what a strict Jinja chat template does. llama.cpp
@@ -143,7 +143,7 @@ export interface TemplateContract {
   /**
    * 'native' leaves `tool` messages and `assistant.tool_calls` alone; the
    * server or the template handles them.
-   * 'text' carries both as prompt text instead, in the Hermes dialect LU has
+   * 'text' carries both as prompt text instead, in the Hermes dialect PNY has
    * used for tool-less models since 2.5.3.
    */
   toolRole: 'native' | 'text'

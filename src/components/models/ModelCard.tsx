@@ -56,12 +56,12 @@ interface Props {
   engineStopped?: boolean
   /** While that swap runs. The engine can take seconds to load a cold GGUF. */
   useBusy?: boolean
-  /** A14: open the refusal-removal tool for this file. Passed only for LU
+  /** A14: open the refusal-removal tool for this file. Passed only for PNY
    *  Engine rows whose original weights the file names. */
   onRemoveRefusals?: () => void
   /** W33: show a ComfyUI file in its folder (right click). */
   onReveal?: () => void
-  /** W33: give a ComfyUI file the name LU shows (right click). */
+  /** W33: give a ComfyUI file the name PNY shows (right click). */
   onRename?: () => void
 }
 
@@ -84,7 +84,7 @@ export function createTabForArchitecture(architecture: string | undefined): stri
   return null
 }
 
-export function ModelCard({ model, isActive, onSelect, onDelete, onInfo, infoTitle, canDelete = true, onUse, onUnload, unloadBusy = false, useBusy = false, engineStopped: luEngineRuht = false, onRemoveRefusals, onReveal, onRename }: Props) {
+export function ModelCard({ model, isActive, onSelect, onDelete, onInfo, infoTitle, canDelete = true, onUse, onUnload, unloadBusy = false, useBusy = false, engineStopped: pnyEngineRuht = false, onRemoveRefusals, onReveal, onRename }: Props) {
   const typeInfo = TYPE_CONFIG[model.type] || TYPE_CONFIG.text
   const TypeIcon = typeInfo.icon
   const look = modelSkin().card
@@ -109,7 +109,7 @@ export function ModelCard({ model, isActive, onSelect, onDelete, onInfo, infoTit
   // Falschmeldung ueber ein laufendes Backend, und sie traf genau den Kunden,
   // der die LU Engine nie gestartet hat. Wessen Zeile das ist, beantwortet
   // dieselbe Funktion, die auf der Models-Seite den Use-Knopf verteilt.
-  const engineStopped = luEngineRuht && isBuiltinEngineEntry(model)
+  const engineStopped = pnyEngineRuht && isBuiltinEngineEntry(model)
 
   return (
     <>
@@ -167,9 +167,9 @@ export function ModelCard({ model, isActive, onSelect, onDelete, onInfo, infoTit
         )
       )}
 
-      {/* A14: a copy LU's refusal-removal tool made. */}
+      {/* A14: a copy PNY's refusal-removal tool made. */}
       {refusalsRemoved && (
-        <span data-testid="model-card-refusals-removed" className={look.mark} title="LU removed the refusals of this copy. The original model is listed separately.">
+        <span data-testid="model-card-refusals-removed" className={look.mark} title="PNY removed the refusals of this copy. The original model is listed separately.">
           refusals removed
         </span>
       )}

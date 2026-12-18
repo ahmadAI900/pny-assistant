@@ -9,12 +9,12 @@ import { seedOnboardingDone } from './support/cloud-mock'
  * breaks looked worse. It now sits where a user message sits: the same right
  * edge, the same widest width, the same text.
  *
- * Pictures: LU_STEER_SHOTS=<folder> (light and dark, short and pasted text,
+ * Pictures: PNY_STEER_SHOTS=<folder> (light and dark, short and pasted text,
  * wide and narrow).
- * Run: LU_E2E_PORT=5297 CI=1 npx playwright test e2e/steer-note-sits-like-a-user-message.spec.ts
+ * Run: PNY_E2E_PORT=5297 CI=1 npx playwright test e2e/steer-note-sits-like-a-user-message.spec.ts
  */
 
-const OUT = process.env.LU_STEER_SHOTS
+const OUT = process.env.PNY_STEER_SHOTS
 const CONV_ID = 'seeded-steer-chat'
 const SHORT = 'also check the prices in Munich please'
 const PASTED = [
@@ -32,7 +32,7 @@ function seededChat(steer: string, ask = 'find the three most efficient heat pum
   return {
     state: {
       conversations: [{
-        id: CONV_ID, title: 'Heat pumps', model: DEFAULT_MODEL_NAME, systemPrompt: '', mode: 'lu',
+        id: CONV_ID, title: 'Heat pumps', model: DEFAULT_MODEL_NAME, systemPrompt: '', mode: 'pny',
         createdAt: now - 20_000, updatedAt: now - 10_000, personaEnabled: false,
         messages: [
           { id: 'u1', role: 'user', content: ask, timestamp: now - 10_000 },
@@ -73,7 +73,7 @@ async function boot(page: Page, steer: string, width: number, theme: 'light' | '
 
 /** Right edge and width of the user bubble and of the steer bubble. */
 async function boxes(page: Page) {
-  const user = await page.locator('.lu-msg-row-user .lu-msg-user-bubble').first().boundingBox()
+  const user = await page.locator('.pny-msg-row-user .pny-msg-user-bubble').first().boundingBox()
   const steer = await page.getByTestId('steer-note').locator(':scope > div').first().boundingBox()
   return { user: user!, steer: steer! }
 }
@@ -86,7 +86,7 @@ async function measure(page: Page) {
     const lh = parseFloat(getComputedStyle(p).lineHeight)
     return { x: Math.round(r.x * 10) / 10, right: Math.round(r.right * 10) / 10, width: Math.round(r.width * 10) / 10, height: Math.round(r.height), lines: Math.round(p.getBoundingClientRect().height / lh) }
   })
-  return { normal: await one('.lu-msg-row-user .lu-msg-user-bubble'), during: await one('[data-testid="steer-note"] .lu-msg-user-bubble') }
+  return { normal: await one('.pny-msg-row-user .pny-msg-user-bubble'), during: await one('[data-testid="steer-note"] .pny-msg-user-bubble') }
 }
 
 // David, 02.12.2026 (second look): the same text as a normal message and as
@@ -97,10 +97,10 @@ for (const theme of ['light', 'dark'] as const) {
       test(`${theme} ${label} ${width}: normal and during the run, same text, same bubble`, async ({ page }) => {
         await boot(page, text, width, theme, text)
         const m = await measure(page)
-        if (process.env.LU_STEER_MEASURE) console.log(`MEASURE ${theme} ${label} ${width} ${JSON.stringify(m)}`)
+        if (process.env.PNY_STEER_MEASURE) console.log(`MEASURE ${theme} ${label} ${width} ${JSON.stringify(m)}`)
         if (OUT) {
           const main = page.getByRole('main')
-          await page.locator('.lu-msg-row-user').first().scrollIntoViewIfNeeded()
+          await page.locator('.pny-msg-row-user').first().scrollIntoViewIfNeeded()
           await main.screenshot({ path: `${OUT}/vergleich-${theme}-${label}-${width}.png` })
         }
         expect(Math.abs(m.during.x - m.normal.x)).toBeLessThanOrEqual(1.5)

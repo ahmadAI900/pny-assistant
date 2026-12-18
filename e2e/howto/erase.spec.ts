@@ -3,7 +3,7 @@ import { readFileSync } from 'fs'
 import { HOWTO_OUT } from './rec'
 import { bootNoPrice } from './no-price'
 
-// How Erase works. Facts: LU-HowTo/04-inhalte/04-INHALTE.md (Erase: paint over
+// How Erase works. Facts: PNY-HowTo/04-inhalte/04-INHALTE.md (Erase: paint over
 // what should go, no prompt), Composer.tsx ("Paint over what should go, then
 // hit Create." / "Mask ready. Hit Create."), MaskEditor.tsx.
 // Network fixtures: no-price.ts (no price: none is public for Erase). The
@@ -11,7 +11,7 @@ import { bootNoPrice } from './no-price'
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 test('erase', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const rec = await bootNoPrice(page, 'erase', 'How Erase works')
   await rec.openCreate('Erase Object')

@@ -17,10 +17,10 @@
  * fuenf alten Videomodelle fuehren im Seed bis heute keinen Preis, das ist
  * Altbestand und nicht Gegenstand dieses Laufs.
  *
- * Ohne LU_WEB_REPO wird uebersprungen, mit einer Zeile auf stderr. Ein
+ * Ohne PNY_WEB_REPO wird uebersprungen, mit einer Zeile auf stderr. Ein
  * gesetzter Pfad, der kein Web-Checkout ist, laesst den Lauf scheitern.
  *
- * Run: LU_WEB_REPO=/pfad/zum/web npx vitest run \
+ * Run: PNY_WEB_REPO=/pfad/zum/web npx vitest run \
  *   src/lib/render/__tests__/katalog-paritaet-web.test.ts
  */
 import { describe, expect, it } from 'vitest'
@@ -31,8 +31,8 @@ import { CREATE_PRESETS } from '../create-presets'
 import { webCheckout } from '../../__tests__/web-checkout'
 import { DESKTOP_WORT, WEB_PLATZHALTER, alsDesktop, gezeigt, webNamen, webWort } from './web-freigabe-wort'
 
-// Nur LU_WEB_REPO sagt, wo das Web liegt. Frueher wurden Nachbarordner
-// probiert, und ein stehen gebliebener (lu-300-web auf release/3.0.1) hielt
+// Nur PNY_WEB_REPO sagt, wo das Web liegt. Frueher wurden Nachbarordner
+// probiert, und ein stehen gebliebener (pny-300-web auf release/3.0.1) hielt
 // den Waechter am Mac dauerhaft rot. Siehe web-checkout.ts.
 const WEB = webCheckout('katalog-paritaet', ['apps/web/lib/render/cloud-models.ts', 'apps/web/lib/render/retired-models.ts', 'apps/web/lib/billing/credits.ts'])
 

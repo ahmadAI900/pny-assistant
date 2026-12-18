@@ -7,13 +7,13 @@
 import { backendCall, isTauri } from '../api/backend'
 import { log } from './logger'
 import { useSettingsStore } from '../stores/settingsStore'
-import { useLuEngineSwitchStore } from '../stores/luEngineSwitchStore'
+import { usePnyEngineSwitchStore } from '../stores/pnyEngineSwitchStore'
 
 /** The choices Settings offers, in minutes. 0 is never. */
 export const ENGINE_IDLE_UNLOAD_CHOICES = [0, 10, 30, 60, 120] as const
 
 /** Rust's event after an unload (`ENGINE_IDLE_UNLOADED_EVENT`). */
-export const ENGINE_IDLE_UNLOADED_EVENT = 'lu-engine-idle-unloaded'
+export const ENGINE_IDLE_UNLOADED_EVENT = 'pny-engine-idle-unloaded'
 
 /** The minutes a stored value stands for: absent, broken or negative is never. */
 export function idleUnloadMinutes(value: unknown): number {
@@ -53,7 +53,7 @@ export function startEngineIdleUnloadSync(): Promise<void> {
   if (isTauri()) {
     void import('@tauri-apps/api/event')
       .then(({ listen }) => listen<{ minutes?: number }>(ENGINE_IDLE_UNLOADED_EVENT, (e) => {
-        useLuEngineSwitchStore.getState().announce(idleUnloadedNote(idleUnloadMinutes(e.payload?.minutes)), 'info')
+        usePnyEngineSwitchStore.getState().announce(idleUnloadedNote(idleUnloadMinutes(e.payload?.minutes)), 'info')
       }))
       .catch((err) => log.warn('engine_idle_unload.listen_failed', { err }))
   }

@@ -30,7 +30,7 @@ pub const HOST_KIND: &str = if cfg!(target_os = "android") {
 
 /// The name of the property on `window`. Has to match `NATIVE_HOST_KEY` in
 /// src/lib/device-kind.ts, a test below holds the two together.
-pub const HOST_KEY: &str = "__LU_HOST__";
+pub const HOST_KEY: &str = "__PNY_HOST__";
 
 /// The script every webview runs first.
 pub fn init_script() -> String {
@@ -46,7 +46,7 @@ fn script_for(kind: &str) -> String {
 /// The plugin that carries the script into every webview, the onboarding
 /// window included. It has no commands and needs no permission.
 pub fn plugin<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
-    tauri::plugin::Builder::new("lu-host-kind")
+    tauri::plugin::Builder::new("pny-host-kind")
         .js_init_script(init_script())
         .build()
 }
@@ -68,7 +68,7 @@ mod tests {
     #[test]
     fn the_script_sets_a_property_nobody_can_change() {
         let script = script_for("macos");
-        assert!(script.contains("'__LU_HOST__'"), "{script}");
+        assert!(script.contains("'__PNY_HOST__'"), "{script}");
         assert!(script.contains("value: 'macos'"), "{script}");
         assert!(script.contains("writable: false") && script.contains("configurable: false"), "{script}");
         assert_eq!(init_script(), script_for(HOST_KIND));

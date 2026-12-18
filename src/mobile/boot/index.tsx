@@ -109,7 +109,7 @@ export async function bootMobile(): Promise<ReactNode> {
     applyDevStorePreset(location.search, import.meta.env.DEV)
     // The title of the document (index.html, shared with the desktop) carries the long name. A store build has the short one,
     // for whatever reads the title of a web view: a screen reader, a debug list of the system.
-    if (!storePolicy().unfilteredMarketing) document.title = 'LU'
+    if (!storePolicy().unfilteredMarketing) document.title = 'PNY'
     const os = dev.os ?? mobileOS()
 
     // 1
@@ -131,7 +131,7 @@ export async function bootMobile(): Promise<ReactNode> {
     // 3
     applyTheme(dev.theme)
     // The bridge keeps the bars and the window of the system in step with the page from the moment it
-    // is loaded (src/lib/lu-native.ts, set_system_bars with the theme). Loaded here by name and not by
+    // is loaded (src/lib/pny-native.ts, set_system_bars with the theme). Loaded here by name and not by
     // whoever needs it first: the age question and its closed page stand in front of the shell and
     // must get the same bars as every page behind them (acceptance on the large iPhone, G12).
     void nativeBridge()
@@ -219,7 +219,7 @@ export async function bootMobile(): Promise<ReactNode> {
     // 7c: the hook of the acceptance build (mobile-tests/). The constant is
     // replaced when the app is built, so a store build has neither the object
     // nor the file behind it.
-    if (import.meta.env.VITE_LU_ABNAHME === '1') {
+    if (import.meta.env.VITE_PNY_ABNAHME === '1') {
       const { applySavedTestPreset, installTestHook } = await import('../dev/test-hook')
       applySavedTestPreset()
       installTestHook()

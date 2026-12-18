@@ -45,7 +45,7 @@ export function ThreeDHardwareNotice() {
             type="button"
             onClick={toCloud}
             data-testid="three-d-hardware-cloud"
-            className="inline font-medium text-lu-cloud dark:text-lu-cloud-lift hover:underline underline-offset-2"
+            className="inline font-medium text-pny-cloud dark:text-pny-cloud-lift hover:underline underline-offset-2"
           >
             {THREE_D_USE_CLOUD}
           </button>

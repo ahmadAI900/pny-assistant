@@ -11,7 +11,7 @@
  *
  * It has to be synchronous. `setThreadStatus('running')`, the old signal, is
  * five awaits into the send (workspace slug over IPC, server tool support,
- * token budget, memory search, .lurules), and both buttons were free for that
+ * token budget, memory search, .pnyrules), and both buttons were free for that
  * whole stretch. A Remove pressed in the gap changed a store the send had
  * already read past.
  *

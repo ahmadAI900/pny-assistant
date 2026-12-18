@@ -36,7 +36,7 @@ describe('Chat Tools', () => {
   })
 
   it('leave a model that cannot call tools in plain chat, as the old "off" did', () => {
-    expect(chatToolsReach('lu-cloud::no-tools', [{ name: 'lu-cloud::no-tools', type: 'text', supportsTools: false }])).toBe(false)
+    expect(chatToolsReach('pny-cloud::no-tools', [{ name: 'pny-cloud::no-tools', type: 'text', supportsTools: false }])).toBe(false)
     expect(chatToolsReach(null, [])).toBe(false)
   })
 

@@ -1,5 +1,5 @@
 /**
- * Acceptance on Android, round 4, N6: "Continue" after LU was closed in the
+ * Acceptance on Android, round 4, N6: "Continue" after PNY was closed in the
  * middle of an answer wrote a message of the user nobody had written
  * ("Continue your answer exactly where it stopped...") and went on in a
  * second bubble. Expected: the same bubble goes on, nothing in between.

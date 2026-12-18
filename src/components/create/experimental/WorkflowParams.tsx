@@ -3,7 +3,7 @@
 // draws it, keeps the search and the open nodes, and writes the user's values
 // into workflowStore.paramOverrides, which useCreate hands to the run.
 //
-// Built-in LU workflows never come here: this list is only drawn for a
+// Built-in PNY workflows never come here: this list is only drawn for a
 // workflow from the workflow manager (installedWorkflows).
 
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -102,7 +102,7 @@ function NumberInput({ field, value, onChange, id }: {
     <input
       id={id}
       type="number"
-      className={cn(baseFieldClass, 'lu-hud-num')}
+      className={cn(baseFieldClass, 'pny-hud-num')}
       min={min}
       max={max}
       step={step ?? (integer ? 1 : 'any')}
@@ -128,7 +128,7 @@ function FieldControl({ field, value, onChange, id }: {
   const c = field.control
   if (c.kind === 'toggle') {
     return (
-      <input id={id} type="checkbox" className="accent-lu-accent" checked={value === true}
+      <input id={id} type="checkbox" className="accent-pny-accent" checked={value === true}
         onChange={(e) => onChange(e.target.checked)} />
     )
   }
@@ -136,11 +136,11 @@ function FieldControl({ field, value, onChange, id }: {
     return <NumberInput id={id} field={{ ...field, control: c }} value={typeof value === 'number' ? value : Number(field.fileValue)} onChange={onChange} />
   }
   if (c.kind === 'select') {
-    // C79 (3.1.0): LU's own list instead of a native <select>. Windows drew
+    // C79 (3.1.0): PNY's own list instead of a native <select>. Windows drew
     // the native list white with the field's light grey text on it (Win 10,
-    // LU Dark), and a LoRA folder of a few hundred files had no search.
+    // PNY Dark), and a LoRA folder of a few hundred files had no search.
     const options: SelectOption[] = [
-      ...(field.autoByLu ? [{ value: '', label: 'Auto (LU picks a match)' }] : []),
+      ...(field.autoByLu ? [{ value: '', label: 'Auto (PNY picks a match)' }] : []),
       ...c.options.map((o) => ({ value: o, label: workflowOptionText(field.inputKey, o), title: o })),
       // W74: a picture just added with Browse is not in ComfyUI's list yet.
       ...(value !== undefined && value !== '' && !c.options.includes(String(value)) ? [{ value: String(value), label: String(value), title: String(value) }] : []),
@@ -152,7 +152,7 @@ function FieldControl({ field, value, onChange, id }: {
           size="sm"
           options={options}
           searchable={c.options.length > SEARCH_FROM}
-          placeholder={field.autoByLu ? 'Auto (LU picks a match)' : 'Choose…'}
+          placeholder={field.autoByLu ? 'Auto (PNY picks a match)' : 'Choose…'}
           value={value === undefined ? '' : String(value)}
           onChange={(v) => {
             if (v === '') return onChange(undefined)
@@ -167,7 +167,7 @@ function FieldControl({ field, value, onChange, id }: {
     <textarea id={id} rows={3} value={text} onChange={(e) => onChange(e.target.value)}
       className="w-full resize-y rounded-[var(--radius-control)] border border-white/[0.08] bg-white/[0.04] px-2.5 py-1.5 t-control text-gray-200 outline-none transition-colors focus:border-white/25" />
   ) : (
-    <input id={id} type="text" className={baseFieldClass} value={text} placeholder={field.autoByLu ? 'Auto (LU picks a match)' : undefined}
+    <input id={id} type="text" className={baseFieldClass} value={text} placeholder={field.autoByLu ? 'Auto (PNY picks a match)' : undefined}
       onChange={(e) => onChange(e.target.value === '' && field.autoByLu ? undefined : e.target.value)} />
   )
 }
@@ -181,7 +181,7 @@ function FieldRow({ workflowId, field, override, picture = false }: {
 }) {
   const setOverride = useWorkflowStore((s) => s.setParamOverride)
   const changed = override !== undefined
-  // An auto field without a choice shows "Auto": LU replaces the file value.
+  // An auto field without a choice shows "Auto": PNY replaces the file value.
   const shown = changed ? override : field.autoByLu ? undefined : field.fileValue
   const id = `wfp-${workflowId}-${field.nodeId}-${field.inputKey}`
   const write = (v: ParamValue | undefined) => {
@@ -194,7 +194,7 @@ function FieldRow({ workflowId, field, override, picture = false }: {
     <div className={cn(toggle ? 'flex items-center justify-between gap-2' : 'space-y-1')} data-testid={`wf-param-${field.nodeId}-${field.inputKey}`}>
       <label htmlFor={id} title={field.inputKey} className="flex items-center gap-1.5 t-control text-gray-400">
         {label(field.inputKey)}
-        {changed && <span className="h-1.5 w-1.5 rounded-full bg-lu-accent" aria-label="changed" title="Changed from the workflow file" />}
+        {changed && <span className="h-1.5 w-1.5 rounded-full bg-pny-accent" aria-label="changed" title="Changed from the workflow file" />}
       </label>
       {picture ? (
         <div className="flex items-start gap-1.5">
@@ -317,7 +317,7 @@ export function WorkflowParams({ workflow, path = 'workflow' }: { workflow: Work
                   {node.title}
                   {node.title !== node.classType && <span className="ml-1 text-gray-600">{node.classType}</span>}
                 </span>
-                {changed > 0 && <span className="t-mono text-lu-accent">{changed} changed</span>}
+                {changed > 0 && <span className="t-mono text-pny-accent">{changed} changed</span>}
               </button>
               {isOpen && (
                 <div className="space-y-2 px-2 pb-2">
@@ -327,7 +327,7 @@ export function WorkflowParams({ workflow, path = 'workflow' }: { workflow: Work
                       override={overrides?.[field.nodeId]?.[field.inputKey]} />
                   ))}
                   {node.setByLu.length > 0 && (
-                    <p className="t-body text-gray-600">Set by LU: {node.setByLu.join(', ')}</p>
+                    <p className="t-body text-gray-600">Set by PNY: {node.setByLu.join(', ')}</p>
                   )}
                 </div>
               )}

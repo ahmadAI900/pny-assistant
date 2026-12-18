@@ -7,7 +7,7 @@
 //!
 //! A child module of `commands::video`. The ffmpeg is the one the engines
 //! already bring (`imageio-ffmpeg==0.6.0`, pinned in both venvs): the link
-//! the LTX engine keeps in `venv-ltx2/lu-bin/ffmpeg`, else asked of either
+//! the LTX engine keeps in `venv-ltx2/pny-bin/ffmpeg`, else asked of either
 //! venv's Python. Nothing is downloaded.
 //!
 //! Only files inside `outputs_root()` are read, and the result is written
@@ -24,7 +24,7 @@ use std::process::Stdio;
 const MAX_CLIPS: usize = 12;
 
 fn find_ffmpeg() -> Option<PathBuf> {
-    let linked = ltx2mlx::venv_dir().join("lu-bin").join("ffmpeg");
+    let linked = ltx2mlx::venv_dir().join("pny-bin").join("ffmpeg");
     if linked.is_file() {
         return Some(linked);
     }
@@ -61,7 +61,7 @@ pub(super) fn checked_clips(root: &Path, paths: &[String]) -> Result<Vec<PathBuf
         .map(|p| {
             let real = Path::new(p).canonicalize().map_err(|_| bad_request(format!("Clip not found: {p}")))?;
             if !real.starts_with(&root) || !real.is_file() {
-                return Err(bad_request(format!("Only clips LU made can be joined: {p}")));
+                return Err(bad_request(format!("Only clips PNY made can be joined: {p}")));
             }
             Ok(real)
         })
@@ -197,7 +197,7 @@ mod tests {
         let s = |p: &Path| p.to_string_lossy().to_string();
         assert_eq!(checked_clips(root.path(), &[s(&a), s(&b)]).unwrap().len(), 2);
         assert!(checked_clips(root.path(), &[s(&a)]).unwrap_err().contains("two clips"));
-        assert!(checked_clips(root.path(), &[s(&a), s(&c)]).unwrap_err().contains("Only clips LU made"));
+        assert!(checked_clips(root.path(), &[s(&a), s(&c)]).unwrap_err().contains("Only clips PNY made"));
         let sneaky = format!("{}/../{}/c.mp4", root.path().display(), other.path().file_name().unwrap().to_string_lossy());
         assert!(checked_clips(root.path(), &[s(&a), sneaky]).is_err());
         assert!(checked_clips(root.path(), &[s(&a), s(&root.path().join("missing.mp4"))]).unwrap_err().contains("not found"));

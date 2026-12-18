@@ -45,7 +45,7 @@ describe('codexShellGate (H2)', () => {
     })
   })
 
-  // History: the 2.5.7 review hard-wired providerId === 'lu-cloud' into the
+  // History: the 2.5.7 review hard-wired providerId === 'pny-cloud' into the
   // gate, so the confirm toggle silently did nothing on a cloud model (the owner
   // 2026-07-24, "auto approve bei cloud modellen setting nicht funktional").
   // 2.5.9 made it a visible setting that still defaulted ON, and G15a
@@ -63,23 +63,23 @@ describe('codexShellGate (H2)', () => {
         codexConfirmEnabled({
           confirmShell: false,
           cloudOptIn: DEFAULT_SETTINGS.codexCloudConfirmOptIn,
-          providerId: 'lu-cloud',
+          providerId: 'pny-cloud',
         })
       ).toBe(false)
     })
 
     it('a cloud model with the opt-in off behaves exactly like a local one', () => {
-      for (const providerId of [...LOCALS, 'lu-cloud']) {
+      for (const providerId of [...LOCALS, 'pny-cloud']) {
         expect(codexConfirmEnabled({ confirmShell: false, cloudOptIn: false, providerId })).toBe(false)
       }
     })
 
     it('the opt-in is what brings the cloud confirm back', () => {
-      expect(codexConfirmEnabled({ confirmShell: false, cloudOptIn: true, providerId: 'lu-cloud' })).toBe(true)
+      expect(codexConfirmEnabled({ confirmShell: false, cloudOptIn: true, providerId: 'pny-cloud' })).toBe(true)
     })
 
     it('global toggle on: confirms on every provider, cloud arm irrelevant', () => {
-      for (const providerId of [...LOCALS, 'lu-cloud']) {
+      for (const providerId of [...LOCALS, 'pny-cloud']) {
         expect(codexConfirmEnabled({ confirmShell: true, cloudOptIn: false, providerId })).toBe(true)
         expect(codexConfirmEnabled({ confirmShell: true, cloudOptIn: true, providerId })).toBe(true)
       }

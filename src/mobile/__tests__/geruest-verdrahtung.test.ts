@@ -80,13 +80,13 @@ describe('each seam of the logic layer has one caller', () => {
   })
 
   it('the bridge of the native layer is loaded in platform/bridge.ts only', () => {
-    expect(filesCalling(/lu-native/)).toEqual(['mobile/platform/bridge.ts'])
+    expect(filesCalling(/pny-native/)).toEqual(['mobile/platform/bridge.ts'])
   })
 })
 
 describe('the store building blocks are wired once and cannot be loosened', () => {
   it('the preset of a build is read in policy/storePolicy.ts and nowhere else', () => {
-    expect(filesCalling(/VITE_LU_STORE_PRESET/)).toEqual(['mobile/policy/storePolicy.ts'])
+    expect(filesCalling(/VITE_PNY_STORE_PRESET/)).toEqual(['mobile/policy/storePolicy.ts'])
   })
 
   it('no source outside the policy folder forces a preset', () => {
@@ -119,6 +119,6 @@ describe('the store building blocks are wired once and cannot be loosened', () =
 
   it('the consent is saved by the sheet only and the report address is read in one place', () => {
     expect(filesCalling(/\banswerAiConsent\s*\(/).filter((rel) => !rel.includes('__tests__'))).toEqual(['mobile/policy/ConsentSheet.tsx', 'mobile/policy/consent.ts'])
-    expect(filesCalling(/VITE_LU_REPORT_URL/)).toEqual(['mobile/policy/report.ts'])
+    expect(filesCalling(/VITE_PNY_REPORT_URL/)).toEqual(['mobile/policy/report.ts'])
   })
 })

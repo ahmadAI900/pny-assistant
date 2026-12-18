@@ -52,7 +52,7 @@ export function buildGlb(mesh: GlbMesh): Uint8Array {
     attributes.COLOR_0 = 2
   }
   const json: Record<string, unknown> = {
-    asset: { version: '2.0', generator: 'LU test' },
+    asset: { version: '2.0', generator: 'PNY test' },
     scene: 0,
     scenes: [{ nodes: [0] }],
     nodes: [{ mesh: 0 }],

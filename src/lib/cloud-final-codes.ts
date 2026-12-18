@@ -10,7 +10,7 @@
  *    itself), after the proxy's own two attempts.
  *
  * Each comes with an English sentence that says what to do and that nothing
- * was charged. LU shows it as it is and sends nothing again: not the
+ * was charged. PNY shows it as it is and sends nothing again: not the
  * thinking ladder of the provider (a 422 normally reads as "drop a knob"),
  * not the thinking downgrade of the chat, not the agent's retry.
  */

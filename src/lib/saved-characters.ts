@@ -2,7 +2,7 @@
 // look of a character who appeared in a video I generated, is there a way to
 // simply save that character?").
 //
-// A character in LU was only ever a trained LoRA. This is the short way in
+// A character in PNY was only ever a trained LoRA. This is the short way in
 // front of that: a name plus a handful of photos, kept on this machine. The
 // photos load back into the reference strip with one click (models that read
 // several photos of a figure need no training at all), or go to Character
@@ -31,7 +31,7 @@ export interface StoredCharacter {
   photos: { type: string; bytes: ArrayBuffer }[]
 }
 
-const DB_NAME = 'lu-saved-characters'
+const DB_NAME = 'pny-saved-characters'
 const STORE = 'characters'
 
 const hasIDB = (): boolean => {

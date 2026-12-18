@@ -30,7 +30,7 @@ export function formatCount(n: number): string {
   return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 }
 
-const PREFIX = 'lu-long-text-height:'
+const PREFIX = 'pny-long-text-height:'
 /** A height outside this range is a broken entry, not a choice. */
 const MIN_HEIGHT = 40
 const MAX_HEIGHT = 4000

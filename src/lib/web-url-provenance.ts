@@ -21,7 +21,7 @@
 // as "stood in a result". The gate's own refusal names the address it refused,
 // and an error of a tool names the address it could not reach; counted as a
 // result, both made that very address pass on the next try. And a no on the
-// card holds for the site until the user's next message, as a no in the LU
+// card holds for the site until the user's next message, as a no in the PNY
 // browser holds for the run (C53, lib/browser-said-no.ts): the model is not
 // to ask the same site again in the same turn.
 
@@ -37,7 +37,7 @@ const URL_IN_TEXT = /https?:\/\/[^\s<>"'`)\]}]+/gi
 /** Tools whose results are web content (their links were chosen by a page). */
 const WEB_TOOLS = new Set(['web_search', 'web_fetch', 'web_research', 'browser_open', 'browser_snapshot', 'browser_scroll', 'browser_click_link', 'browser_back', 'browser_click', 'browser_type', 'browser_select', 'browser_submit'])
 
-/** The answer of a declined action in the LU browser (lib/browser-tools.ts). */
+/** The answer of a declined action in the PNY browser (lib/browser-tools.ts). */
 const SAID_NO = /^\s*The user said no to\b/i
 
 /**

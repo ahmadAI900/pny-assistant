@@ -1,4 +1,4 @@
-// The card in front of every change LU makes to itself from the chat (A11,
+// The card in front of every change PNY makes to itself from the chat (A11,
 // grown in C60 / 3.1.0).
 //
 // Same promise bridge as codexConfirmStore: the tool awaits an answer, the
@@ -13,7 +13,7 @@
 // never from text the model wrote:
 //  - one setting   (set_setting):  label, from → to, note
 //  - several       (set_settings): one line per change, each one can be unticked
-//  - an action     (lu_models, lu_service, lu_download): what happens, what it costs
+//  - an action     (pny_models, pny_service, pny_download): what happens, what it costs
 // `risk: 'strong'` draws the red card (local API, phone remote, downloads by link).
 
 import { create } from 'zustand'

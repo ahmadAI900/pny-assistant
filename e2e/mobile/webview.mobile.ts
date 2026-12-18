@@ -117,7 +117,7 @@ test.describe('a web view that is too old', () => {
     const notice = page.getByTestId('m-webview-too-old')
     await expect(notice).toBeVisible()
     await expect(notice.getByRole('heading')).toHaveText('Update Android System WebView')
-    await expect(notice).toContainText('This phone has version 98. LU needs version 111 or newer.')
+    await expect(notice).toContainText('This phone has version 98. PNY needs version 111 or newer.')
     await expect(notice).toContainText('Search for Android System WebView.')
     // Nothing sticks out sideways on a phone.
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)

@@ -129,7 +129,7 @@ describe('poses', () => {
   })
 
   it('turns a part about a pivot and can carry the pivot along', () => {
-    // The L, turned to a prompt: its corner (5, 14) must land on (7.6, 10).
+    // The P, turned to a prompt: its pivot (5, 14) must land on (7.6, 10).
     const pose = track(turnAbout('GL', { x: 5, y: 14 }, -135, { x: 7.6, y: 10 })).p[0]
     const c = centreOf('GL')
     const rad = (pose.a * Math.PI) / 180

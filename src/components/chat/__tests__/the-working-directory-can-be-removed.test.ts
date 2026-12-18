@@ -88,7 +88,7 @@ describe('the way out of a folder is on screen', () => {
   })
 
   it('is there in Cloud mode', () => {
-    useModelStore.setState({ activeModel: 'lu-cloud::zai-org/GLM-5.3-Flash' })
+    useModelStore.setState({ activeModel: 'pny-cloud::zai-org/GLM-5.3-Flash' })
     act(() => useCodexStore.getState().setWorkingDirectory(WINDOWS_PATH))
     show()
     expect(removeButton()).not.toBeNull()

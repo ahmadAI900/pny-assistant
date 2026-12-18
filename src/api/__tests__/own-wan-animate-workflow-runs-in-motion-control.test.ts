@@ -1,6 +1,6 @@
 /**
  * Discord, thread "I can't launch Wan2.2" (15.10.2026): the QuantStack example
- * workflow for Wan 2.2 Animate GGUF ran in ComfyUI itself, and LU could not
+ * workflow for Wan 2.2 Animate GGUF ran in ComfyUI itself, and PNY could not
  * run it. Three things stood in the way on 3.0.7:
  *   - the import read no model input from UnetLoaderGGUF and had no field for
  *     the driving clip (VHS_LoadVideo, LoadVideo), so neither could be filled;

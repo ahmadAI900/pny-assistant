@@ -77,7 +77,7 @@ def _stand_ins():
 def _load_server():
     sys.modules.update(_stand_ins())
     path = Path(__file__).resolve().parents[1] / "server.py"
-    spec = importlib.util.spec_from_file_location("lu_mlx_server_under_test", path)
+    spec = importlib.util.spec_from_file_location("pny_mlx_server_under_test", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

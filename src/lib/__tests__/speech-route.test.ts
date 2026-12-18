@@ -43,7 +43,7 @@ describe('External HTTP', () => {
 describe('ein Modell ohne Ton', () => {
   const engine = sttRoute({ ...leer, sttMode: 'engine' }, 'http://127.0.0.1:8127/v1')
   it('die echte Absage von llama-server wird zu einem Satz mit Ausweg', () => {
-    const satz = speechRefusalText('speech-to-text HTTP 501 from lu-engine: {"error":{"code":501,"message":"The current model does not support audio input."}}', engine)
+    const satz = speechRefusalText('speech-to-text HTTP 501 from pny-engine: {"error":{"code":501,"message":"The current model does not support audio input."}}', engine)
     expect(satz).toContain('LFM3 Audio or LFM3 Omni in the LU Engine')
     expect(speechRefusalText('external TTS HTTP 501: {"error":{"message":"this server does not support audio generation"}}', engine)).toContain('takes no sound')
   })

@@ -8,7 +8,7 @@ pub mod character_files;
 #[cfg(desktop)]
 pub mod cloud_file;
 pub mod repo_map;
-// Which attention flag a ComfyUI that LU starts gets (Comfy Kitchen, flash).
+// Which attention flag a ComfyUI that PNY starts gets (Comfy Kitchen, flash).
 pub mod comfy_attention;
 pub mod comfy_folders;
 pub mod comfy_user_paths;
@@ -21,7 +21,7 @@ pub mod computer;
 pub mod custom_models;
 pub mod download;
 // The same download commands on a phone, where the transfer belongs to the
-// operating system (plugins/lu-native).
+// operating system (plugins/pny-native).
 pub mod download_mobile;
 // The newest published version, for the update hint of the open Android package.
 #[cfg(any(mobile, test))]
@@ -140,7 +140,7 @@ pub mod saved_characters_backup;
 pub mod search;
 pub mod search_tiers;
 pub mod secret;
-// The seal on LU's vault entries while the agent sandbox is on (Windows,
+// The seal on PNY's vault entries while the agent sandbox is on (Windows,
 // 3.1.8). The pure part, built and tested everywhere.
 pub mod secret_seal;
 // Where the keychain commands keep values on Linux (GitHub #226). The file

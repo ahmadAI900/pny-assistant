@@ -1,9 +1,9 @@
-//! Die Knoten-Pakete in ComfyUIs `custom_nodes/` aus LU heraus verwalten
+//! Die Knoten-Pakete in ComfyUIs `custom_nodes/` aus PNY heraus verwalten
 //! (GitHub-Wunsch #14, Discussion #72): auflisten, per Git-Link holen,
 //! aktualisieren und in den Papierkorb legen.
 //!
 //! Holen und Aktualisieren laufen ueber `install_custom_node`
-//! (custom_nodes.rs), denselben Weg, den LU fuer seine eigenen Pakete nimmt:
+//! (custom_nodes.rs), denselben Weg, den PNY fuer seine eigenen Pakete nimmt:
 //! git, dann die `requirements.txt` in ComfyUIs Python, mit Torch-Sperre und
 //! Freigabe gesperrter Dateien. Hier stehen nur die Teile, die es dort nicht
 //! gibt: welche Links angenommen werden, welche Ordnernamen gelten, was im
@@ -65,7 +65,7 @@ pub(crate) fn node_repo_from_url(raw: &str) -> Result<NodeRepo, String> {
         return Err(format!("Only https links are accepted. {ASK}"));
     };
     if rest.contains(['?', '#', '@', '\\', '%']) {
-        return Err(format!("That link carries extra parts LU does not accept. {ASK}"));
+        return Err(format!("That link carries extra parts PNY does not accept. {ASK}"));
     }
     let rest = rest.trim_end_matches('/');
     let mut parts = rest.split('/');
@@ -73,7 +73,7 @@ pub(crate) fn node_repo_from_url(raw: &str) -> Result<NodeRepo, String> {
     let host = host.strip_prefix("www.").unwrap_or(&host).to_string();
     if !NODE_REPO_HOSTS.contains(&host.as_str()) {
         return Err(format!(
-            "LU installs node packs from github.com, gitlab.com and codeberg.org only. {ASK}"
+            "PNY installs node packs from github.com, gitlab.com and codeberg.org only. {ASK}"
         ));
     }
     let mut path: Vec<&str> = parts.collect();
@@ -91,7 +91,7 @@ pub(crate) fn node_repo_from_url(raw: &str) -> Result<NodeRepo, String> {
     }
     let folder = path.last().copied().unwrap_or("").to_string();
     if !valid_pack_folder(&folder) {
-        return Err(format!("LU cannot use that repository name as a folder. {ASK}"));
+        return Err(format!("PNY cannot use that repository name as a folder. {ASK}"));
     }
     Ok(NodeRepo { url: format!("https://{}/{}", host, path.join("/")), folder })
 }
@@ -352,7 +352,7 @@ pub async fn list_custom_nodes(state: State<'_, AppState>) -> Result<serde_json:
         return Ok(serde_json::json!({
             "available": false,
             "reason": format!(
-                "Your ComfyUI runs on {}. LU cannot manage node packs on another machine. Install them there, then restart that ComfyUI.",
+                "Your ComfyUI runs on {}. PNY cannot manage node packs on another machine. Install them there, then restart that ComfyUI.",
                 remote.host
             ),
             "packs": [],
@@ -400,7 +400,7 @@ pub(crate) fn pack_path(custom_nodes: &Path, folder: &str, in_disabled_dir: bool
 /// Haelfte verschieben).
 fn movable(path: &Path) -> Result<(), String> {
     let mut probe = path.as_os_str().to_owned();
-    probe.push(".lu-check.disabled");
+    probe.push(".pny-check.disabled");
     let probe = PathBuf::from(probe);
     std::fs::rename(path, &probe).map_err(|e| crate::os_error::english(&e))?;
     if let Err(e) = std::fs::rename(&probe, path) {
@@ -414,7 +414,7 @@ fn movable(path: &Path) -> Result<(), String> {
 }
 
 /// Die Regel des Entfernens, ohne Dateisystem und ohne Prozess pruefbar:
-/// erst schauen, ob sich das Paket bewegen laesst; wenn nicht, LUs eigenes,
+/// erst schauen, ob sich das Paket bewegen laesst; wenn nicht, PNYs eigenes,
 /// ruhendes ComfyUI anhalten, dann in den Papierkorb, dann ComfyUI wieder
 /// starten. Gibt zurueck, ob ComfyUI dabei neu gestartet wurde.
 pub(crate) fn trash_freeing_lock(
@@ -453,7 +453,7 @@ pub async fn remove_custom_node(
     inDisabledDir: Option<bool>,
 ) -> Result<serde_json::Value, String> {
     if let Some(remote) = crate::commands::download::remote_comfy(&state) {
-        return Err(format!("Your ComfyUI runs on {}. LU cannot remove node packs on another machine.", remote.host));
+        return Err(format!("Your ComfyUI runs on {}. PNY cannot remove node packs on another machine.", remote.host));
     }
     let comfy_path = { state.comfy_path.lock().unwrap().clone() };
     tauri::async_runtime::spawn_blocking(move || {

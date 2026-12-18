@@ -11,7 +11,7 @@ interface EmptyProps {
   /** One sentence: why it is empty or what fills it. */
   children?: ReactNode
   /** The single action that fixes it. This is the one place on the page
-   *  where a `.lu-primary` stands, because the surface has exactly one. */
+   *  where a `.pny-primary` stands, because the surface has exactly one. */
   action?: ReactNode
 }
 

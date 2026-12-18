@@ -27,7 +27,7 @@ export function storageIsLow(freeBytes: number | null): boolean {
   return typeof freeBytes === 'number' && freeBytes >= 0 && freeBytes < LOW_STORAGE_BYTES
 }
 
-/** Bytes the WebView holds for LU: chats, settings, files, caches. 0 when it cannot say. */
+/** Bytes the WebView holds for PNY: chats, settings, files, caches. 0 when it cannot say. */
 export async function appDataBytes(): Promise<number> {
   const report = await storageEstimate().catch(() => null)
   return report?.usageBytes ?? 0

@@ -88,7 +88,7 @@ function Unknown({ entry }: { entry: PageEntry }) {
   return (
     <Page title="Not found">
       <ErrorState title="This page does not exist" testid="m-page-unknown" actions={<Button block onPress={() => void navApi.back()}>Back</Button>}>
-        {`LU has no page for ${entry.route}.`}
+        {`PNY has no page for ${entry.route}.`}
       </ErrorState>
     </Page>
   )

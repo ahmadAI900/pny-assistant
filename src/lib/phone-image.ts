@@ -14,7 +14,7 @@
  *    a render model does not. So a JPEG with a rotation note is always encoded
  *    again, upright, and never passed through byte for byte.
  *  - HEIC: decoded where the WebView can (iOS). The WebView of Android cannot;
- *    there the system decodes it (plugin lu-native, `transcode_image`, which
+ *    there the system decodes it (plugin pny-native, `transcode_image`, which
  *    is `ImageDecoder`) and hands back a JPEG, upright and at most 4096 px.
  *    Only when that fails too (Android 8, a broken file) is the caller told
  *    so, with a flag, and says what to do next.
@@ -193,7 +193,7 @@ function decodeInBrowser(file: Blob): Promise<DecodedImage> {
 
 /** The decoder of the system, through the native layer. Present in the Android app only. */
 async function transcodeNatively(file: Blob, name: string, maxSide: number): Promise<Blob | null> {
-  const native = await import('./lu-native')
+  const native = await import('./pny-native')
   if (typeof native.transcodeImage !== 'function') return null
   return (await native.transcodeImage(file, name, { maxSide })).blob
 }

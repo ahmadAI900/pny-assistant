@@ -5,7 +5,7 @@
 # stops the build here instead of reaching a release unseen.
 #
 #   scripts/pin-appimage-tools.sh [cache-dir]     (default: ~/.cache/tauri)
-#   LU_APPIMAGE_TOOLS_FROM=<dir>  take the files from a folder instead of the
+#   PNY_APPIMAGE_TOOLS_FROM=<dir>  take the files from a folder instead of the
 #                                 network (the test of this script)
 #
 # The runtime (runtime-x86_64) is the first code that runs when somebody starts
@@ -20,7 +20,7 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 list="$here/appimage-tools.sha256"
 cache="${1:-${XDG_CACHE_HOME:-$HOME/.cache}/tauri}"
-from="${LU_APPIMAGE_TOOLS_FROM:-}"
+from="${PNY_APPIMAGE_TOOLS_FROM:-}"
 runtime_key="$here/appimage-runtime-key.asc"
 runtime_fingerprint="570C77ACEA40C0F1B758902CBF96CCA56490F695"
 
@@ -76,7 +76,7 @@ echo "ok  runtime-x86_64.sig  good signature by $runtime_fingerprint"
 rm -f "$work/runtime-x86_64.sig"
 
 # All seven are the pinned files: only now do the six that are used move on.
-runtime="$cache/lu-appimage-runtime/runtime-x86_64"
+runtime="$cache/pny-appimage-runtime/runtime-x86_64"
 mkdir -p "$(dirname "$runtime")"
 mv -f "$work/runtime-x86_64" "$runtime"
 mv -f "$work"/* "$cache"/

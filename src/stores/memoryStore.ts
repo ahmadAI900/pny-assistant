@@ -245,7 +245,7 @@ function queryWords(query: string): string[] {
  * meaning, through the embedder. A phone holds one model and never loads the
  * embedder for memory, so only a shared word finds a memory there, and a
  * question rarely repeats the words of the fact it asks about. What the user
- * told LU about themselves is short and is exactly what such a question is
+ * told PNY about themselves is short and is exactly what such a question is
  * after: on a phone the places a word match left free go to the newest of
  * those notes. The tier still caps count, kind and tokens.
  */
@@ -860,8 +860,8 @@ function unescapeMdContent(s: string): string {
  * are `escapeMdContent`'s doing, undo them", absent means "leave every
  * character exactly as written, this predates escaping".
  */
-const MD_FORMAT_MARKER = '<!-- lu-memory-format: 2 -->'
-const MD_FORMAT_MARKER_RE = /<!--\s*lu-memory-format:\s*2\s*-->/
+const MD_FORMAT_MARKER = '<!-- pny-memory-format: 2 -->'
+const MD_FORMAT_MARKER_RE = /<!--\s*pny-memory-format:\s*2\s*-->/
 
 /**
  * The date the export writes: `YYYY-MM-DD`, not a locale string.
@@ -1541,7 +1541,7 @@ export const useMemoryStore = create<MemoryState>()(
           log.error('Failed to parse memory JSON import')
           return { added: 0, updated: 0, alreadyPresent: 0 }
         }
-        // Tolerant shape handling: accept LU's own {entries:[...]} export, a
+        // Tolerant shape handling: accept PNY's own {entries:[...]} export, a
         // bare [...] array, or {memories:[...]} (a user-session 2026-06-07,
         // imports silently produced 0 entries on any other shape).
         const entriesField = prop(raw, 'entries')
@@ -1674,7 +1674,7 @@ export const useMemoryStore = create<MemoryState>()(
       },
     }),
     {
-      name: 'locally-uncensored-memory',
+      name: 'pny-assistant-memory',
       // v3 (Feature FF): adds optional staleness/supersession fields to
       // MemoryFile. They default to unset, so old entries remain valid, the
       // bump exists only to run migrateV2toV3 so the shape is explicit and

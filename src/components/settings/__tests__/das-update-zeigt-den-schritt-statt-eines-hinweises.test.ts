@@ -2,12 +2,12 @@
  * @vitest-environment jsdom
  *
  * Zen, Arch Linux, 06.09.2026: the update downloaded, asked for his password
- * and then failed. He had installed LU from the AUR package
- * locally-uncensored-bin, and the updater plugin cannot tell that apart from a
+ * and then failed. He had installed PNY from the AUR package
+ * pny-assistant-bin, and the updater plugin cannot tell that apart from a
  * Debian install.
  *
  * The fix is not a sentence explaining that to him. On his install the same
- * two buttons now run LU's own install, and this is about what he SEES while
+ * two buttons now run PNY's own install, and this is about what he SEES while
  * that happens: an ordinary Download button, an ordinary progress bar, and the
  * name of the step for the parts that have no percentage. Nothing that sends
  * him to a release page, nothing that warns him about a password.
@@ -37,7 +37,7 @@ const { UpdateSection } = await import('../SettingsPage')
 const { useUpdateStore } = await import('../../../stores/updateStore')
 
 /** The AUR install, as the Rust probe reports it. */
-const AUR = { kind: 'pacman' as const, exePath: '/usr/bin/locally-uncensored', writable: false }
+const AUR = { kind: 'pacman' as const, exePath: '/usr/bin/pny-assistant', writable: false }
 
 async function section(over: Record<string, unknown>) {
   useUpdateStore.setState({
@@ -118,7 +118,7 @@ describe('the installs that always worked', () => {
   it('says nothing extra on a Debian install either', async () => {
     await section({
       downloadStatus: 'downloaded',
-      installMethod: { kind: 'deb', exePath: '/usr/bin/locally-uncensored', writable: false },
+      installMethod: { kind: 'deb', exePath: '/usr/bin/pny-assistant', writable: false },
     })
 
     expect(screen.getByText('Restart Now')).toBeTruthy()

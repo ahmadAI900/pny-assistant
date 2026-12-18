@@ -9,7 +9,7 @@ function conv(id: string, updatedAt: number, title = `chat ${id}`): Conversation
     messages: [],
     model: 'm',
     systemPrompt: '',
-    mode: 'lu',
+    mode: 'pny',
     createdAt: 1,
     updatedAt,
     personaEnabled: false,

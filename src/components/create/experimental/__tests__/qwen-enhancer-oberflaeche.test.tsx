@@ -23,7 +23,7 @@ vi.mock('../CreateContext', () => ({
   }),
 }))
 vi.mock('../../../../api/providers', () => ({
-  getProviderIdFromModel: (m: string) => (m.startsWith('lu-cloud::') ? 'lu-cloud' : 'ollama'),
+  getProviderIdFromModel: (m: string) => (m.startsWith('pny-cloud::') ? 'pny-cloud' : 'ollama'),
   getProviderForModel: vi.fn(),
 }))
 

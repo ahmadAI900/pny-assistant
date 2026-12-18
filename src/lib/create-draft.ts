@@ -13,7 +13,7 @@
  * create store go in and out is decided by the caller.
  */
 
-export const DRAFT_KEY = 'lu-create-draft'
+export const DRAFT_KEY = 'pny-create-draft'
 /** A draft older than this is not what the user "was about to make". */
 export const DRAFT_TTL_MS = 7 * 24 * 60 * 60_000
 /** A single file above this size is not kept (a long clip can be picked again). */
@@ -135,7 +135,7 @@ export function memoryDraftFiles(): DraftFileStore {
   }
 }
 
-const DB_NAME = 'lu-create-draft'
+const DB_NAME = 'pny-create-draft'
 const DB_STORE = 'files'
 
 /** The browser database. Every call fails soft: a draft is a comfort, never a reason for an error on screen. */

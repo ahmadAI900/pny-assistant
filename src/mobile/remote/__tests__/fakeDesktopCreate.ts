@@ -10,7 +10,7 @@
  *   POST /remote-api/create/jobs             202 neu, 200 gleiche client_request_id, 429 bei 4 wartenden
  *   GET  /remote-api/create/jobs/{id}        queued|running|done|failed|cancelled
  *   POST /remote-api/create/jobs/{id}/cancel
- *   GET  /remote-api/create/results/{id}?offset=&length=   Stuecke bis 4 MiB, x-lu-offset, x-lu-total-bytes, x-lu-sha256
+ *   GET  /remote-api/create/results/{id}?offset=&length=   Stuecke bis 4 MiB, x-pny-offset, x-pny-total-bytes, x-pny-sha256
  *
  * Fehlt der globale Schalter `create`: 403 wie `forbidden_response`. Das
  * Recht je Geraet prueft die Kanal-Attrappe (fakeSealed.ts). Ein Geraet
@@ -399,7 +399,7 @@ export function fakeCreateRoute(c: FakeCreate, method: string, path: string, que
     return {
       status: 403,
       json: {
-        error: 'Create is off for remote devices on this computer. Turn it on in the LU desktop app under Settings, Voice & Remote, Remote Access, Permissions.',
+        error: 'Create is off for remote devices on this computer. Turn it on in the PNY desktop app under Settings, Voice & Remote, Remote Access, Permissions.',
         permission: 'create',
         needs_permission: true,
       },
@@ -407,7 +407,7 @@ export function fakeCreateRoute(c: FakeCreate, method: string, path: string, que
   }
   if (path === '/remote-api/create/capabilities' && method === 'GET') {
     c.capsAsks.push(owner)
-    if (c.windowDown) return err(503, 'LU on the computer did not answer. Make sure LU is open on the computer and try again.')
+    if (c.windowDown) return err(503, 'PNY on the computer did not answer. Make sure PNY is open on the computer and try again.')
     const running = c.jobs.some((j) => j.state === 'running')
     return {
       status: 200,
@@ -516,7 +516,7 @@ export function fakeCreateRoute(c: FakeCreate, method: string, path: string, que
     return {
       status: 200,
       body: Buffer.from(piece),
-      headers: { 'content-type': r.mime, 'x-lu-offset': String(offset), 'x-lu-total-bytes': String(r.bytes.length), 'x-lu-sha256': r.sha256 },
+      headers: { 'content-type': r.mime, 'x-pny-offset': String(offset), 'x-pny-total-bytes': String(r.bytes.length), 'x-pny-sha256': r.sha256 },
     }
   }
   if (path.startsWith('/remote-api/create/gallery') && method === 'GET') {
@@ -592,6 +592,6 @@ function galleryRoute(c: FakeCreate, path: string, query: URLSearchParams): Fake
   return {
     status: 200,
     body: Buffer.from(piece),
-    headers: { 'content-type': e.mime, 'x-lu-offset': String(offset), 'x-lu-total-bytes': String(e.bytes.length), 'x-lu-sha256': e.sha256 },
+    headers: { 'content-type': e.mime, 'x-pny-offset': String(offset), 'x-pny-total-bytes': String(e.bytes.length), 'x-pny-sha256': e.sha256 },
   }
 }

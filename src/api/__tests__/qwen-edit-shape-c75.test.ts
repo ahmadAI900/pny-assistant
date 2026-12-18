@@ -50,7 +50,7 @@ const NODES = {
 const edit = (extra: Record<string, unknown> = {}) => ({
   model: MODEL, prompt: 'make it a beach at sunset', negativePrompt: '', sampler: 'euler', scheduler: 'simple',
   steps: 25, cfgScale: 1, width: 1664, height: 928, seed: 42, batchSize: 1,
-  inputImage: 'lu_source.png', denoise: 0.7, ...extra,
+  inputImage: 'pny_source.png', denoise: 0.7, ...extra,
 })
 
 beforeEach(() => {

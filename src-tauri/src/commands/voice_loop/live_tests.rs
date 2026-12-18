@@ -4,13 +4,13 @@
 //! take minutes. They drive the same functions the Tauri commands call, never
 //! the app itself.
 //!
-//!   LU_VOICE_LIVE_PYTHON=<venv python> LU_VOICE_LIVE_MODELS=<models dir> \
+//!   PNY_VOICE_LIVE_PYTHON=<venv python> PNY_VOICE_LIVE_MODELS=<models dir> \
 //!     cargo test voice_loop::live_tests::lifecycle -- --ignored --nocapture
 //!
-//!   LU_VOICE_LIVE_ROOT=<empty scratch dir> [LU_VOICE_LIVE_SEED=<models dir>] \
+//!   PNY_VOICE_LIVE_ROOT=<empty scratch dir> [PNY_VOICE_LIVE_SEED=<models dir>] \
 //!     cargo test voice_loop::live_tests::install -- --ignored --nocapture
 //!
-//! With `LU_VOICE_LIVE_SEED` the large model files are not downloaded twice:
+//! With `PNY_VOICE_LIVE_SEED` the large model files are not downloaded twice:
 //! all but their last megabytes are copied in as a partial download, so the
 //! real server only has to continue them. Everything else is fetched in full.
 
@@ -81,9 +81,9 @@ fn assert_gone(pid: u32, port: u16) {
 #[ignore = "needs an installed voice environment, see the top of this file"]
 fn lifecycle() {
     let spec = LaunchSpec {
-        python: env_path("LU_VOICE_LIVE_PYTHON"),
+        python: env_path("PNY_VOICE_LIVE_PYTHON"),
         sidecar_dir: real_sidecar(),
-        models_dir: env_path("LU_VOICE_LIVE_MODELS"),
+        models_dir: env_path("PNY_VOICE_LIVE_MODELS"),
         extra_origins: vec!["http://localhost:5273".to_string()],
         log_file: None,
         ready_timeout: sidecar::READY_TIMEOUT,
@@ -199,7 +199,7 @@ fn run_setup(dirs: &VoiceDirs, handle: &VoiceLoopHandle, force: bool) -> install
 #[test]
 #[ignore = "installs for real: network, about 700 MB, several minutes"]
 fn install() {
-    let root = env_path("LU_VOICE_LIVE_ROOT");
+    let root = env_path("PNY_VOICE_LIVE_ROOT");
     // A path with a space, as a Windows user name has.
     let dirs = VoiceDirs::at(root.join("voice loop"));
     assert!(!dirs.root.exists(), "{} must not exist yet", dirs.root.display());
@@ -210,7 +210,7 @@ fn install() {
     println!("requirements: {}", serde_json::to_string_pretty(&need).unwrap());
     assert!(need.supported && need.enough_space && !need.installed);
 
-    if let Ok(seed) = std::env::var("LU_VOICE_LIVE_SEED") {
+    if let Ok(seed) = std::env::var("PNY_VOICE_LIVE_SEED") {
         seed_partials(&dirs, Path::new(&seed));
         let seeded = install::requirements(&dirs, &real_sidecar(), platform(), install::free_space(&dirs)).unwrap();
         assert!(seeded.download_bytes < need.download_bytes, "the partial files must count as present");
@@ -242,7 +242,7 @@ fn install() {
     // The sidecar's own check agrees with ours: every hash matches.
     let verify = install::private_python(&dirs.venv_python())
         .current_dir(real_sidecar())
-        .args(["-m", "lu_voice_loop", "--port", "0", "--verify-models", "--models-dir"])
+        .args(["-m", "pny_voice_loop", "--port", "0", "--verify-models", "--models-dir"])
         .arg(dirs.models())
         .output()
         .unwrap();

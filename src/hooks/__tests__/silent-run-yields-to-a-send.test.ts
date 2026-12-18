@@ -173,7 +173,7 @@ describe('yieldSilentRunsTo', () => {
     const local = silentRun('chat-1', 'local')
     await tick()
     lane = 'cloud'
-    expect(yieldSilentRunsTo('lu-cloud::some/model')).toBe(0)
+    expect(yieldSilentRunsTo('pny-cloud::some/model')).toBe(0)
     lane = 'local'
     expect(yieldSilentRunsTo(null)).toBe(0)
     expect(local.aborted).not.toHaveBeenCalled()

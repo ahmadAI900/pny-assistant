@@ -5,17 +5,17 @@ import { giveMachineMemory } from './support/mac-memory'
 
 /**
  * Screenshots of the Mac Model Manager for a design review, not a test of
- * anything. It only runs when LU_DESIGN_SHOTS names a folder:
+ * anything. It only runs when PNY_DESIGN_SHOTS names a folder:
  *
- *   LU_DESIGN_SHOTS=/path/to/folder LU_E2E_PORT=5411 npx playwright test e2e/design-shots.spec.ts --project=chromium
+ *   PNY_DESIGN_SHOTS=/path/to/folder PNY_E2E_PORT=5411 npx playwright test e2e/design-shots.spec.ts --project=chromium
  *
  * One picture per theme, width, rail and view, plus the tile states that only
- * show while something is going on. LU_DESIGN_REFS=1 adds the other views of
+ * show while something is going on. PNY_DESIGN_REFS=1 adds the other views of
  * the app (Chat, Create, Settings) as a reference for the house style.
  */
 
-const OUT = process.env.LU_DESIGN_SHOTS
-const REFS = !!process.env.LU_DESIGN_REFS
+const OUT = process.env.PNY_DESIGN_SHOTS
+const REFS = !!process.env.PNY_DESIGN_REFS
 
 const MAC: TauriMockOptions = {
   assistantReply: DEFAULT_ASSISTANT_REPLY,
@@ -58,7 +58,7 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: `${OUT}/${name}.png` })
 }
 
-test.skip(!OUT, 'set LU_DESIGN_SHOTS to a folder to write the pictures')
+test.skip(!OUT, 'set PNY_DESIGN_SHOTS to a folder to write the pictures')
 
 for (const theme of ['dark', 'light'] as const) {
   for (const width of [1440, 1024, 760]) {

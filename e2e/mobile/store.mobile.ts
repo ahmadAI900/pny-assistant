@@ -45,7 +45,7 @@ test.describe('store preset open', () => {
     await expect(sheet).toContainText('Report this content')
     await expect(page.getByTestId('m-report-intro')).toContainText('made on this phone')
     await expect(page.getByTestId('m-report-intro')).toContainText('saved on this phone and sent once the report service is available')
-    await expect(page.getByTestId('m-report-intro')).not.toContainText('goes to the LU team')
+    await expect(page.getByTestId('m-report-intro')).not.toContainText('goes to the PNY team')
     const send = page.getByTestId('m-report-send')
     await expect(send).toBeDisabled()
     await expect(send).toContainText('Pick what is wrong first')
@@ -60,7 +60,7 @@ test.describe('store preset open', () => {
     await expect(page.getByTestId('m-toast-report-queued')).toContainText('Report saved on this phone. It is sent once the report service is available.')
     await expect(sheet).toHaveCount(0)
 
-    const queue = await page.evaluate(() => JSON.parse(localStorage.getItem('lu-mobile-report-queue') ?? '[]') as Array<Record<string, unknown>>)
+    const queue = await page.evaluate(() => JSON.parse(localStorage.getItem('pny-mobile-report-queue') ?? '[]') as Array<Record<string, unknown>>)
     expect(queue).toHaveLength(1)
     expect(queue[0]).toMatchObject({ kind: 'message', contentId: 'dev-message', model: 'Gemma 3 4B', source: 'local', reason: 'hate', note: 'It insults a group of people.', excerpt: 'An answer the user wants to report.', preset: 'open' })
     expect(outside()).toEqual([])
@@ -75,7 +75,7 @@ test.describe('store preset open', () => {
     await page.getByTestId('m-report-include-text').tap()
     await page.getByTestId('m-report-send').tap()
     await expect(page.getByTestId('m-toast-report-queued')).toBeVisible()
-    const queue = await page.evaluate(() => JSON.parse(localStorage.getItem('lu-mobile-report-queue') ?? '[]') as Array<Record<string, unknown>>)
+    const queue = await page.evaluate(() => JSON.parse(localStorage.getItem('pny-mobile-report-queue') ?? '[]') as Array<Record<string, unknown>>)
     expect(queue[0]).toMatchObject({ reason: 'other', excerpt: '' })
   })
 
@@ -226,15 +226,15 @@ test.describe('the consent sheet on its side at the text zoom of Android 2.0', (
       const jump = page.getByTestId('m-foot-jump')
       // The scroll of the round button is smooth: wait until the box has stood still for a few polls, counted afresh each time.
       const settle = async () => {
-        await page.evaluate(() => { const w = window as unknown as { __luLast?: number; __luSame?: number }; w.__luLast = undefined; w.__luSame = 0 })
+        await page.evaluate(() => { const w = window as unknown as { __pnyLast?: number; __pnySame?: number }; w.__pnyLast = undefined; w.__pnySame = 0 })
         await page.waitForTimeout(100)
         await page.waitForFunction(() => {
           const box = document.querySelector('[data-testid="m-sheet-ai-consent"] .m-sheet-body')
-          const w = window as unknown as { __luLast?: number; __luSame?: number }
+          const w = window as unknown as { __pnyLast?: number; __pnySame?: number }
           const now = box ? box.scrollTop : -1
-          w.__luSame = w.__luLast === now ? (w.__luSame ?? 0) + 1 : 0
-          w.__luLast = now
-          return w.__luSame >= 3
+          w.__pnySame = w.__pnyLast === now ? (w.__pnySame ?? 0) + 1 : 0
+          w.__pnyLast = now
+          return w.__pnySame >= 3
         }, undefined, { polling: 100 })
       }
       await expect(jump).toBeInViewport({ ratio: 1 })
@@ -271,7 +271,7 @@ test.describe('store preset play', () => {
     await screensLoaded(page)
     await page.getByTestId('m-dev-ui-policy').scrollIntoViewIfNeeded()
     await expect(page.getByTestId('m-dev-ui-policy')).toContainText('Store preset: play. Age gate declare-18, content levels no-off, purchase text-only.')
-    expect(await page.evaluate(() => localStorage.getItem('lu-mobile-age'))).toBe('adult')
+    expect(await page.evaluate(() => localStorage.getItem('pny-mobile-age'))).toBe('adult')
 
     await page.reload()
     await page.getByTestId('m-app').waitFor()
@@ -298,11 +298,11 @@ test.describe('store preset appstore', () => {
     await page.getByTestId('m-age-no').tap()
     const second = page.getByTestId('m-age-confirm')
     await expect(second).toContainText('You said you are under 18')
-    await expect(second).toContainText('LU will stay closed on this device. Is that right?')
+    await expect(second).toContainText('PNY will stay closed on this device. Is that right?')
     await expect(page.getByTestId('m-age-confirm-back')).toHaveText('Go back')
     await expect(page.getByTestId('m-age-confirm-minor')).toHaveText('Yes, I am under 18')
     await expect(page.getByTestId('m-age-confirm-minor')).toHaveAttribute('data-m-risk', 'destructive')
-    expect(await page.evaluate(() => localStorage.getItem('lu-mobile-age'))).toBeNull()
+    expect(await page.evaluate(() => localStorage.getItem('pny-mobile-age'))).toBeNull()
     expect(await measureLayout(page)).toEqual(CLEAN)
     // A restart in the middle of the doubt asks the first question again.
     await page.reload()
@@ -312,12 +312,12 @@ test.describe('store preset appstore', () => {
     await page.getByTestId('m-age-confirm-back').tap()
     await expect(page.getByTestId('m-age-ask')).toBeVisible()
     await expect(page.getByTestId('m-age-confirm')).toHaveCount(0)
-    expect(await page.evaluate(() => localStorage.getItem('lu-mobile-age'))).toBeNull()
+    expect(await page.evaluate(() => localStorage.getItem('pny-mobile-age'))).toBeNull()
     await page.getByTestId('m-age-no').tap()
     await page.getByTestId('m-age-confirm-minor').tap()
     const blocked = page.getByTestId('m-age-blocked')
-    await expect(blocked).toContainText('LU is for adults')
-    await expect(blocked).toContainText('You need to be 18 or older to use LU.')
+    await expect(blocked).toContainText('PNY is for adults')
+    await expect(blocked).toContainText('You need to be 18 or older to use PNY.')
     await expect(page.getByRole('button')).toHaveCount(0)
     await expect(page.getByTestId('m-app')).toHaveCount(0)
     expect(await measureLayout(page)).toEqual(CLEAN)
@@ -325,7 +325,7 @@ test.describe('store preset appstore', () => {
     await page.reload()
     await expect(page.getByTestId('m-age-blocked')).toBeVisible()
     await expect(page.getByTestId('m-app')).toHaveCount(0)
-    expect(await page.evaluate(() => localStorage.getItem('lu-mobile-age'))).toBe('minor')
+    expect(await page.evaluate(() => localStorage.getItem('pny-mobile-age'))).toBe('minor')
     expect(errors()).toEqual([])
   })
 
@@ -425,13 +425,13 @@ for (const preset of PRESETS) {
         expect(await reachable(page, 'm-age-confirm-minor')).toBe(true)
         await page.getByTestId('m-age-confirm-minor').tap()
         const blocked = page.getByTestId('m-age-blocked')
-        await expect(blocked).toContainText('You need to be 18 or older to use LU.')
+        await expect(blocked).toContainText('You need to be 18 or older to use PNY.')
         await expect(page.getByRole('button')).toHaveCount(0)
         expect(await measureLayout(page)).toEqual(CLEAN)
         expect(await readable(page, 'm-age-blocked')).toBe(true)
 
         // The other answer, from a fresh start.
-        await page.evaluate(() => localStorage.removeItem('lu-mobile-age'))
+        await page.evaluate(() => localStorage.removeItem('pny-mobile-age'))
         await page.reload()
         await expect(page.getByTestId('m-age-ask')).toBeVisible()
         expect(await reachable(page, 'm-age-yes')).toBe(true)
@@ -444,7 +444,7 @@ for (const preset of PRESETS) {
       test('the report sheet fits and can be filled in and sent to the end', async ({ page }) => {
         const errors = watchErrors(page)
         const outside = watchOutside(page)
-        await page.addInitScript(() => localStorage.setItem('lu-mobile-age', 'adult'))
+        await page.addInitScript(() => localStorage.setItem('pny-mobile-age', 'adult'))
         await openShell(page, { route: '/dev/ui', store: preset.store, fontScale: view.fontScale })
         await expect(page.getByTestId('m-dev-ui-policy')).toContainText(`Store preset: ${preset.store}.`)
         await page.getByTestId('m-dev-ui-report').scrollIntoViewIfNeeded()
@@ -472,7 +472,7 @@ for (const preset of PRESETS) {
         await page.getByTestId('m-report-send').tap()
         await expect(page.getByTestId('m-toast-report-queued')).toBeVisible()
         await expect(sheet).toHaveCount(0)
-        const queue = await page.evaluate(() => JSON.parse(localStorage.getItem('lu-mobile-report-queue') ?? '[]') as Array<Record<string, unknown>>)
+        const queue = await page.evaluate(() => JSON.parse(localStorage.getItem('pny-mobile-report-queue') ?? '[]') as Array<Record<string, unknown>>)
         expect(queue).toHaveLength(1)
         expect(queue[0]).toMatchObject({ reason: 'hate', preset: preset.store })
         expect(outside()).toEqual([])
@@ -481,7 +481,7 @@ for (const preset of PRESETS) {
 
       test('the consent sheet fits, its text can be read to the end and both answers are reachable', async ({ page }) => {
         const errors = watchErrors(page)
-        await page.addInitScript(() => localStorage.setItem('lu-mobile-age', 'adult'))
+        await page.addInitScript(() => localStorage.setItem('pny-mobile-age', 'adult'))
         await openShell(page, { route: '/dev/ui', store: preset.store, fontScale: view.fontScale })
         const result = page.getByTestId('m-dev-ui-scaffold-result')
         await page.getByTestId('m-dev-ui-consent').scrollIntoViewIfNeeded()
@@ -528,7 +528,7 @@ for (const preset of PRESETS) {
 
 async function openAsAdult(page: Page, store: 'play' | 'appstore', route?: string): Promise<void> {
   await page.addInitScript(() => {
-    localStorage.setItem('lu-mobile-age', 'adult')
+    localStorage.setItem('pny-mobile-age', 'adult')
     const opened: string[] = []
     ;(window as unknown as { __opened: string[] }).__opened = opened
     window.open = (url?: string | URL) => {
@@ -570,7 +570,7 @@ test.describe('store preset appstore, closed features', () => {
       await openShell(page, { route, store: 'appstore' })
       const gone = page.getByTestId('m-unavailable')
       await expect(gone, route).toContainText('Not part of this version')
-      await expect(gone, route).toContainText('This version of LU does not include Remote desktop.')
+      await expect(gone, route).toContainText('This version of PNY does not include Remote desktop.')
       expect(await measureLayout(page), route).toEqual(CLEAN)
     }
     await page.getByTestId('m-unavailable-back').tap()
@@ -578,11 +578,11 @@ test.describe('store preset appstore, closed features', () => {
     expect(errors()).toEqual([])
   })
 
-  test('a lu://remote link has no effect and says why once', async ({ page }) => {
+  test('a pny://remote link has no effect and says why once', async ({ page }) => {
     const errors = watchErrors(page)
     await openAsAdult(page, 'appstore')
-    await page.evaluate(() => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: 'lu://remote?address=192.168.0.12%3A8080' } })))
-    await expect(page.getByTestId('m-toast-unavailable-remote')).toHaveText('This version of LU does not include Remote desktop.')
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: 'pny://remote?address=192.168.0.12%3A8080' } })))
+    await expect(page.getByTestId('m-toast-unavailable-remote')).toHaveText('This version of PNY does not include Remote desktop.')
     await expect(page.locator('[data-testid^="m-sheet-scrim"]')).toHaveCount(0)
     await expect(page.getByText('192.168.0.12')).toHaveCount(0)
     expect(errors()).toEqual([])
@@ -590,7 +590,7 @@ test.describe('store preset appstore, closed features', () => {
 
   test('providers with your own key are gone, and a saved one is switched off', async ({ page }) => {
     await openAsAdult(page, 'appstore', '/settings/providers')
-    await expect(page.getByTestId('m-unavailable')).toContainText('This version of LU does not include providers with your own key.')
+    await expect(page.getByTestId('m-unavailable')).toContainText('This version of PNY does not include providers with your own key.')
     const slots = await page.evaluate(async () => {
       const { useProviderStore } = await import(/* @vite-ignore */ `${location.origin}/src/stores/providerStore.ts`)
       const store = useProviderStore.getState()
@@ -600,7 +600,7 @@ test.describe('store preset appstore, closed features', () => {
       return Object.keys(after).filter((id) => after[id as keyof typeof after]?.enabled)
     })
     expect(slots).not.toContain('anthropic')
-    expect(slots.every((id) => id === 'openai' || id === 'lu-cloud')).toBe(true)
+    expect(slots.every((id) => id === 'openai' || id === 'pny-cloud')).toBe(true)
   })
 
   test('About opens the legal links only, and Contact says when no mail app took over', async ({ page }) => {
@@ -698,14 +698,14 @@ test.describe('decision 1: sign in through a third party', () => {
     await expect(topPage(page).getByTestId('m-account-github')).toBeVisible()
   })
 
-  test('appstore: a link lu://oauth/callback that nobody asked for changes nothing', async ({ page }) => {
+  test('appstore: a link pny://oauth/callback that nobody asked for changes nothing', async ({ page }) => {
     const errors = watchErrors(page)
     const outside = watchOutside(page)
     await openAsAdult(page, 'appstore', '/settings/account')
     const account = topPage(page)
     await expect(account.getByTestId('m-account-signin')).toBeVisible()
-    for (const url of ['lu://oauth/callback?code=abc123', 'lu://oauth/callback?error=access_denied', 'lu://oauth/callback']) {
-      await page.evaluate((link) => window.dispatchEvent(new CustomEvent('lu:deep-link', { detail: { url: link } })), url)
+    for (const url of ['pny://oauth/callback?code=abc123', 'pny://oauth/callback?error=access_denied', 'pny://oauth/callback']) {
+      await page.evaluate((link) => window.dispatchEvent(new CustomEvent('pny:deep-link', { detail: { url: link } })), url)
     }
     await page.waitForTimeout(600)
     // No sheet, no toast, no error, still the form, still signed out, and no code went to a server.
@@ -817,7 +817,7 @@ test.describe('decision 2: the open search at the model hub', () => {
       // The page of a repository the catalogue does not list, by its address: not offered, and its files are not asked for.
       for (const repo of ['e2e-lab/Hermes-3-Llama-3.1-8B-GGUF', 'e2e-lab/Hermes-3-Llama-3.1-8B-lorablated-GGUF']) {
         await pushRoute(page, 'models', '/models/:id', { id: `hf:${repo}` })
-        await expect(topPage(page).getByTestId('m-models-detail-notfound'), repo).toContainText('This model is not available in this version of LU.')
+        await expect(topPage(page).getByTestId('m-models-detail-notfound'), repo).toContainText('This model is not available in this version of PNY.')
         await expect(topPage(page).getByTestId('m-models-detail-download'), repo).toHaveCount(0)
       }
       expect(asked.trees.filter((path) => path.includes('e2e-lab'))).toEqual([])
@@ -935,7 +935,7 @@ test.describe('decision 3: search keys of the user', () => {
     })
     await openAsAdult(page, 'appstore', '/settings/search')
     const search = topPage(page)
-    await expect(search.getByTestId('m-search-free-only')).toContainText('LU searches with the free search.')
+    await expect(search.getByTestId('m-search-free-only')).toContainText('PNY searches with the free search.')
     await expect(page.getByTestId('m-search-provider')).toHaveCount(0)
     await expect(page.getByTestId('m-search-brave-key')).toHaveCount(0)
     await expect(page.getByTestId('m-search-tavily-key')).toHaveCount(0)
@@ -1079,11 +1079,11 @@ test.describe('age question with a native storage', () => {
         w.__ageVault = { value: initial as string | null, calls: [] }
         w.__TAURI_INTERNALS__ = {
           invoke: async (cmd: string, args: { backendId?: string; value?: string }) => {
-            if (cmd === 'secret_park_get' && args.backendId === 'lu-age-declaration') {
+            if (cmd === 'secret_park_get' && args.backendId === 'pny-age-declaration') {
               w.__ageVault.calls.push('get')
               return w.__ageVault.value
             }
-            if (cmd === 'secret_park_set' && args.backendId === 'lu-age-declaration') {
+            if (cmd === 'secret_park_set' && args.backendId === 'pny-age-declaration') {
               w.__ageVault.calls.push(`set:${args.value}`)
               await new Promise((r) => setTimeout(r, delay as number))
               w.__ageVault.value = args.value ?? null
@@ -1105,7 +1105,7 @@ test.describe('age question with a native storage', () => {
     await expect(page.getByTestId('m-age-blocked')).toBeVisible()
     await expect(page.getByTestId('m-age-yes')).toHaveCount(0)
     await expect(page.getByTestId('m-app')).toHaveCount(0)
-    expect(await page.evaluate(() => localStorage.getItem('lu-mobile-age'))).toBe('minor')
+    expect(await page.evaluate(() => localStorage.getItem('pny-mobile-age'))).toBe('minor')
   })
 
   test('the question stays until the native layer confirmed "No"', async ({ page }) => {

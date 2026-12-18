@@ -2,12 +2,12 @@
 
 One spec per how-to. A spec drives the real UI in Cloud mode through the test
 rig (`Rec.boot`), and the recorder (`rec.ts`) photographs every state and
-writes a timeline. `LU-HowTo/videos/_template/build.sh <id>` turns that into
+writes a timeline. `PNY-HowTo/videos/_template/build.sh <id>` turns that into
 the video. `music.spec.ts` is the worked example.
 
-    LU_HOWTO_OUT=<LU-HowTo folder>/videos LU_E2E_PORT=<port> \
+    PNY_HOWTO_OUT=<PNY-HowTo folder>/videos PNY_E2E_PORT=<port> \
       npx playwright test e2e/howto/<id>.spec.ts --project=chromium --output=test-results-<id>
-    sh <LU-HowTo folder>/videos/_template/build.sh <id> draft   # quick, writes renders/_sheet.png
+    sh <PNY-HowTo folder>/videos/_template/build.sh <id> draft   # quick, writes renders/_sheet.png
 
 ## Rules
 
@@ -20,7 +20,7 @@ the video. `music.spec.ts` is the worked example.
   "type a prompt, press Create".
 - 3 to 5 scenes, 10 to 18 seconds. Each scene has one caption (`rec.scene`):
   one short English sentence, and it must be a fact of the product taken from
-  `LU-HowTo/04-inhalte/04-INHALTE.md` or from the code you read. No advice the
+  `PNY-HowTo/04-inhalte/04-INHALTE.md` or from the code you read. No advice the
   code does not back. No prices, no credit numbers in captions. No names of
   infrastructure vendors; model names as the UI shows them are fine.
 - What is on screen must show what the caption says, at that moment.

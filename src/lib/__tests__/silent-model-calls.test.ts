@@ -11,15 +11,15 @@ import {
   CHEAP_CLOUD_TEXT_MODELS,
 } from '../silent-model-calls'
 
-const cloudModel = (id: string) => ({ name: `lu-cloud::${id}`, type: 'text' })
+const cloudModel = (id: string) => ({ name: `pny-cloud::${id}`, type: 'text' })
 
 describe('silentCallAllowed', () => {
-  it('blocks lu-cloud while the opt-in is off (the default)', () => {
-    expect(silentCallAllowed('lu-cloud', false)).toBe(false)
+  it('blocks pny-cloud while the opt-in is off (the default)', () => {
+    expect(silentCallAllowed('pny-cloud', false)).toBe(false)
   })
 
-  it('allows lu-cloud once the user opts in', () => {
-    expect(silentCallAllowed('lu-cloud', true)).toBe(true)
+  it('allows pny-cloud once the user opts in', () => {
+    expect(silentCallAllowed('pny-cloud', true)).toBe(true)
   })
 
   it('never gates a local or BYOK provider, opt-in or not', () => {
@@ -49,8 +49,8 @@ describe('pickSilentCallModel', () => {
 
   it('swaps a cloud flagship for the cheapest catalogue model', () => {
     expect(
-      pickSilentCallModel('lu-cloud::Qwen/Qwen3-Coder-480B-A35B-Instruct', 'lu-cloud', catalogue),
-    ).toBe('lu-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo')
+      pickSilentCallModel('pny-cloud::Qwen/Qwen3-Coder-480B-A35B-Instruct', 'pny-cloud', catalogue),
+    ).toBe('pny-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo')
   })
 
   it('follows the preference order, not the catalogue order', () => {
@@ -59,8 +59,8 @@ describe('pickSilentCallModel', () => {
       cloudModel('mistralai/Mistral-Small-3.2-24B-Instruct-2506'),
       cloudModel('meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo'),
     ]
-    expect(pickSilentCallModel('lu-cloud::whatever', 'lu-cloud', reordered)).toBe(
-      'lu-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo',
+    expect(pickSilentCallModel('pny-cloud::whatever', 'pny-cloud', reordered)).toBe(
+      'pny-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo',
     )
   })
 
@@ -69,8 +69,8 @@ describe('pickSilentCallModel', () => {
       cloudModel('mistralai/Mistral-Small-3.2-24B-Instruct-2506'),
       cloudModel('Qwen/Qwen3-Coder-480B-A35B-Instruct'),
     ]
-    expect(pickSilentCallModel('lu-cloud::whatever', 'lu-cloud', hostedOnly)).toBe(
-      'lu-cloud::mistralai/Mistral-Small-3.2-24B-Instruct-2506',
+    expect(pickSilentCallModel('pny-cloud::whatever', 'pny-cloud', hostedOnly)).toBe(
+      'pny-cloud::mistralai/Mistral-Small-3.2-24B-Instruct-2506',
     )
   })
 
@@ -80,32 +80,32 @@ describe('pickSilentCallModel', () => {
       cloudModel('vendor/Small-12B-Instruct'),
       cloudModel('vendor/Middle-70B-Instruct'),
     ]
-    expect(pickSilentCallModel('lu-cloud::vendor/Giant-405B-Instruct', 'lu-cloud', unknown)).toBe(
-      'lu-cloud::vendor/Small-12B-Instruct',
+    expect(pickSilentCallModel('pny-cloud::vendor/Giant-405B-Instruct', 'pny-cloud', unknown)).toBe(
+      'pny-cloud::vendor/Small-12B-Instruct',
     )
   })
 
   it('keeps the active model when nothing recognisable is available', () => {
-    expect(pickSilentCallModel('lu-cloud::x/mystery', 'lu-cloud', [cloudModel('x/mystery')])).toBe(
-      'lu-cloud::x/mystery',
+    expect(pickSilentCallModel('pny-cloud::x/mystery', 'pny-cloud', [cloudModel('x/mystery')])).toBe(
+      'pny-cloud::x/mystery',
     )
-    expect(pickSilentCallModel('lu-cloud::x/mystery', 'lu-cloud', [])).toBe('lu-cloud::x/mystery')
+    expect(pickSilentCallModel('pny-cloud::x/mystery', 'pny-cloud', [])).toBe('pny-cloud::x/mystery')
   })
 
   it('ignores image and video entries sharing the model list', () => {
     const mixed = [
-      { name: 'lu-cloud::some/image-model', type: 'image' },
+      { name: 'pny-cloud::some/image-model', type: 'image' },
       cloudModel('meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo'),
     ]
-    expect(pickSilentCallModel('lu-cloud::flagship', 'lu-cloud', mixed)).toBe(
-      'lu-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo',
+    expect(pickSilentCallModel('pny-cloud::flagship', 'pny-cloud', mixed)).toBe(
+      'pny-cloud::meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo',
     )
   })
 
   it('never picks a local model for a cloud run', () => {
     const withLocal = [{ name: 'qwen3:0.6b', type: 'text' }, cloudModel('vendor/Small-12B-Instruct')]
-    expect(pickSilentCallModel('lu-cloud::flagship', 'lu-cloud', withLocal)).toBe(
-      'lu-cloud::vendor/Small-12B-Instruct',
+    expect(pickSilentCallModel('pny-cloud::flagship', 'pny-cloud', withLocal)).toBe(
+      'pny-cloud::vendor/Small-12B-Instruct',
     )
   })
 })

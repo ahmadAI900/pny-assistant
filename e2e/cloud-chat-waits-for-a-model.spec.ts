@@ -18,7 +18,7 @@ import { routeCloud, seedOnboardingDone, signInViaGate, cloudSwitch } from './su
  * The local side of the mock holds a model the automatic pick would take
  * (7B), so this also shows that the local pick does not leak into Cloud.
  *
- * Run: CI=1 LU_E2E_PORT=5311 npx playwright test e2e/cloud-chat-waits-for-a-model.spec.ts
+ * Run: CI=1 PNY_E2E_PORT=5311 npx playwright test e2e/cloud-chat-waits-for-a-model.spec.ts
  */
 
 const TEXT = 'a message that waits for its model'

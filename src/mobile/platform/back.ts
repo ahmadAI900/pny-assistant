@@ -3,9 +3,9 @@
  *
  * Android normally hands the system back gesture to the WebView, which walks
  * its history; nav/history.ts keeps an entry there for that. If the native
- * layer intercepts the gesture itself (the plugin lu-native does, as soon as
+ * layer intercepts the gesture itself (the plugin pny-native does, as soon as
  * a handler is registered through its bridge), the same handler is asked
- * there. The DOM event `lu:back` stays as a third door for a test or a native
+ * there. The DOM event `pny:back` stays as a third door for a test or a native
  * layer without the bridge: it reads `event.detail.handled` afterwards, true
  * means the shell closed something, false means the activity may finish.
  */
@@ -39,7 +39,7 @@ export function setNativeBackHandler(fn: BackHandler | null): void {
 }
 
 /**
- * The plugin lu-native intercepts the Android back key once a handler is
+ * The plugin pny-native intercepts the Android back key once a handler is
  * registered, and asks it: 'handled' keeps the app, 'exit' lets it close.
  * Without the plugin Android hands the key to the WebView history, where
  * nav/history.ts keeps its one entry, so both ways end in the same handler.

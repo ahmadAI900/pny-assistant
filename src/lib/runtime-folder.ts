@@ -3,8 +3,8 @@
  * so every sentence can be tested without a browser.
  *
  * Discord wish D2: models could already go to another drive, the voice engine
- * and LU's own Python could not. They get one folder of their own and not the
- * model folder, because LU scans the model folder for GGUF files four levels
+ * and PNY's own Python could not. They get one folder of their own and not the
+ * model folder, because PNY scans the model folder for GGUF files four levels
  * deep and a Python environment holds tens of thousands of files.
  */
 
@@ -13,7 +13,7 @@ import { formatBytes } from './formatters'
 
 export const RUNTIME_KIND_LABEL: Record<RuntimeKind, string> = {
   voice: 'Voice engine',
-  python: "LU's own Python",
+  python: "PNY's own Python",
   piperVoices: 'Read-aloud voices',
 }
 
@@ -36,7 +36,7 @@ export function runtimeFolderClash(candidate: string, modelFolder: string): bool
 }
 
 export const RUNTIME_FOLDER_CLASH =
-  'This is inside the LU Engine folder, which LU scans for models. Give the voice engine and the Python a folder of their own.'
+  'This is inside the LU Engine folder, which PNY scans for models. Give the voice engine and the Python a folder of their own.'
 
 /** The line under one entry. */
 export function runtimeEntryNote(entry: RuntimeEntry, chosen: string | null): string {
@@ -56,7 +56,7 @@ export function canMoveRuntime(entries: RuntimeEntry[], chosen: string | null): 
 /** What the confirmation says before anything is copied. */
 export function moveConfirmText(onWindows: boolean): string {
   const bin = onWindows ? 'Recycle Bin' : 'Trash'
-  return `LU copies the files to the new folder, checks the copy, starts it once there, and only then puts the old files in the ${bin}. Nothing is deleted for good. Voice and dictation stop while it runs, and it can take several minutes.`
+  return `PNY copies the files to the new folder, checks the copy, starts it once there, and only then puts the old files in the ${bin}. Nothing is deleted for good. Voice and dictation stop while it runs, and it can take several minutes.`
 }
 
 /** One line per moved folder. */

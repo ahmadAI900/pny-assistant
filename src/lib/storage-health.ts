@@ -18,7 +18,7 @@
 // A leaf on purpose (no imports): idbStorage loads before every store, and
 // whatever it pulls in loads with it.
 
-export const STORAGE_WRITE_FAILED_EVENT = 'lu:storage-write-failed'
+export const STORAGE_WRITE_FAILED_EVENT = 'pny:storage-write-failed'
 
 export interface StorageWriteFailure {
   /** The persist key that could not be written ('chat-conversations', ...). */
@@ -68,7 +68,7 @@ const failing = new Map<string, StorageWriteFailure>()
 /**
  * A persist write did not reach its store. Called by lib/idbStorage.ts.
  * Remembers the failure per key, tells every listener and fires
- * `lu:storage-write-failed` on the window (detail: the failure). Never throws.
+ * `pny:storage-write-failed` on the window (detail: the failure). Never throws.
  */
 export function reportStorageWriteFailure(input: Omit<StorageWriteFailure, 'at'>): void {
   const failure: StorageWriteFailure = { ...input, at: Date.now() }
@@ -108,7 +108,7 @@ export function storageIsLosingData(): boolean {
 
 // ── reads ───────────────────────────────────────────────────────────────────
 
-export const STORAGE_READ_FAILED_EVENT = 'lu:storage-read-failed'
+export const STORAGE_READ_FAILED_EVENT = 'pny:storage-read-failed'
 
 export interface StorageReadFailure {
   /** The persist key that could not be read. */

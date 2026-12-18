@@ -4,7 +4,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
 import { openNewChat } from './support/ui'
 
 /**
- * The LU mark above the composer for a reader who scrolled up (the owner, roadmap).
+ * The PNY mark above the composer for a reader who scrolled up (the owner, roadmap).
  *
  * While the model works, the run status line stands at the end of the
  * transcript. Scrolled up, nothing on screen said the run was still going.
@@ -12,11 +12,11 @@ import { openNewChat } from './support/ui'
  * line is out of view and the run lives. It takes no room: the composer and
  * the transcript stay where they were.
  *
- * Run: CI=1 LU_E2E_PORT=5273 npx playwright test e2e/working-mark-above-composer.spec.ts
- * Pictures: LU_A15_SHOTS=<folder>
+ * Run: CI=1 PNY_E2E_PORT=5273 npx playwright test e2e/working-mark-above-composer.spec.ts
+ * Pictures: PNY_A15_SHOTS=<folder>
  */
 
-const SHOTS = process.env.LU_A15_SHOTS
+const SHOTS = process.env.PNY_A15_SHOTS
 
 // Long enough to fill several screens, slow enough to scroll around in it.
 const REPLY = Array.from({ length: 160 }, (_, i) => `Paragraph ${i + 1} of a long answer that keeps the model busy.`).join('\n\n')

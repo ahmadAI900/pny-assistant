@@ -23,11 +23,11 @@ use serde::Serialize;
 
 use crate::os_error;
 
-const TOKEN_ENV: &str = "LU_VOICE_TOKEN";
-const ORIGINS_ENV: &str = "LU_VOICE_ALLOWED_ORIGINS";
+const TOKEN_ENV: &str = "PNY_VOICE_TOKEN";
+const ORIGINS_ENV: &str = "PNY_VOICE_ALLOWED_ORIGINS";
 
 /// The webview origins the sidecar accepts when no list is passed. Mirrors
-/// `DEFAULT_ORIGINS` in `lu_voice_loop/auth.py`; a test holds the two together.
+/// `DEFAULT_ORIGINS` in `pny_voice_loop/auth.py`; a test holds the two together.
 pub const DEFAULT_ORIGINS: &[&str] = &["tauri://localhost", "http://tauri.localhost", "https://tauri.localhost"];
 
 /// A cold start loads torch and three models from disk. Over 20 seconds on a
@@ -106,10 +106,10 @@ pub struct LoopFailure {
 }
 
 /// What an exit code means when the sidecar said nothing before it left. The
-/// numbers are the sidecar's own (`lu_voice_loop/errors.py`).
+/// numbers are the sidecar's own (`pny_voice_loop/errors.py`).
 pub fn failure_for_exit(code: Option<i32>) -> LoopFailure {
     let (name, message) = match code {
-        Some(2) => ("bad_environment", "The voice loop was started with an invalid configuration. Restart LU and try again.".to_string()),
+        Some(2) => ("bad_environment", "The voice loop was started with an invalid configuration. Restart PNY and try again.".to_string()),
         Some(3) => ("model_missing", "The voice models are missing or incomplete. Run the voice setup again.".to_string()),
         Some(4) => ("port_in_use", "The voice loop could not open its local port. Close the program that uses it or restart the computer.".to_string()),
         Some(5) => ("model_load_failed", "The voice models could not be loaded. Run the voice setup again to repair them.".to_string()),
@@ -263,7 +263,7 @@ fn build_command(spec: &LaunchSpec, token: &str) -> std::process::Command {
     // AppImage library paths leaking into a foreign interpreter.
     let mut cmd = crate::python::python_command(&spec.python);
     cmd.current_dir(&spec.sidecar_dir)
-        .args(["-m", "lu_voice_loop", "--port", "0", "--models-dir"])
+        .args(["-m", "pny_voice_loop", "--port", "0", "--models-dir"])
         .arg(&spec.models_dir)
         .env(TOKEN_ENV, token)
         // The sidecar directory is inside the installation and may be
@@ -274,7 +274,7 @@ fn build_command(spec: &LaunchSpec, token: &str) -> std::process::Command {
         // switch that the app never turns on.
         .env_remove("PYTHONHOME")
         .env_remove("PYTHONPATH")
-        .env_remove("LU_VOICE_LOG_CONTENT")
+        .env_remove("PNY_VOICE_LOG_CONTENT")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
@@ -604,9 +604,9 @@ mod tests {
 
     #[test]
     fn a_token_is_long_enough_for_the_sidecar() {
-        // MIN_TOKEN_CHARS in lu_voice_loop/auth.py.
+        // MIN_TOKEN_CHARS in pny_voice_loop/auth.py.
         let auth = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/voice_loop/lu_voice_loop/auth.py"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/voice_loop/pny_voice_loop/auth.py"),
         )
         .unwrap();
         let min: usize = auth
@@ -645,7 +645,7 @@ mod tests {
         };
         let cmd = build_command(&spec, "s3cret-token-value");
         let args: Vec<String> = cmd.get_args().map(|a| a.to_string_lossy().to_string()).collect();
-        assert_eq!(args, ["-m", "lu_voice_loop", "--port", "0", "--models-dir", "models dir"]);
+        assert_eq!(args, ["-m", "pny_voice_loop", "--port", "0", "--models-dir", "models dir"]);
         let env: Vec<(String, Option<String>)> = cmd
             .get_envs()
             .map(|(k, v)| (k.to_string_lossy().to_string(), v.map(|v| v.to_string_lossy().to_string())))
@@ -654,7 +654,7 @@ mod tests {
         // No origin list: the sidecar's default applies, and an inherited
         // value is taken away.
         assert!(env.contains(&(ORIGINS_ENV.to_string(), None)));
-        assert!(env.contains(&("LU_VOICE_LOG_CONTENT".to_string(), None)));
+        assert!(env.contains(&("PNY_VOICE_LOG_CONTENT".to_string(), None)));
     }
 
     // ── origins ─────────────────────────────────────────────────────────
@@ -662,7 +662,7 @@ mod tests {
     #[test]
     fn the_default_origins_match_the_sidecar() {
         let auth = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/voice_loop/lu_voice_loop/auth.py"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/voice_loop/pny_voice_loop/auth.py"),
         )
         .unwrap();
         let line = auth.lines().find(|l| l.starts_with("DEFAULT_ORIGINS")).expect("DEFAULT_ORIGINS not found");
@@ -821,7 +821,7 @@ mod tests {
         }
         // The numbers are the sidecar's.
         let errors = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/voice_loop/lu_voice_loop/errors.py"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/voice_loop/pny_voice_loop/errors.py"),
         )
         .unwrap();
         for line in ["EXIT_USAGE = 2", "EXIT_MODEL_MISSING = 3", "EXIT_PORT_IN_USE = 4", "EXIT_MODEL_LOAD = 5"] {
@@ -932,7 +932,7 @@ cat >/dev/null"#;
         fn the_child_receives_the_token_in_its_environment() {
             let tmp = tempfile::tempdir().unwrap();
             let voice = VoiceLoop::default();
-            let body = r#"printf '%s' "$LU_VOICE_TOKEN" > token.txt
+            let body = r#"printf '%s' "$PNY_VOICE_TOKEN" > token.txt
 echo '{"event": "listening", "port": 47998}'
 echo '{"event": "ready"}'
 cat >/dev/null"#;

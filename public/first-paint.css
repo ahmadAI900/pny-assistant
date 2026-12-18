@@ -11,9 +11,9 @@
    therefore switched inline styles off for the whole app: every start wrote
    "Refused to apply inline style ..." into the console (round 10, N16), and
    the loading screen lost its layout. */
-html.lu-first-light body,
-html.lu-first-light #splash { background: #f3f4f6 !important; }
-html.lu-first-light #splash img { filter: invert(1); }
-html.lu-first-light #splash div { color: #6b7280 !important; }
-html.lu-first-dark body,
-html.lu-first-dark #splash { background: #141414 !important; }
+html.pny-first-light body,
+html.pny-first-light #splash { background: #f3f4f6 !important; }
+html.pny-first-light #splash img { filter: invert(1); }
+html.pny-first-light #splash div { color: #6b7280 !important; }
+html.pny-first-dark body,
+html.pny-first-dark #splash { background: #141414 !important; }

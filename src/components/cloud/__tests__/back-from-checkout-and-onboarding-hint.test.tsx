@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * Funnel 3.1.0:
- *   Nr. 11 the way back from a checkout, locallyuncensored://cloud/open, is
+ *   Nr. 11 the way back from a checkout, pnyassistant://cloud/open, is
  *          taken out of the same inbox as the Hugging Face link and opens the
  *          gate. It proves nothing about a purchase: the gate checks the
  *          account as on every opening.

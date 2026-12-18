@@ -18,7 +18,7 @@ import { openNewChat, expectWorkspaceAsk, answerWorkspaceAsk } from './support/u
  * model is measured in src/api/__tests__/computer-task.live.test.ts.
  */
 
-const SHOTS = process.env.LU_COMPUTER_SHOTS
+const SHOTS = process.env.PNY_COMPUTER_SHOTS
 const SEEING_MODEL = 'gemma-3-12b-it-q4_k_m'
 const BLIND_MODEL = 'qwen2.5-7b-instruct-q4_k_m'
 const screen = (name: string) => readFileSync(resolve(process.cwd(), 'e2e/fixtures/computer-task', name)).toString('base64')
@@ -41,7 +41,7 @@ async function boot(page: Page, modelName: string, agentTurns: TauriMockOptions[
   })
   await seedOnboardingDone(page)
   await page.addInitScript(() => {
-    window.localStorage.setItem('locally-uncensored-permissions', JSON.stringify({
+    window.localStorage.setItem('pny-assistant-permissions', JSON.stringify({
       state: {
         globalPermissions: { filesystem: 'auto', terminal: 'auto', desktop: 'auto', web: 'auto', system: 'auto', image: 'auto', video: 'auto', workflow: 'auto' },
         conversationOverrides: {}, perToolOverrides: {}, modeScope: 'agent',
@@ -118,7 +118,7 @@ test('the settings name the model that looks at the screen, and the switch has o
   const list = page.getByRole('listbox')
   await expect(list.getByRole('option').first()).toHaveText('Same as the chat model')
   await expect(list.getByRole('option', { selected: true })).toHaveText('Same as the chat model')
-  const sheet = await page.locator('.lu-elevated.lu-picker').boundingBox()
+  const sheet = await page.locator('.pny-elevated.pny-picker').boundingBox()
   expect(sheet).not.toBeNull()
   expect(sheet!.x).toBeGreaterThanOrEqual(0)
   expect(sheet!.y).toBeGreaterThanOrEqual(0)
@@ -146,7 +146,7 @@ test('a chat model that cannot see works from the list of elements, and the user
   await startAgentChat(page)
   await send(page, 'Save my note.')
 
-  await page.getByRole('group', { name: 'Allow LU to control Notepad?' }).getByRole('button', { name: 'Allow for this session' }).click({ timeout: 30_000 })
+  await page.getByRole('group', { name: 'Allow PNY to control Notepad?' }).getByRole('button', { name: 'Allow for this session' }).click({ timeout: 30_000 })
   // While it runs, the bar says how this model works.
   await expect(page.getByTestId('computer-notice')).toContainText('works from the list of buttons and fields of the window in front, without a picture.')
   await shot(page, '02b-task-without-sight.png')
@@ -192,7 +192,7 @@ test('a task runs step by step through the same questions, with Stop in reach', 
   await send(page, 'Save my note.')
 
   // Step 1 wants to click in Notepad: first the app, as for any action.
-  const app = page.getByRole('group', { name: 'Allow LU to control Notepad?' })
+  const app = page.getByRole('group', { name: 'Allow PNY to control Notepad?' })
   await expect(app).toBeVisible({ timeout: 30_000 })
   const bar = page.getByTestId('computer-control-bar')
   await expect(bar.getByTestId('computer-task-progress')).toContainText('Task: Save the note')
@@ -221,7 +221,7 @@ test('a task runs step by step through the same questions, with Stop in reach', 
   await expect(page.getByTestId('screen-task-steps')).toHaveCount(0)
   await expect(page.getByTestId('computer-task-progress')).toHaveCount(0)
 
-  // What LU saw stays on the card of the call: one small picture per look.
+  // What PNY saw stays on the card of the call: one small picture per look.
   const pictures = page.getByRole('main').getByTestId('screen-shots').getByRole('button')
   await expect(pictures).toHaveCount(3)
   await expect(pictures.nth(0)).toHaveAccessibleName('Open screenshot: Before the first step')
@@ -272,7 +272,7 @@ test('Stop during a question ends the task and the brain hears why', async ({ pa
   await section.getByRole('button', { name: 'Computer control' }).click()
   await startAgentChat(page)
   await send(page, 'Save my note.')
-  await expect(page.getByRole('group', { name: 'Allow LU to control Notepad?' })).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByRole('group', { name: 'Allow PNY to control Notepad?' })).toBeVisible({ timeout: 30_000 })
   await page.getByTestId('computer-stop').click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page.getByTestId('computer-note')).toContainText('Computer control stopped.')
@@ -293,7 +293,7 @@ test('no picture while a password field has the focus: the card says so instead'
   await section.getByRole('button', { name: 'Computer control' }).click()
   await startAgentChat(page)
   await send(page, 'Sign me in.')
-  await page.getByRole('group', { name: 'Allow LU to control Notepad?' }).getByRole('button', { name: 'Allow for this session' }).click({ timeout: 30_000 })
+  await page.getByRole('group', { name: 'Allow PNY to control Notepad?' }).getByRole('button', { name: 'Allow for this session' }).click({ timeout: 30_000 })
   await page.getByRole('group', { name: 'Confirm this action' }).getByRole('button', { name: 'Confirm' }).click()
   await expect(page.getByRole('main')).toContainText('Please type your password yourself.', { timeout: 30_000 })
 

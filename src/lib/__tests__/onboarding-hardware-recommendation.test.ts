@@ -7,7 +7,7 @@
  * fit"-Warnung treibt. Keine neue Schwelle, nur derselbe Vergleich an einer
  * zweiten Stelle gelesen.
  *
- * 9B braucht laut Messung (lu-301/STAND-BAU.md:258, RTX 3060, 32/32
+ * 9B braucht laut Messung (pny-301/STAND-BAU.md:258, RTX 3060, 32/32
  * Schichten auf GPU) 6,1 GB, nicht die zuvor erfundenen 8. Opus-Runde 1 hat
  * das zurueckgewiesen (review-onboard9b.md, Blocker 1). Die Zahlen unten
  * sind entsprechend nachgezogen.

@@ -1,5 +1,5 @@
 /**
- * Schritt „Engine": was auf dieser Maschine schon laeuft, und was LU
+ * Schritt „Engine": was auf dieser Maschine schon laeuft, und was PNY
  * stattdessen selbst installieren kann.
  *
  * Warum es dieses Modul gibt: alles, was dieser Bildschirm an EIGENEM Zustand
@@ -101,7 +101,7 @@ export function BackendsStep({ skin, scan, fleet, setStep, nextStepAfterBackends
               Advanced disclosure below (kept, just no longer required). */}
           <h2 className="text-base font-semibold">Ready to chat</h2>
           <p className={`text-[0.7rem] ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-            LU runs its own engine on your machine. Nothing to install. Pick a starter model next.
+            PNY runs its own engine on your machine. Nothing to install. Pick a starter model next.
           </p>
 
           <button
@@ -263,7 +263,7 @@ export function BackendsStep({ skin, scan, fleet, setStep, nextStepAfterBackends
                   ollamaDo({ type: 'fail', error: err instanceof Error ? err.message : 'Installation failed' })
                 }
               }}
-              className="lu-primary w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-[0.7rem] transition-all"
+              className="pny-primary w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-[0.7rem] transition-all"
             >
               <Download size={14} /> Install Ollama
             </button>
@@ -380,7 +380,7 @@ export function BackendsStep({ skin, scan, fleet, setStep, nextStepAfterBackends
               }}
               className={`w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[0.7rem] transition-all ${
                 lmstudioOfflineDetected
-                  ? 'lu-primary'
+                  ? 'pny-primary'
                   : `font-medium ${isDark ? 'bg-white/10 text-white hover:bg-white/15' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`
               }`}
             >

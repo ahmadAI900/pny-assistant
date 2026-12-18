@@ -33,7 +33,7 @@ describe('auto-compact on an Ollama chat', () => {
 })
 
 describe('fitToWindow, the last check', () => {
-  const sys = { role: 'system', content: 'You are LU.' }
+  const sys = { role: 'system', content: 'You are PNY.' }
 
   it('a request that fits leaves untouched', () => {
     const ms = [sys, { role: 'user', content: 'hi' }]

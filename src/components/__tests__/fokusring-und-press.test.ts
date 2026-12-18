@@ -8,7 +8,7 @@
  *   1. dass die Regeln da sind und die richtige Form haben,
  *   2. dass die Farben den WCAG-Kontrast auf JEDER Flaeche schaffen, auf der
  *      der Ring auftauchen kann — ausgerechnet, nicht abgeschrieben,
- *   3. dass die Ausnahme (`.lu-primary`) an der Regel steht und nicht mit
+ *   3. dass die Ausnahme (`.pny-primary`) an der Regel steht und nicht mit
  *      mehr Spezifitaet dagegenhaelt — die Falle, die in diesem Haus schon
  *      einmal zugeschlagen hat.
  *
@@ -79,7 +79,7 @@ const COMPONENT_NAMED: Array<[string, string]> = componentFiles().map((f) => [
 const ALL_COMPONENTS = COMPONENT_SRC.join('\n')
 
 /** Der Selektor der Hausregel, einmal, damit die Tests ihn nicht abschreiben. */
-const HOUSE = String.raw`:focus-visible:not\(\[tabindex='-1'\]\):not\(\.lu-primary\)`
+const HOUSE = String.raw`:focus-visible:not\(\[tabindex='-1'\]\):not\(\.pny-primary\)`
 
 // ── Die Flaechen, auf denen der Ring wirklich landet ────────────────────
 // `outline-offset: 2px` heisst: der Ring liegt NEBEN dem Control, auf dem
@@ -108,8 +108,8 @@ describe('Punkt 4 — der Fokusring existiert, ist 2px und nimmt Tokens', () => 
     // Die Vorgabe der Regel IST der alte Ring: 2px Akzent, 2px Abstand. Wer
     // nichts anderes sagt, bekommt ihn, und das sind alle Knoepfe, Links,
     // Regler, Kaestchen und Menueausloeser der App.
-    expect(rules[0]).toMatch(/outline:\s*var\(--lu-focus-w,\s*2px\) solid var\(--lu-focus-c,\s*var\(--color-lu-accent\)\)/)
-    expect(rules[0]).toMatch(/outline-offset:\s*var\(--lu-focus-o,\s*2px\)/)
+    expect(rules[0]).toMatch(/outline:\s*var\(--pny-focus-w,\s*2px\) solid var\(--pny-focus-c,\s*var\(--color-pny-accent\)\)/)
+    expect(rules[0]).toMatch(/outline-offset:\s*var\(--pny-focus-o,\s*2px\)/)
     // Keine Farbe als Literal — sonst laeuft der Ring vom Akzent weg.
     expect(rules[0]).not.toMatch(/#[0-9a-fA-F]{3,8}|rgba?\(/)
   })
@@ -118,12 +118,12 @@ describe('Punkt 4 — der Fokusring existiert, ist 2px und nimmt Tokens', () => 
     const light = CODE.match(new RegExp(`^\\.light ${HOUSE}\\s*\\{[^}]*\\}`, 'm'))?.[0] ?? ''
     // Auch hier ueber dieselbe Variable, sonst uebermalte der Hellmodus die
     // leise Haarlinie der Textfelder wieder mit der Akzentkante.
-    expect(light).toMatch(/outline-color:\s*var\(--lu-focus-c,\s*var\(--color-lu-accent-edge\)\)/)
+    expect(light).toMatch(/outline-color:\s*var\(--pny-focus-c,\s*var\(--color-pny-accent-edge\)\)/)
   })
 
   it('der alte 1px-Ring in Fremdblau ist restlos weg', () => {
     // Er stand dreimal in dieser Datei: global fuer button/a, als
-    // `.lu-focus-ring`-Kopie und als `outline: none` fuer Eingabefelder.
+    // `.pny-focus-ring`-Kopie und als `outline: none` fuer Eingabefelder.
     expect(CODE).not.toMatch(/rgba\(96,\s*165,\s*250/)
     expect(CODE).not.toMatch(/outline:\s*1px/)
   })
@@ -135,27 +135,27 @@ describe('Punkt 4 — der Fokusring existiert, ist 2px und nimmt Tokens', () => 
     expect(CODE).toMatch(new RegExp(`^${HOUSE}`, 'm'))
   })
 
-  it('`.lu-focus-ring` ist gestrichen — Regel und alle neun Call-Sites', () => {
-    expect(CODE).not.toMatch(/^\.lu-focus-ring/m)
-    const users = COMPONENT_SRC.filter((s) => /className[^\n]*lu-focus-ring/.test(s))
+  it('`.pny-focus-ring` ist gestrichen — Regel und alle neun Call-Sites', () => {
+    expect(CODE).not.toMatch(/^\.pny-focus-ring/m)
+    const users = COMPONENT_SRC.filter((s) => /className[^\n]*pny-focus-ring/.test(s))
     expect(users).toHaveLength(0)
   })
 })
 
 describe('Punkt 4 — der Ring erreicht 3:1 auf jeder Flaeche (WCAG 1.4.11)', () => {
   it.each(DARK_SURFACES)('dunkel: Akzent auf %s', (_name, bg) => {
-    expect(contrast(token('color-lu-accent'), bg)).toBeGreaterThanOrEqual(3)
+    expect(contrast(token('color-pny-accent'), bg)).toBeGreaterThanOrEqual(3)
   })
 
   it.each(LIGHT_SURFACES)('hell: Kante auf %s', (_name, bg) => {
-    expect(contrast(token('color-lu-accent-edge'), bg)).toBeGreaterThanOrEqual(3)
+    expect(contrast(token('color-pny-accent-edge'), bg)).toBeGreaterThanOrEqual(3)
   })
 
   it('der Akzent selbst faellt im Hellmodus durch — das ist der Grund fuer die Kante', () => {
     // Waere das eines Tages nicht mehr so, gehoert die Aufteilung neu
     // entschieden statt dieser Test gestrichen.
     for (const [, bg] of LIGHT_SURFACES) {
-      expect(contrast(token('color-lu-accent'), bg)).toBeLessThan(3)
+      expect(contrast(token('color-pny-accent'), bg)).toBeLessThan(3)
     }
   })
 
@@ -170,35 +170,35 @@ describe('Punkt 4 — der Ring erreicht 3:1 auf jeder Flaeche (WCAG 1.4.11)', ()
   })
 
   it('der halbdurchsichtige Ring-Token waere auf der Composer-Flaeche zu schwach', () => {
-    // `--color-lu-accent-ring` trug bis Welle 3 den Fokus von `.lu-control`.
-    expect(contrast(over(token('color-lu-accent'), COMPOSER_DARK, 0.55), COMPOSER_DARK)).toBeLessThan(3)
-    expect(contrast(over(token('color-lu-accent'), '#f9fafb', 0.55), '#f9fafb')).toBeLessThan(3)
+    // `--color-pny-accent-ring` trug bis Welle 3 den Fokus von `.pny-control`.
+    expect(contrast(over(token('color-pny-accent'), COMPOSER_DARK, 0.55), COMPOSER_DARK)).toBeLessThan(3)
+    expect(contrast(over(token('color-pny-accent'), '#f9fafb', 0.55), '#f9fafb')).toBeLessThan(3)
   })
 })
 
 describe('Punkt 4 — die Ausnahme steht AN der Regel, nicht gegen sie', () => {
-  it('.lu-primary behaelt seinen umgekehrten Ring und erreicht damit weit ueber 3:1', () => {
+  it('.pny-primary behaelt seinen umgekehrten Ring und erreicht damit weit ueber 3:1', () => {
     const dark = contrast('#ffffff', '#1e1e1e')
-    const light = contrast(token('color-lu-on-accent'), '#ffffff')
+    const light = contrast(token('color-pny-on-accent'), '#ffffff')
     expect(dark).toBeGreaterThanOrEqual(3)
     expect(light).toBeGreaterThanOrEqual(3)
     // Und der Grund, warum es NICHT der Akzentring sein darf:
-    expect(contrast(token('color-lu-accent'), token('color-lu-accent'))).toBeCloseTo(1, 5)
+    expect(contrast(token('color-pny-accent'), token('color-pny-accent'))).toBeCloseTo(1, 5)
   })
 
-  it('beide Hausregeln klammern .lu-primary aus — sonst schluege 0,3,0 die 0,2,0', () => {
+  it('beide Hausregeln klammern .pny-primary aus — sonst schluege 0,3,0 die 0,2,0', () => {
     // DIE Spezifitaetsfalle dieses Hauses: `.light :focus-visible:not(...)`
-    // ist 0,3,0 und wuerde `.lu-primary:focus-visible` (0,2,0) ueberschreiben.
+    // ist 0,3,0 und wuerde `.pny-primary:focus-visible` (0,2,0) ueberschreiben.
     // Ohne die Klammer haette der Senden-Knopf im Hellmodus still den
     // violetten statt des dunklen Rings getragen — sichtbar erst im
     // gebauten CSS, nicht in der Quelle.
     const focusRules = [...CODE.matchAll(/^(\.light )?:focus-visible[^{\n]*\{/gm)].map((m) => m[0])
     expect(focusRules.length).toBeGreaterThanOrEqual(2)
-    for (const r of focusRules) expect(r).toContain(':not(.lu-primary)')
+    for (const r of focusRules) expect(r).toContain(':not(.pny-primary)')
   })
 
   it('das Rezept der Composer-Leiste hat keinen eigenen, schwaecheren Ring mehr', () => {
-    expect(CODE).not.toMatch(/\.lu-control(?!--|__)[^{\n]*:focus-visible[^{\n]*\{/)
+    expect(CODE).not.toMatch(/\.pny-control(?!--|__)[^{\n]*:focus-visible[^{\n]*\{/)
   })
 
   /**
@@ -210,7 +210,7 @@ describe('Punkt 4 — die Ausnahme steht AN der Regel, nicht gegen sie', () => {
    * das prompt fenster geht garnicht") und auf Nachfrage fuer die ganze App:
    * „nirgends."
    *
-   * Die erste Antwort war ein Attribut (`data-lu-quiet-focus`) an jedem
+   * Die erste Antwort war ein Attribut (`data-pny-quiet-focus`) an jedem
    * betroffenen Feld, zuletzt an sechsen. Auf „nirgends" skaliert das nicht:
    * die App hat 106 `<input>` und dazu die Textareas, 35 der Felder haben
    * nicht einmal ein `type`. Ein Attribut, das an hundert Stellen haengen
@@ -255,36 +255,36 @@ describe('Punkt 4 — die Ausnahme steht AN der Regel, nicht gegen sie', () => {
 
   it('die Haarlinie ist 1px, ohne Abstand, und ihre Farbe ist ein Token', () => {
     const dunkel = LEISE.find((r) => !r.startsWith('.light')) ?? ''
-    expect(dunkel).toMatch(/--lu-focus-w:\s*1px/)
-    expect(dunkel).toMatch(/--lu-focus-o:\s*0px/)
-    expect(dunkel).toMatch(/--lu-focus-c:\s*var\(--color-lu-focus-quiet\)/)
+    expect(dunkel).toMatch(/--pny-focus-w:\s*1px/)
+    expect(dunkel).toMatch(/--pny-focus-o:\s*0px/)
+    expect(dunkel).toMatch(/--pny-focus-c:\s*var\(--color-pny-focus-quiet\)/)
     const hell = LEISE.find((r) => r.startsWith('.light')) ?? ''
-    expect(hell).toMatch(/--lu-focus-c:\s*var\(--color-lu-focus-quiet-edge\)/)
+    expect(hell).toMatch(/--pny-focus-c:\s*var\(--color-pny-focus-quiet-edge\)/)
     // Kein Literal: sonst laeuft die Haarlinie vom ruhigen Grau weg.
     for (const regel of LEISE) expect(regel).not.toMatch(/#[0-9a-fA-F]{3,8}|rgba?\(/)
   })
 
   it.each(DARK_SURFACES)('die Haarlinie haelt 3:1, dunkel auf %s', (_name, bg) => {
-    expect(contrast(token('color-lu-focus-quiet'), bg)).toBeGreaterThanOrEqual(3)
+    expect(contrast(token('color-pny-focus-quiet'), bg)).toBeGreaterThanOrEqual(3)
   })
 
   it.each(LIGHT_SURFACES)('die Haarlinie haelt 3:1, hell auf %s', (_name, bg) => {
-    expect(contrast(token('color-lu-focus-quiet-edge'), bg)).toBeGreaterThanOrEqual(3)
+    expect(contrast(token('color-pny-focus-quiet-edge'), bg)).toBeGreaterThanOrEqual(3)
   })
 
   it('ruhig heisst leiser als der Ring, nicht bunter', () => {
     // Die Haarlinie darf nicht der Akzent sein, sonst waere es wieder „der
     // lila balken", nur duenner.
-    expect(token('color-lu-focus-quiet')).not.toBe(token('color-lu-accent'))
-    expect(token('color-lu-focus-quiet-edge')).not.toBe(token('color-lu-accent-edge'))
+    expect(token('color-pny-focus-quiet')).not.toBe(token('color-pny-accent'))
+    expect(token('color-pny-focus-quiet-edge')).not.toBe(token('color-pny-accent-edge'))
   })
 
-  it('`data-lu-quiet-focus` ist restlos weg: Regel UND alle sechs Traeger', () => {
+  it('`data-pny-quiet-focus` ist restlos weg: Regel UND alle sechs Traeger', () => {
     // Kein Bauteil traegt es mehr, und die Hausregel klammert es nicht mehr
     // aus. Ein Attribut, das nur noch in einer Erklaerung vorkommt, ist toter
     // Code mit Beschriftung.
-    expect(CODE).not.toContain('data-lu-quiet-focus')
-    const traeger = COMPONENT_NAMED.filter(([, src]) => /data-lu-quiet-focus/.test(src)).map(([n]) => n)
+    expect(CODE).not.toContain('data-pny-quiet-focus')
+    const traeger = COMPONENT_NAMED.filter(([, src]) => /data-pny-quiet-focus/.test(src)).map(([n]) => n)
     expect(traeger).toEqual([])
   })
 
@@ -305,8 +305,8 @@ describe('Punkt 4 — die Ausnahme steht AN der Regel, nicht gegen sie', () => {
     'ui/LongTextField.tsx': 'ui/LongTextField.tsx',
   }
 
-  it('`lu-fokus-am-kasten` haengt an genau diesen Feldern und sonst nirgends', () => {
-    const traeger = COMPONENT_NAMED.filter(([, src]) => /lu-fokus-am-kasten/.test(src)).map(([n]) => n)
+  it('`pny-fokus-am-kasten` haengt an genau diesen Feldern und sonst nirgends', () => {
+    const traeger = COMPONENT_NAMED.filter(([, src]) => /pny-fokus-am-kasten/.test(src)).map(([n]) => n)
     expect(traeger.sort()).toEqual(Object.keys(AM_KASTEN).sort())
   })
 
@@ -321,8 +321,8 @@ describe('Punkt 4 — die Ausnahme steht AN der Regel, nicht gegen sie', () => {
   })
 
   it('die Klasse nimmt die Breite, nicht die Regel', () => {
-    const regel = CODE.match(/^\.lu-fokus-am-kasten\s*\{[^}]*\}/m)?.[0] ?? ''
-    expect(regel).toMatch(/--lu-focus-w:\s*0px/)
+    const regel = CODE.match(/^\.pny-fokus-am-kasten\s*\{[^}]*\}/m)?.[0] ?? ''
+    expect(regel).toMatch(/--pny-focus-w:\s*0px/)
     // Kein `outline: none`: das waere wieder eine zweite Regel gegen die
     // Hausregel statt einer Angabe an sie.
     expect(regel).not.toMatch(/outline/)
@@ -334,7 +334,7 @@ describe('Punkt 4 — die Ausnahme steht AN der Regel, nicht gegen sie', () => {
     // Promptfenster die einzige Stelle, an der der Fokus zweimal leiser wird.
     const input = COMPONENT_NAMED.find(([n]) => n === 'chat/ChatInput.tsx')?.[1]
     expect(input, 'keine Quelldatei chat/ChatInput.tsx').toBeDefined()
-    expect(input).toMatch(/focus-within:border-lu-cloud\//)
+    expect(input).toMatch(/focus-within:border-pny-cloud\//)
     expect(input).toMatch(/focus-within:border-gray-400/)
   })
 })
@@ -376,7 +376,7 @@ describe('Punkt 2 — das Press-Feedback ist eine Regel, keine 489 Call-Sites', 
   })
 
   it('das Rezept, dem seine `transition` gehoert, laesst den Druck weich auslaufen', () => {
-    const base = CODE.match(/^\.lu-control\s*\{[^}]*\}/m)?.[0] ?? ''
+    const base = CODE.match(/^\.pny-control\s*\{[^}]*\}/m)?.[0] ?? ''
     expect(base).toMatch(/scale var\(--motion-fast\) var\(--motion-ease\)/)
     // Keine fuenfte Dauer: dieselbe Stufe wie Hover und Farbe.
     expect(base).not.toMatch(/\d+m?s/)
@@ -498,7 +498,7 @@ describe.skipIf(gebaut.css === null)('im gebauten CSS, nicht nur in der Quelle',
    * Zeichen endet.
    */
   const PRESS = /:is\(button,\s*\[role=['"]?button['"]?\]\):not\(:disabled\):not\(\[aria-disabled=['"]?true['"]?\]\):active\{scale:\.97\}/
-  const FOKUSRING = /:focus-visible:not\(\[tabindex="-1"\]\):not\(\.lu-primary\)\{outline:var\(--lu-focus-w/
+  const FOKUSRING = /:focus-visible:not\(\[tabindex="-1"\]\):not\(\.pny-primary\)\{outline:var\(--pny-focus-w/
 
   it('Fokusring und Press-Regel stehen ausserhalb jedes @layer — an JEDER Fundstelle', () => {
     for (const [name, nadel] of [['Fokusring', FOKUSRING], ['Press-Regel', PRESS]] as const) {
@@ -534,8 +534,8 @@ describe.skipIf(gebaut.css === null)('im gebauten CSS, nicht nur in der Quelle',
   })
 
   it('die Ausnahme des Primaer-Rezepts steht nach der Hausregel und ist ungeschichtet', () => {
-    const house = css.indexOf(':focus-visible:not([tabindex="-1"]):not(.lu-primary){outline:var(--lu-focus-w')
-    const primary = css.indexOf('.lu-primary:focus-visible{')
+    const house = css.indexOf(':focus-visible:not([tabindex="-1"]):not(.pny-primary){outline:var(--pny-focus-w')
+    const primary = css.indexOf('.pny-primary:focus-visible{')
     expect(house).toBeGreaterThan(utilitiesEnd)
     expect(primary).toBeGreaterThan(house)
   })
@@ -546,7 +546,7 @@ describe.skipIf(gebaut.css === null)('im gebauten CSS, nicht nur in der Quelle',
     // wieder den Akzentring.
     const leise = css.indexOf('textarea,input:is(')
     expect(leise, 'die Regel fuer Texteingaben fehlt im gebauten CSS').toBeGreaterThan(0)
-    expect(css.slice(leise, leise + 400)).toContain('--lu-focus-c:var(--color-lu-focus-quiet)')
+    expect(css.slice(leise, leise + 400)).toContain('--pny-focus-c:var(--color-pny-focus-quiet)')
     // Und sie steht ungeschichtet, sonst schluege jede Tailwind-Utility sie.
     expect(leise).toBeGreaterThan(utilitiesEnd)
   })
@@ -555,7 +555,7 @@ describe.skipIf(gebaut.css === null)('im gebauten CSS, nicht nur in der Quelle',
     // Ungeschichtet schlaegt geschichtet unabhaengig von der Reihenfolge —
     // aber wenn eine ungeschichtete `outline:none`-Regel dazukaeme, waere
     // genau das die naechste stille Regression.
-    const house = css.indexOf(':focus-visible:not([tabindex="-1"]):not(.lu-primary):not([data-lu-quiet-focus]){outline:2px')
+    const house = css.indexOf(':focus-visible:not([tabindex="-1"]):not(.pny-primary):not([data-pny-quiet-focus]){outline:2px')
     const tail = css.slice(house)
     expect(tail).not.toMatch(/[^-]outline:none/)
   })

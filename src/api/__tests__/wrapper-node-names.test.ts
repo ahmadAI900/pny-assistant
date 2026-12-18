@@ -156,7 +156,7 @@ const CORE_NODES = new Set([
 ])
 
 /**
- * Custom node packs, keyed by the pack LU tells the user to install. Each set is
+ * Custom node packs, keyed by the pack PNY tells the user to install. Each set is
  * the NODE_CLASS_MAPPINGS keys of a real checkout, not the class names in the
  * python file. ComfyUI dispatches on the mapping key, and Pyramid Flow is the
  * cautionary tale: its loader class is PyramidFlowModelLoader but it is
@@ -187,7 +187,7 @@ const CUSTOM_PACK_NODES: Record<string, Set<string>> = {
   'ComfyUI-GGUF': new Set(['UnetLoaderGGUF']),
 }
 
-/** Names proven not to exist in any release of the pack LU pointed at. */
+/** Names proven not to exist in any release of the pack PNY pointed at. */
 const INVENTED_NAMES = [
   'CogVideoXSampler', 'CogVideoXTextEncode', 'CogVideoXEmptyLatents', 'CogVideoXVAEDecode',
   'CogVideoXCLIPLoader', 'PyramidFlowModelLoader', 'PyramidFlowDecode',

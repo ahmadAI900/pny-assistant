@@ -4,9 +4,9 @@ import { readFile } from 'node:fs/promises'
 test('guide shows local/cloud boundaries and safe warning guidance on desktop and phone', async ({ page }, testInfo) => {
   await page.route('**/*', async (route) => {
     const url = new URL(route.request().url())
-    if (url.hostname !== 'lu-docs.test') return route.abort()
+    if (url.hostname !== 'pny-docs.test') return route.abort()
     const path = url.pathname === '/guide/' ? 'docs/guide/index.html'
-      : url.pathname === '/assets/lu.css' ? 'docs/assets/lu.css' : null
+      : url.pathname === '/assets/pny.css' ? 'docs/assets/pny.css' : null
     if (!path) return route.fulfill({ status: 404, body: '' })
     await route.fulfill({ contentType: path.endsWith('.css') ? 'text/css' : 'text/html', body: await readFile(path) })
   })

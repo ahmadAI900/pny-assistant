@@ -151,7 +151,7 @@ fn a_chord_that_opens_a_launcher_is_refused_even_with_a_confirmation() {
 
 #[test]
 fn own_window_elevated_window_and_no_window_are_refused() {
-    // LU was in front from the start, so there is no window to go back to.
+    // PNY was in front from the start, so there is no window to go back to.
     let desktop = Arc::new(FakeDesktop::new());
     desktop.with(|s| s.foreground = Some(1));
     let engine = engine_on(desktop.clone());
@@ -212,7 +212,7 @@ fn a_session_does_not_begin_when_input_is_impossible() {
 fn a_missing_permission_is_named_in_the_refusal_and_lifts_once_granted() {
     use super::super::types::Permission;
     let desktop = Arc::new(FakeDesktop::new());
-    desktop.with(|s| s.input_error = Some(PlatformError::needs(Permission::Accessibility, "LU needs the Accessibility permission.")));
+    desktop.with(|s| s.input_error = Some(PlatformError::needs(Permission::Accessibility, "PNY needs the Accessibility permission.")));
     let engine = engine_on(desktop.clone());
     let refusal = engine.begin(SID.into(), chat()).unwrap_err();
     assert_eq!(refusal.code, code::UNAVAILABLE);
@@ -274,7 +274,7 @@ fn the_click_on_the_switch_is_not_the_users_hand_on_the_mouse() {
     let (desktop, engine) = ready();
     desktop.with(|s| s.has_tree = true);
     desktop.with(|s| s.element_at = Some(el("MenuItem", "File")));
-    // LU acted and left the pointer; the user then moved it to click the switch.
+    // PNY acted and left the pointer; the user then moved it to click the switch.
     engine.action(SID, confirmed(Action::Click { x: 300, y: 300 })).unwrap();
     desktop.with(|s| s.cursor = (1500, 900));
     engine.set_autonomous(SID, true).unwrap();
@@ -291,11 +291,11 @@ fn the_click_that_allows_an_app_is_not_the_users_hand_on_the_mouse() {
     desktop.with(|s| s.has_tree = true);
     desktop.with(|s| s.element_at = Some(el("MenuItem", "File")));
     engine.set_autonomous(SID, true).unwrap();
-    // LU acted and left the pointer; the user then moved it to answer the question.
+    // PNY acted and left the pointer; the user then moved it to answer the question.
     engine.action(SID, unconfirmed(Action::Click { x: 300, y: 300 })).unwrap();
     desktop.with(|s| s.cursor = (1500, 900));
     engine.allow_app(SID, "paint.exe", GrantScope::Session).unwrap();
-    assert!(!engine.watch(), "the answer in LU's own window paused the session");
+    assert!(!engine.watch(), "the answer in PNY's own window paused the session");
     engine.action(SID, unconfirmed(Action::Click { x: 310, y: 300 })).unwrap();
     assert!(!engine.paused());
     // A hand on the mouse after that is still seen.
@@ -308,7 +308,7 @@ fn the_click_that_allows_an_app_is_not_the_users_hand_on_the_mouse() {
 /// forgotten when the question goes out.
 #[test]
 fn the_click_that_answers_a_question_with_no_is_not_the_users_hand_on_the_mouse() {
-    // "May LU run this action?", declined.
+    // "May PNY run this action?", declined.
     let (desktop, engine) = autonomous();
     desktop.with(|s| s.element_at = Some(el("MenuItem", "File")));
     engine.action(SID, unconfirmed(Action::Click { x: 300, y: 300 })).unwrap();
@@ -319,11 +319,11 @@ fn the_click_that_answers_a_question_with_no_is_not_the_users_hand_on_the_mouse(
     desktop.with(|s| s.element_at = Some(el("MenuItem", "File")));
     engine.action(SID, unconfirmed(Action::Click { x: 310, y: 300 })).unwrap();
     assert!(!engine.paused());
-    // From LU's next action on the hand counts again.
+    // From PNY's next action on the hand counts again.
     desktop.with(|s| s.cursor = (200, 200));
     assert!(engine.watch());
 
-    // "May LU use this app?", denied.
+    // "May PNY use this app?", denied.
     let desktop = Arc::new(FakeDesktop::new());
     desktop.with(|s| s.has_tree = true);
     let engine = engine_on(desktop.clone());
@@ -639,7 +639,7 @@ fn a_click_that_would_land_in_an_unapproved_app_asks_for_that_app() {
 #[test]
 fn a_point_that_belongs_to_no_known_window_needs_the_user() {
     let (desktop, engine) = ready();
-    // Grid 20,990 is below Notepad and below LU: bare desktop or a taskbar.
+    // Grid 20,990 is below Notepad and below PNY: bare desktop or a taskbar.
     let refusal = engine.action(SID, unconfirmed(Action::Click { x: 990, y: 990 })).unwrap_err();
     assert_eq!((refusal.code, refusal.sensitive), (code::NEEDS_CONFIRMATION, true));
     engine.action(SID, confirmed(Action::Click { x: 990, y: 990 })).unwrap();
@@ -990,7 +990,7 @@ fn continuing_hands_the_focus_back_to_the_window_the_pause_began_over() {
     engine.action(SID, unconfirmed(Action::Click { x: 300, y: 300 })).unwrap();
     desktop.with(|s| s.cursor = (1500, 900));
     assert_eq!(code_of(engine.action(SID, unconfirmed(Action::Click { x: 300, y: 300 }))), code::PAUSED);
-    // The question took the focus into LU's own window.
+    // The question took the focus into PNY's own window.
     desktop.with(|s| s.foreground = Some(1));
     engine.resume();
     assert_eq!(desktop.with(|s| s.foreground), Some(2));
@@ -1052,7 +1052,7 @@ fn there_is_nothing_to_pause_without_a_session_or_after_a_stop() {
 fn watching_sees_the_hand_between_two_actions() {
     let (desktop, engine) = autonomous();
     desktop.with(|s| s.element_at = Some(el("MenuItem", "File")));
-    // Before LU acted there is nothing to compare with.
+    // Before PNY acted there is nothing to compare with.
     desktop.with(|s| s.cursor = (700, 700));
     assert!(!engine.watch());
     engine.action(SID, unconfirmed(Action::Click { x: 300, y: 300 })).unwrap();
@@ -1081,12 +1081,12 @@ fn the_model_cannot_press_the_pause_shortcut() {
     assert!(desktop.ops().is_empty());
 }
 
-// ── LU's own display windows ─────────────────────────────────────────────
+// ── PNY's own display windows ─────────────────────────────────────────────
 
-/// The glow: LU's own, on top, letting clicks through.
+/// The glow: PNY's own, on top, letting clicks through.
 fn with_the_glow(desktop: &FakeDesktop) {
     desktop.with(|s| {
-        let mut glow = window(90, "lu.exe", Rect::new(0, 0, 1920, 1080));
+        let mut glow = window(90, "pny.exe", Rect::new(0, 0, 1920, 1080));
         glow.is_self = true;
         glow.title = PASSTHROUGH_TITLE.into();
         s.windows.insert(0, glow);
@@ -1099,7 +1099,7 @@ fn the_glow_does_not_black_out_the_screen_or_catch_a_click() {
     let before = engine.screen(SID, ScreenOptions { no_image: true, ..Default::default() }).unwrap();
     with_the_glow(&desktop);
     let report = engine.screen(SID, ScreenOptions { no_image: true, ..Default::default() }).unwrap();
-    // Only LU's real window is hidden, as before. A glow that counted would
+    // Only PNY's real window is hidden, as before. A glow that counted would
     // hide the whole display.
     assert!(before.hidden_areas > 0);
     assert_eq!(report.hidden_areas, before.hidden_areas);
@@ -1110,13 +1110,13 @@ fn the_glow_does_not_black_out_the_screen_or_catch_a_click() {
 }
 
 #[test]
-fn a_window_of_lu_that_takes_clicks_stays_off_limits_whatever_its_size() {
+fn a_window_of_pny_that_takes_clicks_stays_off_limits_whatever_its_size() {
     let (desktop, engine) = ready();
-    // The panel in the corner: LU's own, and it takes clicks at any time.
+    // The panel in the corner: PNY's own, and it takes clicks at any time.
     desktop.with(|s| {
-        let mut panel = window(92, "lu.exe", Rect::new(200, 100, 380, 520));
+        let mut panel = window(92, "pny.exe", Rect::new(200, 100, 380, 520));
         panel.is_self = true;
-        panel.title = "LU".into();
+        panel.title = "PNY".into();
         s.windows.insert(0, panel);
     });
     engine.screen(SID, ScreenOptions { no_image: true, ..Default::default() }).unwrap();
@@ -1125,15 +1125,15 @@ fn a_window_of_lu_that_takes_clicks_stays_off_limits_whatever_its_size() {
     assert!(desktop.ops().is_empty());
 }
 
-/// The panel in the top right corner of the display: LU's own, on top.
+/// The panel in the top right corner of the display: PNY's own, on top.
 const PANEL: Rect = Rect::new(1528, 12, 380, 480);
 
 fn with_the_panel(desktop: &FakeDesktop, at: Rect) {
     desktop.with(|s| {
         s.windows.retain(|w| w.id != 92);
-        let mut panel = window(92, "lu.exe", at);
+        let mut panel = window(92, "pny.exe", at);
         panel.is_self = true;
-        panel.title = "LU".into();
+        panel.title = "PNY".into();
         s.windows.insert(0, panel);
     });
 }
@@ -1143,7 +1143,7 @@ fn a_spot_under_the_panel_is_refused_and_the_refusal_says_where_the_action_aimed
     let (desktop, engine) = ready();
     with_the_panel(&desktop, PANEL);
     let shot = engine.screen(SID, ScreenOptions { no_image: true, ..Default::default() }).unwrap();
-    // The model is told which part of its picture is LU's own.
+    // The model is told which part of its picture is PNY's own.
     assert!(shot.covered.iter().any(|area| area[0] < 885 && area[2] > 885 && area[1] < 185 && area[3] > 185), "{:?}", shot.covered);
     let refusal = engine.action(SID, confirmed(Action::Click { x: 885, y: 185 })).unwrap_err();
     assert_eq!(refusal.code, code::BLOCKED);
@@ -1154,7 +1154,7 @@ fn a_spot_under_the_panel_is_refused_and_the_refusal_says_where_the_action_aimed
     assert!(desktop.ops().is_empty());
     // Not for the interface: the place stays in Rust.
     let sent = serde_json::to_value(engine.action(SID, confirmed(Action::Click { x: 885, y: 185 })).unwrap_err()).unwrap();
-    assert_eq!(sent, serde_json::json!({ "code": "blocked", "message": "LU does not control its own window." }));
+    assert_eq!(sent, serde_json::json!({ "code": "blocked", "message": "PNY does not control its own window." }));
 }
 
 /// The panel as Windows 10 2004 and later show it to a capture: not at all.
@@ -1169,7 +1169,7 @@ fn a_panel_the_system_keeps_out_of_the_capture_is_not_in_the_picture_and_nothing
     let before = engine.screen(SID, ScreenOptions { no_image: true, ..Default::default() }).unwrap();
     with_the_unseen_panel(&desktop, PANEL);
     let shot = engine.screen(SID, ScreenOptions { no_image: true, ..Default::default() }).unwrap();
-    // No area of the picture is LU's panel, and no black area was added for it.
+    // No area of the picture is PNY's panel, and no black area was added for it.
     assert!(!shot.covered.iter().any(|area| area[0] < 885 && area[2] > 885 && area[1] < 185 && area[3] > 185), "{:?}", shot.covered);
     assert_eq!(shot.hidden_areas, before.hidden_areas);
 }
@@ -1241,10 +1241,10 @@ fn what_was_black_in_the_screenshot_is_not_clicked_blind_after_the_panel_moved()
 }
 
 #[test]
-fn a_window_of_lu_behind_the_app_is_no_obstacle_where_the_app_covers_it() {
+fn a_window_of_pny_behind_the_app_is_no_obstacle_where_the_app_covers_it() {
     let (desktop, engine) = ready();
-    // LU (0,0 900x700) lies behind Notepad (200,100 1200x800). A click in
-    // Notepad over LU runs; a click on the strip of LU that shows does not.
+    // PNY (0,0 900x700) lies behind Notepad (200,100 1200x800). A click in
+    // Notepad over PNY runs; a click on the strip of PNY that shows does not.
     engine.action(SID, confirmed(Action::Click { x: 300, y: 300 })).unwrap();
     assert_eq!(desktop.ops().len(), 3);
     let refusal = engine.action(SID, confirmed(Action::Click { x: 50, y: 300 })).unwrap_err();
@@ -1326,13 +1326,13 @@ fn no_screenshot_while_a_password_field_has_the_focus() {
 fn a_screenshot_hides_blocked_windows_where_they_are_visible() {
     let (desktop, engine) = ready();
     let shot = engine.screen(SID, ScreenOptions { format: ImageFormat::Png, max_edge: Some(960), ..Default::default() }).unwrap();
-    // LU (0,0 900x700) lies behind Notepad (200,100 1200x800): a strip on top
+    // PNY (0,0 900x700) lies behind Notepad (200,100 1200x800): a strip on top
     // and a strip on the left stay visible and are blacked out.
     assert_eq!(shot.hidden_areas, 2);
     assert_eq!((shot.width, shot.height, shot.scale), (960, 540, 0.5));
     assert_eq!(shot.mime, Some("image/png"));
     let image = image::load_from_memory(shot.image.as_deref().unwrap()).unwrap().to_rgba8();
-    assert_eq!(image.get_pixel(20, 20).0, [0, 0, 0, 255], "LU's own window is hidden");
+    assert_eq!(image.get_pixel(20, 20).0, [0, 0, 0, 255], "PNY's own window is hidden");
     assert_eq!(image.get_pixel(50, 200).0, [0, 0, 0, 255]);
     assert_eq!(image.get_pixel(400, 300).0, [200, 200, 200, 255], "Notepad is shown");
     assert_eq!(image.get_pixel(900, 500).0, [200, 200, 200, 255], "the desktop is shown");
@@ -1341,11 +1341,11 @@ fn a_screenshot_hides_blocked_windows_where_they_are_visible() {
 }
 
 #[test]
-fn a_screenshot_works_while_lu_is_in_front_and_hides_it() {
+fn a_screenshot_works_while_pny_is_in_front_and_hides_it() {
     let (desktop, engine) = ready();
     desktop.with(|s| {
-        let lu = s.windows.remove(1);
-        s.windows.insert(0, lu);
+        let pny = s.windows.remove(1);
+        s.windows.insert(0, pny);
         s.foreground = Some(1);
     });
     let shot = engine.screen(SID, ScreenOptions { format: ImageFormat::Png, ..Default::default() }).unwrap();
@@ -1480,15 +1480,15 @@ fn focus_window_follows_the_guard() {
     assert_eq!(code_of(engine.action(SID, confirmed(Action::FocusWindow { window_id: 7 }))), code::NEEDS_APPROVAL);
     assert_eq!(code_of(engine.action(SID, confirmed(Action::FocusWindow { window_id: 99 }))), code::INVALID);
     assert_eq!(desktop.with(|s| s.foreground), Some(1));
-    // From LU in front to an approved app: this is how a run starts.
+    // From PNY in front to an approved app: this is how a run starts.
     let report = engine.action(SID, confirmed(Action::FocusWindow { window_id: 2 })).unwrap();
     assert!(report.performed.contains("notepad"));
     assert_eq!(desktop.with(|s| s.foreground), Some(2));
 }
 
-// ── LU's own window in front ─────────────────────────────────────────────
+// ── PNY's own window in front ─────────────────────────────────────────────
 //
-// Windows run A22, 6.2 and 10.5: LU was in front before the task, so the pill
+// Windows run A22, 6.2 and 10.5: PNY was in front before the task, so the pill
 // kept the foreground, and after "Let it continue" a typing step went nowhere.
 
 fn typing(refocus: Option<u64>) -> ActionRequest {
@@ -1497,9 +1497,9 @@ fn typing(refocus: Option<u64>) -> ActionRequest {
 
 #[test]
 fn with_lus_own_window_in_front_the_work_window_comes_back_before_anything_is_typed() {
-    for title in ["LU", PASSTHROUGH_TITLE] {
+    for title in ["PNY", PASSTHROUGH_TITLE] {
         let (desktop, engine) = ready();
-        // The pill, the panel or the window: all of them are LU's own.
+        // The pill, the panel or the window: all of them are PNY's own.
         desktop.with(|s| {
             s.windows[1].title = title.into();
             s.foreground = Some(1);
@@ -1519,7 +1519,7 @@ fn a_click_after_the_way_back_still_needs_a_look_taken_with_that_window_in_front
     // The look was taken with Notepad in front: it is still good.
     engine.action(SID, confirmed(Action::Click { x: 500, y: 500 })).unwrap();
     assert_eq!(desktop.ops().len(), 3);
-    // A look taken while LU was in front shows another screen: look again.
+    // A look taken while PNY was in front shows another screen: look again.
     desktop.with(|s| s.foreground = Some(1));
     engine.screen(SID, ScreenOptions { no_image: true, ..Default::default() }).unwrap();
     assert_eq!(code_of(engine.action(SID, confirmed(Action::Click { x: 500, y: 500 }))), code::STALE_FRAME);
@@ -1538,11 +1538,11 @@ fn the_window_the_interface_saw_before_it_asked_counts_first() {
     engine.allow_app(SID, "calc.exe", GrantScope::Session).unwrap();
     engine.action(SID, typing(Some(7))).unwrap();
     assert_eq!(desktop.with(|s| s.foreground), Some(7));
-    // A blocked window is never gone back to. The one LU worked in last is.
+    // A blocked window is never gone back to. The one PNY worked in last is.
     desktop.with(|s| s.foreground = Some(1));
     engine.action(SID, typing(Some(8))).unwrap();
     assert_eq!(desktop.with(|s| s.foreground), Some(7));
-    // And never away from another app: only LU's own window is left behind.
+    // And never away from another app: only PNY's own window is left behind.
     desktop.with(|s| s.foreground = Some(2));
     engine.action(SID, typing(Some(7))).unwrap();
     assert_eq!(desktop.with(|s| s.foreground), Some(2));
@@ -1583,7 +1583,7 @@ fn a_window_that_does_not_come_back_means_the_step_did_not_run_and_says_so() {
         assert!(refusal.message.contains("nothing was typed or clicked"), "{}", refusal.message);
         assert!(refusal.message.contains("notepad"), "{}", refusal.message);
     }
-    assert!(desktop.ops().is_empty(), "nothing went into LU's own window");
+    assert!(desktop.ops().is_empty(), "nothing went into PNY's own window");
     assert_eq!(desktop.with(|s| s.foreground), Some(1));
 }
 
@@ -1592,11 +1592,11 @@ fn a_refused_way_back_keeps_the_sentence_of_the_system_and_adds_that_nothing_ran
     let (desktop, engine) = ready();
     desktop.with(|s| {
         s.foreground = Some(1);
-        s.focus_refused = Some(PlatformError::failed("Windows did not let LU bring that window to the front."));
+        s.focus_refused = Some(PlatformError::failed("Windows did not let PNY bring that window to the front."));
     });
     let refusal = engine.action(SID, typing(None)).unwrap_err();
     assert_eq!(refusal.code, code::FAILED);
-    assert!(refusal.message.starts_with("Windows did not let LU bring that window to the front."), "{}", refusal.message);
+    assert!(refusal.message.starts_with("Windows did not let PNY bring that window to the front."), "{}", refusal.message);
     assert!(refusal.message.contains("nothing was typed or clicked"), "{}", refusal.message);
     assert!(desktop.ops().is_empty());
 }
@@ -1613,7 +1613,7 @@ fn a_window_that_was_closed_is_not_gone_back_to() {
 }
 
 #[test]
-fn let_it_continue_goes_back_to_the_work_window_when_lu_was_in_front_at_the_pause() {
+fn let_it_continue_goes_back_to_the_work_window_when_pny_was_in_front_at_the_pause() {
     let (desktop, engine) = ready();
     // The pill had the foreground when the user paused: no other window to note.
     desktop.with(|s| s.foreground = Some(1));
@@ -1639,7 +1639,7 @@ fn the_window_list_carries_a_verdict_per_window() {
     let verdicts: Vec<(String, Verdict)> = report.windows.iter().map(|w| (w.window.app.key.clone(), w.verdict)).collect();
     assert_eq!(
         verdicts,
-        vec![("notepad.exe".to_string(), Verdict::Allowed), ("lu.exe".to_string(), Verdict::Blocked), ("cmd.exe".to_string(), Verdict::Blocked)]
+        vec![("notepad.exe".to_string(), Verdict::Allowed), ("pny.exe".to_string(), Verdict::Blocked), ("cmd.exe".to_string(), Verdict::Blocked)]
     );
     assert!(report.windows[0].foreground);
     assert_eq!(report.foreground.unwrap().window.id, 2);
@@ -1679,7 +1679,7 @@ fn a_window_that_did_not_move_is_not_reported_as_moved_and_the_rules_of_an_actio
     let refusal = engine.action(SID, confirmed(Action::MoveWindow { window_id: 2, x: 500, y: 500, dx: None, dy: None, width: None, height: None })).unwrap_err();
     assert_eq!(refusal.code, code::FAILED);
     assert!(refusal.message.contains("did not move"), "{}", refusal.message);
-    // LU itself is never moved by the model.
+    // PNY itself is never moved by the model.
     assert_eq!(code_of(engine.action(SID, confirmed(Action::MoveWindow { window_id: 1, x: 1, y: 1, dx: None, dy: None, width: None, height: None }))), code::BLOCKED);
     assert_eq!(code_of(engine.action(SID, confirmed(Action::MoveWindow { window_id: 99, x: 1, y: 1, dx: None, dy: None, width: None, height: None }))), code::INVALID);
     assert_eq!(code_of(engine.action(SID, confirmed(Action::MoveWindow { window_id: 2, x: 1200, y: 1, dx: None, dy: None, width: None, height: None }))), code::INVALID);
@@ -1759,7 +1759,7 @@ fn key(keys: &str) -> Action {
     Action::Key { keys: keys.into(), repeat: None }
 }
 
-/// The rule "LU does not type into a password field" held for `type` only.
+/// The rule "PNY does not type into a password field" held for `type` only.
 /// A model could spell a password with one `key` call per character, or
 /// paste the clipboard into the field.
 #[test]

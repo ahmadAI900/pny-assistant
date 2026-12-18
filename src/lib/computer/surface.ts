@@ -1,5 +1,5 @@
 /**
- * Which shape LU's window has while computer control works, decided in one
+ * Which shape PNY's window has while computer control works, decided in one
  * place from what the store holds. No React, no Tauri.
  *
  *   panel   computer control is busy: the small window in the corner of the
@@ -74,7 +74,7 @@ export function panelPlace(corner: PanelCorner, unit: (n: number) => string): { 
 
 /**
  * The part of a screenshot the panel hides, as [left, top, right, bottom] on
- * the 0..1000 grid, in words for the model. Null when nothing of LU is in
+ * the 0..1000 grid, in words for the model. Null when nothing of PNY is in
  * the picture.
  */
 export function coveredSentence(covered: readonly (readonly number[])[] | undefined): string | null {
@@ -84,7 +84,7 @@ export function coveredSentence(covered: readonly (readonly number[])[] | undefi
     Math.min(...areas.map((a) => a[0])), Math.min(...areas.map((a) => a[1])),
     Math.max(...areas.map((a) => a[2])), Math.max(...areas.map((a) => a[3])),
   ]
-  return `The black area from ${left}, ${top} to ${right}, ${bottom} is LU's own panel, and you cannot see what is under it. If you need something there, click where it should be: that click does not run, the panel moves to another corner, and you get a new picture.`
+  return `The black area from ${left}, ${top} to ${right}, ${bottom} is PNY's own panel, and you cannot see what is under it. If you need something there, click where it should be: that click does not run, the panel moves to another corner, and you get a new picture.`
 }
 
 export interface SurfaceFacts {

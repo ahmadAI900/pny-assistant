@@ -42,7 +42,7 @@ let dir = ''
 const vorherEnv = process.env.COMFYUI_PATH
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'lu-find-comfyui-'))
+  dir = mkdtempSync(join(tmpdir(), 'pny-find-comfyui-'))
   sichtbar.wurzel = dir
 })
 

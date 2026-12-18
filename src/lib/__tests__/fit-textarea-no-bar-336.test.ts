@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * GH #336 (LU 3.1.6, macOS 27.2.1, dark mode): a white scrollbar over the
+ * GH #336 (PNY 3.1.6, macOS 27.2.1, dark mode): a white scrollbar over the
  * placeholder of every empty multi-line field (Chat, Code, Create). The
  * fields are a row of 12 px text at leading-relaxed, 19.5 px, and the old
  * fitTextarea wrote the rounded scrollHeight as the border-box height: a

@@ -199,7 +199,7 @@ describe('the run', () => {
 
   it('reads the rewritten prompt and unloads the enhancer afterwards', async () => {
     comfy.history.push(null, done('A red fox in deep snow.'))
-    const out = await runQwenEnhancer(graph, 'a fox', { clientId: 'lu-test' })
+    const out = await runQwenEnhancer(graph, 'a fox', { clientId: 'pny-test' })
     expect(out).toEqual({ status: 'improved', prompt: 'A red fox in deep snow.' })
     expect(comfy.submitted).toEqual([graph])
     // The enhancer is out of the card before the caller builds the picture.

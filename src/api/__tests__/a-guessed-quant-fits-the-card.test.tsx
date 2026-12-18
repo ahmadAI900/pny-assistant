@@ -131,7 +131,7 @@ describe('a search hit with a guessed quant', () => {
   it('the line under the list says what was picked and why', () => {
     const picked = selectGgufFromTree(TREE, REPO, 'Q4_K_M', undefined, BUDGET_16)
     const note = quantFitNote('Huihui-Qwen3.8-27B', picked, 16, false)
-    expect(note).toContain('LU picked Q3_K_M (12.0 GB)')
+    expect(note).toContain('PNY picked Q3_K_M (12.0 GB)')
     expect(note).toContain('your 16 GB of graphics memory')
     expect(note).toContain('Q4_K_M (14.7 GB) would not fit fully')
     expect(quantFitNote('x', selectGgufFromTree(TREE, REPO, 'Q4_K_M', undefined, quantBudgetBytes(24)), 24, false)).toBeNull()

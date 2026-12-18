@@ -1,5 +1,5 @@
 /**
- * The pause: the user reaches for the mouse or the keyboard while LU works
+ * The pause: the user reaches for the mouse or the keyboard while PNY works
  * on the screen. Until 08.10.2026 that stopped the session at once. Now the
  * session pauses and the user is asked: take over, or let it continue.
  *
@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url'
 type Call = { cmd: string; args: Record<string, unknown> }
 
 const APP = { key: 'notepad.exe', name: 'Notepad', exe: 'C:\\Windows\\notepad.exe', bundleId: null }
-const PAUSED = 'The user moved the mouse or pressed a key, so computer control is paused. Nothing runs until the user decides whether to take over or to let LU continue.'
+const PAUSED = 'The user moved the mouse or pressed a key, so computer control is paused. Nothing runs until the user decides whether to take over or to let PNY continue.'
 
 /** A stand-in for the engine: autonomous, Notepad approved, and a hand that can reach in. */
 const rust = {
@@ -135,7 +135,7 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-describe('the user moves the mouse while LU works on its own', () => {
+describe('the user moves the mouse while PNY works on its own', () => {
   it('the action does not run and the call waits for the answer, with no time limit', async () => {
     await executeComputerUse({ action: 'screenshot' }, run('r1'))
     rust.hand = true
@@ -163,7 +163,7 @@ describe('the user moves the mouse while LU works on its own', () => {
     expect(paused()).toBe(false)
     // The click from before the pause never fired.
     expect(rust.fired).toEqual([])
-    expect(result).toMatch(/^Error: The user used the mouse or the keyboard, so LU paused and this step did not run\. The user let LU continue\./)
+    expect(result).toMatch(/^Error: The user used the mouse or the keyboard, so PNY paused and this step did not run\. The user let PNY continue\./)
     expect(result).toContain('decide again from this new look')
     expect(result).toMatch(/Screenshot \[screen frame 2\]/)
     expect(useComputerStore.getState().stopped).toBeNull()
@@ -180,7 +180,7 @@ describe('the user moves the mouse while LU works on its own', () => {
     await vi.waitFor(() => expect(paused()).toBe(true))
     await answerComputerPause(true)
     const result = await pending
-    expect(result).toMatch(/^Did it in Notepad\. Then the user used the mouse or the keyboard, so LU paused\. The user let LU continue\./)
+    expect(result).toMatch(/^Did it in Notepad\. Then the user used the mouse or the keyboard, so PNY paused\. The user let PNY continue\./)
     expect(result).not.toMatch(/^Error/)
     expect(result).toMatch(/Screenshot \[screen frame 2\]/)
     expect(rust.fired).toHaveLength(1)
@@ -308,7 +308,7 @@ describe('a screen task that is paused', () => {
     expect(asks).toBe(2)
     // The second question to the model carries the note, with the goal.
     expect(asked[1]).toContain('The user added while you worked: save it as draft.txt')
-    expect(asked[1]).toContain('so LU paused and this step did not run')
+    expect(asked[1]).toContain('so PNY paused and this step did not run')
     expect(report).toMatch(/^The screen task is finished\./)
   })
 })
@@ -342,7 +342,7 @@ describe('a step that a pause held before it ran', () => {
     await vi.waitFor(() => expect(paused()).toBe(true))
     await vi.waitFor(() => expect(useComputerStore.getState().task?.steps.at(-1)?.label).toBe(`Type 3 characters ${HELD_MARK}`))
     expect(useComputerStore.getState().task?.steps.at(-1)?.ok).toBeNull()
-    expect(progress).toEqual(['Step 1: Type 3 characters.', 'Step 1 did not run: LU paused before it.'])
+    expect(progress).toEqual(['Step 1: Type 3 characters.', 'Step 1 did not run: PNY paused before it.'])
     expect(rust.fired).toEqual([])
     await answerComputerPause(true)
     await pending
@@ -367,7 +367,7 @@ describe('a step that a pause held before it ran', () => {
 describe('the time of a call runs out', () => {
   const timeout = () => new DOMException('The tool call ran out of time.', 'TimeoutError')
 
-  it('while paused: the note says LU waited, not that the user stopped', async () => {
+  it('while paused: the note says PNY waited, not that the user stopped', async () => {
     // Windows run A22: nine minutes in the paused view, then "The user stopped computer control."
     await executeComputerUse({ action: 'screenshot' }, run('r1'))
     rust.hand = true

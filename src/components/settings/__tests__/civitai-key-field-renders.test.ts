@@ -126,7 +126,7 @@ describe('the field says what belongs in it', () => {
 
   it('a pasted Unix path too', () => {
     show()
-    fireEvent.change(screen.getByLabelText('CivitAI API key'), { target: { value: '/Users/dev/lu-e2e-models' } })
+    fireEvent.change(screen.getByLabelText('CivitAI API key'), { target: { value: '/Users/dev/pny-e2e-models' } })
     expect(screen.getByTestId('civitai-key-looks-wrong')).toBeTruthy()
   })
 
@@ -160,7 +160,7 @@ describe('a folder is refused, not stored behind a row of dots', () => {
 
   it('the Save button refuses it too, not just the blur', () => {
     show()
-    fireEvent.change(screen.getByLabelText('CivitAI API key'), { target: { value: '/Users/dev/lu-e2e-models' } })
+    fireEvent.change(screen.getByLabelText('CivitAI API key'), { target: { value: '/Users/dev/pny-e2e-models' } })
     fireEvent.click(screen.getByText('Save'))
     expect(useWorkflowStore.getState().civitaiApiKey).toBe('')
   })

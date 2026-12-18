@@ -57,19 +57,19 @@ vi.mock('../../api/engine', async () => {
 })
 // Everything about the handback itself is the real thing; only the HTTP call
 // to LM Studio's own server is stood in for.
-vi.mock('../../api/lu-engine-switch', async () => {
-  const actual = await vi.importActual<typeof import('../../api/lu-engine-switch')>('../../api/lu-engine-switch')
+vi.mock('../../api/pny-engine-switch', async () => {
+  const actual = await vi.importActual<typeof import('../../api/pny-engine-switch')>('../../api/pny-engine-switch')
   return { ...actual, listStandbyBackendModels: (...a: unknown[]) => listStandbyBackendModels(...(a as [])) }
 })
 
 const { useModels } = await import('../useModels')
 const { useModelStore } = await import('../../stores/modelStore')
 const { useProviderStore } = await import('../../stores/providerStore')
-const { useLuEngineSwitchStore } = await import('../../stores/luEngineSwitchStore')
-const { __resetLuEngineSwapLockForTests } = await import('../../api/lu-engine-swap-lock')
+const { usePnyEngineSwitchStore } = await import('../../stores/pnyEngineSwitchStore')
+const { __resetPnyEngineSwapLockForTests } = await import('../../api/pny-engine-swap-lock')
 
 const LMS_ROW = 'openai::qwen2.5-0.5b-instruct@q4_k_m'
-const LU_ROW = 'openai::Phi-4-mini-instruct-Q4_K_M'
+const PNY_ROW = 'openai::Phi-4-mini-instruct-Q4_K_M'
 const LMS_URL = 'http://localhost:1234/v1'
 
 /** What LM Studio's own /v1/models answers while it waits on standby. */
@@ -81,7 +81,7 @@ function lmStudioAnswers() {
 
 /** The state the counter-check was in: our engine in the slot, LM Studio
  *  pushed onto the standby card, its server still running. */
-function luEngineTookTheSlotFromLmStudio() {
+function pnyEngineTookTheSlotFromLmStudio() {
   useProviderStore.getState().setProviderConfig('openai', {
     enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
     isLocal: true,
@@ -94,13 +94,13 @@ beforeEach(() => {
   activateBuiltinModel.mockResolvedValue(true)
   listStandbyBackendModels.mockReset()
   lmStudioAnswers()
-  useLuEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
-  __resetLuEngineSwapLockForTests()
+  usePnyEngineSwitchStore.setState({ note: null, tone: 'info', generation: 0 })
+  __resetPnyEngineSwapLockForTests()
   useProviderStore.getState().resetProvidersToDefaults()
-  luEngineTookTheSlotFromLmStudio()
-  useModelStore.setState({ models: [] as never, activeModel: LU_ROW })
+  pnyEngineTookTheSlotFromLmStudio()
+  useModelStore.setState({ models: [] as never, activeModel: PNY_ROW })
 })
-afterEach(() => { __resetLuEngineSwapLockForTests() })
+afterEach(() => { __resetPnyEngineSwapLockForTests() })
 
 describe('LM Studio while the LU Engine holds the chat slot', () => {
   it('keeps its models in the list under its own name', async () => {
@@ -125,7 +125,7 @@ describe('LM Studio while the LU Engine holds the chat slot', () => {
     expect(slot.name, 'the slot never went back').toBe('LM Studio')
     expect(slot.baseUrl).toBe(LMS_URL)
     expect(slot.managed, 'our engine is still marked as the backend').not.toBe(true)
-    expect(useLuEngineSwitchStore.getState().note)
+    expect(usePnyEngineSwitchStore.getState().note)
       .toBe('Switched your chat provider to LM Studio for this model.')
     // And our engine did not try to load an LM Studio id as a GGUF on the way.
     expect(activateBuiltinModel).not.toHaveBeenCalled()
@@ -168,14 +168,14 @@ describe('LM Studio while the LU Engine holds the chat slot', () => {
   it('holds the slot when an LU Engine row is picked', async () => {
     useModelStore.setState({
       models: [
-        { name: LU_ROW, model: 'Phi-4-mini-instruct-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' },
+        { name: PNY_ROW, model: 'Phi-4-mini-instruct-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' },
       ] as never,
       activeModel: null,
     })
     const { result } = renderHook(() => useModels())
-    await act(async () => { await result.current.setActiveModel(LU_ROW) })
+    await act(async () => { await result.current.setActiveModel(PNY_ROW) })
     expect(useProviderStore.getState().providers.openai.managed).toBe(true)
-    expect(activateBuiltinModel).toHaveBeenCalledWith(LU_ROW)
+    expect(activateBuiltinModel).toHaveBeenCalledWith(PNY_ROW)
   })
 
   // The picker has no render harness (model-selector-lms.test.ts), so its half

@@ -28,7 +28,7 @@ export type OutResult =
   | { status: 'expired' }
   /** The phone has no room for it. */
   | { status: 'storage' }
-  /** The system does not let LU add to Photos. */
+  /** The system does not let PNY add to Photos. */
   | { status: 'denied' }
   /** This build has no way to do it. */
   | { status: 'unavailable' }

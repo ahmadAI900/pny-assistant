@@ -1,7 +1,7 @@
 /**
  * Streamed tool-call assembly across OpenAI-compat servers (2026-07-28)
  *
- * LU talks to whatever OpenAI-compatible backend the user points it at, and
+ * PNY talks to whatever OpenAI-compatible backend the user points it at, and
  * they do not all stream tool calls the way OpenAI does: the id can arrive a
  * chunk late, the name can arrive with the arguments, and `index` — required by
  * the spec — is sometimes missing entirely. The accumulator only ever read id

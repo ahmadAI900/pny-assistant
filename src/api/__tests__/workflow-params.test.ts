@@ -14,18 +14,18 @@ import type { GenerateParams } from '../comfyui'
 
 vi.mock('../comfyui', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../comfyui')>()),
-  findMatchingVAE: vi.fn(async () => 'lu_pick_vae.safetensors'),
-  findMatchingCLIP: vi.fn(async () => 'lu_pick_clip.safetensors'),
+  findMatchingVAE: vi.fn(async () => 'pny_pick_vae.safetensors'),
+  findMatchingCLIP: vi.fn(async () => 'pny_pick_clip.safetensors'),
 }))
 
 const { autoDetectParameterMap, injectParameters } = await import('../workflows')
-const { listWorkflowParams, applyParamOverrides, luSetInputs, paramKey } = await import('../workflow-params')
+const { listWorkflowParams, applyParamOverrides, pnySetInputs, paramKey } = await import('../workflow-params')
 
 const graph = (): ComfyApiGraph => JSON.parse(JSON.stringify(wfJson)) as ComfyApiGraph
 const defs: ComfyNodeDefs = {
   ...(objectInfo as unknown as ComfyNodeDefs),
   // A custom node with a switch, a list in the newer COMBO shape and a long text.
-  LU_TestToggle: {
+  PNY_TestToggle: {
     input: {
       required: {
         enabled: ['BOOLEAN', { default: true }],
@@ -64,7 +64,7 @@ describe('the list of workflow parameters', () => {
     }
   })
 
-  it('does not offer what LU sets itself a second time, and names it', () => {
+  it('does not offer what PNY sets itself a second time, and names it', () => {
     const sampler = nodes.find((n) => n.nodeId === '3')!
     expect(sampler.fields.map((f) => f.inputKey)).toEqual(['denoise'])
     expect(sampler.setByLu).toEqual(['Seed', 'Steps', 'CFG', 'Sampler', 'Scheduler'])
@@ -84,7 +84,7 @@ describe('the list of workflow parameters', () => {
     expect(field(nodes, '13', 'note')?.control).toEqual({ kind: 'text', multiline: true })
   })
 
-  it('keeps a file this ComfyUI does not have choosable, and marks the VAE as picked by LU', () => {
+  it('keeps a file this ComfyUI does not have choosable, and marks the VAE as picked by PNY', () => {
     const vae = field(nodes, '12', 'vae_name')!
     expect(vae.autoByLu).toBe(true)
     expect(vae.control).toEqual({ kind: 'select', options: ['sdxl_vae.safetensors', 'ae.safetensors', 'wan_2.1_vae.safetensors', 'pixel_space'] })
@@ -116,7 +116,7 @@ describe('the values reach the workflow that is sent', () => {
     expect(sent['11'].inputs?.stop_at_clip_layer).toBe(-1)
     expect(sent['13'].inputs?.enabled).toBe(false)
     expect(sent['13'].inputs?.note).toBe('changed')
-    // LU's own values are still in place.
+    // PNY's own values are still in place.
     expect(sent['3'].inputs?.steps).toBe(30)
     expect(sent['6'].inputs?.text).toBe('a castle')
     expect(wf['3'].inputs?.denoise).toBe(0.85)
@@ -130,15 +130,15 @@ describe('the values reach the workflow that is sent', () => {
     expect(sent['11'].inputs?.stop_at_clip_layer).toBe(-2)
   })
 
-  it('LU picks the VAE unless the user chose one', async () => {
+  it('PNY picks the VAE unless the user chose one', async () => {
     const wf = graph()
     const map = autoDetectParameterMap(wf)
-    expect((await injectParameters(wf, map, params, 'sdxl'))['12'].inputs?.vae_name).toBe('lu_pick_vae.safetensors')
+    expect((await injectParameters(wf, map, params, 'sdxl'))['12'].inputs?.vae_name).toBe('pny_pick_vae.safetensors')
     const chosen = await injectParameters(wf, map, params, 'sdxl', { '12': { vae_name: 'sdxl_vae.safetensors' } })
     expect(chosen['12'].inputs?.vae_name).toBe('sdxl_vae.safetensors')
   })
 
-  it('never lets a stored value beat what LU sets, cut a connection or add an input', () => {
+  it('never lets a stored value beat what PNY sets, cut a connection or add an input', () => {
     const wf = graph()
     const map = autoDetectParameterMap(wf)
     applyParamOverrides(wf, map, {
@@ -151,12 +151,12 @@ describe('the values reach the workflow that is sent', () => {
     expect(wf['99']).toBeUndefined()
   })
 
-  it('knows the resize node and the first image loader as LU inputs, like injectParameters', () => {
+  it('knows the resize node and the first image loader as PNY inputs, like injectParameters', () => {
     const wf: ComfyApiGraph = {
       '1': { class_type: 'ImageResizeKJv2', inputs: { width: 512, height: 512, image: ['2', 0] } },
       '2': { class_type: 'LoadImage', inputs: { image: 'in.png' } },
     }
-    const set = luSetInputs(wf, {})
+    const set = pnySetInputs(wf, {})
     expect(set.get(paramKey('1', 'width'))?.label).toBe('Width')
     expect(set.get(paramKey('2', 'image'))?.label).toBe('Source image')
   })

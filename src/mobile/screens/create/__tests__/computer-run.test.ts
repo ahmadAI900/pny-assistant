@@ -118,7 +118,7 @@ describe('a job on the computer', () => {
     expect(ok).toBe(true)
     // Written before the request left.
     expect(computerBook().length).toBe(1)
-    expect(computerBook()[0].body.client_request_id).toMatch(/^lu-phone-/)
+    expect(computerBook()[0].body.client_request_id).toMatch(/^pny-phone-/)
     await until(() => useComputerRun.getState().view === 'result')
     const run = useComputerRun.getState()
     expect(run.resultIds.length).toBe(2)
@@ -156,7 +156,7 @@ describe('a job on the computer', () => {
     r.desk.create!.imageBytes = 500
     // The book of the app that went away: the request had left, the answer never arrived.
     const ch = r.store.useStore.getState().desktopChannel()!
-    const crid = 'lu-phone-restart'
+    const crid = 'pny-phone-restart'
     const { createJob } = await import('../../../remote/desktopCreate')
     await createJob(ch, { kind: 'image', prompt: 'kept', client_request_id: crid })
     localStorage.setItem(

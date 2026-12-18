@@ -126,7 +126,7 @@ export function ContentPolicySettings() {
         <label key={o.value} className="flex cursor-pointer items-start gap-2">
           <input
             type="radio"
-            name="lu-content-policy"
+            name="pny-content-policy"
             className="mt-1"
             value={o.value}
             checked={policy === o.value}

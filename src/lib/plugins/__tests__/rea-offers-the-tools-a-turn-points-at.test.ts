@@ -1,5 +1,5 @@
 /**
- * REA 6.5.0 serves 207 tools. LU offers every external tool on every turn,
+ * REA 6.5.0 serves 207 tools. PNY offers every external tool on every turn,
  * and with REA's that filled a local model's context: on the real run
  * (17.10.2026) Qwen 3.5 9B answered nothing. A turn now gets the REA tools its
  * words point at (lib/plugins/rea-tools.ts); the tools that run commands or

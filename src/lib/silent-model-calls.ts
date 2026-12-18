@@ -5,12 +5,12 @@
  * assistant reply: memory extraction, the memory write-decision resolution,
  * and anything a future hidden agent adds. opencode's hidden agents
  * (compaction, title, summary) are the warning example — silent model calls
- * are silent money, and on lu-cloud they are billed exactly like a chat turn.
+ * are silent money, and on pny-cloud they are billed exactly like a chat turn.
  *
  * Two rules, defined ONCE here so every caller inherits them by construction
  * instead of each call site re-deciding:
  *
- *  1. GATE — on lu-cloud a silent call needs `settings.memoryCloudOptIn`.
+ *  1. GATE — on pny-cloud a silent call needs `settings.memoryCloudOptIn`.
  *     Since the owner's decision of 12.09.2026 that setting ships ON, so a fresh
  *     profile does extract on a cloud conversation; a profile that already
  *     carries the old `false` keeps it, and `autoExtractEnabled` in the memory
@@ -19,7 +19,7 @@
  *     not gated: those calls cost the user nothing we bill for, and BYOK
  *     already has its own switch (memory settings `autoExtractInAllModes`).
  *
- *  2. MODEL — when a silent call does run on lu-cloud it runs on the cheapest
+ *  2. MODEL — when a silent call does run on pny-cloud it runs on the cheapest
  *     suitable catalogue model, never the active one. The active model may be
  *     a flagship at ~20x the price of the entry model, and a hidden JSON
  *     extraction has no use for it. Locally the active model stays: a second
@@ -31,7 +31,7 @@
  */
 
 /**
- * lu-cloud text models ranked cheapest-first, restricted to plain instruct
+ * pny-cloud text models ranked cheapest-first, restricted to plain instruct
  * models (no reasoner burns hidden output tokens, no vision surcharge).
  *
  * Derived from the server catalogue. The first is on EVERY plan; the rest
@@ -52,7 +52,7 @@ export const CHEAP_CLOUD_TEXT_MODELS: readonly string[] = [
 ]
 
 /** Provider ids that bill against the user's LU Cloud credits. */
-const METERED_PROVIDERS: ReadonlySet<string> = new Set(['lu-cloud'])
+const METERED_PROVIDERS: ReadonlySet<string> = new Set(['pny-cloud'])
 
 /**
  * May a silent (non-visible) model call fire on this provider?
@@ -84,18 +84,18 @@ export function paramSizeB(modelId: string): number | null {
 
 /** The shape `pickSilentCallModel` needs out of the model store. */
 export interface SilentCallCandidate {
-  /** Prefixed store name, e.g. `lu-cloud::meta-llama/Meta-Llama-3.1-8B…`. */
+  /** Prefixed store name, e.g. `pny-cloud::meta-llama/Meta-Llama-3.1-8B…`. */
   name: string
   type?: string
   provider?: string
 }
 
-const CLOUD_PREFIX = 'lu-cloud::'
+const CLOUD_PREFIX = 'pny-cloud::'
 
 /**
  * Which model a silent call should run on.
  *
- * lu-cloud → the cheapest catalogue text model that is actually available:
+ * pny-cloud → the cheapest catalogue text model that is actually available:
  * the preference list first, then the smallest model by parsed parameter
  * count, then (nothing recognisable) the active model unchanged.
  * Every other provider → the active model, unchanged.

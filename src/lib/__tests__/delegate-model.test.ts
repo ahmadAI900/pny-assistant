@@ -17,10 +17,10 @@ import { unresolvedModelNote } from '../agent-fanout'
 const INSTALLED = [
   { name: 'openai::Qwen3-1.7B-Q4_K_M' },
   { name: 'openai::Qwen3.5-2B-Q4_K_M' },
-  { name: 'lu-cloud::Qwen/Qwen3-32B', displayName: 'Qwen3 32B' },
+  { name: 'pny-cloud::Qwen/Qwen3-32B', displayName: 'Qwen3 32B' },
 ]
 const ACTIVE = 'openai::Qwen3.5-2B-Q4_K_M'
-const isCloud = (name: string) => name.startsWith('lu-cloud::')
+const isCloud = (name: string) => name.startsWith('pny-cloud::')
 const phone = { singleSlot: true, isCloud }
 const desktop = { singleSlot: false, isCloud }
 
@@ -55,7 +55,7 @@ describe('a phone holds one local model', () => {
   })
 
   it('a cloud model that exists is honoured, and so is the model of the chat by name', () => {
-    expect(chooseSubAgentModel('Qwen3 32B', ACTIVE, INSTALLED, phone)).toEqual({ model: 'lu-cloud::Qwen/Qwen3-32B' })
+    expect(chooseSubAgentModel('Qwen3 32B', ACTIVE, INSTALLED, phone)).toEqual({ model: 'pny-cloud::Qwen/Qwen3-32B' })
     expect(chooseSubAgentModel('Qwen3.5 2B', ACTIVE, INSTALLED, phone)).toEqual({ model: ACTIVE })
   })
 
@@ -71,7 +71,7 @@ describe('the desktop keeps its rule', () => {
 
   it('a wish that can be met wins over the model of the chat, local or cloud', () => {
     expect(chooseSubAgentModel('Qwen3 1.7B', ACTIVE, INSTALLED, desktop)).toEqual({ model: 'openai::Qwen3-1.7B-Q4_K_M' })
-    expect(chooseSubAgentModel('Qwen3 32B', ACTIVE, INSTALLED, desktop)).toEqual({ model: 'lu-cloud::Qwen/Qwen3-32B' })
+    expect(chooseSubAgentModel('Qwen3 32B', ACTIVE, INSTALLED, desktop)).toEqual({ model: 'pny-cloud::Qwen/Qwen3-32B' })
   })
 })
 
@@ -81,7 +81,7 @@ describe('the note for a named model that is missing', () => {
   it('on the desktop it stops the run and lists what is installed, word for word as before', () => {
     expect(unresolvedModelNote('glm 5.2', ids)).toBe(
       'The model "glm 5.2" is not installed here, so do NOT start the agents yet.'
-      + ' Tell the user it is missing and name what is installed instead (openai::Qwen3-1.7B-Q4_K_M, openai::Qwen3.5-2B-Q4_K_M, lu-cloud::Qwen/Qwen3-32B),'
+      + ' Tell the user it is missing and name what is installed instead (openai::Qwen3-1.7B-Q4_K_M, openai::Qwen3.5-2B-Q4_K_M, pny-cloud::Qwen/Qwen3-32B),'
       + ' then ask which one to use.',
     )
   })
@@ -90,7 +90,7 @@ describe('the note for a named model that is missing', () => {
     mobile = true
     const note = unresolvedModelNote('glm 5.2', ids)
     expect(note).not.toContain('::')
-    expect(note).not.toContain('lu-cloud')
+    expect(note).not.toContain('pny-cloud')
     expect(note).toContain('"glm 5.2"')
     expect(note).toContain('the model of this chat')
   })

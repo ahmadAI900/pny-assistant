@@ -5,7 +5,7 @@ import { safeJSONStorage } from '../lib/storage-quota'
 /**
  * The Neurons window (3.1.0): Neurons is a plugin now, not a page. Its
  * window floats over Chat, Code and Agent, so the sliders sit next to the
- * conversation they change. Whether it is open is not saved (a start of LU
+ * conversation they change. Whether it is open is not saved (a start of PNY
  * opens nothing by itself); where it stood, its size and whether it was
  * folded are.
  */
@@ -55,7 +55,7 @@ export const useNeuronWindow = create<NeuronWindowState>()(
       setRect: ({ x, y, w, h }) => set({ pos: { x, y }, size: { w, h } }),
     }),
     {
-      name: 'lu-neuron-window',
+      name: 'pny-neuron-window',
       storage: safeJSONStorage(),
       partialize: (s) => ({ collapsed: s.collapsed, pos: s.pos, size: s.size }),
     },

@@ -28,7 +28,7 @@ interface RolePlan {
 
 const PICKABLE = new Set(['nvidia', 'amd', 'intel'])
 
-/** The cards a role can be pinned to: the vendors LU can forward a pick to. */
+/** The cards a role can be pinned to: the vendors PNY can forward a pick to. */
 export function roleCards(gpus: RoleCard[]): RoleCard[] {
   return gpus.filter((g) => PICKABLE.has(g.vendor))
 }
@@ -199,7 +199,7 @@ export function GpuRolesPicker({ gpus }: { gpus: RoleCard[] }) {
       )}
       {gpuRolesSeparate(roles) && (
         <Hinweis>
-          Two cards: LU no longer takes the chat model off its card to make room for a picture or a video.
+          Two cards: PNY no longer takes the chat model off its card to make room for a picture or a video.
         </Hinweis>
       )}
       {shared && (

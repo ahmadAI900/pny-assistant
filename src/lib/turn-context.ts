@@ -4,7 +4,7 @@
  *
  * The finding (box and Mac, 20.10.2026): with the model already loaded, a
  * new chat message with web search sat on "Starting" for 11 to 72 seconds
- * before the first tool call (David's chat on the box, LU 3.0.7, Qwen3.5-9B
+ * before the first tool call (David's chat on the box, PNY 3.0.7, Qwen3.5-9B
  * on the LU Engine). The steps inside the same run took about two seconds
  * each. The first step of every turn was reading the WHOLE conversation again.
  *
@@ -15,7 +15,7 @@
  * put them at the end of the system prompt, which is still in front of every
  * message of the chat. A prefix cache matches from the first token and stops
  * at the first difference, so one changed minute threw away the cache for the
- * entire history. Measured on llama-server with the request LU builds:
+ * entire history. Measured on llama-server with the request PNY builds:
  *
  *   same prompt again              0.2 to 0.4 s, cache_n 8,909 of 8,910
  *   clock one minute later         full re-read, cache_n 0

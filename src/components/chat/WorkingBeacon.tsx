@@ -11,7 +11,7 @@ interface Props {
 }
 
 /**
- * The LU mark, floating just above the composer while the run status line is
+ * The PNY mark, floating just above the composer while the run status line is
  * scrolled out of view. No word, no clock: it only says that the run is still
  * going. A click goes back to the newest line.
  *
@@ -41,7 +41,7 @@ export function WorkingBeacon({ anchor, kind }: Props) {
           data-status={kind}
           aria-label="Jump to the latest message"
           onClick={() => jumpToLatest(holder.current)}
-          className="lu-elevated pointer-events-auto absolute bottom-1 left-1/2 flex h-[var(--control-h-sm)] w-[var(--control-h-sm)] -translate-x-1/2 items-center justify-center rounded-full"
+          className="pny-elevated pointer-events-auto absolute bottom-1 left-1/2 flex h-[var(--control-h-sm)] w-[var(--control-h-sm)] -translate-x-1/2 items-center justify-center rounded-full"
         >
           <StatusGlyph kind={kind} size={16} />
         </button>

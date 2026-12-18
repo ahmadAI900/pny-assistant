@@ -114,12 +114,12 @@ describe('the line in the local list', () => {
   it('is one line: a dot, the sentence, a small Start button', async () => {
     await open(OFF)
     const el = line()!
-    expect(el.className).toContain('lu-picker-service')
+    expect(el.className).toContain('pny-picker-service')
     expect(el.getAttribute('data-state')).toBe('off')
-    expect(el.querySelector('.lu-picker-dot')).toBeTruthy()
+    expect(el.querySelector('.pny-picker-dot')).toBeTruthy()
     expect(el.querySelector('.st')!.textContent).toBe('LM Studio server off, 7 models on disk')
     expect(el.querySelectorAll('button')).toHaveLength(1)
-    expect(startButton().className).toContain('lu-picker-text-btn')
+    expect(startButton().className).toContain('pny-picker-text-btn')
     // Nothing of the old box: no paragraphs, no wide button, no dismiss.
     expect(el.querySelectorAll('p')).toHaveLength(0)
     expect(el.textContent).toBe('LM Studio server off, 7 models on disk' + 'Start')

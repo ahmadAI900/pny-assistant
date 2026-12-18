@@ -7,7 +7,7 @@ import { MONOGRAM, MONOGRAM_INVERT } from './brand'
 /**
  * Das Monogramm im Fensterbalken — 18px gross, und bis hierher aus einem
  * 512x512-PNG heruntergerechnet (Audit §2, Iconografie: „512x512-PNG auf
- * 18px heruntergerechnet, `LU-monogram.svg` mit 0 Verwendungen").
+ * 18px heruntergerechnet, `PNY-monogram.svg` mit 0 Verwendungen").
  *
  * Warum das falsch war: der Browser skaliert 512px auf 18px, also auf 3,5 %
  * der Kantenlaenge — jedes Zielpixel mittelt ueber rund 800 Quellpixel. Was
@@ -17,16 +17,17 @@ import { MONOGRAM, MONOGRAM_INVERT } from './brand'
  * jede Instanz 512 x 512 x 4 Byte = 1.048.576 Byte dekodierte Bitmap im
  * Speicher, um 18 x 18 Punkte zu zeigen.
  *
- * Die SVG-Fassung liegt seit jeher daneben (`public/LU-monogram.svg`) und
+ * Die SVG-Fassung liegt seit jeher daneben (`public/PNY-monogram.svg`) und
  * wurde nirgends benutzt ausser im HTML-Splash. Sie rastert bei JEDER
  * Fenstergroesse und jeder Geraetedichte auf die echte Zielkantenlaenge.
  *
  * Was das NICHT tut: den Boot-Chunk verkleinern. Beide Dateien liegen in
  * `public/` und werden von Vite unveraendert kopiert, nie gebuendelt — im
  * JS-Bundle steht in beiden Faellen nur der Pfad als String. Die Datei
- * selbst ist sogar groesser (11.179 statt 3.219 Byte), dafuer bereits vom
- * Splash in `index.html` geladen und damit beim ersten React-Frame im Cache.
- * Der messbare Gewinn ist die Rasterung, nicht das Gewicht.
+ * selbst ist inzwischen kleiner (706 statt 9.693 Byte, PNY-Marke), dafuer
+ * bereits vom Splash in `index.html` geladen und damit beim ersten
+ * React-Frame im Cache. Der messbare Gewinn ist die Rasterung, nicht das
+ * Gewicht.
  *
  * NACHTRAG 01.09.2026 (D-W3-7, zweite Haelfte): Pfad und Invertierungsrezept
  * standen hier bis eben als eigene Kopie neben `layout/brand.ts` — die
@@ -108,7 +109,7 @@ export function Titlebar() {
     return (
       <div
         data-tauri-drag-region
-        className="h-8 bg-gray-200 dark:bg-lu-canvas select-none"
+        className="h-8 bg-gray-200 dark:bg-pny-canvas select-none"
       />
     )
   }
@@ -116,7 +117,7 @@ export function Titlebar() {
   return (
     <div
       data-tauri-drag-region
-      className="h-8 flex items-center justify-between bg-gray-200 dark:bg-lu-canvas select-none"
+      className="h-8 flex items-center justify-between bg-gray-200 dark:bg-pny-canvas select-none"
     >
       {/* Links: das Fenstersymbol. Siehe die Begruendung am mac-Zweig oben —
           hier ist es NICHT das Markenzeichen aus dem Header noch einmal,

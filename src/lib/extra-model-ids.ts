@@ -1,5 +1,5 @@
 // GitHub #112 (DwarfStar): a server can serve a model it does not list in
-// /models, and LU only ever offered what the list said. The ids a user types
+// /models, and PNY only ever offered what the list said. The ids a user types
 // for an endpoint are added to that endpoint's list here, behind the ones the
 // server named itself.
 import type { ProviderModel } from '../api/providers/types'

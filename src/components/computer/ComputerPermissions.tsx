@@ -59,15 +59,15 @@ interface Props {
 /**
  * The two permissions macOS wants for computer control, each with its state
  * and the one button that leads to it: the request makes macOS show its own
- * prompt and puts LU into the list, and the list opens in System Settings.
+ * prompt and puts PNY into the list, and the list opens in System Settings.
  *
  * While a row is missing it offers "Reset and ask again". That is the way out
- * when the list shows LU and switching it on changes nothing: the entry
- * belongs to a copy of LU with another signature, an older test build (the
+ * when the list shows PNY and switching it on changes nothing: the entry
+ * belongs to a copy of PNY with another signature, an older test build (the
  * owner's Mac on 07.10.2026 had two such entries from August, and one more on
  * 12.10.2026). It is there from the start, not only after Open System
  * Settings in the same view: the hint under the rows names it, and after a
- * restart of LU the row is missing again with nothing asked yet.
+ * restart of PNY the row is missing again with nothing asked yet.
  */
 export function ComputerPermissionRows({ granted, className = '' }: Props) {
   // Asked for in this view. Screen Recording then usually waits for a restart.
@@ -101,8 +101,8 @@ export function ComputerPermissionRows({ granted, className = '' }: Props) {
                   : !asked.includes(row.permission)
                     ? row.what
                     : row.permission === 'screen_recording'
-                      ? 'Switch LU on in the list. macOS applies this one after LU was quit and opened again.'
-                      : 'Switch LU on in the list. LU notices by itself.'}
+                      ? 'Switch PNY on in the list. macOS applies this one after PNY was quit and opened again.'
+                      : 'Switch PNY on in the list. PNY notices by itself.'}
               </p>
               {!ok && granted !== null && (
                 <button
@@ -130,8 +130,8 @@ export function ComputerPermissionRows({ granted, className = '' }: Props) {
   )
 }
 
-/** What to do when the list already shows LU switched on. Happens when the
- *  entry belongs to a copy of LU with another signature: the released app keeps
+/** What to do when the list already shows PNY switched on. Happens when the
+ *  entry belongs to a copy of PNY with another signature: the released app keeps
  *  its signature, and with it the permission, across updates. */
 export const PERMISSION_STALE_HINT =
-  'LU is switched on in the list, and this still says it is missing? Click Reset and ask again. macOS ties a permission to the exact copy of LU it was given to, so an entry left by an older test copy does not count for this one. If LU is not in the list afterwards, add it with the plus button.'
+  'PNY is switched on in the list, and this still says it is missing? Click Reset and ask again. macOS ties a permission to the exact copy of PNY it was given to, so an entry left by an older test copy does not count for this one. If PNY is not in the list afterwards, add it with the plus button.'

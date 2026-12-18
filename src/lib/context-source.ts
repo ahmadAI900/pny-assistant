@@ -2,7 +2,7 @@
  * Woher die Zahl kommt, die als Kontextfenster angezeigt und verrechnet wird.
  *
  * GH #129 (2026-09-11): ein eigener
- * OpenAI-kompatibler Server mit einem 256k-Modell. LU zeigte 6.4K, ohne
+ * OpenAI-kompatibler Server mit einem 256k-Modell. PNY zeigte 6.4K, ohne
  * Waehler, und nach dem Umbenennen des Modells auf etwas mit "qwen" im Namen
  * 25.6K. Beide Zahlen sind nachgerechnet: `guessContextFromName` liefert 8192
  * bzw. 32768, davon 0,8 als Sendefenster (8192*0,8 = 6553, 32768*0,8 = 26214)
@@ -113,14 +113,14 @@ export function capIsDerivable(w: Pick<ResolvedContextWindow, 'source' | 'guessK
 /**
  * Darf der Nutzer dieses Fenster verstellen?
  *
- * Lokal immer. Ollama, LM Studio und der LU-Motor bieten den Waehler seit
+ * Lokal immer. Ollama, LM Studio und der PNY-Motor bieten den Waehler seit
  * jeher an, obwohl ihr Wert gemessen ist: eine gemessene Zahl ist auf eigener
  * Hardware eine OBERGRENZE, keine Zuteilung von fremder Seite, und wer sein
  * Geraet kennt, darf darunter bleiben (der Melder aus #129 will genau das, sein
  * Agentenlauf ruckelt).
  *
  * Aus der Ferne nie. Dort gehoert das Fenster einer fremden Bereitstellung,
- * LU berichtet es nur, und der bezahlte Sendedeckel ist der Hebel, der den
+ * PNY berichtet es nur, und der bezahlte Sendedeckel ist der Hebel, der den
  * Nenner dort regelt.
  *
  * Die Herkunft der Zahl steht deshalb absichtlich NICHT in der Signatur: sie
@@ -167,7 +167,7 @@ export function resolveActiveWindow(input: ActiveWindowInput): ActiveWindow {
     /*
      * Die Decke der Voreinstellungen im Waehler.
      *
-     * Kennt die App das laufende Fenster, ist DAS die Decke: LU kann das `-c`
+     * Kennt die App das laufende Fenster, ist DAS die Decke: PNY kann das `-c`
      * eines fremden Servers nicht setzen, eine groessere Zahl waere also nur
      * eine Behauptung ueber ihn, und aus ihr wuerde wieder ein `max_tokens`
      * ueber seinem Fenster. Erst wenn niemand ein laufendes Fenster genannt

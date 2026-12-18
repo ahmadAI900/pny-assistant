@@ -65,7 +65,7 @@ describe('the Linux ARM64 build', () => {
     expect(shell('quantize_ships_for', 'aarch64-unknown-linux-gnu')).toBe('no')
   })
   it('build-llama.sh stops early with GCC 13, which refuses the armv9.2 variants (cross build 19.11.)', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'lu-gcc-'))
+    const dir = mkdtempSync(join(tmpdir(), 'pny-gcc-'))
     const fake = (v: string) => {
       const p = join(dir, `gcc${v}`)
       writeFileSync(p, `#!/bin/sh\n[ "$1" = -dumpversion ] && echo ${v}.2.0 || echo gcc\n`)

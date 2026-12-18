@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="logos/LU-monogram-bw.png" alt="Locally Uncensored" width="80">
+<img src="logos/PNY-monogram-bw.png" alt="PNY Assistant" width="80">
 
-# Locally Uncensored
+# PNY Assistant
 
 **The all-in-one local AI studio for your desktop. Chat, images, video and a coding agent in one app. Install it, pick a model, go.**
 
@@ -17,7 +17,7 @@ Free and open source. In local mode everything runs on your own machine. No Dock
 [![Discord](https://img.shields.io/discord/1496087522042843146?style=flat-square&logo=discord&label=Discord&color=5865F2)](https://locallyuncensored.com/discord)
 [![Website](https://img.shields.io/badge/Website-locallyuncensored.com-8b5cf6)](https://locallyuncensored.com)
 
-<img src="docs/demo.gif" alt="Locally Uncensored in use" width="700">
+<img src="docs/demo.gif" alt="PNY Assistant in use" width="700">
 
 [Download](#download) · [Three steps](#three-steps) · [What is in the box](#what-is-in-the-box) · [How it compares](#how-it-compares) · [Models](#models-that-run-well) · [FAQ](#faq)
 
@@ -45,10 +45,10 @@ Take the latest build from [Releases](https://github.com/PurpleDoubleD/locally-u
 
 | Platform | File | Status |
 |----------|------|--------|
-| Windows 10 and 11 | [`Locally.Uncensored_3.1.8_x64-setup.exe`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/Locally.Uncensored_3.1.8_x64-setup.exe) (NSIS, recommended) or [`Locally.Uncensored_3.1.8_x64_en-US.msi`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/Locally.Uncensored_3.1.8_x64_en-US.msi) | Tested every release, signed auto update channel |
-| Linux | [`Locally.Uncensored_3.1.8_amd64.AppImage`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/Locally.Uncensored_3.1.8_amd64.AppImage), [`Locally.Uncensored_3.1.8_amd64.deb`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/Locally.Uncensored_3.1.8_amd64.deb) or [`Locally.Uncensored-3.1.8-1.x86_64.rpm`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/Locally.Uncensored-3.1.8-1.x86_64.rpm) | Built on every release |
-| macOS 14 or newer, Apple Silicon (Beta) | [`LU_3.1.8_aarch64.dmg`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/LU_3.1.8_aarch64.dmg) | Signed with an Apple Developer ID and notarized by Apple. Intel Macs are not supported. The app has run on one Mac so far. Voice has been tried by hand in the app on a Mac and works. Computer control is in the Mac app but not fully tested yet on macOS. Remote Access and the automatic update are not confirmed on macOS |
-| Android 7.0 or newer (arm64) | [`LU-3.1.8-Android.apk`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/LU-3.1.8-Android.apk) | The phone app. Not in the Play Store yet: install the file from this page. SHA-256 <!-- apk-sha256 -->`e2f4995c9ee55cceb84979e08f68637143cd0d76080711a74b4c5674422b7907`<!-- /apk-sha256 --> |
+| Windows 10 and 11 | [`PNY.Assistant_3.1.8_x64-setup.exe`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/Locally.Uncensored_3.1.8_x64-setup.exe) (NSIS, recommended) or [`PNY.Assistant_3.1.8_x64_en-US.msi`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/Locally.Uncensored_3.1.8_x64_en-US.msi) | Tested every release, signed auto update channel |
+| Linux | [`PNY.Assistant_3.1.8_amd64.AppImage`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/Locally.Uncensored_3.1.8_amd64.AppImage), [`PNY.Assistant_3.1.8_amd64.deb`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/Locally.Uncensored_3.1.8_amd64.deb) or [`PNY.Assistant-3.1.8-1.x86_64.rpm`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/Locally.Uncensored-3.1.8-1.x86_64.rpm) | Built on every release |
+| macOS 14 or newer, Apple Silicon (Beta) | [`PNY_3.1.8_aarch64.dmg`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/LU_3.1.8_aarch64.dmg) | Signed with an Apple Developer ID and notarized by Apple. Intel Macs are not supported. The app has run on one Mac so far. Voice has been tried by hand in the app on a Mac and works. Computer control is in the Mac app but not fully tested yet on macOS. Remote Access and the automatic update are not confirmed on macOS |
+| Android 7.0 or newer (arm64) | [`PNY-3.1.8-Android.apk`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.8/LU-3.1.8-Android.apk) | The phone app. Not in the Play Store yet: install the file from this page. SHA-256 <!-- apk-sha256 -->`e2f4995c9ee55cceb84979e08f68637143cd0d76080711a74b4c5674422b7907`<!-- /apk-sha256 --> |
 
 <!-- APK: the two SHA-256 values between the apk-sha256 marks (Android row above, Mobile app section below) belong to the APK the links name. They are filled from the GitHub digest of that release file, never typed: `node scripts/readme-apk-sha.mjs write <version>` after the APK is on the release, then `node scripts/readme-apk-sha.mjs check`. -->
 
@@ -70,9 +70,9 @@ Current release: **v3.1.8** (December 2026). Every change since 1.0.0 is in [CHA
 
 ## Mobile app (Android, iPhone)
 
-LU is also available as an app for your phone. The current APK comes from the 3.1.8 release.
+PNY is also available as an app for your phone. The current APK comes from the 3.1.8 release.
 
-- **Android:** download `LU-3.1.8-Android.apk` from the [3.1.8 release](https://github.com/PurpleDoubleD/locally-uncensored/releases/tag/v3.1.8). Needs Android 7.0 or newer on a 64-bit (arm64) phone. Allow installing apps from your browser or file app when Android asks. SHA-256: <!-- apk-sha256 -->`e2f4995c9ee55cceb84979e08f68637143cd0d76080711a74b4c5674422b7907`<!-- /apk-sha256 -->
+- **Android:** download `PNY-3.1.8-Android.apk` from the [3.1.8 release](https://github.com/PurpleDoubleD/locally-uncensored/releases/tag/v3.1.8). Needs Android 7.0 or newer on a 64-bit (arm64) phone. Allow installing apps from your browser or file app when Android asks. SHA-256: <!-- apk-sha256 -->`e2f4995c9ee55cceb84979e08f68637143cd0d76080711a74b4c5674422b7907`<!-- /apk-sha256 -->
 - **iPhone:** in review at the App Store.
 - **Google Play:** coming later.
 
@@ -80,7 +80,7 @@ What the app does:
 - Run AI models on your phone and chat offline. Chats with on-device models stay on the phone.
 - Ask questions about your own documents. Memory and personas.
 - Optional LU Cloud with your account: larger hosted chat models, Create (images and video) and dictation.
-- Connect to LU on your own computer over your home Wi-Fi and chat with the models on your PC.
+- Connect to PNY on your own computer over your home Wi-Fi and chat with the models on your PC.
 
 Later APKs install over this one and keep your data. The Google Play version will be signed by Google: to switch to it, export your chats first (Settings, Data) and uninstall the APK.
 
@@ -97,7 +97,7 @@ Walkthrough with screenshots: [Getting started guide](https://locallyuncensored.
 
 ```bash
 git clone https://github.com/PurpleDoubleD/locally-uncensored.git
-cd locally-uncensored
+cd pny-assistant
 npm install
 npm run dev          # browser dev mode
 npm run tauri build  # desktop binary
@@ -113,7 +113,7 @@ npm run tauri build  # desktop binary
 
 **Create.** Images and video on your own GPU through a ComfyUI the app installs, starts, repairs and updates for you. No node graphs. The lanes are text to image, edit and image to image with a mask for inpainting, remove background, video, animate an image, extend a clip, motion control, talking character, music, and Character Studio, which trains a character on your own card and drops it into your local LoRA folder. A LoRA picker with a stack and strength sliders reads the folder live, and everything you make lands in the gallery. Upscale and Erase Object are the two lanes that run in the cloud only. [How it works](https://locallyuncensored.com/blog/easiest-local-ai-image-generator.html).
 
-**Code.** A coding agent that builds a map of the repo, edits only the lines you asked for, shows the diff before it applies anything, runs your tests and reads the failures, and carries typed git tools and per project rules in a `.lurules` file. Ask, Plan and Bypass modes per conversation, a file explorer with preview, and a workspace per project. A Local API in Settings puts every local model on one OpenAI compatible address behind a token, so your other coding tools can use the same machine.
+**Code.** A coding agent that builds a map of the repo, edits only the lines you asked for, shows the diff before it applies anything, runs your tests and reads the failures, and carries typed git tools and per project rules in a `.pnyrules` file. Ask, Plan and Bypass modes per conversation, a file explorer with preview, and a workspace per project. A Local API in Settings puts every local model on one OpenAI compatible address behind a token, so your other coding tools can use the same machine.
 
 **Agent.** Web search and fetch, reading and writing files, a shell, code execution, screenshots, image and video generation, and your own MCP servers on top. Long jobs go to background agents that work while you carry on, and a panel shows what is running. Every tool call passes a permission gate you control, and a read only run stays read only.
 
@@ -132,7 +132,7 @@ Since 3.0.0 the catalogue says what it can back up. Every cloud chat model was a
 
 ## How it compares
 
-| | Locally Uncensored | Open WebUI | LM Studio | Jan | SillyTavern |
+| | PNY Assistant | Open WebUI | LM Studio | Jan | SillyTavern |
 |---|:-:|:-:|:-:|:-:|:-:|
 | Chat | **Yes** | Yes | Yes | Yes | Yes |
 | Image generation | **Yes** | No | No | No | Partial |
@@ -213,7 +213,7 @@ Abliterated models have the trained in refusal behaviour removed from the weight
 Chat runs a 3B model on 8 GB of system RAM with no GPU at all, and an 8B model comfortably on a 6 GB card. Image generation starts at 6 to 8 GB of VRAM, and so does video on AnimateDiff Lightning or FramePack F1; the Wan and Hunyuan models want 12 GB or more. The model manager marks what fits before you download. Chat runs on NVIDIA, AMD and Intel cards through the Vulkan build of the LU Engine on Windows and Linux. Images and video run on NVIDIA, on AMD with ROCm on Linux (RX 6800 and newer, RX 7000, RX 9000) and, from 3.0.8, on Windows for RX 7000 and RX 9000.
 
 **Can I run it on a Linux server, without a screen?**
-LU is a desktop app with a window, so it needs a graphical session: a desktop on the server, or one you reach over VNC or RDP. There is no `--host` flag. For other machines on your network, Settings, Voice & Remote, Local API with "Reachable on the network" gives every running local model an OpenAI compatible address on port 8129 (it binds all interfaces, needs a token, and serves the models that are loaded in LU, Ollama or LM Studio). "Start with LU" (3.0.8) brings it up on every launch. The full chat and agent window from another device is the Remote tab with LAN, on port 11435. On a server without a Vulkan driver the LU Engine runs on the processor; install `mesa-vulkan-drivers` (Debian, Ubuntu, Fedora) or `vulkan-radeon` (Arch) for an AMD card, and the app says so when it happens.
+PNY is a desktop app with a window, so it needs a graphical session: a desktop on the server, or one you reach over VNC or RDP. There is no `--host` flag. For other machines on your network, Settings, Voice & Remote, Local API with "Reachable on the network" gives every running local model an OpenAI compatible address on port 8129 (it binds all interfaces, needs a token, and serves the models that are loaded in PNY, Ollama or LM Studio). "Start with PNY" (3.0.8) brings it up on every launch. The full chat and agent window from another device is the Remote tab with LAN, on port 11435. On a server without a Vulkan driver the LU Engine runs on the processor; install `mesa-vulkan-drivers` (Debian, Ubuntu, Fedora) or `vulkan-radeon` (Arch) for an AMD card, and the app says so when it happens.
 
 **Can it replace ChatGPT or Claude?**
 For most chat, writing and coding, yes, with a good 8B to 14B local model, and it stays private and unlimited. Frontier cloud models are still stronger on the hardest reasoning. You can add them with your own API keys, or use the Cloud switch.
@@ -258,13 +258,13 @@ Updated 15 December 2026. Everything up to 3.1.8 has shipped; [Releases](https:/
 
 - Compaction in a long agent run no longer repeats until the run ends
 - A request for research in a chat reaches the web tools
-- A smaller, plainer card when LU asks before it changes something
+- A smaller, plainer card when PNY asks before it changes something
 
 **3.1.4**
 
 - Two or three trained characters in one picture
 - Long videos from scenes, and a guide track for Music on a Mac
-- LU makes room on the graphics card by itself before a run
+- PNY makes room on the graphics card by itself before a run
 - Several computers on one model folder
 
 **3.1.3**
@@ -304,7 +304,7 @@ Updated 15 December 2026. Everything up to 3.1.8 has shipped; [Releases](https:/
 
 **Soon**
 
-- LU Sync: your chats, memory and characters on all your devices
+- PNY Sync: your chats, memory and characters on all your devices
 - Partner program
 - Complete remote access via the mobile app: Chat, Agent, Code and all of Create from your phone, running on your PC
 

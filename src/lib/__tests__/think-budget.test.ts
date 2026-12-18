@@ -31,7 +31,7 @@ describe('thinkBudgetSupport', () => {
     expect(thinkBudgetSupport('openai', false)).toBe('none')
     expect(thinkBudgetSupport('ollama', false)).toBe('none')
     expect(thinkBudgetSupport('ollama', true)).toBe('none')
-    expect(thinkBudgetSupport('lu-cloud', false)).toBe('none')
+    expect(thinkBudgetSupport('pny-cloud', false)).toBe('none')
   })
 })
 

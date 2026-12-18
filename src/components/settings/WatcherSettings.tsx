@@ -15,7 +15,7 @@ export function WatcherSettings() {
     <div className="space-y-1">
       <p className="t-micro text-gray-500 leading-relaxed pb-1">
         System notifications when a watcher has run, also with the window closed. Watchers are made in the chat
-        (&ldquo;at 18:00 check …&rdquo;) and run as long as LU is open or in the tray.
+        (&ldquo;at 18:00 check …&rdquo;) and run as long as PNY is open or in the tray.
       </p>
       <InlineToggle label="Notifications" enabled={notify} onChange={() => update({ notify: !notify })} />
       <InlineToggle label="Sound" enabled={sound && notify} onChange={() => update({ sound: !sound })} />

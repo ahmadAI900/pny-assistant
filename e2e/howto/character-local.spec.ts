@@ -45,7 +45,7 @@ import { Rec, HOWTO_OUT } from './rec'
 test.use({ viewport: { width: 1200, height: 1020 }, deviceScaleFactor: 2 })
 
 test('character-local', async ({ page }) => {
-  test.skip(!HOWTO_OUT, 'set LU_HOWTO_OUT')
+  test.skip(!HOWTO_OUT, 'set PNY_HOWTO_OUT')
   test.setTimeout(120_000)
   const rec = await Rec.boot(page, 'character-local', 'Character Studio on your own graphics card', {
     mode: 'local',
@@ -75,7 +75,7 @@ test('character-local', async ({ page }) => {
           return Promise.resolve({
             envReady: true, basesReady: true,
             dit: 'z_image_bf16.safetensors', textEncoder: 'qwen_3_4b.safetensors', vae: 'ae.safetensors',
-            root: 'C:\\Users\\example\\AppData\\Roaming\\LU\\trainer', customized: false, suggestedRoot: null,
+            root: 'C:\\Users\\example\\AppData\\Roaming\\PNY\\trainer', customized: false, suggestedRoot: null,
             install: { status: 'complete', logs: [] },
           })
         }

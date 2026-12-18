@@ -106,8 +106,8 @@ test('local engine: a result shows its prompt in the big view and in the lightbo
   // Copying and selecting do not close the view; Escape does.
   await box.getByTestId('prompt-text').click()
   await expect(box).toBeVisible()
-  if (process.env.LU_SHOTS) await page.waitForTimeout(600)
-  if (process.env.LU_SHOTS) await page.screenshot({ path: `${process.env.LU_SHOTS}/lightbox-prompt.png` })
+  if (process.env.PNY_SHOTS) await page.waitForTimeout(600)
+  if (process.env.PNY_SHOTS) await page.screenshot({ path: `${process.env.PNY_SHOTS}/lightbox-prompt.png` })
   await page.keyboard.press('Escape')
   await expect(box).toHaveCount(0)
 

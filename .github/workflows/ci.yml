@@ -276,15 +276,15 @@ jobs:
           mkdir -p src-tauri/bin
           triple="$(rustc -vV | awk '/^host:/{print $2}')"
           case "$triple" in
-            *-windows-*) touch "src-tauri/bin/lu-llama-server-$triple.exe" ;;
-            *)           touch "src-tauri/bin/lu-llama-server-$triple" ;;
+            *-windows-*) touch "src-tauri/bin/pny-llama-server-$triple.exe" ;;
+            *)           touch "src-tauri/bin/pny-llama-server-$triple" ;;
           esac
           # The Neuron tweaker's vector tool (3.0.9, P11) is a second
           # externalBin on Windows and Linux (tauri.windows.conf.json,
           # tauri.linux.conf.json), so it needs its stub too.
           case "$triple" in
-            *-windows-*) touch "src-tauri/bin/lu-llama-cvector-generator-$triple.exe" ;;
-            *)           touch "src-tauri/bin/lu-llama-cvector-generator-$triple" ;;
+            *-windows-*) touch "src-tauri/bin/pny-llama-cvector-generator-$triple.exe" ;;
+            *)           touch "src-tauri/bin/pny-llama-cvector-generator-$triple" ;;
           esac
           ls -la src-tauri/bin/
           # K1 (3.0.1): tauri.windows.conf.json / tauri.linux.conf.json now
@@ -357,7 +357,7 @@ jobs:
       # Named by filter, NOT a blanket `-- --ignored`: this crate's other
       # #[ignore]d tests are live/e2e checks that need something this
       # runner does not have (pep668_e2e_live_detect_and_create_venv wants
-      # LU_PEP668_TEST_PYTHON pointed at a fake interpreter on disk;
+      # PNY_PEP668_TEST_PYTHON pointed at a fake interpreter on disk;
       # commands::proxy's live_strict_aiohttp test wants a local stub
       # server on 127.0.0.1:18899). Running the whole ignored set here
       # would turn CI red for a setup problem, not a regression. Two
@@ -538,15 +538,15 @@ jobs:
           mkdir -p src-tauri/bin
           triple="$(rustc -vV | awk '/^host:/{print $2}')"
           case "$triple" in
-            *-windows-*) touch "src-tauri/bin/lu-llama-server-$triple.exe" ;;
-            *)           touch "src-tauri/bin/lu-llama-server-$triple" ;;
+            *-windows-*) touch "src-tauri/bin/pny-llama-server-$triple.exe" ;;
+            *)           touch "src-tauri/bin/pny-llama-server-$triple" ;;
           esac
           # The Neuron tweaker's vector tool (3.0.9, P11) is a second
           # externalBin on Windows and Linux (tauri.windows.conf.json,
           # tauri.linux.conf.json), so it needs its stub too.
           case "$triple" in
-            *-windows-*) touch "src-tauri/bin/lu-llama-cvector-generator-$triple.exe" ;;
-            *)           touch "src-tauri/bin/lu-llama-cvector-generator-$triple" ;;
+            *-windows-*) touch "src-tauri/bin/pny-llama-cvector-generator-$triple.exe" ;;
+            *)           touch "src-tauri/bin/pny-llama-cvector-generator-$triple" ;;
           esac
           ls -la src-tauri/bin/
           # K1 (3.0.1): this job runs a REAL `tauri build`, which resolves
@@ -583,8 +583,8 @@ jobs:
       - name: Tauri build (unsigned — exit code is the verdict)
         shell: bash
         run: |
-          # K1-18 (lu-301/e2e/linux/BERICHT.md): release.yml's real, non-stub
-          # Linux build measured that linuxdeploy resolves lu-llama-server's
+          # K1-18 (pny-301/e2e/linux/BERICHT.md): release.yml's real, non-stub
+          # Linux build measured that linuxdeploy resolves pny-llama-server's
           # NEEDED entries via the standard ld search path, not via the
           # staged usr/lib/.../llama/ location, and fails without
           # LD_LIBRARY_PATH pointed at it. This job stubs the sidecar as a
@@ -618,11 +618,11 @@ jobs:
   # Apple Developer ID exists, and that is its point: the day the certificate
   # arrives must not be the first day anything Mac-shaped runs in Actions.
   #
-  # Skipped unless the repository variable LU_MAC_CI or LU_MAC_RELEASE is `1`
+  # Skipped unless the repository variable PNY_MAC_CI or PNY_MAC_RELEASE is `1`
   # (Settings, Secrets and variables, Actions, Variables):
   #
-  #   LU_MAC_CI=1        this job only. Safe to set today.
-  #   LU_MAC_RELEASE=1   this job AND release.yml's build-tauri-macos, which
+  #   PNY_MAC_CI=1        this job only. Safe to set today.
+  #   PNY_MAC_RELEASE=1   this job AND release.yml's build-tauri-macos, which
   #                      needs the Apple secrets. A Mac release is therefore
   #                      always held to this gate, never beside it.
   #
@@ -640,7 +640,7 @@ jobs:
   # commands are known good (`cargo test`, and `tauri build` with a zero-byte
   # sidecar stub, measured 2026-09-01, see the stub step in tauri-build).
   macos-gate:
-    if: vars.LU_MAC_CI == '1' || vars.LU_MAC_RELEASE == '1'
+    if: vars.PNY_MAC_CI == '1' || vars.PNY_MAC_RELEASE == '1'
     runs-on: macos-15
     timeout-minutes: 60
     env:
@@ -667,7 +667,7 @@ jobs:
       # the customer's Mac, from exact pins. Nothing in the bundle can prove
       # those pins still resolve, so pip is asked here: the whole list of each
       # engine as the app passes it, and its pins once more for the oldest
-      # macOS LU supports (the runner is newer). `--dry-run`: pip resolves and
+      # macOS PNY supports (the runner is newer). `--dry-run`: pip resolves and
       # reads metadata, nothing is installed. The lists are read from the Rust
       # constants and the requirements file by scripts/mac-engine-pins.mjs,
       # not kept a second time (guard: mac-engine-pins.test.ts).
@@ -714,12 +714,12 @@ jobs:
           triple="$(rustc -vV | awk '/^host:/{print $2}')"
           [ "$triple" = "aarch64-apple-darwin" ] || { echo "FAIL: expected an Apple Silicon runner, got $triple" >&2; exit 1; }
           mkdir -p src-tauri/bin dist
-          touch "src-tauri/bin/lu-llama-server-$triple"
+          touch "src-tauri/bin/pny-llama-server-$triple"
           # The refusal-removal tool's quantizer (A14) is a second externalBin
           # on macOS only (tauri.macos.conf.json), so it needs its stub too.
-          touch "src-tauri/bin/lu-llama-quantize-$triple"
+          touch "src-tauri/bin/pny-llama-quantize-$triple"
           # And the Neuron tweaker's vector tool (3.0.9, P11), same file list.
-          touch "src-tauri/bin/lu-llama-cvector-generator-$triple"
+          touch "src-tauri/bin/pny-llama-cvector-generator-$triple"
           printf '<!doctype html><title>ci placeholder</title>' > dist/index.html
           ls -la src-tauri/bin/
 

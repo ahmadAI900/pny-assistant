@@ -74,7 +74,7 @@ test('mac motion: a run stages the image and the motion video and starts the LTX
   expect(Number(requireCall(calls, 'video_stage_motion_video').raw.bytes)).toBeGreaterThan(0)
   const gen = requireCall(calls, 'video_generate')
   expect(gen.id).toBe('ltx-2.3-q4')
-  expect(gen.raw.motion_video).toBe('/tmp/lu-e2e/videos/motion-videos/e2e-motion.mp4')
+  expect(gen.raw.motion_video).toBe('/tmp/pny-e2e/videos/motion-videos/e2e-motion.mp4')
   expect(gen.raw.init_image).toBeTruthy()
   // The lane has no prompt field, and the run says what LTX needs to hear.
   expect(gen.prompt).toContain('moves smoothly and naturally')

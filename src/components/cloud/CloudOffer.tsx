@@ -95,7 +95,7 @@ export function CloudOfferButton({ task }: { task: CloudOfferTask }) {
       }}
       title={CLOUD_OFFER_TITLE}
       data-testid="cloud-offer-button"
-      className="inline font-medium text-lu-cloud dark:text-lu-cloud-lift hover:underline underline-offset-2"
+      className="inline font-medium text-pny-cloud dark:text-pny-cloud-lift hover:underline underline-offset-2"
     >
       {CLOUD_OFFER_BUTTON}
     </button>
@@ -118,7 +118,7 @@ export function CloudOfferLine({ task, sharedMemory = false }: { task: CloudOffe
       data-testid="cloud-offer-tile"
       data-cloud-task={task}
     >
-      <Cloud size={11} className="mt-[2px] shrink-0 text-lu-cloud dark:text-lu-cloud-lift" aria-hidden />
+      <Cloud size={11} className="mt-[2px] shrink-0 text-pny-cloud dark:text-pny-cloud-lift" aria-hidden />
       <span>
         {tileOfferLine(task, sharedMemory)}
         {price && <span data-testid="cloud-offer-credits"> {price}</span>}{' '}

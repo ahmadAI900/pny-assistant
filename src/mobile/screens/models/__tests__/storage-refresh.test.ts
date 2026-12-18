@@ -13,7 +13,7 @@ const checkDownloadSpace = vi.fn()
 vi.mock('../../../platform', () => ({ getFitDevice: () => getFitDevice() }))
 vi.mock('../../../../api/discover', () => ({
   checkDownloadSpace: (...args: unknown[]) => checkDownloadSpace(...args),
-  luEngineDownloadDir: async () => '/models',
+  pnyEngineDownloadDir: async () => '/models',
 }))
 vi.mock('../../../boot/dev', () => ({ devSwitches: () => ({ devPages: false }) }))
 vi.mock('../parts/adapters/prefs', () => ({ readDeviceOverrideText: () => '' }))

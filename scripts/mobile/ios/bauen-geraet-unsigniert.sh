@@ -1,12 +1,12 @@
 #!/bin/zsh
-# Baut LU fuer das ECHTE Geraeteziel (aarch64-apple-ios, SDK iphoneos, Release),
+# Baut PNY fuer das ECHTE Geraeteziel (aarch64-apple-ios, SDK iphoneos, Release),
 # ohne Team, ohne Zertifikat, ohne Profil. Das Ergebnis ist unsigniert: es
 # belegt, dass die App fuer das iPhone vollstaendig kompiliert und linkt. Es
 # laesst sich auf keinem iPhone installieren und nicht hochladen.
 #
 # Aufruf:   scripts/mobile/ios/bauen-geraet-unsigniert.sh [--ohne-pruefung]
-# Ergebnis: src-tauri/gen/apple/build/locally-uncensored_iOS.xcarchive
-#           darin Products/Applications/LU.app und dSYMs/LU.app.dSYM
+# Ergebnis: src-tauri/gen/apple/build/pny-assistant_iOS.xcarchive
+#           darin Products/Applications/PNY.app und dSYMs/PNY.app.dSYM
 #
 # Der Weg, belegt am 08.10.2026 (mobile-docs/BAUEN.md 5.10):
 #   `npx tauri ios build --target aarch64` ruft xcodebuild dreimal: build,
@@ -46,7 +46,7 @@ export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:$PATH"
 unset APPLE_DEVELOPMENT_TEAM IOS_CERTIFICATE IOS_CERTIFICATE_PASSWORD IOS_MOBILE_PROVISION || true
 
 ECHT="$(xcrun -f xcodebuild)"
-VORSCHALTER="$(mktemp -d "${TMPDIR:-/tmp}/lu-xcodebuild-unsigniert.XXXXXX")"
+VORSCHALTER="$(mktemp -d "${TMPDIR:-/tmp}/pny-xcodebuild-unsigniert.XXXXXX")"
 trap 'rm -rf "$VORSCHALTER"' EXIT
 cat > "$VORSCHALTER/xcodebuild" <<VORSCHALTER_ENDE
 #!/bin/sh
@@ -69,27 +69,27 @@ cd "$WURZEL"
 # ist das Paket ein Desktop-Paket. Die Tauri-Konfiguration des Handys setzt sie
 # im beforeBuildCommand auch, hier steht sie ausdruecklich fuer alles, was das
 # Skript sonst noch startet.
-export VITE_LU_BUILD_TARGET=mobile
+export VITE_PNY_BUILD_TARGET=mobile
 # tauri-build beobachtet ../dist nicht (BAUEN.md, Falle 5).
 touch src-tauri/tauri.conf.json
 
-ARCHIV="src-tauri/gen/apple/build/locally-uncensored_iOS.xcarchive"
+ARCHIV="src-tauri/gen/apple/build/pny-assistant_iOS.xcarchive"
 rm -rf "$ARCHIV" src-tauri/gen/apple/build/arm64
 
 # Berechtigungstexte je Store-Preset: nur ein Bau mit Fernzugriff nennt das
 # lokale Netz und den QR-Code (scripts/mobile/ios/preset-plist.mjs). Der Aufruf
 # nimmt zuerst heraus, was ein frueherer Bau in die Info.plist gemischt hat.
 PRESET_ARGS=()
-PRESET_CONFIG="$(node "$WURZEL/scripts/mobile/ios/preset-plist.mjs" vorbereiten "${VITE_LU_STORE_PRESET:-open}")"
+PRESET_CONFIG="$(node "$WURZEL/scripts/mobile/ios/preset-plist.mjs" vorbereiten "${VITE_PNY_STORE_PRESET:-open}")"
 [ -n "$PRESET_CONFIG" ] && PRESET_ARGS=(--config "$PRESET_CONFIG")
 echo "[geraet] npx tauri ios build --target aarch64 --ci ${PRESET_ARGS[*]}  (unsigniert, IPHONEOS_DEPLOYMENT_TARGET=$IPHONEOS_DEPLOYMENT_TARGET, node $(node -v))"
 START=$(date +%s)
 npx tauri ios build --target aarch64 --ci "${PRESET_ARGS[@]}"
 echo "[geraet] fertig nach $(( $(date +%s) - START )) s"
 
-APP="$ARCHIV/Products/Applications/LU.app"
-if [ ! -x "$APP/LU" ]; then
-  echo "[geraet] FEHLER: $APP/LU fehlt. Der Bau hat kein Archiv geliefert."
+APP="$ARCHIV/Products/Applications/PNY.app"
+if [ ! -x "$APP/PNY" ]; then
+  echo "[geraet] FEHLER: $APP/PNY fehlt. Der Bau hat kein Archiv geliefert."
   exit 1
 fi
 echo "[geraet] Archiv: $ARCHIV"

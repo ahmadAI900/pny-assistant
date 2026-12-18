@@ -80,7 +80,7 @@ export function ChatBackupSettings() {
     <div className="space-y-2">
       <div className="text-[0.6rem] text-gray-500 dark:text-gray-500 leading-relaxed">
         Save all your chats to a single JSON file, or restore them from one. On the web version your chats live in the
-        browser, so this is your backup if you ever open LU from a different address (e.g. after a tunnel reconnect).
+        browser, so this is your backup if you ever open PNY from a different address (e.g. after a tunnel reconnect).
       </div>
       <div className="flex gap-2">
         <button
@@ -104,7 +104,7 @@ export function ChatBackupSettings() {
 }
 
 /**
- * Restore chats from backup (3.0.10). LU keeps several copies of its stores
+ * Restore chats from backup (3.0.10). PNY keeps several copies of its stores
  * in the app data folder; this reads all of them and puts back every chat the
  * list here does not have. Chats that are here stay as they are.
  */
@@ -248,7 +248,7 @@ function RestoreFromBackup() {
         </div>
       )}
       <div className="t-micro text-gray-500 dark:text-gray-500 leading-relaxed">
-        LU keeps copies of your chats in its app data folder. This brings back the ones missing here and leaves the others as they are. Kept a copy of that folder somewhere else? Choose a store_backup file from it.
+        PNY keeps copies of your chats in its app data folder. This brings back the ones missing here and leaves the others as they are. Kept a copy of that folder somewhere else? Choose a store_backup file from it.
       </div>
       {note && <div className="t-micro text-gray-500 dark:text-gray-400">{note}</div>}
     </div>

@@ -25,9 +25,9 @@
 //   node preset-plist.mjs vorbereiten <preset>
 //        raeumt die Info.plist des Xcode-Projekts auf und gibt das Argument fuer
 //        --config aus (eine Zeile JSON), oder nichts, wenn das Preset keinen Fernzugriff hat.
-//   node preset-plist.mjs preset-von <LU.app>
-//        das Preset eines Pakets: VITE_LU_STORE_PRESET, sonst der Baubeleg
-//        daneben (<LU.app>.bau.json), sonst open (ein Bau ohne Preset ist der offene).
+//   node preset-plist.mjs preset-von <PNY.app>
+//        das Preset eines Pakets: VITE_PNY_STORE_PRESET, sonst der Baubeleg
+//        daneben (<PNY.app>.bau.json), sonst open (ein Bau ohne Preset ist der offene).
 //   jeweils mit [--wurzel DIR]
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -38,7 +38,7 @@ const HIER = dirname(fileURLToPath(import.meta.url))
 
 export const BASIS_PLIST = 'src-tauri/Info.ios.plist'
 export const FERNZUGRIFF_PLIST = 'src-tauri/Info.ios.fernzugriff.plist'
-export const PROJEKT_PLIST = 'src-tauri/gen/apple/locally-uncensored_iOS/Info.plist'
+export const PROJEKT_PLIST = 'src-tauri/gen/apple/pny-assistant_iOS/Info.plist'
 export const POLICY = 'src/mobile/policy/storePolicy.ts'
 /** Was das Bauskript der CLI hinter --config gibt. Der Pfad gilt ab src-tauri. */
 export const FERNZUGRIFF_CONFIG = JSON.stringify({ bundle: { iOS: { infoPlist: 'Info.ios.fernzugriff.plist' } } })
@@ -100,7 +100,7 @@ function haupt(argv) {
     return 0
   }
   if (befehl === 'preset-von') {
-    const env = (process.env.VITE_LU_STORE_PRESET ?? '').trim()
+    const env = (process.env.VITE_PNY_STORE_PRESET ?? '').trim()
     if (env) return console.log(env), 0
     const beleg = `${String(wert ?? '').replace(/\/+$/, '')}.bau.json`
     if (wert && existsSync(beleg)) {
@@ -109,7 +109,7 @@ function haupt(argv) {
     }
     return console.log('open'), 0
   }
-  throw new Error('usage: preset-plist.mjs fernzugriff <preset> | vorbereiten <preset> | preset-von <LU.app>   (each with [--wurzel DIR])')
+  throw new Error('usage: preset-plist.mjs fernzugriff <preset> | vorbereiten <preset> | preset-von <PNY.app>   (each with [--wurzel DIR])')
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

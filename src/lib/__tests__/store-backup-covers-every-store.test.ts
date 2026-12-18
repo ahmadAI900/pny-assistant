@@ -4,8 +4,8 @@
  * M4/2: `staged-changes` — approved code edits that are not on disk yet — was
  * persisted to IndexedDB and listed in NEITHER key list, so the NSIS/WebView2
  * wipe that store_backup.json exists to survive destroyed it anyway. So did
- * `locally-uncensored-todos`, `locally-uncensored-ui`, `lu_release_notes` and
- * `locally-uncensored-downloads`. A prose list nobody checks drifts the moment
+ * `pny-assistant-todos`, `pny-assistant-ui`, `pny_release_notes` and
+ * `pny-assistant-downloads`. A prose list nobody checks drifts the moment
  * somebody adds a store, which is exactly what happened.
  *
  * This asks zustand what each store actually persists rather than reading the
@@ -71,10 +71,10 @@ describe('the appData backup covers every persisted store', { timeout: 30_000 },
     // again — each one is a real loss report, not a hypothetical.
     for (const key of [
       'staged-changes',            // approved edits not yet on disk (Morgan)
-      'locally-uncensored-todos',  // the plan a long run is working through
-      'locally-uncensored-ui',
-      'lu_release_notes',
-      'locally-uncensored-downloads', // which model bundles are installed
+      'pny-assistant-todos',  // the plan a long run is working through
+      'pny-assistant-ui',
+      'pny_release_notes',
+      'pny-assistant-downloads', // which model bundles are installed
     ]) {
       expect(STORE_KEYS).toContain(key)
     }

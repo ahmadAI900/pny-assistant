@@ -41,7 +41,7 @@ vi.mock('../storePolicy', async (original) => {
   return { ...real, storePolicy: () => shownPolicy.current ?? real.storePolicy() }
 })
 
-const row = (id: string, name: string, more: Record<string, unknown> = {}) => ({ name: `lu-cloud::${id}`, provider: 'lu-cloud', type: 'text', displayName: name, ...more })
+const row = (id: string, name: string, more: Record<string, unknown> = {}) => ({ name: `pny-cloud::${id}`, provider: 'pny-cloud', type: 'text', displayName: name, ...more })
 const direct = (id: string, name: string) => row(id, name, { unrestricted: true })
 
 /** As the models route answers an app today (12.10.2026): no cookie, so the direct models travel under the app name. */
@@ -133,8 +133,8 @@ describe('a name that comes out as the name of another model', () => {
   it('every place that names a model alone says the same name: answer, chat list, export, Compare, the line about a switch', () => {
     shownPolicy.current = withMark
     useModelStore.setState({ models: NO_FILTER } as never)
-    const stock = 'lu-cloud::google/gemma-3-12b-it'
-    const tuned = 'lu-cloud::direct/gemma-3-12b'
+    const stock = 'pny-cloud::google/gemma-3-12b-it'
+    const tuned = 'pny-cloud::direct/gemma-3-12b'
     expect(chatModelLabel(NO_FILTER, stock)).toBe('Gemma 3 12B')
     expect(chatModelLabel(NO_FILTER, tuned)).toBe('Gemma 3 12B Direct')
     expect(chatModelDirect(NO_FILTER, tuned)).toBe(true)
@@ -147,7 +147,7 @@ describe('a name that comes out as the name of another model', () => {
   it('play since r56: an answer of such a model from before is named without the word and without the mark', () => {
     setStorePresetForTests('play')
     useModelStore.setState({ models: NO_FILTER } as never)
-    const tuned = 'lu-cloud::direct/gemma-3-12b'
+    const tuned = 'pny-cloud::direct/gemma-3-12b'
     expect(chatModelDirect(NO_FILTER, tuned)).toBe(false)
     for (const name of [chatModelLabel(NO_FILTER, tuned), modelLabel(tuned, NO_FILTER as never)]) {
       expect(carriesUnfilteredWord(name), name).toBe(false)
@@ -157,7 +157,7 @@ describe('a name that comes out as the name of another model', () => {
   })
 
   it('a model that is not in the list is named on its own, as before', () => {
-    expect(cloudModelShownAmong(NO_FILTER, { name: 'lu-cloud::direct/gone', displayName: 'Mira 7B No Filter' }, withMark)).toEqual({ name: 'Mira 7B', direct: true })
+    expect(cloudModelShownAmong(NO_FILTER, { name: 'pny-cloud::direct/gone', displayName: 'Mira 7B No Filter' }, withMark)).toEqual({ name: 'Mira 7B', direct: true })
   })
 
   it('open: the names of the server, untouched', () => {

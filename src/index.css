@@ -108,26 +108,26 @@
 @theme {
   /* ── Neutral ramp — spread for depth (the web app base, widened) ──────────
      D-T06, am 01.09.2026 nachgezaehlt. Der Kommentar, der hier stand, war
-     an einer Stelle schlicht falsch: `--color-lu-base` hiess „app canvas",
+     an einer Stelle schlicht falsch: `--color-pny-base` hiess „app canvas",
      aber die Leinwand der App ist #141414, nicht #202020. Gemessen im
      laufenden Fenster (getComputedStyle auf der AppShell-Wurzel):
 
        Leinwand + Titelleiste + Header   #141414   9 Fundstellen  KEIN Token
        Pane + Sidebar + Create-Panel     #1e1e1e   5 Fundstellen  KEIN Token
-       --color-lu-base   #202020   2 Fundstellen (zwei Modale)
-       --color-lu-panel  #262626   4 Fundstellen
-       --color-lu-raised #2d2d2d   0 Fundstellen — im Browser als LEERE
+       --color-pny-base   #202020   2 Fundstellen (zwei Modale)
+       --color-pny-panel  #262626   4 Fundstellen
+       --color-pny-raised #2d2d2d   0 Fundstellen — im Browser als LEERE
                                    Variable gemessen: Tailwind gibt ein
                                    Farbtoken nur aus, wenn es jemand
                                    aufruft. Das Token existiert nur hier.
-       --color-lu-overlay #363636  6 Fundstellen
+       --color-pny-overlay #363636  6 Fundstellen
 
      Neu war deshalb nur EINE Stufe, und zwar die meistbenutzte Flaeche der
      App, die als einzige gar keinen Namen hatte.
 
      ── Zweiter Durchgang, 01.09.2026 abends ──
 
-     `--color-lu-raised` ist jetzt GELOESCHT. Es stand hier mit dem
+     `--color-pny-raised` ist jetzt GELOESCHT. Es stand hier mit dem
      Vermerk „TOT: 0 Call-Sites", und ein Token, dessen einzige Aufgabe
      es ist, sein eigenes Totsein zu dokumentieren, ist genau die Sorte
      Stufe, die der Audit unter „16 Graustufen" zaehlt. Die Leiter hat
@@ -136,7 +136,7 @@
      Richtungen: keine Stufe ohne Aufruf, kein Aufruf ohne Stufe.
 
      Nachgezaehlt am selben Tag, nachdem die Schwebeblaetter der App auf
-     `.lu-elevated` gezogen waren (siehe dort): im CODE — also mit
+     `.pny-elevated` gezogen waren (siehe dort): im CODE — also mit
      abgeschnittenen Kommentaren, sonst zaehlt man Prosa mit — standen
      davor 15 dunkle Graustufen als Literal, danach 11. Verschwunden sind
      #161719, #17171c, #1f1f1f und #262626 (dazu #2d2d2d hier oben): fuenf
@@ -149,11 +149,11 @@
      Create-Wurzel). Eine gespiegelte Leiter muesste sich fuer eine der
      beiden entscheiden und faerbte die andere falsch. Deshalb tragen alle
      Call-Sites weiterhin `dark:` und ihr eigenes Hell-Pendant. ── */
-  --color-lu-canvas: #141414;   /* Leinwand, Titelleiste, Header */
-  --color-lu-base: #202020;     /* zwei Modalflaechen, NICHT die Leinwand */
-  --color-lu-panel: #262626;    /* sidebar, panels */
-  --color-lu-overlay: #363636;  /* raised side panels (documents panel, tool card) */
-  --color-lu-sheet: #151515;    /* floating sheet: menus, popovers, tooltips, see .lu-elevated */
+  --color-pny-canvas: #141414;   /* Leinwand, Titelleiste, Header */
+  --color-pny-base: #202020;     /* zwei Modalflaechen, NICHT die Leinwand */
+  --color-pny-panel: #262626;    /* sidebar, panels */
+  --color-pny-overlay: #363636;  /* raised side panels (documents panel, tool card) */
+  --color-pny-sheet: #151515;    /* floating sheet: menus, popovers, tooltips, see .pny-elevated */
 
   /* ── Form: EINE Radiusleiter ────────────────────────────────────────
      D-T08. Vorher liefen zwei Systeme nebeneinander: die rem-abgeleitete
@@ -246,28 +246,28 @@
        2xs/xs       0x  dito
 
      Die Antwort ist NICHT eine vierte Zahl, sondern EIN Aufrufer: fuer
-     „dieses Blatt schwebt" gibt es `.lu-elevated` (Flaeche + Kante +
+     „dieses Blatt schwebt" gibt es `.pny-elevated` (Flaeche + Kante +
      Schatten aus einer Quelle, hell wie dunkel). Zehn Schwebeblaetter in
      chat/ models/ ui/ agents/ sind darauf gezogen worden; vorher trugen
      sie acht handgeschriebene Ketten mit sechs verschiedenen Flaechen und
      drei verschiedenen Schattenstufen.
 
      `--shadow-2xl` went with the pop-up redesign: its last six call
-     sites were floating sheets and dialogs, which now take `.lu-elevated`
-     or `.lu-dialog`.
+     sites were floating sheets and dialogs, which now take `.pny-elevated`
+     or `.pny-dialog`.
      Bewacht von radius-schatten-hoehe-und-bewegung.test.ts. ── */
   --shadow-lg: 0 8px 24px -6px rgba(0, 0, 0, 0.6), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
   --shadow-xl: 0 16px 48px -12px rgba(0, 0, 0, 0.7), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
 
   /* ── Create surface accent — the disciplined violet promoted from the
-     progress-bar rgb(160,148,248). Ported from the lu-labs create tokens
+     progress-bar rgb(160,148,248). Ported from the pny-labs create tokens
      (the web app). The desktop Create port referenced
-     `bg-lu-accent` / `text-lu-accent` but never defined the colour, so the
+     `bg-pny-accent` / `text-pny-accent` but never defined the colour, so the
      progress fill and accents resolved to nothing. ── */
-  --color-lu-accent: #a094f8;
-  --color-lu-accent-hover: #b1a6ff;
-  --color-lu-accent-soft: rgba(160, 148, 248, 0.14);
-  --color-lu-accent-ring: rgba(160, 148, 248, 0.55);
+  --color-pny-accent: #a094f8;
+  --color-pny-accent-hover: #b1a6ff;
+  --color-pny-accent-soft: rgba(160, 148, 248, 0.14);
+  --color-pny-accent-ring: rgba(160, 148, 248, 0.55);
 
   /* ── Primaeraktion: Text auf der Akzentflaeche ──
      Gemessen (WCAG 2.1 relative Luminanz):
@@ -275,11 +275,11 @@
        #b1a6ff (Hover) gegen #111827 → 8.25:1
        #a094f8          gegen #ffffff → 2.60:1  ← weisser Text faellt durch,
      deshalb traegt die Akzentflaeche DUNKLEN Text, in beiden Modi gleich.
-     --color-lu-accent-edge ist die Kante fuer den Hellmodus: die Flaeche
+     --color-pny-accent-edge ist die Kante fuer den Hellmodus: die Flaeche
      selbst steht nur 2.60:1 gegen Weiss, die Kante schafft 3.37:1 und
      erfuellt damit 1.4.11 (Nicht-Text-Kontrast) fuer die Buttongrenze. */
-  --color-lu-on-accent: #111827;
-  --color-lu-accent-edge: #8b7cf0;
+  --color-pny-on-accent: #111827;
+  --color-pny-accent-edge: #8b7cf0;
 
   /* ── Accent as TEXT on a light surface (Model Manager, 08.10.2026) ──
      In the dark the accent carries a word by itself: #a094f8 stands 6.42:1
@@ -293,9 +293,9 @@
                on the tonal fill         5.56:1   (accent at 12 % over a tile)
 
      Callers pair the two, as the edge is paired above:
-     `text-lu-accent-ink dark:text-lu-accent`. The numbers are computed, not
+     `text-pny-accent-ink dark:text-pny-accent`. The numbers are computed, not
      copied, in models/__tests__/the-accent-leads-to-the-action.test.ts. */
-  --color-lu-accent-ink: #5746d9;
+  --color-pny-accent-ink: #5746d9;
 
   /* ── Die ruhige Fokus-Haarlinie an Texteingaben (21.09.2026) ────────
      Der Inhaber, am Windows-Bau, zuerst fuer das Nachrichtenfeld und dann fuer
@@ -317,8 +317,8 @@
      Die schwaechste Paarung ist Grau auf dem Schwebeblatt #363636 mit
      4.38:1, also mit Abstand ueber der Schwelle. Nachgerechnet wird das
      in fokusring-und-press.test.ts, Flaeche fuer Flaeche. */
-  --color-lu-focus-quiet: #9ca3af;
-  --color-lu-focus-quiet-edge: #6b7280;
+  --color-pny-focus-quiet: #9ca3af;
+  --color-pny-focus-quiet-edge: #6b7280;
 
   /* ── Der Cloud-Akzent (D-T05) ───────────────────────────────────────
      Der Audit las die Lage als „zwei Akzente nebeneinander": #a094f8
@@ -348,7 +348,7 @@
      Das heutige Paar ist das einzige der vier, das AA haelt. Ein Wechsel
      KOSTET also zwischen 1,2 und 2,2 Kontraststufen und wirft jede
      Cloud-Beschriftung unter die Grenze. Die gefuellte Cloud-Flaeche
-     (`bg-lu-cloud text-white`) traegt in beiden Modi dieselbe Farbe und
+     (`bg-pny-cloud text-white`) traegt in beiden Modi dieselbe Farbe und
      kommt auf 5,70:1; unter #a094f8 waere sie 2,60:1.
 
      Was hier also passiert, ist NICHT „ein Akzent statt zwei", sondern
@@ -359,8 +359,8 @@
        hell   #7c3aed auf #ffffff  5,70:1   (und als Flaeche, beide Modi)
        dunkel #a78bfa auf #1e1e1e  6,13:1
      ── */
-  --color-lu-cloud: #7c3aed;
-  --color-lu-cloud-lift: #a78bfa;
+  --color-pny-cloud: #7c3aed;
+  --color-pny-cloud-lift: #a78bfa;
 
   /* ── Motion — eine benannte Leiter statt verstreuter Zahlen ──
      Dauer und Kurve standen bisher als Literale in den Komponenten. Erhoben
@@ -383,7 +383,7 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────
-   Create design tokens — ported verbatim from the lu-labs web companion
+   Create design tokens — ported verbatim from the pny-labs web companion
    (the web app). The Create surface was ported WITHOUT these
    definitions, so every `t-*` typography class fell back to the raw 18.4px
    root (≈33% oversized vs Chat) and every `h-[var(--control-h-*)]` became an
@@ -446,7 +446,7 @@
 
   /* ── Die Markenschrift fuer die Displaystufe ────────────────────────
      D-T03 stand als „Display-Schrift fehlt ganz" in der Matrix, mit der
-     Begruendung, `public/fonts/lu-fonts.css` enthalte ausschliesslich
+     Begruendung, `public/fonts/pny-fonts.css` enthalte ausschliesslich
      Inter-Faces. Das ist nachgemessen falsch. Die Datei hat 39
      `@font-face`-Bloecke in drei Familien:
 
@@ -459,7 +459,7 @@
 
        [...document.fonts] enthaelt „Space Grotesk" 500 und 700,
        document.fonts.check('500 20px "Space Grotesk"') === true
-       Breite von „Locally Uncensored" bei 100px Schriftgrad:
+       Breite von „PNY Assistant" bei 100px Schriftgrad:
          Inter 600         1103,51px
          Space Grotesk 500 1094,18px   (-0,85 %)
          Space Grotesk 700 1094,34px
@@ -521,10 +521,10 @@
      Die 760 gerenderten px sind die Wahl aus Audit-Welle 1; ob sie zu breit
      sind, ist eine eigene, vorbestehende Designfrage.
 
-     Der Test dazu prueft --lu-measure × --ui-scale gegen ~760px, nicht die
+     Der Test dazu prueft --pny-measure × --ui-scale gegen ~760px, nicht die
      660 und NICHT eine Zeichenzahl:
      src/components/__tests__/ein-massstab.test.ts */
-  --lu-measure: 660px;
+  --pny-measure: 660px;
 
   /* Radii */
   --radius-control: 8px;
@@ -693,17 +693,17 @@ button:not(:disabled) {
 .light {
   scrollbar-color: rgba(0, 0, 0, 0.24) transparent;
 }
-/* C79 (3.1.0): a native <select> in LU Dark. Its list is drawn by the
+/* C79 (3.1.0): a native <select> in PNY Dark. Its list is drawn by the
    system, and Windows 10 drew it white while the field's light grey text
    (text-gray-200) went with it: unreadable (Discord, help-chat 11.11.2026).
    `color-scheme` asks for the dark list, the option colours hold where the
-   system ignores it. `.lu-field-dark` below sets its own background on top. */
+   system ignores it. `.pny-field-dark` below sets its own background on top. */
 .dark select {
   color-scheme: dark;
 }
 .dark select option,
 .dark select optgroup {
-  background-color: var(--color-lu-base);
+  background-color: var(--color-pny-base);
   color: #e5e7eb;
 }
 .scrollbar-thin {
@@ -808,7 +808,7 @@ input[type="range"]::-webkit-slider-thumb {
        (mindestens 2 CSS-Pixel Staerke) und in einer Fremdfarbe, die die
        App sonst nur als Think-Pill kennt.
      • nur `button, a` — role-basierte Controls (Create, Workflows) blieben
-       aussen vor und mussten `.lu-focus-ring` von Hand dazuschreiben.
+       aussen vor und mussten `.pny-focus-ring` von Hand dazuschreiben.
      • `:is(input, textarea, select) { outline: none }` — der Fokus im
        Eingabefeld haing allein an einer Randfarbe, die 67 Call-Sites mit
        `focus:outline-none` ohnehin selbst gesetzt haben.
@@ -834,15 +834,15 @@ input[type="range"]::-webkit-slider-thumb {
 
    Warum im Hellmodus die KANTE und nicht der Akzent: die Akzentflaeche
    selbst steht gegen Weiss nur 2.60:1 (gegen den Fenstergrund #f3f4f6 sogar
-   2.36:1) und faellt damit durch 1.4.11. `--color-lu-accent-edge` ist genau
+   2.36:1) und faellt damit durch 1.4.11. `--color-pny-accent-edge` ist genau
    dafuer da und schafft 3.06–3.37:1. Dieselbe Aufteilung wie beim
    Primaer-Rezept und beim Aufnahme-Puls: Akzent im Dunkeln, Kante im Hellen.
 
-   Warum `:not(.lu-primary)`: DAS ist die Spezifitaetsfalle dieses Hauses.
+   Warum `:not(.pny-primary)`: DAS ist die Spezifitaetsfalle dieses Hauses.
    `.light :focus-visible:not([tabindex='-1'])` waere 0,3,0 und wuerde
-   `.lu-primary:focus-visible` (0,2,0) schlagen — der Senden-Knopf haette
+   `.pny-primary:focus-visible` (0,2,0) schlagen — der Senden-Knopf haette
    im Hellmodus still seinen invertierten Ring verloren. Der Akzentring auf
-   der Akzentflaeche kommt auf 1.00:1, deshalb traegt `.lu-primary` unten
+   der Akzentflaeche kommt auf 1.00:1, deshalb traegt `.pny-primary` unten
    den umgekehrten Ring (17.74:1 hell / 16.67:1 dunkel). Die Ausnahme steht
    deshalb AN der Regel, nicht als Gegengewicht mit mehr Spezifitaet.
 
@@ -868,7 +868,7 @@ input[type="range"]::-webkit-slider-thumb {
    Am 21.09.2026 hat er denselben Satz fuer die Preset-Werkstatt wiederholt
    und auf Nachfrage auf die ganze App ausgeweitet: „nirgends."
 
-   Die erste Fassung dieser Antwort war ein Attribut (`data-lu-quiet-focus`)
+   Die erste Fassung dieser Antwort war ein Attribut (`data-pny-quiet-focus`)
    an jedem betroffenen Feld, zuletzt an sechsen. Das skaliert nicht auf
    „nirgends": die App hat 106 Eingabefelder, 35 davon ohne `type`, und ein
    Attribut, das an 106 Stellen haengen muss, wird an der 107. vergessen.
@@ -898,12 +898,12 @@ input[type="range"]::-webkit-slider-thumb {
    Typen, in die man schreibt, `:not([type])` inbegriffen (das ist der
    Vorgabefall `text`, und daran haengen 35 der Felder).
    ───────────────────────────────────────────────────────────────────── */
-:focus-visible:not([tabindex='-1']):not(.lu-primary) {
-  outline: var(--lu-focus-w, 2px) solid var(--lu-focus-c, var(--color-lu-accent));
-  outline-offset: var(--lu-focus-o, 2px);
+:focus-visible:not([tabindex='-1']):not(.pny-primary) {
+  outline: var(--pny-focus-w, 2px) solid var(--pny-focus-c, var(--color-pny-accent));
+  outline-offset: var(--pny-focus-o, 2px);
 }
-.light :focus-visible:not([tabindex='-1']):not(.lu-primary) {
-  outline-color: var(--lu-focus-c, var(--color-lu-accent-edge));
+.light :focus-visible:not([tabindex='-1']):not(.pny-primary) {
+  outline-color: var(--pny-focus-c, var(--color-pny-accent-edge));
 }
 
 /* Die eine Ausnahme von der Ausnahme: ein Feld, dessen KASTEN den Fokus
@@ -919,8 +919,8 @@ input[type="range"]::-webkit-slider-thumb {
    ist, prueft fokusring-und-press.test.ts nach: wer diese Klasse traegt, muss
    in einem Kasten sitzen, der `focus-within:border-` setzt. Ohne den Kasten
    naehme sie einem Feld seine einzige Fokusanzeige. */
-.lu-fokus-am-kasten {
-  --lu-focus-w: 0px;
+.pny-fokus-am-kasten {
+  --pny-focus-w: 0px;
 }
 
 /* Texteingaben: dieselbe eine Regel, nur leiser. Gesetzt wird hier NICHT
@@ -932,9 +932,9 @@ input:is(
   [type='time'], [type='datetime-local'], [type='month'], [type='week'],
   :not([type])
 ) {
-  --lu-focus-w: 1px;
-  --lu-focus-o: 0px;
-  --lu-focus-c: var(--color-lu-focus-quiet);
+  --pny-focus-w: 1px;
+  --pny-focus-o: 0px;
+  --pny-focus-c: var(--color-pny-focus-quiet);
 }
 .light textarea,
 .light input:is(
@@ -943,7 +943,7 @@ input:is(
   [type='time'], [type='datetime-local'], [type='month'], [type='week'],
   :not([type])
 ) {
-  --lu-focus-c: var(--color-lu-focus-quiet-edge);
+  --pny-focus-c: var(--color-pny-focus-quiet-edge);
 }
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -973,7 +973,7 @@ input:is(
    Call-Sites gleich mit. Der Druck folgt dem Finger deshalb ohne Verzoegerung
    (genau das tut `active:scale-[0.97]` an den 55 Stellen mit
    `transition-colors` auch, denn die Liste dort kennt `scale` nicht).
-   Wo ein Rezept seine eigene `transition` BESITZT — `.lu-control` weiter
+   Wo ein Rezept seine eigene `transition` BESITZT — `.pny-control` weiter
    unten —, steht `scale` in dieser Liste und der Druck laeuft weich aus.
    Das ist der Unterschied zwischen einer Regel, die fremde Entscheidungen
    respektieren muss, und einem Rezept, dem die Entscheidung gehoert.
@@ -994,15 +994,15 @@ input:is(
 }
 
 /* Status readouts (token counters, version strings, t/s, VRAM) in mono
-   with tabular figures so digits stop jittering. Opt-in via `.lu-hud-num`. */
-.lu-hud-num {
+   with tabular figures so digits stop jittering. Opt-in via `.pny-hud-num`. */
+.pny-hud-num {
   font-variant-numeric: tabular-nums;
   font-family: ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace;
   letter-spacing: 0.01em;
 }
 
 /* ─────────────────────────────────────────────────────────────────────
-   `.lu-elevated` — DAS Schwebeblatt. Flaeche, Kante und Schatten aus einer
+   `.pny-elevated` — DAS Schwebeblatt. Flaeche, Kante und Schatten aus einer
    Quelle, hell wie dunkel (D-T06 + D-T09).
 
    Der Befund war nicht „die Dropdowns sehen verschieden aus", sondern:
@@ -1017,7 +1017,7 @@ input:is(
 
    Keine dieser Zahlen war eine Entscheidung; sie sind zu verschiedenen
    Zeiten abgeschrieben worden. Das Kontextmenue stand sogar auf
-   `--color-lu-canvas`, also in der Farbe der LEINWAND — ein Blatt, das
+   `--color-pny-canvas`, also in der Farbe der LEINWAND — ein Blatt, das
    ueber der Flaeche schwebt, in der Farbe der Flaeche darunter.
 
    Jetzt tragen alle zehn diese eine Klasse. Warum die Flaeche HELLER wird
@@ -1038,41 +1038,41 @@ input:is(
    nimmt die Stelle nur das Flaechentoken und behaelt ihre eigene Kante.
    ───────────────────────────────────────────────────────────────────── */
 /* Since the pop-up redesign the sheet is dark glass, the small sibling of
-   `.lu-dialog` below: near black instead of the grey overlay tone, denser
+   `.pny-dialog` below: near black instead of the grey overlay tone, denser
    than the dialog because a menu lies right on top of text. Opaque where
    `backdrop-filter` is missing. */
-.lu-elevated {
-  background: var(--color-lu-sheet);
+.pny-elevated {
+  background: var(--color-pny-sheet);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--shadow-xl);
 }
-.light .lu-elevated {
+.light .pny-elevated {
   background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.1);
   box-shadow: var(--shadow-lg);
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .lu-elevated {
+  .pny-elevated {
     background: rgba(18, 18, 18, 0.94);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
     backdrop-filter: blur(20px) saturate(150%);
   }
-  .light .lu-elevated {
+  .light .pny-elevated {
     background: rgba(255, 255, 255, 0.96);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
     backdrop-filter: blur(20px) saturate(160%);
   }
 }
 
-/* `.lu-dialog`: the dialog sheet. Dark glass instead of the flat grey
+/* `.pny-dialog`: the dialog sheet. Dark glass instead of the flat grey
    overlay tone: a near black, slightly see-through surface that blurs what
    lies behind it, a hairline edge, a soft light from the top and a deep
    shadow. Where `backdrop-filter` is missing or switched off (older
    WebKitGTK), the surface is simply opaque. The glass itself is dense
    (94 percent): a WebKit that claims support and then does not blur, as
-   the Playwright WebKit build does, must not let the page read through. `.lu-dialog-scrim` is the dimmed app
+   the Playwright WebKit build does, must not let the page read through. `.pny-dialog-scrim` is the dimmed app
    behind it. */
-.lu-dialog {
+.pny-dialog {
   background: #121212;
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
@@ -1080,7 +1080,7 @@ input:is(
     0 32px 80px -20px rgba(0, 0, 0, 0.85),
     0 8px 24px -8px rgba(0, 0, 0, 0.6);
 }
-.light .lu-dialog {
+.light .pny-dialog {
   background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow:
@@ -1088,14 +1088,14 @@ input:is(
     0 32px 80px -24px rgba(0, 0, 0, 0.35),
     0 8px 24px -8px rgba(0, 0, 0, 0.12);
 }
-.lu-dialog-scrim {
+.pny-dialog-scrim {
   background: rgba(0, 0, 0, 0.55);
 }
-.light .lu-dialog-scrim {
+.light .pny-dialog-scrim {
   background: rgba(20, 20, 20, 0.28);
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .lu-dialog {
+  .pny-dialog {
     background:
       linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0) 140px),
       rgba(14, 14, 14, 0.94);
@@ -1105,7 +1105,7 @@ input:is(
   /* C25 (3.1.0): light stays fully opaque. At 95 percent white the text,
      cards and images of the page behind showed through every dialog, the
      dark glass hides that, white glass does not. */
-  .light .lu-dialog {
+  .light .pny-dialog {
     background: #ffffff;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -1116,17 +1116,17 @@ input:is(
    here for both themes and not through utilities, because the light rescue
    layer below turns a bare `text-white` dark, which would break a solid red
    button. */
-.lu-dialog-actions {
+.pny-dialog-actions {
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   background: rgba(0, 0, 0, 0.22);
   border-bottom-left-radius: inherit;
   border-bottom-right-radius: inherit;
 }
-.light .lu-dialog-actions {
+.light .pny-dialog-actions {
   border-top-color: rgba(0, 0, 0, 0.07);
   background: rgba(0, 0, 0, 0.025);
 }
-.lu-dialog-btn {
+.pny-dialog-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1141,17 +1141,17 @@ input:is(
   cursor: pointer;
   transition: background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
 }
-.lu-dialog-btn:disabled { cursor: not-allowed; opacity: 0.45; }
-.lu-dialog-btn-secondary { border-color: rgba(255, 255, 255, 0.14); color: #e5e7eb; background: rgba(255, 255, 255, 0.04); }
-.lu-dialog-btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
-.lu-dialog-btn-quiet { color: #9ca3af; }
-.lu-dialog-btn-quiet:hover:not(:disabled) { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
-.lu-dialog-btn-danger { background: #dc2626; border-color: #dc2626; color: #ffffff; }
-.lu-dialog-btn-danger:hover:not(:disabled) { background: #ef4444; border-color: #ef4444; }
-.light .lu-dialog-btn-secondary { border-color: rgba(0, 0, 0, 0.16); color: #1f2937; background: transparent; }
-.light .lu-dialog-btn-secondary:hover:not(:disabled) { background: rgba(0, 0, 0, 0.05); }
-.light .lu-dialog-btn-quiet { color: #4b5563; }
-.light .lu-dialog-btn-quiet:hover:not(:disabled) { color: #111827; background: rgba(0, 0, 0, 0.05); }
+.pny-dialog-btn:disabled { cursor: not-allowed; opacity: 0.45; }
+.pny-dialog-btn-secondary { border-color: rgba(255, 255, 255, 0.14); color: #e5e7eb; background: rgba(255, 255, 255, 0.04); }
+.pny-dialog-btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+.pny-dialog-btn-quiet { color: #9ca3af; }
+.pny-dialog-btn-quiet:hover:not(:disabled) { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+.pny-dialog-btn-danger { background: #dc2626; border-color: #dc2626; color: #ffffff; }
+.pny-dialog-btn-danger:hover:not(:disabled) { background: #ef4444; border-color: #ef4444; }
+.light .pny-dialog-btn-secondary { border-color: rgba(0, 0, 0, 0.16); color: #1f2937; background: transparent; }
+.light .pny-dialog-btn-secondary:hover:not(:disabled) { background: rgba(0, 0, 0, 0.05); }
+.light .pny-dialog-btn-quiet { color: #4b5563; }
+.light .pny-dialog-btn-quiet:hover:not(:disabled) { color: #111827; background: rgba(0, 0, 0, 0.05); }
 
 /* Model pickers: one row grammar.
    The chat model picker in Cloud mode (components/models/CloudModelPicker)
@@ -1163,30 +1163,30 @@ input:is(
    of its own. Same classes and values as the web app (globals.css). */
 /* The service line stands in the local list and the rate popover is lifted
    out to the body, so each brings the palette along. So does a tag. */
-.lu-picker,
-.lu-picker-tag,
-.lu-picker-service,
-.lu-picker-rate {
-  --pk-sheet: var(--color-lu-sheet);
+.pny-picker,
+.pny-picker-tag,
+.pny-picker-service,
+.pny-picker-rate {
+  --pk-sheet: var(--color-pny-sheet);
   --pk-edge: rgba(255, 255, 255, 0.08);
   --pk-hair: rgba(255, 255, 255, 0.07);
   --pk-hover: rgba(255, 255, 255, 0.07);
   --pk-t1: #f3f4f6;
   --pk-t2: #d1d5db;
   --pk-t3: #9ca3af;
-  --pk-accent: var(--color-lu-accent);
+  --pk-accent: var(--color-pny-accent);
   --pk-ok: #34d399;
   --pk-err: #f87171;
   --pk-off: #6b7280;
 }
-.lu-picker {
+.pny-picker {
   border-radius: 10px;
   color: var(--pk-t2);
 }
-.light .lu-picker,
-.light .lu-picker-tag,
-.light .lu-picker-service,
-.light .lu-picker-rate {
+.light .pny-picker,
+.light .pny-picker-tag,
+.light .pny-picker-service,
+.light .pny-picker-rate {
   --pk-sheet: #ffffff;
   --pk-edge: rgba(0, 0, 0, 0.1);
   --pk-hair: rgba(0, 0, 0, 0.08);
@@ -1194,13 +1194,13 @@ input:is(
   --pk-t1: #111827;
   --pk-t2: #374151;
   --pk-t3: #6b7280;
-  --pk-accent: var(--color-lu-cloud);
+  --pk-accent: var(--color-pny-cloud);
   --pk-ok: #059669;
   --pk-err: #dc2626;
   --pk-off: #9ca3af;
 }
 
-.lu-picker-search {
+.pny-picker-search {
   flex: none;
   height: 34px;
   display: flex;
@@ -1210,7 +1210,7 @@ input:is(
   border-bottom: 1px solid var(--pk-hair);
   color: var(--pk-t3);
 }
-.lu-picker-search input {
+.pny-picker-search input {
   flex: 1;
   min-width: 0;
   height: 100%;
@@ -1222,11 +1222,11 @@ input:is(
   /* The field has the keyboard for as long as the menu is open, so a ring
      around it says nothing. The house focus rule reads its width here; the
      lens lights up instead, and the cursor row shows where Enter goes. */
-  --lu-focus-w: 0px;
+  --pny-focus-w: 0px;
 }
-.lu-picker-search:focus-within { color: var(--pk-t2); }
-.lu-picker-search input::placeholder { color: var(--pk-t3); }
-.lu-picker-text-btn {
+.pny-picker-search:focus-within { color: var(--pk-t2); }
+.pny-picker-search input::placeholder { color: var(--pk-t3); }
+.pny-picker-text-btn {
   flex: none;
   padding: 2px 5px;
   border-radius: 4px;
@@ -1234,11 +1234,11 @@ input:is(
   font-weight: 600;
   color: var(--pk-t2);
 }
-.lu-picker-text-btn:hover:not(:disabled) { color: var(--pk-t1); background: var(--pk-hover); }
-.lu-picker-text-btn:disabled { opacity: 0.6; }
+.pny-picker-text-btn:hover:not(:disabled) { color: var(--pk-t1); background: var(--pk-hover); }
+.pny-picker-text-btn:disabled { opacity: 0.6; }
 
 /* The one line for what needs attention now. No box: a dot and a sentence. */
-.lu-picker-note {
+.pny-picker-note {
   flex: none;
   min-height: 24px;
   display: flex;
@@ -1250,15 +1250,15 @@ input:is(
   line-height: 1.35;
   color: var(--pk-t2);
 }
-.lu-picker-note.is-err { color: var(--pk-err); }
-.lu-picker-note > span:not(.lu-picker-dot) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pny-picker-note.is-err { color: var(--pk-err); }
+.pny-picker-note > span:not(.pny-picker-dot) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 
-.lu-picker-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--pk-off); }
-.lu-picker-dot.is-accent { background: var(--pk-accent); }
-.lu-picker-dot.is-ok { background: var(--pk-ok); }
-.lu-picker-dot.is-err { background: var(--pk-err); }
+.pny-picker-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--pk-off); }
+.pny-picker-dot.is-accent { background: var(--pk-accent); }
+.pny-picker-dot.is-ok { background: var(--pk-ok); }
+.pny-picker-dot.is-err { background: var(--pk-err); }
 
-.lu-picker-chips {
+.pny-picker-chips {
   flex: none;
   height: 30px;
   display: flex;
@@ -1268,8 +1268,8 @@ input:is(
   overflow-x: auto;
   scrollbar-width: none;
 }
-.lu-picker-chips::-webkit-scrollbar { display: none; }
-.lu-picker-chip {
+.pny-picker-chips::-webkit-scrollbar { display: none; }
+.pny-picker-chip {
   flex: none;
   height: 20px;
   padding: 0 5px;
@@ -1284,11 +1284,11 @@ input:is(
   white-space: nowrap;
   transition: background-color 120ms, color 120ms, border-color 120ms;
 }
-.lu-picker-chip:hover { color: var(--pk-t1); }
-.lu-picker-chip[aria-pressed='true'] { background: var(--pk-hover); color: var(--pk-t1); border-color: var(--pk-edge); }
-.lu-picker-chip i { font-style: normal; font-variant-numeric: tabular-nums; opacity: 0.7; }
+.pny-picker-chip:hover { color: var(--pk-t1); }
+.pny-picker-chip[aria-pressed='true'] { background: var(--pk-hover); color: var(--pk-t1); border-color: var(--pk-edge); }
+.pny-picker-chip i { font-style: normal; font-variant-numeric: tabular-nums; opacity: 0.7; }
 
-.lu-picker-cap {
+.pny-picker-cap {
   flex: none;
   height: 18px;
   display: flex;
@@ -1302,7 +1302,7 @@ input:is(
   opacity: 0.8;
 }
 
-.lu-picker-list {
+.pny-picker-list {
   /* Rows measure their place against the list (CloudModelPicker keeps the
      keyboard cursor in view by hand). */
   position: relative;
@@ -1314,10 +1314,10 @@ input:is(
   scrollbar-width: thin;
   scrollbar-color: var(--pk-edge) transparent;
 }
-.lu-picker-empty { padding: 18px 16px; font-size: var(--text-mono); color: var(--pk-t3); text-align: center; }
+.pny-picker-empty { padding: 18px 16px; font-size: var(--text-mono); color: var(--pk-t3); text-align: center; }
 
 /* Group head: one line of 22 px that sticks to the top while its rows scroll. */
-.lu-picker-head {
+.pny-picker-head {
   position: sticky;
   top: 0;
   z-index: 1;
@@ -1330,13 +1330,13 @@ input:is(
   font-size: var(--text-label);
   color: var(--pk-t3);
 }
-.lu-picker-head b { font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
-.lu-picker-head .n { margin-left: auto; font-variant-numeric: tabular-nums; opacity: 0.8; }
-div + div > .lu-picker-head { margin-top: 2px; }
+.pny-picker-head b { font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.pny-picker-head .n { margin-left: auto; font-variant-numeric: tabular-nums; opacity: 0.8; }
+div + div > .pny-picker-head { margin-top: 2px; }
 
 /* A local service in one line: state dot, a short sentence, a text button.
    Stands above the local model list, which keeps its own look. */
-.lu-picker-service {
+.pny-picker-service {
   flex: none;
   min-height: 24px;
   display: flex;
@@ -1347,11 +1347,11 @@ div + div > .lu-picker-head { margin-top: 2px; }
   font-size: var(--text-label);
   color: var(--pk-t2);
 }
-.lu-picker-service .st { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lu-picker-service.is-err .st { color: var(--pk-err); }
-.lu-picker-service .lu-picker-text-btn { border: 1px solid var(--pk-edge); color: var(--pk-t1); }
+.pny-picker-service .st { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pny-picker-service.is-err .st { color: var(--pk-err); }
+.pny-picker-service .pny-picker-text-btn { border: 1px solid var(--pk-edge); color: var(--pk-t1); }
 
-.lu-picker-row {
+.pny-picker-row {
   position: relative;
   display: flex;
   align-items: center;
@@ -1366,12 +1366,12 @@ div + div > .lu-picker-head { margin-top: 2px; }
   /* The sticky head above must not cover a row the keyboard scrolls to. */
   scroll-margin-top: 24px;
 }
-.lu-picker-row:hover,
-.lu-picker-row[data-cursor='true'] { background: var(--pk-hover); color: var(--pk-t1); }
+.pny-picker-row:hover,
+.pny-picker-row[data-cursor='true'] { background: var(--pk-hover); color: var(--pk-t1); }
 /* Selected: an option of either picker. */
-.lu-picker-row[aria-selected='true'] { color: var(--pk-t1); }
-.lu-picker-row[aria-selected='true'] .lu-picker-name { font-weight: 500; }
-.lu-picker-row[aria-selected='true']::before {
+.pny-picker-row[aria-selected='true'] { color: var(--pk-t1); }
+.pny-picker-row[aria-selected='true'] .pny-picker-name { font-weight: 500; }
+.pny-picker-row[aria-selected='true']::before {
   content: '';
   position: absolute;
   left: 3px;
@@ -1383,7 +1383,7 @@ div + div > .lu-picker-head { margin-top: 2px; }
 }
 /* The part of a row that picks the model. A button of its own, because the
    row also carries the rate control, and a button cannot hold another one. */
-.lu-picker-pick {
+.pny-picker-pick {
   flex: 1;
   min-width: 0;
   align-self: stretch;
@@ -1394,9 +1394,9 @@ div + div > .lu-picker-head { margin-top: 2px; }
   color: inherit;
   font-weight: inherit;
 }
-.lu-picker-row .lu-picker-pick:focus-visible { outline: 0; }
-.lu-picker-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lu-picker-name mark {
+.pny-picker-row .pny-picker-pick:focus-visible { outline: 0; }
+.pny-picker-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pny-picker-name mark {
   background: none;
   color: var(--pk-t1);
   font-weight: 600;
@@ -1406,7 +1406,7 @@ div + div > .lu-picker-head { margin-top: 2px; }
 }
 /* Name, marks and the quiet note as one part of the row: the note stands
    after the name where there is room and wraps under it where there is not. */
-.lu-picker-lead {
+.pny-picker-lead {
   flex: 0 1 auto;
   min-width: 0;
   display: flex;
@@ -1415,19 +1415,19 @@ div + div > .lu-picker-head { margin-top: 2px; }
   gap: 1px 6px;
   padding: 3px 0;
 }
-.lu-picker-lead .lu-picker-name { max-width: 100%; }
+.pny-picker-lead .pny-picker-name { max-width: 100%; }
 /* Plain muted text, no frame and no colour: it is a note, not a mark. */
-.lu-picker-quiet {
+.pny-picker-quiet {
   flex: none;
   font-size: var(--text-micro);
   line-height: 1.2;
   color: var(--pk-t3);
   white-space: nowrap;
 }
-.lu-picker-sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--pk-t3); }
-.lu-picker-fill { flex: 1; min-width: 0; }
+.pny-picker-sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--pk-t3); }
+.pny-picker-fill { flex: 1; min-width: 0; }
 
-.lu-picker-tag {
+.pny-picker-tag {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -1440,13 +1440,13 @@ div + div > .lu-picker-head { margin-top: 2px; }
   color: var(--pk-t3);
   white-space: nowrap;
 }
-.lu-picker-tag.is-accent { color: var(--pk-accent); }
-.lu-picker-tag.is-bright { color: var(--pk-t1); }
-.lu-picker-tag.is-quiet { opacity: 0.7; }
+.pny-picker-tag.is-accent { color: var(--pk-accent); }
+.pny-picker-tag.is-bright { color: var(--pk-t1); }
+.pny-picker-tag.is-quiet { opacity: 0.7; }
 /* The statement: the one tag that carries the accent as text, edge and tint.
    The measured mark next to it in the catalogue is the plain grey tag, so the
    colour alone tells the two apart. */
-.lu-picker-tag.is-statement {
+.pny-picker-tag.is-statement {
   color: var(--pk-accent);
   border-color: color-mix(in srgb, var(--pk-accent) 55%, transparent);
   background: color-mix(in srgb, var(--pk-accent) 9%, transparent);
@@ -1454,7 +1454,7 @@ div + div > .lu-picker-head { margin-top: 2px; }
 }
 /* On white the tint eats into the contrast of the word, so it is thinner
    there (measured in e2e/uncensored-mark.spec.ts: at least 4.5 to 1). */
-.light .lu-picker-tag.is-statement {
+.light .pny-picker-tag.is-statement {
   background: color-mix(in srgb, var(--pk-accent) 5%, transparent);
 }
 
@@ -1463,7 +1463,7 @@ div + div > .lu-picker-head { margin-top: 2px; }
    quiet tag so it is not overlooked next to a switch, and without a colour,
    because Beta is neither a warning nor an error (lib/hinweis.ts). It brings
    its own two greys, so it reads the same on a panel, a dialog and a sheet. */
-.lu-beta {
+.pny-beta {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -1481,11 +1481,11 @@ div + div > .lu-picker-head { margin-top: 2px; }
   vertical-align: middle;
   cursor: help;
 }
-.light .lu-beta { border-color: rgba(0, 0, 0, 0.36); color: #1f2937; }
+.light .pny-beta { border-color: rgba(0, 0, 0, 0.36); color: #1f2937; }
 
-.lu-picker-icons { flex: none; display: grid; grid-template-columns: 14px 14px; column-gap: 4px; color: var(--pk-t3); }
-.lu-picker-icons svg { display: block; opacity: 0.85; }
-.lu-picker-num {
+.pny-picker-icons { flex: none; display: grid; grid-template-columns: 14px 14px; column-gap: 4px; color: var(--pk-t3); }
+.pny-picker-icons svg { display: block; opacity: 0.85; }
+.pny-picker-num {
   flex: none;
   min-width: 38px;
   text-align: right;
@@ -1494,15 +1494,15 @@ div + div > .lu-picker-head { margin-top: 2px; }
   color: var(--pk-t3);
   white-space: nowrap;
 }
-.lu-picker-row:hover .lu-picker-num,
-.lu-picker-row[data-cursor='true'] .lu-picker-num,
-.lu-picker-row[aria-selected='true'] .lu-picker-num { color: var(--pk-t2); }
+.pny-picker-row:hover .pny-picker-num,
+.pny-picker-row[data-cursor='true'] .pny-picker-num,
+.pny-picker-row[aria-selected='true'] .pny-picker-num { color: var(--pk-t2); }
 
 /* The tiny question mark at the end of a row: what the model draws. */
 /* The slot keeps its width on a row without one, so the context column
    stays in line. */
-.lu-picker-rate-anchor { flex: none; width: 14px; height: 14px; display: inline-flex; }
-.lu-picker-rate-btn {
+.pny-picker-rate-anchor { flex: none; width: 14px; height: 14px; display: inline-flex; }
+.pny-picker-rate-btn {
   width: 14px;
   height: 14px;
   border-radius: 50%;
@@ -1514,11 +1514,11 @@ div + div > .lu-picker-head { margin-top: 2px; }
   line-height: 1;
   color: var(--pk-t3);
 }
-.lu-picker-rate-btn:hover,
-.lu-picker-rate-btn[aria-expanded='true'] { color: var(--pk-t1); border-color: var(--pk-t3); }
+.pny-picker-rate-btn:hover,
+.pny-picker-rate-btn[aria-expanded='true'] { color: var(--pk-t1); border-color: var(--pk-t3); }
 /* Lifted out to the body and placed by hooks/usePopoverPlatz, which sets the
    coordinates, the width and the height it may take. */
-.lu-picker-rate {
+.pny-picker-rate {
   position: fixed;
   z-index: 100;
   overflow-y: auto;
@@ -1534,12 +1534,12 @@ div + div > .lu-picker-head { margin-top: 2px; }
   white-space: normal;
   text-align: left;
 }
-.lu-picker-rate h4 { margin: 0 0 3px; font-size: var(--text-label); font-weight: 500; color: var(--pk-t3); }
-.lu-picker-rate dl { margin: 0; min-width: 146px; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; }
-.lu-picker-rate > span { display: block; max-width: 220px; }
-.lu-picker-rate dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; color: var(--pk-t1); }
+.pny-picker-rate h4 { margin: 0 0 3px; font-size: var(--text-label); font-weight: 500; color: var(--pk-t3); }
+.pny-picker-rate dl { margin: 0; min-width: 146px; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; }
+.pny-picker-rate > span { display: block; max-width: 220px; }
+.pny-picker-rate dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; color: var(--pk-t1); }
 
-.lu-picker-foot {
+.pny-picker-foot {
   flex: none;
   height: 26px;
   display: flex;
@@ -1551,9 +1551,9 @@ div + div > .lu-picker-head { margin-top: 2px; }
   color: var(--pk-t3);
   white-space: nowrap;
 }
-.lu-picker-foot > span:not(.lu-picker-keys) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.lu-picker-keys { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; }
-.lu-picker-keys kbd {
+.pny-picker-foot > span:not(.pny-picker-keys) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pny-picker-keys { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; }
+.pny-picker-keys kbd {
   font: inherit;
   font-size: 9px;
   min-width: 14px;
@@ -1625,7 +1625,7 @@ div + div > .lu-picker-head { margin-top: 2px; }
    dark-first whites/white-tints disappear on white. We remap them theme-
    conditionally so the 300+ component call-sites don't each need touching.
    Specificity: `.light .x` / `.dark .x` (0,2,0) beats the plain utility (0,1,0).
-   (The web scopes these to `.lu-app-scaled`; the desktop has no landing page,
+   (The web scopes these to `.pny-app-scaled`; the desktop has no landing page,
    so a plain theme-root scope is equivalent and simpler.)
    ───────────────────────────────────────────────────────────────────── */
 
@@ -1735,28 +1735,28 @@ div + div > .lu-picker-head { margin-top: 2px; }
    oder Video (`bg-black/55` auf der Kachel), die schwarze Lightbox. Die
    Rettung oben dreht dort `text-gray-100` und `text-white` auf Dunkelgrau,
    und das Symbol steht dunkel auf Schwarz (gemessen 1,06:1 bis 1,41:1).
-   `lu-on-dark` am Element oder an der dunklen Flaeche nimmt die Rettung
+   `pny-on-dark` am Element oder an der dunklen Flaeche nimmt die Rettung
    zurueck und setzt genau die Werte, die der Dunkelmodus dort zeigt. Der
    Dunkelmodus selbst bleibt unberuehrt, jede Regel haengt an `.light`. */
-.light .lu-on-dark.text-white, .light .lu-on-dark .text-white { color: #fff; }
-.light .lu-on-dark.text-gray-100, .light .lu-on-dark .text-gray-100 { color: var(--color-gray-100); }
-.light .lu-on-dark.text-gray-200, .light .lu-on-dark .text-gray-200 { color: var(--color-gray-200); }
-.light .lu-on-dark.text-gray-300, .light .lu-on-dark .text-gray-300 { color: var(--color-gray-300); }
-.light .lu-on-dark.text-gray-400, .light .lu-on-dark .text-gray-400 { color: var(--color-gray-400); }
-.light .lu-on-dark:is(.text-gray-500, .text-gray-600),
-.light .lu-on-dark :is(.text-gray-500, .text-gray-600) { color: rgb(156 163 175); }
-.light .lu-on-dark.hover\:text-white:hover, .light .lu-on-dark .hover\:text-white:hover { color: #fff; }
-.light .lu-on-dark.hover\:text-gray-100:hover, .light .lu-on-dark .hover\:text-gray-100:hover { color: var(--color-gray-100); }
-.light .lu-on-dark.hover\:text-gray-200:hover, .light .lu-on-dark .hover\:text-gray-200:hover { color: var(--color-gray-200); }
-.light .lu-on-dark.hover\:text-gray-300:hover, .light .lu-on-dark .hover\:text-gray-300:hover { color: var(--color-gray-300); }
-.light .lu-on-dark .hover\:text-gray-900:hover { color: var(--color-gray-100); }
-.light .lu-on-dark.bg-white\/10, .light .lu-on-dark .bg-white\/10 { background-color: rgb(255 255 255 / 0.10); }
-.light .lu-on-dark.hover\:bg-white\/20:hover, .light .lu-on-dark .hover\:bg-white\/20:hover { background-color: rgb(255 255 255 / 0.20); }
-.light .lu-on-dark .border-white\/\[0\.08\] { border-color: rgb(255 255 255 / 0.08); }
+.light .pny-on-dark.text-white, .light .pny-on-dark .text-white { color: #fff; }
+.light .pny-on-dark.text-gray-100, .light .pny-on-dark .text-gray-100 { color: var(--color-gray-100); }
+.light .pny-on-dark.text-gray-200, .light .pny-on-dark .text-gray-200 { color: var(--color-gray-200); }
+.light .pny-on-dark.text-gray-300, .light .pny-on-dark .text-gray-300 { color: var(--color-gray-300); }
+.light .pny-on-dark.text-gray-400, .light .pny-on-dark .text-gray-400 { color: var(--color-gray-400); }
+.light .pny-on-dark:is(.text-gray-500, .text-gray-600),
+.light .pny-on-dark :is(.text-gray-500, .text-gray-600) { color: rgb(156 163 175); }
+.light .pny-on-dark.hover\:text-white:hover, .light .pny-on-dark .hover\:text-white:hover { color: #fff; }
+.light .pny-on-dark.hover\:text-gray-100:hover, .light .pny-on-dark .hover\:text-gray-100:hover { color: var(--color-gray-100); }
+.light .pny-on-dark.hover\:text-gray-200:hover, .light .pny-on-dark .hover\:text-gray-200:hover { color: var(--color-gray-200); }
+.light .pny-on-dark.hover\:text-gray-300:hover, .light .pny-on-dark .hover\:text-gray-300:hover { color: var(--color-gray-300); }
+.light .pny-on-dark .hover\:text-gray-900:hover { color: var(--color-gray-100); }
+.light .pny-on-dark.bg-white\/10, .light .pny-on-dark .bg-white\/10 { background-color: rgb(255 255 255 / 0.10); }
+.light .pny-on-dark.hover\:bg-white\/20:hover, .light .pny-on-dark .hover\:bg-white\/20:hover { background-color: rgb(255 255 255 / 0.20); }
+.light .pny-on-dark .border-white\/\[0\.08\] { border-color: rgb(255 255 255 / 0.08); }
 
 /* ─────────────────────────────────────────────────────────────────────
    Create typography + surface helpers — the classes the Create components
-   apply instead of `text-[Npx]`. Ported from lu-labs globals.css. Without
+   apply instead of `text-[Npx]`. Ported from pny-labs globals.css. Without
    these every Create label/button/prompt rendered at the raw root size and
    the control-height vars above were undefined. See the token block near the
    top of this file for the full rationale.
@@ -1862,7 +1862,7 @@ div + div > .lu-picker-head { margin-top: 2px; }
                                     } oben). Der Tausch waere nicht
                                     } folgenlos, sondern still.
      text-[0.78rem] 12,48px    5x   } die Fliesstextgroesse der Antwort
-                                    } (MessageBubble, `.lu-caret` rechnet
+                                    } (MessageBubble, `.pny-caret` rechnet
                                     } mit ihr) plus zwei Ueberschriften
                                     } mit `font-semibold`.
 
@@ -1876,7 +1876,7 @@ div + div > .lu-picker-head { margin-top: 2px; }
    ───────────────────────────────────────────────────────────────────── */
 .t-micro   { font-size: var(--text-micro); }
 
-/* `.lu-focus-ring` stand hier und ist ersatzlos gestrichen (Audit §5:
+/* `.pny-focus-ring` stand hier und ist ersatzlos gestrichen (Audit §5:
    „9 redundante Nutzungen"). Sie war die Kopie der globalen Regel fuer
    Controls, die keine `<button>`/`<a>` sind — seit der Fokusring oben an
    `:focus-visible` haengt statt an einer Elementliste, deckt er genau diese
@@ -1885,9 +1885,9 @@ div + div > .lu-picker-head { margin-top: 2px; }
    als der globale schon 2px gehabt haette. */
 
 /* ──────────────────────────────────────────────────────────────────
-   .lu-control — DAS neutrale Control-Rezept der Composer-Leiste.
+   .pny-control — DAS neutrale Control-Rezept der Composer-Leiste.
 
-   Zusammen mit `.lu-primary` weiter unten sind das die ZWEI Formsprachen,
+   Zusammen mit `.pny-primary` weiter unten sind das die ZWEI Formsprachen,
    die die Prompt-Zeile noch kennt. Vorher waren es neun, nebeneinander,
    auf 40 Pixel Hoehe (Audit Welle 2, „Composer-Grammatik"; die Zaehlung
    steht in src/components/chat/__tests__/composer-grammar.test.ts):
@@ -1911,7 +1911,7 @@ div + div > .lu-picker-head { margin-top: 2px; }
    Der Rand ist IMMER da, nur im Ruhezustand durchsichtig. Vorher kam er
    erst beim Aktivieren dazu und die Leiste wuchs beim Umschalten um 2px.
 
-   Warum Stop NEUTRAL bleibt und nicht `.lu-primary` traegt: Stop ist der
+   Warum Stop NEUTRAL bleibt und nicht `.pny-primary` traegt: Stop ist der
    Normalabschluss eines Streams und die haeufigste Aktion, waehrend eine
    Antwort laeuft — kein destruktiver Bestaetigungsknopf. Es trug
    `bg-red-500/15 text-red-400`, und bei 94 `text-red-400`-Fundstellen
@@ -1931,7 +1931,7 @@ div + div > .lu-picker-head { margin-top: 2px; }
    prueft, dass genau sie hier stehen — der Kommentar kann also nicht
    veralten, ohne rot zu werden.
    ───────────────────────────────────────────────────────────────── */
-.lu-control {
+.pny-control {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1965,23 +1965,23 @@ div + div > .lu-picker-head { margin-top: 2px; }
     color var(--motion-fast) var(--motion-ease),
     scale var(--motion-fast) var(--motion-ease);
 }
-/* Ueberall dort, wo die neutrale HAUT gesetzt wird, steht `:not(.lu-primary)`.
-   Grund: Send traegt beide Klassen (`.lu-control .lu-control--icon
-   .lu-primary`) — Geometrie vom neutralen, Farbe vom betonten Rezept. Beide
+/* Ueberall dort, wo die neutrale HAUT gesetzt wird, steht `:not(.pny-primary)`.
+   Grund: Send traegt beide Klassen (`.pny-control .pny-control--icon
+   .pny-primary`) — Geometrie vom neutralen, Farbe vom betonten Rezept. Beide
    sind ungeschichtet, also entscheidet erst die Spezifitaet und dann die
-   Reihenfolge. `.light .lu-control:hover:not(:disabled)` ist 0,4,0 und
-   schlaegt `.lu-primary:hover:not(:disabled)` mit 0,3,0 — im Hellmodus
+   Reihenfolge. `.light .pny-control:hover:not(:disabled)` ist 0,4,0 und
+   schlaegt `.pny-primary:hover:not(:disabled)` mit 0,3,0 — im Hellmodus
    waere der Senden-Knopf beim Ueberfahren grau geworden. Die Ausnahme steht
    deshalb an der Regel, nicht als Gegengewicht mit noch mehr Spezifitaet.
    Geometrie (Hoehe, Radius, Polsterung, Rand-PLATZ) gilt weiterhin fuer
    beide — sie ist ja gerade der gemeinsame Teil. */
-.light .lu-control:not(.lu-primary) { color: rgb(75 85 99); }
+.light .pny-control:not(.pny-primary) { color: rgb(75 85 99); }
 
 /* Die quadratische Variante fuer nackte Icons. Gleiche Hoehe, gleicher
    Radius, gleiche Zustaende — nur ohne waagerechtes Padding, damit das
    Icon mittig sitzt. Das ist keine zweite Formsprache, sondern dieselbe
    ohne Beschriftung. */
-.lu-control--icon {
+.pny-control--icon {
   width: var(--control-h-sm);
   padding: 0;
 }
@@ -1992,14 +1992,14 @@ div + div > .lu-picker-head { margin-top: 2px; }
    without an edge reads as a label, and that was the Model Manager's
    complaint on 08.10.2026: nobody could tell what was there to be pressed.
    The edge is the one the pressed state draws anyway, so no new value. */
-.lu-control--outline { border-color: rgba(255, 255, 255, 0.14); }
-.light .lu-control--outline { border-color: rgba(0, 0, 0, 0.14); }
+.pny-control--outline { border-color: rgba(255, 255, 255, 0.14); }
+.light .pny-control--outline { border-color: rgba(0, 0, 0, 0.14); }
 
 /* The light switch of the Voice surface: a wall rocker that stands in the
    "on" position for as long as the voice engine is in memory. Same height,
    radius and timing as the controls next to it. The rocker is the picture,
    the number next to it says how much memory a click gives back. */
-.lu-light-switch {
+.pny-light-switch {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2013,11 +2013,11 @@ div + div > .lu-picker-head { margin-top: 2px; }
     background-color var(--motion-fast) var(--motion-ease),
     border-color var(--motion-fast) var(--motion-ease);
 }
-.light .lu-light-switch { border-color: rgb(0 0 0 / 0.14); }
-.lu-light-switch:hover:not(:disabled) { background-color: rgb(255 255 255 / 0.06); }
-.light .lu-light-switch:hover:not(:disabled) { background-color: rgb(0 0 0 / 0.05); }
-.lu-light-switch:disabled { opacity: 0.6; cursor: default; }
-.lu-light-switch__rocker {
+.light .pny-light-switch { border-color: rgb(0 0 0 / 0.14); }
+.pny-light-switch:hover:not(:disabled) { background-color: rgb(255 255 255 / 0.06); }
+.light .pny-light-switch:hover:not(:disabled) { background-color: rgb(0 0 0 / 0.05); }
+.pny-light-switch:disabled { opacity: 0.6; cursor: default; }
+.pny-light-switch__rocker {
   position: relative;
   width: 10px;
   height: 16px;
@@ -2025,12 +2025,12 @@ div + div > .lu-picker-head { margin-top: 2px; }
   border: 1px solid rgb(255 255 255 / 0.28);
   background-color: rgb(255 255 255 / 0.06);
 }
-.light .lu-light-switch__rocker {
+.light .pny-light-switch__rocker {
   border-color: rgb(0 0 0 / 0.3);
   background-color: rgb(0 0 0 / 0.04);
 }
 /* The pressed half of the rocker: up means on. */
-.lu-light-switch__rocker::after {
+.pny-light-switch__rocker::after {
   content: '';
   position: absolute;
   left: 1px;
@@ -2038,10 +2038,10 @@ div + div > .lu-picker-head { margin-top: 2px; }
   top: 1px;
   height: 6px;
   border-radius: 2px;
-  background-color: var(--color-lu-accent);
+  background-color: var(--color-pny-accent);
   transition: top var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease);
 }
-.lu-light-switch:disabled .lu-light-switch__rocker::after {
+.pny-light-switch:disabled .pny-light-switch__rocker::after {
   top: 7px;
   background-color: rgb(156 163 175);
 }
@@ -2055,7 +2055,7 @@ div + div > .lu-picker-head { margin-top: 2px; }
    recording", und der Platzhalter im Eingabefeld schreibt „Recording..."
    aus. Trotzdem ist Aufnahme ein Zustand, den man auf einen Blick sehen
    koennen muss — deshalb die VOLLE Akzentkante und nicht der halb
-   durchsichtige --color-lu-accent-ring, der hier auf 2.78:1 (dunkel) und
+   durchsichtige --color-pny-accent-ring, der hier auf 2.78:1 (dunkel) und
    1.60:1 (hell) gekommen waere. Die Aufteilung ist die des
    Primaer-Rezepts weiter unten: Akzent im Dunkelmodus, --accent-edge im
    Hellmodus, wo die Flaeche selbst zu hell steht.
@@ -2072,25 +2072,25 @@ div + div > .lu-picker-head { margin-top: 2px; }
    Takt 1200 ms = --motion-slow x 4, genau die Dauer, die vorher als
    framer-motion-Literal im Knopf stand; jetzt CSS, damit
    „Bewegung reduzieren" ihn ueberhaupt erreichen kann. */
-@keyframes lu-control-pulse {
+@keyframes pny-control-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.3; transform: scale(1.12); }
 }
-.lu-control__pulse {
+.pny-control__pulse {
   position: absolute;
   inset: 0;
-  border: 1px solid var(--color-lu-accent);
+  border: 1px solid var(--color-pny-accent);
   border-radius: inherit;
   pointer-events: none;
-  animation: lu-control-pulse calc(var(--motion-slow) * 4) var(--motion-ease) infinite;
+  animation: pny-control-pulse calc(var(--motion-slow) * 4) var(--motion-ease) infinite;
 }
-.light .lu-control__pulse { border-color: var(--color-lu-accent-edge); }
+.light .pny-control__pulse { border-color: var(--color-pny-accent-edge); }
 
-.lu-control:not(.lu-primary):hover:not(:disabled) {
+.pny-control:not(.pny-primary):hover:not(:disabled) {
   background-color: rgba(255, 255, 255, 0.07);
   color: rgb(243 244 246);
 }
-.light .lu-control:not(.lu-primary):hover:not(:disabled) {
+.light .pny-control:not(.pny-primary):hover:not(:disabled) {
   background-color: rgba(0, 0, 0, 0.05);
   color: rgb(17 24 39);
 }
@@ -2099,16 +2099,16 @@ div + div > .lu-picker-head { margin-top: 2px; }
    ist die Textfarbe (6.57:1 → 15.34:1 im Dunkelmodus), nicht der Rand:
    ein 1px-Rand bei 14% Deckung erfuellt 1.4.11 fuer sich genommen nicht
    und ist deshalb bewusst nur die Zugabe, nie das einzige Signal. */
-.lu-control:not(.lu-primary)[aria-pressed='true'],
-.lu-control:not(.lu-primary)[aria-expanded='true'],
-.lu-control:not(.lu-primary)[data-active='true'] {
+.pny-control:not(.pny-primary)[aria-pressed='true'],
+.pny-control:not(.pny-primary)[aria-expanded='true'],
+.pny-control:not(.pny-primary)[data-active='true'] {
   background-color: rgba(255, 255, 255, 0.07);
   border-color: rgba(255, 255, 255, 0.14);
   color: rgb(243 244 246);
 }
-.light .lu-control:not(.lu-primary)[aria-pressed='true'],
-.light .lu-control:not(.lu-primary)[aria-expanded='true'],
-.light .lu-control:not(.lu-primary)[data-active='true'] {
+.light .pny-control:not(.pny-primary)[aria-pressed='true'],
+.light .pny-control:not(.pny-primary)[aria-expanded='true'],
+.light .pny-control:not(.pny-primary)[data-active='true'] {
   background-color: rgba(0, 0, 0, 0.05);
   border-color: rgba(0, 0, 0, 0.14);
   color: rgb(17 24 39);
@@ -2116,12 +2116,12 @@ div + div > .lu-picker-head { margin-top: 2px; }
 
 /* Beschaeftigt — der Modellwaehler waehrend ein Modell laedt. Akzentkante
    statt eines eigenen blauen Rezepts mit Leuchtschatten. */
-.lu-control:not(.lu-primary)[aria-busy='true'] {
-  border-color: var(--color-lu-accent-ring);
+.pny-control:not(.pny-primary)[aria-busy='true'] {
+  border-color: var(--color-pny-accent-ring);
 }
 
 /* Der eigene Fokusring dieses Rezepts ist gestrichen. Er trug
-   `--color-lu-accent-ring`, also den halbdurchsichtigen Akzent bei 55 %,
+   `--color-pny-accent-ring`, also den halbdurchsichtigen Akzent bei 55 %,
    und der kommt ueber der Composer-Leiste auf 2.78:1 (dunkel) und 1.60:1
    (hell) — beides unter den 3:1 aus WCAG 1.4.11. Dieselbe Rechnung, aus der
    weiter oben der Aufnahme-Puls die VOLLE Kante bekommen hat, gilt hier:
@@ -2130,13 +2130,13 @@ div + div > .lu-picker-head { margin-top: 2px; }
 
 /* Deaktiviert heisst gedimmt, nicht defekt: Paperclip und Mikrofon standen
    auf `opacity-20` und lasen sich als kaputt (Audit §4, Chat streamend). */
-.lu-control:disabled {
+.pny-control:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
 
 /* ──────────────────────────────────────────────────────────────────
-   .lu-primary — DAS Primaer-Rezept. Genau einmal definiert, benutzt von
+   .pny-primary — DAS Primaer-Rezept. Genau einmal definiert, benutzt von
    allen drei Primaeraktionen der App:
      • create/ui/Button.tsx      (Variante `primary`, u.a. Generate)
      • auth/AccountPanel.tsx     (Sign in / Create account)
@@ -2153,41 +2153,41 @@ div + div > .lu-picker-head { margin-top: 2px; }
    nicht auf der Akzentflaeche — dunkel im Hellmodus, weiss im Dunkelmodus.
    Das ist die EINE dokumentierte Ausnahme vom Hausring: der Akzentring auf
    der Akzentflaeche kaeme auf 1.00:1. Die Ausnahme wird nicht durch mehr
-   Spezifitaet erkaempft, sondern steht als `:not(.lu-primary)` an der
+   Spezifitaet erkaempft, sondern steht als `:not(.pny-primary)` an der
    Hausregel selbst (siehe dort) — sonst haette der Hellmodus-Zweig mit
    0,3,0 diese Regel mit 0,2,0 still geschlagen.
    Gemessen: #111827 auf Weiss = 17.74:1, Weiss auf #1e1e1e = 16.67:1.
    ───────────────────────────────────────────────────────────────── */
-.lu-primary {
-  background-color: var(--color-lu-accent);
-  color: var(--color-lu-on-accent);
-  border: 1px solid var(--color-lu-accent);
+.pny-primary {
+  background-color: var(--color-pny-accent);
+  color: var(--color-pny-on-accent);
+  border: 1px solid var(--color-pny-accent);
   font-weight: 500;
 }
-.light .lu-primary { border-color: var(--color-lu-accent-edge); }
+.light .pny-primary { border-color: var(--color-pny-accent-edge); }
 
-.lu-primary:hover:not(:disabled) {
-  background-color: var(--color-lu-accent-hover);
-  border-color: var(--color-lu-accent-hover);
+.pny-primary:hover:not(:disabled) {
+  background-color: var(--color-pny-accent-hover);
+  border-color: var(--color-pny-accent-hover);
 }
 
-.lu-primary:focus-visible {
-  outline: 2px solid var(--color-lu-on-accent);
+.pny-primary:focus-visible {
+  outline: 2px solid var(--color-pny-on-accent);
   outline-offset: 2px;
 }
-.dark .lu-primary:focus-visible { outline-color: white; }
+.dark .pny-primary:focus-visible { outline-color: white; }
 
-.lu-primary:disabled {
+.pny-primary:disabled {
   filter: grayscale(1);
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 /* ──────────────────────────────────────────────────────────────────
-   .lu-tonal: the action of a card in a grid.
+   .pny-tonal: the action of a card in a grid.
 
-   Between the two recipes above there was nothing. `.lu-primary` is the one
-   filled accent of a screen (Send, Generate, Sign in), `.lu-control` is
+   Between the two recipes above there was nothing. `.pny-primary` is the one
+   filled accent of a screen (Send, Generate, Sign in), `.pny-control` is
    neutral. A catalogue shows the same action once per card, up to 53 times
    on one screen. Filled, that is a wall of violet, which is why the tiles of
    the Model Manager kept their Get neutral until now. Neutral, it is what
@@ -2196,7 +2196,7 @@ div + div > .lu-picker-head { margin-top: 2px; }
    So the card action is tinted and not filled: the accent at 12 % as its
    surface, the accent as its word, an edge of the same hue. It leads the eye
    to the one thing a card is for and stays quiet in a grid of them.
-   `.lu-primary` keeps its place as the action of a surface that has exactly
+   `.pny-primary` keeps its place as the action of a surface that has exactly
    one: the engine setup, an empty state.
 
    Geometry is the neutral recipe's own (height, radius, type size), so a Get
@@ -2204,17 +2204,17 @@ div + div > .lu-picker-head { margin-top: 2px; }
 
    Contrast of the word on its own fill, computed in
    models/__tests__/the-accent-leads-to-the-action.test.ts. The fill is 12 %
-   and not the 14 % of `--color-lu-accent-soft`: at 14 % the word drops to
+   and not the 14 % of `--color-pny-accent-soft`: at 14 % the word drops to
    4.48:1 the moment the tile under it is hovered and lightens.
      dark   accent on the fill over a tile    4.84:1   tile hovered 4.64:1
             hover, 20 % and the lifted accent 4.81:1
      light  ink on the fill over a tile       5.56:1   tile hovered 5.28:1
             hover, 20 %                       4.98:1
    Focus is the ring of the house, which lies on the tile and not on the
-   fill. Disabled loses its colour like `.lu-primary` does: a Get that waits
+   fill. Disabled loses its colour like `.pny-primary` does: a Get that waits
    for another download must not look like the one that can be pressed.
    ───────────────────────────────────────────────────────────────── */
-.lu-tonal {
+.pny-tonal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2222,10 +2222,10 @@ div + div > .lu-picker-head { margin-top: 2px; }
   flex: 0 0 auto;
   height: var(--control-h-sm);
   padding: 0 10px;
-  border: 1px solid color-mix(in srgb, var(--color-lu-accent) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-pny-accent) 30%, transparent);
   border-radius: var(--radius-control);
-  background-color: color-mix(in srgb, var(--color-lu-accent) 12%, transparent);
-  color: var(--color-lu-accent);
+  background-color: color-mix(in srgb, var(--color-pny-accent) 12%, transparent);
+  color: var(--color-pny-accent);
   font-size: 0.6rem;
   font-weight: 600;
   line-height: 1;
@@ -2236,27 +2236,27 @@ div + div > .lu-picker-head { margin-top: 2px; }
     color var(--motion-fast) var(--motion-ease),
     scale var(--motion-fast) var(--motion-ease);
 }
-.light .lu-tonal {
-  border-color: color-mix(in srgb, var(--color-lu-accent-ink) 30%, transparent);
-  color: var(--color-lu-accent-ink);
+.light .pny-tonal {
+  border-color: color-mix(in srgb, var(--color-pny-accent-ink) 30%, transparent);
+  color: var(--color-pny-accent-ink);
 }
-.lu-tonal:hover:not(:disabled) {
-  border-color: var(--color-lu-accent-ring);
-  background-color: color-mix(in srgb, var(--color-lu-accent) 20%, transparent);
-  color: var(--color-lu-accent-hover);
+.pny-tonal:hover:not(:disabled) {
+  border-color: var(--color-pny-accent-ring);
+  background-color: color-mix(in srgb, var(--color-pny-accent) 20%, transparent);
+  color: var(--color-pny-accent-hover);
 }
-.light .lu-tonal:hover:not(:disabled) {
-  border-color: var(--color-lu-accent-ink);
-  color: var(--color-lu-accent-ink);
+.light .pny-tonal:hover:not(:disabled) {
+  border-color: var(--color-pny-accent-ink);
+  color: var(--color-pny-accent-ink);
 }
-.lu-tonal:disabled {
+.pny-tonal:disabled {
   filter: grayscale(1);
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 /* ──────────────────────────────────────────────────────────────────
-   .lu-tile: the card of a catalogue grid.
+   .pny-tile: the card of a catalogue grid.
 
    The chat tile, the bundle tile, the Mac media tile, the installed row and
    the loading skeleton each spelled the same surface by hand, five chains
@@ -2274,7 +2274,7 @@ div + div > .lu-picker-head { margin-top: 2px; }
    Padding stays with the caller: a tile and a list row share the surface,
    not the measure.
    ───────────────────────────────────────────────────────────────── */
-.lu-tile {
+.pny-tile {
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: var(--radius-xl);
   background-color: rgba(255, 255, 255, 0.03);
@@ -2282,34 +2282,34 @@ div + div > .lu-picker-head { margin-top: 2px; }
     background-color var(--motion-fast) var(--motion-ease),
     border-color var(--motion-fast) var(--motion-ease);
 }
-.lu-tile:hover {
+.pny-tile:hover {
   border-color: rgba(255, 255, 255, 0.14);
   background-color: rgba(255, 255, 255, 0.045);
 }
-.lu-tile--lead { border-color: rgba(255, 255, 255, 0.14); }
-.light .lu-tile {
+.pny-tile--lead { border-color: rgba(255, 255, 255, 0.14); }
+.light .pny-tile {
   border-color: rgba(0, 0, 0, 0.09);
   background-color: rgb(249 250 251);
 }
-.light .lu-tile:hover {
+.light .pny-tile:hover {
   border-color: rgba(0, 0, 0, 0.16);
   background-color: rgb(243 244 246);
 }
-.light .lu-tile--lead { border-color: rgba(0, 0, 0, 0.16); }
-.lu-tile--active,
-.lu-tile--active:hover {
-  border-color: var(--color-lu-accent-ring);
-  background-color: var(--color-lu-accent-soft);
+.light .pny-tile--lead { border-color: rgba(0, 0, 0, 0.16); }
+.pny-tile--active,
+.pny-tile--active:hover {
+  border-color: var(--color-pny-accent-ring);
+  background-color: var(--color-pny-accent-soft);
 }
-.light .lu-tile--active,
-.light .lu-tile--active:hover {
-  border-color: var(--color-lu-accent-edge);
-  background-color: var(--color-lu-accent-soft);
+.light .pny-tile--active,
+.light .pny-tile--active:hover {
+  border-color: var(--color-pny-accent-edge);
+  background-color: var(--color-pny-accent-soft);
 }
 
 /* Checkerboard backing so transparent (background-removed) PNGs don't read
    as solid black in the Stage / gallery. */
-.lu-checker {
+.pny-checker {
   background-image:
     linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%),
     linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%),
@@ -2323,29 +2323,29 @@ div + div > .lu-picker-head { margin-top: 2px; }
    soft violet sweep and trailing dots, so a live call reads as "working"
    without a chip per step. Text shimmer needs background-clip, so light and
    dark pick their own base grey. */
-@keyframes lu-tool-shimmer {
+@keyframes pny-tool-shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
-.lu-tool-shimmer {
+.pny-tool-shimmer {
   background: linear-gradient(90deg, #4b5563 30%, #a78bfa 50%, #4b5563 70%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: lu-tool-shimmer 1.6s linear infinite;
+  animation: pny-tool-shimmer 1.6s linear infinite;
 }
-.dark .lu-tool-shimmer {
+.dark .pny-tool-shimmer {
   background-image: linear-gradient(90deg, #9ca3af 30%, #c4b5fd 50%, #9ca3af 70%);
 }
-@keyframes lu-band-dot {
+@keyframes pny-band-dot {
   0%, 80%, 100% { opacity: 0.25; }
   40% { opacity: 1; }
 }
-.lu-band-dot { animation: lu-band-dot 1.2s ease-in-out infinite; }
+.pny-band-dot { animation: pny-band-dot 1.2s ease-in-out infinite; }
 
 /* ──────────────────────────────────────────────────────────────────
-   .lu-caret — der Herzschlag des Streams (Audit Welle 3, §4 Befund 7:
+   .pny-caret — der Herzschlag des Streams (Audit Welle 3, §4 Befund 7:
    „Streaming ist kein eigener Zustand ... Das ist der eine Moment, fuer
    den diese App existiert. Er hat keine Choreografie.").
 
@@ -2386,11 +2386,11 @@ div + div > .lu-picker-head { margin-top: 2px; }
    laufendem Text liest es sich als Stroboskop. 1,67 Hz sagt dasselbe
    („hier kommt noch etwas") und flimmert nicht.
    ────────────────────────────────────────────────────────────────── */
-@keyframes lu-caret-blink {
+@keyframes pny-caret-blink {
   0%, 49.99% { opacity: 1; }
   50%, 100% { opacity: 0; }
 }
-.lu-caret .markdown-content > :last-child::after {
+.pny-caret .markdown-content > :last-child::after {
   content: '';
   display: inline-block;
   width: 2px;
@@ -2399,7 +2399,7 @@ div + div > .lu-picker-head { margin-top: 2px; }
   vertical-align: -0.15em;
   border-radius: 1px;
   background-color: currentColor;
-  animation: lu-caret-blink calc(var(--motion-slow) * 2) linear infinite;
+  animation: pny-caret-blink calc(var(--motion-slow) * 2) linear infinite;
 }
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -2461,14 +2461,14 @@ div + div > .lu-picker-head { margin-top: 2px; }
      Animations-NAME weg; `opacity: 1` aus der Basisregel bleibt, der
      Balken ist also sichtbar und ruhig. Deshalb kein !important: die
      Regel oben setzt Dauer, Zaehler und Kurve, nie den Namen. */
-  .lu-caret .markdown-content > :last-child::after,
-  .lu-control__pulse {
+  .pny-caret .markdown-content > :last-child::after,
+  .pny-control__pulse {
     animation-name: none;
   }
 }
 
 /* ─────────────────────────────────────────────────────────────────────
-   `.lu-field-dark`: ein Feld, das in einer SCHWARZEN Mulde liegt.
+   `.pny-field-dark`: ein Feld, das in einer SCHWARZEN Mulde liegt.
 
    Der Eigner am 21.09.2026 zur Preset-Werkstatt: das Feld "Resolution"
    stand als natives `<select>` im Browser-Look darin, also mit hellem
@@ -2483,11 +2483,11 @@ div + div > .lu-picker-head { margin-top: 2px; }
    werden muss. Der Pfeil ist derselbe Winkel wie der `ChevronDown` von
    lucide daneben, in `text-gray-400` (#9ca3af, 6,42:1 auf der Mulde).
    ───────────────────────────────────────────────────────────────────── */
-.lu-field-dark {
+.pny-field-dark {
   background-color: rgba(0, 0, 0, 0.25);
   border-color: rgba(255, 255, 255, 0.08);
 }
-select.lu-field-dark {
+select.pny-field-dark {
   -webkit-appearance: none;
   appearance: none;
   padding-right: 1.75rem;
@@ -2496,11 +2496,11 @@ select.lu-field-dark {
   background-position: right 0.55rem center;
   background-size: 13px 13px;
 }
-select.lu-field-dark option {
-  background-color: var(--color-lu-base);
+select.pny-field-dark option {
+  background-color: var(--color-pny-base);
 }
 
-/* Computer control has LU's window while it works on the screen: the small
+/* Computer control has PNY's window while it works on the screen: the small
    panel in the corner of the display, or the paused view
    (components/computer/ComputerSurface). The page under it stays mounted and
    is not shown. On Windows the window is see-through, so nothing of the page
@@ -2517,42 +2517,42 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
    shadow that reaches outside would be cut off at the edge of the window:
    the panel is drawn by its surface and its hairline alone. An opaque
    window (macOS) has square corners, and the panel fills it to the edge. */
-.lu-computer-panel {
+.pny-computer-panel {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
   transition: border-color var(--motion-slow) var(--motion-ease);
 }
-.light .lu-computer-panel {
+.light .pny-computer-panel {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
-.lu-computer-panel--flush {
+.pny-computer-panel--flush {
   border: 0;
 }
-.lu-computer-head {
+.pny-computer-head {
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
-/* Pause and Stop stand next to the line that says what LU does: small
+/* Pause and Stop stand next to the line that says what PNY does: small
    enough to leave that line its room, the same height as each other. */
-.lu-computer-head > .lu-dialog-btn {
+.pny-computer-head > .pny-dialog-btn {
   min-height: 20px;
   padding: 0 7px;
   font-size: 11px;
   line-height: 16px;
   border-radius: 6px;
 }
-/* What LU does right now: small, one line, level with the middle of the logo. */
-.lu-computer-word {
+/* What PNY does right now: small, one line, level with the middle of the logo. */
+.pny-computer-word {
   font-size: 12px;
   line-height: 20px;
   font-weight: 500;
 }
-.light .lu-computer-head {
+.light .pny-computer-head {
   border-bottom-color: rgba(0, 0, 0, 0.07);
 }
 
 /* The grip: a short bar in the padding at the top edge of the panel. It
    takes no room of its own, so nothing in the panel moves for it, and it
    stays quiet until the pointer is on it. */
-.lu-computer-grip {
+.pny-computer-grip {
   position: absolute;
   top: 0;
   left: 50%;
@@ -2566,10 +2566,10 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
   cursor: grab;
   touch-action: none;
 }
-.lu-computer-grip:active {
+.pny-computer-grip:active {
   cursor: grabbing;
 }
-.lu-computer-grip::before {
+.pny-computer-grip::before {
   content: '';
   position: absolute;
   top: 4px;
@@ -2580,56 +2580,56 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
   background: rgba(255, 255, 255, 0.16);
   transition: background-color var(--motion-base) var(--motion-ease);
 }
-.lu-computer-grip:hover::before,
-.lu-computer-grip:focus-visible::before {
+.pny-computer-grip:hover::before,
+.pny-computer-grip:focus-visible::before {
   background: rgba(255, 255, 255, 0.5);
 }
-.light .lu-computer-grip::before {
+.light .pny-computer-grip::before {
   background: rgba(0, 0, 0, 0.14);
 }
-.light .lu-computer-grip:hover::before,
-.light .lu-computer-grip:focus-visible::before {
+.light .pny-computer-grip:hover::before,
+.light .pny-computer-grip:focus-visible::before {
   background: rgba(0, 0, 0, 0.45);
 }
-.lu-computer-grip:focus-visible {
+.pny-computer-grip:focus-visible {
   outline: none;
 }
 /* On a page that is larger than the window (a browser), the panel changes
    corners the way the window does in the app: one slide that comes to rest. */
-.lu-computer-surface--placed {
+.pny-computer-surface--placed {
   transition: left 240ms cubic-bezier(0.22, 1, 0.36, 1), top 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* LU waits for the user: a question is open, or the session is paused.
+/* PNY waits for the user: a question is open, or the session is paused.
    Nothing runs until the user answers, so the panel says so in the one
    accent: its edge takes the colour and breathes slowly, and the line in
    the head takes it too. #b1a6ff on the panel is 9.5:1, #7c3aed on white
    5.7:1. */
-.lu-computer-surface[data-waiting] .lu-computer-panel {
-  border-color: var(--color-lu-accent);
-  animation: lu-computer-wait 2.4s ease-in-out infinite;
+.pny-computer-surface[data-waiting] .pny-computer-panel {
+  border-color: var(--color-pny-accent);
+  animation: pny-computer-wait 2.4s ease-in-out infinite;
 }
-.lu-computer-surface[data-waiting] .lu-computer-word {
-  color: var(--color-lu-accent-hover);
+.pny-computer-surface[data-waiting] .pny-computer-word {
+  color: var(--color-pny-accent-hover);
 }
-.light .lu-computer-surface[data-waiting] .lu-computer-word {
-  color: var(--color-lu-cloud);
+.light .pny-computer-surface[data-waiting] .pny-computer-word {
+  color: var(--color-pny-cloud);
 }
-@keyframes lu-computer-wait {
+@keyframes pny-computer-wait {
   0%,
   100% {
     box-shadow: inset 0 0 0 1px transparent;
   }
   50% {
-    box-shadow: inset 0 0 0 1px var(--color-lu-accent), inset 0 0 18px var(--color-lu-accent-soft);
+    box-shadow: inset 0 0 0 1px var(--color-pny-accent), inset 0 0 18px var(--color-pny-accent-soft);
   }
 }
 
 /* What changes inside the panel fades in. The panel itself keeps its size. */
-.lu-computer-enter {
-  animation: lu-computer-enter var(--motion-slow) var(--motion-ease) both;
+.pny-computer-enter {
+  animation: pny-computer-enter var(--motion-slow) var(--motion-ease) both;
 }
-@keyframes lu-computer-enter {
+@keyframes pny-computer-enter {
   from {
     opacity: 0;
     transform: translateY(4px);
@@ -2639,26 +2639,26 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
 /* A question of computer control (components/computer/ComputerQuestion).
    In the panel it is the lower part of the panel, under a hairline. Above
    an input field it is a sheet of its own. */
-.lu-computer-question {
+.pny-computer-question {
   padding: 12px 14px;
 }
-.lu-computer-question--panel {
+.pny-computer-question--panel {
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   background: rgba(0, 0, 0, 0.22);
-  animation: lu-computer-enter var(--motion-slow) var(--motion-ease) both;
+  animation: pny-computer-enter var(--motion-slow) var(--motion-ease) both;
 }
-.light .lu-computer-question--panel {
+.light .pny-computer-question--panel {
   border-top-color: rgba(0, 0, 0, 0.07);
   background: rgba(0, 0, 0, 0.025);
 }
 /* The answers: two to a row, each as wide as its half and high enough to
    hit without aiming. The main one stands last. */
-.lu-computer-answers {
+.pny-computer-answers {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
-.lu-computer-answers > .lu-dialog-btn {
+.pny-computer-answers > .pny-dialog-btn {
   min-height: 34px;
   padding: 0 10px;
   font-size: var(--text-control);
@@ -2666,22 +2666,22 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
 /* Above an input field the sheet is wide and the window may be low (Voice
    at 900 by 600): the answers stand in one row on the right, each wide
    enough to hit. */
-.lu-computer-question:not(.lu-computer-question--panel) .lu-computer-answers {
+.pny-computer-question:not(.pny-computer-question--panel) .pny-computer-answers {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
-.lu-computer-question:not(.lu-computer-question--panel) .lu-computer-answers > .lu-dialog-btn {
+.pny-computer-question:not(.pny-computer-question--panel) .pny-computer-answers > .pny-dialog-btn {
   min-width: 112px;
   min-height: 32px;
 }
 /* The Autonomous switch. Two lines of text have room with the switch on
    and with it off, so pressing it moves nothing. */
-.lu-computer-autonomy {
+.pny-computer-autonomy {
   height: 44px;
   transition: border-color var(--motion-base) var(--motion-ease), background-color var(--motion-base) var(--motion-ease);
 }
-.lu-computer-autonomy[data-on='true'] {
+.pny-computer-autonomy[data-on='true'] {
   border-color: rgba(34, 197, 94, 0.4);
   background: rgba(34, 197, 94, 0.06);
 }
@@ -2689,7 +2689,7 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
 /* The note of computer control above the input field: one small line in
    the middle. It hangs above its place and takes no room, so nothing moves
    when it comes and goes. */
-.lu-computer-note {
+.pny-computer-note {
   position: absolute;
   left: 50%;
   bottom: calc(100% + 6px);
@@ -2708,40 +2708,40 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
   background: rgba(24, 24, 27, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
-  animation: lu-computer-note-in var(--motion-base, 180ms) ease-out both;
+  animation: pny-computer-note-in var(--motion-base, 180ms) ease-out both;
 }
-.light .lu-computer-note {
+.light .pny-computer-note {
   color: #1f2937;
   background: rgba(255, 255, 255, 0.96);
   border-color: rgba(0, 0, 0, 0.1);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
 }
 /* A stop with its reason can be long: it may wrap, the passing note never does. */
-.lu-computer-note[data-kind='stopped'] {
+.pny-computer-note[data-kind='stopped'] {
   white-space: normal;
   border-radius: 12px;
 }
-.lu-computer-note--passing {
-  animation: lu-computer-note-pass 2500ms ease-in-out both;
+.pny-computer-note--passing {
+  animation: pny-computer-note-pass 2500ms ease-in-out both;
 }
-.lu-computer-note-dot {
+.pny-computer-note-dot {
   width: 6px;
   height: 6px;
   flex: none;
   border-radius: 9999px;
-  background: var(--color-lu-accent);
+  background: var(--color-pny-accent);
 }
-.lu-computer-note-close {
+.pny-computer-note-close {
   flex: none;
   display: inline-flex;
   padding: 2px;
   border-radius: 9999px;
   color: #9ca3af;
 }
-.lu-computer-note-close:hover {
+.pny-computer-note-close:hover {
   color: inherit;
 }
-@keyframes lu-computer-note-in {
+@keyframes pny-computer-note-in {
   from {
     opacity: 0;
     transform: translate(-50%, 3px);
@@ -2751,7 +2751,7 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
     transform: translate(-50%, 0);
   }
 }
-@keyframes lu-computer-note-pass {
+@keyframes pny-computer-note-pass {
   0% {
     opacity: 0;
     transform: translate(-50%, 3px);
@@ -2767,18 +2767,18 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lu-computer-note,
-  .lu-computer-note--passing {
+  .pny-computer-note,
+  .pny-computer-note--passing {
     animation: none;
   }
 }
-.lu-computer-keys {
+.pny-computer-keys {
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
-.light .lu-computer-keys {
+.light .pny-computer-keys {
   border-top-color: rgba(0, 0, 0, 0.07);
 }
-.lu-computer-keys kbd {
+.pny-computer-keys kbd {
   font: inherit;
   padding: 1px 5px;
   border-radius: 5px;
@@ -2786,19 +2786,19 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
   background: rgba(255, 255, 255, 0.05);
   color: #d1d5db;
 }
-.light .lu-computer-keys kbd {
+.light .pny-computer-keys kbd {
   border-color: rgba(0, 0, 0, 0.14);
   background: rgba(0, 0, 0, 0.03);
   color: #374151;
 }
 @media (prefers-reduced-motion: reduce) {
-  .lu-computer-surface[data-waiting] .lu-computer-panel,
-  .lu-computer-enter,
-  .lu-computer-question--panel {
+  .pny-computer-surface[data-waiting] .pny-computer-panel,
+  .pny-computer-enter,
+  .pny-computer-question--panel {
     animation: none;
   }
-  .lu-computer-surface--placed,
-  .lu-computer-grip::before {
+  .pny-computer-surface--placed,
+  .pny-computer-grip::before {
     transition: none;
   }
 }
@@ -2810,10 +2810,10 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
    window or before the first words that is right under the title row
    (2.5rem): the transcript keeps the reach of the bar free, and so does the
    lower part while it stands alone. */
-.lu-voice-transcript {
+.pny-voice-transcript {
   min-height: max(0px, calc(var(--computer-bar-clear, 0px) - 2.5rem));
 }
-.lu-voice-lower--alone {
+.pny-voice-lower--alone {
   padding-top: max(0.5rem, calc(var(--computer-bar-clear, 0px) - 2rem));
   /* Centred while there is room. In a low window the content starts at the
      top instead of growing out of it on both sides. */
@@ -2823,28 +2823,28 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
 /* Create in chat: the placeholder while a result is being made
    (components/chat/create/CreateMedia.tsx). Same block as on the web
    (the web app), so the mirrored card looks the same. */
-@keyframes lu-develop {
+@keyframes pny-develop {
   0% { background-position: 0% 0%, 200% 50%; }
   100% { background-position: 0% 0%, 0% 50%; }
 }
-.lu-develop {
+.pny-develop {
   background-color: #1b1b1b;
   background-image:
     radial-gradient(120% 90% at 20% 110%, rgba(160, 148, 248, 0.16), transparent 60%),
     linear-gradient(110deg, rgba(255, 255, 255, 0.015) 30%, rgba(255, 255, 255, 0.07) 50%, rgba(255, 255, 255, 0.015) 70%);
   background-size: 100% 100%, 200% 100%;
-  animation: lu-develop 2.4s linear infinite;
+  animation: pny-develop 2.4s linear infinite;
 }
 /* Light mode: the same placeholder on a light ground, so the line inside it
    (dark type in light mode) stays readable. */
-.light .lu-develop {
+.light .pny-develop {
   background-color: #ececec;
   background-image:
     radial-gradient(120% 90% at 20% 110%, rgba(160, 148, 248, 0.24), transparent 60%),
     linear-gradient(110deg, rgba(0, 0, 0, 0.01) 30%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.01) 70%);
 }
 @media (prefers-reduced-motion: reduce) {
-  .lu-develop { animation: none; }
+  .pny-develop { animation: none; }
 }
 
 /* ──────────────────────────────────────────────────────────────────
@@ -2858,43 +2858,43 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
 .dark .neuron-intro .nintro-code { fill: #f3f4f6; }
 .neuron-intro .nintro-muted-text { fill: #6b7280; }
 .dark .neuron-intro .nintro-muted-text { fill: #9ca3af; }
-.neuron-intro .nintro-accent-text { fill: var(--color-lu-accent); }
-.neuron-intro .nintro-accent-stroke { stroke: var(--color-lu-accent); }
-.neuron-intro .nintro-accent-fill { fill: var(--color-lu-accent); }
-.neuron-intro .nintro-accent-fill-soft { fill: color-mix(in srgb, var(--color-lu-accent) 16%, transparent); }
+.neuron-intro .nintro-accent-text { fill: var(--color-pny-accent); }
+.neuron-intro .nintro-accent-stroke { stroke: var(--color-pny-accent); }
+.neuron-intro .nintro-accent-fill { fill: var(--color-pny-accent); }
+.neuron-intro .nintro-accent-fill-soft { fill: color-mix(in srgb, var(--color-pny-accent) 16%, transparent); }
 .neuron-intro .nintro-track { stroke: #d1d5db; }
 .dark .neuron-intro .nintro-track { stroke: rgba(255, 255, 255, 0.16); }
 .neuron-intro .nintro-knob-fill { fill: #ffffff; stroke: #9ca3af; stroke-width: 1.5; }
 .dark .neuron-intro .nintro-knob-fill { fill: #2a2a2a; stroke: #6b7280; }
-.neuron-intro .nintro-knob { animation: lu-nintro-knob 4.2s ease-in-out infinite; }
+.neuron-intro .nintro-knob { animation: pny-nintro-knob 4.2s ease-in-out infinite; }
 .neuron-intro .nintro-card { fill: #ffffff; stroke: #e5e7eb; stroke-width: 1; }
 .dark .neuron-intro .nintro-card { fill: rgba(255, 255, 255, 0.04); stroke: rgba(255, 255, 255, 0.10); }
-.neuron-intro .nintro-card--accent { fill: color-mix(in srgb, var(--color-lu-accent) 8%, transparent); stroke: color-mix(in srgb, var(--color-lu-accent) 45%, transparent); }
+.neuron-intro .nintro-card--accent { fill: color-mix(in srgb, var(--color-pny-accent) 8%, transparent); stroke: color-mix(in srgb, var(--color-pny-accent) 45%, transparent); }
 /* WebKit draws no clip-path on SVG groups: the code slides in instead of being typed. */
-.neuron-intro .nintro-type { opacity: 0; animation: lu-nintro-type 5s ease-out infinite; }
-.neuron-intro .nintro-glow { opacity: 0; animation: lu-nintro-glow 5s ease-in-out infinite; }
-.neuron-intro .nintro-dash { stroke-dashoffset: 40; animation: lu-nintro-dash 5s linear infinite; }
-.neuron-intro .nintro-arrive { opacity: 0; animation: lu-nintro-arrive 5s ease-out infinite; }
+.neuron-intro .nintro-type { opacity: 0; animation: pny-nintro-type 5s ease-out infinite; }
+.neuron-intro .nintro-glow { opacity: 0; animation: pny-nintro-glow 5s ease-in-out infinite; }
+.neuron-intro .nintro-dash { stroke-dashoffset: 40; animation: pny-nintro-dash 5s linear infinite; }
+.neuron-intro .nintro-arrive { opacity: 0; animation: pny-nintro-arrive 5s ease-out infinite; }
 
-@keyframes lu-nintro-knob {
+@keyframes pny-nintro-knob {
   0%, 100% { transform: translateY(0); }
   45%, 70% { transform: translateY(var(--nintro-to, 0px)); }
 }
-@keyframes lu-nintro-type {
+@keyframes pny-nintro-type {
   0% { opacity: 0; transform: translateX(-8px); }
   25%, 100% { opacity: 1; transform: none; }
 }
-@keyframes lu-nintro-glow {
+@keyframes pny-nintro-glow {
   0%, 25% { opacity: 0; }
   35%, 80% { opacity: 1; }
   100% { opacity: 0; }
 }
-@keyframes lu-nintro-dash {
+@keyframes pny-nintro-dash {
   0%, 35% { stroke-dashoffset: 40; opacity: 0; }
   40% { opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 1; }
 }
-@keyframes lu-nintro-arrive {
+@keyframes pny-nintro-arrive {
   0%, 50% { opacity: 0; }
   60%, 100% { opacity: 1; }
 }
@@ -2917,82 +2917,82 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
    with reduced motion every drawing stands still in its finished state. */
 .neuron-intro .nintro-plane { stroke: #d1d5db; stroke-width: 1; }
 .dark .neuron-intro .nintro-plane { stroke: rgba(255, 255, 255, 0.13); }
-.neuron-intro .nintro-plane--hit { animation: lu-nintro-plane 8s ease-in-out infinite; }
+.neuron-intro .nintro-plane--hit { animation: pny-nintro-plane 8s ease-in-out infinite; }
 .neuron-intro .nintro-wire { fill: none; stroke: #9ca3af; stroke-width: 1; stroke-linecap: round; }
 .dark .neuron-intro .nintro-wire { stroke: rgba(255, 255, 255, 0.30); }
 .neuron-intro .nintro-wire--bent,
-.dark .neuron-intro .nintro-wire--bent { stroke: var(--color-lu-accent); stroke-dasharray: 100; stroke-dashoffset: 100; animation: lu-nintro-bend 8s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
-.neuron-intro .nintro-ghost { animation: lu-nintro-ghost 8s ease-in-out infinite; }
-.neuron-intro .nintro-pulse { fill: none; stroke: #111827; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 2.4 97.6; stroke-dashoffset: 100; animation: lu-nintro-pulse 3.2s linear infinite; }
+.dark .neuron-intro .nintro-wire--bent { stroke: var(--color-pny-accent); stroke-dasharray: 100; stroke-dashoffset: 100; animation: pny-nintro-bend 8s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+.neuron-intro .nintro-ghost { animation: pny-nintro-ghost 8s ease-in-out infinite; }
+.neuron-intro .nintro-pulse { fill: none; stroke: #111827; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 2.4 97.6; stroke-dashoffset: 100; animation: pny-nintro-pulse 3.2s linear infinite; }
 .dark .neuron-intro .nintro-pulse { stroke: #ffffff; }
-.neuron-intro .nintro-bentgroup { opacity: 0; animation: lu-nintro-bentgroup 8s ease-in-out infinite; }
-.neuron-intro .nintro-thumb { animation: lu-nintro-thumb 8s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
-.neuron-intro .nintro-when { opacity: 0; animation: lu-nintro-when 8s ease-in-out infinite; }
+.neuron-intro .nintro-bentgroup { opacity: 0; animation: pny-nintro-bentgroup 8s ease-in-out infinite; }
+.neuron-intro .nintro-thumb { animation: pny-nintro-thumb 8s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+.neuron-intro .nintro-when { opacity: 0; animation: pny-nintro-when 8s ease-in-out infinite; }
 .neuron-intro .nintro-text { fill: #111827; }
 .dark .neuron-intro .nintro-text { fill: #f3f4f6; }
 .neuron-intro .nintro-small { font-size: 9px; font-weight: 500; letter-spacing: 0.02em; }
 .neuron-intro .nintro-name { font-size: 11px; font-weight: 500; }
 
-@keyframes lu-nintro-plane {
+@keyframes pny-nintro-plane {
   0%, 18%, 94%, 100% { stroke: #d1d5db; }
-  30%, 82% { stroke: var(--color-lu-accent); }
+  30%, 82% { stroke: var(--color-pny-accent); }
 }
-.dark .neuron-intro .nintro-plane--hit { animation-name: lu-nintro-plane-dark; }
-@keyframes lu-nintro-plane-dark {
+.dark .neuron-intro .nintro-plane--hit { animation-name: pny-nintro-plane-dark; }
+@keyframes pny-nintro-plane-dark {
   0%, 18%, 94%, 100% { stroke: rgba(255, 255, 255, 0.13); }
-  30%, 82% { stroke: var(--color-lu-accent); }
+  30%, 82% { stroke: var(--color-pny-accent); }
 }
-@keyframes lu-nintro-bend {
+@keyframes pny-nintro-bend {
   0%, 18% { stroke-dashoffset: 100; }
   34%, 100% { stroke-dashoffset: 0; }
 }
-@keyframes lu-nintro-bentgroup {
+@keyframes pny-nintro-bentgroup {
   0%, 17% { opacity: 0; }
   19%, 84% { opacity: 1; }
   94%, 100% { opacity: 0; }
 }
-@keyframes lu-nintro-ghost {
+@keyframes pny-nintro-ghost {
   0%, 18%, 94%, 100% { opacity: 1; }
   32%, 84% { opacity: 0.22; }
 }
-@keyframes lu-nintro-pulse {
+@keyframes pny-nintro-pulse {
   from { stroke-dashoffset: 100; }
   to { stroke-dashoffset: 0; }
 }
-@keyframes lu-nintro-thumb {
+@keyframes pny-nintro-thumb {
   0%, 17%, 95%, 100% { transform: translateY(0); }
   29%, 84% { transform: translateY(-22px); }
 }
-@keyframes lu-nintro-when {
+@keyframes pny-nintro-when {
   0%, 22%, 92%, 100% { opacity: 0; }
   32%, 84% { opacity: 1; }
 }
 
 /* Four ways into one slider: one way at a time, 2 s each. */
-.neuron-intro .nintro-way { opacity: 0.45; animation: lu-nintro-way 8s ease-in-out infinite; }
+.neuron-intro .nintro-way { opacity: 0.45; animation: pny-nintro-way 8s ease-in-out infinite; }
 .neuron-intro .nintro-way-wire { fill: none; stroke: #d1d5db; stroke-width: 1; }
 .dark .neuron-intro .nintro-way-wire { stroke: rgba(255, 255, 255, 0.14); }
-.neuron-intro .nintro-way-run { fill: none; stroke: var(--color-lu-accent); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; animation: lu-nintro-way-run 8s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+.neuron-intro .nintro-way-run { fill: none; stroke: var(--color-pny-accent); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; animation: pny-nintro-way-run 8s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
 .neuron-intro .nintro-way-mark { fill: #9ca3af; stroke: #9ca3af; }
 .dark .neuron-intro .nintro-way-mark { fill: #9ca3af; stroke: #9ca3af; }
-.neuron-intro .nintro-way-name { opacity: 0; animation: lu-nintro-way-name 8s ease-in-out infinite; }
-.neuron-intro .nintro-way-knob { animation: lu-nintro-way-knob 8s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
-@keyframes lu-nintro-way {
+.neuron-intro .nintro-way-name { opacity: 0; animation: pny-nintro-way-name 8s ease-in-out infinite; }
+.neuron-intro .nintro-way-knob { animation: pny-nintro-way-knob 8s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+@keyframes pny-nintro-way {
   0%, 25%, 100% { opacity: 0.45; }
   3%, 22% { opacity: 1; }
 }
-@keyframes lu-nintro-way-run {
+@keyframes pny-nintro-way-run {
   0% { stroke-dashoffset: 100; opacity: 0; }
   2% { opacity: 1; }
   11%, 21% { stroke-dashoffset: 0; opacity: 1; }
   25%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
-@keyframes lu-nintro-way-name {
+@keyframes pny-nintro-way-name {
   0%, 8% { opacity: 0; }
   12%, 22% { opacity: 1; }
   25%, 100% { opacity: 0; }
 }
-@keyframes lu-nintro-way-knob {
+@keyframes pny-nintro-way-knob {
   0%, 8% { transform: translateX(34px); }
   13%, 33% { transform: translateX(-30px); }
   38%, 58% { transform: translateX(20px); }
@@ -3003,19 +3003,19 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
 /* Step 4: one answer, a line wipes across it. */
 .neuron-intro .nintro-wipe { position: relative; width: 100%; max-width: 400px; height: 100px; }
 .neuron-intro .nintro-wipe-a { position: absolute; left: 0; right: 0; top: 30px; margin: 0; font-size: 15px; line-height: 1.5; }
-.neuron-intro .nintro-wipe-a--before { color: #6b7280; clip-path: inset(0 0 0 30%); animation: lu-nintro-wipe-before 9s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+.neuron-intro .nintro-wipe-a--before { color: #6b7280; clip-path: inset(0 0 0 30%); animation: pny-nintro-wipe-before 9s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
 .dark .neuron-intro .nintro-wipe-a--before { color: #8b919c; }
-.neuron-intro .nintro-wipe-a--after { color: #111827; clip-path: inset(0 70% 0 0); animation: lu-nintro-wipe-after 9s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+.neuron-intro .nintro-wipe-a--after { color: #111827; clip-path: inset(0 70% 0 0); animation: pny-nintro-wipe-after 9s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
 .dark .neuron-intro .nintro-wipe-a--after { color: #f3f4f6; }
-.neuron-intro .nintro-wipe-bar { position: absolute; top: 22px; bottom: 0; left: 30%; width: 1.5px; margin-left: -0.75px; background: var(--color-lu-accent); animation: lu-nintro-wipe-bar 9s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
-.neuron-intro .nintro-wipe-bar::after { content: ''; position: absolute; left: -4px; top: 50%; width: 9.5px; height: 22px; margin-top: -11px; border-radius: 5px; background: var(--color-lu-accent); }
+.neuron-intro .nintro-wipe-bar { position: absolute; top: 22px; bottom: 0; left: 30%; width: 1.5px; margin-left: -0.75px; background: var(--color-pny-accent); animation: pny-nintro-wipe-bar 9s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+.neuron-intro .nintro-wipe-bar::after { content: ''; position: absolute; left: -4px; top: 50%; width: 9.5px; height: 22px; margin-top: -11px; border-radius: 5px; background: var(--color-pny-accent); }
 .neuron-intro .nintro-wipe-tag { position: absolute; top: 0; font-size: 10px; font-weight: 600; letter-spacing: 0.04em; }
-.neuron-intro .nintro-wipe-tag--on { left: 0; color: var(--color-lu-accent); }
+.neuron-intro .nintro-wipe-tag--on { left: 0; color: var(--color-pny-accent); }
 .neuron-intro .nintro-wipe-tag--off { right: 0; color: #6b7280; }
 .dark .neuron-intro .nintro-wipe-tag--off { color: #9ca3af; }
-@keyframes lu-nintro-wipe-bar { 0%, 8%, 100% { left: 6%; } 45%, 62% { left: 94%; } }
-@keyframes lu-nintro-wipe-after { 0%, 8%, 100% { clip-path: inset(0 94% 0 0); } 45%, 62% { clip-path: inset(0 6% 0 0); } }
-@keyframes lu-nintro-wipe-before { 0%, 8%, 100% { clip-path: inset(0 0 0 6%); } 45%, 62% { clip-path: inset(0 0 0 94%); } }
+@keyframes pny-nintro-wipe-bar { 0%, 8%, 100% { left: 6%; } 45%, 62% { left: 94%; } }
+@keyframes pny-nintro-wipe-after { 0%, 8%, 100% { clip-path: inset(0 94% 0 0); } 45%, 62% { clip-path: inset(0 6% 0 0); } }
+@keyframes pny-nintro-wipe-before { 0%, 8%, 100% { clip-path: inset(0 0 0 6%); } 45%, 62% { clip-path: inset(0 0 0 94%); } }
 
 @media (prefers-reduced-motion: reduce) {
   .neuron-intro .nintro-plane--hit,
@@ -3034,7 +3034,7 @@ html[data-computer-surface]:not([data-computer-surface='window']) #root {
   .neuron-intro .nintro-wipe-bar { animation: none; }
   .neuron-intro .nintro-pulse,
   .neuron-intro .nintro-way-run { opacity: 0; }
-  .neuron-intro .nintro-plane--hit { stroke: var(--color-lu-accent); }
+  .neuron-intro .nintro-plane--hit { stroke: var(--color-pny-accent); }
   .neuron-intro .nintro-wire--bent { stroke-dashoffset: 0; }
   .neuron-intro .nintro-bentgroup,
   .neuron-intro .nintro-when,
@@ -3067,8 +3067,8 @@ input[type="range"].neuron-range:disabled { cursor: not-allowed; opacity: 0.5; }
 
 /* Neurons job bar while the share is not known yet (model loading): a
    short piece runs along the track instead of a bar stuck at 0 %. */
-.neuron-bar-wait { animation: lu-neuron-wait 1.6s ease-in-out infinite; }
-@keyframes lu-neuron-wait {
+.neuron-bar-wait { animation: pny-neuron-wait 1.6s ease-in-out infinite; }
+@keyframes pny-neuron-wait {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(400%); }
 }
@@ -3088,28 +3088,28 @@ input[type="range"].neuron-range:disabled { cursor: not-allowed; opacity: 0.5; }
 /* The reading zoom. The ONE sanctioned zoom besides --ui-scale on the app
    root (ein-massstab.test.ts): it is the user's own text size, set with
    Ctrl/Cmd + wheel like browser zoom, on the message column only. */
-.lu-chat-zoom { zoom: var(--lu-chat-zoom, 1); }
+.pny-chat-zoom { zoom: var(--pny-chat-zoom, 1); }
 
-.lu-look-model-color .lu-msg-model-text .markdown-content { color: var(--lu-look-model-text); }
-.lu-look-user-color .lu-msg-user-text { color: var(--lu-look-user-text); }
+.pny-look-model-color .pny-msg-model-text .markdown-content { color: var(--pny-look-model-text); }
+.pny-look-user-color .pny-msg-user-text { color: var(--pny-look-user-text); }
 /* "You, during the run" (components/chat/SteerNote.tsx) sits where a user
    message sits (David, 02.12.2026). The note is inside the answer's column,
    which starts after the model mark on the left; a user message ends before
    the avatar on the right. The row is the container: the note spans the row
    less the slot and gap on each side (w-6 + gap-2, twice), and its bubble is
    at most 80 percent of the row, like the user column. */
-.lu-steer-host { container-type: inline-size; }
-.lu-steer-host .lu-steer-note { width: calc(100cqw - 4rem); }
-.lu-steer-host .lu-steer-note > .lu-msg-user-bubble { max-width: 80cqw; }
+.pny-steer-host { container-type: inline-size; }
+.pny-steer-host .pny-steer-note { width: calc(100cqw - 4rem); }
+.pny-steer-host .pny-steer-note > .pny-msg-user-bubble { max-width: 80cqw; }
 
-.lu-look-user-bubble .lu-msg-user-bubble {
-  background-color: var(--lu-look-user-bubble);
-  border-color: color-mix(in srgb, var(--lu-look-user-bubble), currentColor 14%);
+.pny-look-user-bubble .pny-msg-user-bubble {
+  background-color: var(--pny-look-user-bubble);
+  border-color: color-mix(in srgb, var(--pny-look-user-bubble), currentColor 14%);
 }
-.lu-look-quotes .lu-quote { color: var(--lu-look-quote); }
-.lu-look-actions .lu-msg-text em,
-.lu-look-actions .lu-action { color: var(--lu-look-action); font-style: italic; }
-.lu-look-font .lu-msg-text { font-family: var(--lu-look-font); }
+.pny-look-quotes .pny-quote { color: var(--pny-look-quote); }
+.pny-look-actions .pny-msg-text em,
+.pny-look-actions .pny-action { color: var(--pny-look-action); font-style: italic; }
+.pny-look-font .pny-msg-text { font-family: var(--pny-look-font); }
 /* Line spacing. Not only the line height inside a wrapped paragraph: a
    roleplay reply is mostly short paragraphs and one-line messages, where that
    alone moved almost nothing, and the slider looked broken (report 14.11.2026).
@@ -3117,30 +3117,30 @@ input[type="range"].neuron-range:disabled { cursor: not-allowed; opacity: 0.5; }
    default (1.625) they equal the classes they replace (mb-3, py-1), so the
    slider has no jump when it first moves. Prose in the Code transcript and
    in agent notes follows too; code blocks keep their own height. */
-.lu-look-leading .lu-msg-text,
-.lu-look-leading .lu-msg-text :is(p, li),
-.lu-look-leading .markdown-content :is(p, li, blockquote, td, th) { line-height: var(--lu-look-leading); }
-.lu-look-leading .markdown-content :is(p, ul, ol, blockquote) { margin-bottom: calc(var(--lu-look-leading) * 0.46rem); }
-.lu-look-leading .lu-msg-row { padding-block: calc(var(--lu-look-leading) * 0.154rem); }
+.pny-look-leading .pny-msg-text,
+.pny-look-leading .pny-msg-text :is(p, li),
+.pny-look-leading .markdown-content :is(p, li, blockquote, td, th) { line-height: var(--pny-look-leading); }
+.pny-look-leading .markdown-content :is(p, ul, ol, blockquote) { margin-bottom: calc(var(--pny-look-leading) * 0.46rem); }
+.pny-look-leading .pny-msg-row { padding-block: calc(var(--pny-look-leading) * 0.154rem); }
 
 /* Layout "bubbles": the reply gets a bubble too. */
-.lu-look-bubbles .lu-msg-model-bubble {
+.pny-look-bubbles .pny-msg-model-bubble {
   border-radius: 0.5rem;
   padding: 0.375rem 0.625rem;
-  background-color: var(--lu-look-model-bubble, #f3f4f6);
+  background-color: var(--pny-look-model-bubble, #f3f4f6);
   border: 1px solid rgba(0, 0, 0, 0.06);
 }
-.lu-look-bubbles[data-mode="dark"] .lu-msg-model-bubble {
-  background-color: var(--lu-look-model-bubble, rgba(255, 255, 255, 0.04));
+.pny-look-bubbles[data-mode="dark"] .pny-msg-model-bubble {
+  background-color: var(--pny-look-model-bubble, rgba(255, 255, 255, 0.04));
   border-color: rgba(255, 255, 255, 0.07);
 }
 
 /* Layout "document": one flowing text, no avatars, every turn left. */
-.lu-look-document .lu-msg-row { flex-direction: row; }
-.lu-look-document [data-msg-avatar] { display: none; }
-.lu-look-document .lu-msg-column { max-width: 100%; flex: 1 1 auto; min-width: 0; }
-.lu-look-document .lu-msg-row-user .lu-msg-column > * { justify-content: flex-start; }
-.lu-look-document .lu-msg-user-bubble {
+.pny-look-document .pny-msg-row { flex-direction: row; }
+.pny-look-document [data-msg-avatar] { display: none; }
+.pny-look-document .pny-msg-column { max-width: 100%; flex: 1 1 auto; min-width: 0; }
+.pny-look-document .pny-msg-row-user .pny-msg-column > * { justify-content: flex-start; }
+.pny-look-document .pny-msg-user-bubble {
   background-color: transparent;
   border-width: 0 0 0 2px;
   border-radius: 0;
@@ -3150,18 +3150,18 @@ input[type="range"].neuron-range:disabled { cursor: not-allowed; opacity: 0.5; }
 /* The background picture lies BEHIND the transcript (isolation makes the
    scope a stacking context, the picture sits at -1 inside it) under a scrim
    of the pane colour, whose strength has a floor (lib/chat-look SCRIM_MIN). */
-.lu-look-has-bg { isolation: isolate; }
-.lu-look-has-bg > .lu-chat-bg {
+.pny-look-has-bg { isolation: isolate; }
+.pny-look-has-bg > .pny-chat-bg {
   z-index: -1;
   /* Soft edge toward the session strip and the prompt box below, which
      keep the plain pane colour: no hard line under the last message. */
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
 }
-.lu-chat-scrim { background-color: #ffffff; }
-.lu-look[data-mode="dark"] .lu-chat-scrim { background-color: #1e1e1e; }
-.lu-look-has-bg .lu-msg-text { text-shadow: 0 0 6px rgba(255, 255, 255, 0.55); }
-.lu-look-has-bg[data-mode="dark"] .lu-msg-text { text-shadow: 0 0 6px rgba(0, 0, 0, 0.6); }
+.pny-chat-scrim { background-color: #ffffff; }
+.pny-look[data-mode="dark"] .pny-chat-scrim { background-color: #1e1e1e; }
+.pny-look-has-bg .pny-msg-text { text-shadow: 0 0 6px rgba(255, 255, 255, 0.55); }
+.pny-look-has-bg[data-mode="dark"] .pny-msg-text { text-shadow: 0 0 6px rgba(0, 0, 0, 0.6); }
 
 /* ─────────────────────────────────────────────────────────────────────
    Character area (3.1.0 part B, David's sketches v2 of 14.11.2026,
@@ -3172,7 +3172,7 @@ input[type="range"].neuron-range:disabled { cursor: not-allowed; opacity: 0.5; }
    Own tokens because the rescue layer above lifts `.dark .text-gray-500`
    to gray-400, and the sketches keep the two greys apart (muted, dim).
    ───────────────────────────────────────────────────────────────────── */
-.lu-hub {
+.pny-hub {
   --hub-sep: rgba(255, 255, 255, 0.06);
   --hub-edge: rgba(255, 255, 255, 0.10);
   --hub-fill: rgba(255, 255, 255, 0.03);
@@ -3183,7 +3183,7 @@ input[type="range"].neuron-range:disabled { cursor: not-allowed; opacity: 0.5; }
   --hub-acc: #a094f8;
   --hub-soft: rgba(160, 148, 248, 0.14);
 }
-.light .lu-hub {
+.light .pny-hub {
   --hub-sep: #eceef1;
   --hub-edge: #e5e7eb;
   --hub-fill: #f9fafb;
@@ -3194,17 +3194,17 @@ input[type="range"].neuron-range:disabled { cursor: not-allowed; opacity: 0.5; }
   --hub-acc: #5746d9;
   --hub-soft: rgba(87, 70, 217, 0.09);
 }
-.lu-hub .hub-text { color: var(--hub-text); }
-.lu-hub .hub-muted { color: var(--hub-muted); }
-.lu-hub .hub-dim { color: var(--hub-dim); }
-.lu-hub .hub-acc { color: var(--hub-acc); }
-.lu-hub .hub-line { border-color: var(--hub-sep); }
-.lu-hub .hub-hover:hover { background-color: var(--hub-hov); }
-.lu-hub .hub-soft { background-color: var(--hub-soft); }
+.pny-hub .hub-text { color: var(--hub-text); }
+.pny-hub .hub-muted { color: var(--hub-muted); }
+.pny-hub .hub-dim { color: var(--hub-dim); }
+.pny-hub .hub-acc { color: var(--hub-acc); }
+.pny-hub .hub-line { border-color: var(--hub-sep); }
+.pny-hub .hub-hover:hover { background-color: var(--hub-hov); }
+.pny-hub .hub-soft { background-color: var(--hub-soft); }
 /* No picture: the initial on grey. */
-.lu-hub .hub-none { background-color: var(--hub-edge); }
+.pny-hub .hub-none { background-color: var(--hub-edge); }
 /* The role of a person in Swap reads as text until it is typed over. */
-.lu-hub .hub-role::placeholder { color: var(--hub-text); }
+.pny-hub .hub-role::placeholder { color: var(--hub-text); }
 /* The type of the Character area: the sizes of the sketches in rendered
    pixels (Inter 14 / 13 / 12.5 / 12 / 11 / 10), divided by the app's
    --ui-scale, so a line of the area reads exactly as in the sketch. One
@@ -3230,101 +3230,101 @@ input[type="range"].neuron-range:disabled { cursor: not-allowed; opacity: 0.5; }
    sides, so a wide window shows more names. The stage in it: the tabs (the picked character with its
    three dots, what it can do behind them), then the inputs of the action
    and its photos, which scroll. Nothing here moves by itself. */
-.lu-hub-row { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
-.lu-hub-row > .hub-column { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 0; overflow: hidden; padding-inline: var(--hub-rails, 16px); }
-.lu-hub-row > .hub-column > * { width: 100%; max-width: 660px; }
-.lu-hub-row > .hub-column > .hub-stage { max-width: none; align-items: center; }
-.lu-hub .hub-stage > .hub-scroll { width: 100%; max-width: 660px; }
-.lu-hub-rails { grid-column: 1; grid-row: 1; justify-self: end; position: relative; z-index: 1; display: flex; min-width: 0; min-height: 0; padding-left: 16px; }
+.pny-hub-row { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.pny-hub-row > .hub-column { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 0; overflow: hidden; padding-inline: var(--hub-rails, 16px); }
+.pny-hub-row > .hub-column > * { width: 100%; max-width: 660px; }
+.pny-hub-row > .hub-column > .hub-stage { max-width: none; align-items: center; }
+.pny-hub .hub-stage > .hub-scroll { width: 100%; max-width: 660px; }
+.pny-hub-rails { grid-column: 1; grid-row: 1; justify-self: end; position: relative; z-index: 1; display: flex; min-width: 0; min-height: 0; padding-left: 16px; }
 /* A phone-wide window: the area takes the whole width, as before. */
 @media (max-width: 520px) {
-  .lu-hub-rails { display: none; }
+  .pny-hub-rails { display: none; }
 }
-.lu-hub .hub-stage { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; }
+.pny-hub .hub-stage { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; }
 /* Everything stands on the middle axis of the prompt window: the row of
    the characters around the middle, the photos under it as a centred
    grid. */
-.lu-hub .hub-tabs-wrap { flex: none; display: flex; flex-direction: column; align-items: center; width: 100%; }
+.pny-hub .hub-tabs-wrap { flex: none; display: flex; flex-direction: column; align-items: center; width: 100%; }
 /* Only sideways: the row never cuts off what hangs under it (the web, 18.11.2026). */
-.lu-hub .hub-tabs { flex: none; display: flex; justify-content: center; width: 100%; min-height: 38px; overflow-x: clip; overflow-y: visible; }
+.pny-hub .hub-tabs { flex: none; display: flex; justify-content: center; width: 100%; min-height: 38px; overflow-x: clip; overflow-y: visible; }
 /* Lines of the row are balanced: nothing wraps alone under the others. */
-.lu-hub .hub-tablist { display: block; min-width: 0; text-align: center; text-wrap: balance; }
-.lu-hub .hub-tab { display: inline-flex; align-items: center; gap: 7px; min-height: 37px; margin: 0 10px; vertical-align: top; white-space: nowrap; border-bottom: 1.5px solid transparent; }
-.lu-hub .hub-tab--on { border-bottom-color: var(--hub-text); }
-.lu-hub .hub-tabs[data-hub-tabs-fit="pictures"] .hub-tab { margin: 0 6px; }
+.pny-hub .hub-tablist { display: block; min-width: 0; text-align: center; text-wrap: balance; }
+.pny-hub .hub-tab { display: inline-flex; align-items: center; gap: 7px; min-height: 37px; margin: 0 10px; vertical-align: top; white-space: nowrap; border-bottom: 1.5px solid transparent; }
+.pny-hub .hub-tab--on { border-bottom-color: var(--hub-text); }
+.pny-hub .hub-tabs[data-hub-tabs-fit="pictures"] .hub-tab { margin: 0 6px; }
 /* The picked character and its three dots: one entry of the row. The list
-   behind the dots is the model choice's (.lu-picker), lifted to the body. */
-.lu-hub .hub-tab-pair { display: inline-flex; align-items: center; vertical-align: top; }
-.lu-hub .hub-tab-pair > .hub-tab { margin-right: 2px; }
-.lu-hub .hub-more { display: inline-flex; align-items: center; justify-content: center; width: 22px; min-height: 37px; margin-right: 10px; color: var(--hub-dim); }
-.lu-hub .hub-more:hover,
-.lu-hub .hub-more[aria-expanded="true"] { color: var(--hub-text); }
-.lu-hub .hub-tab-field { border-color: var(--hub-edge); font-size: inherit; line-height: inherit; }
-.lu-hub .hub-tab-field:focus { border-color: var(--hub-acc); }
+   behind the dots is the model choice's (.pny-picker), lifted to the body. */
+.pny-hub .hub-tab-pair { display: inline-flex; align-items: center; vertical-align: top; }
+.pny-hub .hub-tab-pair > .hub-tab { margin-right: 2px; }
+.pny-hub .hub-more { display: inline-flex; align-items: center; justify-content: center; width: 22px; min-height: 37px; margin-right: 10px; color: var(--hub-dim); }
+.pny-hub .hub-more:hover,
+.pny-hub .hub-more[aria-expanded="true"] { color: var(--hub-text); }
+.pny-hub .hub-tab-field { border-color: var(--hub-edge); font-size: inherit; line-height: inherit; }
+.pny-hub .hub-tab-field:focus { border-color: var(--hub-acc); }
 /* One quiet line under the row: the trigger word, or the question of Delete. */
-.lu-hub .hub-tabs-line { max-width: 660px; padding: 0 0 8px; text-align: center; }
-.lu-hub .hub-scroll { display: flex; flex-direction: column; flex: 1 1 0%; min-width: 0; min-height: 0; overflow-y: auto; border-top: 1px solid var(--hub-sep); }
+.pny-hub .hub-tabs-line { max-width: 660px; padding: 0 0 8px; text-align: center; }
+.pny-hub .hub-scroll { display: flex; flex-direction: column; flex: 1 1 0%; min-width: 0; min-height: 0; overflow-y: auto; border-top: 1px solid var(--hub-sep); }
 /* Shorter than the room: in its middle. Longer: from the top (the auto
    margins are then nothing). */
-.lu-hub .hub-center { flex: none; width: 100%; margin-block: auto; }
-.lu-hub .hub-body { min-width: 0; }
-.lu-hub .hub-photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.lu-hub .hub-photos li { width: 104px; }
-.lu-hub .hub-photos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.pny-hub .hub-center { flex: none; width: 100%; margin-block: auto; }
+.pny-hub .hub-body { min-width: 0; }
+.pny-hub .hub-photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pny-hub .hub-photos li { width: 104px; }
+.pny-hub .hub-photos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
 /* The row over the prompt window: Image, Swap, Motion, Talk as text, with
    one quiet ground for the one that is picked. */
-.lu-hub .hub-act { display: inline-flex; gap: 2px; }
-.lu-hub .hub-act-item { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid transparent; border-radius: 6px; color: var(--hub-muted); white-space: nowrap; }
-.lu-hub .hub-act-item--on { border-color: var(--hub-edge); background: var(--hub-hov); color: var(--hub-text); font-weight: 500; }
+.pny-hub .hub-act { display: inline-flex; gap: 2px; }
+.pny-hub .hub-act-item { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid transparent; border-radius: 6px; color: var(--hub-muted); white-space: nowrap; }
+.pny-hub .hub-act-item--on { border-color: var(--hub-edge); background: var(--hub-hov); color: var(--hub-text); font-weight: 500; }
 @media (max-width: 520px) {
-  .lu-hub .hub-act-item { padding: 0 8px; }
-  .lu-hub .hub-act-item svg { display: none; }
+  .pny-hub .hub-act-item { padding: 0 8px; }
+  .pny-hub .hub-act-item svg { display: none; }
 }
 
 /* The pages of the area: "New character" and the training. */
-.lu-hub .hub-page { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; }
+.pny-hub .hub-page { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; }
 /* Two equal columns, so the gap between them lies exactly on the middle axis
    of the prompt window, and the block stands in the middle of the room like
    the page before it. It may scroll on a low window, without a bar. */
-.lu-hub .hub-new { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding: 12px 0 10px; }
-.lu-hub .hub-new-scroll { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; overflow-y: auto; scrollbar-width: none; }
-.lu-hub .hub-new-scroll::-webkit-scrollbar { width: 0; height: 0; }
-.lu-hub .hub-new input.hub-name-field { outline: none; box-shadow: none; }
-.lu-hub .hub-after { margin-top: 22px; padding-top: 2px; }
-.lu-hub .hub-train-scroll { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; overflow-y: auto; scrollbar-width: none; }
-.lu-hub .hub-train-scroll::-webkit-scrollbar { width: 0; height: 0; }
+.pny-hub .hub-new { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding: 12px 0 10px; }
+.pny-hub .hub-new-scroll { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.pny-hub .hub-new-scroll::-webkit-scrollbar { width: 0; height: 0; }
+.pny-hub .hub-new input.hub-name-field { outline: none; box-shadow: none; }
+.pny-hub .hub-after { margin-top: 22px; padding-top: 2px; }
+.pny-hub .hub-train-scroll { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.pny-hub .hub-train-scroll::-webkit-scrollbar { width: 0; height: 0; }
 @media (max-width: 760px) {
-  .lu-hub .hub-new { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .pny-hub .hub-new { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
-.lu-hub .hub-drop { border: 1px dashed color-mix(in srgb, var(--hub-dim) 60%, transparent); border-radius: 8px; }
-.lu-hub .hub-drop--over { border-color: var(--hub-acc); background: var(--hub-fill); }
-.lu-hub .hub-thumb { display: block; width: 62px; height: 62px; object-fit: cover; border-radius: 6px; }
-.lu-hub .hub-name-field { border-color: var(--hub-edge); }
-.lu-hub input.hub-name-field:not(.hub-fs-20) { font-size: calc(16px / var(--ui-scale, 1.15)); line-height: 1.4; }
-.lu-hub .hub-path { font-family: ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace; font-size: calc(12px / var(--ui-scale, 1.15)); }
-.lu-hub .hub-radio { position: relative; width: 15px; height: 15px; border: 1.5px solid var(--hub-dim); border-radius: 50%; }
-.lu-hub .hub-radio--on { border-color: var(--hub-acc); }
-.lu-hub .hub-radio--on::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--hub-acc); }
+.pny-hub .hub-drop { border: 1px dashed color-mix(in srgb, var(--hub-dim) 60%, transparent); border-radius: 8px; }
+.pny-hub .hub-drop--over { border-color: var(--hub-acc); background: var(--hub-fill); }
+.pny-hub .hub-thumb { display: block; width: 62px; height: 62px; object-fit: cover; border-radius: 6px; }
+.pny-hub .hub-name-field { border-color: var(--hub-edge); }
+.pny-hub input.hub-name-field:not(.hub-fs-20) { font-size: calc(16px / var(--ui-scale, 1.15)); line-height: 1.4; }
+.pny-hub .hub-path { font-family: ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace; font-size: calc(12px / var(--ui-scale, 1.15)); }
+.pny-hub .hub-radio { position: relative; width: 15px; height: 15px; border: 1.5px solid var(--hub-dim); border-radius: 50%; }
+.pny-hub .hub-radio--on { border-color: var(--hub-acc); }
+.pny-hub .hub-radio--on::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--hub-acc); }
 
 /* The training page: what is next and its one button, on the middle axis. */
-.lu-hub .hub-train { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; padding: 18px 0 14px; }
-.lu-hub .hub-train [data-testid="trainer-download-line"] { max-width: 460px; text-transform: none; letter-spacing: normal; font-size: calc(12.5px / var(--ui-scale, 1.15)); }
-.lu-hub .hub-train-steps { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
-.lu-hub .hub-train-input { height: 40px; padding: 0 12px; border: 1px solid var(--hub-edge); border-radius: 8px; background: transparent; outline: none; font-size: calc(15px / var(--ui-scale, 1.15)); }
-.lu-hub .hub-train-input:focus { border-color: var(--hub-acc); }
-.lu-hub .hub-train-input::placeholder { color: var(--hub-dim); }
-.lu-hub .hub-train-more { text-align: center; }
-.lu-hub .hub-train-more > summary { list-style: none; }
-.lu-hub .hub-train-more > summary::-webkit-details-marker { width: 0; height: 0; visibility: hidden; }
-.lu-hub .hub-train-more[open] .hub-train-chev { transform: rotate(180deg); }
-.lu-hub .hub-train-photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.lu-hub .hub-train-photo { position: relative; width: 56px; height: 56px; }
-.lu-hub .hub-train-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
-.lu-hub .hub-train-add { display: grid; place-items: center; width: 56px; height: 56px; border: 1px dashed color-mix(in srgb, var(--hub-dim) 60%, transparent); border-radius: 6px; color: var(--hub-dim); }
-.lu-hub .hub-train-add:hover { color: var(--hub-text); border-color: var(--hub-text); }
+.pny-hub .hub-train { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; padding: 18px 0 14px; }
+.pny-hub .hub-train [data-testid="trainer-download-line"] { max-width: 460px; text-transform: none; letter-spacing: normal; font-size: calc(12.5px / var(--ui-scale, 1.15)); }
+.pny-hub .hub-train-steps { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.pny-hub .hub-train-input { height: 40px; padding: 0 12px; border: 1px solid var(--hub-edge); border-radius: 8px; background: transparent; outline: none; font-size: calc(15px / var(--ui-scale, 1.15)); }
+.pny-hub .hub-train-input:focus { border-color: var(--hub-acc); }
+.pny-hub .hub-train-input::placeholder { color: var(--hub-dim); }
+.pny-hub .hub-train-more { text-align: center; }
+.pny-hub .hub-train-more > summary { list-style: none; }
+.pny-hub .hub-train-more > summary::-webkit-details-marker { width: 0; height: 0; visibility: hidden; }
+.pny-hub .hub-train-more[open] .hub-train-chev { transform: rotate(180deg); }
+.pny-hub .hub-train-photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pny-hub .hub-train-photo { position: relative; width: 56px; height: 56px; }
+.pny-hub .hub-train-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.pny-hub .hub-train-add { display: grid; place-items: center; width: 56px; height: 56px; border: 1px dashed color-mix(in srgb, var(--hub-dim) 60%, transparent); border-radius: 6px; color: var(--hub-dim); }
+.pny-hub .hub-train-add:hover { color: var(--hub-text); border-color: var(--hub-text); }
 
 /* No character yet: the three steps and the one button, in the middle. */
-.lu-hub .hub-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1 1 0%; min-height: 0; overflow-y: auto; padding: 16px 0; }
-.lu-hub .hub-steps { width: 100%; max-width: 420px; border-top: 1px solid var(--hub-sep); }
+.pny-hub .hub-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1 1 0%; min-height: 0; overflow-y: auto; padding: 16px 0; }
+.pny-hub .hub-steps { width: 100%; max-width: 420px; border-top: 1px solid var(--hub-sep); }
 /* The NEW mark on the Character pill: accent on a faint accent ground. */
-.lu-new-mark { font-size: 7px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.4; }
+.pny-new-mark { font-size: 7px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.4; }

@@ -1,7 +1,7 @@
 // Watchers: what the four tools do. Loaded on the first call
 // (api/mcp/watcher-tools.ts registers them).
 //
-// Every change goes through the same gate as LU's other self-control actions
+// Every change goes through the same gate as PNY's other self-control actions
 // (confirmAction: the policy, then the card): the user's own message has to
 // be about a later time or a watcher, a run that read foreign content may not
 // hand out the shell or a folder outside, and nothing is made before the yes.
@@ -117,7 +117,7 @@ export async function executeWatcherCreate(args: ToolArgs, run?: AgentRunContext
     `Task: ${clipTask(task)}`,
     `May use: ${rightsText(rights, folder)}`,
     modelLine(model),
-    'Runs while LU is open or in the tray, also with the window closed. Ends when you quit LU.',
+    'Runs while PNY is open or in the tray, also with the window closed. Ends when you quit PNY.',
   ]
   const refused = await confirmAction(run, signal, {
     key: 'watcher_create', title: `Make the watcher "${name}"`, details, strong: isStrong(rights), what: 'a watcher',
@@ -132,7 +132,7 @@ export async function executeWatcherCreate(args: ToolArgs, run?: AgentRunContext
     void greetOnce(w)
     const next = w.next_at ? whenText(w.next_at, Date.now()) : 'now'
     return `Watcher "${w.name}" is set (id ${w.id.slice(0, 8)}): ${repeatText(w.schedule)}, next run ${next}. `
-      + 'It runs as long as LU runs, also with the window closed, and ends when LU quits. The user sees it above the message box.'
+      + 'It runs as long as PNY runs, also with the window closed, and ends when PNY quits. The user sees it above the message box.'
   } catch (e) {
     return `Error: ${e instanceof Error ? e.message : String(e)} Nothing was made.`
   }

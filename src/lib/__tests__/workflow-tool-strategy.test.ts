@@ -92,10 +92,10 @@ describe('the workflow engine gets the same layered resolution as the Agent surf
   })
 
   it('NEGATIVE CONTROL: genuine cloud models stay native', async () => {
-    models = [{ name: 'lu-cloud::qwen3-32b', type: 'text', supportsTools: true }]
+    models = [{ name: 'pny-cloud::qwen3-32b', type: 'text', supportsTools: true }]
     const resolveStrategy = await loadResolver()
     expect((await resolveStrategy('anthropic::claude-sonnet-4-20250514')).strategy).toBe('native')
-    expect((await resolveStrategy('lu-cloud::qwen3-32b')).strategy).toBe('native')
+    expect((await resolveStrategy('pny-cloud::qwen3-32b')).strategy).toBe('native')
   })
 
   it('NEGATIVE CONTROL: /api/show is never probed for a non-Ollama model', async () => {

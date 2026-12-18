@@ -19,8 +19,8 @@ import { join } from 'path'
 
 const ROOT = process.cwd()
 const read = (file: string) => readFileSync(join(ROOT, file), 'utf8')
-const downloads = read('src-tauri/plugins/lu-native/ios/Sources/Downloads.swift')
-const guard = read('src-tauri/plugins/lu-native/ios/Sources/NetGuard.swift')
+const downloads = read('src-tauri/plugins/pny-native/ios/Sources/Downloads.swift')
+const guard = read('src-tauri/plugins/pny-native/ios/Sources/NetGuard.swift')
 
 describe('headers of a download the system makes (iOS)', () => {
   it('the one place that builds the request sets only the filtered headers', () => {
@@ -53,7 +53,7 @@ describe('headers of a download the system makes (iOS)', () => {
   })
 
   it('Android keeps the caller headers on the first host itself', () => {
-    const kotlin = read('src-tauri/plugins/lu-native/android/src/main/java/com/purpledoubled/lunative/DownloadEngine.kt')
+    const kotlin = read('src-tauri/plugins/pny-native/android/src/main/java/com/purpledoubled/pnynative/DownloadEngine.kt')
     expect(kotlin).toMatch(/if \(url\.host\.equals\(origin\.host, ignoreCase = true\) && url\.protocol == origin\.protocol && url\.port == origin\.port\) \{\s+for \(\(k, v\) in r\.headers\) c\.setRequestProperty\(k, v\)/)
     expect(kotlin).toContain('c.instanceFollowRedirects = false')
   })

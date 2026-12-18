@@ -70,7 +70,7 @@ export function ThinkingBlock({ thinking, streaming, label = 'Thinking' }: Props
                 aria-label="Toggle thinking details"
             >
                 <Brain size={10} className="text-blue-400/70 shrink-0" />
-                <span className={`t-micro italic pr-0.5 text-blue-400 ${streaming ? 'lu-tool-shimmer' : ''}`}>{streaming ? 'Thinking' : label}</span>
+                <span className={`t-micro italic pr-0.5 text-blue-400 ${streaming ? 'pny-tool-shimmer' : ''}`}>{streaming ? 'Thinking' : label}</span>
                 {streaming && seconds > 0 && (
                     <span className="t-micro tabular-nums text-blue-400/50" aria-hidden="true" data-testid="thinking-seconds">{seconds}s</span>
                 )}

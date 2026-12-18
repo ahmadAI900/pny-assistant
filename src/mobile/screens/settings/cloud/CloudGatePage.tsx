@@ -6,7 +6,7 @@
  * plan found. Plans are bought on the website in the system browser; when
  * the user comes back, "check again" reads the account anew.
  *
- * Round 51 (mobile-docs/plaene/LU-CLOUD-SEITE.md, rounds 1 and 2): the title
+ * Round 51 (mobile-docs/plaene/PNY-CLOUD-SEITE.md, rounds 1 and 2): the title
  * stands once, in the header. At the top the number band: one large total
  * and the parts small below it (parts/cloud-counts.ts, counted by one rule).
  * The one filled button of every state stands in the fixed footer of the

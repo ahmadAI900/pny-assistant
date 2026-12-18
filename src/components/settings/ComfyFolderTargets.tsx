@@ -3,7 +3,7 @@ import { loadComfyFolderTargets, sourceLabel, type ComfyFolderTargets as Targets
 import { HINWEIS_TEXT } from '../../lib/hinweis'
 
 /**
- * GH #183: where LU puts ComfyUI models, input and output, one short line per
+ * GH #183: where PNY puts ComfyUI models, input and output, one short line per
  * kind, with the file the folder came from. Read again when the ComfyUI path
  * or its running state changes, because both change the answer.
  */
@@ -19,7 +19,7 @@ export function ComfyFolderTargets({ path, running }: { path?: string | null; ru
   if (!targets?.shown) return null
   return (
     <div className="space-y-0.5" data-testid="comfy-folder-targets">
-      <span className="t-micro text-gray-700 dark:text-gray-400">Folders LU uses</span>
+      <span className="t-micro text-gray-700 dark:text-gray-400">Folders PNY uses</span>
       {targets.models.map((row) => (
         <p key={row.key} className={`t-micro break-all ${HINWEIS_TEXT.ruhig}`}>
           <span className="text-gray-700 dark:text-gray-300">{row.key}</span>: <span className="font-mono">{row.dir}</span> ({sourceLabel(row.source)})

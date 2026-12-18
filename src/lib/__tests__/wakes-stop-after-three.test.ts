@@ -16,7 +16,7 @@ function rig() {
     tasks: () => st.tasks,
     isRunning: () => false,
     isStopped: () => false,
-    activeModel: () => 'lu-cloud::x',
+    activeModel: () => 'pny-cloud::x',
     send: async (t) => { sent.push(t); st.tasks = st.tasks.map((x) => ({ ...x, reported: true })) },
     lastUserTurn: () => st.userTurn,
     setTimer: (fn) => { timers.push(fn); return timers.length },

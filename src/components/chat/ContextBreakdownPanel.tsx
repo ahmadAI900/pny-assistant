@@ -68,7 +68,7 @@ export function ContextBreakdownPanel({
     >
       <div className="flex items-baseline justify-between gap-2">
         <span className="t-label text-gray-400">Context use</span>
-        <span data-testid="context-breakdown-total" className="t-micro lu-hud-num text-gray-600 dark:text-gray-300">
+        <span data-testid="context-breakdown-total" className="t-micro pny-hud-num text-gray-600 dark:text-gray-300">
           {about ? 'about ' : ''}{tokensText(breakdown.total)} of {formatContextWindow(window)}
         </span>
       </div>
@@ -112,7 +112,7 @@ export function ContextBreakdownPanel({
                 style={{ width: r.tokens > 0 ? `max(2px, ${lay.share[r.key] * 100}%)` : '0' }}
               />
             </span>
-            <span className={`text-right lu-hud-num ${r.unknown ? 'text-gray-400' : 'text-gray-600 dark:text-gray-300'}`}>
+            <span className={`text-right pny-hud-num ${r.unknown ? 'text-gray-400' : 'text-gray-600 dark:text-gray-300'}`}>
               {r.unknown ? 'not yet' : tokensText(r.tokens)}
             </span>
           </li>
@@ -137,7 +137,7 @@ export function ContextBreakdownPanel({
               style={{ width: `${(lay.free / window) * 100}%` }}
             />
           </span>
-          <span className="text-right lu-hud-num text-gray-400">{tokensText(lay.free)}</span>
+          <span className="text-right pny-hud-num text-gray-400">{tokensText(lay.free)}</span>
         </li>
       </ul>
 

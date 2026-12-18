@@ -170,14 +170,14 @@ pub fn named_target(role: String, name: String, ancestors: impl IntoIterator<Ite
 /// means the platform could not say, which counts as sensitive.
 pub fn sensitive_click(element: Option<&ElementInfo>) -> Option<String> {
     let Some(element) = element else {
-        return Some("LU cannot tell what this click would press.".to_string());
+        return Some("PNY cannot tell what this click would press.".to_string());
     };
     if is_text_container(&element.role) {
         return None;
     }
     // A command without a name says nothing about what it does.
     if element.name.trim().is_empty() && is_command(&element.role) {
-        return Some("The click target is a button without a name, so LU cannot tell what it would press.".to_string());
+        return Some("The click target is a button without a name, so PNY cannot tell what it would press.".to_string());
     }
     let (word, effect) = word_hit(&element.name)?;
     Some(format!("The click target \"{}\" contains \"{word}\", which usually {effect}.", shorten(&element.name)))
@@ -226,14 +226,14 @@ pub fn sensitive_key(chord: &Chord, focused: Option<&ElementInfo>) -> Option<Str
         // the button that has the focus, and a letter presses the button
         // with that access key ("y" for Yes in a message box) or runs a
         // one-key command of the app. Judged like a click, with the same
-        // rule for a target LU cannot name.
+        // rule for a target PNY cannot name.
         KeyName::Space | KeyName::Char(_) if !in_text && chord.modifiers.iter().all(|m| *m == Modifier::Shift) => Some(match focused {
             Some(control) if !control.name.trim().is_empty() => format!(
                 "This key is pressed outside a text field, where it can press \"{}\" or run a command of the app.",
                 shorten(&control.name)
             ),
             Some(_) => "This key is pressed outside a text field, where it can press a button or run a command of the app.".to_string(),
-            None => "LU cannot tell which control has the focus, and this key can press a button or run a command of the app.".to_string(),
+            None => "PNY cannot tell which control has the focus, and this key can press a button or run a command of the app.".to_string(),
         }),
         _ => None,
     }
@@ -242,7 +242,7 @@ pub fn sensitive_key(chord: &Chord, focused: Option<&ElementInfo>) -> Option<Str
 /// Alt with a character. On Windows and Linux that is an access key: it
 /// presses the button or opens the menu that carries the underlined letter,
 /// from anywhere in the window and also out of a text field (Alt+S sends in
-/// a mail program). Judged like a click on a control LU cannot name. On
+/// a mail program). Judged like a click on a control PNY cannot name. On
 /// macOS Option with a character types a character, so nothing is asked.
 /// Control with Alt is the AltGr key, which types too.
 pub fn sensitive_access_key(platform: Platform, chord: &Chord) -> Option<String> {
@@ -251,7 +251,7 @@ pub fn sensitive_access_key(platform: Platform, chord: &Chord) -> Option<String>
         && !chord.has(Modifier::Control)
         && !chord.has(Modifier::Meta)
         && platform != Platform::MacOs;
-    access_key.then(|| "Alt with a character presses the button or opens the menu with that access key, and LU cannot tell which one.".to_string())
+    access_key.then(|| "Alt with a character presses the button or opens the menu with that access key, and PNY cannot tell which one.".to_string())
 }
 
 /// Typed text. A line break is an Enter key, and a tab is a Tab key: outside
@@ -401,7 +401,7 @@ mod tests {
 
     #[test]
     fn opening_a_program_or_script_is_sensitive_and_opening_a_document_is_not() {
-        for name in ["setup.exe", "Invoice.PDF.EXE", "run.bat", "deploy.ps1", "Tool.lnk", "LU.app", "install.command", "build.sh"] {
+        for name in ["setup.exe", "Invoice.PDF.EXE", "run.bat", "deploy.ps1", "Tool.lnk", "PNY.app", "install.command", "build.sh"] {
             assert!(sensitive_open(Some(&el("ListItem", name))).is_some(), "{name}");
         }
         for name in ["notes.txt", "report.docx", "photo.jpg", "Documents", "exe", ".sh", "archive.zip"] {
@@ -409,7 +409,7 @@ mod tests {
         }
         // A word selected in an editor is not a file.
         assert!(sensitive_open(Some(&el("Document", "main.py"))).is_none());
-        // What LU cannot name is already sensitive as a click.
+        // What PNY cannot name is already sensitive as a click.
         assert!(sensitive_open(None).is_none());
     }
 

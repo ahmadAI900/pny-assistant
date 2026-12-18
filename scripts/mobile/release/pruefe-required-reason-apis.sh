@@ -2,7 +2,7 @@
 # Sucht im fertigen iOS-Programm nach Symbolen der Required-Reason-APIs von Apple.
 # Damit laesst sich PrivacyInfo.xcprivacy gegen den echten Bau pruefen, statt zu raten.
 #
-# Aufruf:  sh pruefe-required-reason-apis.sh PFAD/zu/LU.app
+# Aufruf:  sh pruefe-required-reason-apis.sh PFAD/zu/PNY.app
 set -eu
 APP="${1:?Pfad zum .app angeben}"
 NAME="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Info.plist")"

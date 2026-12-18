@@ -1,7 +1,7 @@
 /**
  * GitHub #196: the LTX 2.5 image-to-video template of Comfy-Org runs in
- * ComfyUI but not in LU. What LU did wrong with it, one case each:
- *   - every VAE and CLIP loader got the one file LU picked, though the
+ * ComfyUI but not in PNY. What PNY did wrong with it, one case each:
+ *   - every VAE and CLIP loader got the one file PNY picked, though the
  *     workflow needs a video and an audio VAE, a text encoder and a prompt
  *     enhancer;
  *   - without a KSampler the first CLIPTextEncode counted as the positive
@@ -29,13 +29,13 @@ vi.mock('../comfyui', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../comfyui')>()),
   getVAEModels: vi.fn(async () => installed.vae),
   getCLIPModels: vi.fn(async () => installed.clip),
-  findMatchingVAE: vi.fn(async () => 'lu_pick_vae.safetensors'),
-  findMatchingCLIP: vi.fn(async () => 'lu_pick_clip.safetensors'),
+  findMatchingVAE: vi.fn(async () => 'pny_pick_vae.safetensors'),
+  findMatchingCLIP: vi.fn(async () => 'pny_pick_clip.safetensors'),
 }))
 
 const { autoDetectParameterMap, injectParameters, parseImportedWorkflow } = await import('../workflows')
 const { readWorkflowText } = await import('../workflow-import')
-const { luSetInputs, paramKey } = await import('../workflow-params')
+const { pnySetInputs, paramKey } = await import('../workflow-params')
 
 const portrait: VideoParams = {
   prompt: 'a lighthouse at dusk', negativePrompt: 'blurry', model: 'ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors',
@@ -79,14 +79,14 @@ describe('VAE and CLIP loaders keep the files the workflow names', () => {
     expect(sent['5'].inputs?.type).toBe('ltxv')
   })
 
-  it('only a file this ComfyUI lacks is replaced by LU\'s pick', async () => {
+  it('only a file this ComfyUI lacks is replaced by PNY\'s pick', async () => {
     installed.vae = ['ltx-2.5-video-vae-bf16.safetensors']
     installed.clip = []
     const wf = ltxGraph()
     const sent = await injectParameters(wf, autoDetectParameterMap(wf), portrait, 'ltx25')
     expect(sent['6'].inputs?.vae_name).toBe('ltx-2.5-video-vae-bf16.safetensors')
-    expect(sent['7'].inputs?.vae_name).toBe('lu_pick_vae.safetensors')
-    expect(sent['5'].inputs?.clip_name).toBe('lu_pick_clip.safetensors')
+    expect(sent['7'].inputs?.vae_name).toBe('pny_pick_vae.safetensors')
+    expect(sent['5'].inputs?.clip_name).toBe('pny_pick_clip.safetensors')
   })
 
   it('a VAE the user chose still wins', async () => {
@@ -111,7 +111,7 @@ describe('prompt roles come from the wires, not from the order of the encoders',
     expect(sent['1'].inputs?.text).toBe('blurry')
   })
 
-  it('a map saved by an older LU with the roles swapped is mended on the run', async () => {
+  it('a map saved by an older PNY with the roles swapped is mended on the run', async () => {
     const wf = ltxGraph()
     const stale = { ...autoDetectParameterMap(wf), positivePrompt: { nodeId: '1', inputKey: 'text' }, negativePrompt: { nodeId: '2', inputKey: 'text' } }
     const sent = await injectParameters(wf, stale, portrait, 'ltx25')
@@ -119,7 +119,7 @@ describe('prompt roles come from the wires, not from the order of the encoders',
     expect(sent['8'].inputs?.value).toBe('a lighthouse at dusk')
     expect(sent['2'].inputs?.text).toEqual(['8', 0])
     // And the list of editable values agrees with the run.
-    expect(luSetInputs(wf, stale).get(paramKey('8', 'value'))?.label).toBe('Prompt')
+    expect(pnySetInputs(wf, stale).get(paramKey('8', 'value'))?.label).toBe('Prompt')
   })
 
   it('a KSampler workflow keeps its prompts as before', () => {
@@ -134,13 +134,13 @@ describe('prompt roles come from the wires, not from the order of the encoders',
   })
 })
 
-describe('ResolutionSelector follows LU\'s size', () => {
+describe('ResolutionSelector follows PNY\'s size', () => {
   it('portrait picks 9:16 and keeps the megapixels of the workflow', async () => {
     const wf = ltxGraph()
     const sent = await injectParameters(wf, autoDetectParameterMap(wf), portrait, 'ltx25')
     expect(sent['10'].inputs?.aspect_ratio).toBe('9:16 (Portrait Widescreen)')
     expect(sent['10'].inputs?.megapixels).toBe(0.9)
-    expect(luSetInputs(wf, autoDetectParameterMap(wf)).get(paramKey('10', 'aspect_ratio'))?.label).toBe('Aspect ratio')
+    expect(pnySetInputs(wf, autoDetectParameterMap(wf)).get(paramKey('10', 'aspect_ratio'))?.label).toBe('Aspect ratio')
   })
 
   it('square and landscape sizes find their option too', async () => {
@@ -176,7 +176,7 @@ const fromV3 = async (types: string[]) => {
 }
 
 describe('the LTX 2.5 i2v template of Comfy-Org, import to injection', () => {
-  it('goes from file to the graph LU sends, with the prompt, files and aspect ratio right', async () => {
+  it('goes from file to the graph PNY sends, with the prompt, files and aspect ratio right', async () => {
     const read = await readWorkflowText(templateText, fromV3)
     if (!read.ok) throw new Error(`import failed: ${read.reason}`)
     expect(read.format).toBe('ui')

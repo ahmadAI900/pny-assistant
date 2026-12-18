@@ -9,7 +9,7 @@
  * The dialog shows exactly this list before anything is deleted, so a file
  * that is kept says why it is kept.
  *
- * Nothing outside LU's own folders goes: a file in the user's own model
+ * Nothing outside PNY's own folders goes: a file in the user's own model
  * folder (Storage) and a file another installed model still needs are kept,
  * and both are named.
  */
@@ -59,7 +59,7 @@ function total(files: UninstallFile[]): number {
 
 /** Why a file found on the disk stays, or undefined when it may go. */
 function keepReason(found: FileOnDisk, usedBy: string[]): string | undefined {
-  if (found.ownFolder) return 'In your own model folder (Storage). LU does not delete there.'
+  if (found.ownFolder) return 'In your own model folder (Storage). PNY does not delete there.'
   if (found.copies > 1) return 'There is more than one copy in the model folders. Remove the right one in the ComfyUI folder.'
   if (usedBy.length) return `Still needed by ${usedBy.join(', ')}.`
   return undefined
@@ -145,7 +145,7 @@ export function engineUninstallPlan(title: string, files: readonly { path: strin
 }
 
 /** The plan for an Ollama model. Ollama keeps its files as shared layers,
- *  so LU can name the model's size and not the files. */
+ *  so PNY can name the model's size and not the files. */
 export function ollamaUninstallPlan(name: string, bytes: number): UninstallPlan {
   return {
     kind: 'ollama',

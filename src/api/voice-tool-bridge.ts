@@ -218,7 +218,7 @@ export class VoiceToolBridge {
 
   private async approve(id: string, name: string, args: Record<string, unknown>, signal: AbortSignal): Promise<boolean> {
     if (signal.aborted) return false
-    // 314: LU's approval guard in Rust is folded in (lib/agent-core/agent-approval):
+    // 314: PNY's approval guard in Rust is folded in (lib/agent-core/agent-approval):
     // a card where Rust will ask, none where its system dialog asks.
     const conv = this.options.run.conversationId
     const level = guardLevel(this.level(name), name, args, { conversationId: conv, scope: ruleScope(getActiveWorkspace(this.options.run), conv) })

@@ -7,7 +7,7 @@
  * silently coerces onto a real i2v model at submit time (see
  * src/stores/__tests__/cloudCatalogStore.test.ts, "animate with a t2v-only
  * pick -> first i2v-capable clip model"). Web parity: createStore's
- * animateFrom (lu-300-web) does the equivalent set.
+ * animateFrom (pny-300-web) does the equivalent set.
  *
  * CreateExperimental.tsx pulls in useCreate/useCloudCreate/useCloudSession
  * and a dozen api/discover modules through CreateContext, so a full render

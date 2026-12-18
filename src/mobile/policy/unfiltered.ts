@@ -22,7 +22,7 @@
  *    server gave is not changed, only what this build draws,
  *  - without it: not listed.
  *
- * The routed id of a model ("lu-cloud::maker/model") is never a name: no
+ * The routed id of a model ("pny-cloud::maker/model") is never a name: no
  * build shows it, and a store build does not even fall back to it.
  *
  * Every screen asks here, so the questions are answered the same way in the
@@ -62,7 +62,7 @@ export const UNNAMED_CLOUD_MODEL = POLICY.unnamedCloudModel
 
 /** What a Cloud chat model must carry to be judged. */
 export interface NamedCloudModel {
-  /** The id the store keeps ("lu-cloud::maker/model"). */
+  /** The id the store keeps ("pny-cloud::maker/model"). */
   name: string
   displayName?: string
   /** The name the catalogue route itself gives the model (types/models.ts). */
@@ -73,7 +73,7 @@ export interface NamedCloudModel {
   unrestricted?: unknown
 }
 
-/** The last part of a routed id, with the separators of an id read as blanks: "lu-cloud::maker/Atlas-8B_v2" reads "Atlas 8B v2". */
+/** The last part of a routed id, with the separators of an id read as blanks: "pny-cloud::maker/Atlas-8B_v2" reads "Atlas 8B v2". */
 function nameFromId(id: string): string {
   const bare = id.includes('::') ? id.slice(id.indexOf('::') + 2) : id
   const last = bare.split(/[\\/]/).pop() ?? bare
@@ -133,7 +133,7 @@ export function cloudModelShown(model: NamedCloudModel, policy: UnfilteredSwitch
 const sameName = (name: string) => name.toLowerCase().replace(/\s+/g, ' ').trim()
 
 /** A row of a list that is a LU Cloud chat model. Rows of this phone and of the user's own providers are named elsewhere. */
-const isCloudRow = (model: NamedCloudModel & { provider?: string }) => model.provider === 'lu-cloud' || model.name.startsWith('lu-cloud::')
+const isCloudRow = (model: NamedCloudModel & { provider?: string }) => model.provider === 'pny-cloud' || model.name.startsWith('pny-cloud::')
 
 const shownLists = new WeakMap<ReadonlyArray<NamedCloudModel>, { key: string; names: ReadonlyMap<string, ShownName> }>()
 

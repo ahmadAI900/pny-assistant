@@ -1,9 +1,9 @@
-// The mark an action of LU's self-control tools leaves under its tool result
+// The mark an action of PNY's self-control tools leaves under its tool result
 // (C60), for the card that stays after the yes. Its own file so the card, the
 // tools and the registration can share it without a cycle.
 
 /** The line an action puts under its answer, for the card that stays. */
-const ACTION_MARK = /<!-- lu-action (\{.*?\}) -->/
+const ACTION_MARK = /<!-- pny-action (\{.*?\}) -->/
 
 export interface SelfControlAction {
   kind: 'model' | 'service' | 'download'
@@ -24,4 +24,4 @@ export function parseSelfControlAction(result: string | null | undefined): SelfC
   }
 }
 
-export const markOf = (a: SelfControlAction) => `<!-- lu-action ${JSON.stringify(a)} -->`
+export const markOf = (a: SelfControlAction) => `<!-- pny-action ${JSON.stringify(a)} -->`

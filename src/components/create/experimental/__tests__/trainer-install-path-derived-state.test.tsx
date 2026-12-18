@@ -85,7 +85,7 @@ function readyStatus(overrides: Partial<Record<string, unknown>> = {}) {
     dit: 'x',
     textEncoder: 'x',
     vae: 'x',
-    root: '/data/lu/musubi',
+    root: '/data/pny/musubi',
     customized: false,
     suggestedRoot: null,
     install: { status: 'idle', logs: [] },
@@ -125,13 +125,13 @@ describe('Lint-Fix Wahrheitstabelle: abgeleiteter installPath ueber den Reinstal
     // gesetzt, den er nie gewaehlt hat. Ein Vorschlag gilt nur fuer die
     // ERSTE Installation (das Erstsetup-Gate, das hier gar nicht rendert,
     // weil envReady bereits wahr ist).
-    mockedStatus = readyStatus({ customized: false, suggestedRoot: '/mnt/e/LU-Trainer', root: 'C:\\test-trainer' })
+    mockedStatus = readyStatus({ customized: false, suggestedRoot: '/mnt/e/PNY-Trainer', root: 'C:\\test-trainer' })
     await openAndConfirmReinstall()
     expect(installCharacterTrainer).toHaveBeenCalledWith(undefined)
   })
 
   it('GEGENPROBE: customized true UND suggestedRoot gesetzt -- der eigene Ordner gewinnt, nicht der Vorschlag', async () => {
-    mockedStatus = readyStatus({ customized: true, suggestedRoot: '/mnt/e/LU-Trainer', root: 'D:\\CustomTrainer' })
+    mockedStatus = readyStatus({ customized: true, suggestedRoot: '/mnt/e/PNY-Trainer', root: 'D:\\CustomTrainer' })
     await openAndConfirmReinstall()
     expect(installCharacterTrainer).toHaveBeenCalledWith('D:\\CustomTrainer')
   })
@@ -141,12 +141,12 @@ describe('B3: ein zurueckgezogener suggestedRoot im laufenden Panel (Erstsetup-G
   it('THE FIX: verschwindet der Vorschlag aus einem spaeteren Status, faellt das Feld auf leer zurueck statt den alten Vorschlag festzuhalten', async () => {
     mockedStatus = {
       envReady: false, basesReady: false, dit: null, textEncoder: null, vae: null,
-      root: '/data/lu/musubi', customized: false, suggestedRoot: '/mnt/e/LU-Trainer',
+      root: '/data/pny/musubi', customized: false, suggestedRoot: '/mnt/e/PNY-Trainer',
       install: { status: 'idle', logs: [] },
     }
     render(<SpecialControls intent="character" />)
-    const feld = (await screen.findByDisplayValue('/mnt/e/LU-Trainer')) as HTMLInputElement
-    expect(feld.value).toBe('/mnt/e/LU-Trainer')
+    const feld = (await screen.findByDisplayValue('/mnt/e/PNY-Trainer')) as HTMLInputElement
+    expect(feld.value).toBe('/mnt/e/PNY-Trainer')
 
     // Ein Klick auf "Set up trainer" startet die 2s-Umfrage in
     // LocalTrainControls, die characterTrainerStatus erneut aufruft -- der
@@ -167,8 +167,8 @@ describe('B3: ein zurueckgezogener suggestedRoot im laufenden Panel (Erstsetup-G
       vi.useRealTimers()
     }
 
-    expect(screen.queryByDisplayValue('/mnt/e/LU-Trainer')).toBeNull()
-    const feldDanach = screen.getByPlaceholderText('e.g. D:\\LU-Trainer') as HTMLInputElement
+    expect(screen.queryByDisplayValue('/mnt/e/PNY-Trainer')).toBeNull()
+    const feldDanach = screen.getByPlaceholderText('e.g. D:\\PNY-Trainer') as HTMLInputElement
     expect(feldDanach.value).toBe('')
   })
 })

@@ -17,7 +17,7 @@
  * (comfyCpuBannerText), which round 14 made honest.
  *
  * 19.09.2026 (Portplan Studio, Paket P5): the owner dropped the per-phase COLOR
- * (sky for loading, green for sampling) in favor of one lu-accent purple
+ * (sky for loading, green for sampling) in favor of one pny-accent purple
  * everywhere, "damit sichtbar ist, dass da etwas passiert", see
  * OutputView.tsx's phaseIcon/phaseBeat. Sampling and idle always rendered the
  * same Sparkles icon as the fallback branch, so the now-pointless standalone
@@ -54,7 +54,7 @@ describe('the waiting circle icon', () => {
     // fallback Sparkles before the color unification too, so dropping the
     // dead check changed nothing sampling ever showed.
     expect(body).not.toMatch(/phase === 'sampling'/)
-    expect(body).toMatch(/return <Sparkles size=\{20\} className="text-lu-accent" \/>\s*$/)
+    expect(body).toMatch(/return <Sparkles size=\{20\} className="text-pny-accent" \/>\s*$/)
   })
 
   it('NEGATIVE: it reads no device fact, so it cannot claim one', () => {

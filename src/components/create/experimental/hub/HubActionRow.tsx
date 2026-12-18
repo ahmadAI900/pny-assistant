@@ -106,9 +106,9 @@ export function HubActionRow() {
   })
   const on = actions.find((a) => a.action === active) ?? null
   return (
-    // The tokens of the area (.lu-hub) come along: the row stands in the
+    // The tokens of the area (.pny-hub) come along: the row stands in the
     // Composer, outside the area's own section.
-    <div className="lu-hub" data-hub-actions>
+    <div className="pny-hub" data-hub-actions>
       {/* The row alone on the middle axis; its price or place and what that
           means stand under it, as one quiet line. */}
       <div className="flex justify-center">

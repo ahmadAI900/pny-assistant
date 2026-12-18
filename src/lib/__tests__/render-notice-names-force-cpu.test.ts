@@ -47,7 +47,7 @@ const read = (rel: string) => readFileSync(resolve(repo, rel), 'utf8')
 
 /** The measured box: one working NVIDIA card, no AMD, Windows, Force CPU set. */
 const FORCED: CpuRenderFacts = { startedCpu: true, mode: 'cpu', hasAmd: false, isWindows: true }
-/** The same box before the user touched the switch: LU fell back on its own. */
+/** The same box before the user touched the switch: PNY fell back on its own. */
 const FELL_BACK: CpuRenderFacts = { ...FORCED, mode: 'auto' }
 
 describe('THE FIX: the render notices name the press, not a missing GPU path', () => {
@@ -74,7 +74,7 @@ describe('THE FIX: the render notices name the press, not a missing GPU path', (
   })
 
   it('no AMD fault report reaches a user who chose the processor himself', () => {
-    // He did not hit a driver problem. Telling him LU could not install a
+    // He did not hit a driver problem. Telling him PNY could not install a
     // PyTorch that drives his card sends him after a fault that is not there.
     const amdWin = cpuCauseSuffix({ startedCpu: true, mode: 'cpu', hasAmd: true, isWindows: true })
     const amdLinux = cpuCauseSuffix({ startedCpu: true, mode: 'cpu', hasAmd: true, isWindows: false })

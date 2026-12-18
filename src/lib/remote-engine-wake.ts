@@ -1,7 +1,7 @@
 /**
  * W72 (GH #270): a phone wakes the LU Engine.
  *
- * LU unloads the chat model for a render (vram-handoff) or on the way into
+ * PNY unloads the chat model for a render (vram-handoff) or on the way into
  * Cloud, and loads it again with the next message on the desktop. A paired
  * phone that asked in between got "Your computer is not reachable" although
  * the computer was right there. Rust now answers the phone "loading"
@@ -10,14 +10,14 @@
  *
  * Not loaded: while a render holds the memory (the phone asks again and gets
  * the model once the render is done), in Cloud mode, and when the engine is
- * switched off in Settings or is not LU's own.
+ * switched off in Settings or is not PNY's own.
  */
 import { log } from './logger'
 
 export const ENGINE_WAKE_EVENT = 'remote-engine-wake'
 
 export interface WakeFacts {
-  /** The chat slot is LU's own engine. */
+  /** The chat slot is PNY's own engine. */
   managed: boolean
   /** The user switched the engine off in Settings. */
   switchedOff: boolean

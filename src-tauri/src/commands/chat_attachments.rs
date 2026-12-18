@@ -4,7 +4,7 @@
 //! history is serialised as one string on every save, every backup and every
 //! restore. A few dozen phone photos made that string hundreds of megabytes
 //! and took the renderer down with "Out of Memory". The WebView now stores a
-//! reference (`lu-attachment:v1:<sha256>`) and the bytes live here.
+//! reference (`pny-attachment:v1:<sha256>`) and the bytes live here.
 //!
 //! Everything that has to touch a whole history with its images happens on
 //! this side, in native memory and off the main thread:
@@ -30,7 +30,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
-pub(crate) const PREFIX: &str = "lu-attachment:v1:";
+pub(crate) const PREFIX: &str = "pny-attachment:v1:";
 pub(crate) const CHAT_KEY: &str = "chat-conversations";
 
 pub(crate) fn attachment_dir() -> Result<PathBuf, String> {
@@ -172,7 +172,7 @@ pub(crate) fn externalize_import(raw: &str, dir: &Path) -> Result<String, String
 
 // ── Export ───────────────────────────────────────────────────────────────
 
-/// Write an export, replacing every `"data": "lu-attachment:v1:<id>"` by the
+/// Write an export, replacing every `"data": "pny-attachment:v1:<id>"` by the
 /// image itself. The WebView sends the small form (references), this streams
 /// the large one to disk, so no full export string ever exists in memory.
 /// A reference whose file is missing stays as it is and is counted.
@@ -260,7 +260,7 @@ pub async fn export_chats_dialog(
     content: String,
     defaultName: String,
 ) -> Result<Option<ExportOutcome>, String> {
-    let name = crate::commands::mobile_native::file_name_for(Some(defaultName), Some("json"), "lu-chats.json");
+    let name = crate::commands::mobile_native::file_name_for(Some(defaultName), Some("json"), "pny-chats.json");
     let saved = crate::commands::mobile_native::save_with_picker(&app, &name, Some("application/json"), move |file| {
         let dir = attachment_dir()?;
         std::fs::File::create(file)
@@ -335,7 +335,7 @@ pub async fn save_chat_attachment_dialog(id: String, defaultName: String, mimeTy
 
 /// The phone version: the image goes through the system's picker like every
 /// other saved file. Putting it into the photo library instead is
-/// `saveToPhotos` of src/lib/lu-native.ts.
+/// `saveToPhotos` of src/lib/pny-native.ts.
 #[cfg(mobile)]
 #[tauri::command]
 #[allow(non_snake_case)]
@@ -616,7 +616,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let conv = serde_json::json!({ "id": "c", "title": "t", "messages": [ { "role": "user", "content": "x", "images": [ { "data": "QUJD", "mimeType": "image/png", "name": "a" } ] } ] });
         for shape in [
-            serde_json::json!({ "app": "locally-uncensored", "conversations": [conv.clone()] }),
+            serde_json::json!({ "app": "pny-assistant", "conversations": [conv.clone()] }),
             serde_json::json!([conv.clone()]),
             conv.clone(),
         ] {

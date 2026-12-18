@@ -32,7 +32,7 @@ describe('Android manifest', () => {
   })
 
   it('is a phone app and not offered for Android TV', () => {
-    // Round 28, R10: the project template carried both lines. LU has no TV
+    // Round 28, R10: the project template carried both lines. PNY has no TV
     // banner and no remote control navigation; without them Play does not
     // list the app for TVs, and nothing else needs the feature line.
     const code = xml().replace(/<!--[\s\S]*?-->/g, '')
@@ -112,12 +112,12 @@ describe('Android manifest', () => {
   })
 
   it('claims a deep link only together with the plugin that handles it', () => {
-    // A BROWSABLE filter for lu:// without tauri-plugin-deep-link opens the
+    // A BROWSABLE filter for pny:// without tauri-plugin-deep-link opens the
     // app for a link it then drops, and the plugin without the filter never
     // hears of one. Both arrive in one step, or neither is here.
     const cargo = readFileSync(join(process.cwd(), 'src-tauri/Cargo.toml'), 'utf8')
     const hasPlugin = /^tauri-plugin-deep-link\s*=/m.test(cargo)
-    const claimsScheme = /<data[^>]*android:scheme="lu"/.test(xml())
+    const claimsScheme = /<data[^>]*android:scheme="pny"/.test(xml())
     expect(claimsScheme).toBe(hasPlugin)
   })
 

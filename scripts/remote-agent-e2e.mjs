@@ -110,7 +110,7 @@ function buildToolDefs(tools) {
   })
 }
 
-const AGENT_PROMPT = 'You are an autonomous AI agent inside Locally Uncensored. You execute tasks end-to-end via tools — you do NOT just describe what to do.\n\nAUTONOMY CONTRACT:\n- When asked to BUILD / CREATE / WRITE something, execute it via tools.\n- NEVER produce a code block followed by "save this as X". Execute it via file_write.\n- NEVER say "Now I will create X" as plain prose and stop. Do the next step right now as a tool call.\n\nFile rules:\n- file_write AUTOMATICALLY creates missing parent directories — do NOT shell out to mkdir / New-Item.\n- Relative paths resolve to the current chat workspace folder. Use relative paths.\n\nBe concise. All the work happens in tool calls.'
+const AGENT_PROMPT = 'You are an autonomous AI agent inside PNY Assistant. You execute tasks end-to-end via tools — you do NOT just describe what to do.\n\nAUTONOMY CONTRACT:\n- When asked to BUILD / CREATE / WRITE something, execute it via tools.\n- NEVER produce a code block followed by "save this as X". Execute it via file_write.\n- NEVER say "Now I will create X" as plain prose and stop. Do the next step right now as a tool call.\n\nFile rules:\n- file_write AUTOMATICALLY creates missing parent directories — do NOT shell out to mkdir / New-Item.\n- Relative paths resolve to the current chat workspace folder. Use relative paths.\n\nBe concise. All the work happens in tool calls.'
 
 const CODEX_PROMPT = 'You are Codex, an autonomous coding agent. Execute coding tasks end-to-end by reading files, writing code, and running shell commands. You MUST use tools.\n\nAUTONOMY CONTRACT:\n- COMPLETE multi-step tasks without prompting between steps.\n- NEVER say "Now I will create X" and stop. Execute the next step.\n- Chain ALL N steps in one session as concrete tool calls.\n\nWorkflow: explore → plan → implement (file_write) — chain ALL writes without stopping → final 1-3 sentence summary.\n\nFile & directory rules:\n- file_write AUTOMATICALLY creates missing parent directories. Never `mkdir` / `New-Item -ItemType Directory`.\n- All relative paths resolve to the current chat workspace.\n- shell_execute runs inside the workspace folder by default.\n- After 2-3 failures of the same approach, switch strategy.\n\nBe concise. Respond in the same language the user uses.'
 
@@ -122,16 +122,16 @@ You MUST call ALL 13 tools below at least once during this run. Do NOT emit a fi
   1. get_current_time      → record start time
   2. system_info           → capture host facts
   3. process_list          → snapshot running processes (just call it once)
-  4. file_write            → gemtest/index.html with <h1 id="hero">Hello LU E2E</h1> and <link rel="stylesheet" href="style.css">
+  4. file_write            → gemtest/index.html with <h1 id="hero">Hello PNY E2E</h1> and <link rel="stylesheet" href="style.css">
   5. file_write            → gemtest/style.css (body sans-serif on dark bg, #hero = 32px)
-  6. file_write            → gemtest/MARKER.txt containing exactly "MAGIC_LU_AGENT_E2E"
-  7. file_search           → grep gemtest/ for "MAGIC_LU_AGENT_E2E" (must hit MARKER.txt)
+  6. file_write            → gemtest/MARKER.txt containing exactly "MAGIC_PNY_AGENT_E2E"
+  7. file_search           → grep gemtest/ for "MAGIC_PNY_AGENT_E2E" (must hit MARKER.txt)
   8. file_list             → list gemtest/ with recursive=true
   9. file_read             → read gemtest/index.html back
  10. code_execute          → Python that lists gemtest/ and writes gemtest/manifest.json
  11. shell_execute         → "Get-ChildItem gemtest" or "ls gemtest" to confirm layout
  12. screenshot            → call screenshot once (do not embed result, just confirm tool works)
- 13. web_search            → query "locally uncensored github" with maxResults 1
+ 13. web_search            → query "PNY Assistant github" with maxResults 1
  14. web_fetch             → fetch "https://example.com" (must succeed)
  15. image_generate        → prompt "test" (Remote returns a graceful "desktop only" error — that still counts as "tool reachable")
 
@@ -143,8 +143,8 @@ You MUST call ALL 10 Codex tools below at least once during this run. Do NOT emi
   1. get_current_time   → record start time
   2. system_info        → capture host facts
   3. file_write         → wctest/wordcount.py (reads argv[1], prints JSON {"file","lines","words","bytes"})
-  4. file_write         → wctest/sample.txt with exactly 3 lines, including "MAGIC_LU_CODEX_E2E"
-  5. file_search        → grep wctest/ for "MAGIC_LU_CODEX_E2E" (must hit sample.txt)
+  4. file_write         → wctest/sample.txt with exactly 3 lines, including "MAGIC_PNY_CODEX_E2E"
+  5. file_search        → grep wctest/ for "MAGIC_PNY_CODEX_E2E" (must hit sample.txt)
   6. file_list          → wctest/ recursive=true
   7. file_read          → wctest/wordcount.py back
   8. shell_execute      → "python wctest/wordcount.py wctest/sample.txt"

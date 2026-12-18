@@ -6,7 +6,7 @@ import { seedOnboardingDone } from './support/cloud-mock'
  * 3.1.3: the Neurons window grows and shrinks at its sides and corners, in the
  * real app with the Tauri bridge mocked.
  *
- * Run: LU_E2E_PORT=5397 CI=1 npx playwright test e2e/neuron-window-resize.spec.ts --project=chromium --project=webkit
+ * Run: PNY_E2E_PORT=5397 CI=1 npx playwright test e2e/neuron-window-resize.spec.ts --project=chromium --project=webkit
  */
 
 // The window only needs a calm backend: no presets, no job running.
@@ -39,8 +39,8 @@ async function openWindow(page: Page) {
   await seedOnboardingDone(page)
   // The introduction lies over the window on the first open; it has its own tests.
   await page.addInitScript(() => {
-    if (!localStorage.getItem('lu-neuron-tweaker')) {
-      localStorage.setItem('lu-neuron-tweaker', JSON.stringify({ state: { introSeen: true }, version: 0 }))
+    if (!localStorage.getItem('pny-neuron-tweaker')) {
+      localStorage.setItem('pny-neuron-tweaker', JSON.stringify({ state: { introSeen: true }, version: 0 }))
     }
   })
   await page.setViewportSize({ width: 1400, height: 900 })

@@ -98,7 +98,7 @@ describe('Schalter Transparent background', () => {
 })
 
 const ITEM = (extra: Partial<GalleryItem>): GalleryItem => ({
-  id: 'a', type: 'image', filename: 'lu_00001_.png', subfolder: '', prompt: 'a red apple', negativePrompt: '',
+  id: 'a', type: 'image', filename: 'pny_00001_.png', subfolder: '', prompt: 'a red apple', negativePrompt: '',
   model: QWEN, modelType: 'qwenimage', seed: 1, steps: 25, cfgScale: 1, sampler: 'euler', scheduler: 'simple',
   width: 1024, height: 1024, batchSize: 1, createdAt: 1, ...extra,
 })
@@ -106,15 +106,15 @@ const ITEM = (extra: Partial<GalleryItem>): GalleryItem => ({
 describe('Vorschau: Schachbrett', () => {
   it('ein transparentes Bild liegt auf dem Karomuster, ein gewoehnliches nicht', () => {
     const t = render(<ResultView item={ITEM({ transparent: true })} onFullscreen={() => {}} />)
-    expect(t.container.querySelector('img')?.className).toContain('lu-checker')
+    expect(t.container.querySelector('img')?.className).toContain('pny-checker')
     t.unmount()
     const p = render(<ResultView item={ITEM({})} onFullscreen={() => {}} />)
-    expect(p.container.querySelector('img')?.className).not.toContain('lu-checker')
+    expect(p.container.querySelector('img')?.className).not.toContain('pny-checker')
   })
 
   it('der Ausschnitt aus Remove Background behaelt sein Karomuster', () => {
     const r = render(<ResultView item={ITEM({ intent: 'removebg' })} onFullscreen={() => {}} />)
-    expect(r.container.querySelector('img')?.className).toContain('lu-checker')
+    expect(r.container.querySelector('img')?.className).toContain('pny-checker')
   })
 })
 

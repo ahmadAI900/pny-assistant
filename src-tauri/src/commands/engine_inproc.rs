@@ -160,7 +160,7 @@ pub(crate) struct GpuPlan {
 
 /// `requested` is `EngineTuning::gpu_layers`: negative for "auto", otherwise
 /// the number the user typed. `force_gpu` is the test switch
-/// (`LU_INPROC_FORCE_GPU=1`) that lets the Simulator take the card anyway, so
+/// (`PNY_INPROC_FORCE_GPU=1`) that lets the Simulator take the card anyway, so
 /// the self-test and its fallback can be watched working there.
 pub(crate) fn plan_gpu(platform: Platform, requested: i32, force_gpu: bool) -> GpuPlan {
     if !platform.has_gpu_backend {
@@ -179,7 +179,7 @@ pub(crate) fn plan_gpu(platform: Platform, requested: i32, force_gpu: bool) -> G
 
 /// The test switch for [`plan_gpu`].
 pub(crate) fn force_gpu_from_env() -> bool {
-    std::env::var_os("LU_INPROC_FORCE_GPU").is_some_and(|v| v != "0" && !v.is_empty())
+    std::env::var_os("PNY_INPROC_FORCE_GPU").is_some_and(|v| v != "0" && !v.is_empty())
 }
 
 /// The identity of a running in-process engine, in the shape of the desktop
@@ -224,11 +224,11 @@ pub(crate) fn memory_needed_for(model_bytes: u64) -> u64 {
 /// in the Simulator (measured) and for a process that is not an app, and then
 /// nothing is known. Everything else asks sysinfo.
 ///
-/// `LU_INPROC_AVAILABLE_MB` overrides both. In the Simulator sysinfo reports
+/// `PNY_INPROC_AVAILABLE_MB` overrides both. In the Simulator sysinfo reports
 /// the Mac's memory, so without the override no "does not fit" could ever be
 /// shown there.
 pub(crate) fn available_memory() -> Option<u64> {
-    if let Some(mb) = std::env::var("LU_INPROC_AVAILABLE_MB").ok().and_then(|v| v.parse::<u64>().ok()) {
+    if let Some(mb) = std::env::var("PNY_INPROC_AVAILABLE_MB").ok().and_then(|v| v.parse::<u64>().ok()) {
         return Some(mb * 1024 * 1024);
     }
     #[cfg(target_os = "ios")]
@@ -508,7 +508,7 @@ impl ThinkStyle {
 }
 
 /// What the load refuses with when nobody knows the format.
-pub(crate) const UNKNOWN_FORMAT_ERROR: &str = "This model uses a chat format that LU does not know on this device yet, so its answers would be wrong. Choose another model.";
+pub(crate) const UNKNOWN_FORMAT_ERROR: &str = "This model uses a chat format that PNY does not know on this device yet, so its answers would be wrong. Choose another model.";
 
 /// The decision behind the format, pure.
 ///
@@ -969,7 +969,7 @@ fn ensure_backend() -> Result<&'static LlamaBackend, String> {
     }
     // llama.cpp writes several hundred lines to stderr per model load. A
     // debug build sends them through tracing instead, which on Android is the
-    // only way to see them at all (logcat, tag LU). A release build drops
+    // only way to see them at all (logcat, tag PNY). A release build drops
     // them: what matters about a load is logged by this file itself.
     llama_cpp_2::send_logs_to_tracing(
         llama_cpp_2::LogOptions::default().with_logs_enabled(cfg!(debug_assertions)),
@@ -2047,7 +2047,7 @@ async fn http_props(HttpState(s): HttpState<Arc<Shared>>) -> Response {
             "chat_template_caps": {"supports_tools": false},
             // Not llama-server's: what this engine knows about the loaded
             // model. `thinking` says the Thinking switch has an effect.
-            "lu": {
+            "pny": {
                 "thinking": s.thinks.load(Ordering::Relaxed),
                 "chat_format": s.format.get().copied(),
             },
@@ -2441,7 +2441,7 @@ pub(crate) mod oai {
 // A phone that runs out of memory does not swap, it ends the app. Both
 // systems say so shortly before: iOS with a memory warning, Android through
 // onTrimMemory. The native layer turns both into one event with a level
-// (plugins/lu-native, `memory-warning`), and `commands::mobile_native::setup`
+// (plugins/pny-native, `memory-warning`), and `commands::mobile_native::setup`
 // hands it to `on_memory_warning` on the Rust side, so the reaction does not
 // depend on a webview being awake.
 //
@@ -2481,7 +2481,7 @@ pub(crate) fn memory_reaction(level: &str, chat_loaded: bool, embed_loaded: bool
 
 /// Sent to the frontend when the engine was unloaded for memory. Payload:
 /// `{ level, chat, embeddings, message }`, the two flags say what went.
-pub const MEMORY_UNLOAD_EVENT: &str = "lu-engine-memory-unload";
+pub const MEMORY_UNLOAD_EVENT: &str = "pny-engine-memory-unload";
 
 /// The sentence for the user.
 pub(crate) const MEMORY_UNLOAD_MESSAGE: &str =
@@ -3466,10 +3466,10 @@ mod tests {
 
     // ── With a real model ───────────────────────────────────────────────────
     //
-    // The tests below load a GGUF and are skipped unless `LU_TEST_GGUF` names
+    // The tests below load a GGUF and are skipped unless `PNY_TEST_GGUF` names
     // one. They are the Mac half of the iPhone gap: same engine file, Metal.
     //
-    //   LU_TEST_GGUF=/path/to/model.gguf \
+    //   PNY_TEST_GGUF=/path/to/model.gguf \
     //     cargo test --features inproc-engine inproc -- --nocapture --test-threads=1
     //
     // Run a second time with GGML_METAL_TENSOR_DISABLE=1: this Mac uses the
@@ -3477,8 +3477,8 @@ mod tests {
     // the path the older iPhone chips take.
 
     fn test_model() -> Option<String> {
-        let path = std::env::var("LU_TEST_GGUF").ok().filter(|p| !p.is_empty())?;
-        assert!(Path::new(&path).is_file(), "LU_TEST_GGUF names no file: {path}");
+        let path = std::env::var("PNY_TEST_GGUF").ok().filter(|p| !p.is_empty())?;
+        assert!(Path::new(&path).is_file(), "PNY_TEST_GGUF names no file: {path}");
         Some(path)
     }
 
@@ -3625,7 +3625,7 @@ mod tests {
     #[test]
     fn inproc_engine_serves_openai_chat_on_the_card_and_on_the_processor() {
         let Some(model) = test_model() else {
-            eprintln!("skipped: LU_TEST_GGUF is not set");
+            eprintln!("skipped: PNY_TEST_GGUF is not set");
             return;
         };
         for (label, plan) in [
@@ -3711,7 +3711,7 @@ mod tests {
     #[test]
     fn inproc_continue_goes_on_inside_the_cut_answer() {
         let Some(model) = test_model() else {
-            eprintln!("skipped: LU_TEST_GGUF is not set");
+            eprintln!("skipped: PNY_TEST_GGUF is not set");
             return;
         };
         let port = free_port();
@@ -3769,7 +3769,7 @@ mod tests {
     #[test]
     fn inproc_a_card_that_computes_garbage_is_replaced_by_the_processor() {
         let Some(model) = test_model() else {
-            eprintln!("skipped: LU_TEST_GGUF is not set");
+            eprintln!("skipped: PNY_TEST_GGUF is not set");
             return;
         };
         let plan = plan_gpu(Platform::current(), -1, false);
@@ -3853,7 +3853,7 @@ mod tests {
     #[test]
     fn inproc_no_marker_reaches_the_visible_text_with_system_message_and_rounds() {
         let Some(model) = test_model() else {
-            eprintln!("skipped: LU_TEST_GGUF is not set");
+            eprintln!("skipped: PNY_TEST_GGUF is not set");
             return;
         };
         for (label, plan) in [
@@ -3863,8 +3863,8 @@ mod tests {
             let port = free_port();
             let up = load(&model, port, clamp_ctx(4096), plan, LoadTuning::default()).expect("the model loads");
             let p = props(port);
-            eprintln!("[{label}] chat_format {}, thinking {}", p["lu"]["chat_format"], p["lu"]["thinking"]);
-            assert!(p["lu"]["chat_format"].is_string());
+            eprintln!("[{label}] chat_format {}, thinking {}", p["pny"]["chat_format"], p["pny"]["thinking"]);
+            assert!(p["pny"]["chat_format"].is_string());
 
             // One question. The answer that used to be `Paris<|im_end|>`.
             let (answer, thinking, finish, tokens) = ask(port, serde_json::json!({
@@ -3947,13 +3947,13 @@ mod tests {
     #[test]
     fn inproc_thinking_is_its_own_field_can_be_switched_off_and_never_eats_the_answer() {
         let Some(model) = test_model() else {
-            eprintln!("skipped: LU_TEST_GGUF is not set");
+            eprintln!("skipped: PNY_TEST_GGUF is not set");
             return;
         };
         let plan = plan_gpu(Platform::current(), -1, false);
         let port = free_port();
         let up = load(&model, port, clamp_ctx(4096), plan, LoadTuning::default()).expect("the model loads");
-        let thinks = props(port)["lu"]["thinking"] == serde_json::json!(true);
+        let thinks = props(port)["pny"]["thinking"] == serde_json::json!(true);
         eprintln!("thinking marks known for this model: {thinks}");
         let question = serde_json::json!([{"role": "user", "content": "Count from 1 to 10."}]);
 
@@ -4028,7 +4028,7 @@ mod tests {
     #[test]
     fn inproc_the_engine_page_settings_are_applied() {
         let Some(model) = test_model() else {
-            eprintln!("skipped: LU_TEST_GGUF is not set");
+            eprintln!("skipped: PNY_TEST_GGUF is not set");
             return;
         };
         let question = serde_json::json!({

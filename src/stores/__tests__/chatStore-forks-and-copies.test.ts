@@ -30,7 +30,7 @@ const m = (id: string, role: Message['role'], content: string, extra: Partial<Me
 
 function seed(extra: Partial<Conversation> = {}): Conversation {
   const conv: Conversation = {
-    id: 'src', title: 'Story', model: 'm', systemPrompt: '', mode: 'lu', createdAt: 1, updatedAt: 1,
+    id: 'src', title: 'Story', model: 'm', systemPrompt: '', mode: 'pny', createdAt: 1, updatedAt: 1,
     messages: [
       m('u1', 'user', 'Q1'), m('a1', 'assistant', 'A1'),
       m('u2', 'user', 'Q2'), m('a2', 'assistant', 'A2'),
@@ -209,7 +209,7 @@ describe('GH #174: Duplicate chat and Branch from here', () => {
     const at = 1
     const m = (id: string, role: 'user' | 'assistant' | 'tool', extra: Record<string, unknown> = {}) => ({ id, role, content: id, timestamp: at, ...extra })
     useChatStore.setState({ activeConversationId: 'tools', conversations: [{
-      id: 'tools', title: 'Tools', model: 'm', systemPrompt: '', createdAt: at, updatedAt: at, mode: 'lu',
+      id: 'tools', title: 'Tools', model: 'm', systemPrompt: '', createdAt: at, updatedAt: at, mode: 'pny',
       messages: [
         m('u1', 'user'),
         m('h1', 'assistant', { hidden: true, tool_calls: [{ id: 'c1', function: { name: 'read', arguments: {} } }] }),

@@ -5,7 +5,7 @@
  *
  *   hold   push to talk. The take runs while the finger is on the microphone
  *          and is sent when it lifts.
- *   tap    hands free. LU listens, hears the end of a sentence by itself
+ *   tap    hands free. PNY listens, hears the end of a sentence by itself
  *          (remote/remoteVoice.ts, nextTurn), sends it, reads the answer aloud
  *          and listens again, until End or a long silence.
  *

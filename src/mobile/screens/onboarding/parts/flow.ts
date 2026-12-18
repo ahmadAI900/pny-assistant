@@ -12,7 +12,7 @@ import { useModelStore } from '../../../../stores/modelStore'
 import { useSettingsStore } from '../../../../stores/settingsStore'
 import { nav } from '../../../nav'
 
-const PICKED_KEY = 'lu-mobile-onboarding-model'
+const PICKED_KEY = 'pny-mobile-onboarding-model'
 
 function readPicked(): string | null {
   try {

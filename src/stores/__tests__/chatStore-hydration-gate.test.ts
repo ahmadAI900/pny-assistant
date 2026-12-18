@@ -52,10 +52,10 @@ beforeEach(() => {
   storage.setItem.mockClear()
   // Same contract as the real one: the identical array back when nothing moved.
   externalize.mockReset().mockImplementation(async (conversations: Conversation[]) => {
-    const inline = (m: Conversation['messages'][number]) => m.images?.some(i => !i.data.startsWith('lu-attachment:'))
+    const inline = (m: Conversation['messages'][number]) => m.images?.some(i => !i.data.startsWith('pny-attachment:'))
     if (!conversations.some(c => c.messages.some(inline))) return conversations
     return conversations.map(c => ({
-      ...c, messages: c.messages.map(m => inline(m) ? { ...m, images: m.images!.map(i => ({ ...i, data: 'lu-attachment:v1:' + 'a'.repeat(64) })) } : m),
+      ...c, messages: c.messages.map(m => inline(m) ? { ...m, images: m.images!.map(i => ({ ...i, data: 'pny-attachment:v1:' + 'a'.repeat(64) })) } : m),
     }))
   })
 })
@@ -94,12 +94,12 @@ it('after hydration the images move out by themselves, the text is untouched, th
   expect(externalize).toHaveBeenCalled()
   const last = written().at(-1)!
   const old = last.find(c => c.id === 'old')!
-  expect(old.messages[0].images![0].data).toMatch(/^lu-attachment:v1:/)
+  expect(old.messages[0].images![0].data).toMatch(/^pny-attachment:v1:/)
   expect(old.messages.map(m => m.content)).toEqual(['photo', 'nice'])
   expect(JSON.stringify(last)).not.toContain('YWJj')
   // The live state swapped to the references too, so no later write carries
   // the inline bytes again.
-  expect(useChatStore.getState().conversations[0].messages[0].images![0].data).toMatch(/^lu-attachment:v1:/)
+  expect(useChatStore.getState().conversations[0].messages[0].images![0].data).toMatch(/^pny-attachment:v1:/)
   expect(isBackupHeld()).toBe(false)
 })
 

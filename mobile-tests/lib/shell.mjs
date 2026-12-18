@@ -39,7 +39,7 @@ export function lage(L) {
     fatal: !!document.querySelector('[data-testid="m-fatal-screen"]'),
     offline: sicht('[data-testid="m-app-offline"]').length > 0,
     laedt: !!document.querySelector('[data-m-loading]'),
-    testhaken: typeof window.__LU_TEST__ === 'object' && !!window.__LU_TEST__,
+    testhaken: typeof window.__PNY_TEST__ === 'object' && !!window.__PNY_TEST__,
   }
 }
 

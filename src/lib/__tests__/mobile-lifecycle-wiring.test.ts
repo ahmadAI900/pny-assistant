@@ -404,7 +404,7 @@ const cloudResume = vi.hoisted(() => ({
 vi.mock('../cloud-job-resume', () => cloudResume)
 
 describe('a booked cloud render is picked back up', () => {
-  const ledger = (id: string) => backing.set('lu-pending-cloud-jobs', JSON.stringify([{
+  const ledger = (id: string) => backing.set('pny-pending-cloud-jobs', JSON.stringify([{
     id, kind: 'video', op: 'generate', model: 'minimax-h3-t2v', prompt: 'waves',
     startedAt: Date.now(), deadlineAt: Date.now() + 45 * 60_000, landing: 'gallery',
   }]))

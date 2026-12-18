@@ -13,7 +13,7 @@ import { setSpentReader, type SpentReader } from './credit-ledger'
 
 const ASK_TIMEOUT_MS = 8_000
 
-export const luCloudSpent: SpentReader = async () => {
+export const pnyCloudSpent: SpentReader = async () => {
   try {
     const q = await Promise.race([
       getQuota(),
@@ -34,5 +34,5 @@ let wired = false
 export function ensureCloudSpentReader(): void {
   if (wired) return
   wired = true
-  setSpentReader(luCloudSpent)
+  setSpentReader(pnyCloudSpent)
 }

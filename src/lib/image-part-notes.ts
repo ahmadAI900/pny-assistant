@@ -22,13 +22,13 @@ export function imagePartNotLoadedSentence(model: string, note: string | null): 
   // W60: a reload for a picture frees the other models first and waits for
   // their memory, so "no room" after it means the card is really too small.
   const tried = /no room/i.test(note ?? '')
-    ? ' LU unloaded the other models on the graphics card (ComfyUI, Ollama, LM Studio), loaded it again, and it still does not fit.'
-    : ' LU tried to load it again and it did not come up.'
+    ? ' PNY unloaded the other models on the graphics card (ComfyUI, Ollama, LM Studio), loaded it again, and it still does not fit.'
+    : ' PNY tried to load it again and it did not come up.'
   return `${IMAGE_PART_NOT_LOADED_HEAD} ${model} can read images, but the LU Engine is running it without its image part (mmproj)${why}` +
     `${tried} ${help}`
 }
 
 export function imagePartReloadedSentence(model: string): string {
   return `${IMAGE_PART_RELOADED_HEAD} ${model} was running without its image part (mmproj). ` +
-    'LU has loaded it again: send the message again and it will see the picture.'
+    'PNY has loaded it again: send the message again and it will see the picture.'
 }

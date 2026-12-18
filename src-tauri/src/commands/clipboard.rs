@@ -1,4 +1,4 @@
-//! A59 (Discord, 21.11. and 24.11.2026): "Paste" in LU's right-click menu
+//! A59 (Discord, 21.11. and 24.11.2026): "Paste" in PNY's right-click menu
 //! did nothing, Ctrl+V worked. The menu read the clipboard through
 //! `navigator.clipboard.readText()`, which the web view refuses: Tauri leaves
 //! the page's clipboard access off on Windows (WebView2 denies the read) and
@@ -8,7 +8,7 @@
 //!
 //! macOS: NSPasteboard. Windows: the Win32 clipboard. Linux: the GTK
 //! clipboard, on the main thread where GTK lives. A phone answers "nothing",
-//! the phone app has its own paste (lu-native).
+//! the phone app has its own paste (pny-native).
 
 /// Plain text on the system clipboard, or None when it holds none.
 #[tauri::command]

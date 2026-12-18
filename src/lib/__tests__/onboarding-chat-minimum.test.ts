@@ -58,7 +58,7 @@ it('the 9B download is pinned to the byte-exact size and SHA-256 of the repo', (
   expect(Math.round(nineB.sizeGB * 1_073_741_824)).toBe(nineB.expectedBytes)
 })
 
-// vramGB is measured, not guessed (lu-301/STAND-BAU.md:258: RTX 3060, all 32
+// vramGB is measured, not guessed (pny-301/STAND-BAU.md:258: RTX 3060, all 32
 // layers offloaded, "6,1 GB VRAM"; corroborated by MODELL-UND-SKRIPT.md's
 // nvidia-smi reading). The number is not re-typed here as a second copy to
 // compare against, that would just check the field equals itself under a

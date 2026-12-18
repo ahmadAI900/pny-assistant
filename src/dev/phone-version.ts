@@ -13,7 +13,7 @@
 // package it is built into, as the constant below, and the phone reads that
 // (src/mobile/screens/settings/parts/app-info.ts).
 //
-// Only a build with VITE_LU_BUILD_TARGET=mobile gets the constant. The desktop
+// Only a build with VITE_PNY_BUILD_TARGET=mobile gets the constant. The desktop
 // bundle is built without it and keeps reading package.json, byte for byte as
 // before.
 //
@@ -22,13 +22,13 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 /** The name the bundler replaces. The phone asks for it with `typeof`, so a build without it is not an error. */
-export const PHONE_VERSION_CONSTANT = '__LU_PHONE_VERSION__'
+export const PHONE_VERSION_CONSTANT = '__PNY_PHONE_VERSION__'
 /** The tag the phone build writes into index.html, so a finished page says which version it was built with. */
-export const PHONE_VERSION_META = 'lu-phone-version'
+export const PHONE_VERSION_META = 'pny-phone-version'
 
 export interface PhoneVersionEnv {
   /** `mobile` is the phone bundle. Anything else is the desktop one. */
-  VITE_LU_BUILD_TARGET?: string
+  VITE_PNY_BUILD_TARGET?: string
   /** Set by the Tauri CLI while it runs beforeBuildCommand: android, ios, darwin, windows, linux. */
   TAURI_ENV_PLATFORM?: string
 }
@@ -58,7 +58,7 @@ export function phoneVersion(root: string, platform?: string): string {
 
 /** What `define` gets: the constant for the phone bundle, nothing at all for the desktop one. Pure but for reading three files. */
 export function phoneVersionDefine(root: string, env: PhoneVersionEnv): Record<string, string> {
-  if (env.VITE_LU_BUILD_TARGET !== 'mobile') return {}
+  if (env.VITE_PNY_BUILD_TARGET !== 'mobile') return {}
   return { [PHONE_VERSION_CONSTANT]: JSON.stringify(phoneVersion(root, env.TAURI_ENV_PLATFORM)) }
 }
 

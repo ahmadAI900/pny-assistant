@@ -15,10 +15,10 @@ afterEach(() => {
 /**
  * Words that can make a sentence read as unfinished work or name the inside
  * of LU Cloud. Round 28 looked only for "not available ... yet" and
- * "cannot ... yet", so "LU has no graphics acceleration on Android yet" went
+ * "cannot ... yet", so "PNY has no graphics acceleration on Android yet" went
  * through. Here every "yet" counts, and every hit needs a reason below.
  */
-const PROMISE = /\byet\b|\bfor now\b|\bcoming soon\b|\bthis build\b|\bbuild of LU\b|\bnot built\b|\bGPU fleet\b|\bfleet is not live\b/i
+const PROMISE = /\byet\b|\bfor now\b|\bcoming soon\b|\bthis build\b|\bbuild of PNY\b|\bnot built\b|\bGPU fleet\b|\bfleet is not live\b/i
 
 interface Allowed {
   reason: string
@@ -35,7 +35,7 @@ const ALLOWED: readonly Allowed[] = [
     },
   },
   {
-    reason: 'A state of the user\'s own things: nothing made, saved, sent, chosen or measured so far. "yet" says what the user can still do, not what LU will build later.',
+    reason: 'A state of the user\'s own things: nothing made, saved, sent, chosen or measured so far. "yet" says what the user can still do, not what PNY will build later.',
     at: {
       'lib/request-usage.ts': ['No answer in this chat yet, so there is no token count to show.'],
       'mobile/strings/agent.ts': [
@@ -55,8 +55,8 @@ const ALLOWED: readonly Allowed[] = [
       'mobile/strings/models.ts': ['No model on this phone yet.', 'No model yet. Install one in Models.', 'No results yet.', 'Nothing was downloaded yet.'],
       'mobile/strings/remote.ts': ['No messages yet', 'No remote chats yet', 'Nothing of the answer was saved yet.', 'This message has no answer yet.'],
       'mobile/strings/settings.ts': [
-        'not synced yet. Sign out anyway?', 'No model is picked yet.', 'Not allowed yet. LU asks before the first Cloud request.', 'Not measured yet', 'Not run yet',
-        'Not written yet since LU was opened', 'There are no chats to back up yet.',
+        'not synced yet. Sign out anyway?', 'No model is picked yet.', 'Not allowed yet. PNY asks before the first Cloud request.', 'Not measured yet', 'Not run yet',
+        'Not written yet since PNY was opened', 'There are no chats to back up yet.',
       ],
       'mobile/lib/diagnostics.ts': ['Device figures: not read yet', 'Last speed: not measured yet'],
       'lib/model-slot.ts': ['The document reader is not installed yet.'],
@@ -65,19 +65,19 @@ const ALLOWED: readonly Allowed[] = [
     },
   },
   {
-    reason: 'A state that changes by itself or on the account: saving that LU retries, a plan or credits of the account (the App Store build says these without "yet", round 28 R1), a size or window LU is still reading.',
+    reason: 'A state that changes by itself or on the account: saving that PNY retries, a plan or credits of the account (the App Store build says these without "yet", round 28 R1), a size or window PNY is still reading.',
     at: {
       'mobile/strings/common.ts': ['This chat is not saved yet. Free up space'],
-      'mobile/strings/remote.ts': ['This chat is not saved yet. Free up space', 'This setting is not saved yet. Free up space', 'LU could not save this chat yet.', 'LU could not save this setting yet.'],
+      'mobile/strings/remote.ts': ['This chat is not saved yet. Free up space', 'This setting is not saved yet. Free up space', 'PNY could not save this chat yet.', 'PNY could not save this setting yet.'],
       'mobile/strings/settings.ts': [
         'LU Cloud is not switched on for this account yet.', 'No active plan found on this account yet.', 'This account has no active plan yet.', 'This account has no credits for LU Cloud yet.',
         'this account has no credits for it yet.',
       ],
       'mobile/strings/chat.ts': ['Your account has no plan with LU Cloud yet.'],
-      'mobile/strings/models.ts': ['LU does not know the size of this file yet. It checks the size', 'Loaded, not answering yet'],
-      'mobile/strings/agent.ts': ['LU does not know the window of this model yet.'],
+      'mobile/strings/models.ts': ['PNY does not know the size of this file yet. It checks the size', 'Loaded, not answering yet'],
+      'mobile/strings/agent.ts': ['PNY does not know the window of this model yet.'],
       // The Beta mark of the cloud models (mobile/ui/List.tsx, BetaTag "direct-models"): a screen reader reads the
-      // desktop's hover sentence. It says what is not measured so far, not what LU builds later.
+      // desktop's hover sentence. It says what is not measured so far, not what PNY builds later.
       'lib/beta.ts': ['How they hold up when many people use them at once is not measured yet.'],
     },
   },
@@ -86,7 +86,7 @@ const ALLOWED: readonly Allowed[] = [
     at: { 'mobile/strings/models.ts': ['Skip for now'] },
   },
   {
-    reason: 'Words LU reads, not words it shows: matchers for an answer of the server or of the native layer.',
+    reason: 'Words PNY reads, not words it shows: matchers for an answer of the server or of the native layer.',
     at: {
       'mobile/screens/create/parts/errors.ts': ['coming soon', 'not live yet'],
       'lib/engine-command-availability.ts': ['not available in this build'],
@@ -110,8 +110,8 @@ const ALLOWED: readonly Allowed[] = [
   {
     reason: 'Desktop only: the phone loads the file but never takes the path that shows this (ComfyUI, the image and video engine of a Mac, Piper, benchmarks, the slash command /compact, the desktop catalogue and release notes; the phone has its own in strings/release-notes.ts) or it is a log line.',
     at: {
-      'lib/render-budget.ts': ['Your card is AMD and LU installs a ROCm PyTorch'],
-      'lib/comfy-cpu-banner.ts': ['LU installs AMD\'s own ROCm build of PyTorch'],
+      'lib/render-budget.ts': ['Your card is AMD and PNY installs a ROCm PyTorch'],
+      'lib/comfy-cpu-banner.ts': ['PNY installs AMD\'s own ROCm build of PyTorch'],
       'lib/plugins/rea.ts': ['The REA package is not on this computer yet'],
       'api/comfyui.ts': ['Wan 2.2 VACE Fun needs its own VAE', 'Phantom needs its own subject reference workflow', 'MAGREF needs its own masked reference workflow', 'Reference model, not supported yet'],
       'api/dynamic-workflow.ts': ['needs ComfyUI nodes this install does not have yet', 'Allegro is not supported in this build.', 'CogVideoX is not supported in this build yet.', 'Pyramid Flow is not supported in this build yet.'],
@@ -123,8 +123,8 @@ const ALLOWED: readonly Allowed[] = [
       'stores/comfyInstallStore.ts': ['ComfyUI is not set up yet'],
       'lib/run-compact-command.ts': ['Nothing to summarise yet'],
       'api/discover.ts': [
-        'lmstudio-community build', 'Even the 2-bit quant is ~370 GB', 'successor to Holo 3.1 for computer control', 'smallest quant. Beta: not yet tested in LU.',
-        'largest quant, closest to the original weights. Beta: not yet tested in LU.',
+        'lmstudio-community build', 'Even the 2-bit quant is ~370 GB', 'successor to Holo 3.1 for computer control', 'smallest quant. Beta: not yet tested in PNY.',
+        'largest quant, closest to the original weights. Beta: not yet tested in PNY.',
       ],
       'lib/shared-memory-wording.ts': ['Memory not detected yet.'],
       'lib/beta.ts': ['Beta: computer control is new and not proven in every app yet.', 'On a Mac, computer control is not fully tested yet.'],
@@ -132,9 +132,9 @@ const ALLOWED: readonly Allowed[] = [
         'A large model download no longer looks frozen at zero.', 'A preset shelf next to the usual Create tab', 'Models, Image, Get new has', 'Setting an install location for the Character Trainer',
         'Stop, signing out and quitting the app now reach every conversation', 'cloud chat models from that measurement that the catalogue carries today', 'The installer used to stop at our own running engine',
         'Three uncensored models that were missing', 'Voice is a new surface in the main navigation', 'Computer control is in beta: it is new and not proven in every app yet',
-        'Speech has a Microphone field', 'the Restart Now button closed the app on Linux', 'When Create runs on ComfyUI, Image, Edit and every video tab have a character chip', 'The Workflows view takes a workflow saved with Save or Export in ComfyUI', 'On your own machine the reference strip takes up to nine images', 'Use locally on the cloud character shelf saves a Z Image character', 'The reference strip in Edit has a Trained characters row', 'local character training has a second setting, Low VRAM', 'The Frames slider ran from 1 to 120 for every local video model', 'With a Wan 2.1 VACE model installed, Animate uses your picture', 'Import from other chatbots takes the .zip', 'Adding KoboldCpp while LM Studio or the LU Engine is on', 'Plugins has a new switch, REA', 'have a Check files button', 'KoboldCpp behind its Ollama API sends no context length', 'A size picked in the context picker is now saved for that model', 'LU estimated every text at four characters per token', 'LU counted a digit at a quarter of a token', 'Signed out, or with an account that cannot use them yet', 'The Mac parts of this release have not been clicked through'],
+        'Speech has a Microphone field', 'the Restart Now button closed the app on Linux', 'When Create runs on ComfyUI, Image, Edit and every video tab have a character chip', 'The Workflows view takes a workflow saved with Save or Export in ComfyUI', 'On your own machine the reference strip takes up to nine images', 'Use locally on the cloud character shelf saves a Z Image character', 'The reference strip in Edit has a Trained characters row', 'local character training has a second setting, Low VRAM', 'The Frames slider ran from 1 to 120 for every local video model', 'With a Wan 2.1 VACE model installed, Animate uses your picture', 'Import from other chatbots takes the .zip', 'Adding KoboldCpp while LM Studio or the LU Engine is on', 'Plugins has a new switch, REA', 'have a Check files button', 'KoboldCpp behind its Ollama API sends no context length', 'A size picked in the context picker is now saved for that model', 'PNY estimated every text at four characters per token', 'PNY counted a digit at a quarter of a token', 'Signed out, or with an account that cannot use them yet', 'The Mac parts of this release have not been clicked through'],
       'lib/chat-attachments.ts': ['[chat-attachments] attachment write failed'],
-      // C60 (3.1.0): reached through the self-control tools (lu_service), which a phone never registers (MOBILE_UNBUILT_TOOLS).
+      // C60 (3.1.0): reached through the self-control tools (pny_service), which a phone never registers (MOBILE_UNBUILT_TOOLS).
       'lib/local-api.ts': ['none yet'],
     },
   },
@@ -165,7 +165,7 @@ function coveredBy(file: string, text: string): string[] {
 
 describe('N1: no text the phone shows says that something comes later', () => {
   it('the engine page says how the phone computes, without "yet"', () => {
-    expect(MODELS_STRINGS.engine.noGraphics).toBe('This phone computes on the processor. On Android, LU runs models without graphics acceleration.')
+    expect(MODELS_STRINGS.engine.noGraphics).toBe('This phone computes on the processor. On Android, PNY runs models without graphics acceleration.')
   })
 
   it('every hit in the files the phone loads has a reason, and every reason is still needed', () => {
@@ -199,15 +199,15 @@ describe('N1: no text the phone shows says that something comes later', () => {
 
   it('the rule catches the sentences of rounds 28 and 30', () => {
     for (const text of [
-      'This phone computes on the processor. LU has no graphics acceleration on Android yet.',
+      'This phone computes on the processor. PNY has no graphics acceleration on Android yet.',
       "This model's supported lengths are not available yet. Try again in a moment.",
       'On device models are text only for now.',
-      'It is not part of this build of LU.',
+      'It is not part of this build of PNY.',
       'Cloud rendering is coming soon, the GPU fleet is not live yet.',
       'This screen is not built yet.',
     ]) {
       expect(PROMISE.test(text)).toBe(true)
     }
-    expect(PROMISE.test('This version of LU does not include Remote desktop.')).toBe(false)
+    expect(PROMISE.test('This version of PNY does not include Remote desktop.')).toBe(false)
   })
 })

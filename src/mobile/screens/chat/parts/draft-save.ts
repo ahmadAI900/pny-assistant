@@ -33,8 +33,8 @@ import { useChatStore } from '../../../../stores/chatStore'
 import type { ImageAttachment } from '../../../../types/chat'
 import { EMPTY_DRAFT, useDraftStore, type Draft } from './logic/drafts'
 
-export const DRAFT_TEXT_KEY = 'lu-mobile-chat-drafts'
-export const DRAFT_DB = 'lu-mobile-chat-drafts'
+export const DRAFT_TEXT_KEY = 'pny-mobile-chat-drafts'
+export const DRAFT_DB = 'pny-mobile-chat-drafts'
 const DRAFT_STORE = 'attachments'
 /** How long after the last change the draft is written. */
 export const DRAFT_SAVE_MS = 400

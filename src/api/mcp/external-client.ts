@@ -117,9 +117,9 @@ export const REQUEST_TIMEOUT_MS = 30_000
 
 /**
  * The handshake of an external server waits as long as the server is still
- * busy. Every server LU starts is a uvx or npx package, and its first start
+ * busy. Every server PNY starts is a uvx or npx package, and its first start
  * downloads that package and its dependencies before it answers `initialize`.
- * On a slow line that took longer than the old fixed wait; LU then stopped
+ * On a slow line that took longer than the old fixed wait; PNY then stopped
  * uvx in the middle of the download and the next Connect started it over
  * (box test, 31.10.2026: three failures in a row, instant once the cache was
  * warm). uv and npm report each download on stderr, so every stderr line buys
@@ -165,7 +165,7 @@ const EMPTY_INPUT_SCHEMA: MCPToolDefinition['inputSchema'] = {
 /**
  * The tools of one `tools/list` result, as the registry takes them. Shared by
  * both transports, so a server reached over a URL is held to the same checks
- * as one LU starts itself.
+ * as one PNY starts itself.
  */
 export function toolsFromListResult(result: unknown, config: Pick<MCPServerConfig, 'id' | 'name'>): MCPToolDefinition[] {
   const tools: MCPToolDefinition[] = []
@@ -348,7 +348,7 @@ export class MCPExternalClient {
       // Every failed attempt is kept, not just the last one. The last one used
       // to be the only one thrown, and on Windows that was the `.cmd`
       // fallback: a uvx that was simply not installed (or not yet on the PATH
-      // LU was started with) reached the user as Tauri's scope refusal for
+      // PNY was started with) reached the user as Tauri's scope refusal for
       // `uvx.cmd` (Discord, 27.10.2026), which says nothing about uv.
       const spawnErrors: unknown[] = []
       // Rust says which way: the shell plugin below (sandbox off, no sandbox
@@ -414,7 +414,7 @@ export class MCPExternalClient {
       await this.sendRequest('initialize', {
         protocolVersion: '2024-11-05',
         capabilities: {},
-        clientInfo: { name: 'locally-uncensored', version: APP_VERSION },
+        clientInfo: { name: 'pny-assistant', version: APP_VERSION },
       }, quietMs, () => handshakeWaitLeft(Date.now(), startedAt, this.lastOutputAt, quietMs, capMs),
       `no answer and no progress for ${Math.round(quietMs / 60_000)} min`)
 
@@ -753,7 +753,7 @@ export function isStartableMcpCommand(command: string): boolean {
  */
 export function notStartableMessage(name: string, command: string): string {
   return (
-    `LU cannot start "${name}": it is set to run \`${command}\`, and LU only starts `
+    `PNY cannot start "${name}": it is set to run \`${command}\`, and PNY only starts `
     + `MCP servers through ${MCP_STARTER.join(' or ')}. Use the edit button on the `
     + `server entry to change the command to one of those, for example the command `
     + `\`uvx\` with the argument \`mcp-server-time\`.`
@@ -763,11 +763,11 @@ export function notStartableMessage(name: string, command: string): string {
 /**
  * Die Umgebung, mit der ein Server startet.
  *
- * Ein Mac-LU aus dem Finder hat den launchd-PATH `/usr/bin:/bin:/usr/sbin:/sbin`.
+ * Ein Mac-PNY aus dem Finder hat den launchd-PATH `/usr/bin:/bin:/usr/sbin:/sbin`.
  * uvx liegt nach Astrals Installer in `~/.local/bin`, nach Homebrew in
  * `/opt/homebrew/bin`, npx bei nvm in dessen Ordner: alles unsichtbar. Am
  * 28.10.2026 im gebauten Testbau nachgestellt: ein installiertes uvx brachte
- * "`uvx` was not found", und "LU neu oeffnen" aenderte daran nichts. REA bekam
+ * "`uvx` was not found", und "PNY neu oeffnen" aenderte daran nichts. REA bekam
  * den PATH der Login-Shell schon (commands/plugin_rea.rs); jetzt jeder Server.
  * Rust sucht das Programm unter Unix in genau diesem PATH. Ein PATH, den der
  * Nutzer selbst eingetragen hat, bleibt seiner. Windows und Linux antworten
@@ -791,7 +791,7 @@ export async function spawnEnv(configured?: Record<string, string>): Promise<Rec
  *
  * Astrals Installer legt `uvx.exe` nach `%USERPROFILE%\.local\bin` und traegt
  * den Ordner in den Benutzer-PATH ein (docs.astral.sh/uv, Installation und
- * Deinstallation, Stand 26.10.2026). Ein LU, das vor der Installation lief,
+ * Deinstallation, Stand 26.10.2026). Ein PNY, das vor der Installation lief,
  * erbt den alten PATH und findet den blanken Namen trotzdem nicht. Der Eintrag
  * in `capabilities/default.json` ist derselbe uvx an einem festen Ort, kein
  * weiteres Programm.
@@ -835,11 +835,11 @@ export function spawnFailureMessage(command: string, errors: unknown[]): string 
   const nackt = command.trim().toLowerCase().replace(/\.(cmd|exe)$/, '')
   if (nackt === 'uvx') {
     return '`uvx` was not found. Install uv from https://docs.astral.sh/uv/getting-started/installation/ '
-      + '(on Windows: winget install --id=astral-sh.uv -e), then quit and reopen LU so it sees the new PATH.'
+      + '(on Windows: winget install --id=astral-sh.uv -e), then quit and reopen PNY so it sees the new PATH.'
   }
   if (nackt === 'npx') {
     return '`npx` was not found. Install Node.js from https://nodejs.org, '
-      + 'then quit and reopen LU so it sees the new PATH.'
+      + 'then quit and reopen PNY so it sees the new PATH.'
   }
   return echt[0]
 }

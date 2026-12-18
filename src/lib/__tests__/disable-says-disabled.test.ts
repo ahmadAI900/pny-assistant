@@ -54,7 +54,7 @@ const listWith = (openai: HandoverSlot) => ({
   ollama: { enabled: false },
   openai,
   anthropic: { enabled: false },
-  'lu-cloud': { enabled: true },
+  'pny-cloud': { enabled: true },
 })
 
 describe('THE FIX: Disable on the slot holder says the backend is disabled', () => {

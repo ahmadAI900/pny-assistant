@@ -59,7 +59,7 @@ export function installRoom(): void {
   viewport?.addEventListener('resize', measure)
   window.addEventListener('resize', measure)
   window.addEventListener('orientationchange', measure)
-  window.addEventListener('lu:font-scale', measure)
+  window.addEventListener('pny:font-scale', measure)
 }
 
 /** Only for tests. */

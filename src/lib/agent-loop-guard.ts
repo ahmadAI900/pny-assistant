@@ -302,7 +302,7 @@ const LOOK_ONLY_TOOLS = new Set<string>([...READ_ONLY_TOOLS, ...HUNT_TOOLS, ...H
 
 /**
  * A shell command that only looks (CA, 14.11.2026). Measured in a real run
- * with LU's own engine: the data was not where the model looked, and it sent
+ * with PNY's own engine: the data was not where the model looked, and it sent
  * `find . -type f -name "*.json" 2>/dev/null` nine times in 26 calls. Every
  * shell call counted as "may have changed something", which reset the read
  * counter each time, so only four identical calls IN A ROW ended it. A command

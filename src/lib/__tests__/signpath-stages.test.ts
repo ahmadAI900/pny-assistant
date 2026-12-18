@@ -233,7 +233,7 @@ describe('the llama.cpp provenance record', () => {
     writeFileSync(join(repo, 'scripts/build-llama.sh'), readFileSync(join(root, 'scripts/build-llama.sh')))
     mkdirSync(join(repo, 'src-tauri/bin'), { recursive: true })
     mkdirSync(join(repo, `src-tauri/resources/llama/${triple}`), { recursive: true })
-    writeFileSync(join(repo, `src-tauri/bin/lu-llama-server-${triple}.exe`), 'server')
+    writeFileSync(join(repo, `src-tauri/bin/pny-llama-server-${triple}.exe`), 'server')
     for (const dll of ['llama.dll', 'ggml-cpu-haswell.dll', 'ggml-vulkan.dll']) writeFileSync(join(repo, `src-tauri/resources/llama/${triple}`, dll), dll)
   })
   afterEach(() => rmSync(repo, { recursive: true, force: true }))
@@ -246,9 +246,9 @@ describe('the llama.cpp provenance record', () => {
       component: 'llama.cpp', license: 'MIT', source: pin.repository, version: pin.tag, commit: pin.commit,
       licenseText: `${pin.repository}/blob/${pin.commit}/LICENSE`, buildRun: 'https://github.com/o/r/actions/runs/77', signed: false,
     })
-    expect(record.files.map((f: { installedAs: string }) => f.installedAs)).toEqual(['lu-llama-server.exe', 'ggml-cpu-haswell.dll', 'ggml-vulkan.dll', 'llama.dll'])
+    expect(record.files.map((f: { installedAs: string }) => f.installedAs)).toEqual(['pny-llama-server.exe', 'ggml-cpu-haswell.dll', 'ggml-vulkan.dll', 'llama.dll'])
     expect(record.files[0]).toEqual({
-      installedAs: 'lu-llama-server.exe', source: `src-tauri/bin/lu-llama-server-${triple}.exe`, size: 6,
+      installedAs: 'pny-llama-server.exe', source: `src-tauri/bin/pny-llama-server-${triple}.exe`, size: 6,
       sha256: createHash('sha256').update('server').digest('hex'),
     })
     expect(record.files.every((f: { sha256: string }) => /^[0-9a-f]{64}$/.test(f.sha256))).toBe(true)
@@ -264,11 +264,11 @@ describe('the llama.cpp provenance record', () => {
     expect(() => checkProvenance(repo, record)).toThrow(/differ from the record/)
     rmSync(join(repo, `src-tauri/resources/llama/${triple}/extra.dll`))
     mkdirSync(join(repo, 'src-tauri/target/release'), { recursive: true })
-    writeFileSync(join(repo, 'src-tauri/target/release/lu-llama-server.exe'), 'server')
+    writeFileSync(join(repo, 'src-tauri/target/release/pny-llama-server.exe'), 'server')
     expect(checkProvenance(repo, record)).toBe(4)
-    writeFileSync(join(repo, 'src-tauri/target/release/lu-llama-server.exe'), 'another server')
+    writeFileSync(join(repo, 'src-tauri/target/release/pny-llama-server.exe'), 'another server')
     expect(() => checkProvenance(repo, record)).toThrow(/is not the recorded/)
-    rmSync(join(repo, `src-tauri/bin/lu-llama-server-${triple}.exe`))
+    rmSync(join(repo, `src-tauri/bin/pny-llama-server-${triple}.exe`))
     expect(() => checkProvenance(repo, record)).toThrow(/was not built/)
   })
 
@@ -510,7 +510,7 @@ describe('the commands, a release played through', () => {
   })
 
   it('fetches a signed artifact only from a completed request, and survives one 503', async () => {
-    signed.I1 = zipOf([{ name: 'LU_9.9.9_x64-setup.exe', data: Buffer.from('signed setup') }, { name: 'LU_9.9.9_x64_en-US.msi', data: Buffer.from('signed msi') }])
+    signed.I1 = zipOf([{ name: 'PNY_9.9.9_x64-setup.exe', data: Buffer.from('signed setup') }, { name: 'PNY_9.9.9_x64_en-US.msi', data: Buffer.from('signed msi') }])
     statuses.I1 = { status: 'WaitingForApproval', isFinalStatus: false }
     const early = await cli(['download-signed', 'I1', join(work, 'out')])
     expect(early.code).toBe(1)
@@ -518,8 +518,8 @@ describe('the commands, a release played through', () => {
     statuses.I1 = 'unavailable-once'
     const got = await cli(['download-signed', 'I1', join(work, 'out')])
     expect(got.code, got.stderr).toBe(0)
-    expect(readFileSync(join(work, 'out/LU_9.9.9_x64-setup.exe'), 'utf8')).toBe('signed setup')
-    expect(readdirSync(join(work, 'out')).sort()).toEqual(['LU_9.9.9_x64-setup.exe', 'LU_9.9.9_x64_en-US.msi'])
+    expect(readFileSync(join(work, 'out/PNY_9.9.9_x64-setup.exe'), 'utf8')).toBe('signed setup')
+    expect(readdirSync(join(work, 'out')).sort()).toEqual(['PNY_9.9.9_x64-setup.exe', 'PNY_9.9.9_x64_en-US.msi'])
   })
 
   it('the watcher of a repository without SignPath values does nothing and stays green', async () => {

@@ -27,7 +27,7 @@ import { VoiceTestTransport } from './helpers/voice-transport'
 type Call = { cmd: string; args: Record<string, unknown> }
 
 const APP = { key: 'notepad.exe', name: 'Notepad', exe: 'C:\\Windows\\notepad.exe', bundleId: null }
-const PAUSED = 'The user moved the mouse or pressed a key, so computer control is paused. Nothing runs until the user decides whether to take over or to let LU continue.'
+const PAUSED = 'The user moved the mouse or pressed a key, so computer control is paused. Nothing runs until the user decides whether to take over or to let PNY continue.'
 
 const rust = {
   calls: [] as Call[],
@@ -97,7 +97,7 @@ async function fakeBackend(cmd: string, args: Record<string, unknown> = {}): Pro
       if (!s) return refusal('no_session', 'There is no computer control session. Start one first.')
       if (s.stopped) return stopped()
       if (rust.paused) return refusal('paused', PAUSED)
-      if (!s.allowed.some((g) => g.key === APP.key)) return refusal('needs_approval', 'The user has not allowed LU to control Notepad in this session.', { app: APP })
+      if (!s.allowed.some((g) => g.key === APP.key)) return refusal('needs_approval', 'The user has not allowed PNY to control Notepad in this session.', { app: APP })
       if (rust.confirms !== 'none' && !(args.request as { confirmed?: boolean }).confirmed) {
         // The engine: the reason first, in a supervised session as in an autonomous one.
         if (rust.confirms === 'send' && (args.request as { action: { type: string } }).action.type === 'click') return refusal('needs_confirmation', SEND_REASON, { app: APP, sensitive: true })
@@ -137,7 +137,7 @@ const voiceRun = (token = 'voice-1', abortSignal?: AbortSignal) => ({ token, sta
 const chatRun = (token = 'chat-1') => ({ token }) as AgentRunContext
 const sent = (cmd: string) => rust.calls.filter((c) => c.cmd === cmd).length
 const state = () => useComputerStore.getState()
-/** The shape of LU's window, from the same facts the host reads. */
+/** The shape of PNY's window, from the same facts the host reads. */
 const surface = () => {
   const s = state()
   return wantedSurface({ busy: computerControlBusy(), stopped: !!s.stopped, asking: !!s.prompt, paused: s.paused })
@@ -209,7 +209,7 @@ describe('where a voice session may work decides whether there is a screen', () 
     expect(surface()).toEqual({ mode: 'window', active: false, focus: false })
   })
 
-  it('"Whole computer": the call runs, the question for the app opens, LU is busy and the question is asked aloud', async () => {
+  it('"Whole computer": the call runs, the question for the app opens, PNY is busy and the question is asked aloud', async () => {
     const said: { kind: string; data: Record<string, unknown> }[] = []
     const off = announceComputerControl((kind, data) => said.push({ kind, data }), () => undefined)
     const s = session(() => ({ agent: true, scope: 'computer' }))
@@ -352,7 +352,7 @@ describe('a spoken "stop" or "wait" pauses, exactly as the pause shortcut does',
     expect(rust.fired).toEqual([])
     await answerComputerPause(true)
     await waitFor(() => expect(result).not.toBeNull())
-    expect(result).toMatch(/LU paused and this step did not run\. The user let LU continue\./)
+    expect(result).toMatch(/PNY paused and this step did not run\. The user let PNY continue\./)
     expect(state()).toMatchObject({ paused: false, pauseAsked: false, stopped: null })
   })
 
@@ -493,7 +493,7 @@ describe('the end of the voice session (Stop, leaving Voice, the light switch) e
     expect(rust.fired).toEqual([])
     expect(surface()).toEqual({ mode: 'window', active: false, focus: false })
     // Windows run A22: the note said "The user stopped computer control." Nobody had.
-    expect(state().stopped).toMatchObject({ reason: 'timeout', message: 'LU waited for your answer until the time for this task ran out, so computer control stopped.' })
+    expect(state().stopped).toMatchObject({ reason: 'timeout', message: 'PNY waited for your answer until the time for this task ran out, so computer control stopped.' })
   })
 })
 

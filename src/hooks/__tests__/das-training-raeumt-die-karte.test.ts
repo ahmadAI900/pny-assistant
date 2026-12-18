@@ -3,7 +3,7 @@
  * chat model (built-in engine, Ollama, LM Studio) squats 2 to 9 GB of that,
  * and the run used to die in the text-encoder cache or the first training
  * step with CUDA out of memory. Measured on the Windows box on 06.09.2026:
- * 3.6 GB in use before a single training byte, all of it LU's own engines.
+ * 3.6 GB in use before a single training byte, all of it PNY's own engines.
  *
  * runCharacterTraining now goes through the same hand-off as a render (Z36):
  * evict before the run starts, restore in the finally. This pins the order

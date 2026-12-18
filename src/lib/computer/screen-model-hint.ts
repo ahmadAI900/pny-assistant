@@ -17,10 +17,10 @@ export const SCREEN_MODEL_COMFORT_GB = 16
 /** The note under a local model picked next to the chat model. */
 export function separateScreenModelHint(cardGb: number | null): string {
   if (cardGb === null) {
-    return `Recommended from ${SCREEN_MODEL_COMFORT_GB} GB of graphics memory, or next to a small chat model. With less, LU swaps the two models for every task, and each swap takes about 20 seconds.`
+    return `Recommended from ${SCREEN_MODEL_COMFORT_GB} GB of graphics memory, or next to a small chat model. With less, PNY swaps the two models for every task, and each swap takes about 20 seconds.`
   }
   if (cardGb < SCREEN_MODEL_COMFORT_GB) {
-    return `On your ${cardGb} GB card this model and a 9B chat model do not fit together. LU swaps them for every task, and each swap takes about 20 seconds. "Same as the chat model" is faster here.`
+    return `On your ${cardGb} GB card this model and a 9B chat model do not fit together. PNY swaps them for every task, and each swap takes about 20 seconds. "Same as the chat model" is faster here.`
   }
   return `Your ${cardGb} GB card holds it next to a 9B chat model, so nothing has to be swapped.`
 }

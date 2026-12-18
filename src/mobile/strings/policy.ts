@@ -6,7 +6,7 @@
 export const POLICY = {
   // ---- report ----
   reportTitle: 'Report this content',
-  reportIntro: 'Tell us what is wrong with it. The report goes to the LU team.',
+  reportIntro: 'Tell us what is wrong with it. The report goes to the PNY team.',
   /** While this build has no report service: say what really happens (durchsicht-mobile M4). */
   reportIntroNoService: 'Tell us what is wrong with it. The report is saved on this phone and sent once the report service is available.',
   reportReasonLabel: 'What is wrong',
@@ -22,7 +22,7 @@ export const POLICY = {
   reportSave: 'Save report',
   reportPickReason: 'Pick what is wrong first',
   reportSent: 'Report sent. Thank you.',
-  reportQueued: 'Report saved. It is sent as soon as LU can reach the report service.',
+  reportQueued: 'Report saved. It is sent as soon as PNY can reach the report service.',
   reportQueuedNoService: 'Report saved on this phone. It is sent once the report service is available.',
   reportNotSaved: 'The report could not be saved. Please try again.',
   // ---- consent ----
@@ -33,20 +33,20 @@ export const POLICY = {
   /** The link to the privacy policy inside the sheet (one of the four legal links). */
   consentPrivacy: 'Read the privacy policy',
   consentPrivacyFailed: 'Could not open the browser.',
-  consentRevoke: 'You can take this back at any time. LU then asks again before it sends anything to LU Cloud.',
+  consentRevoke: 'You can take this back at any time. PNY then asks again before it sends anything to LU Cloud.',
   consentAgree: 'Agree and continue',
   consentDecline: 'Not now',
   // ---- age ----
   ageTitle: 'Are you 18 or older?',
-  ageText: 'LU is made for adults. Your answer is saved on this phone and stays on this device. LU does not ask for your date of birth.',
+  ageText: 'PNY is made for adults. Your answer is saved on this phone and stays on this device. PNY does not ask for your date of birth.',
   ageYes: 'Yes, I am 18 or older',
   ageNo: 'No',
   ageConfirmTitle: 'You said you are under 18',
-  ageConfirmText: 'LU will stay closed on this device. Is that right?',
+  ageConfirmText: 'PNY will stay closed on this device. Is that right?',
   ageConfirmBack: 'Go back',
   ageConfirmMinor: 'Yes, I am under 18',
-  ageBlockedTitle: 'LU is for adults',
-  ageBlockedText: 'You need to be 18 or older to use LU. Your answer is saved on this phone.',
+  ageBlockedTitle: 'PNY is for adults',
+  ageBlockedText: 'You need to be 18 or older to use PNY. Your answer is saved on this phone.',
   // ---- buying (switch purchase: 'text-only') ----
   /** The ONE sentence about buying a store build may show, without a link. Every strand shows this one and no other. */
   plansOnWebsite: 'Plans and credits are available on lu-labs.ai.',
@@ -66,12 +66,12 @@ export const POLICY = {
   /** Round 17 (purchase 'in-app'): a purchase of an earlier run of the app got its credit now. */
   iapCredited: 'Your credits were added.',
   unavailableTitle: 'Not part of this version',
-  unavailableText: 'This version of LU does not include this feature.',
-  unavailableRemote: 'This version of LU does not include Remote desktop.',
-  unavailableProviders: 'This version of LU does not include providers with your own key.',
+  unavailableText: 'This version of PNY does not include this feature.',
+  unavailableRemote: 'This version of PNY does not include Remote desktop.',
+  unavailableProviders: 'This version of PNY does not include providers with your own key.',
   unavailableBack: 'Back',
   unavailableClose: 'Close',
-  unavailableLink: 'This version of LU does not open this link.',
+  unavailableLink: 'This version of PNY does not open this link.',
 } as const
 
 export const REPORT_REASONS = [

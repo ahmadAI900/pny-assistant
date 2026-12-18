@@ -15,7 +15,7 @@ vi.mock('../../../../api/backend', async () => {
 import { resolveResultUrl } from '../../../../api/cloud/jobs'
 import { useCreateStore, type GalleryItem } from '../../../../stores/createStore'
 import { NativeUnavailableError } from '../../../platform'
-import { __setBridgeForTests, type LuNativeBridge } from '../../../platform/bridge'
+import { __setBridgeForTests, type PnyNativeBridge } from '../../../platform/bridge'
 import { CREATE_STRINGS as T } from '../../../strings/create'
 import { failureOf, mimeOfAddress, saveItem } from '../parts/media-out'
 import { ResultGoneError } from '../parts/adapters/result-url'
@@ -31,9 +31,9 @@ interface Calls {
   dropped: string[]
 }
 
-function bridgeOf(over: Partial<LuNativeBridge> = {}): { bridge: LuNativeBridge; calls: Calls } {
+function bridgeOf(over: Partial<PnyNativeBridge> = {}): { bridge: PnyNativeBridge; calls: Calls } {
   const calls: Calls = { downloads: [], photos: [], files: 0, temps: 0, dropped: [] }
-  const bridge: LuNativeBridge = {
+  const bridge: PnyNativeBridge = {
     downloadToTemp: async (url) => {
       calls.downloads.push(url)
       return { path: `/tmp/dl-${calls.downloads.length}` }

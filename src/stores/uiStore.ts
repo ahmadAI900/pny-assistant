@@ -189,7 +189,7 @@ interface UIState {
    *  gate's links as utm_content. Never persisted. */
   cloudGateFrom: CloudGateOpener
   /** A checkout in the browser came back through the app's link with a
-   *  payment (locallyuncensored://cloud/open?status=paid). The gate then opens
+   *  payment (pnyassistant://cloud/open?status=paid). The gate then opens
    *  on the sign in, not on the sales panel. Never persisted. */
   cloudGateReturn: 'paid' | 'cancelled' | null
   /** CloudTeaserModal, null = closed. */
@@ -383,7 +383,7 @@ export const useUIStore = create<UIState>()(
         }),
     }),
     {
-      name: 'locally-uncensored-ui',
+      name: 'pny-assistant-ui',
       storage: safeJSONStorage(),
       version: 1,
       migrate: migriereUiZustand,

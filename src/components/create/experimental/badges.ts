@@ -1,7 +1,7 @@
 import type { ModelType } from '../../../api/comfyui'
 
 /** Model-type label on a row of the local model picker. A plain tag in the
- *  pickers' own style (index.css, .lu-picker-tag): the type is a word, not a
+ *  pickers' own style (index.css, .pny-picker-tag): the type is a word, not a
  *  colour. The table used to give every family a tone of its own, 18 tones
  *  in one list. */
 export const TYPE_LABEL: Record<ModelType, string> = {

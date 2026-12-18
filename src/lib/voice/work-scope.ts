@@ -13,7 +13,7 @@
 //              plus the screen.
 //
 // A third level, a sandbox that really isolates commands, is not here
-// because LU has none: a command is a program on this computer, and nothing
+// because PNY has none: a command is a program on this computer, and nothing
 // in the app can fence in what it does once it runs. That is also why the
 // workspace level asks before every command and refuses one that names a
 // place outside the folder: the refusal is a tripwire for the honest case,

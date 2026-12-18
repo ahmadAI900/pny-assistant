@@ -4,7 +4,7 @@
  * generativelanguage.googleapis.com/v1beta/openai/chat/completions on
  * 19.11.2026: Google checks the body BEFORE the key and refuses any field it
  * does not know, "Invalid JSON payload received. Unknown name "top_k": Cannot
- * find field.". LU sends top_k on every request (F3), plus, depending on the
+ * find field.". PNY sends top_k on every request (F3), plus, depending on the
  * settings, frequency_penalty, seed, chat_template_kwargs,
  * thinking_budget_tokens, ttl or continue_final_message, all of which Google
  * refuses the same way. OpenAI itself says "Unrecognized request argument

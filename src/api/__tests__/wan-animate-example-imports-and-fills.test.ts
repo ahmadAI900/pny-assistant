@@ -9,8 +9,8 @@
  * segment-anything-2 and WanVideoWrapper here, so the definitions are built
  * from the sockets the file itself lists (a current ComfyUI frontend writes
  * every widget input there, in the definition's order). What this proves is
- * LU's side: the format conversion, the canvas helpers, the family, the
- * fields LU fills. That a ComfyUI with those packs serves the same
+ * PNY's side: the format conversion, the canvas helpers, the family, the
+ * fields PNY fills. That a ComfyUI with those packs serves the same
  * definitions is not proven here.
  *
  * Run: npx vitest run src/api/__tests__/wan-animate-example-imports-and-fills.test.ts

@@ -132,7 +132,7 @@ describe('the report', () => {
     expect(formatDiagnosticsReport({ ...base, speed: null })).toContain('Last speed: not measured yet')
     // Before the first read the report is still text, and honest about it.
     const early = buildDiagnosticsReport()
-    expect(early).toContain('LU diagnostics')
+    expect(early).toContain('PNY diagnostics')
     expect(early).toContain('Device figures: not read yet')
   })
 

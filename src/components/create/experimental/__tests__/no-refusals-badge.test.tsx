@@ -65,7 +65,7 @@ describe('ModelChip "No Filter" badge', () => {
     // The pickers' tag style: held back while the account filters, the plain
     // tag once it does not. Never the accent: since 09.10.2026 that belongs
     // to the statement mark of the chat picker.
-    expect(label.className).toContain('lu-picker-tag is-quiet')
+    expect(label.className).toContain('pny-picker-tag is-quiet')
     expect(label.className).not.toContain('is-accent')
   })
 
@@ -74,7 +74,7 @@ describe('ModelChip "No Filter" badge', () => {
     setup('wan-2.2-spicy')
     render(<ModelChip />)
     const label = screen.getByText('No Filter')
-    expect(label.className).toContain('lu-picker-tag')
+    expect(label.className).toContain('pny-picker-tag')
     expect(label.className).not.toContain('is-quiet')
     expect(label.className).not.toContain('is-accent')
   })

@@ -7,7 +7,7 @@
 //   iOS       gebootete Simulatoren aus `xcrun simctl list devices`
 // Laufen schon 2 oder mehr, bricht der Start mit GeraeteGrenze ab.
 //
-// Die Emulatoren LU_Phone, LU_Fresh, LU_Bauer und Fernblick gehoeren David. Sie werden
+// Die Emulatoren PNY_Phone, PNY_Fresh, PNY_Bauer und Fernblick gehoeren David. Sie werden
 // mitgezaehlt, aber nie gestartet, gestoppt oder geloescht, und die Treiber
 // waehlen sie nicht als Testgeraet.
 //
@@ -19,7 +19,7 @@ import { existsSync } from 'node:fs'
 import { basename } from 'node:path'
 
 export const GRENZE = 2
-export const GESCHUETZT = ['LU_Phone', 'LU_Fresh', 'LU_Bauer', 'Fernblick']
+export const GESCHUETZT = ['PNY_Phone', 'PNY_Fresh', 'PNY_Bauer', 'Fernblick']
 
 export class GeraeteGrenze extends Error {
   constructor(text) {

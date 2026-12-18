@@ -90,7 +90,7 @@ export default function PrivacyPage() {
         <Button block icon={ExternalLink} onPress={() => void openLink(LINKS.privacy)} risk="leaves-app" testid="m-settings-privacy-policy" el="E17.2">
           {T.policy}
         </Button>
-        <Hint>{SETTINGS_STRINGS.common.onLuLabs}</Hint>
+        <Hint>{SETTINGS_STRINGS.common.onPnyLabs}</Hint>
       </Block>
     </Page>
   )

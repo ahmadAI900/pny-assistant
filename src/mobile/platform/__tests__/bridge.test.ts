@@ -1,11 +1,11 @@
 /**
  * The platform seam with and without the bridge of the native layer
- * (src/lib/lu-native.ts, plugin lu-native). The bridge arrives by merge; the
+ * (src/lib/pny-native.ts, plugin pny-native). The bridge arrives by merge; the
  * seam must work the day before and the day after, and must never report a
  * success nobody confirmed.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { __setBridgeForTests, bridgeCallIsUnavailable, tryBridge, type LuNativeBridge } from '../bridge'
+import { __setBridgeForTests, bridgeCallIsUnavailable, tryBridge, type PnyNativeBridge } from '../bridge'
 import { deviceInfoFromBridge, getDeviceInfo, toReportedMemory } from '../device'
 import { capFor, scaleFromProbe, FONT_SCALE_MAX } from '../font-scale'
 import { NativeUnavailableError } from '../native'
@@ -27,7 +27,7 @@ describe('tryBridge', () => {
     __setBridgeForTests({})
     expect(await tryBridge((b) => b.deviceInfo?.())).toEqual({ ok: false })
 
-    __setBridgeForTests({ deviceInfo: () => Promise.reject(new Error('Command plugin:lu-native|device_info not found')) })
+    __setBridgeForTests({ deviceInfo: () => Promise.reject(new Error('Command plugin:pny-native|device_info not found')) })
     expect(await tryBridge((b) => b.deviceInfo?.())).toEqual({ ok: false })
   })
 
@@ -37,8 +37,8 @@ describe('tryBridge', () => {
   })
 
   it('knows the error the bridge throws outside the app', () => {
-    const err = new Error('Sharing is only available in the LU app on a phone.')
-    err.name = 'LuNativeUnavailableError'
+    const err = new Error('Sharing is only available in the PNY app on a phone.')
+    err.name = 'PnyNativeUnavailableError'
     expect(bridgeCallIsUnavailable(err)).toBe(true)
     expect(bridgeCallIsUnavailable(new Error('boom'))).toBe(false)
   })
@@ -104,9 +104,9 @@ describe('device figures from the plugin', () => {
 })
 
 describe('sharing through the plugin', () => {
-  function bridgeWith(extra: Partial<LuNativeBridge> = {}) {
+  function bridgeWith(extra: Partial<PnyNativeBridge> = {}) {
     const calls: string[] = []
-    const bridge: LuNativeBridge = {
+    const bridge: PnyNativeBridge = {
       shareFile: vi.fn(async (source) => {
         calls.push(source.path ? `share:path:${source.path}` : `share:bytes:${source.bytes?.length}`)
         return { presented: true, completed: true }
@@ -203,9 +203,9 @@ describe('QR scanner and leaving the app', () => {
     expect(await qrScanSupport()).toBe('none')
     await expect(scanQr()).rejects.toBeInstanceOf(NativeUnavailableError)
 
-    __setBridgeForTests({ scanQr: async () => ({ text: 'lu://remote?address=10.0.0.2' }) })
+    __setBridgeForTests({ scanQr: async () => ({ text: 'pny://remote?address=10.0.0.2' }) })
     expect(await qrScanSupport()).toBe('native')
-    expect(await scanQr()).toBe('lu://remote?address=10.0.0.2')
+    expect(await scanQr()).toBe('pny://remote?address=10.0.0.2')
   })
 
   it('offers reading from a camera frame where the web view can', async () => {

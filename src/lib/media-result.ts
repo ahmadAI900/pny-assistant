@@ -18,7 +18,7 @@
 // after image make an 400 or 500 error code".
 //
 // A delivered result has to say where the media is: a ComfyUI /view URL, a
-// file:// path (the Mac engines) or inline bytes. Every lane LU has returns one
+// file:// path (the Mac engines) or inline bytes. Every lane PNY has returns one
 // of those, so this is strict without breaking any of them; a new lane has to
 // return one too. Failure shapes we emit are refused even when a URL rides along.
 

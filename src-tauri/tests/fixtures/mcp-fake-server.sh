@@ -22,7 +22,7 @@ while IFS= read -r line; do
   [ -z "$id" ] && continue
   case "$method" in
     initialize)
-      printf '{"jsonrpc":"2.0","id":%s,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"lu-fake","version":"1"}}}\n' "$id"
+      printf '{"jsonrpc":"2.0","id":%s,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"pny-fake","version":"1"}}}\n' "$id"
       ;;
     tools/list)
       printf '{"jsonrpc":"2.0","id":%s,"result":{"tools":[{"name":"probe","description":"What the sandbox allows","inputSchema":{"type":"object","properties":{}}}]}}\n' "$id"

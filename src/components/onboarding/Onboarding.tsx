@@ -55,7 +55,7 @@ import { PROVIDER_PRESETS } from '../../api/providers/types'
 import { ICON_SM } from '../ui/icon-size'
 import { isMacOS, backendCall } from '../../api/backend'
 import { BUILTIN_BACKEND_ID } from '../../lib/onboarding-backend'
-import { LU_ENGINE_NAME } from '../../lib/engine-name'
+import { PNY_ENGINE_NAME } from '../../lib/engine-name'
 import { APP_VERSION as currentVersion } from '../../lib/app-version'
 import { useReleaseNotesStore } from '../../stores/releaseNotesStore'
 import { wizardProgress, workStepsFor, type Step } from './wizard-steps'
@@ -143,7 +143,7 @@ export function Onboarding() {
     try {
       await backendCall('set_onboarding_done')
     } catch (e) {
-      setHandover({ phase: 'failed', error: `LU could not save that setup is complete: ${e instanceof Error ? e.message : String(e)}` })
+      setHandover({ phase: 'failed', error: `PNY could not save that setup is complete: ${e instanceof Error ? e.message : String(e)}` })
     }
   }
 
@@ -164,7 +164,7 @@ export function Onboarding() {
   const selectBackendAndContinue = () => {
     if (selectedBackend === BUILTIN_BACKEND_ID) {
       setProviderConfig('openai', {
-        enabled: true, name: LU_ENGINE_NAME,
+        enabled: true, name: PNY_ENGINE_NAME,
         baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true,
       })
     } else if (selectedBackend === 'ollama') {
@@ -292,7 +292,7 @@ export function Onboarding() {
                 Der Zusatz „by LU Labs" bleibt eine Stufe kleiner, damit die
                 Groesse dem Namen gehoert und nicht der ganzen Zeile. */}
             <h1 className="text-[1.5rem] leading-[1.21] font-semibold tracking-tight">
-              LU <span className="text-[12px] font-normal opacity-60 align-middle">by LU Labs</span>
+              PNY Assistant
             </h1>
             <p className={`text-[12px] leading-relaxed ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
               Private, local AI chat that works right away. No extra software to install. Your chats stay on your machine.
@@ -401,7 +401,7 @@ export function Onboarding() {
                 : 'You can configure backends and install models anytime from Settings and the Models tab.'}
             </p>
             <button onClick={finish} className={primaryBtn} disabled={handover.phase === 'running'}>
-              {handover.phase === 'running' ? 'Opening LU…' : <>Get Started <ArrowRight size={14} /></>}
+              {handover.phase === 'running' ? 'Opening PNY…' : <>Get Started <ArrowRight size={14} /></>}
             </button>
             {handover.phase === 'failed' && (
               <p className="t-micro text-red-400">{handover.error}</p>

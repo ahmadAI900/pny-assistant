@@ -114,7 +114,7 @@ describe.each(QWEN21_WEIGHTS)('Transparent background: the graph, %s', (_weights
   })
 
   it('an edit takes its picture from the reference: the wrapper stays out of it', async () => {
-    const wf = await buildDynamicWorkflow({ ...baseParams, prompt: 'make the apple green', transparent: true, inputImage: 'lu_source.png', denoise: 0.7 } as never)
+    const wf = await buildDynamicWorkflow({ ...baseParams, prompt: 'make the apple green', transparent: true, inputImage: 'pny_source.png', denoise: 0.7 } as never)
     expect(nodeOf(wf, 'TextEncodeQwenImage21')![1].inputs.prompt).toBe('make the apple green')
   })
 

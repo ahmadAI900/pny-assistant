@@ -144,7 +144,7 @@ export function BenchmarkSkeleton() {
 export function CreateSkeleton() {
   return (
     <Shell label="Loading create">
-      <div className="relative h-full w-full flex flex-col bg-white dark:bg-lu-canvas overflow-hidden">
+      <div className="relative h-full w-full flex flex-col bg-white dark:bg-pny-canvas overflow-hidden">
         <div className="shrink-0 flex items-center gap-2 px-4 py-2.5 border-b border-gray-200 dark:border-white/[0.06]">
           {[56, 56, 56, 56].map((w, i) => (
             <div key={i} style={{ width: w }}><Bar className="h-6 rounded-md" /></div>
@@ -230,7 +230,7 @@ export function ModelGridSkeleton() {
 
 /**
  * Klassische Fassung (Windows, Linux). Geometrie des Rasters: `grid-cols-1 /
- * lg:2 / xl:3`, `gap-2.5`, Kachel `.lu-tile` mit `p-3`, mit Titelzeile,
+ * lg:2 / xl:3`, `gap-2.5`, Kachel `.pny-tile` mit `p-3`, mit Titelzeile,
  * zwei Blurb-Zeilen und der Fusszeile aus Groessen-Pill, Fit-Hinweis und
  * Get-Knopf. Sechs Kacheln, damit bei jeder Spaltenzahl mindestens zwei
  * volle Reihen stehen.
@@ -242,7 +242,7 @@ function ModelGridSkeletonClassic() {
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <div
             key={i}
-            className="lu-tile pointer-events-none p-3"
+            className="pny-tile pointer-events-none p-3"
           >
             <div className="flex items-start gap-2.5">
               <div className="flex-1 min-w-0 space-y-1.5">
@@ -265,7 +265,7 @@ function ModelGridSkeletonClassic() {
 }
 
 /**
- * Mac-Fassung: Flaeche und Mass der neuen Kachel (`.lu-tile`, p-3.5 in
+ * Mac-Fassung: Flaeche und Mass der neuen Kachel (`.pny-tile`, p-3.5 in
  * models/ModelTiles.tsx), darin Titel, zwei Zeilen Text, die Zeile mit dem
  * Urteil und die Fusszeile mit dem Knopf.
  */
@@ -276,10 +276,10 @@ function ModelGridSkeletonMac() {
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <div
             key={i}
-            // The surface and the measure of the real tile (`.lu-tile`,
+            // The surface and the measure of the real tile (`.pny-tile`,
             // p-3.5 in models/ModelTiles.tsx). It does not answer the
             // pointer: there is nothing in it to point at yet.
-            className="lu-tile pointer-events-none p-3.5"
+            className="pny-tile pointer-events-none p-3.5"
           >
             <div className="flex items-start gap-2">
               <div className="flex-1 min-w-0">

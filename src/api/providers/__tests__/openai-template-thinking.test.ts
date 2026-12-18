@@ -8,7 +8,7 @@
  * own, the switch is the `enable_thinking` variable inside the template and it
  * is reached through `chat_template_kwargs`.
  *
- * Counter-check against the real bundled binary (lu-llama-server b1-049326a,
+ * Counter-check against the real bundled binary (pny-llama-server b1-049326a,
  * Mac, 2026-08-29), using a chat template that prints the branch it took and
  * llama-server's own /apply-template endpoint:
  *

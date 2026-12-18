@@ -61,7 +61,7 @@ import { useToolAuditStore } from '../../stores/toolAuditStore'
 import { DEFAULT_SETTINGS } from '../../lib/constants'
 import { __resetRunStopsForTests } from '../../lib/run-stop'
 
-const MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const MODEL = 'pny-cloud::zai-org/GLM-5.3'
 
 const sse = (payload: object) =>
   new Response(`data: ${JSON.stringify(payload)}\n\ndata: [DONE]\n\n`, {
@@ -93,7 +93,7 @@ beforeEach(async () => {
     settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' },
   })
   useProviderStore.setState((s) => ({
-    providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } },
+    providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } },
   }))
   useModelStore.setState({ models: [], activeModel: MODEL })
 })

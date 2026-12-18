@@ -1,5 +1,5 @@
 /**
- * N2 (3.0.9): neuron recipes, the "coordinates" people share. LU reads the
+ * N2 (3.0.9): neuron recipes, the "coordinates" people share. PNY reads the
  * codes in use (neuronary "L13N7956-1.0", gguf-neuron-explorer "14:8949:+1.0",
  * "L9 N9009 +0.7"), its own sliders and links, and refuses everything else
  * with a reason: a recipe carries numbers and example sentences, nothing
@@ -60,10 +60,10 @@ describe('reading coordinates people share', () => {
       { kind: 'neuron', layer: 34, neuron: 3838, dose: 1 },
       { kind: 'neuron', layer: 38, neuron: 17180, dose: 1 },
     ])
-    expect(r.notes.join(' ')).toMatch(/No strength given for L34N3838: LU uses \+1\.0/)
+    expect(r.notes.join(' ')).toMatch(/No strength given for L34N3838: PNY uses \+1\.0/)
   })
 
-  it('reads LU sliders and features', () => {
+  it('reads PNY sliders and features', () => {
     expect(ok('@cheerful+0.6 F11690+0.8').recipe.entries).toEqual([
       { kind: 'preset', id: 'cheerful', strength: 0.6 },
       { kind: 'feature', feature: 11690, strength: 0.8 },
@@ -78,7 +78,7 @@ describe('reading coordinates people share', () => {
 })
 
 describe('refusing what does not fit', () => {
-  it('refuses what other programs do that LU cannot', () => {
+  it('refuses what other programs do that PNY cannot', () => {
     expect(bad('L12E12N1234+0.6')).toMatch(/mixture-of-experts/)
     expect(bad('22:2742:x4')).toMatch(/gain/)
     expect(bad('21:H7:x0')).toMatch(/gain/)
@@ -104,7 +104,7 @@ describe('refusing what does not fit', () => {
   })
 })
 
-describe('LU links', () => {
+describe('PNY links', () => {
   const recipe: Recipe = {
     model: 'Qwen2.5-0.5B-Instruct',
     entries: [
@@ -116,31 +116,31 @@ describe('LU links', () => {
 
   it('goes out and comes back unchanged, own sliders included', () => {
     const link = recipeLink(recipe)
-    expect(link.startsWith('locallyuncensored://neuron?v=1&')).toBe(true)
+    expect(link.startsWith('pnyassistant://neuron?v=1&')).toBe(true)
     const back = ok(link)
     expect(back.recipe).toEqual(recipe)
     // The copy line is readable and carries the same link.
     const text = recipeText(recipe)
-    expect(text.split('\n')[0]).toBe('LU neurons · Qwen2.5-0.5B-Instruct · @cheerful+0.60 L13N7956-1.00')
+    expect(text.split('\n')[0]).toBe('PNY neurons · Qwen2.5-0.5B-Instruct · @cheerful+0.60 L13N7956-1.00')
     expect(ok(text).recipe).toEqual(recipe)
     expect(coordsLine(recipe)).toBe('@cheerful+0.60 L13N7956-1.00')
   })
 
   it('reads the copy line alone, without the link', () => {
-    const r = ok('LU neurons · Qwen2.5-0.5B-Instruct · @cheerful+0.60 L13N7956-1.00')
+    const r = ok('PNY neurons · Qwen2.5-0.5B-Instruct · @cheerful+0.60 L13N7956-1.00')
     expect(r.recipe.model).toBe('Qwen2.5-0.5B-Instruct')
     expect(r.recipe.entries).toHaveLength(2)
   })
 
   it('refuses links with anything a neuron link never has', () => {
-    expect(bad('locallyuncensored://neuron?v=1&c=L1N2%2B0.5&url=https://x')).toMatch(/never has/)
-    expect(bad('locallyuncensored://neuron?v=1&c=L1N2%2B0.5&c=L1N3%2B0.5')).toMatch(/twice/)
-    expect(bad('locallyuncensored://open-model?repo=a/b')).toMatch(/not an LU neuron link/)
-    expect(bad('locallyuncensored://neuron/../x?v=1&c=L1N2%2B0.5')).toMatch(/not an LU neuron link/)
-    expect(bad('locallyuncensored://neuron?v=2&c=L1N2%2B0.5')).toMatch(/newer LU/)
-    expect(bad('locallyuncensored://neuron?v=1&o=%5B%7B%22n%22%3A%22x%22%2C%22s%22%3A0.5%2C%22m%22%3A%5B%22a%22%5D%2C%22l%22%3A%5B%22b%22%5D%2C%22cmd%22%3A%22rm%22%7D%5D')).toMatch(/fields LU does not read/)
-    expect(bad('locallyuncensored://neuron?v=1&o=not-json')).toMatch(/damaged/)
-    expect(bad('locallyuncensored://neuron?v=1&o=' + encodeURIComponent(JSON.stringify([{ n: 'x', s: 0.5, m: ['a\nb'], l: ['c'] }])))).toMatch(/example lines/)
+    expect(bad('pnyassistant://neuron?v=1&c=L1N2%2B0.5&url=https://x')).toMatch(/never has/)
+    expect(bad('pnyassistant://neuron?v=1&c=L1N2%2B0.5&c=L1N3%2B0.5')).toMatch(/twice/)
+    expect(bad('pnyassistant://open-model?repo=a/b')).toMatch(/not an PNY neuron link/)
+    expect(bad('pnyassistant://neuron/../x?v=1&c=L1N2%2B0.5')).toMatch(/not an PNY neuron link/)
+    expect(bad('pnyassistant://neuron?v=2&c=L1N2%2B0.5')).toMatch(/newer PNY/)
+    expect(bad('pnyassistant://neuron?v=1&o=%5B%7B%22n%22%3A%22x%22%2C%22s%22%3A0.5%2C%22m%22%3A%5B%22a%22%5D%2C%22l%22%3A%5B%22b%22%5D%2C%22cmd%22%3A%22rm%22%7D%5D')).toMatch(/fields PNY does not read/)
+    expect(bad('pnyassistant://neuron?v=1&o=not-json')).toMatch(/damaged/)
+    expect(bad('pnyassistant://neuron?v=1&o=' + encodeURIComponent(JSON.stringify([{ n: 'x', s: 0.5, m: ['a\nb'], l: ['c'] }])))).toMatch(/example lines/)
   })
 })
 

@@ -42,21 +42,21 @@ describe('N5: the name of the file that is being read comes from the store', () 
 
 describe('N4: the same file twice is one document', () => {
   const docs = [
-    { id: 'd1', name: 'lu-vier.txt', size: 400, contentHash: 'aaa' },
+    { id: 'd1', name: 'pny-vier.txt', size: 400, contentHash: 'aaa' },
     { id: 'd2', name: 'old.pdf', size: 900 },
   ]
   it('the same content is found, whatever the file is called', () => {
-    expect(sameDocument(docs, { name: 'copy of lu-vier.txt', size: 400, contentHash: 'aaa' })?.id).toBe('d1')
+    expect(sameDocument(docs, { name: 'copy of pny-vier.txt', size: 400, contentHash: 'aaa' })?.id).toBe('d1')
   })
   it('the same name and size with other content is another document', () => {
-    expect(sameDocument(docs, { name: 'lu-vier.txt', size: 400, contentHash: 'bbb' })).toBeNull()
+    expect(sameDocument(docs, { name: 'pny-vier.txt', size: 400, contentHash: 'bbb' })).toBeNull()
   })
   it('a document from before the checksum is matched by name and size', () => {
     expect(sameDocument(docs, { name: 'old.pdf', size: 900, contentHash: 'ccc' })?.id).toBe('d2')
     expect(sameDocument(docs, { name: 'old.pdf', size: 901, contentHash: 'ccc' })).toBeNull()
   })
   it('without a checksum on the new file, name and size decide', () => {
-    expect(sameDocument(docs, { name: 'lu-vier.txt', size: 400 })?.id).toBe('d1')
+    expect(sameDocument(docs, { name: 'pny-vier.txt', size: 400 })?.id).toBe('d1')
     expect(sameDocument(docs, { name: 'other.txt', size: 400 })).toBeNull()
   })
   it('the checksum is the same for the same bytes and differs for others', async () => {

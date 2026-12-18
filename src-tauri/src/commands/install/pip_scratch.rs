@@ -13,7 +13,7 @@ use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-const SCRATCH_DIR: &str = ".lu-pip-scratch";
+const SCRATCH_DIR: &str = ".pny-pip-scratch";
 
 thread_local! {
     static ACTIVE: RefCell<Option<PathBuf>> = const { RefCell::new(None) };
@@ -101,7 +101,7 @@ thread_local! {
 }
 
 /// The pip download cache of one voice install (faster-whisper, Piper), in
-/// LU's own data folder, on every system.
+/// PNY's own data folder, on every system.
 ///
 /// Without it pip kept its wheels in the user's global pip cache, about 51 MB
 /// for voice input and Piper on Windows (3.1.8 test on purple), and nothing
@@ -116,7 +116,7 @@ pub(crate) struct OwnPipCache {
 impl OwnPipCache {
     /// `name` keeps two installs that run at once apart.
     pub(crate) fn enter(name: &str) -> Self {
-        Self::enter_at(crate::os_paths::data_dir().join(".lu-pip-cache").join(name))
+        Self::enter_at(crate::os_paths::data_dir().join(".pny-pip-cache").join(name))
     }
 
     fn enter_at(dir: PathBuf) -> Self {
@@ -150,7 +150,7 @@ impl Drop for OwnPipCache {
     }
 }
 
-/// `.lu-pip-cache` itself goes once the last install in it is done.
+/// `.pny-pip-cache` itself goes once the last install in it is done.
 fn remove_parent_if_empty(dir: &Path) {
     if let Some(parent) = dir.parent() {
         let _ = std::fs::remove_dir(parent);
@@ -292,9 +292,9 @@ mod tests {
             "linux",
             hint(),
             "OSError: [Errno 28] No space left on device",
-            Some(Path::new("/data/ComfyUI/.lu-pip-scratch")),
+            Some(Path::new("/data/ComfyUI/.pny-pip-scratch")),
         );
-        assert!(from_scratch.contains("/data/ComfyUI/.lu-pip-scratch/tmp"), "{from_scratch}");
+        assert!(from_scratch.contains("/data/ComfyUI/.pny-pip-scratch/tmp"), "{from_scratch}");
     }
 
     /// Stands in for pip: writes one wheel into whatever cache it is given,
@@ -317,7 +317,7 @@ mod tests {
     fn b2_a_voice_install_leaves_nothing_in_the_global_pip_cache() {
         let dir = tempfile::tempdir().unwrap();
         let global = dir.path().join("global-pip-cache");
-        let own = dir.path().join("data").join(".lu-pip-cache").join("tts");
+        let own = dir.path().join("data").join(".pny-pip-cache").join("tts");
 
         // Without the guard: the wheel lands in the global cache (the purple finding).
         assert!(run_caching_pip(dir.path(), &global).status.success());
@@ -333,7 +333,7 @@ mod tests {
         assert_eq!(gone, own);
         assert_eq!(bytes, 5);
         assert!(!own.exists());
-        assert!(!own.parent().unwrap().exists(), "the empty .lu-pip-cache goes too");
+        assert!(!own.parent().unwrap().exists(), "the empty .pny-pip-cache goes too");
 
         let mut after = Command::new("true");
         apply_pip_scratch(&mut after);
@@ -343,7 +343,7 @@ mod tests {
     #[test]
     fn b2_a_stopped_or_failed_voice_install_leaves_nothing_either() {
         let dir = tempfile::tempdir().unwrap();
-        let own = dir.path().join(".lu-pip-cache").join("whisper");
+        let own = dir.path().join(".pny-pip-cache").join("whisper");
         let cache = OwnPipCache::enter_at(own.clone());
         std::fs::create_dir_all(own.join("http-v2")).unwrap();
         std::fs::write(own.join("http-v2/part"), "x").unwrap();

@@ -7,11 +7,11 @@
 //
 // Where it lives (CA, 13.11.2026, David: "wie in der Claude-Code-Desktop-App"):
 // at the END of the transcript, right under the newest message, in both the
-// LU tab (Chat and Agent, MessageList) and the Code tab (CodexView). It is
+// PNY tab (Chat and Agent, MessageList) and the Code tab (CodexView). It is
 // `sticky bottom-0` inside the transcript's own scroll box, so while the run
 // writes it moves down with the conversation, and a reader who scrolls up still
 // has it at the bottom edge of the transcript. Before this it sat in two other
-// homes: a band above the transcript (LU tab) and the bottom of the Explorer
+// homes: a band above the transcript (PNY tab) and the bottom of the Explorer
 // column (Code tab). The right column no longer shows it; the plan APPROVAL
 // card stays there (PlanApprovalBar), because that is a question with its own
 // button, not progress.
@@ -25,7 +25,7 @@
 // It is a plain list in the flow of the chat, on the left edge of the answer
 // text and in its size, under one hairline. Because it sticks to the
 // bottom of the transcript and text scrolls under it, it carries the
-// transcript's own colour (`lu-chat-scrim`, index.css: the pane, light and
+// transcript's own colour (`pny-chat-scrim`, index.css: the pane, light and
 // dark), so it reads as the page and not as a sheet on top of it.
 //
 // One row per step: open (empty circle), running (spinner, full text colour),
@@ -203,7 +203,7 @@ export function PlanBar({ conversationId, onContinue }: Props) {
     // `pl-12` is where the answer text starts (12 px row padding, the 24 px
     // avatar column, its 8 px gap and the text's own 4 px), so the glyphs
     // stand on the text's left edge.
-    <div className="lu-chat-scrim sticky bottom-0 z-10 pl-12 pr-3 pt-1.5" data-testid="plan-pinned">
+    <div className="pny-chat-scrim sticky bottom-0 z-10 pl-12 pr-3 pt-1.5" data-testid="plan-pinned">
       <div className="t-control border-t border-gray-200 dark:border-white/[0.07] pt-2 pb-2">
         <div className="flex items-center gap-2">
           <button
@@ -268,7 +268,7 @@ export function PlanBar({ conversationId, onContinue }: Props) {
                   type="button"
                   onClick={() => onContinue('continue')}
                   data-testid="plan-continue"
-                  className="lu-control lu-primary"
+                  className="pny-control pny-primary"
                 >
                   Continue
                 </button>
@@ -276,7 +276,7 @@ export function PlanBar({ conversationId, onContinue }: Props) {
               <button
                 type="button"
                 onClick={() => clearTodos(conversationId)}
-                className="lu-control lu-control--outline"
+                className="pny-control pny-control--outline"
               >
                 Clear plan
               </button>

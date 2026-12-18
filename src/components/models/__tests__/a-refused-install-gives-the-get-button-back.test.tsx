@@ -40,12 +40,12 @@ vi.mock('../../../lib/hardware', async (importOriginal) => ({
   getTotalRamGb: vi.fn(async () => 64),
 }))
 vi.mock('../CivitaiSearchPanel', () => ({ CivitaiSearchPanel: () => null }))
-vi.mock('../../chat/LuEngineSwitchBar', () => ({ LuEngineSwitchBar: () => null }))
+vi.mock('../../chat/PnyEngineSwitchBar', () => ({ PnyEngineSwitchBar: () => null }))
 
 import { DiscoverModels } from '../DiscoverModels'
 
 const NAME = 'LTX 2.5 · Small (GGUF Q4)'
-const REFUSAL = 'Not enough free space: 0.5 GB short. The download is 27.1 GB, LU keeps 2.0 GB of the drive free, and the drive has 28.6 GB free. Free up some space and start it again.'
+const REFUSAL = 'Not enough free space: 0.5 GB short. The download is 27.1 GB, PNY keeps 2.0 GB of the drive free, and the drive has 28.6 GB free. Free up some space and start it again.'
 const tile = () => document.querySelector(`[data-bundle-tile="${NAME}"]`) as HTMLElement
 const getButton = () => within(tile()).queryByRole('button', { name: /^Get/ })
 

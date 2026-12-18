@@ -121,7 +121,7 @@ describe('one answer to "is this a phone"', () => {
       location: { search: '' },
       localStorage: { getItem: () => null },
       __TAURI_INTERNALS__: {},
-      __LU_HOST__: 'macos',
+      __PNY_HOST__: 'macos',
     })
     expect(mobileOS()).toBeNull()
     expect(isMobile()).toBe(false)

@@ -2,7 +2,7 @@
  * GH Discussion #14 ("API key not working even though I haven't set one") und
  * C57 (SillyTavern: "no model loaded"): die Anleitung in der Einstellung nennt
  * die Felder, wie SillyTavern sie nennt, sagt, dass der Schluessel immer
- * gebraucht wird, und dass LU-Engine-Modelle beim ersten Aufruf laden.
+ * gebraucht wird, und dass PNY-Engine-Modelle beim ersten Aufruf laden.
  */
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
@@ -23,9 +23,9 @@ describe('Use with SillyTavern / other apps', () => {
     expect(text).toContain('Custom API Key')
   })
 
-  it('sagt, dass der Schluessel Pflicht ist und LU-Engine-Modelle beim ersten Aufruf laden', () => {
+  it('sagt, dass der Schluessel Pflicht ist und PNY-Engine-Modelle beim ersten Aufruf laden', () => {
     expect(text).toMatch(/key is required/i)
-    expect(text).toMatch(/lu\//)
+    expect(text).toMatch(/pny\//)
     expect(text).toMatch(/loaded by the first request/)
   })
 

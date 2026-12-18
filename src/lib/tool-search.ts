@@ -134,7 +134,7 @@ export const CORE_BRIEFS: Readonly<Record<string, string>> = {
   memory: 'Keep a durable fact across conversations (add / replace / remove / search). One fact per entry, never secrets.',
   skill_view: 'Read an approved skill (a stored procedure) by name before following it.',
   skill_save: 'Propose a reusable procedure as a skill; the user reviews and decides.',
-  session_search: "Search the user's earlier LU chats; returns excerpts with chat title and date.",
+  session_search: "Search the user's earlier PNY chats; returns excerpts with chat title and date.",
 }
 
 /**

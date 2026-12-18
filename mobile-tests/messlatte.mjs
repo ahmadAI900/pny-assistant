@@ -63,7 +63,7 @@ export function messlatte({ projekt = resolve(process.env.PROJEKT ?? join(WURZEL
 
   eintrag('vitest', 'npx vitest run --reporter=json', () => {
     if (!habeModule) return ohneModule
-    const dir = join(tmpdir(), `lu-messlatte-${process.pid}`)
+    const dir = join(tmpdir(), `pny-messlatte-${process.pid}`)
     mkdirSync(dir, { recursive: true })
     const datei = join(dir, 'vitest.json')
     const r = lauf('npx', ['vitest', 'run', '--reporter=json', `--outputFile=${datei}`], projekt)

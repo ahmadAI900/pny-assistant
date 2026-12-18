@@ -2,10 +2,10 @@
  * Back in the app, but the browser did not send the link.
  *
  * Google, GitHub and the mail of "Forgot password?" end in the browser of the
- * system, and the browser hands lu://oauth/callback back to the app. When the
+ * system, and the browser hands pny://oauth/callback back to the app. When the
  * account server does not lead there (the address is not on its list, or the
  * mail was opened on another device), the browser stays on a web page and the
- * user comes back to LU by hand. Before round 43 the page then went on waiting
+ * user comes back to PNY by hand. Before round 43 the page then went on waiting
  * for up to five minutes, with a busy button and nothing to do (check on the
  * Android phone, 15.10.2026).
  *

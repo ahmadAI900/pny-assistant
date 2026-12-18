@@ -53,8 +53,8 @@ async function makeCloud() {
   }))
   vi.doMock('../../cloud/supabase', () => ({ getAccessToken: vi.fn(async () => 'token') }))
   vi.doMock('../../../lib/cloud-outage-watch', () => ({ outageAfterFailure: vi.fn(async () => null) }))
-  const mod = await import('../lu-cloud-provider')
-  return new mod.LuCloudProvider({ id: 'lu-cloud', name: 'LU Cloud', apiKey: '', enabled: true, baseUrl: '', isLocal: false })
+  const mod = await import('../pny-cloud-provider')
+  return new mod.PnyCloudProvider({ id: 'pny-cloud', name: 'LU Cloud', apiKey: '', enabled: true, baseUrl: '', isLocal: false })
 }
 
 async function drain(gen: AsyncGenerator<ChatStreamChunk>) {

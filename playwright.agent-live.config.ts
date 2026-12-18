@@ -11,22 +11,22 @@ import { join } from 'node:path'
  * file and shell tools for real (dev-server/fs-routes.ts, exec-routes.ts), and
  * the model answers from the Ollama on this machine or from LU Cloud.
  *
- * The dev server gets a HOME of its own (LU_BENCH_HOME), so every workspace,
+ * The dev server gets a HOME of its own (PNY_BENCH_HOME), so every workspace,
  * sandbox and file the agent touches lies under that folder and never in the
  * owner's home. The browser profile is a fresh Playwright context per run.
  *
- *   LU_BENCH_MODELS=<picker label regex>[,…]   which models (required)
- *   LU_BENCH_TASKS=AG1,CO2                      which tasks (default: all)
- *   LU_BENCH_RUNS=3                             runs per task and model
- *   LU_BENCH_OUT=<folder>                       where results.jsonl goes
- *   LU_BENCH_LABEL=vorher|nachher               written into every row
+ *   PNY_BENCH_MODELS=<picker label regex>[,…]   which models (required)
+ *   PNY_BENCH_TASKS=AG1,CO2                      which tasks (default: all)
+ *   PNY_BENCH_RUNS=3                             runs per task and model
+ *   PNY_BENCH_OUT=<folder>                       where results.jsonl goes
+ *   PNY_BENCH_LABEL=vorher|nachher               written into every row
  *
  *   npx playwright test -c playwright.agent-live.config.ts
  */
-const port = Number(process.env.LU_BENCH_PORT) || 5291
-const home = process.env.LU_BENCH_HOME || join(tmpdir(), 'lu-agent-bench-home')
+const port = Number(process.env.PNY_BENCH_PORT) || 5291
+const home = process.env.PNY_BENCH_HOME || join(tmpdir(), 'pny-agent-bench-home')
 mkdirSync(home, { recursive: true })
-process.env.LU_BENCH_HOME = home
+process.env.PNY_BENCH_HOME = home
 
 export default defineConfig({
   testDir: './e2e/agent-live',
@@ -36,7 +36,7 @@ export default defineConfig({
   retries: 0,
   reporter: [['list']],
   // One run of a 9B model on a multi-step task takes minutes; the spec ends a
-  // run itself after LU_BENCH_RUN_MS and records it as a timeout.
+  // run itself after PNY_BENCH_RUN_MS and records it as a timeout.
   timeout: 24 * 60 * 60_000,
   expect: { timeout: 30_000 },
   use: {
@@ -52,8 +52,8 @@ export default defineConfig({
     timeout: 120_000,
     stdout: 'ignore',
     stderr: 'pipe',
-    // LU_BENCH_SANDBOX: every shell command of a bench run is fenced off from
+    // PNY_BENCH_SANDBOX: every shell command of a bench run is fenced off from
     // the real home folder (dev-server/bench-sandbox.ts). Not optional.
-    env: { HOME: home, USERPROFILE: home, LU_BENCH_SANDBOX: '1' },
+    env: { HOME: home, USERPROFILE: home, PNY_BENCH_SANDBOX: '1' },
   },
 })

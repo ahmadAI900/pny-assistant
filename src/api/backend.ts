@@ -1,5 +1,5 @@
 /**
- * Backend abstraction layer for LU.
+ * Backend abstraction layer for PNY.
  *
  * - DEV MODE (npm run dev): Routes to Vite middleware via fetch("/local-api/...")
  * - PRODUCTION (Tauri .exe): Routes to Rust backend via invoke()
@@ -514,7 +514,7 @@ export async function backendCall<T = unknown>(
     get_ollama_host: { path: "/local-api/get-ollama-host" },
     install_custom_node: { path: "/local-api/install-custom-node", method: "POST" },
     // C60-S5: desktop app only (dev-server/remote-stubs.ts answers 501).
-    install_lu_node_pack: { path: "/local-api/install-lu-node-pack", method: "POST" },
+    install_pny_node_pack: { path: "/local-api/install-pny-node-pack", method: "POST" },
     workflow_fetch: { path: "/local-api/workflow-fetch", method: "POST" },
     // The node pack manager (Settings, ComfyUI node packs) lives in Rust; the
     // plain vite server answers these three with the desktop-only 501.
@@ -861,7 +861,7 @@ export async function backendCall<T = unknown>(
 
   const method = options?.method || endpoint.method || "GET";
   const fetchOptions: RequestInit = { method };
-  const headers: Record<string, string> = { "x-locally-uncensored": "true" };
+  const headers: Record<string, string> = { "x-pny-assistant": "true" };
 
   if (options?.body) {
     fetchOptions.body = options.body;
@@ -894,7 +894,7 @@ export async function backendCall<T = unknown>(
 
 /**
  * Configurable Ollama base URL. Default `http://localhost:11434`.
- * Can be set to any URL so users can point LU at a remote Ollama
+ * Can be set to any URL so users can point PNY at a remote Ollama
  * (e.g. LAN machine, Docker container, cluster node). Supports the
  * OLLAMA_HOST env var on Tauri startup via the Rust side, and GUI-
  * configured endpoint via `set_ollama_host` — whichever comes last
@@ -948,10 +948,10 @@ export function getComfyPort(): number { return _comfyPort; }
 
 /**
  * Configurable ComfyUI host — default "localhost".
- * Can be set to any hostname/IP so users can point LU at a remote ComfyUI
+ * Can be set to any hostname/IP so users can point PNY at a remote ComfyUI
  * (e.g. headless server, Docker container on another box, LAN machine).
  * When the host is non-local, Settings hides Start/Stop/Restart controls
- * because LU can't manage the lifecycle of a remote Python process.
+ * because PNY can't manage the lifecycle of a remote Python process.
  */
 let _comfyHost = 'localhost';
 export function setComfyHost(host: string) {
@@ -1205,9 +1205,9 @@ export async function openExternal(url: string): Promise<void> {
   }
   if (isMobile()) {
     // A phone has no shell: `plugin:shell|open` starts a program, and an
-    // iPhone has none to start. The plugin lu-native asks the system itself
+    // iPhone has none to start. The plugin pny-native asks the system itself
     // (UIApplication.open, Intent ACTION_VIEW), the opener of the phone shell.
-    const native = await import('../lib/lu-native')
+    const native = await import('../lib/pny-native')
     await native.openExternal(url)
     return
   }
@@ -1314,7 +1314,7 @@ export function hostnameOf(url: string): string {
  * src-tauri/tauri.conf.json — keep the two in sync. Everything else has to take
  * the Rust proxy, because the pinned CSP kills the request inside the webview
  * before it reaches the network. That is why a user's own cloud endpoint (a
- * custom OpenAI-compatible provider on their domain, or a vendor LU ships no
+ * custom OpenAI-compatible provider on their domain, or a vendor PNY ships no
  * preset for) used to fail with an unexplainable network error.
  */
 const CSP_DIRECT_HOSTS = new Set([

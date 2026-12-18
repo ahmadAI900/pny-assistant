@@ -40,11 +40,11 @@ const rowFacts = (plan: Plan) => ({
   value: `${plan.price} EUR ${T.perMonth}`,
   end: <Icon icon={ExternalLink} small />,
   chevron: false,
-  label: `${T.planRow(plan.name, plan.price, plan.text)} ${SETTINGS_STRINGS.common.onLuLabs}.`,
+  label: `${T.planRow(plan.name, plan.price, plan.text)} ${SETTINGS_STRINGS.common.onPnyLabs}.`,
 })
 
 /** The sentence of the plan, and where the row leads: the checkout opens in the browser. */
-const planLine = (plan: Plan) => `${plan.text} ${SETTINGS_STRINGS.common.onLuLabs}.`
+const planLine = (plan: Plan) => `${plan.text} ${SETTINGS_STRINGS.common.onPnyLabs}.`
 
 function Subscribers() {
   return (

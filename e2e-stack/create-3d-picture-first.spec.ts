@@ -14,9 +14,9 @@ import { seedOnboardingDone, cloudSwitch } from '../e2e/support/cloud-mock'
  * Run: node scripts/create-chat-stack-probe.mjs <web repo> e2e-stack/create-3d-picture-first.spec.ts
  * with the stack of a web branch that carries 3D (feat/310-create-3d).
  */
-const CLOUD = process.env.LU_STACK_CLOUD ?? ''
+const CLOUD = process.env.PNY_STACK_CLOUD ?? ''
 type Account = { email: string; password: string }
-const RELEASED = JSON.parse(process.env.LU_STACK_RELEASED ?? '{}') as Account
+const RELEASED = JSON.parse(process.env.PNY_STACK_RELEASED ?? '{}') as Account
 
 interface Wire {
   posts: Array<{ path: string; status: number; body: Record<string, unknown> }>

@@ -34,7 +34,7 @@ import {
  * Toenung. Das farbige Wort ist die Unterscheidung, ein eigenes Abzeichen gibt
  * es nicht.
  *
- * Das Aussehen ist das Etikett der Waehler (index.css, .lu-picker-tag): eine
+ * Das Aussehen ist das Etikett der Waehler (index.css, .pny-picker-tag): eine
  * Haarlinie und Grau fuer die gemessene Marke, der eine Akzent fuer die
  * Aussage, Helligkeit und keine Farbe fuer "No credits". K12 (3.0.1, die Marke war nicht auffindbar) ist damit
  * anders geloest als frueher mit Icon und Fettung: die Marke hat einen eigenen
@@ -50,18 +50,18 @@ export function ModelRowMarks({ model, row = false }: {
   return (
     <>
       {mark === 'statement' && (
-        <span className="t-micro lu-picker-tag is-statement" title={STATEMENT_MARK_TITLE} data-mark="statement">
+        <span className="t-micro pny-picker-tag is-statement" title={STATEMENT_MARK_TITLE} data-mark="statement">
           {STATEMENT_MARK_LABEL}
         </span>
       )}
       {mark === 'measured' && (
-        <span className="t-micro lu-picker-tag" title={UNFILTERED_MARK_TITLE} data-mark="unfiltered">
+        <span className="t-micro pny-picker-tag" title={UNFILTERED_MARK_TITLE} data-mark="unfiltered">
           {UNFILTERED_MARK_LABEL}
         </span>
       )}
       {freeFlash && (
         <span
-          className="t-micro lu-picker-tag is-bright"
+          className="t-micro pny-picker-tag is-bright"
           title={flashMarkTitle(freeFlash.dailyTokens)}
           data-mark="unlimited"
         >

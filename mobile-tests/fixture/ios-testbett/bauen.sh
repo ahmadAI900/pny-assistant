@@ -4,14 +4,14 @@
 #
 #   fixture/ios-testbett/bauen.sh [bauordner] [debug|release]
 #
-# bauordner: Standard $TMPDIR/lu-ios-testbett. Ergebnis (wird am Ende ausgegeben):
+# bauordner: Standard $TMPDIR/pny-ios-testbett. Ergebnis (wird am Ende ausgegeben):
 #   <bauordner>/src-tauri/gen/apple/build/arm64-sim/testbett.app
 # release baut mit dem Feature abnahme, damit die WebView inspizierbar bleibt.
 # Voraussetzungen: Xcode mit iOS-Simulator, Rust mit Ziel aarch64-apple-ios-sim,
 # node, sowie brew install cocoapods xcodegen.
 set -euo pipefail
 HIER="${0:A:h}"
-BAU="${1:-${TMPDIR:-/tmp}/lu-ios-testbett}"
+BAU="${1:-${TMPDIR:-/tmp}/pny-ios-testbett}"
 ART="${2:-debug}"
 export LANG=en_US.UTF-8
 export IPHONEOS_DEPLOYMENT_TARGET="${IPHONEOS_DEPLOYMENT_TARGET:-17.0}"

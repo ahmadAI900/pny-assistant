@@ -206,10 +206,10 @@ describe('a shared chat on the phone', () => {
     expect(view(chat.id).messages.length).toBe(4)
 
     setSharedChatModel(chat.id, 'gemma4:e4b')
-    rig.desk.chats!.errorNext = 'The window of LU did not take the message in time.'
+    rig.desk.chats!.errorNext = 'The window of PNY did not take the message in time.'
     sendShared(chat.id, 'are you there?')
     await until(() => !!view(chat.id).turnError)
-    expect(view(chat.id).turnError).toBe('The window of LU did not take the message in time.')
+    expect(view(chat.id).turnError).toBe('The window of PNY did not take the message in time.')
     expect(view(chat.id).turnErrorContent).toBe('are you there?')
     expect(view(chat.id).messages.some((m) => m.id.startsWith('local_'))).toBe(false)
     expect(rig.desk.chats!.posts[0]).toMatchObject({ content: 'are you there?', model: 'gemma4:e4b' })
@@ -235,7 +235,7 @@ describe('a shared chat on the phone', () => {
     const list = useSharedChats.getState().modelList!
     expect(list.models.map((m) => m.label)).toEqual(['Qwen3 8B', 'Qwen3.5 9B (LU Engine)'])
     expect(list.default).toBe('ollama::qwen3:8b')
-    expect(modelShown('lu-engine::Qwen3.5-9B-Q4_K_M', list, (n) => n)).toBe('Qwen3.5 9B (LU Engine)')
+    expect(modelShown('pny-engine::Qwen3.5-9B-Q4_K_M', list, (n) => n)).toBe('Qwen3.5 9B (LU Engine)')
     expect(modelShown('C:\\m\\x.gguf', list, () => 'x')).toBe('x')
 
     const chat = addFakeChat(rig.desk.chats!, { title: 'Long', history: 120 })
@@ -251,7 +251,7 @@ describe('a shared chat on the phone', () => {
     setSharedChatModel(chat.id, list.models[1].name)
     sendShared(chat.id, 'hi')
     await until(() => rig.desk.chats!.posts.length === 1)
-    expect(rig.desk.chats!.posts[0].model).toBe('lu-engine::Qwen3.5-9B-Q4_K_M')
+    expect(rig.desk.chats!.posts[0].model).toBe('pny-engine::Qwen3.5-9B-Q4_K_M')
 
     // Without the feature: the names of /api/tags.
     rig.desk.chats!.features = ['chats', 'stream', 'approvals', 'tasks']
@@ -279,9 +279,9 @@ describe('a shared chat on the phone', () => {
     expect(applyEvents(once, events)).toEqual(once)
     // The computer never took the message (no message event): it stays, no longer "Sending", with the error and its text.
     const sending = { ...base, messages: [{ seq: 0.25, id: 'local_x', role: 'user' as const, content: 'hello?', createdAt: 1, attachments: [], tool: null, tools: [], from: 'phone' as const }] }
-    const failed = applyEvents(sending, [{ seq: 9, type: 'error', turnId: 't2', message: 'The window of LU did not take the message in time.' }])
+    const failed = applyEvents(sending, [{ seq: 9, type: 'error', turnId: 't2', message: 'The window of PNY did not take the message in time.' }])
     expect(failed.messages.map((m) => m.id)).toEqual(['kept_x'])
-    expect(failed).toMatchObject({ turnError: 'The window of LU did not take the message in time.', turnErrorContent: 'hello?', busy: false })
+    expect(failed).toMatchObject({ turnError: 'The window of PNY did not take the message in time.', turnErrorContent: 'hello?', busy: false })
     expect(applyEvents(base, [{ seq: 3, type: 'waiting', turnId: 't' }]).waiting).toBe(true)
     const notes: Array<'answer' | 'approval'> = []
     applyEvents(base, events.slice(0, 3), notes)
@@ -291,7 +291,7 @@ describe('a shared chat on the phone', () => {
   it('314: the computer\'s reason for deciding otherwise reaches the card, and an older desktop without one changes nothing', () => {
     const base = { id: 'c', messages: [], hasOlder: false, loading: 'idle' as const, error: '', busy: true, live: null, tools: [], approvals: [], streamNext: 0, turnError: '', turnErrorContent: '', waiting: false }
     const ask = { seq: 1, type: 'approval' as const, approvalId: 'a', turnId: 't', tool: 'shell_execute', summary: 'ls', detail: '' }
-    const sentence = 'Approved this once. LU\'s approval check is on, so allowing commands for the whole chat can only be done at the computer.'
+    const sentence = 'Approved this once. PNY\'s approval check is on, so allowing commands for the whole chat can only be done at the computer.'
     const read = readEvent({ seq: 2, type: 'approval_resolved', approval_id: 'a', decision: 'once', by: 'phone', reason: sentence })
     expect(read).toEqual({ seq: 2, type: 'approval_resolved', approvalId: 'a', decision: 'once', by: 'phone', reason: sentence })
     expect(applyEvents(base, [ask, read!]).approvals[0]).toMatchObject({ state: 'resolved', decision: 'once', reason: sentence })

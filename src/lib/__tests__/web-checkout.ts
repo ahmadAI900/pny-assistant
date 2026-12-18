@@ -2,8 +2,8 @@
  * Where the web checkout is, for the guards that hold the desktop against the
  * web (catalogue, wording, marks, studio contract, safety).
  *
- * Only LU_WEB_REPO says so. The guards used to try neighbour folders as well,
- * and on a machine with an old checkout next door (lu-300-web, left on
+ * Only PNY_WEB_REPO says so. The guards used to try neighbour folders as well,
+ * and on a machine with an old checkout next door (pny-300-web, left on
  * release/3.0.1) they compared against a catalogue that no longer existed and
  * stayed red for weeks. A guard that picks its own counterpart proves nothing
  * about the one that ships.
@@ -19,17 +19,17 @@ import { resolve } from 'node:path'
 import { vi } from 'vitest'
 
 export function webCheckout(guard: string, needs: string[]): string | undefined {
-  const set = process.env.LU_WEB_REPO?.trim()
+  const set = process.env.PNY_WEB_REPO?.trim()
   if (!set) {
     process.stderr.write(
-      `[${guard}] skipped: LU_WEB_REPO is not set. Point it at the web checkout this build ships with to run the guard.\n`,
+      `[${guard}] skipped: PNY_WEB_REPO is not set. Point it at the web checkout this build ships with to run the guard.\n`,
     )
     return undefined
   }
   const repo = resolve(set)
   const missing = needs.filter((path) => !existsSync(resolve(repo, path)))
   if (missing.length > 0) {
-    throw new Error(`[${guard}] LU_WEB_REPO=${repo} is not a web checkout this guard can read. Missing: ${missing.join(', ')}`)
+    throw new Error(`[${guard}] PNY_WEB_REPO=${repo} is not a web checkout this guard can read. Missing: ${missing.join(', ')}`)
   }
   return repo
 }

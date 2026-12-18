@@ -43,7 +43,7 @@ import { detectChatToolCapability, NO_TOOL_RAN_NOTE } from '../../lib/chat-tool-
 import { shownAnswer } from '../../lib/shown-answer'
 
 const OLLAMA_MODEL = 'hf.co/test/Qwen3.8-27B-Test-GGUF:Q4_K_P.gguf'
-const CLOUD_MODEL = 'lu-cloud::zai-org/GLM-5.3'
+const CLOUD_MODEL = 'pny-cloud::zai-org/GLM-5.3'
 
 // The raw answer from David's stored chat (queries shortened).
 const TEXT_CALL = '<tool_call>\n<function=web_search>\n<parameter=queries>\n["topic a", "topic b"]\n</parameter>\n<parameter=depth>\n3\n</parameter>\n</function>\n</tool_call>'
@@ -69,7 +69,7 @@ const sse = (text: string) => new Response(
 function useModel(model: string, provider: 'ollama' | 'cloud') {
   if (provider === 'cloud') {
     useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
-    useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
+    useProviderStore.setState((s) => ({ providers: { ...s.providers, 'pny-cloud': { ...s.providers['pny-cloud'], enabled: true } } }))
     useModelStore.setState({ models: [], activeModel: model })
   } else {
     useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, cavemanMode: 'off' } })
@@ -194,7 +194,7 @@ describe('what the chat shows', () => {
   })
 })
 
-// Mac 3.1.4, a new chat: "Research Tool", and three times the model said LU
+// Mac 3.1.4, a new chat: "Research Tool", and three times the model said PNY
 // has no research tool, no browser, nothing at all.
 describe('a plain turn about tools', () => {
   for (const ask of ['Research Tool', 'use the web search tool', 'can you use the browser tool', 'search for the topic of food']) {

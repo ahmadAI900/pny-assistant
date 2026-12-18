@@ -12,7 +12,7 @@ const m = (id: string, role: Message['role'], content: string, extra: Partial<Me
   ({ id, role, content, timestamp: 1, ...extra })
 
 function chat(messages: Message[], extra: Partial<Conversation> = {}): Conversation {
-  return { id: 'c', title: 'Story', messages, model: 'm', systemPrompt: '', mode: 'lu', createdAt: 1, updatedAt: 1, ...extra }
+  return { id: 'c', title: 'Story', messages, model: 'm', systemPrompt: '', mode: 'pny', createdAt: 1, updatedAt: 1, ...extra }
 }
 
 const base = () => chat([

@@ -39,7 +39,7 @@ import type { Conversation } from '../../types/chat'
 import { decisionVaultAvailable, loadDecision, saveDecision } from '../policy/decision-vault'
 
 /** Name of the note in the parked part of the secure storage. Must match [a-z0-9-]{1,64}. */
-export const STORE_JOURNAL_ID = 'lu-store-journal'
+export const STORE_JOURNAL_ID = 'pny-store-journal'
 
 /** The one store the journal carries. The merge at the start knows its shape. */
 export const JOURNALED_KEY = 'chat-conversations'

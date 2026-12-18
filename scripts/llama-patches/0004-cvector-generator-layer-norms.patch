@@ -14,13 +14,13 @@
  
      std::cout << "n_total_tokens: " << n_total_tokens << std::endl;
  
-+    // LU: with LU_LAYER_NORMS set the tool measures instead of building a
++    // PNY: with PNY_LAYER_NORMS set the tool measures instead of building a
 +    // vector: the length of the residual stream after each block, over every
 +    // token but the first, for the positive lines. The app takes the median
 +    // per block as the unit of a single-neuron slider (the unit neuron
 +    // recipes are shared in). The negative lines are not read.
-+    const bool lu_norms = getenv("LU_LAYER_NORMS") != nullptr;
-+    std::vector<std::vector<float>> lu_norms_by_layer;
++    const bool pny_norms = getenv("PNY_LAYER_NORMS") != nullptr;
++    std::vector<std::vector<float>> pny_norms_by_layer;
 +
      for(size_t i = 0; i < ctx_train.positive_entries.size(); ++i) {
          bool success = false;
@@ -29,8 +29,8 @@
          success = get_hidden_layers(ctx, t.tokens_pos);
          if (!success) break;
  
-+        if (lu_norms) {
-+            lu_norms_by_layer.resize(cb_data.v_pos.size());
++        if (pny_norms) {
++            pny_norms_by_layer.resize(cb_data.v_pos.size());
 +            for (size_t il = 0; il < cb_data.v_pos.size(); il++) {
 +                const ggml_tensor * h = cb_data.v_pos[il];
 +                for (int64_t r = 1; r < h->ne[1]; r++) {
@@ -39,7 +39,7 @@
 +                    for (int64_t j = 0; j < h->ne[0]; j++) {
 +                        sum += (double) row[j] * row[j];
 +                    }
-+                    lu_norms_by_layer[il].push_back((float) std::sqrt(sum));
++                    pny_norms_by_layer[il].push_back((float) std::sqrt(sum));
 +                }
 +            }
 +            cb_data.reset();
@@ -53,12 +53,12 @@
          cb_data.reset();
      }
  
-+    if (lu_norms) {
-+        for (size_t il = 0; il < lu_norms_by_layer.size(); il++) {
-+            auto & v = lu_norms_by_layer[il];
++    if (pny_norms) {
++        for (size_t il = 0; il < pny_norms_by_layer.size(); il++) {
++            auto & v = pny_norms_by_layer[il];
 +            if (v.empty()) continue;
 +            std::nth_element(v.begin(), v.begin() + v.size() / 2, v.end());
-+            printf("LU norm %d %.6f\n", (int) il, v[v.size() / 2]);
++            printf("PNY norm %d %.6f\n", (int) il, v[v.size() / 2]);
 +        }
 +        fflush(stdout);
 +        return 0;

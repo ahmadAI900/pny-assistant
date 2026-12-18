@@ -3,16 +3,16 @@
  *
  * The desktop setting `settings.theme` only knows dark and light, and its
  * type is not ours to widen. So the phone keeps its own preference under
- * `lu-mobile-theme` and puts the class `dark` or `light` on html, exactly
+ * `pny-mobile-theme` and puts the class `dark` or `light` on html, exactly
  * where the desktop puts it; the reused renderers (MarkdownRenderer,
  * CodeBlock) read their `dark:` variants from there.
  */
 export type ThemePref = 'system' | 'dark' | 'light'
 export type ResolvedTheme = 'dark' | 'light'
 
-export const THEME_KEY = 'lu-mobile-theme'
+export const THEME_KEY = 'pny-mobile-theme'
 /** Sent on window after the user chose a theme. */
-export const THEME_EVENT = 'lu-mobile-theme-change'
+export const THEME_EVENT = 'pny-mobile-theme-change'
 
 type Listener = (pref: ThemePref, resolved: ResolvedTheme) => void
 const listeners = new Set<Listener>()
@@ -51,8 +51,8 @@ function paint(): void {
   root.classList.toggle('dark', resolved === 'dark')
   root.classList.toggle('light', resolved === 'light')
   // The mark of the first frame (public/first-paint.js) keeps the page behind the shell light. It follows the theme from here on.
-  root.classList.toggle('lu-first-light', resolved === 'light')
-  root.classList.toggle('lu-first-dark', resolved === 'dark')
+  root.classList.toggle('pny-first-light', resolved === 'light')
+  root.classList.toggle('pny-first-dark', resolved === 'dark')
   root.style.background = resolved === 'dark' ? '#141414' : '#f3f4f6'
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta) meta.setAttribute('content', resolved === 'dark' ? '#141414' : '#f3f4f6')
@@ -82,7 +82,7 @@ export function setThemePref(pref: ThemePref): void {
   sessionOverride = null
   paint()
   // The native side keeps the choice for the next cold start, where it has
-  // to colour the window before this page runs (src/lib/lu-native.ts,
+  // to colour the window before this page runs (src/lib/pny-native.ts,
   // syncSystemBars). Going from a fixed theme back to System can leave the
   // page looking the same, so this event is what tells it.
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(THEME_EVENT))

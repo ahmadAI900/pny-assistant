@@ -52,7 +52,7 @@ vi.mock('../agent-context', () => ({
 
 vi.mock('../comfyui-ws', () => ({
   comfyWS: { on: () => () => {}, connect: () => Promise.resolve(), connected: false },
-  CLIENT_ID: 'lu-test-client',
+  CLIENT_ID: 'pny-test-client',
 }))
 
 import {

@@ -25,7 +25,7 @@ import { VoiceBrainError, describeVoiceBrain, resolveVoiceBrain, takesTheEngineF
 
 const KEY = 'sk-test-0123456789abcdef'
 
-function provider(id: 'ollama' | 'openai' | 'anthropic' | 'lu-cloud', patch: Record<string, unknown>) {
+function provider(id: 'ollama' | 'openai' | 'anthropic' | 'pny-cloud', patch: Record<string, unknown>) {
   useProviderStore.setState((state) => ({ providers: { ...state.providers, [id]: { ...state.providers[id], ...patch } } }))
 }
 
@@ -68,7 +68,7 @@ describe('resolveVoiceBrain', () => {
     // The engine holds one model: another model on it takes it away, the same one does not.
     expect(takesTheEngineFrom(brain, 'openai::Holo-3.1-9B')).toBe(true)
     expect(takesTheEngineFrom(brain, 'openai::qwen-9b')).toBe(false)
-    expect(takesTheEngineFrom(brain, 'lu-cloud::some-model')).toBe(false)
+    expect(takesTheEngineFrom(brain, 'pny-cloud::some-model')).toBe(false)
     expect(takesTheEngineFrom(brain, 'llava:13b')).toBe(false)
     engine.alive.mockClear()
     engine.ctx.mockClear()
@@ -126,8 +126,8 @@ describe('resolveVoiceBrain', () => {
     expect(ollamaWindow).not.toHaveBeenCalled()
     expect(elsewhere.llm).not.toHaveProperty('ollama_num_ctx')
     cloud.token = 'supabase-session-token'
-    resolves('lu-cloud', 'Qwen/Some-Model')
-    expect((await resolveVoiceBrain('lu-cloud::Qwen/Some-Model')).llm).not.toHaveProperty('ollama_num_ctx')
+    resolves('pny-cloud', 'Qwen/Some-Model')
+    expect((await resolveVoiceBrain('pny-cloud::Qwen/Some-Model')).llm).not.toHaveProperty('ollama_num_ctx')
   })
 
   it('hands the key of an own OpenAI-compatible endpoint to the session, decoded', async () => {
@@ -139,19 +139,19 @@ describe('resolveVoiceBrain', () => {
   })
 
   it('uses the session token for LU Cloud and pins the address, whatever the store says', async () => {
-    provider('lu-cloud', { baseUrl: 'https://evil.example/v1', enabled: true })
-    resolves('lu-cloud', 'zai-org/GLM-5.3')
-    const brain = await resolveVoiceBrain('lu-cloud::zai-org/GLM-5.3')
+    provider('pny-cloud', { baseUrl: 'https://evil.example/v1', enabled: true })
+    resolves('pny-cloud', 'zai-org/GLM-5.3')
+    const brain = await resolveVoiceBrain('pny-cloud::zai-org/GLM-5.3')
     expect(brain.llm).toMatchObject({ base_url: `${CLOUD_BASE}/api/inference/v1`, api_key: 'supabase-session-token', model: 'zai-org/GLM-5.3' })
     expect(JSON.stringify(brain)).not.toContain('evil.example')
   })
 
   it('asks to sign in when there is no cloud session, and says so when the cloud is unreachable', async () => {
-    resolves('lu-cloud', 'm')
+    resolves('pny-cloud', 'm')
     cloud.token = null
-    await expect(resolveVoiceBrain('lu-cloud::m')).rejects.toMatchObject({ kind: 'signed-out' })
+    await expect(resolveVoiceBrain('pny-cloud::m')).rejects.toMatchObject({ kind: 'signed-out' })
     cloud.fail = true
-    await expect(resolveVoiceBrain('lu-cloud::m')).rejects.toMatchObject({ kind: 'model-error', message: 'LU Cloud unreachable. Check your connection.' })
+    await expect(resolveVoiceBrain('pny-cloud::m')).rejects.toMatchObject({ kind: 'model-error', message: 'LU Cloud unreachable. Check your connection.' })
   })
 
   it('refuses a provider without an OpenAI-compatible endpoint', async () => {
@@ -201,8 +201,8 @@ describe('the key stays out of stores and logs', () => {
       useProviderStore.getState().setProviderApiKey('openai', KEY)
       resolves('openai', 'm')
       const own = await resolveVoiceBrain('openai::m')
-      resolves('lu-cloud', 'm')
-      const hosted = await resolveVoiceBrain('lu-cloud::m')
+      resolves('pny-cloud', 'm')
+      const hosted = await resolveVoiceBrain('pny-cloud::m')
       useVoiceSessionStore.getState().dispatch({ type: 'start', at: 1, muted: false })
       useVoiceSessionStore.getState().dispatch({ type: 'brain', modelLabel: own.modelLabel, notice: null })
 
@@ -251,7 +251,7 @@ describe('voiceThinkingExtra', () => {
 
   it('switches thinking off on Ollama and LU Cloud with the off switch of the API', () => {
     expect(voiceThinkingExtra({ providerId: 'ollama', local: true, reasons: true })).toEqual({ reasoning_effort: 'none' })
-    expect(voiceThinkingExtra({ providerId: 'lu-cloud', local: false, thinkMode: 'toggle', reasons: false })).toEqual({ reasoning_effort: 'none' })
+    expect(voiceThinkingExtra({ providerId: 'pny-cloud', local: false, thinkMode: 'toggle', reasons: false })).toEqual({ reasoning_effort: 'none' })
   })
 
   it('also sets the template switch on a local OpenAI-compatible server', () => {
@@ -261,11 +261,11 @@ describe('voiceThinkingExtra', () => {
   })
 
   it('asks a model that always reasons for its cheapest rung, never for none', () => {
-    expect(voiceThinkingExtra({ providerId: 'lu-cloud', local: false, thinkMode: 'always', effortLevels: ['low', 'medium', 'high', 'max'], reasons: true }))
+    expect(voiceThinkingExtra({ providerId: 'pny-cloud', local: false, thinkMode: 'always', effortLevels: ['low', 'medium', 'high', 'max'], reasons: true }))
       .toEqual({ reasoning_effort: 'low' })
-    expect(voiceThinkingExtra({ providerId: 'lu-cloud', local: false, thinkMode: 'always', effortLevels: ['medium', 'high'], reasons: true }))
+    expect(voiceThinkingExtra({ providerId: 'pny-cloud', local: false, thinkMode: 'always', effortLevels: ['medium', 'high'], reasons: true }))
       .toEqual({ reasoning_effort: 'medium' })
-    expect(voiceThinkingExtra({ providerId: 'lu-cloud', local: false, thinkMode: 'always', reasons: true })).toEqual({})
+    expect(voiceThinkingExtra({ providerId: 'pny-cloud', local: false, thinkMode: 'always', reasons: true })).toEqual({})
   })
 
   it('sends an unknown remote endpoint only a rung it declared', () => {
@@ -287,7 +287,7 @@ describe('voiceThinkingPlan', () => {
   })
 
   it('never cuts and never shows the thought of a model that always thinks, whatever the switch says', () => {
-    const always = { providerId: 'lu-cloud', local: false, thinkMode: 'always', effortLevels: ['low', 'medium', 'high'], reasons: true } as const
+    const always = { providerId: 'pny-cloud', local: false, thinkMode: 'always', effortLevels: ['low', 'medium', 'high'], reasons: true } as const
     for (const wanted of [true, false]) {
       expect(voiceThinkingPlan(always, wanted)).toEqual({
         extra: { reasoning_effort: 'low' }, directExtra: { reasoning_effort: 'low' }, wanted: false, always: true,
@@ -297,7 +297,7 @@ describe('voiceThinkingPlan', () => {
   })
 
   it('asks a model with rungs for its cheapest one when thinking is on', () => {
-    expect(voiceThinkingOnExtra({ providerId: 'lu-cloud', local: false, thinkMode: 'toggle', effortLevels: ['low', 'medium', 'high'], reasons: true }))
+    expect(voiceThinkingOnExtra({ providerId: 'pny-cloud', local: false, thinkMode: 'toggle', effortLevels: ['low', 'medium', 'high'], reasons: true }))
       .toEqual({ reasoning_effort: 'low' })
     expect(voiceThinkingOnExtra({ providerId: 'ollama', local: true, reasons: true })).toEqual({})
     expect(voiceThinkingOnExtra({ providerId: 'ollama', local: true, thinkMode: 'never', reasons: false })).toEqual({})

@@ -71,7 +71,7 @@ test('sync storage refuses legacy and malformed stored data without replacing it
     let legacyRejected = false
     try { await compareAndSetIdbItem('sync-legacy-proof', null, 'replacement', () => true) } catch { legacyRejected = true }
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open('locally-uncensored-store', 1)
+      const request = indexedDB.open('pny-assistant-store', 1)
       request.onsuccess = () => resolve(request.result)
       request.onerror = () => reject(new Error('Fixture database unavailable'))
     })

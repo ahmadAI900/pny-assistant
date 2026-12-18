@@ -1,6 +1,6 @@
 Dump of file fixture: known false-red form (i)/A, the real shape found in
 llama.dll built with MSVC 14.51.36256 (VS 2026) during the toolset review of
-21.09.2026, lu-301/bau/isa-review-1451.md section 2. Own code
+21.09.2026, pny-301/bau/isa-review-1451.md section 2. Own code
 (llama-kv-cache.obj), two AVX-512DQ+VL vpmullq, and a genuine
 __isa_available >= 6 check whose jl jumps over both of them into the scalar
 fallback. The MSVC scheduler moved one unrelated "mov r11,qword ptr [rcx]"

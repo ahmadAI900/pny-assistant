@@ -2,12 +2,12 @@ name: Mac sidecar Metal shaders compile on older macOS
 
 # A40 (GH #259, 3.1.2). The Mac sidecar embeds llama.cpp's Metal shaders as
 # source, and the user's macOS compiles them at the first model load with the
-# Metal compiler that ships in that macOS. b11960 (LU 3.0.9 to 3.1.1) carried
+# Metal compiler that ships in that macOS. b11960 (PNY 3.0.9 to 3.1.1) carried
 # two bfloat casts that macOS 26 accepts and macOS 14 and 15 refuse, so no
 # model loaded on those Macs. The release lane builds on macos-15 and checks
 # that version itself; this workflow compiles the same embedded sources on
 # the oldest hosted macOS image GitHub still offers, whenever the llama.cpp pin or
-# LU's patches change, weekly against image drift, and on demand.
+# PNY's patches change, weekly against image drift, and on demand.
 #
 # Only ggml-metal is built (scripts/check-metal-shaders.sh --from-source), not
 # the whole sidecar: the shader sources are cmake outputs of that one target.
@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macOS 14 is the oldest macOS LU promises, but GitHub no longer
+        # macOS 14 is the oldest macOS PNY promises, but GitHub no longer
         # offers a macos-14 image ("The configuration
         # 'macos-14-arm64-us-default' is not supported", 19.11.2026), so
         # macos-15 is the oldest compiler this workflow can ask. For 14 the

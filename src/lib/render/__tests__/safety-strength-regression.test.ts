@@ -50,13 +50,13 @@
  *
  * A fifth fassung, Web's `main` branch (pre-B1-fix, still live in
  * production as of this writing), is compared too when a Web checkout is
- * reachable; see LU_WEB_REPO below. Web's `main` and Desktop's WEAK_SHA
+ * reachable; see PNY_WEB_REPO below. Web's `main` and Desktop's WEAK_SHA
  * are the same regression by construction (R5-9 pulled Web's fassung into
  * Desktop), so this mostly reconfirms the WEAK_SHA comparison, but it is the
  * one comparison that runs against the actual code Web has live today.
  *
  * Run: npx vitest run src/lib/render/__tests__/safety-strength-regression.test.ts
- * Run with the Web comparison: LU_WEB_REPO=/pfad/zum/web npx vitest run \
+ * Run with the Web comparison: PNY_WEB_REPO=/pfad/zum/web npx vitest run \
  *   src/lib/render/__tests__/safety-strength-regression.test.ts
  */
 import { describe, it, expect, beforeAll } from 'vitest'
@@ -122,7 +122,7 @@ async function loadFromGit(cwd: string, sha: string, pathInRepo: string): Promis
     cwd,
     maxBuffer: 10 * 1024 * 1024,
   })
-  const dir = mkdtempSync(join(tmpdir(), 'lu-safety-hist-'))
+  const dir = mkdtempSync(join(tmpdir(), 'pny-safety-hist-'))
   const file = join(dir, 'safety.ts')
   writeFileSync(file, source)
   const mod = (await import(pathToFileURL(file).href)) as { checkPromptSafety: CheckFn }
@@ -138,7 +138,7 @@ beforeAll(async () => {
 
 /**
  * Wo der Web-Checkout liegt, fuer den Vergleich gegen Webs `main`: das sagt
- * nur LU_WEB_REPO (web-checkout.ts). Ohne die Variable wird die betroffene
+ * nur PNY_WEB_REPO (web-checkout.ts). Ohne die Variable wird die betroffene
  * describe-Gruppe uebersprungen, mit einer Zeile auf stderr.
  */
 const WEB = webCheckout('safety-strength-regression', ['apps/web/lib/render/safety.ts'])

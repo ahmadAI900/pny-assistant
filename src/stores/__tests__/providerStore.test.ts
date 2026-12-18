@@ -39,8 +39,8 @@ const DEFAULT_PROVIDERS = {
     apiKey: '',
     isLocal: false,
   },
-  'lu-cloud': {
-    id: 'lu-cloud' as const,
+  'pny-cloud': {
+    id: 'pny-cloud' as const,
     name: 'LU Cloud',
     enabled: false,
     baseUrl: 'https://lu-labs.ai/api/inference/v1',
@@ -65,7 +65,7 @@ describe('providerStore', () => {
     it('has four default providers', () => {
       const providers = useProviderStore.getState().providers
       expect(Object.keys(providers)).toHaveLength(4)
-      expect(providers['lu-cloud']).toBeDefined()
+      expect(providers['pny-cloud']).toBeDefined()
       expect(providers.ollama).toBeDefined()
       expect(providers.openai).toBeDefined()
       expect(providers.anthropic).toBeDefined()

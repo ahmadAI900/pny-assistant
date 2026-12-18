@@ -1,6 +1,6 @@
 name: Discord release announcement
 
-# Fires when a GitHub Release is published. Posts an LU-branded announcement
+# Fires when a GitHub Release is published. Posts an PNY-branded announcement
 # to the Discord server via two webhooks:
 #   #releases       — full release body (what's new / fixed / upgrade instructions)
 #   #announcements  — short blurb with link
@@ -146,7 +146,7 @@ jobs:
           url  = os.environ["URL"]
           # Discord single-message limit is 2000 chars. Leave room for our
           # own header (~120) and footer (~100), cap the body at 1700.
-          header = ("@everyone " if everyone else "") + f"# 🚀 Locally Uncensored {tag} is live\n\nAuto-update picks this up on your next launch.\n\n"
+          header = ("@everyone " if everyone else "") + f"# 🚀 PNY Assistant {tag} is live\n\nAuto-update picks this up on your next launch.\n\n"
           footer = f"\n\nFull release notes + installers: {url}"
           budget = 2000 - len(header) - len(footer) - 20
           if len(body) > budget:
@@ -157,7 +157,7 @@ jobs:
           req = urllib.request.Request(
               webhook,
               data=json.dumps(payload).encode("utf-8"),
-              headers={"Content-Type": "application/json", "User-Agent": "LocallyUncensored/release-announce"},
+              headers={"Content-Type": "application/json", "User-Agent": "PnyAssistant/release-announce"},
               method="POST",
           )
           with urllib.request.urlopen(req, timeout=30) as r:
@@ -206,7 +206,7 @@ jobs:
           req = urllib.request.Request(
               webhook,
               data=json.dumps(payload).encode("utf-8"),
-              headers={"Content-Type": "application/json", "User-Agent": "LocallyUncensored/release-announce"},
+              headers={"Content-Type": "application/json", "User-Agent": "PnyAssistant/release-announce"},
               method="POST",
           )
           with urllib.request.urlopen(req, timeout=30) as r:

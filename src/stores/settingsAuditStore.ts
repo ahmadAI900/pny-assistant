@@ -1,4 +1,4 @@
-// What the agent changed in LU itself, and what it only asked for (C60, 3.1.0).
+// What the agent changed in PNY itself, and what it only asked for (C60, 3.1.0).
 //
 // One row per card: a setting, several settings, or an action (model switch,
 // service start, download). Kept across restarts, newest first, capped. Shown
@@ -22,7 +22,7 @@ export interface SettingsAuditRow {
   /** The chat model that asked. */
   model: string | null
   kind: 'setting' | 'action'
-  /** Catalog key, or the action ("lu_models switch"). */
+  /** Catalog key, or the action ("pny_models switch"). */
   key: string
   label: string
   from: string
@@ -56,6 +56,6 @@ export const useSettingsAuditStore = create<SettingsAuditState>()(
       markUndone: (id) => set((s) => ({ rows: s.rows.map((r) => (r.id === id ? { ...r, outcome: 'undone' } : r)) })),
       clear: () => set({ rows: [] }),
     }),
-    { name: 'lu-settings-audit', storage: safeJSONStorage(), version: 1 },
+    { name: 'pny-settings-audit', storage: safeJSONStorage(), version: 1 },
   ),
 )

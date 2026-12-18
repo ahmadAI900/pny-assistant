@@ -14,18 +14,18 @@ import { appModules, type AppWindow } from './support/ui'
  * thinking capability and writes its thought into the answer between
  * <think> tags. Run this spec with that model to see his case:
  *
- *   LU_E2E_CSP=1 LU_E2E_PORT=5282 \
- *   LU_VOICE_PYTHON=<venv>/bin/python LU_VOICE_MODELS_DIR=<models> \
- *   LU_VOICE_LLM_MODEL=hf.co/DevQuasar/huihui-ai.Qwen3-4B-abliterated-GGUF:Q4_K_M \
+ *   PNY_E2E_CSP=1 PNY_E2E_PORT=5282 \
+ *   PNY_VOICE_PYTHON=<venv>/bin/python PNY_VOICE_MODELS_DIR=<models> \
+ *   PNY_VOICE_LLM_MODEL=hf.co/DevQuasar/huihui-ai.Qwen3-4B-abliterated-GGUF:Q4_K_M \
  *   npx playwright test e2e/voice-thinking-live.spec.ts [--project=webkit]
  *
  * The agent is off in every test here, as it was for him: that build takes
- * no tools. LU_VOICE_TURNS=<n> adds a talk of n questions, used to measure
+ * no tools. PNY_VOICE_TURNS=<n> adds a talk of n questions, used to measure
  * the memory of the voice engine over a longer session.
  */
 
-const SHOTS = process.env.LU_VOICE_SHOTS
-const TURNS = Number(process.env.LU_VOICE_TURNS) || 0
+const SHOTS = process.env.PNY_VOICE_SHOTS
+const TURNS = Number(process.env.PNY_VOICE_TURNS) || 0
 const QUESTION = 'Why is the sky blue?'
 const wav = LIVE_READY ? spokenQuestion(QUESTION, 15) : ''
 const QUESTIONS = [
@@ -36,9 +36,9 @@ const QUESTIONS = [
 const talk = LIVE_READY && TURNS > 0
   ? spokenScript(QUESTIONS.slice(0, TURNS).map((text) => ({ text, pauseSecs: 14 })), 15)
   : null
-const audio = process.env.LU_VOICE_LONG === '1' && talk ? talk.file : wav
+const audio = process.env.PNY_VOICE_LONG === '1' && talk ? talk.file : wav
 
-test.skip(!LIVE_READY, 'Needs LU_VOICE_PYTHON, LU_VOICE_MODELS_DIR and LU_VOICE_LLM_MODEL (a real voice loop and a local model).')
+test.skip(!LIVE_READY, 'Needs PNY_VOICE_PYTHON, PNY_VOICE_MODELS_DIR and PNY_VOICE_LLM_MODEL (a real voice loop and a local model).')
 test.describe.configure({ mode: 'serial' })
 test.setTimeout(600_000)
 
@@ -92,22 +92,22 @@ async function boot(page: Page, browserName: string, opts: { thinking: boolean; 
     localStorage.setItem('chat-models', JSON.stringify({
       state: { activeModel: model, lastLocalModel: model, lastCloudModel: null, categoryFilter: 'all' }, version: 0,
     }))
-    localStorage.setItem('lu-providers', JSON.stringify({
+    localStorage.setItem('pny-providers', JSON.stringify({
       state: {
         hideBackendSelector: true,
         providers: {
           ollama: { id: 'ollama', name: 'Ollama', enabled: true, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true },
           openai: { id: 'openai', name: 'LU Engine', enabled: false, baseUrl: 'http://localhost:8127/v1', apiKey: '', isLocal: true },
           anthropic: { id: 'anthropic', name: 'Anthropic', enabled: false, baseUrl: 'https://api.anthropic.com', apiKey: '', isLocal: false },
-          'lu-cloud': { id: 'lu-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
+          'pny-cloud': { id: 'pny-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
         },
       },
       version: 1,
     }))
     // The switches of the surface, as the user left them: no tools, thinking as the test says.
-    const voice = JSON.parse(localStorage.getItem('locally-uncensored-voice') ?? '{"state":{},"version":0}')
+    const voice = JSON.parse(localStorage.getItem('pny-assistant-voice') ?? '{"state":{},"version":0}')
     voice.state = { ...voice.state, loopAgent: false, loopThinking: thinking, loopThinkingBudget: budget, loopStartSound: false }
-    localStorage.setItem('locally-uncensored-voice', JSON.stringify(voice))
+    localStorage.setItem('pny-assistant-voice', JSON.stringify(voice))
   }, [LIVE.llmModel, opts.thinking, opts.budget ?? 512] as [string, boolean, number])
   await page.goto('/')
   await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Voice', exact: true }).click()
@@ -125,7 +125,7 @@ const history = (page: Page) => appModules(page, ['/src/stores/chatStore.ts']).t
 const RAW_THOUGHT = /<\/?think>|\(Think\)|^Okay, (the user|so the user)|^The user (is asking|asks|wants)/i
 
 test('thinking off: the answer is heard, and no thought is spoken or shown', async ({ page, browserName }) => {
-  test.skip(process.env.LU_VOICE_LONG === '1', 'The long talk runs alone.')
+  test.skip(process.env.PNY_VOICE_LONG === '1', 'The long talk runs alone.')
   const { sessionRequests } = await boot(page, browserName, { thinking: false })
   const view = page.getByTestId('voice-view')
   await expect(view.getByRole('button', { name: 'Agent' })).toHaveAttribute('aria-pressed', 'false')
@@ -158,7 +158,7 @@ test('thinking off: the answer is heard, and no thought is spoken or shown', asy
 })
 
 test('thinking on: the thought is a folded block with its duration, the answer is still heard', async ({ page, browserName }) => {
-  test.skip(process.env.LU_VOICE_LONG === '1', 'The long talk runs alone.')
+  test.skip(process.env.PNY_VOICE_LONG === '1', 'The long talk runs alone.')
   const { sessionRequests } = await boot(page, browserName, { thinking: true })
   const view = page.getByTestId('voice-view')
   await view.getByRole('button', { name: 'Start voice' }).click()
@@ -189,7 +189,7 @@ test('thinking on: the thought is a folded block with its duration, the answer i
 })
 
 test('a talk of several questions: every one is answered aloud', async ({ page, browserName }) => {
-  test.skip(process.env.LU_VOICE_LONG !== '1' || !talk, 'Set LU_VOICE_LONG=1 and LU_VOICE_TURNS=<n> for the long talk.')
+  test.skip(process.env.PNY_VOICE_LONG !== '1' || !talk, 'Set PNY_VOICE_LONG=1 and PNY_VOICE_TURNS=<n> for the long talk.')
   await boot(page, browserName, { thinking: false })
   const view = page.getByTestId('voice-view')
   await view.getByRole('button', { name: 'Start voice' }).click()
@@ -203,7 +203,7 @@ test('a talk of several questions: every one is answered aloud', async ({ page, 
   expect(answers.join('\n')).not.toMatch(RAW_THOUGHT)
   expect((await probe(page)).playedSeconds).toBeGreaterThan(TURNS)
   // Hold the session for whoever measures the process from outside.
-  if (process.env.LU_VOICE_HOLD_MS) await page.waitForTimeout(Number(process.env.LU_VOICE_HOLD_MS))
+  if (process.env.PNY_VOICE_HOLD_MS) await page.waitForTimeout(Number(process.env.PNY_VOICE_HOLD_MS))
   await view.getByRole('button', { name: 'Stop voice' }).click()
   await expect(view.getByTestId('voice-session')).toHaveAttribute('data-phase', 'idle')
 })

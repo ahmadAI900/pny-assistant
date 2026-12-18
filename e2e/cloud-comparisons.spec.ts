@@ -5,8 +5,8 @@ for (const slug of ['ollama-cloud', 'featherless', 'venice', 'chutes', 'infermat
   test(`${slug} has readable, keyboard-scrollable comparison rows on mobile`, async ({ page }, testInfo) => {
     await page.route('**/*', async (route) => {
       const url = new URL(route.request().url())
-      if (url.hostname !== 'lu-docs.test') return route.abort()
-      const path = url.pathname === `/vs/${slug}/` ? `docs/vs/${slug}/index.html` : url.pathname === '/assets/lu.css' ? 'docs/assets/lu.css' : null
+      if (url.hostname !== 'pny-docs.test') return route.abort()
+      const path = url.pathname === `/vs/${slug}/` ? `docs/vs/${slug}/index.html` : url.pathname === '/assets/pny.css' ? 'docs/assets/pny.css' : null
       if (!path) return route.fulfill({ status: 404, body: '' })
       await route.fulfill({ contentType: path.endsWith('.css') ? 'text/css' : 'text/html', body: await readFile(path) })
     })
@@ -19,7 +19,7 @@ for (const slug of ['ollama-cloud', 'featherless', 'venice', 'chutes', 'infermat
     await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await expect(page.locator('[data-comparison-row]')).toHaveCount(3)
-    await expect(page.getByRole('link', { name: 'Review LU packs and calculator' })).toHaveAttribute('href', 'https://lu-labs.ai/pricing?tab=credits&src=luc')
+    await expect(page.getByRole('link', { name: 'Review PNY packs and calculator' })).toHaveAttribute('href', 'https://lu-labs.ai/pricing?tab=credits&src=luc')
     if (slug === 'venice') {
       await expect(region).toContainText('API requests are metered separately')
       await expect(region).toContainText('100 monthly credits')
@@ -50,21 +50,21 @@ for (const slug of ['ollama-cloud', 'featherless', 'venice', 'chutes', 'infermat
     }
     if (['venice', 'chutes', 'infermatic', 'arliai', 'cerebras-code', 'backyard-ai', 'sillyhost'].includes(slug)) {
       await page.screenshot({ path: testInfo.outputPath(`${slug}-mobile.png`), fullPage: true })
-      const luSource = region.locator('td:last-child a').last()
-      await luSource.focus()
-      await expect(luSource).toBeFocused()
-      // Die Zusage ist: der letzte Quellenlink der LU-Spalte ist mit der
+      const pnySource = region.locator('td:last-child a').last()
+      await pnySource.focus()
+      await expect(pnySource).toBeFocused()
+      // Die Zusage ist: der letzte Quellenlink der PNY-Spalte ist mit der
       // Tastatur erreichbar, und die Tabelle bleibt dabei gerollt. Gemessen am
       // 12.09.2026 auf 390x844: sechs der sieben Seiten rollen bis ans Ende
       // (scrollLeft 330 von 330), backyard-ai bleibt bei 40, den Schritt aus
-      // dem ArrowRight davor. Grund ist der Umbruch der LU-Zelle nach der
+      // dem ArrowRight davor. Grund ist der Umbruch der PNY-Zelle nach der
       // Textaenderung aus R6-4: die zweite Zeile des Links beginnt fuenf Pixel
       // vor dem sichtbaren Rand, und Chromium rollt beim Fokus nur, wenn gar
       // nichts vom Element zu sehen ist. Die Schwelle 100 hat diesen Abstand
       // zufaellig getroffen, nicht die Zusage. Bindend ist deshalb: gerollt und
       // gerollt geblieben, also groesser 0, mit 40 als kleinstem gemessenem Wert.
       await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
-      await page.screenshot({ path: testInfo.outputPath(`${slug}-mobile-lu.png`), fullPage: true })
+      await page.screenshot({ path: testInfo.outputPath(`${slug}-mobile-pny.png`), fullPage: true })
       await page.setViewportSize({ width: 1280, height: 900 })
       await region.evaluate((el) => { el.scrollLeft = 0 })
       await page.screenshot({ path: testInfo.outputPath(`${slug}-desktop.png`), fullPage: true })

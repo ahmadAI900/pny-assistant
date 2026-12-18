@@ -28,7 +28,7 @@ pub const REFUSAL: &str = "This function is not available in the phone app.";
 pub const BLOCKED: &[&str] = &[
     // MCP servers reached by URL (M1): the phone app has no MCP servers.
     "mcp_http_request",
-    // The LU browser opens a desktop window (browser.rs, P-L 3.1.0).
+    // The PNY browser opens a desktop window (browser.rs, P-L 3.1.0).
     "browser_open",
     "browser_snapshot",
     "browser_scroll",
@@ -62,7 +62,7 @@ pub const BLOCKED: &[&str] = &[
     "comfy_torch_plan",
     // 3.1.0 (C60-S5): installs a node pack into ComfyUI and fetches a workflow
     // for it from the web; ComfyUI runs on the computer, a phone has none.
-    "install_lu_node_pack",
+    "install_pny_node_pack",
     "workflow_fetch",
     "plugin_rea_status",
     "mcp_child_path",
@@ -133,10 +133,10 @@ pub const BLOCKED: &[&str] = &[
     "synthesize_external",
     "transcribe_external",
     "log_reveal",
-    // The desktop update lane: stops the engines and starts LU again. A phone
+    // The desktop update lane: stops the engines and starts PNY again. A phone
     // is updated by its store.
     "restart_after_update",
-    // Servers. The phone is a client of a desktop LU, never the host.
+    // Servers. The phone is a client of a desktop PNY, never the host.
     "start_local_api",
     "local_api_new_token",
     "start_remote_server",

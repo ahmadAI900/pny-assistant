@@ -12,11 +12,11 @@ describe('separateComfyTarget', () => {
   })
 
   it('takes a folder that already says ComfyUI as it is', () => {
-    expect(separateComfyTarget('D:\\ComfyUI-LU', 'C:\\ComfyUI', true)).toEqual({ ok: true, target: 'D:\\ComfyUI-LU' })
+    expect(separateComfyTarget('D:\\ComfyUI-PNY', 'C:\\ComfyUI', true)).toEqual({ ok: true, target: 'D:\\ComfyUI-PNY' })
     expect(separateComfyTarget('/opt/comfyui2', '/home/a/ComfyUI', false)).toEqual({ ok: true, target: '/opt/comfyui2' })
   })
 
-  it('refuses the install LU already uses, also when picked as its parent', () => {
+  it('refuses the install PNY already uses, also when picked as its parent', () => {
     const r1 = separateComfyTarget('C:\\Users\\a\\comfyui\\', 'C:\\Users\\a\\ComfyUI', true)
     expect(r1.ok).toBe(false)
     const r2 = separateComfyTarget('/home/a', '/home/a/ComfyUI', false)

@@ -1,12 +1,12 @@
 /**
- * Which folder LU writes into per kind of ComfyUI model, and why (GH #183).
+ * Which folder PNY writes into per kind of ComfyUI model, and why (GH #183).
  *
  * A user had a shared model folder set up for ComfyUI and every download,
  * every trained LoRA and every render still landed in the instance folder.
  * Rust now reads what the user configured for ComfyUI itself
  * (`extra_model_paths.yaml`, the start script, ComfyUI Desktop; see
  * `src-tauri/src/commands/comfy_user_paths.rs`) and this is the readout for
- * Settings, so the folder LU picked is visible instead of a surprise.
+ * Settings, so the folder PNY picked is visible instead of a surprise.
  */
 
 import { backendCall } from '../api/backend'

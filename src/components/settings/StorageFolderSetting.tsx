@@ -51,7 +51,7 @@ const BUTTON =
 
 /** The other rows of the section read their state on mount; this tells them
  *  to read it again after the folder changed. */
-export const STORAGE_CHANGED_EVENT = 'lu-storage-changed'
+export const STORAGE_CHANGED_EVENT = 'pny-storage-changed'
 
 export function StorageFolderSetting() {
   const [status, setStatus] = useState<StorageStatus | null>(null)
@@ -129,7 +129,7 @@ export function StorageFolderSetting() {
       // it and downloads into it, and it is handed to ComfyUI from there.
       useSettingsStore.getState().updateSettings({ hfDownloadPathOverride: result.modelsDir })
       await syncCustomModelDir(result.modelsDir)
-      window.dispatchEvent(new CustomEvent('lu-models-refresh'))
+      window.dispatchEvent(new CustomEvent('pny-models-refresh'))
       window.dispatchEvent(new CustomEvent(STORAGE_CHANGED_EVENT))
       setApplied(result)
       setPlan(null)
@@ -155,7 +155,7 @@ export function StorageFolderSetting() {
     <div className="space-y-2 py-1" data-testid="storage-folder-setting">
       <p className="t-micro font-semibold text-gray-700 dark:text-gray-300">Storage folder</p>
       <div className="t-micro text-gray-500 leading-relaxed">
-        One folder for everything LU downloads and makes: the models of the LU Engine{status?.comfyHere ? ' and ComfyUI' : ''}, {status?.comfyHere ? 'the gallery, ' : ''}the voice engine and LU&apos;s own Python. Pick a folder on another drive to keep the system drive free. LU shows what it would move before anything happens.
+        One folder for everything PNY downloads and makes: the models of the LU Engine{status?.comfyHere ? ' and ComfyUI' : ''}, {status?.comfyHere ? 'the gallery, ' : ''}the voice engine and PNY&apos;s own Python. Pick a folder on another drive to keep the system drive free. PNY shows what it would move before anything happens.
       </div>
 
       {status && sharedWithLine(status.sharedWith) && (
@@ -210,7 +210,7 @@ export function StorageFolderSetting() {
         <span>
           <span className="font-semibold text-gray-600 dark:text-gray-400">Other computers use this folder too</span>
           <span className="block">
-            For a network share or a drive several computers reach. They share the models. LU&apos;s Python and the voice engine stay on each computer{status?.comfyHere ? ', and each computer gets its own gallery folder' : ''}. Two computers never download the same file at once: the second one waits and uses the first one&apos;s file.
+            For a network share or a drive several computers reach. They share the models. PNY&apos;s Python and the voice engine stay on each computer{status?.comfyHere ? ', and each computer gets its own gallery folder' : ''}. Two computers never download the same file at once: the second one waits and uses the first one&apos;s file.
           </span>
           {plan && plan.sharedWith.length > 0 && (
             <span className={`block ${HINWEIS_TEXT.ruhig}`}>{sharedWithLine(plan.sharedWith)} So it is on.</span>
@@ -254,9 +254,9 @@ export function StorageFolderSetting() {
               ))}
             </div>
           ) : (
-            <p className="t-micro text-gray-500">Nothing to move: no files of LU&apos;s are outside this folder.</p>
+            <p className="t-micro text-gray-500">Nothing to move: no files of PNY&apos;s are outside this folder.</p>
           )}
-          {space && <p className={`t-micro leading-relaxed ${roomy ? 'text-gray-500' : HINWEIS_TEXT.fehler}`}>{space}{roomy ? '' : ' That is not enough, so LU moves nothing. Free some space there or untick a part.'}</p>}
+          {space && <p className={`t-micro leading-relaxed ${roomy ? 'text-gray-500' : HINWEIS_TEXT.fehler}`}>{space}{roomy ? '' : ' That is not enough, so PNY moves nothing. Free some space there or untick a part.'}</p>}
           {plan.blocker && groups.length > 0 && <p className={`t-micro leading-relaxed ${HINWEIS_TEXT.fehler}`}>{plan.blocker}</p>}
 
           {!confirming && (
@@ -305,7 +305,7 @@ export function StorageFolderSetting() {
 
       {applied && (
         <ul className="space-y-1" data-testid="storage-report">
-          <li className={`t-micro leading-relaxed ${HINWEIS_TEXT.ruhig}`}>From now on LU puts new files in {applied.root}.</li>
+          <li className={`t-micro leading-relaxed ${HINWEIS_TEXT.ruhig}`}>From now on PNY puts new files in {applied.root}.</li>
           {reportLines(applied).map((l) => (
             <li key={l} className={`t-micro leading-relaxed ${reportHasProblems(applied) ? HINWEIS_TEXT.fehler : HINWEIS_TEXT.ruhig}`}>{l}</li>
           ))}
