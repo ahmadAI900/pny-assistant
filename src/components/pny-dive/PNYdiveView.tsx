@@ -10,7 +10,8 @@ import { Loader2, Monitor, Play, ShieldCheck, Square } from 'lucide-react'
 import { Modal } from '../ui/Modal'
 import { ModalActions, ModalButton } from '../ui/ModalActions'
 import {
-  PNYDIVE_DEFAULT_MODEL, PNYDIVE_MODEL_HINT, PNYDIVE_OPENROUTER_ENDPOINT, PNYDIVE_OPENROUTER_HINT,
+  PNYDIVE_DEFAULT_MODEL, PNYDIVE_MODEL_HINT, PNYDIVE_OPENCODE_ENDPOINT, PNYDIVE_OPENCODE_HINT,
+  PNYDIVE_OPENCODE_INFERENCE_ENDPOINT, PNYDIVE_OPENROUTER_ENDPOINT, PNYDIVE_OPENROUTER_HINT,
   pnyDiveStart, pnyDiveStatus, pnyDiveStop, type PnyDiveProvider,
 } from '../../api/pny-dive'
 import { usePnyDiveStore } from '../../stores/pnyDiveStore'
@@ -22,18 +23,47 @@ import { detailOf } from '../../lib/error-text'
  *  can end it with Escape twice, or the model can stop it). */
 const STATUS_POLL_MS = 5_000
 
+type HostedProvider = Exclude<PnyDiveProvider, 'local'>
+
+/** What each brain is called, and where it listens. */
+const PROVIDER_LABEL: Record<PnyDiveProvider, string> = {
+  local: 'Local (Ollama)',
+  openrouter: 'OpenRouter',
+  opencode: 'OpenCode Zen',
+}
+const HOSTED_ENDPOINT: Record<HostedProvider, string> = {
+  openrouter: PNYDIVE_OPENROUTER_ENDPOINT,
+  opencode: PNYDIVE_OPENCODE_ENDPOINT,
+}
+/** Every address a hosted key may have been saved under. */
+const HOSTED_ADDRESSES: Record<HostedProvider, string[]> = {
+  openrouter: [PNYDIVE_OPENROUTER_ENDPOINT],
+  opencode: [PNYDIVE_OPENCODE_ENDPOINT, PNYDIVE_OPENCODE_INFERENCE_ENDPOINT],
+}
+const MODEL_PLACEHOLDER: Record<PnyDiveProvider, string> = {
+  local: 'qwen3-vl:8b',
+  openrouter: 'vendor/name',
+  opencode: 'nemotron-3.5-super-vl-free',
+}
+const PROVIDER_HINT: Record<PnyDiveProvider, string> = {
+  local: PNYDIVE_MODEL_HINT,
+  openrouter: PNYDIVE_OPENROUTER_HINT,
+  opencode: PNYDIVE_OPENCODE_HINT,
+}
+
 /**
- * The OpenRouter key the provider store holds. It lives either in the shared
- * `openai` slot (when that slot serves OpenRouter) or in one extra entry - and
- * an entry's vault name is dynamic, which is why Rust gets the key from here
- * instead of looking it up itself.
+ * The key the provider store holds for a hosted brain. It lives either in the
+ * shared `openai` slot (when that slot serves the provider) or in one extra
+ * entry - and an entry's vault name is dynamic, which is why Rust gets the key
+ * from here instead of looking it up itself.
  */
-function openRouterKey(): string {
+function hostedKey(provider: HostedProvider): string {
   const st = useProviderStore.getState()
-  if (sameEndpoint(st.providers.openai?.baseUrl, PNYDIVE_OPENROUTER_ENDPOINT)) {
+  const matches = (url?: string) => HOSTED_ADDRESSES[provider].some((a) => sameEndpoint(url, a))
+  if (matches(st.providers.openai?.baseUrl)) {
     return st.getProviderApiKey('openai')
   }
-  const entry = st.openaiEntries.find((e) => sameEndpoint(e.baseUrl, PNYDIVE_OPENROUTER_ENDPOINT))
+  const entry = st.openaiEntries.find((e) => matches(e.baseUrl))
   return entry?.entryId ? st.getOpenAIEntryApiKey(entry.entryId) : ''
 }
 
@@ -66,9 +96,10 @@ export function PNYdiveView() {
   }, [])
 
   const start = useCallback(async () => {
-    const key = provider === 'openrouter' ? openRouterKey() : ''
-    if (provider === 'openrouter' && !key) {
-      setError('No OpenRouter key is saved. Add one in Settings > Providers.')
+    const hosted = provider !== 'local'
+    const key = hosted ? hostedKey(provider) : ''
+    if (hosted && !key) {
+      setError(`No ${PROVIDER_LABEL[provider]} key is saved. Add one in Settings > Providers.`)
       setEnabled(false)
       return
     }
@@ -78,7 +109,7 @@ export function PNYdiveView() {
       const status = await pnyDiveStart(
         provider,
         model,
-        provider === 'openrouter' ? PNYDIVE_OPENROUTER_ENDPOINT : endpoint,
+        hosted ? HOSTED_ENDPOINT[provider] : endpoint,
         key,
       )
       setRunning(status.running)
@@ -91,12 +122,12 @@ export function PNYdiveView() {
     }
   }, [provider, model, endpoint, setEnabled])
 
-  /** Switching the brain: the model names of the two providers do not overlap,
-   *  so the field is cleared (or set back to the local default) honestly. */
+  /** Switching the brain: the model names of the providers do not overlap,
+   *  so a default that belongs to another one is cleared honestly. */
   const switchProvider = (next: PnyDiveProvider) => {
     if (running || next === provider) return
     setProvider(next)
-    if (next === 'openrouter' && model === PNYDIVE_DEFAULT_MODEL) setModel('')
+    if (next !== 'local' && model === PNYDIVE_DEFAULT_MODEL) setModel('')
     if (next === 'local' && !model.trim()) setModel(PNYDIVE_DEFAULT_MODEL)
   }
 
@@ -163,7 +194,7 @@ export function PNYdiveView() {
           <div className="space-y-1">
             <span className="t-micro uppercase tracking-wide text-gray-500">Brain</span>
             <div className="flex items-center gap-1 p-0.5 rounded bg-white/5 border border-white/8 w-fit" role="group" aria-label="Brain provider">
-              {(['local', 'openrouter'] as const).map((p) => (
+              {(['local', 'openrouter', 'opencode'] as const).map((p) => (
                 <button
                   key={p}
                   type="button"
@@ -174,7 +205,7 @@ export function PNYdiveView() {
                     ? 'bg-white/10 text-gray-900 dark:text-white'
                     : 'text-gray-500 hover:text-gray-300'}`}
                 >
-                  {p === 'local' ? 'Local (Ollama)' : 'OpenRouter'}
+                  {PROVIDER_LABEL[p]}
                 </button>
               ))}
             </div>
@@ -186,7 +217,7 @@ export function PNYdiveView() {
               onChange={(e) => setModel(e.target.value)}
               disabled={running}
               spellCheck={false}
-              placeholder={provider === 'openrouter' ? 'vendor/name' : 'qwen3-vl:8b'}
+              placeholder={MODEL_PLACEHOLDER[provider]}
               className="w-full px-2 py-1 rounded bg-white/5 border border-white/8 text-[0.7rem] text-gray-300 font-mono focus:outline-none focus:border-pny-accent/50"
             />
           </label>
@@ -204,11 +235,11 @@ export function PNYdiveView() {
           ) : (
             <div className="space-y-1">
               <span className="t-micro uppercase tracking-wide text-gray-500">Model address</span>
-              <p className="t-mono text-[0.7rem] text-gray-400">{PNYDIVE_OPENROUTER_ENDPOINT}</p>
+              <p className="t-mono text-[0.7rem] text-gray-400">{HOSTED_ENDPOINT[provider as HostedProvider]}</p>
             </div>
           )}
           <p className="text-[0.55rem] text-gray-600 leading-snug">
-            {provider === 'local' ? PNYDIVE_MODEL_HINT : PNYDIVE_OPENROUTER_HINT}
+            {PROVIDER_HINT[provider]}
           </p>
         </div>
 

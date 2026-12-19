@@ -7,8 +7,9 @@ export interface PnyDiveStatus {
   pid: number | null
 }
 
-/** Where the brain runs: this machine (Ollama) or the OpenRouter gateway. */
-export type PnyDiveProvider = 'local' | 'openrouter'
+/** Where the brain runs: this machine (Ollama), the OpenRouter gateway or
+ *  OpenCode Zen. */
+export type PnyDiveProvider = 'local' | 'openrouter' | 'opencode'
 
 /** Qwen3-VL through Ollama's OpenAI-compatible endpoint: sees screenshots,
  *  fits the 12 GB card and is already the vision model on this machine. */
@@ -16,6 +17,11 @@ export const PNYDIVE_DEFAULT_MODEL = 'qwen3-vl:8b'
 export const PNYDIVE_DEFAULT_ENDPOINT = 'http://127.0.0.1:11434/v1'
 /** Fixed: the gateway's OpenAI-compatible root. */
 export const PNYDIVE_OPENROUTER_ENDPOINT = 'https://openrouter.ai/api/v1'
+/** Fixed: OpenCode Zen's OpenAI-compatible root. */
+export const PNYDIVE_OPENCODE_ENDPOINT = 'https://opencode.ai/zen/v1'
+/** The same gateway under the address its model catalogue states. A key saved
+ *  for either address is found. */
+export const PNYDIVE_OPENCODE_INFERENCE_ENDPOINT = 'https://opencode.ai/inference/openai/v1'
 
 /** Shown under the model field, because the 4096 default really is the first
  *  thing that goes wrong: a full screenshot plus tools does not fit. */
@@ -25,6 +31,10 @@ export const PNYDIVE_MODEL_HINT =
 /** OpenRouter model ids are vendor/name, copied from openrouter.ai/models. */
 export const PNYDIVE_OPENROUTER_HINT =
   'Paste the model id from openrouter.ai/models (for example vendor/name). The key comes from Settings > Providers, OpenRouter; it is read from the OS vault and never written to a file.'
+
+/** OpenCode Zen model ids are short names; the free ones end in -free. */
+export const PNYDIVE_OPENCODE_HINT =
+  'Paste a model id from opencode.ai, for example nemotron-3.5-super-vl-free or mimo-v2.6-flash-free (both free, vision and tools). The key comes from Settings > Providers, OpenCode Zen.'
 
 export function pnyDiveStatus(): Promise<PnyDiveStatus> {
   return backendCall('pny_dive_status')

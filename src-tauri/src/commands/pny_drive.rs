@@ -54,11 +54,22 @@ pub(crate) fn binary_path() -> Result<PathBuf, String> {
 }
 
 /// Which brain the session talks to. `local` is Ollama on this machine;
-/// `openrouter` is the hosted gateway, whose key stays in the OS vault.
+/// `openrouter` and `opencode` are hosted gateways, whose keys stay in the OS
+/// vault.
 pub(crate) fn provider_of(raw: &str) -> &'static str {
     match raw.trim().to_lowercase().as_str() {
         "openrouter" => "openrouter",
+        "opencode" => "opencode",
         _ => "local",
+    }
+}
+
+/// The fixed OpenAI-compatible address of a hosted brain.
+pub(crate) fn hosted_endpoint(provider: &str) -> Option<&'static str> {
+    match provider_of(provider) {
+        "openrouter" => Some("https://openrouter.ai/api/v1"),
+        "opencode" => Some("https://opencode.ai/zen/v1"),
+        _ => None,
     }
 }
 
@@ -73,11 +84,10 @@ pub(crate) fn config_toml(provider: &str, model: &str, endpoint: &str) -> Result
         !s.contains('"') && !s.contains('\n') && !s.contains('\r')
     }
     let model = model.trim();
-    let hosted = provider_of(provider) == "openrouter";
-    let endpoint = if hosted {
-        "https://openrouter.ai/api/v1"
-    } else {
-        endpoint.trim().trim_end_matches('/')
+    let hosted = hosted_endpoint(provider);
+    let endpoint = match hosted {
+        Some(fixed) => fixed,
+        None => endpoint.trim().trim_end_matches('/'),
     };
     if model.is_empty() || !clean(model) {
         return Err("The model name is empty or has an unsupported character.".into());
@@ -85,7 +95,7 @@ pub(crate) fn config_toml(provider: &str, model: &str, endpoint: &str) -> Result
     if !(endpoint.starts_with("http://") || endpoint.starts_with("https://")) || !clean(endpoint) {
         return Err("The model address must be an http or https URL.".into());
     }
-    let key = if hosted {
+    let key = if hosted.is_some() {
         "api_key_env = \"PNYDIVE_API_KEY\"\n"
     } else {
         ""
@@ -95,7 +105,7 @@ pub(crate) fn config_toml(provider: &str, model: &str, endpoint: &str) -> Result
     // correctly with it (measured 2026-12-19). The native API lives at the
     // root, not under /v1, so the OpenAI-style address the user typed is
     // shortened for it. The grounder stays on the OpenAI protocol.
-    let (local_adapter, native_base) = if hosted {
+    let (local_adapter, native_base) = if hosted.is_some() {
         ("openai-compat", endpoint)
     } else {
         ("ollama", endpoint.strip_suffix("/v1").unwrap_or(endpoint))
@@ -118,6 +128,15 @@ model = "{model}"
 endpoint = "{endpoint}"
 {key}"#
     ))
+}
+
+/// The name a person reads for a hosted brain.
+pub(crate) fn provider_label(provider: &str) -> &'static str {
+    match provider_of(provider) {
+        "openrouter" => "OpenRouter",
+        "opencode" => "OpenCode Zen",
+        _ => "local",
+    }
 }
 
 /// The running child, with its stdin kept open: `run` reads commands from it,
@@ -174,18 +193,21 @@ pub fn pny_dive_start(
 ) -> Result<PnyDiveStatus, String> {
     let provider = provider_of(&provider);
     let config = config_toml(provider, &model, &endpoint)?;
+    let hosted = hosted_endpoint(provider);
     // A hosted key comes from the provider store in the webview (it knows
     // which slot or entry holds it - entry vault names are dynamic) and goes
     // to the child as an environment variable, never into the file or a log.
-    let key = if provider == "openrouter" {
-        api_key
+    let key = match hosted {
+        Some(_) => api_key
             .map(|k| k.trim().to_string())
             .filter(|k| !k.is_empty())
             .ok_or_else(|| {
-                "No OpenRouter key is saved. Add one in Settings > Providers.".to_string()
-            })?
-    } else {
-        String::new()
+                format!(
+                    "No {} key is saved. Add one in Settings > Providers.",
+                    provider_label(provider)
+                )
+            })?,
+        None => String::new(),
     };
     let binary = binary_path()?;
     let dir = app
@@ -220,7 +242,7 @@ pub fn pny_dive_start(
         .stdin(Stdio::piped())
         .stdout(Stdio::from(log))
         .stderr(Stdio::from(log_err));
-    if provider == "openrouter" {
+    if hosted.is_some() {
         cmd.env("PNYDIVE_API_KEY", key);
     }
     #[cfg(target_os = "windows")]
@@ -291,6 +313,15 @@ mod tests {
         assert!(text.contains("endpoint = \"https://openrouter.ai/api/v1\""));
         assert!(text.contains("api_key_env = \"PNYDIVE_API_KEY\""));
         assert!(!text.contains("ignored"));
+    }
+
+    #[test]
+    fn opencode_gets_its_fixed_address_and_an_environment_key() {
+        let text = config_toml("opencode", "nemotron-3.5-super-vl-free", "http://ignored").unwrap();
+        assert!(text.contains("endpoint = \"https://opencode.ai/zen/v1\""));
+        assert!(text.contains("api_key_env = \"PNYDIVE_API_KEY\""));
+        assert!(!text.contains("ignored"));
+        assert_eq!(provider_label("opencode"), "OpenCode Zen");
     }
 
     #[test]
