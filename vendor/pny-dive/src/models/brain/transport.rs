@@ -379,6 +379,23 @@ pub struct Records {
     pub done: bool,
 }
 
+/// Statuses a second attempt can fix: a burst limiter or a gateway between
+/// upstreams (a free tier answers 429 and 503 often). Everything else is the
+/// server's verdict on the request itself.
+const TRANSIENT: [u16; 4] = [429, 502, 503, 504];
+const MAX_ATTEMPTS: u32 = 3;
+/// A longer limit is not sat through silently; the refusal is shown instead.
+const MAX_WAIT: Duration = Duration::from_secs(10);
+
+fn retry_after_secs(value: &str) -> Option<Duration> {
+    let secs = value.trim().parse::<f64>().ok()?;
+    (secs.is_finite() && secs > 0.0).then(|| Duration::from_secs_f64(secs))
+}
+
+fn retry_after(response: &reqwest::Response) -> Option<Duration> {
+    retry_after_secs(response.headers().get("retry-after")?.to_str().ok()?)
+}
+
 impl Records {
     pub async fn send(request: RequestBuilder) -> Result<Self, ModelError> {
         let response = request
@@ -388,6 +405,37 @@ impl Records {
         if !response.status().is_success() {
             return Err(http_error(response).await);
         }
+        Self::from_response(response)
+    }
+
+    /// `send` for a request that can be built again: a 429 or a 503 is waited
+    /// out (the server's `Retry-After` when it names one) and retried, up to
+    /// three attempts. `make` must produce the identical request.
+    pub async fn send_retrying(
+        make: impl Fn() -> RequestBuilder,
+    ) -> Result<Self, ModelError> {
+        let mut attempt = 0;
+        loop {
+            attempt += 1;
+            let response = make()
+                .send()
+                .await
+                .map_err(|_| ModelError::Transport("HTTP request failed".into()))?;
+            if response.status().is_success() {
+                return Self::from_response(response);
+            }
+            let code = response.status().as_u16();
+            if attempt >= MAX_ATTEMPTS || !TRANSIENT.contains(&code) {
+                return Err(http_error(response).await);
+            }
+            let wait = retry_after(&response)
+                .unwrap_or(Duration::from_millis(500 * 2u64.pow(attempt - 1)))
+                .min(MAX_WAIT);
+            tokio::time::sleep(wait).await;
+        }
+    }
+
+    fn from_response(response: reqwest::Response) -> Result<Self, ModelError> {
         let single = response
             .headers()
             .get(CONTENT_TYPE)
@@ -450,6 +498,15 @@ impl Records {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn retry_after_reads_seconds_and_refuses_nonsense() {
+        assert_eq!(retry_after_secs("3"), Some(Duration::from_secs(3)));
+        assert_eq!(retry_after_secs(" 1.5 "), Some(Duration::from_millis(1500)));
+        for bad in ["", "later", "-2", "0", "NaN", "inf"] {
+            assert_eq!(retry_after_secs(bad), None, "{bad}");
+        }
+    }
 
     #[test]
     fn debug_redacts_http_and_websocket_headers() {

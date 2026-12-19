@@ -323,8 +323,11 @@ impl Chat {
             payload["think"] = json!(false);
         }
         let declarations = tools::chat_declarations(self.motor);
-        let request = match self.protocol {
-            Protocol::Anthropic => anthropic::request(&self.transport, payload, declarations),
+        let mut records = match self.protocol {
+            Protocol::Anthropic => {
+                let request = anthropic::request(&self.transport, payload, declarations);
+                Records::send(request).await?
+            }
             _ => {
                 payload["tools"] = Value::Array(
                     declarations
@@ -337,10 +340,11 @@ impl Chat {
                 } else {
                     "/chat/completions"
                 };
-                self.transport.post(path).json(&payload)
+                // A free tier answers 429/503 often; a second attempt is cheap
+                // and keeps the session from pausing on a burst limit.
+                Records::send_retrying(|| self.transport.post(path).json(&payload)).await?
             }
         };
-        let mut records = Records::send(request).await?;
         let mut reply = Reply::default();
         while let Some(record) = records.next().await? {
             let offset = reply.text.len();
