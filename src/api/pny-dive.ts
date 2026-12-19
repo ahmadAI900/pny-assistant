@@ -30,8 +30,8 @@ export function pnyDiveStatus(): Promise<PnyDiveStatus> {
   return backendCall('pny_dive_status')
 }
 
-export function pnyDiveStart(provider: PnyDiveProvider, model: string, endpoint: string): Promise<PnyDiveStatus> {
-  return backendCall('pny_dive_start', { provider, model, endpoint })
+export function pnyDiveStart(provider: PnyDiveProvider, model: string, endpoint: string, apiKey = ''): Promise<PnyDiveStatus> {
+  return backendCall('pny_dive_start', { provider, model, endpoint, apiKey })
 }
 
 export function pnyDiveStop(): Promise<PnyDiveStatus> {

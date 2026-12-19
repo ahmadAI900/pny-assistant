@@ -14,11 +14,28 @@ import {
   pnyDiveStart, pnyDiveStatus, pnyDiveStop, type PnyDiveProvider,
 } from '../../api/pny-dive'
 import { usePnyDiveStore } from '../../stores/pnyDiveStore'
+import { useProviderStore } from '../../stores/providerStore'
+import { sameEndpoint } from '../../lib/openai-entries'
 import { detailOf } from '../../lib/error-text'
 
 /** How often the screen asks whether the HUD session is still alive (the user
  *  can end it with Escape twice, or the model can stop it). */
 const STATUS_POLL_MS = 5_000
+
+/**
+ * The OpenRouter key the provider store holds. It lives either in the shared
+ * `openai` slot (when that slot serves OpenRouter) or in one extra entry - and
+ * an entry's vault name is dynamic, which is why Rust gets the key from here
+ * instead of looking it up itself.
+ */
+function openRouterKey(): string {
+  const st = useProviderStore.getState()
+  if (sameEndpoint(st.providers.openai?.baseUrl, PNYDIVE_OPENROUTER_ENDPOINT)) {
+    return st.getProviderApiKey('openai')
+  }
+  const entry = st.openaiEntries.find((e) => sameEndpoint(e.baseUrl, PNYDIVE_OPENROUTER_ENDPOINT))
+  return entry?.entryId ? st.getOpenAIEntryApiKey(entry.entryId) : ''
+}
 
 export function PNYdiveView() {
   const enabled = usePnyDiveStore((s) => s.enabled)
@@ -49,10 +66,21 @@ export function PNYdiveView() {
   }, [])
 
   const start = useCallback(async () => {
+    const key = provider === 'openrouter' ? openRouterKey() : ''
+    if (provider === 'openrouter' && !key) {
+      setError('No OpenRouter key is saved. Add one in Settings > Providers.')
+      setEnabled(false)
+      return
+    }
     setBusy(true)
     setError(null)
     try {
-      const status = await pnyDiveStart(provider, model, provider === 'openrouter' ? PNYDIVE_OPENROUTER_ENDPOINT : endpoint)
+      const status = await pnyDiveStart(
+        provider,
+        model,
+        provider === 'openrouter' ? PNYDIVE_OPENROUTER_ENDPOINT : endpoint,
+        key,
+      )
       setRunning(status.running)
       setEnabled(true)
     } catch (e) {

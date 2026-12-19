@@ -154,22 +154,26 @@ pub fn pny_dive_status(state: State<'_, AppState>) -> PnyDiveStatus {
 }
 
 #[tauri::command]
-pub async fn pny_dive_start(
+pub fn pny_dive_start(
     app: AppHandle,
     state: State<'_, AppState>,
     provider: String,
     model: String,
     endpoint: String,
+    api_key: Option<String>,
 ) -> Result<PnyDiveStatus, String> {
     let provider = provider_of(&provider);
     let config = config_toml(provider, &model, &endpoint)?;
-    // A hosted key comes from the same OS vault the provider store uses, and
-    // goes to the child as an environment variable - never into the file.
+    // A hosted key comes from the provider store in the webview (it knows
+    // which slot or entry holds it - entry vault names are dynamic) and goes
+    // to the child as an environment variable, never into the file or a log.
     let key = if provider == "openrouter" {
-        crate::commands::secret::secret_park_get("slot-openai-openrouter".into())
-            .await?
-            .filter(|k| !k.trim().is_empty())
-            .ok_or_else(|| "No OpenRouter key is saved. Add one in Settings > Providers.".to_string())?
+        api_key
+            .map(|k| k.trim().to_string())
+            .filter(|k| !k.is_empty())
+            .ok_or_else(|| {
+                "No OpenRouter key is saved. Add one in Settings > Providers.".to_string()
+            })?
     } else {
         String::new()
     };
@@ -268,7 +272,8 @@ mod tests {
 
     #[test]
     fn openrouter_gets_its_fixed_address_and_an_environment_key() {
-        let text = config_toml("openrouter", "qwen/qwen3-vl-8b-instruct", "http://ignored").unwrap();
+        let text =
+            config_toml("openrouter", "qwen/qwen3-vl-8b-instruct", "http://ignored").unwrap();
         assert!(text.contains("endpoint = \"https://openrouter.ai/api/v1\""));
         assert!(text.contains("api_key_env = \"PNYDIVE_API_KEY\""));
         assert!(!text.contains("ignored"));
