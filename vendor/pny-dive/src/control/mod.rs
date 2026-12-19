@@ -197,7 +197,11 @@ impl Default for ControlConfig {
             deadband_px: 6.,
             double_escape_window: Duration::from_millis(400),
             review_timeout: Duration::from_secs(10),
-            model_timeout: Duration::from_secs(60),
+            // A local vision model on a laptop needs its model loaded and a
+            // screenshot read before the first token: 60 s was reached on the
+            // dev machine (RTX A3000) and the session paused with "Model
+            // deadline exceeded". Two minutes still bounds a hung endpoint.
+            model_timeout: Duration::from_secs(120),
             capture: CaptureRequest::default(),
         }
     }

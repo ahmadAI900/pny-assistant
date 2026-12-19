@@ -90,6 +90,16 @@ pub(crate) fn config_toml(provider: &str, model: &str, endpoint: &str) -> Result
     } else {
         ""
     };
+    // Local runs use Ollama's native API: it is the only one that can switch a
+    // thinking model's reasoning off, and Qwen3-VL answered a tool call
+    // correctly with it (measured 2026-12-19). The native API lives at the
+    // root, not under /v1, so the OpenAI-style address the user typed is
+    // shortened for it. The grounder stays on the OpenAI protocol.
+    let (local_adapter, native_base) = if hosted {
+        ("openai-compat", endpoint)
+    } else {
+        ("ollama", endpoint.strip_suffix("/v1").unwrap_or(endpoint))
+    };
     Ok(format!(
         r#"[routing]
 speech = "disabled"
@@ -98,9 +108,9 @@ motor = "direct"
 verify = "os"
 
 [profiles.local]
-adapter = "openai-compat"
+adapter = "{local_adapter}"
 model = "{model}"
-endpoint = "{endpoint}"
+endpoint = "{native_base}"
 {key}
 [profiles.grounder]
 adapter = "openai-grounding"
@@ -263,11 +273,15 @@ mod tests {
     #[test]
     fn the_config_names_the_model_and_the_address() {
         let text = config_toml("local", "qwen3-vl:8b", "http://127.0.0.1:11434/v1/").unwrap();
-        assert!(text.contains("adapter = \"openai-compat\""));
+        // The brain speaks Ollama's native API (thinking off), at the root.
+        assert!(text.contains("adapter = \"ollama\""));
         assert!(text.contains("model = \"qwen3-vl:8b\""));
-        assert!(text.contains("endpoint = \"http://127.0.0.1:11434/v1\""));
+        assert!(text.contains("endpoint = \"http://127.0.0.1:11434\""));
         assert!(text.contains("speech = \"disabled\""));
         assert!(!text.contains("api_key_env"));
+        // The unused grounder keeps the OpenAI-style address.
+        assert!(text.contains("adapter = \"openai-grounding\""));
+        assert!(text.contains("endpoint = \"http://127.0.0.1:11434/v1\""));
     }
 
     #[test]
