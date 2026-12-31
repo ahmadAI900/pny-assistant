@@ -62,4 +62,4 @@ body:
     attributes:
       value: |
         ---
-        _Prefer chat? Join the Discord: https://locallyuncensored.com/discord_
+        _PNY Assistant is a fork of [Locally Uncensored](https://github.com/PurpleDoubleD/locally-uncensored). Features that belong to the upstream project can also be requested [upstream](https://github.com/PurpleDoubleD/locally-uncensored/issues/new?template=feature_request.yml)._

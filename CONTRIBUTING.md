@@ -15,7 +15,7 @@ Thanks for your interest in contributing! This project thrives on community inpu
 ### Dev Setup
 
 ```bash
-git clone https://github.com/PurpleDoubleD/locally-uncensored.git
+git clone https://github.com/ahmadAI900/pny-assistant.git
 cd pny-assistant
 npm install
 ```
@@ -72,7 +72,7 @@ build stops, because `externalBin` must exist. Two ways to get it:
    ```
 
 2. **Take it from the latest release**
-   ([Releases](https://github.com/PurpleDoubleD/locally-uncensored/releases)):
+   ([Releases](https://github.com/ahmadAI900/pny-assistant/releases)):
    install or unpack it, then copy the engine and its libraries to the places
    above, the engine renamed with your target triple
    (`rustc -vV | grep host`):
@@ -148,7 +148,7 @@ src/
 
 ### Bug Reports
 
-Use the [Bug Report template](https://github.com/PurpleDoubleD/locally-uncensored/issues/new?template=bug_report.yml). Include:
+Use the [Bug Report template](https://github.com/ahmadAI900/pny-assistant/issues/new?template=bug_report.yml). Include:
 
 - Steps to reproduce
 - Expected vs actual behavior
@@ -157,7 +157,7 @@ Use the [Bug Report template](https://github.com/PurpleDoubleD/locally-uncensore
 
 ### Feature Requests
 
-Use the [Feature Request template](https://github.com/PurpleDoubleD/locally-uncensored/issues/new?template=feature_request.yml). Describe:
+Use the [Feature Request template](https://github.com/ahmadAI900/pny-assistant/issues/new?template=feature_request.yml). Describe:
 
 - What problem it solves
 - How you'd expect it to work
@@ -212,7 +212,7 @@ No need for conventional commits — just be clear about what changed.
 
 ## Questions?
 
-Open a thread in [Discussions](https://github.com/PurpleDoubleD/locally-uncensored/discussions) — don't use Issues for questions.
+Open a thread in [Discussions](https://github.com/ahmadAI900/pny-assistant/discussions) — don't use Issues for questions.
 
 ## License
 
@@ -221,6 +221,6 @@ By contributing, you agree that your contributions will be licensed under the AG
 
 ## Where to ask
 
-- **Discord:** https://locallyuncensored.com/discord — real-time chat with users and maintainers. Fastest path for questions, design discussions, and coordination on larger PRs.
-- **GitHub Discussions:** https://github.com/PurpleDoubleD/locally-uncensored/discussions — threaded, searchable. Good for long-form questions or proposals you want archived.
-- **GitHub Issues:** bug reports and well-scoped feature requests only. Anything open-ended → Discord or Discussions first.
+- **GitHub Issues:** bug reports and well-scoped feature requests for PNY Assistant. Use the issue templates.
+- **GitHub Discussions:** https://github.com/ahmadAI900/pny-assistant/discussions - threaded, searchable. Good for long-form questions or proposals you want archived.
+- **Upstream community:** [Locally Uncensored's Discord](https://locallyuncensored.com/discord) and [Discussions](https://github.com/PurpleDoubleD/locally-uncensored/discussions) belong to the upstream project. This fork does not run its own chat server; upstream maintainers cannot support fork-specific changes.

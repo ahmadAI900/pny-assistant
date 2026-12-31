@@ -2,6 +2,51 @@
 
 All notable changes to PNY Assistant are documented here.
 
+## [0.1.0] - 2026-12-31
+
+First public Windows release of PNY Assistant, based on Locally Uncensored
+v3.1.8. Everything in the upstream changelog below is included; this is what
+the fork adds on top.
+
+### Added
+- **Auto-router and model manager.** Every send is classified (chat, code,
+  vision, agent) and routed to the model that fits the task and your VRAM. The
+  header chip shows the choice and *why this model*; Settings > Models &
+  Routing holds the policy, per-task pins and the always-on model. An
+  always-on model is pinned in VRAM and reserved when another model is chosen,
+  and an OOM switch falls back along the model's fallback chain.
+- **Providers and free cloud models.** OpenRouter, Groq and OpenCode Zen
+  presets with free models marked with a Free badge and listed first in the
+  picker; OpenAI, Anthropic and any OpenAI-compatible endpoint alongside. Keys
+  stay in the OS keychain. Favorite models can be starred and lead the picker.
+- **Rate-limit cooldown.** A 429 or 503 records a cooldown window for the
+  model (honouring `Retry-After`) so the next Auto send falls back to another
+  free or local model; explicit pins still win.
+- **PNYdive (Beta) computer control.** DeskDive v0.3.0 is vendored as PNYdive
+  and staged as a sidecar. A new PNYdive screen starts and stops the HUD
+  session after a consent dialog, with a local Ollama brain (Qwen3-VL) or a
+  hosted OpenRouter / OpenCode Zen brain; the API key is passed to the child
+  process only, never written to config or logs. The HUD retries 429/503 and
+  gives a 120 s model deadline.
+- **Multilingual voice input.** The voice loop now uses the multilingual
+  faster-whisper `base` model with automatic language detection (English,
+  Urdu and Hindi work), STT threads raised from 4 to 8, and the Silero VAD
+  floor lowered to 0.3 so quiet speech starts a turn.
+- **PNY identity.** Product name, app identifier (`com.pny.assistant`), icons,
+  installer, window strings, the PNY Engine label and the PNY Cloud label
+  throughout, with upstream howto links removed.
+- **Public project setup.** New README with installation and hardware
+  requirements, a Security policy for this repository, issue templates and a
+  lightweight GitHub Actions check (typecheck, lint and frontend build).
+
+### Known limitations
+- Windows installers only in this release; no auto-update channel is
+  configured, so updates are manual downloads from Releases.
+- PNYdive is Beta: the HUD session is integrated; wiring its MCP tools into
+  the chat agent is not done yet. The local vision brain via Ollama is
+  experimental; the hosted brains are recommended.
+- Voice is Beta; the full spoken acceptance test is still open.
+
 ## [3.1.8] - 2026-12-15
 
 On the computer this is the first release after 3.1.6: 3.1.7 came out only as

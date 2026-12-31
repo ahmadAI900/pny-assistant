@@ -4,10 +4,14 @@
   "private": false,
   "description": "PNY Assistant — the all-in-one local AI studio for your desktop: chat, images, video and a coding agent in one app. Based on Locally Uncensored.",
   "license": "AGPL-3.0-only",
-  "author": "purpledoubled",
+  "author": "PNY Assistant contributors (based on Locally Uncensored by PurpleDoubleD)",
+  "homepage": "https://github.com/ahmadAI900/pny-assistant#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/purpledoubled/locally-uncensored.git"
+    "url": "https://github.com/ahmadAI900/pny-assistant.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ahmadAI900/pny-assistant/issues"
   },
   "keywords": [
     "ai",
