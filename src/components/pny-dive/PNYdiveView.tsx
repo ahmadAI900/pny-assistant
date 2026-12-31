@@ -10,13 +10,14 @@ import { Loader2, Monitor, Play, ShieldCheck, Square } from 'lucide-react'
 import { Modal } from '../ui/Modal'
 import { ModalActions, ModalButton } from '../ui/ModalActions'
 import {
-  PNYDIVE_DEFAULT_MODEL, PNYDIVE_MODEL_HINT, PNYDIVE_OPENCODE_ENDPOINT, PNYDIVE_OPENCODE_HINT,
-  PNYDIVE_OPENCODE_INFERENCE_ENDPOINT, PNYDIVE_OPENROUTER_ENDPOINT, PNYDIVE_OPENROUTER_HINT,
+  PNYDIVE_DEFAULT_MODEL, PNYDIVE_MODEL_HINT,   PNYDIVE_OPENCODE_ENDPOINT, PNYDIVE_OPENCODE_HINT,
+  PNYDIVE_OPENROUTER_ENDPOINT, PNYDIVE_OPENROUTER_HINT,
   pnyDiveStart, pnyDiveStatus, pnyDiveStop, type PnyDiveProvider,
 } from '../../api/pny-dive'
 import { usePnyDiveStore } from '../../stores/pnyDiveStore'
 import { useProviderStore } from '../../stores/providerStore'
-import { sameEndpoint } from '../../lib/openai-entries'
+import { useUIStore } from '../../stores/uiStore'
+import { hostnameOf } from '../../api/backend'
 import { detailOf } from '../../lib/error-text'
 
 /** How often the screen asks whether the HUD session is still alive (the user
@@ -35,10 +36,10 @@ const HOSTED_ENDPOINT: Record<HostedProvider, string> = {
   openrouter: PNYDIVE_OPENROUTER_ENDPOINT,
   opencode: PNYDIVE_OPENCODE_ENDPOINT,
 }
-/** Every address a hosted key may have been saved under. */
-const HOSTED_ADDRESSES: Record<HostedProvider, string[]> = {
-  openrouter: [PNYDIVE_OPENROUTER_ENDPOINT],
-  opencode: [PNYDIVE_OPENCODE_ENDPOINT, PNYDIVE_OPENCODE_INFERENCE_ENDPOINT],
+/** The host a saved key belongs to, whatever path the entry was given. */
+const HOSTED_HOST: Record<HostedProvider, string> = {
+  openrouter: 'openrouter.ai',
+  opencode: 'opencode.ai',
 }
 const MODEL_PLACEHOLDER: Record<PnyDiveProvider, string> = {
   local: 'qwen3-vl:8b',
@@ -59,7 +60,10 @@ const PROVIDER_HINT: Record<PnyDiveProvider, string> = {
  */
 function hostedKey(provider: HostedProvider): string {
   const st = useProviderStore.getState()
-  const matches = (url?: string) => HOSTED_ADDRESSES[provider].some((a) => sameEndpoint(url, a))
+  // By host, not by full address: the entry may have been saved with the
+  // catalogue's /inference/openai/v1 path, or with no path at all.
+  const host = HOSTED_HOST[provider]
+  const matches = (url?: string) => !!url && hostnameOf(url) === host
   if (matches(st.providers.openai?.baseUrl)) {
     return st.getProviderApiKey('openai')
   }
@@ -254,7 +258,17 @@ export function PNYdiveView() {
         </div>
 
         {error && (
-          <p role="alert" className="text-[0.65rem] text-red-500 dark:text-red-400 leading-snug">{error}</p>
+          <div role="alert" className="flex items-center gap-2 text-[0.65rem] text-red-500 dark:text-red-400 leading-snug">
+            <span className="flex-1">{error}</span>
+            {error.includes('Settings > Providers') && (
+              <button
+                onClick={() => useUIStore.getState().openSettingsAt({ tab: 'backends' })}
+                className="shrink-0 text-pny-accent underline underline-offset-2"
+              >
+                Open settings
+              </button>
+            )}
+          </div>
         )}
 
         <button
